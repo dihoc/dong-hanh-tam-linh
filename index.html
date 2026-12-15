@@ -308,6 +308,13 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 <button class="elBtn ghost2" id="elStop" type="button">Dừng đọc</button>
 <button class="elBtn ghost2" id="elReplay" type="button">Nghe lại</button>
 <button class="elBtn ghost2" id="elRitualBtn" type="button">Làm lại nghi thức</button>
+</div>
+<div class="elRow" aria-label="Giọng đọc của ông lão">
+<label class="elNote" for="elVoiceMode">Giọng ông đọc</label>
+<select id="elVoiceMode"><option value="warm">Ấm trầm</option><option value="gentle">Nhẹ nhàng</option><option value="off">Tắt giọng</option></select>
+<label class="elNote" for="elVoiceRate">Nhịp đọc</label>
+<select id="elVoiceRate"><option value="0.8">Chậm rãi</option><option value="0.88">Vừa phải</option><option value="0.96">Nhanh hơn</option></select>
+<span class="elNote">Giọng sẵn của mỗi điện thoại nghe hơi khác nhau con nhé.</span>
 <button class="elBtn ghost2" id="elVideoBtn" type="button" hidden>Giữ khoảnh khắc này thành video</button>
 </div>
 <p class="elNote" id="elMicNote">Bấm nút nói để trò chuyện bằng giọng nói. Tiếng của con được trình duyệt chuyển thành chữ, trang không lưu âm thanh. Không nói được thì gõ chữ vẫn đầy đủ như thường.</p>
@@ -980,29 +987,131 @@ function elMood(t){t=(t||'').toLowerCase();
  if(/buồn|khóc|mệt|lo quá|lo lắng|sợ|đau lòng|tuyệt vọng/.test(t))return'sad';
  if(/vui|mừng|hạnh phúc|tốt quá|cảm ơn/.test(t))return'happy';
  return'calm'}
-function elShortSpeech(answer){const lines=answer.split('\n').map(s=>s.trim()).filter(Boolean);
- const pick=[];for(const l of lines){if(/^(Việc của bạn|Điều còn ẩn|Xu hướng|Diễn biến|Một bước|Lúc bạn|Điều bạn đang)/.test(l))continue;
-  pick.push(l);if(pick.join(' ').length>420)break}
- return pick.slice(0,4).join(' ')}
-const EL={stage:'idle',name:'',dob:'',concern:'',nums:null,lastSpeech:'',warned:false,rec:null,listening:false};
+function elToElder(text){
+ return (text||'')
+  .replace(/\bMình\b/g,'Ông').replace(/\bmình\b/g,'ông')
+  .replace(/\bBạn\b/g,'Con').replace(/\bbạn\b/g,'con')
+  .replace(/ông lão đồng hành AI/g,'ông lão đồng hành AI');
+}
+function elCleanSpeech(text){
+ return elToElder(text||'')
+  .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,' ')
+  .replace(/[#*_>`~|]/g,' ')
+  .replace(/\((?:không bắt buộc|gợi ý tham khảo[^)]*)\)/gi,' ')
+  .replace(/\s+/g,' ').trim();
+}
+function elShortSpeech(answer){
+ const lines=(answer||'').split('\n').map(x=>elCleanSpeech(x)).filter(Boolean);
+ const pick=[];
+ for(const l of lines){
+  if(/^(Việc của con|Điều còn ẩn|Xu hướng|Diễn biến|Một bước|Lúc con|Điều con đang|Chào .*thân mến)/.test(l))continue;
+  if(l.length<18)continue;
+  pick.push(l);
+  if(pick.join(' ').length>520)break;
+ }
+ let out=pick.slice(0,4).join(' ');
+ // Cắt ở ranh giới câu, giữ khoảng 45-60 giây đọc chậm
+ if(out.length>620){const cut=out.slice(0,620);const i=Math.max(cut.lastIndexOf('.'),cut.lastIndexOf('!'),cut.lastIndexOf('?'));out=(i>260?cut.slice(0,i+1):cut).trim()}
+ return out;
+}
+function elSpokenScript(full,isFollow){
+ const name=EL.name?(' '+EL.name):'';
+ const open=isFollow
+  ? 'Ừ con'+name+' ạ. Ông nhìn tiếp điều này cho con rồi.'
+  : 'Con'+name+' ạ. Ông đã lắng nghe điều con kể, và nhìn kỹ cho con rồi.';
+ const body=elShortSpeech(full);
+ const close='Con cứ thong thả một bước nhỏ hôm nay thôi. Ông chúc con vững lòng, và khi lòng chưa yên, con cứ quay lại kể với ông nhé.';
+ return [open,body,close].filter(Boolean).join(' ');
+}
+function elVoiceSettings(){
+ let v={mode:'warm',rate:0.8};
+ try{v=Object.assign(v,JSON.parse(localStorage.getItem('dhtl_voice')||'{}'))}catch(e){}
+ return v;
+}
+function elSaveVoiceSettings(){
+ const v={mode:elEl('elVoiceMode').value,rate:parseFloat(elEl('elVoiceRate').value)||0.8};
+ try{localStorage.setItem('dhtl_voice',JSON.stringify(v))}catch(e){}
+ return v;
+}
+function elPickVoice(mode){
+ const voices=(window.speechSynthesis?speechSynthesis.getVoices():[])||[];
+ const vi=voices.filter(v=>/^vi([-_]|$)/i.test(v.lang)||/vietnam|tiếng việt/i.test(v.name));
+ const pool=vi.length?vi:voices;
+ const score=v=>{
+  const n=(v.name||'').toLowerCase();let s=0;
+  if(/^vi/i.test(v.lang))s+=50;
+  if(/premium|enhanced|neural|natural|online/.test(n))s+=24;
+  if(/google|microsoft|apple|siri/.test(n))s+=10;
+  if(mode==='warm'&&/nam|minh|an\b|male|namminh/.test(n))s+=18;
+  if(mode==='gentle'&&/linh|hoai|hoài|my|mỹ|female|nu\b|nữ/.test(n))s+=18;
+  if(/compact|espeak|robot/.test(n))s-=20;
+  if(v.default)s+=3;
+  return s;
+ };
+ return pool.slice().sort((a,b)=>score(b)-score(a))[0]||null;
+}
+function elBreathParts(text){
+ const sentences=elCleanSpeech(text).match(/[^.!?…]+[.!?…]?/g)||[];
+ const parts=[];
+ for(const raw of sentences){
+  const sent=raw.trim();if(!sent)continue;
+  if(sent.length<=105){parts.push(sent);continue}
+  let buf='';
+  for(const piece of sent.split(/(?<=,|;|:)\s+/)){
+   if((buf+' '+piece).trim().length>105&&buf){parts.push(buf.trim());buf=piece}
+   else buf=(buf+' '+piece).trim();
+  }
+  if(buf)parts.push(buf.trim());
+ }
+ return parts.filter(Boolean);
+}
+const EL={stage:'idle',name:'',dob:'',concern:'',nums:null,lastSpeech:'',lastSpoken:'',warned:false,rec:null,listening:false,speakToken:0};
 function elEl(id){return document.getElementById(id)}
 function elExpr(e){const s=elEl('elStage');if(s)s.dataset.expr=e}
 function elSay(text,expr,speakIt){
- elEl('elText').textContent=text;if(expr)elExpr(expr);
- EL.lastSpeech=text;
- if(speakIt!==false)elSpeak(elShortSpeech(text)||text);
+ const shown=elToElder(text);
+ elEl('elText').textContent=shown;if(expr)elExpr(expr);
+ EL.lastSpeech=shown;EL.lastSpoken=elCleanSpeech(shown);
+ if(speakIt!==false)elSpeak(EL.lastSpoken);
 }
 function elSpeak(text){
- try{if(!('speechSynthesis'in window))return;
+ try{
+  if(!('speechSynthesis'in window))return;
+  const set=elVoiceSettings();
+  const token=++EL.speakToken;
   speechSynthesis.cancel();
-  const parts=text.match(/[^.!?…]+[.!?…]?/g)||[text];
-  const voices=speechSynthesis.getVoices();
-  const v=voices.find(x=>/^vi/i.test(x.lang))||null;
-  let left=parts.length;elEl('elStage').classList.add('speaking');
-  parts.forEach(part=>{const u=new SpeechSynthesisUtterance(part.trim());
-   u.lang='vi-VN';if(v)u.voice=v;u.rate=.92;u.pitch=.9;
-   u.onend=u.onerror=()=>{if(--left<=0)elEl('elStage').classList.remove('speaking')};
-   speechSynthesis.speak(u)});
+  const stage=elEl('elStage');
+  if(set.mode==='off'||!text){stage.classList.remove('speaking');return}
+  const parts=elBreathParts(text);
+  if(!parts.length)return;
+  const voice=elPickVoice(set.mode);
+  const baseRate=set.rate||0.8;
+  const basePitch=set.mode==='warm'?0.78:0.94;
+  stage.classList.add('speaking');
+  let i=0;
+  const next=()=>{
+   if(token!==EL.speakToken)return;
+   if(i>=parts.length){stage.classList.remove('speaking');return}
+   const part=parts[i];const last=i===parts.length-1;i++;
+   const u=new SpeechSynthesisUtterance(part);
+   u.lang='vi-VN';if(voice)u.voice=voice;
+   // Chậm rãi, trầm ấm; câu kết chậm và thấp hơn một chút để đọng lại
+   u.rate=last?Math.max(0.72,baseRate*0.92):baseRate;
+   u.pitch=last?Math.max(0.68,basePitch*0.94):basePitch;
+   u.volume=1;
+   u.onend=u.onerror=()=>{
+    if(token!==EL.speakToken)return;
+    // Khoảng lặng lấy hơi giữa các ý
+    setTimeout(next,last?0:(/[.!?…]$/.test(part)?420:220));
+   };
+   speechSynthesis.speak(u);
+  };
+  // Chờ giọng của máy sẵn sàng ở lần đầu
+  if(!speechSynthesis.getVoices().length&&speechSynthesis.addEventListener){
+   const once=()=>{speechSynthesis.removeEventListener('voiceschanged',once);next()};
+   speechSynthesis.addEventListener('voiceschanged',once);
+   setTimeout(()=>{if(token===EL.speakToken&&i===0)next()},700);
+  }else next();
  }catch(e){}
 }
 function elChips(list){const c=elEl('elChips');c.innerHTML='';
@@ -1063,7 +1172,7 @@ function elChooseNumber(){
  elChips(['Lắc xúc xắc','Lắc xăm','Con tự chọn số','Chỉ cần điều con vừa kể']);
 }
 function elMeditateThenAnswer(){
- EL.stage='meditate';elExpr('meditate');
+ EL.stage='meditate';elExpr('meditate');elChips([]);
  elSay('Con ngồi yên với ông một chút nhé. Ông lắng nghe điều con đang hỏi, và nhìn xem hôm nay của con đang chuyển theo hướng nào.','meditate');
  const r=elEl('elRitual');
  r.innerHTML='<div class="elRow"><button class="elBtn" type="button" onclick="elAnswer()">Nghe kết quả ngay</button></div>';
@@ -1071,7 +1180,7 @@ function elMeditateThenAnswer(){
  EL._timer=setTimeout(elAnswer,reduced?1200:5200);
 }
 function elAnswer(){
- clearTimeout(EL._timer);elEl('elRitual').innerHTML='';
+ clearTimeout(EL._timer);elEl('elRitual').innerHTML='';elChips([]);
  // Nối máy luận hiện có: điền form hỏi việc rồi gọi cast()
  const p=elProfile();
  document.getElementById('cname').value=EL.name||'';
@@ -1085,9 +1194,10 @@ function elAnswer(){
  const bubbles=document.querySelectorAll('#thread .bubbleA');
  const full=bubbles.length?bubbles[bubbles.length-1].textContent:'';
  EL.lastFull=full;EL.stage='follow';
- const spoken='Ông đã nhìn kỹ rồi con ạ. '+elShortSpeech(full)+' Con muốn hỏi tiếp điều gì liên quan, cứ kể với ông nhé.';
- elSay(spoken,'smile');
- elEl('elText').textContent=full+'\n\nCon muốn hỏi tiếp điều gì liên quan, cứ kể với ông nhé.';
+ const elderFull=elToElder(full);
+ EL.lastSpoken=elSpokenScript(full,false);
+ elSay(EL.lastSpoken,'smile');
+ elEl('elText').textContent=elderFull+'\n\nCon muốn hỏi tiếp điều gì liên quan, cứ kể với ông nhé.';
  elChips(['Chiều nay con ký hợp đồng được không?','Việc này tiền bạc ra sao?','Khi nào thì nên làm?','Có ai đỡ con trong việc này không?']);
  elEl('elVideoBtn').hidden=false;elEl('elShare').hidden=false;
  try{localStorage.setItem('dhtl_elder_seen','1')}catch(e){}
@@ -1135,13 +1245,15 @@ function elHandle(raw){
  if(EL.stage==='follow'){
   // hỏi tiếp nối mạch bằng máy hiện có
   document.getElementById('fq').value=EL.concern;
-  elExpr('think');elSay('Ừ, để ông nhìn tiếp điều này cho con nhé.','think',false);
+  elExpr('think');elChips([]);elSay('Ừ, để ông nhìn tiếp điều này cho con nhé.','think',false);
   setTimeout(()=>{window.__elder=true;askFollow();
    const bubbles=document.querySelectorAll('#thread .bubbleA');
    const full=bubbles.length?bubbles[bubbles.length-1].textContent:'';
    EL.lastFull=full;elExpr(mood==='sad'?'sad':'smile');
-   elEl('elText').textContent=full;
-   elSpeak(elShortSpeech(full));
+   elEl('elText').textContent=elToElder(full)+'\n\nCon muốn hỏi tiếp điều gì nữa, cứ kể với ông nhé.';
+   EL.lastSpoken=elSpokenScript(full,true);
+   elSpeak(EL.lastSpoken);
+   elChips(['Chiều nay con ký hợp đồng được không?','Việc này tiền bạc ra sao?','Khi nào thì nên làm?','Có ai đỡ con trong việc này không?']);
   },900);
   return}
  elExpr(mood==='sad'?'sad':'listen');
@@ -1234,11 +1346,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  elEl('elSend').onclick=()=>elHandle(elEl('elInput').value);
  elEl('elInput').addEventListener('keydown',e=>{if(e.key==='Enter')elHandle(elEl('elInput').value)});
  elEl('elMic').onclick=elMic;
- elEl('elStop').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}elEl('elStage').classList.remove('speaking')};
- elEl('elReplay').onclick=()=>elSpeak(elShortSpeech(EL.lastFull||EL.lastSpeech)||EL.lastSpeech);
+ elEl('elStop').onclick=()=>{EL.speakToken++;try{speechSynthesis.cancel()}catch(e){}elEl('elStage').classList.remove('speaking')};
+ elEl('elReplay').onclick=()=>elSpeak(EL.lastSpoken||elShortSpeech(EL.lastFull||EL.lastSpeech)||EL.lastSpeech);
  elEl('elRitualBtn').onclick=elRitual;
  elEl('elVideoBtn').onclick=elMakeVideo;
  elEl('elLinkBtn').onclick=elSubmitLink;
+ const vs=elVoiceSettings();elEl('elVoiceMode').value=vs.mode;elEl('elVoiceRate').value=String(vs.rate);
+ const previewVoice=()=>{elSaveVoiceSettings();elSpeak('Chào con. Ông ở đây, lắng nghe con thật chậm rãi nhé.')};
+ elEl('elVoiceMode').onchange=previewVoice;elEl('elVoiceRate').onchange=previewVoice;
+ if('speechSynthesis'in window)speechSynthesis.getVoices();
  if(!elGateRender()){elExpr('greet');
   elEl('elText').textContent='Chào con, mời con vào vườn thiền ngồi với ông một chút. Trước khi trò chuyện, con chia sẻ tên và ngày sinh ở ô bên dưới để thầy nhớ con nhé.';}
  else{let seen=false;try{seen=!!localStorage.getItem('dhtl_elder_seen')}catch(e){}
