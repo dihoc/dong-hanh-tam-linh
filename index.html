@@ -216,6 +216,22 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 @keyframes elBreathC{0%{transform:scale(.72)}36%{transform:scale(1)}55%{transform:scale(1)}100%{transform:scale(.72)}}
 .elDice{font-size:54px;letter-spacing:14px;text-align:center}
 @media(prefers-reduced-motion:reduce){.elSmoke,.elBreath,.elBeard,.elEye,.elHalo,.elPetal,.elBreathCircle{animation:none!important}.elDoorL,.elDoorR,.elMaster{transition:none}}
+
+/* Hài hoà toàn trang (thầy lệnh 15/12/2026 21:55) */
+:root{--radius:18px;--shadow:0 3px 18px rgba(16,26,58,.07)}
+section{border-radius:var(--radius);box-shadow:var(--shadow);margin:26px 0}
+h2{letter-spacing:.2px;line-height:1.3}
+.card,.dailyCard,details,#followBox{border-radius:16px}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(16,26,58,.10)}
+.btn{background:#8a6d1f}
+.btn:hover{background:#755c19}
+.modeCard em{background:#8a6d1f}
+footer.site .brand{justify-content:center}
+.modeTag{letter-spacing:.3px}
+input,textarea,select{border-radius:12px}
+@media(max-width:640px){main{padding:20px 14px 56px}section{margin:18px 0}.modeCard{padding:18px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
 <header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
@@ -329,28 +345,6 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 </div>
 </section>
 
-<section id="buoi-sang"><h2>Buổi sáng của bạn</h2>
-<p class="sub">Mỗi buổi sáng, mình gửi bạn một lời chúc an lành và vài gợi ý nhỏ dành riêng cho bạn trong ngày hôm nay. Bạn chỉ cần chia sẻ một lần thôi, những lần sau mình sẽ nhớ để chào bạn.</p>
-<div id="dailyForm">
-<label>Mình gọi bạn là gì cho thân mật?</label>
-<input id="dName" placeholder="Ví dụ: Nam">
-<label>Ngày sinh của bạn</label>
-<input id="dDob" placeholder="Ví dụ: 26/02/1987">
-<label>Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
-<select id="dHour"><option value="">Mình không nhớ rõ</option>
-<option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option>
-<option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option>
-<option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
-<option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option>
-<option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
-<option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
-<label>Nơi bạn đang sống <span style="font-weight:400;color:#454c63">(để mình xem thời tiết giúp bạn, không bắt buộc)</span></label>
-<input id="dCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh">
-<button class="main" onclick="saveDailyProfile()">Lưu lại, mỗi sáng chào mình nhé</button>
-<p class="reassure">Những điều này chỉ ở trên máy của bạn. Riêng tên thành phố, mình dùng để tra thời tiết giúp bạn thôi.</p>
-</div>
-<div id="dailyResult" hidden></div>
-</section>
 
 <section id="hoi"><span class="modeTag">Dạng 2 · Nhắn tin xem nhanh</span><h2>Nhắn tin xem nhanh</h2>
 <p class="sub">Bạn không cần chuẩn bị gì đâu. Cứ kể điều đang ở trong lòng, mình sẽ gửi lại một góc nhìn dịu dàng để bạn tham khảo.</p>
@@ -404,11 +398,33 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 </div>
 <p class="note">Mình nói thật với bạn nhé: người đang trò chuyện cùng bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật. Lời gợi ý chỉ để bạn có thêm một góc nhìn, quyết định vẫn luôn là của bạn, và không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lúc này lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm một người thân bên cạnh ngay nhé.</p>
 </section>
+<section id="buoi-sang"><h2>Buổi sáng của bạn</h2>
+<p class="sub">Mỗi buổi sáng, mình gửi bạn một lời chúc an lành và vài gợi ý nhỏ dành riêng cho bạn trong ngày hôm nay. Bạn chỉ cần chia sẻ một lần thôi, những lần sau mình sẽ nhớ để chào bạn.</p>
+<div id="dailyForm">
+<label>Mình gọi bạn là gì cho thân mật?</label>
+<input id="dName" placeholder="Ví dụ: Nam">
+<label>Ngày sinh của bạn</label>
+<input id="dDob" placeholder="Ví dụ: 26/02/1987">
+<label>Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
+<select id="dHour"><option value="">Mình không nhớ rõ</option>
+<option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option>
+<option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option>
+<option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
+<option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option>
+<option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
+<option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
+<label>Nơi bạn đang sống <span style="font-weight:400;color:#454c63">(để mình xem thời tiết giúp bạn, không bắt buộc)</span></label>
+<input id="dCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh">
+<button class="main" onclick="saveDailyProfile()">Lưu lại, mỗi sáng chào mình nhé</button>
+<p class="reassure">Những điều này chỉ ở trên máy của bạn. Riêng tên thành phố, mình dùng để tra thời tiết giúp bạn thôi.</p>
+</div>
+<div id="dailyResult" hidden></div>
+</section>
 
 <section id="cach"><h2>Ba bước nhỏ, nhẹ nhàng thôi</h2>
 <div class="grid">
 <div class="card"><span class="stepnum">1</span><h3>Kể điều đang ở trong lòng</h3><p>Một điều thôi cũng đủ. Chẳng hạn: "Số điện thoại này có hợp với mình không?" hay "Mình có nên nhận công việc mới này không?"</p></div>
-<div class="card"><span class="stepnum">2</span><h3>Chọn cách bạn thấy thoải mái</h3><p>Chỉ cần điều bạn vừa kể là đủ. Nếu thích, bạn cũng có thể nghĩ hai con số, hoặc dùng dãy số quen thuộc của mình.</p></div>
+<div class="card"><span class="stepnum">2</span><h3>Chọn cách bạn thấy thoải mái</h3><p>Trò chuyện cùng thầy bằng lời nói, hoặc nhắn tin xem nhanh. Chỉ cần điều bạn vừa kể là đủ; nếu thích, bạn cũng có thể nghĩ hai con số hay dùng dãy số quen thuộc của mình.</p></div>
 <div class="card"><span class="stepnum">3</span><h3>Đọc lời gợi ý, thong thả thôi</h3><p>Mình sẽ cùng bạn nhìn việc lúc này, điều còn ẩn bên trong và hướng đi sắp tới, bằng lời thường ngày dễ nghe.</p></div>
 </div></section>
 
@@ -438,12 +454,13 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 
 <section id="hoi-dap"><h2>Bạn thắc mắc, mình thưa</h2>
 <details><summary>Mình không biết gì về tâm linh, có dùng được không?</summary><p>Được chứ bạn. Bạn chỉ cần kể điều đang băn khoăn bằng lời của mình. Phần còn lại cứ để mình lo, lời gợi ý cũng sẽ bằng lời thường ngày thôi.</p></details>
+<details><summary>Trò chuyện cùng thầy và nhắn tin xem nhanh khác nhau thế nào?</summary><p>Trò chuyện cùng thầy là bạn bước vào vườn thiền, gõ cửa và nói chuyện trực tiếp với ông lão bằng lời nói hoặc chữ viết; trước khi trò chuyện bạn chia sẻ tên và ngày sinh để thầy nhớ bạn. Nhắn tin xem nhanh thì bạn chỉ gõ điều đang băn khoăn và nhận lời gợi ý ngay, không cần chia sẻ thông tin trước. Cả hai đều miễn phí và nối chung một mạch, bạn chuyển qua lại lúc nào cũng được.</p></details>
 <details><summary>Lời gợi ý có chắc chắn đúng không?</summary><p>Mình không dám hứa chắc điều gì đâu bạn. Đây chỉ là một góc nhìn để bạn tham khảo, để lòng sáng hơn trước khi quyết định. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé.</p></details>
 <details><summary>Mình hỏi tiếp những điều liên quan được không?</summary><p>Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp ngay bên dưới, chẳng hạn hỏi hôm nay thế nào rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ mạch điều bạn đang kể và nối lời gợi ý cho liền mạch, bạn không cần kể lại từ đầu. Khi muốn hỏi một điều khác hẳn, bạn chạm "Bắt đầu một điều mới" nhé.</p></details>
 <details><summary>Điều mình kể có bị gửi đi đâu không?</summary><p>Không đâu bạn. Nhật ký và những điều bạn đã kể chỉ ở ngay trên máy của bạn. Lời gợi ý cũng được tính ngay tại đây, câu chuyện của bạn không đi đâu cả.</p></details>
 </section>
 </main>
-<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin của bạn, và không thuộc về hay thay thế tôn giáo nào. Những lời ở đây chỉ là gợi ý tham khảo, không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm người thân bên cạnh ngay nhé.</p></footer>
+<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin của bạn, và không thuộc về hay thay thế tôn giáo nào. Những lời ở đây chỉ là gợi ý tham khảo, không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm người thân bên cạnh ngay nhé.</p></footer>
 <script>
 const TRI={1:["Càn","Kim",[1,1,1]],2:["Đoài","Kim",[1,1,0]],3:["Ly","Hoả",[1,0,1]],4:["Chấn","Mộc",[1,0,0]],5:["Tốn","Mộc",[0,1,1]],6:["Khảm","Thuỷ",[0,1,0]],7:["Cấn","Thổ",[0,0,1]],8:["Khôn","Thổ",[0,0,0]]};
 const HEX={"1,1":"Càn Vi Thiên","1,2":"Thiên Trạch Lý","1,3":"Thiên Hoả Đồng Nhân","1,4":"Thiên Lôi Vô Vọng","1,5":"Thiên Phong Cấu","1,6":"Thiên Thuỷ Tụng","1,7":"Thiên Sơn Độn","1,8":"Thiên Địa Bỉ","2,1":"Trạch Thiên Quải","2,2":"Đoài Vi Trạch","2,3":"Trạch Hoả Cách","2,4":"Trạch Lôi Tuỳ","2,5":"Trạch Phong Đại Quá","2,6":"Trạch Thuỷ Khốn","2,7":"Trạch Sơn Hàm","2,8":"Trạch Địa Tuỵ","3,1":"Hoả Thiên Đại Hữu","3,2":"Hoả Trạch Khuê","3,3":"Ly Vi Hoả","3,4":"Hoả Lôi Phệ Hạp","3,5":"Hoả Phong Đỉnh","3,6":"Hoả Thuỷ Vị Tế","3,7":"Hoả Sơn Lữ","3,8":"Hoả Địa Tấn","4,1":"Lôi Thiên Đại Tráng","4,2":"Lôi Trạch Quy Muội","4,3":"Lôi Hoả Phong","4,4":"Chấn Vi Lôi","4,5":"Lôi Phong Hằng","4,6":"Lôi Thuỷ Giải","4,7":"Lôi Sơn Tiểu Quá","4,8":"Lôi Địa Dự","5,1":"Phong Thiên Tiểu Súc","5,2":"Phong Trạch Trung Phu","5,3":"Phong Hoả Gia Nhân","5,4":"Phong Lôi Ích","5,5":"Tốn Vi Phong","5,6":"Phong Thuỷ Hoán","5,7":"Phong Sơn Tiệm","5,8":"Phong Địa Quan","6,1":"Thuỷ Thiên Nhu","6,2":"Thuỷ Trạch Tiết","6,3":"Thuỷ Hoả Ký Tế","6,4":"Thuỷ Lôi Truân","6,5":"Thuỷ Phong Tỉnh","6,6":"Khảm Vi Thuỷ","6,7":"Thuỷ Sơn Kiển","6,8":"Thuỷ Địa Tỷ","7,1":"Sơn Thiên Đại Súc","7,2":"Sơn Trạch Tổn","7,3":"Sơn Hoả Bí","7,4":"Sơn Lôi Di","7,5":"Sơn Phong Cổ","7,6":"Sơn Thuỷ Mông","7,7":"Cấn Vi Sơn","7,8":"Sơn Địa Bác","8,1":"Địa Thiên Thái","8,2":"Địa Trạch Lâm","8,3":"Địa Hoả Minh Di","8,4":"Địa Lôi Phục","8,5":"Địa Phong Thăng","8,6":"Địa Thuỷ Sư","8,7":"Địa Sơn Khiêm","8,8":"Khôn Vi Địa"};
