@@ -720,12 +720,32 @@ function weatherText(code){if(code===0)return'trời quang đãng';if(code<=2)re
  if(code===45||code===48)return'có sương mù';if(code>=51&&code<=57)return'có mưa phùn';
  if(code>=61&&code<=67)return'có mưa';if(code>=71&&code<=77)return'có tuyết';
  if(code>=80&&code<=82)return'có mưa rào';if(code>=95)return'có dông';return'trời thay đổi'}
+function cityVariants(city){
+ const raw=(city||'').trim().replace(/\s+/g,' ');if(!raw)return[];
+ const noAccent=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
+ const key=noAccent(raw).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ const abbr={'hcm':'Thành phố Hồ Chí Minh','tphcm':'Thành phố Hồ Chí Minh','tp hcm':'Thành phố Hồ Chí Minh',
+  'ho chi minh':'Thành phố Hồ Chí Minh','sai gon':'Thành phố Hồ Chí Minh','sg':'Thành phố Hồ Chí Minh',
+  'hn':'Hà Nội','ha noi':'Hà Nội','dn':'Đà Nẵng','da nang':'Đà Nẵng','hp':'Hải Phòng','hai phong':'Hải Phòng',
+  'ct':'Cần Thơ','can tho':'Cần Thơ','hue':'Huế','nt':'Nha Trang','nha trang':'Nha Trang',
+  'vt':'Vũng Tàu','vung tau':'Vũng Tàu','dl':'Đà Lạt','da lat':'Đà Lạt','bd':'Bình Dương','binh duong':'Bình Dương',
+  'dnai':'Đồng Nai','dong nai':'Đồng Nai','qn':'Quảng Ninh','quang ninh':'Quảng Ninh'};
+ const stripped=raw.replace(/^(tp\.?|thành phố|tỉnh|quận|huyện|thị xã|thị trấn)\s+/i,'').trim();
+ const strippedKey=noAccent(stripped).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ const out=[];
+ const add=v=>{if(v&&!out.includes(v))out.push(v)};
+ add(abbr[key]);add(abbr[strippedKey]);add(raw);add(stripped);
+ if(stripped&&!/^(thành phố|tỉnh)\s/i.test(raw))add('Thành phố '+stripped);
+ add(noAccent(stripped));add(noAccent(raw));
+ return out;}
 async function loadWeather(city){
  const el=document.getElementById('dailyWeather');if(!el||!city)return;
  try{
-  const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=vi')).json();
-  if(!g.results||!g.results.length){el.hidden=true;return}
-  const r=g.results[0];
+  let r=null;
+  for(const name of cityVariants(city)){
+   const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(name)+'&count=5&language=vi')).json();
+   if(g.results&&g.results.length){r=g.results.find(x=>x.country_code==='VN')||g.results[0];break}}
+  if(!r){el.hidden=true;return}
   const w=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${r.latitude}&longitude=${r.longitude}&current=temperature_2m,weather_code,precipitation&timezone=auto`)).json();
   const c=w.current;if(!c){el.hidden=true;return}
   let advice='Bạn mặc thoải mái và mang theo nước uống nhé.';
