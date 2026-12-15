@@ -48,9 +48,26 @@ h3{color:var(--navy);margin-top:22px}
 .cta a{color:var(--gold2);font-weight:700}
 .note{font-size:15px;color:var(--mut)}
 main ul li{margin:6px 0}
-</style></head><body>
-<header class="site"><a class="brand" href="../">Đồng Hành Tâm Linh</a>
-<nav class="menu"><a href="../">Trang chủ</a><a href="../#hoi">Hỏi việc</a><a href="../#nhat-ky">Nhật ký</a><a href="./">Bài viết</a><a href="../#hoi-dap">Hỏi đáp</a><a class="cta-link" href="../#hoi">Hỏi ngay</a></nav></header>
+
+/* logo + menu xổ (chuẩn 15/12/2026) */
+header.site{padding:8px 16px}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:auto}
+header.site .brand{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:20px}
+header.site .brand img{width:40px;height:40px;border-radius:10px;display:block}
+#menuBtn{background:transparent;border:2px solid #f3d98b;color:#f3d98b;border-radius:12px;min-width:56px;min-height:48px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 12px}
+#menuBtn .bars{display:inline-flex;flex-direction:column;gap:4px}
+#menuBtn .bars i{display:block;width:20px;height:3px;background:#f3d98b;border-radius:2px}
+header.site nav.menu{display:none;flex-direction:column;align-items:stretch;gap:2px;max-width:1100px;margin:8px auto 4px;border-top:1px solid rgba(243,217,139,.35);padding-top:8px}
+header.site nav.menu.open{display:flex}
+header.site nav.menu a{padding:12px 10px;min-height:48px;border-radius:10px;font-size:17px}
+header.site nav.menu a:active,header.site nav.menu a:hover{background:rgba(243,217,139,.15)}
+header.site nav.menu a.cta-link{text-align:center;margin-top:6px}
+footer.site .brand{display:flex;align-items:center;gap:10px}
+footer.site .brand img{width:34px;height:34px;border-radius:8px}
+section,h2[id],h3[id]{scroll-margin-top:84px}
+@media(max-width:640px){section,h2[id],h3[id]{scroll-margin-top:84px}header.site .brand{font-size:18px}}
+</style><link rel="icon" type="image/svg+xml" href="../logo.svg"></head><body>
+<header class="site"><div class="bar"><a class="brand" href="../"><img src="../logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="../">Trang chủ</a><a href="../#hoi">Hỏi việc</a><a href="../#nhat-ky">Nhật ký</a><a href="./">Bài viết</a><a href="../#hoi-dap">Hỏi đáp</a><a class="cta-link" href="../#hoi">Hỏi ngay</a></nav></header>
 <main><h1>Xem chỉ tay: đường đời, đường trí tuệ, đường tâm đạo nói gì?</h1>
 <p class="meta">Đồng Hành Tâm Linh · 15/12/2026 · Từ khoá: xem chỉ tay</p>
 <nav class="toc"><b>Mục lục bài viết</b><ol><li><a href="#muc-1">Ba đường chính</a></li><li><a href="#muc-2">Tay trái và tay phải</a></li><li><a href="#muc-3">Đừng tự kết luận bệnh tật</a></li><li><a href="#muc-4">Hiểu đúng bản chất để không kỳ vọng sai</a></li><li><a href="#muc-5">Những sai lầm thường gặp khiến kết quả bị lệch</a></li><li><a href="#muc-6">Cách áp dụng vào đời sống hằng ngày, từng bước một</a></li><li><a href="#muc-7">Khi nào nên tìm chuyên gia thật thay vì tự xem</a></li><li><a href="#muc-8">Bạn nên làm gì tiếp?</a></li><li><a href="#muc-9">Câu hỏi thường gặp</a></li><li><a href="#muc-10">Bài viết liên quan</a></li></ol></nav>
@@ -64,4 +81,13 @@ main ul li{margin:6px 0}
 <div class="cta"><p><b>Bạn đang phân vân một việc?</b> Viết câu hỏi, nghĩ hai số, nhận góc nhìn dễ hiểu để tự quyết định. Không nhập số cũng được — hệ thống tự lấy ngày giờ hiện tại làm dữ kiện.</p>
 <p><a href="../#hoi">Hỏi việc của tôi ngay</a> · <a href="./">Đọc thêm bài viết khác</a></p></div>
 <p class="note">Bài viết là gợi ý tham khảo văn hoá và tự phản chiếu, không thay thế tư vấn y tế, tâm lý, pháp lý hay tài chính. Không hù doạ, không phán chắc, chỉ đồng hành.</p>
-</main><footer class="site"><div class="brand">Đồng Hành Tâm Linh</div><p>Không mê tín dị đoan — chỉ định hướng quyết định và chữa lành. Không hù doạ · Không phán chắc · Chỉ đồng hành.</p><nav class="foot"><a href="../">Trang chủ</a><a href="../#hoi">Hỏi việc</a><a href="../#nhat-ky">Nhật ký</a><a href="./">Bài viết</a><a href="../#hoi-dap">Hỏi đáp</a></nav><p>Tôn trọng mọi niềm tin, không thuộc hay thay thế tôn giáo nào. Nội dung là gợi ý tham khảo, không thay thế tư vấn y tế, tâm lý, pháp lý hay tài chính. Nếu bạn đang rất khủng hoảng, hãy gọi cấp cứu 115 hoặc liên hệ người thân ngay.</p></footer></body></html>
+</main><footer class="site"><div class="brand"><img src="../logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Không mê tín dị đoan — chỉ định hướng quyết định và chữa lành. Không hù doạ · Không phán chắc · Chỉ đồng hành.</p><nav class="foot"><a href="../">Trang chủ</a><a href="../#hoi">Hỏi việc</a><a href="../#nhat-ky">Nhật ký</a><a href="./">Bài viết</a><a href="../#hoi-dap">Hỏi đáp</a></nav><p>Tôn trọng mọi niềm tin, không thuộc hay thay thế tôn giáo nào. Nội dung là gợi ý tham khảo, không thay thế tư vấn y tế, tâm lý, pháp lý hay tài chính. Nếu bạn đang rất khủng hoảng, hãy gọi cấp cứu 115 hoặc liên hệ người thân ngay.</p></footer><script>
+(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('siteMenu');
+if(!b||!m)return;
+function close(){m.classList.remove('open');b.setAttribute('aria-expanded','false');}
+b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script></body></html>

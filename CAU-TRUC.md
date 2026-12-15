@@ -74,3 +74,6 @@ Kiểm trên trang thật như khách (điện thoại): menu hiện đủ, bấ
 hỏi việc đủ 3 cách, kết quả không thuật ngữ và tự cuộn tới, tìm/lọc bài,
 mục lục không bị che, không tràn ngang. Grep trang chủ: không chữ khách thấy
 chứa tên phương pháp/tên quẻ/thuật ngữ.
+
+## Logo + menu xổ (chuẩn 15/12/2026 20:11)
+Logo hoa sen cách điệu SVG vàng #f3d98b trên xanh đậm #101a3a (`logo.svg`, cũng là favicon). Đầu trang một hàng: logo + tên bên trái, nút Menu 3 gạch bên phải; bấm xổ danh mục (Trang chủ, Hỏi việc, Nhật ký, Bài viết, Hỏi đáp, Hỏi ngay), bấm lại/bấm ra ngoài/chọn mục thì đóng. Không để hàng danh mục dài. Chân trang có logo nhỏ. scroll-margin-top 84px khớp đầu trang gọn.

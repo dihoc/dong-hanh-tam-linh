@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Đồng Hành Tâm Linh">
+  <rect width="64" height="64" rx="14" fill="#101a3a"/>
+  <g fill="none" stroke="#f3d98b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 14c4.5 5.5 6.5 10.5 6.5 15.5 0 6-2.8 10-6.5 12-3.7-2-6.5-6-6.5-12C25.5 24.5 27.5 19.5 32 14z" fill="#f3d98b" fill-opacity=".25"/>
+    <path d="M14 26c6.5.5 11.5 2.5 15 6 4 4 5 8.5 4 12.5-4.5.5-9-1-12.5-4.5C17 36.5 15 31.5 14 26z"/>
+    <path d="M50 26c-6.5.5-11.5 2.5-15 6-4 4-5 8.5-4 12.5 4.5.5 9-1 12.5-4.5C47 36.5 49 31.5 50 26z"/>
+    <path d="M12 44c6 5 12.5 7.5 20 7.5S46 49 52 44c-2 6-9.5 10-20 10S14 50 12 44z" fill="#f3d98b" fill-opacity=".18"/>
+  </g>
+</svg>
