@@ -7,7 +7,7 @@ không hiện ở mặt khách trên trang chủ và trong kết quả hỏi vi�
 việc của họ, bằng lời thường ngày. Bài viết giữ nội dung theo từ khoá vì đó là
 bài khách tự tìm đọc.
 
-Trang live: https://vienridehcm-art.github.io/dong-hanh-tam-linh/
+Trang live: https://lll.vn/
 
 ## 1. Sơ đồ trang
 
