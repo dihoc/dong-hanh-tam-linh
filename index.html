@@ -274,7 +274,7 @@ header.site .brand img{flex:0 0 auto}
  section,h2[id],h3[id]{scroll-margin-top:118px}
 }
 .elStage{background:#101a3a}
-.elPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;animation:elPhotoBreath 5.2s ease-in-out infinite;transform-origin:50% 62%}
+.elPhoto{transform:rotateY(var(--tiltX,0deg)) rotateX(var(--tiltY,0deg));position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;animation:elPhotoBreath 5.2s ease-in-out infinite;transform-origin:50% 62%}
 @keyframes elPhotoBreath{0%,100%{transform:scale(1.015)}50%{transform:scale(1.035) translateY(-3px)}}
 .elStage[data-expr="listen"] .elPhoto{transform:rotate(-.5deg) scale(1.03)}
 .elStage[data-expr="think"] .elPhoto{transform:rotate(.5deg) translateY(2px) scale(1.03)}
@@ -299,6 +299,11 @@ header.site .brand img{flex:0 0 auto}
 .elStage.open .elDoorL2{transform:translateX(-108%)}
 .elStage.open .elDoorR2{transform:translateX(108%)}
 .elSmokeSvg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+.elStage.speaking .elPhoto{animation:elSpeakNod 1.15s ease-in-out infinite}
+@keyframes elSpeakNod{0%,100%{transform:scale(1.032) translateY(0) rotate(0)}35%{transform:scale(1.038) translateY(3px) rotate(.35deg)}70%{transform:scale(1.034) translateY(-2px) rotate(-.3deg)}}
+.elStage{perspective:900px}
+.elPhoto{will-change:transform}
 @media(prefers-reduced-motion:reduce){.elPhoto,.elLid,.elAura{animation:none!important}}
 .shareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
 .shareCard{background:#fffdf6;border:1px solid #e7dcc0;border-radius:16px;padding:16px}
@@ -1355,6 +1360,13 @@ function elMic(){
 /* Video chia sẻ dọc: ghi hình canvas, dự phòng ảnh thẻ */
 
 /* Ảnh ông lão 3D: nạp từ tệp chữ mã hoá (đẩy GitHub dạng chữ), dùng cho cảnh + thẻ/video */
+
+(function(){var st=document.getElementById('elStage');if(!st)return;
+ st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  st.style.setProperty('--tiltX',(x*2.2)+'deg');st.style.setProperty('--tiltY',(-y*1.6)+'deg')});
+ st.addEventListener('pointerleave',function(){st.style.setProperty('--tiltX','0deg');st.style.setProperty('--tiltY','0deg')});
+})();
 window.__elderImg=null;window.__elderImgReady=false;
 (function(){fetch('assets/ong-lao-3d.txt').then(r=>r.text()).then(t=>{
  const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);
