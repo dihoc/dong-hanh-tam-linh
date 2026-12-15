@@ -31,7 +31,7 @@ details>*{display:block}
 <label for="em" style="display:block;margin-top:16px;font-weight:700;color:#101a3a">你的電子郵件</label><input id="em" type="email" placeholder="email@example.com" autocomplete="email">
 <button onclick="save()">留下電子郵件</button><p id="msg" aria-live="polite"></p>
 <a class="btn" href="../?lang=en">現在使用英文版</a>
-<p><a href="../">Tiếng Việt</a></p></main>
+<p><a href="../">Tiếng Việt</a></p><p style="color:#454c63;font-size:16px">這裡的內容是在人工智慧協助下準備的，僅供參考與自我沉澱。若你正經歷非常困難的時刻，請撥打你所在地的緊急電話，並請身邊親近的人陪著你。在越南，緊急電話是 115。</p></main>
 <script>function save(){var v=document.getElementById('em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById('msg').textContent='Email?';return}
 try{var a=JSON.parse(localStorage.getItem('dhtl_waitlist')||'[]');a.push({lang:'zh-tw',email:v,at:new Date().toISOString()});localStorage.setItem('dhtl_waitlist',JSON.stringify(a));localStorage.setItem('dhtl_lang','zh-tw')}catch(e){}
 document.getElementById('msg').textContent='謝謝！你的電子郵件已記錄在這台裝置上。';}</script></body></html>

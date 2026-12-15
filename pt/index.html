@@ -31,7 +31,7 @@ details>*{display:block}
 <label for="em" style="display:block;margin-top:16px;font-weight:700;color:#101a3a">Seu e-mail</label><input id="em" type="email" placeholder="email@example.com" autocomplete="email">
 <button onclick="save()">Deixar meu e-mail</button><p id="msg" aria-live="polite"></p>
 <a class="btn" href="../?lang=en">Usar inglês agora</a>
-<p><a href="../">Tiếng Việt</a></p></main>
+<p><a href="../">Tiếng Việt</a></p><p style="color:#454c63;font-size:16px">Este conteúdo é preparado com a ajuda de inteligência artificial, apenas para referência e reflexão. Se você passar por um momento muito difícil, ligue para o número de emergência do seu país e peça a alguém próximo para ficar com você. No Vietnã, o número de emergência é 115.</p></main>
 <script>function save(){var v=document.getElementById('em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById('msg').textContent='Email?';return}
 try{var a=JSON.parse(localStorage.getItem('dhtl_waitlist')||'[]');a.push({lang:'pt',email:v,at:new Date().toISOString()});localStorage.setItem('dhtl_waitlist',JSON.stringify(a));localStorage.setItem('dhtl_lang','pt')}catch(e){}
 document.getElementById('msg').textContent='Obrigado! Seu e-mail ficou guardado neste aparelho.';}</script></body></html>

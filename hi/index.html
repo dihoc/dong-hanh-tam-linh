@@ -31,7 +31,7 @@ details>*{display:block}
 <label for="em" style="display:block;margin-top:16px;font-weight:700;color:#101a3a">आपका ईमेल</label><input id="em" type="email" placeholder="email@example.com" autocomplete="email">
 <button onclick="save()">ईमेल छोड़ें</button><p id="msg" aria-live="polite"></p>
 <a class="btn" href="../?lang=en">अभी English उपयोग करें</a>
-<p><a href="../">Tiếng Việt</a></p></main>
+<p><a href="../">Tiếng Việt</a></p><p style="color:#454c63;font-size:16px">यह सामग्री कृत्रिम बुद्धिमत्ता की सहायता से तैयार की गई है, केवल संदर्भ और आत्म-चिंतन के लिए। यदि आप कभी बहुत कठिन समय में हों, तो कृपया अपने स्थानीय आपातकालीन नंबर पर कॉल करें और किसी अपने को पास बुलाएँ। वियतनाम में आपातकालीन नंबर 115 है।</p></main>
 <script>function save(){var v=document.getElementById('em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById('msg').textContent='Email?';return}
 try{var a=JSON.parse(localStorage.getItem('dhtl_waitlist')||'[]');a.push({lang:'hi',email:v,at:new Date().toISOString()});localStorage.setItem('dhtl_waitlist',JSON.stringify(a));localStorage.setItem('dhtl_lang','hi')}catch(e){}
 document.getElementById('msg').textContent='धन्यवाद! आपका ईमेल इस डिवाइस पर नोट कर लिया गया है।';}</script></body></html>

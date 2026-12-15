@@ -668,19 +668,21 @@ function renderLib(f=""){const g=document.getElementById('libGrid');if(!g)return
   ||'<p>Không tìm thấy quẻ nào với từ khoá đó.</p>'}
 // Nhat ky tren may nguoi dung
 function journalPrompt(b){const t=document.getElementById('jText');t.value=b.textContent.trim()+' ';t.focus()}
+function loadJournal(){try{const a=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveJournalArr(a){try{localStorage.setItem('dhtl_journal',JSON.stringify(a.slice(0,100)))}catch(e){}}
 function saveJournal(){const t=document.getElementById('jText').value.trim();
  const m=document.getElementById('jMood').value;
  if(!t){alert('Bạn viết vài dòng trước đã nhé, ngắn thôi cũng được.');return}
- const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
+ const arr=loadJournal();
  arr.unshift({d:new Date().toLocaleString('vi-VN'),m,t});
- localStorage.setItem('dhtl_journal',JSON.stringify(arr.slice(0,100)));
+ saveJournalArr(arr);
  document.getElementById('jText').value='';renderJournal()}
 function renderJournal(){const el=document.getElementById('jList');if(!el)return;
- const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
- el.innerHTML=arr.length?arr.map((x,i)=>`<div class="jitem"><small>${esc(x.d)} · Tâm trạng: ${esc(x.m)}</small><p>${esc(x.t)}</p><button class="mini" onclick="delJournal(${i})">Xoá dòng này</button></div>`).join("")
+ const arr=loadJournal();
+ el.innerHTML=arr.length?arr.map((x,i)=>`<div class="jitem"><small>${esc(x.d||x.date)} · Tâm trạng: ${esc(x.m||x.mood)}</small><p>${esc(x.t||x.text)}</p><button class="mini" onclick="delJournal(${i})">Xoá dòng này</button></div>`).join("")
  :'<p>Góc nhỏ của bạn còn trống. Hôm nay bạn viết dòng đầu tiên nhé, vài chữ thôi cũng quý.</p>'}
-function delJournal(i){const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
- arr.splice(i,1);localStorage.setItem('dhtl_journal',JSON.stringify(arr));renderJournal()}
+function delJournal(i){const arr=loadJournal();
+ arr.splice(i,1);saveJournalArr(arr);renderJournal()}
 
 
 // ===== Bang quai kien (du lieu noi bo de luan, khach chi doc loi giai) =====
@@ -787,10 +789,10 @@ function nowLunarData(){const now=new Date();
 
 // Hoc tu moi que: luu lich su + phan hoi + ket qua sau 7 ngay, tren may khach
 let lastReading=null;
-function loadReadings(){try{return JSON.parse(localStorage.getItem('dhtl_readings')||'[]')}catch(e){return[]}}
-function saveReadings(a){localStorage.setItem('dhtl_readings',JSON.stringify(a.slice(0,200)))}
+function loadReadings(){try{const a=JSON.parse(localStorage.getItem('dhtl_readings')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveReadings(a){try{localStorage.setItem('dhtl_readings',JSON.stringify(a.slice(0,200)))}catch(e){}}
 let thread=null;
-function esc(t){return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function appendTurn(question,answer){
  const th=document.getElementById('thread');
  const ph=document.getElementById('result');if(ph)ph.remove();
@@ -880,10 +882,10 @@ function renderLearning(){const el=document.getElementById('learnStats');if(!el)
      <button onclick="setOutcome(${i},'Đúng như lời gợi ý')">Đúng như lời gợi ý</button>
      <button onclick="setOutcome(${i},'Khác hẳn lời gợi ý')">Khác hẳn lời gợi ý</button></div>`;
   return `<div class="jitem"><small>${new Date(x.d).toLocaleString('vi-VN')}</small>
-   <p><b>${x.q.replace(/</g,'&lt;')}</b></p>${x.turns&&x.turns.length>1?`<p class="note">Mạch trò chuyện ${x.turns.length} câu hỏi liên tục. Ý chính gần nhất: ${esc(x.turns[x.turns.length-1].summary||'')}</p>`:''}
+   <p><b>${esc(x.q)}</b></p>${x.turns&&x.turns.length>1?`<p class="note">Mạch trò chuyện ${x.turns.length} câu hỏi liên tục. Ý chính gần nhất: ${esc(x.turns[x.turns.length-1].summary||'')}</p>`:''}
    ${x.feedback?`<p>Bạn từng chia sẻ: ${esc(x.feedback)}</p>`:''}${ask}</div>`}).join('')}
 function exportLearning(){const data={exported:new Date().toISOString(),
- readings:loadReadings(),journal:JSON.parse(localStorage.getItem('dhtl_journal')||'[]')};
+ readings:loadReadings(),journal:loadJournal()};
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  a.download='dong-hanh-tam-linh-du-lieu-hoc.json';a.click()}
@@ -963,15 +965,15 @@ function editDailyProfile(){const p=loadDailyProfile();if(!p)return;
  document.getElementById('dName').value=p.name||'';document.getElementById('dDob').value=p.dob||'';
  document.getElementById('dHour').value=p.hourChi||'';document.getElementById('dCity').value=p.city||'';
  document.getElementById('dailyForm').hidden=false;document.getElementById('dailyResult').hidden=true;}
-function deleteDailyProfile(){localStorage.removeItem('dhtl_daily_profile');localStorage.removeItem('dhtl_daily_done');
+function deleteDailyProfile(){try{localStorage.removeItem('dhtl_daily_profile');localStorage.removeItem('dhtl_daily_done')}catch(e){}
  document.getElementById('dailyForm').hidden=false;document.getElementById('dailyResult').hidden=true;}
 function markDailyDone(box){const p=loadDailyProfile();if(!p)return;const sug=dailySuggestion(p,new Date());
  let done={};try{done=JSON.parse(localStorage.getItem('dhtl_daily_done')||'{}')}catch(e){}
- done[dailyKeyDate()]=box.checked;localStorage.setItem('dhtl_daily_done',JSON.stringify(done));
- if(box.checked){const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
-  arr.unshift({date:new Date().toLocaleDateString('vi-VN'),mood:'Bình yên',
-   text:`Hôm nay điểm may mắn của mình là ${sug.score}%. Việc nhỏ mình đã làm: ${sug.small}`});
-  localStorage.setItem('dhtl_journal',JSON.stringify(arr.slice(0,100)));renderJournal();}}
+ done[dailyKeyDate()]=box.checked;try{localStorage.setItem('dhtl_daily_done',JSON.stringify(done))}catch(e){}
+ if(box.checked){const arr=loadJournal();
+  arr.unshift({d:new Date().toLocaleString('vi-VN'),m:'Bình yên',
+   t:`Hôm nay điểm may mắn của mình là ${sug.score}%. Việc nhỏ mình đã làm: ${sug.small}`});
+  saveJournalArr(arr);renderJournal();}}
 function askAboutToday(){const p=loadDailyProfile();
  if(p){if(p.name)document.getElementById('cname').value=p.name;document.getElementById('cdob').value=p.dob||''}
  document.getElementById('q').value='Hôm nay mình nên chú ý điều gì nhất?';
@@ -1021,7 +1023,7 @@ function renderDaily(){const p=loadDailyProfile();const box=document.getElementB
  let done={};try{done=JSON.parse(localStorage.getItem('dhtl_daily_done')||'{}')}catch(e){}
  const today=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'});
  box.innerHTML=`<div class="dailyCard">
- <p style="margin:0">Chào buổi sáng, <b>${esc(sug.name)}</b> thân mến. Hôm nay là ${today}.</p>
+ <p style="margin:0">Chào buổi sáng thân mến. Hôm nay là ${today}.</p>
  <p style="font-size:19px">${sug.wish}</p>
  <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
   <div class="dailyScore">${sug.score}%</div>
@@ -1262,7 +1264,7 @@ function elStart(returning){
   elSay('Chào con thân mến, ông vẫn nhớ con đây. Hôm nay trong lòng con đang hướng về điều gì?','greet',true,'chao-quay-lai');
   elChips(['Hôm nay của con sẽ như thế nào?','Chiều nay con ký hợp đồng được không?','Việc làm ăn của con sắp tới ra sao?']);
  }else{EL.stage='name';
-  elSay('Chào con, mời con ngồi xuống đây với ông. Ông là ông lão đồng hành AI của Đồng Hành Tâm Linh. Con tên gì để ông gọi cho thân?','greet',true,'chao-moi');
+  elSay('Chào con, mời con ngồi xuống đây với ông. Ông là ông lão đồng hành AI của Đồng Hành Tâm Linh. Con tên gì để ông nhớ con nhé?','greet',true,'chao-moi');
   elChips(['Con tên Nam','Con không muốn nói tên']);}
 }
 function elRitual(){
@@ -1326,7 +1328,7 @@ function elHandle(raw){
   if(/không muốn|không nói|bỏ qua/.test(text.toLowerCase())){EL.name=''}
   else{const m=text.match(/(?:tên|la|là)\s+([A-Za-zÀ-ỹ]+)/i);EL.name=m?m[1]:text.split(/\s+/).pop()}
   EL.stage='dob';elExpr('listen');
-  elSay((EL.name?'Chào con thân mến. ':'Không sao đâu con. ')+'Con sinh ngày nào để ông nhớ mà chào con mỗi sáng? Không nhớ hoặc không muốn nói cũng không sao.','listen');
+  elSay((EL.name?'Chào con thân mến. ':'Không sao đâu con. ')+'Con sinh ngày nào để ông nhớ con mỗi sáng? Không nhớ hoặc không muốn nói cũng không sao.','listen');
   elChips(['01/01/1990','Con không nhớ rõ']);return}
  if(EL.stage==='dob'){
   EL.dob=elParseDob(text);EL.stage='concern';elExpr('listen');

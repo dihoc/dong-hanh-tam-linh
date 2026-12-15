@@ -31,7 +31,7 @@ details>*{display:block}
 <label for="em" style="display:block;margin-top:16px;font-weight:700;color:#101a3a">Email mo</label><input id="em" type="email" placeholder="email@example.com" autocomplete="email">
 <button onclick="save()">Iwan ang email</button><p id="msg" aria-live="polite"></p>
 <a class="btn" href="../?lang=en">Gamitin ang English ngayon</a>
-<p><a href="../">Tiếng Việt</a></p></main>
+<p><a href="../">Tiếng Việt</a></p><p style="color:#454c63;font-size:16px">Ang nilalamang ito ay inihanda sa tulong ng artificial intelligence, para lamang sa gabay at pagninilay. Kung dumaan ka sa napakahirap na sandali, tumawag sa emergency number sa lugar mo at humingi ng kasama sa malapit sa iyo. Sa Vietnam, ang emergency number ay 115.</p></main>
 <script>function save(){var v=document.getElementById('em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById('msg').textContent='Email?';return}
 try{var a=JSON.parse(localStorage.getItem('dhtl_waitlist')||'[]');a.push({lang:'fil',email:v,at:new Date().toISOString()});localStorage.setItem('dhtl_waitlist',JSON.stringify(a));localStorage.setItem('dhtl_lang','fil')}catch(e){}
 document.getElementById('msg').textContent='Salamat! Naitala na namin ang email mo sa device na ito.';}</script></body></html>

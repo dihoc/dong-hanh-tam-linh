@@ -31,7 +31,7 @@ details>*{display:block}
 <label for="em" style="display:block;margin-top:16px;font-weight:700;color:#101a3a">Votre e-mail</label><input id="em" type="email" placeholder="email@example.com" autocomplete="email">
 <button onclick="save()">Laisser mon e-mail</button><p id="msg" aria-live="polite"></p>
 <a class="btn" href="../?lang=en">Utiliser l’anglais maintenant</a>
-<p><a href="../">Tiếng Việt</a></p></main>
+<p><a href="../">Tiếng Việt</a></p><p style="color:#454c63;font-size:16px">Ce contenu est préparé avec l’aide de l’intelligence artificielle, uniquement pour vous aider à réfléchir. Si vous traversez un moment très difficile, appelez le numéro d’urgence de votre pays et demandez à un proche de rester près de vous. Au Vietnam, le numéro d’urgence est le 115.</p></main>
 <script>function save(){var v=document.getElementById('em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById('msg').textContent='Email?';return}
 try{var a=JSON.parse(localStorage.getItem('dhtl_waitlist')||'[]');a.push({lang:'fr',email:v,at:new Date().toISOString()});localStorage.setItem('dhtl_waitlist',JSON.stringify(a));localStorage.setItem('dhtl_lang','fr')}catch(e){}
 document.getElementById('msg').textContent='Merci ! Votre e-mail est noté sur cet appareil.';}</script></body></html>
