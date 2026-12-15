@@ -60,10 +60,11 @@ details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin
 summary{font-weight:700;color:var(--navy);cursor:pointer;font-size:17px}
 footer{background:var(--navy);color:#cfd6ee;text-align:center;padding:36px 20px;font-size:15px}
 footer a{color:var(--gold2)}
-@media(max-width:560px){section{padding:24px 18px}nav{gap:12px}nav a{font-size:14px}}
+@media(max-width:640px){section{padding:24px 18px}nav a:not(.brand):not(.cta){display:none}}
+section{scroll-margin-top:76px}
 </style></head><body>
 <nav><a class="brand" href="#">Đồng Hành Tâm Linh</a>
-<a href="#cach">Cách hoạt động</a><a href="#hoi">Hỏi việc</a><a href="#thu-vien">Thư viện quẻ</a><a href="#nhat-ky">Nhật ký</a><a href="#gia">Giá</a><a href="#hoi-dap">Hỏi đáp</a>
+<a href="#cach">Cách hoạt động</a><a href="#hoi">Hỏi việc</a><a href="#hoc">Trang học</a><a href="#thu-vien">Thư viện quẻ</a><a href="#nhat-ky">Nhật ký</a><a href="#gia">Giá</a><a href="#hoi-dap">Hỏi đáp</a>
 <a class="cta" href="#hoi">Hỏi ngay</a></nav>
 <header><span class="badge">Không hù doạ · Không phán chắc · Chỉ đồng hành</span>
 <h1>Bạn đang phân vân một việc?</h1>
@@ -103,9 +104,23 @@ footer a{color:var(--gold2)}
 <button class="main" onclick="cast()">Xem kết quả của tôi</button>
 <div id="ban" class="ban"></div>
 <div id="result">Kết quả sẽ hiện ở đây, viết bằng lời dễ hiểu. Chưa biết bắt đầu thế nào? Hãy viết một câu hỏi ở Bước 1, nghĩ hai số bất kỳ ghi vào hai ô, rồi bấm "Xem kết quả của tôi".</div>
+<div id="feedbackBox" hidden>
+<label>Kết quả này có đúng với hoàn cảnh của bạn không? Câu trả lời của bạn giúp trang học và luận sát hơn lần sau.</label>
+<div class="tabs">
+<button onclick="giveFeedback('Đúng nhiều')">Đúng nhiều</button>
+<button onclick="giveFeedback('Đúng một phần')">Đúng một phần</button>
+<button onclick="giveFeedback('Không đúng')">Không đúng</button>
+<button onclick="giveFeedback('Chưa biết, chờ xem')">Chưa biết, chờ xem</button>
+</div><p class="note" id="feedbackThanks"></p></div>
 <p class="note">Người trả lời bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật. Kết quả chỉ là gợi ý để bạn suy nghĩ thêm, không phải lời phán chắc chắn, và không thay thế bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu bạn đang rất khủng hoảng, hãy gọi cấp cứu 115 hoặc liên hệ người thân ngay.</p>
 </section>
 
+<section id="hoc"><h2>Trang học từ chính bạn</h2>
+<p class="sub">Mỗi lần bạn phản hồi kết quả và ghi lại việc diễn ra thế nào sau 7 ngày, trang ghi nhớ ngay trên máy của bạn: lần sau gặp lại quẻ cũ, trang sẽ nhắc bạn lần trước việc đã ra sao. Dữ liệu không tự gửi đi đâu; bạn có thể tải về gửi cho hội đồng để cải tiến bản luận giải cho mọi người.</p>
+<div id="learnStats"><p>Chưa có quẻ nào được ghi lại. Hãy hỏi việc đầu tiên ở mục trên.</p></div>
+<div id="historyList"></div>
+<button class="main" onclick="exportLearning()">Tải dữ liệu học của tôi (gửi hội đồng cải tiến)</button>
+</section>
 <section id="thu-vien"><h2>Thư viện 64 quẻ</h2>
 <p class="sub">Tra nhanh ý nghĩa từng quẻ bằng lời dễ hiểu. Gõ tên quẻ để tìm.</p>
 <input id="libSearch" placeholder="Ví dụ: Giải, Thái, Khiêm..." oninput="renderLib(this.value)">
@@ -188,7 +203,7 @@ function cast(){
  `• Xu hướng cuối cùng: ${HEX[biU+","+biL]} — ${MEAN[HEX[biU+","+biL]]||""}\n\n`+
  `Bạn trong việc này thuộc hành ${taE}. Việc bạn hỏi thuộc hành ${TRI[su][1]} — ${lucPlain[luc(TRI[su][1],taE)]}.\n\n`+
  `Diễn biến theo thời gian (từ gần đến xa, đến khi quay lại điểm đầu):${don}\n\n`+
- `Bạn nên làm gì tiếp: chọn một hành động nhỏ, làm được trong 24 giờ tới, rồi sau 7 ngày nhìn lại xem việc đã chuyển biến ra sao. Quẻ chỉ gợi ý để bạn suy nghĩ, quyết định vẫn là của bạn.`;
+ `Bạn nên làm gì tiếp: chọn một hành động nhỏ, làm được trong 24 giờ tới, rồi sau 7 ngày nhìn lại xem việc đã chuyển biến ra sao. Quẻ chỉ gợi ý để bạn suy nghĩ, quyết định vẫn là của bạn.`+recordReading(q.value.trim(),HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE));
 }
 
 // Thu vien 64 que
@@ -211,7 +226,55 @@ function renderJournal(){const el=document.getElementById('jList');if(!el)return
  :'<p>Chưa có dòng nhật ký nào. Viết dòng đầu tiên hôm nay nhé.</p>'}
 function delJournal(i){const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
  arr.splice(i,1);localStorage.setItem('dhtl_journal',JSON.stringify(arr));renderJournal()}
-document.addEventListener('DOMContentLoaded',()=>{renderLib();renderJournal();
+
+// Hoc tu moi que: luu lich su + phan hoi + ket qua sau 7 ngay, tren may khach
+let lastReading=null;
+function loadReadings(){try{return JSON.parse(localStorage.getItem('dhtl_readings')||'[]')}catch(e){return[]}}
+function saveReadings(a){localStorage.setItem('dhtl_readings',JSON.stringify(a.slice(0,200)))}
+function recordReading(q,chanh,ho,bien,rel){
+ const arr=loadReadings();
+ const past=arr.filter(x=>x.chanh===chanh&&x.outcome);
+ lastReading={d:new Date().toISOString(),q:q||'(không ghi câu hỏi)',chanh,ho,bien,rel,feedback:'',outcome:''};
+ arr.unshift(lastReading);saveReadings(arr);
+ const fb=document.getElementById('feedbackBox');if(fb){fb.hidden=false;
+  document.getElementById('feedbackThanks').textContent='';}
+ renderLearning();
+ return past.length?`\n\nTrang nhớ lần trước của bạn: bạn từng gặp quẻ ${chanh} và ghi lại kết quả "${past[0].outcome}". Hãy so với lần này nhé.`:'';
+}
+function giveFeedback(v){if(!lastReading)return;
+ const arr=loadReadings();if(arr[0])arr[0].feedback=v;saveReadings(arr);
+ document.getElementById('feedbackThanks').textContent=
+  'Cảm ơn bạn. Trang đã ghi nhớ: "'+v+'". Sau 7 ngày, quay lại mục "Trang học từ chính bạn" ghi việc diễn ra thế nào nhé.';
+ renderLearning()}
+function setOutcome(i,v){const arr=loadReadings();if(arr[i])arr[i].outcome=v;saveReadings(arr);renderLearning()}
+function renderLearning(){const el=document.getElementById('learnStats');if(!el)return;
+ const arr=loadReadings();
+ if(!arr.length){el.innerHTML='<p>Chưa có quẻ nào được ghi lại. Hãy hỏi việc đầu tiên ở mục trên.</p>';
+  document.getElementById('historyList').innerHTML='';return}
+ const fb=arr.filter(x=>x.feedback),oc=arr.filter(x=>x.outcome);
+ const dung=fb.filter(x=>x.feedback==='Đúng nhiều'||x.feedback==='Đúng một phần').length;
+ el.innerHTML=`<div class="grid">
+  <div class="card"><h3>${arr.length}</h3><p>quẻ đã hỏi và được ghi nhớ</p></div>
+  <div class="card"><h3>${fb.length?Math.round(dung/fb.length*100)+'%':'—'}</h3><p>kết quả bạn thấy đúng (${dung}/${fb.length} lần phản hồi)</p></div>
+  <div class="card"><h3>${oc.length}</h3><p>việc đã ghi lại kết quả thực tế sau đó</p></div></div>`;
+ document.getElementById('historyList').innerHTML=arr.slice(0,10).map((x,i)=>{
+  const days=Math.floor((Date.now()-new Date(x.d))/86400000);
+  const ask=x.outcome?`<p>Kết quả thực tế bạn ghi: <b>${x.outcome}</b></p>`
+   :`<p>${days>=7?'Đã đủ 7 ngày. ':''}Việc diễn ra thế nào?</p><div class="tabs">
+     <button onclick="setOutcome(${i},'Tốt hơn mong đợi')">Tốt hơn mong đợi</button>
+     <button onclick="setOutcome(${i},'Đúng như gợi ý')">Đúng như gợi ý</button>
+     <button onclick="setOutcome(${i},'Khác hẳn gợi ý')">Khác hẳn gợi ý</button></div>`;
+  return `<div class="jitem"><small>${new Date(x.d).toLocaleString('vi-VN')}</small>
+   <p><b>${x.q.replace(/</g,'&lt;')}</b></p>
+   <p>Quẻ chính: ${x.chanh} · Bên trong: ${x.ho} · Xu hướng cuối: ${x.bien}</p>
+   ${x.feedback?`<p>Bạn phản hồi: ${x.feedback}</p>`:''}${ask}</div>`}).join('')}
+function exportLearning(){const data={exported:new Date().toISOString(),
+ readings:loadReadings(),journal:JSON.parse(localStorage.getItem('dhtl_journal')||'[]')};
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='dong-hanh-tam-linh-du-lieu-hoc.json';a.click()}
+
+document.addEventListener('DOMContentLoaded',()=>{renderLib();renderJournal();renderLearning();
  const today=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const el=document.getElementById('todayLine');if(el)el.textContent='Hôm nay là '+today+'.';});
 </script></body></html>
