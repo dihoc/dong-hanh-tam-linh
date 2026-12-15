@@ -115,6 +115,13 @@ section,h2[id],h3[id]{scroll-margin-top:84px}
 .skip-link:focus{top:0}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b8912f;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.chipsStart{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.chipsStart button{background:#eee3c8;color:var(--ink);border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;min-height:46px;text-align:left}
+.reassure{text-align:center;color:#5a6076;font-size:15px;margin-top:10px}
+body.bigfont{font-size:20px}body.bigfont .bubbleA,body.bigfont .bubbleQ{font-size:20px}
+body.bigfont input,body.bigfont textarea,body.bigfont select{font-size:19px}
+#fontBtn{background:none;border:1px solid #f3d98b;color:#f3d98b;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:44px;margin-right:8px}
 </style><link rel="icon" type="image/svg+xml" href="logo.svg"><style>
 #thread{margin-top:16px;display:flex;flex-direction:column;gap:14px}
 .bubbleQ{align-self:flex-end;max-width:88%;background:var(--navy);color:#fff;border-radius:18px 18px 4px 18px;padding:14px 18px;font-size:17px;white-space:pre-wrap}
@@ -125,7 +132,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 #followBox .chips button{background:#eee3c8;color:var(--ink);border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;min-height:46px;text-align:left}
 button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding:13px 20px;font-size:16px;cursor:pointer;min-height:50px;width:100%;margin-top:10px;color:var(--ink)}
 </style></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
-<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
+<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
 <p>Bạn cứ kể ra ở đây. Mình cùng bạn nhìn lại việc đang diễn ra, điều còn ẩn bên trong và hướng đi sắp tới. Tất cả bằng lời thường ngày, nhẹ nhàng thôi, để lòng bạn sáng hơn một chút.</p>
@@ -135,11 +142,17 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 <main id="noi-dung" tabindex="-1">
 <section id="hoi"><h2>Mình lắng nghe bạn</h2>
 <p class="sub">Bạn không cần chuẩn bị gì đâu. Cứ kể điều đang ở trong lòng, mình sẽ gửi lại một góc nhìn dịu dàng để bạn tham khảo.</p>
-<label>Mình gọi bạn là gì cho thân mật?</label>
+<label>Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#5a6076">(không bắt buộc)</span></label>
 <input id="cname" placeholder="Ví dụ: Nam">
-<label>Ngày sinh của bạn, nếu bạn muốn chia sẻ</label>
+<label>Ngày sinh của bạn <span style="font-weight:400;color:#5a6076">(không bắt buộc, chỉ khi bạn muốn chia sẻ)</span></label>
 <input id="cdob" placeholder="Ví dụ: 26/02/1987">
 <label>Điều bạn đang băn khoăn</label>
+<div class="chipsStart" aria-label="Điều nhiều người hay băn khoăn">
+<button type="button" onclick="chipStart(this)">Hôm nay của mình sẽ như thế nào?</button>
+<button type="button" onclick="chipStart(this)">Mình có nên nhận công việc mới này không?</button>
+<button type="button" onclick="chipStart(this)">Số điện thoại của mình có hợp với mình không?</button>
+<button type="button" onclick="chipStart(this)">Chuyện tình cảm của mình sắp tới ra sao?</button>
+</div>
 <textarea id="q" rows="2" placeholder="Ví dụ: Số điện thoại 0988819951 có hợp với mình không?"></textarea>
 <label>Bạn muốn mình dựa vào điều gì để gợi ý?</label>
 <div class="tabs"><button id="tabNone" class="on" onclick="mode('none')">Chỉ cần điều mình vừa kể</button><button id="tabPT" onclick="mode('pt')">Mình tự nghĩ hai con số</button><button id="tabLong" onclick="mode('long')">Dùng số điện thoại hay biển số của mình</button></div>
@@ -152,6 +165,7 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 <p>Bạn ghi lại dãy số quen thuộc của mình, phần còn lại cứ để mình lo.</p>
 <label>Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0988819951"></div>
 <button class="main" onclick="cast()">Nghe lời gợi ý cho mình</button>
+<p class="reassure">Miễn phí, không cần đăng ký, không thu tiền về sau. Điều bạn kể chỉ ở trên máy của bạn.</p>
 <div id="thread"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 26/02/1987, đang băn khoăn số điện thoại 0988819951 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div></div>
 <div id="feedbackBox" hidden>
 <label>Lời gợi ý này có chạm tới điều bạn đang trải qua không?</label>
@@ -172,6 +186,8 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 </div>
 <textarea id="fq" rows="2" placeholder="Ví dụ: 1 giờ chiều nay tôi ký hợp đồng được không?"></textarea>
 <button class="main" onclick="askFollow()">Hỏi tiếp với mình</button>
+<button class="ghost" onclick="copyThread()">Giữ lại lời gợi ý này (sao chép để lưu hoặc gửi người thân)</button>
+<p class="note" id="copyThanks" style="text-align:center"></p>
 <button class="ghost" onclick="newThread()">Bắt đầu một điều mới</button>
 </div>
 <p class="note">Mình nói thật với bạn nhé: người đang trò chuyện cùng bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật. Lời gợi ý chỉ để bạn có thêm một góc nhìn, quyết định vẫn luôn là của bạn, và không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lúc này lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm một người thân bên cạnh ngay nhé.</p>
@@ -503,6 +519,13 @@ function appendTurn(question,answer){
  const y=bq.getBoundingClientRect().top+window.scrollY-((hdr?hdr.offsetHeight:0)+16);
  window.scrollTo({top:y,behavior:'smooth'});
 }
+function chipStart(btn){const q=document.getElementById('q');q.value=btn.textContent.trim();q.focus();q.scrollIntoView({behavior:'smooth',block:'center'})}
+function toggleFont(){const on=document.body.classList.toggle('bigfont');try{localStorage.setItem('dhtl_bigfont',on?'1':'')}catch(e){}
+ document.getElementById('fontBtn').textContent=on?'Chữ vừa lại':'Chữ to hơn'}
+function copyThread(){const th=document.getElementById('thread');const txt=th?th.innerText:'';
+ const done=()=>{document.getElementById('copyThanks').textContent='Mình đã sao chép rồi. Bạn dán vào nơi bạn muốn giữ nhé.'};
+ if(navigator.share){navigator.share({title:'Đồng Hành Tâm Linh',text:txt}).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done).catch(done)}else done()}
 function chipFollow(btn){document.getElementById('fq').value=btn.textContent.trim();askFollow()}
 function askFollow(){
  const fq=document.getElementById('fq');const question=fq.value.trim();
@@ -580,7 +603,7 @@ function exportLearning(){const data={exported:new Date().toISOString(),
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  a.download='dong-hanh-tam-linh-du-lieu-hoc.json';a.click()}
 
-document.addEventListener('DOMContentLoaded',()=>{renderJournal();renderLearning();
+document.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem('dhtl_bigfont')){document.body.classList.add('bigfont');document.getElementById('fontBtn').textContent='Chữ vừa lại'}}catch(e){}renderJournal();renderLearning();
  const today=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const el=document.getElementById('todayLine');if(el)el.textContent='Hôm nay là '+today+'.';});
 </script><script>
