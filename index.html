@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a3a">
+<link rel="canonical" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/">
 <link rel="alternate" hreflang="vi" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/">
 <link rel="alternate" hreflang="en" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/en/">
 <link rel="alternate" hreflang="th" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/th/">
@@ -244,8 +245,15 @@ footer.site .brand{justify-content:center}
 input,textarea,select{border-radius:12px}
 @media(max-width:640px){main{padding:20px 14px 56px}section{margin:18px 0}.modeCard{padding:18px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.shareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.shareCard{background:#fffdf6;border:1px solid #e7dcc0;border-radius:16px;padding:16px}
+.shareCard b{font-size:30px;color:#8a6d1f;display:block}
+.shareCode{font-size:22px;font-weight:800;letter-spacing:1px;background:#101a3a;color:#f3d98b;border-radius:12px;padding:12px;text-align:center;word-break:break-all}
+#sharePreview{width:min(300px,80vw);aspect-ratio:9/16;border-radius:18px;box-shadow:0 8px 28px rgba(16,26,58,.25);display:block;margin:14px auto;background:#101a3a}
+.inviteBanner{background:#101a3a;color:#f3ecd8;border-radius:16px;padding:16px 18px;margin:18px 0}
+.inviteBanner a{color:#f3d98b;font-weight:800}
 </style></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
-<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
+<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#chia-se">Chia sẻ nhận lượt</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
 <p>Bạn cứ kể ra ở đây. Mình cùng bạn nhìn lại việc đang diễn ra, điều còn ẩn bên trong và hướng đi sắp tới. Tất cả bằng lời thường ngày, nhẹ nhàng thôi, để lòng bạn sáng hơn một chút.</p>
@@ -256,6 +264,7 @@ input,textarea,select{border-radius:12px}
 <div class="trust"><span>Miễn phí</span><span>Chỉ cần kể bằng lời của bạn</span><span>Một phút là có lời gợi ý</span><span>Riêng tư, chỉ ở trên máy của bạn</span></div>
 </header>
 <main id="noi-dung" tabindex="-1">
+<div class="inviteBanner" id="inviteBanner" hidden></div>
 <section id="ong-lao"><span class="modeTag">Dạng 1 · Trò chuyện cùng thầy</span><h2>Trò chuyện cùng thầy</h2>
 <p class="sub">Một góc vườn thiền yên tĩnh. Ông lão ở đây lắng nghe điều con đang băn khoăn, trò chuyện trực tiếp bằng lời nói hoặc chữ viết.</p>
 <div class="elStage" id="elStage" data-expr="greet" role="img" aria-label="Ông lão râu trắng áo trắng ngồi tĩnh toạ trong vườn thiền, khói nhang bay nhẹ">
@@ -312,16 +321,16 @@ input,textarea,select{border-radius:12px}
 <div id="elGate" hidden>
 <h3>Trước khi trò chuyện, thầy muốn biết con một chút</h3>
 <p>Con chia sẻ tên và ngày sinh để thầy gọi con cho thân, nhớ mạch điều con kể và chào con mỗi buổi sáng. Thông tin chỉ ở trên máy của con, lần sau thầy không hỏi lại. Con sửa hoặc xoá bất cứ lúc nào ở mục Buổi sáng của bạn.</p>
-<label>Tên của con</label>
+<label for="gName">Tên của con</label>
 <input id="gName" placeholder="Ví dụ: Nam" autocomplete="name">
-<label>Ngày sinh của con</label>
+<label for="gDob">Ngày sinh của con</label>
 <input id="gDob" placeholder="Ví dụ: 26/02/1987">
-<label>Con sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
+<label for="gHour">Con sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
 <select id="gHour"><option value="">Con không nhớ rõ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option><option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option><option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
 <option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option><option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
 <option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
-<label>Nơi con đang sống <span style="font-weight:400;color:#454c63">(để thầy xem thời tiết chào con buổi sáng, không bắt buộc)</span></label>
+<label for="gCity">Nơi con đang sống <span style="font-weight:400;color:#454c63">(để thầy xem thời tiết chào con buổi sáng, không bắt buộc)</span></label>
 <input id="gCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh">
 <button class="main" type="button" onclick="elSaveGate()">Lưu lại, vào trò chuyện cùng thầy</button>
 <p class="reassure">Miễn phí, không cần đăng ký. Muốn xem ngay không chia sẻ thông tin, con chọn <a href="#hoi">Nhắn tin xem nhanh</a> nhé.</p>
@@ -350,8 +359,8 @@ input,textarea,select{border-radius:12px}
 </div>
 <p class="elNote" id="elMicNote">Bấm nút nói để trò chuyện bằng giọng nói. Tiếng của con được trình duyệt chuyển thành chữ, trang không lưu âm thanh. Không nói được thì gõ chữ vẫn đầy đủ như thường.</p>
 <div id="elShare" hidden>
-<p class="elNote">Con tự nguyện đăng video lên TikTok hoặc YouTube rồi gửi đường link vào đây, ông tặng con <b>3 lượt xem miễn phí</b>. Video mặc định không có tên, ngày sinh hay số điện thoại của con.</p>
-<div class="elRow"><input type="text" id="elLink" placeholder="Dán đường link video TikTok hoặc YouTube của con"><button class="elBtn" id="elLinkBtn" type="button">Gửi link, nhận 3 lượt</button></div>
+<p class="elNote">Con tự nguyện chia sẻ lên Facebook nhận <b>1 lượt</b>, đăng video TikTok hoặc YouTube nhận <b>3 lượt xem miễn phí</b>. Gửi đường link vào đây hoặc ở mục <a href="#chia-se" style="color:#8a6d1f;font-weight:800">Chia sẻ nhận lượt</a>. Video mặc định không có tên, ngày sinh hay số điện thoại của con.</p>
+<div class="elRow"><input type="text" id="elLink" placeholder="Dán đường link Facebook, TikTok hoặc YouTube của con"><button class="elBtn" id="elLinkBtn" type="button">Gửi link, nhận lượt tặng</button></div>
 <p class="elNote" id="elCredit"></p>
 </div>
 </div>
@@ -360,11 +369,11 @@ input,textarea,select{border-radius:12px}
 
 <section id="hoi"><span class="modeTag">Dạng 2 · Nhắn tin xem nhanh</span><h2>Nhắn tin xem nhanh</h2>
 <p class="sub">Bạn không cần chuẩn bị gì đâu. Cứ kể điều đang ở trong lòng, mình sẽ gửi lại một góc nhìn dịu dàng để bạn tham khảo.</p>
-<label>Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#5a6076">(không bắt buộc)</span></label>
+<label for="cname">Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#454c63">(không bắt buộc)</span></label>
 <input id="cname" placeholder="Ví dụ: Nam">
-<label>Ngày sinh của bạn <span style="font-weight:400;color:#5a6076">(không bắt buộc, chỉ khi bạn muốn chia sẻ)</span></label>
+<label for="cdob">Ngày sinh của bạn <span style="font-weight:400;color:#454c63">(không bắt buộc, chỉ khi bạn muốn chia sẻ)</span></label>
 <input id="cdob" placeholder="Ví dụ: 26/02/1987">
-<label>Điều bạn đang băn khoăn</label>
+<label for="q">Điều bạn đang băn khoăn</label>
 <div class="chipsStart" aria-label="Điều nhiều người hay băn khoăn">
 <button type="button" onclick="chipStart(this)">Hôm nay của mình sẽ như thế nào?</button>
 <button type="button" onclick="chipStart(this)">Mình có nên nhận công việc mới này không?</button>
@@ -377,11 +386,11 @@ input,textarea,select{border-radius:12px}
 <div id="noneBox"><p>Vậy là đủ rồi bạn ạ. Mình sẽ dựa vào chính khoảnh khắc này, lúc bạn đang kể, để gửi lời gợi ý cho bạn.</p></div>
 <div id="ptBox" hidden>
 <p>Bạn thả lỏng một chút, nghĩ về điều vừa kể. Con số đầu tiên hiện lên trong lòng, bạn ghi vào ô thứ nhất nhé. Con số tiếp theo, ghi vào ô thứ hai.</p>
-<label>Con số đầu tiên hiện lên</label><input id="p" type="number" min="1" placeholder="Ví dụ: 7">
-<label>Con số tiếp theo</label><input id="t" type="number" min="1" placeholder="Ví dụ: 3"></div>
+<label for="p">Con số đầu tiên hiện lên</label><input id="p" type="number" min="1" placeholder="Ví dụ: 7">
+<label for="t">Con số tiếp theo</label><input id="t" type="number" min="1" placeholder="Ví dụ: 3"></div>
 <div id="longBox" hidden>
 <p>Bạn ghi lại dãy số quen thuộc của mình, phần còn lại cứ để mình lo.</p>
-<label>Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0988819951"></div>
+<label for="long">Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0988819951"></div>
 <button class="main" onclick="cast()">Nghe lời gợi ý cho mình</button>
 <p class="reassure">Miễn phí, không cần đăng ký, không thu tiền về sau. Điều bạn kể chỉ ở trên máy của bạn.</p>
 <div id="thread"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 26/02/1987, đang băn khoăn số điện thoại 0988819951 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div></div>
@@ -394,7 +403,7 @@ input,textarea,select{border-radius:12px}
 <button onclick="giveFeedback('Mình chờ xem thêm đã')">Mình chờ xem thêm đã</button>
 </div><p class="note" id="feedbackThanks"></p></div>
 <div id="followBox" hidden>
-<label>Bạn muốn hỏi tiếp điều gì liên quan?</label>
+<label for="fq">Bạn muốn hỏi tiếp điều gì liên quan?</label>
 <p class="note" style="margin:4px 0">Cứ hỏi tiếp như đang trò chuyện với mình thôi. Mình vẫn nhớ điều bạn vừa kể, bạn không cần kể lại từ đầu đâu.</p>
 <div class="chips">
 <button type="button" onclick="chipFollow(this)">Chiều nay tôi ký hợp đồng được không?</button>
@@ -404,6 +413,7 @@ input,textarea,select{border-radius:12px}
 </div>
 <textarea id="fq" rows="2" placeholder="Ví dụ: 1 giờ chiều nay tôi ký hợp đồng được không?"></textarea>
 <button class="main" onclick="askFollow()">Hỏi tiếp với mình</button>
+<button class="ghost" onclick="prepareShare('result')">Tạo video/thẻ chia sẻ, nhận lượt xem miễn phí</button>
 <button class="ghost" onclick="copyThread()">Giữ lại lời gợi ý này (sao chép để lưu hoặc gửi người thân)</button>
 <p class="note" id="copyThanks" style="text-align:center"></p>
 <button class="ghost" onclick="newThread()">Bắt đầu một điều mới</button>
@@ -413,11 +423,11 @@ input,textarea,select{border-radius:12px}
 <section id="buoi-sang"><h2>Buổi sáng của bạn</h2>
 <p class="sub">Mỗi buổi sáng, mình gửi bạn một lời chúc an lành và vài gợi ý nhỏ dành riêng cho bạn trong ngày hôm nay. Bạn chỉ cần chia sẻ một lần thôi, những lần sau mình sẽ nhớ để chào bạn.</p>
 <div id="dailyForm">
-<label>Mình gọi bạn là gì cho thân mật?</label>
+<label for="dName">Mình gọi bạn là gì cho thân mật?</label>
 <input id="dName" placeholder="Ví dụ: Nam">
-<label>Ngày sinh của bạn</label>
+<label for="dDob">Ngày sinh của bạn</label>
 <input id="dDob" placeholder="Ví dụ: 26/02/1987">
-<label>Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
+<label for="dHour">Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
 <select id="dHour"><option value="">Mình không nhớ rõ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option>
 <option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option>
@@ -425,12 +435,42 @@ input,textarea,select{border-radius:12px}
 <option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option>
 <option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
 <option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
-<label>Nơi bạn đang sống <span style="font-weight:400;color:#454c63">(để mình xem thời tiết giúp bạn, không bắt buộc)</span></label>
+<label for="dCity">Nơi bạn đang sống <span style="font-weight:400;color:#454c63">(để mình xem thời tiết giúp bạn, không bắt buộc)</span></label>
 <input id="dCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh">
 <button class="main" onclick="saveDailyProfile()">Lưu lại, mỗi sáng chào mình nhé</button>
 <p class="reassure">Những điều này chỉ ở trên máy của bạn. Riêng tên thành phố, mình dùng để tra thời tiết giúp bạn thôi.</p>
 </div>
 <div id="dailyResult" hidden></div>
+</section>
+
+<section id="chia-se"><h2>Chia sẻ niềm vui, nhận lượt xem miễn phí</h2>
+<p class="sub">Nếu lời gợi ý làm lòng bạn nhẹ hơn, bạn có thể chia sẻ video hoặc thẻ đẹp của mình để bạn bè cũng được chúc một câu. Đây là quà cảm ơn tự nguyện thôi, bạn không cần khen hay nói điều gì không thật đâu.</p>
+<div class="shareGrid">
+<div class="shareCard"><b>1 lượt</b><h3>Chia sẻ Facebook</h3><p>Đăng thẻ hoặc kết quả lên Facebook công khai, gửi link về đây, bạn nhận 1 lượt xem miễn phí.</p></div>
+<div class="shareCard"><b>3 lượt</b><h3>Đăng video TikTok / YouTube</h3><p>Đăng video dọc công khai lên TikTok hoặc YouTube, gửi link về đây, bạn nhận 3 lượt xem miễn phí.</p></div>
+<div class="shareCard"><b>+1 lượt</b><h3>Mời bạn bè</h3><p>Bạn bè dùng mã mời của bạn xem thử lần đầu xong, bạn được thêm 1 lượt. Bạn bè xem thử miễn phí, không cần đăng ký.</p></div>
+</div>
+<p class="note">Hiện trang chưa thu tiền nên lượt tặng được ghi nhận trước trên máy của bạn, để dùng khi mở bản trả phí. Mỗi tháng tối đa 9 lượt từ chia sẻ, mỗi lượt dùng trong 90 ngày. Mỗi bài đăng chỉ tính một lần. Bản này chưa có máy chủ xác thực nên lượt bạn bè mời sẽ được đối chiếu khi có tài khoản; bạn cứ giữ mã mời của mình nhé. Nội dung là nhân vật đồng hành AI, giải trí và tham khảo.</p>
+<h3>Mã mời riêng của bạn</h3>
+<div class="shareCode" id="shareCode">Đang tạo mã…</div>
+<div class="elRow" style="max-width:none"><input type="text" id="inviteLink" readonly aria-label="Liên kết mời bạn bè"><button class="main" type="button" onclick="copyInvite()" style="width:auto">Sao chép liên kết mời</button></div>
+<p class="note" id="copyInviteThanks"></p>
+<h3>Video và thẻ của bạn</h3>
+<p class="note">Chữ trên video/thẻ mặc định không có tên, ngày sinh hay số điện thoại. Bạn xem trước và sửa chữ cho vừa lòng mình rồi mới tạo nhé.</p>
+<label>Câu mở đầu chạm lòng người xem</label>
+<input id="shareHook" value="Hôm nay của con, ông thấy một điều này…">
+<label>Ý chính muốn gửi bạn bè</label>
+<textarea id="shareLine" rows="2">Chậm một nhịp thôi, việc khó rồi sẽ tự mở. Chúc bạn vững lòng trước quyết định của mình.</textarea>
+<canvas id="sharePreview" width="360" height="640" aria-label="Xem trước video và thẻ chia sẻ dọc"></canvas>
+<div class="elRow" style="max-width:none;justify-content:center">
+<button class="main" type="button" onclick="makeShareVideo()" style="width:auto">Tạo video dọc để đăng TikTok/YouTube</button>
+<button class="ghost" type="button" onclick="makeShareCard()" style="width:auto">Tải thẻ ảnh để đăng Facebook</button>
+</div>
+<p class="note" id="shareMakeNote"></p>
+<h3>Gửi link bài đã đăng, nhận lượt tặng</h3>
+<div class="elRow" style="max-width:none"><input type="text" id="shareLink" placeholder="Dán đường link Facebook, TikTok hoặc YouTube của bạn"><button class="main" type="button" onclick="submitShareFromUI()" style="width:auto">Gửi link, nhận lượt tặng</button></div>
+<p class="note" id="shareCredit" aria-live="polite"></p>
+<div id="shareList"></div>
 </section>
 
 <section id="cach"><h2>Ba bước nhỏ, nhẹ nhàng thôi</h2>
@@ -442,9 +482,10 @@ input,textarea,select{border-radius:12px}
 
 <section id="nhat-ky"><h2>Góc nhỏ của riêng bạn</h2>
 <p class="sub">Nơi bạn ghi lại cảm xúc mỗi ngày và những điều đã từng băn khoăn. Tất cả chỉ ở trên máy của bạn thôi, không đi đâu cả. Vài ngày sau quay lại, bạn sẽ thấy lòng mình đã đi được một đoạn thế nào.</p>
-<label>Hôm nay lòng bạn thế nào?</label>
+<label for="jMood">Hôm nay lòng bạn thế nào?</label>
 <select id="jMood"><option>Bình yên</option><option>Vui</option><option>Lo lắng</option><option>Mệt mỏi</option><option>Hy vọng</option><option>Buồn</option></select>
-<label>Viết vài dòng cho hôm nay, nếu bạn muốn</label>
+<label for="jText">Viết vài dòng cho hôm nay, nếu bạn muốn</label>
+<div class="chipsStart" aria-label="Gợi ý viết nhật ký"><button type="button" onclick="journalPrompt(this)">Hôm nay mình thấy lòng nhẹ hơn vì…</button><button type="button" onclick="journalPrompt(this)">Điều mình đang lo nhất lúc này là…</button><button type="button" onclick="journalPrompt(this)">Một việc nhỏ mình sẽ làm ngày mai là…</button></div>
 <textarea id="jText" rows="3" placeholder="Ví dụ: Hôm nay mình đã quyết định nhận việc mới. Tuần này mình sẽ thong thả chuẩn bị hồ sơ."></textarea>
 <button class="main" onclick="saveJournal()">Giữ lại dòng này cho mình</button>
 <div id="jList"></div>
@@ -470,9 +511,10 @@ input,textarea,select{border-radius:12px}
 <details><summary>Lời gợi ý có chắc chắn đúng không?</summary><p>Mình không dám hứa chắc điều gì đâu bạn. Đây chỉ là một góc nhìn để bạn tham khảo, để lòng sáng hơn trước khi quyết định. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé.</p></details>
 <details><summary>Mình hỏi tiếp những điều liên quan được không?</summary><p>Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp ngay bên dưới, chẳng hạn hỏi hôm nay thế nào rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ mạch điều bạn đang kể và nối lời gợi ý cho liền mạch, bạn không cần kể lại từ đầu. Khi muốn hỏi một điều khác hẳn, bạn chạm "Bắt đầu một điều mới" nhé.</p></details>
 <details><summary>Điều mình kể có bị gửi đi đâu không?</summary><p>Không đâu bạn. Nhật ký và những điều bạn đã kể chỉ ở ngay trên máy của bạn. Lời gợi ý cũng được tính ngay tại đây, câu chuyện của bạn không đi đâu cả.</p></details>
+<details><summary>Chia sẻ nhận lượt xem miễn phí thế nào?</summary><p>Bạn chia sẻ thẻ lên Facebook công khai nhận 1 lượt, đăng video TikTok hoặc YouTube nhận 3 lượt, bạn bè dùng mã mời xem thử lần đầu xong bạn thêm 1 lượt. Hiện trang chưa thu tiền nên lượt được ghi nhận trước trên máy của bạn, dùng khi mở bản trả phí; tối đa 9 lượt mỗi tháng, hạn dùng 90 ngày, mỗi bài đăng tính một lần. Bạn không cần khen hay nói điều không thật, chia sẻ hoàn toàn tự nguyện nhé.</p></details>
 </section>
 </main>
-<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin của bạn, và không thuộc về hay thay thế tôn giáo nào. Những lời ở đây chỉ là gợi ý tham khảo, không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm người thân bên cạnh ngay nhé.</p></footer>
+<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#chia-se">Chia sẻ nhận lượt</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin của bạn, và không thuộc về hay thay thế tôn giáo nào. Những lời ở đây chỉ là gợi ý tham khảo, không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm người thân bên cạnh ngay nhé.</p></footer>
 <script>
 const TRI={1:["Càn","Kim",[1,1,1]],2:["Đoài","Kim",[1,1,0]],3:["Ly","Hoả",[1,0,1]],4:["Chấn","Mộc",[1,0,0]],5:["Tốn","Mộc",[0,1,1]],6:["Khảm","Thuỷ",[0,1,0]],7:["Cấn","Thổ",[0,0,1]],8:["Khôn","Thổ",[0,0,0]]};
 const HEX={"1,1":"Càn Vi Thiên","1,2":"Thiên Trạch Lý","1,3":"Thiên Hoả Đồng Nhân","1,4":"Thiên Lôi Vô Vọng","1,5":"Thiên Phong Cấu","1,6":"Thiên Thuỷ Tụng","1,7":"Thiên Sơn Độn","1,8":"Thiên Địa Bỉ","2,1":"Trạch Thiên Quải","2,2":"Đoài Vi Trạch","2,3":"Trạch Hoả Cách","2,4":"Trạch Lôi Tuỳ","2,5":"Trạch Phong Đại Quá","2,6":"Trạch Thuỷ Khốn","2,7":"Trạch Sơn Hàm","2,8":"Trạch Địa Tuỵ","3,1":"Hoả Thiên Đại Hữu","3,2":"Hoả Trạch Khuê","3,3":"Ly Vi Hoả","3,4":"Hoả Lôi Phệ Hạp","3,5":"Hoả Phong Đỉnh","3,6":"Hoả Thuỷ Vị Tế","3,7":"Hoả Sơn Lữ","3,8":"Hoả Địa Tấn","4,1":"Lôi Thiên Đại Tráng","4,2":"Lôi Trạch Quy Muội","4,3":"Lôi Hoả Phong","4,4":"Chấn Vi Lôi","4,5":"Lôi Phong Hằng","4,6":"Lôi Thuỷ Giải","4,7":"Lôi Sơn Tiểu Quá","4,8":"Lôi Địa Dự","5,1":"Phong Thiên Tiểu Súc","5,2":"Phong Trạch Trung Phu","5,3":"Phong Hoả Gia Nhân","5,4":"Phong Lôi Ích","5,5":"Tốn Vi Phong","5,6":"Phong Thuỷ Hoán","5,7":"Phong Sơn Tiệm","5,8":"Phong Địa Quan","6,1":"Thuỷ Thiên Nhu","6,2":"Thuỷ Trạch Tiết","6,3":"Thuỷ Hoả Ký Tế","6,4":"Thuỷ Lôi Truân","6,5":"Thuỷ Phong Tỉnh","6,6":"Khảm Vi Thuỷ","6,7":"Thuỷ Sơn Kiển","6,8":"Thuỷ Địa Tỷ","7,1":"Sơn Thiên Đại Súc","7,2":"Sơn Trạch Tổn","7,3":"Sơn Hoả Bí","7,4":"Sơn Lôi Di","7,5":"Sơn Phong Cổ","7,6":"Sơn Thuỷ Mông","7,7":"Cấn Vi Sơn","7,8":"Sơn Địa Bác","8,1":"Địa Thiên Thái","8,2":"Địa Trạch Lâm","8,3":"Địa Hoả Minh Di","8,4":"Địa Lôi Phục","8,5":"Địa Phong Thăng","8,6":"Địa Thuỷ Sư","8,7":"Địa Sơn Khiêm","8,8":"Khôn Vi Địa"};
@@ -553,7 +595,8 @@ function cast(){syncSharedProfile();
   hello=name?`Chào ${name} thân mến${dob?` (sinh ngày ${dob})`:""},\n`:"Chào bạn thân mến,\n";
  }
  const answerText=hello+(question&&!isFollow?`Điều bạn đang băn khoăn: ${question}\n`:"")+note+"\n\n"+
- `Việc của bạn lúc này:\n${cap(MEAN[HEX[u+","+l]]||"")}. Nhìn chung, ${rel}.\n${L.tien}\n${L.viec}\n\n`+
+ `Ý chính cho bạn:\n${summary}\n\n`+
+ `Việc của bạn lúc này:\n${L.tien}\n${L.viec}\n\n`+
  `Điều còn ẩn bên trong:\n${cap(MEAN[HEX[hoU+","+hoL]]||"")}.\n${L.giup}\n${L.canh}\n\n`+
  `Xu hướng sắp tới:\n${cap(MEAN[HEX[biU+","+biL]]||"")}.\n${L.thoat}\n${L.viThe}\n\n`+
  `Diễn biến theo thời gian, từ gần đến xa:${don}\n\n`+
@@ -572,6 +615,7 @@ function renderLib(f=""){const g=document.getElementById('libGrid');if(!g)return
  g.innerHTML=items.map(n=>`<div class="libcard"><b>${n}</b><p>${MEAN[n]||""}</p></div>`).join("")
   ||'<p>Không tìm thấy quẻ nào với từ khoá đó.</p>'}
 // Nhat ky tren may nguoi dung
+function journalPrompt(b){const t=document.getElementById('jText');t.value=b.textContent.trim()+' ';t.focus()}
 function saveJournal(){const t=document.getElementById('jText').value.trim();
  const m=document.getElementById('jMood').value;
  if(!t){alert('Bạn viết vài dòng trước đã nhé, ngắn thôi cũng được.');return}
@@ -581,7 +625,7 @@ function saveJournal(){const t=document.getElementById('jText').value.trim();
  document.getElementById('jText').value='';renderJournal()}
 function renderJournal(){const el=document.getElementById('jList');if(!el)return;
  const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
- el.innerHTML=arr.length?arr.map((x,i)=>`<div class="jitem"><small>${x.d} · Tâm trạng: ${x.m}</small><p>${x.t.replace(/</g,'&lt;')}</p><button class="mini" onclick="delJournal(${i})">Xoá dòng này</button></div>`).join("")
+ el.innerHTML=arr.length?arr.map((x,i)=>`<div class="jitem"><small>${esc(x.d)} · Tâm trạng: ${esc(x.m)}</small><p>${esc(x.t)}</p><button class="mini" onclick="delJournal(${i})">Xoá dòng này</button></div>`).join("")
  :'<p>Góc nhỏ của bạn còn trống. Hôm nay bạn viết dòng đầu tiên nhé, vài chữ thôi cũng quý.</p>'}
 function delJournal(i){const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
  arr.splice(i,1);localStorage.setItem('dhtl_journal',JSON.stringify(arr));renderJournal()}
@@ -806,7 +850,7 @@ function recordReading(q,chanh,ho,bien,rel,name,summary,dob){
   lastReading={d:new Date().toISOString(),q:turnRec.q,name:name||'',dob:dob||'',threadId:thread.id,turns:thread.turns,chanh,ho,bien,rel,bang:window.__bang||[],feedback:'',outcome:''};
   arr.unshift(lastReading);saveReadings(arr);
  }
- const fb=document.getElementById('feedbackBox');if(fb){fb.hidden=false;
+ const fb=document.getElementById('feedbackBox');if(fb){fb.hidden=false;if(window.shareFirstDone)shareFirstDone();
   document.getElementById('feedbackThanks').textContent='';}
  renderLearning();
  return past.length?`
@@ -821,7 +865,7 @@ function giveFeedback(v){if(!lastReading)return;
 function setOutcome(i,v){const arr=loadReadings();if(arr[i])arr[i].outcome=v;saveReadings(arr);renderLearning()}
 function renderLearning(){const el=document.getElementById('learnStats');if(!el)return;
  const arr=loadReadings();
- if(!arr.length){el.innerHTML='<p>Chưa có điều băn khoăn nào được ghi lại. Khi nào lòng chưa yên, bạn kể với mình ở phía trên nhé.</p>';
+ if(!arr.length){el.innerHTML='<p>Chưa có điều băn khoăn nào được ghi lại. Khi nào lòng chưa yên, bạn <a href="#hoi">kể với mình ở mục Nhắn tin xem nhanh</a> nhé, mình sẽ ghi nhớ giúp bạn ở đây.</p>';
   document.getElementById('historyList').innerHTML='';return}
  const fb=arr.filter(x=>x.feedback),oc=arr.filter(x=>x.outcome);
  const dung=fb.filter(x=>x.feedback==='Rất đúng với mình'||x.feedback==='Đúng một phần nào đó'||x.feedback==='Đúng nhiều'||x.feedback==='Đúng một phần').length;
@@ -831,14 +875,14 @@ function renderLearning(){const el=document.getElementById('learnStats');if(!el)
   <div class="card"><h3>${oc.length}</h3><p>điều bạn đã kể lại kết quả sau đó</p></div></div>`;
  document.getElementById('historyList').innerHTML=arr.slice(0,10).map((x,i)=>{
   const days=Math.floor((Date.now()-new Date(x.d))/86400000);
-  const ask=x.outcome?`<p>Bạn đã kể lại: <b>${x.outcome}</b></p>`
+  const ask=x.outcome?`<p>Bạn đã kể lại: <b>${esc(x.outcome)}</b></p>`
    :`<p>${days>=7?'Đã qua một tuần rồi. ':''}Việc của bạn diễn ra thế nào rồi?</p><div class="tabs">
      <button onclick="setOutcome(${i},'Tốt hơn mình mong đợi')">Tốt hơn mình mong đợi</button>
      <button onclick="setOutcome(${i},'Đúng như lời gợi ý')">Đúng như lời gợi ý</button>
      <button onclick="setOutcome(${i},'Khác hẳn lời gợi ý')">Khác hẳn lời gợi ý</button></div>`;
   return `<div class="jitem"><small>${new Date(x.d).toLocaleString('vi-VN')}</small>
    <p><b>${x.q.replace(/</g,'&lt;')}</b></p>${x.turns&&x.turns.length>1?`<p class="note">Mạch trò chuyện ${x.turns.length} câu hỏi liên tục. Ý chính gần nhất: ${esc(x.turns[x.turns.length-1].summary||'')}</p>`:''}
-   ${x.feedback?`<p>Bạn từng chia sẻ: ${x.feedback}</p>`:''}${ask}</div>`}).join('')}
+   ${x.feedback?`<p>Bạn từng chia sẻ: ${esc(x.feedback)}</p>`:''}${ask}</div>`}).join('')}
 function exportLearning(){const data={exported:new Date().toISOString(),
  readings:loadReadings(),journal:JSON.parse(localStorage.getItem('dhtl_journal')||'[]')};
  const a=document.createElement('a');
@@ -992,6 +1036,7 @@ function renderDaily(){const p=loadDailyProfile();const box=document.getElementB
  <div id="dailyWeather" hidden></div>
  <label class="doneRow"><input type="checkbox" ${done[dailyKeyDate()]?'checked':''} onchange="markDailyDone(this)"><span>Mình đã làm việc nhỏ hôm nay rồi</span></label>
  <button class="ghost" onclick="elPlayFixed('chuc-buoi-sang')">🔊 Nghe ông chúc buổi sáng</button>
+ <button class="ghost" onclick="prepareShare('morning')">Tạo thẻ buổi sáng chia sẻ, nhận lượt xem miễn phí</button>
  <button class="main" onclick="askAboutToday()">Hỏi thêm về ngày hôm nay của mình</button>
  <button class="ghost" onclick="editDailyProfile()">Sửa thông tin của mình</button>
  <button class="ghost" onclick="deleteDailyProfile()">Xoá thông tin đã lưu trên máy này</button>
@@ -1367,11 +1412,13 @@ function elDrawCard(ctx,W,H,t){
  ctx.fillStyle='#8a6d1f';ctx.fillRect(W/2-90,900,180,34);
  // chữ
  ctx.fillStyle='#fff';ctx.font='bold 40px system-ui';
- const q=(EL.concern||'Điều mình đang băn khoăn').slice(0,90);
+ const q=(t<3000&&window.DHTLShare?DHTLShare.shareHook(DHTLShare.shareTopic(EL.concern||'')):(EL.concern||'Điều mình đang băn khoăn')).slice(0,90);
  elWrap(ctx,q,W/2,1020,W-110,52);
  ctx.font='32px system-ui';ctx.fillStyle='#f3d98b';
  elWrap(ctx,elShortSpeech(EL.lastFull||'').slice(0,220),W/2,1160,W-110,44);
  ctx.font='28px system-ui';ctx.fillStyle='#d8dcf0';
+ ctx.fillStyle='#f3d98b';ctx.font='bold 34px system-ui';ctx.fillText('Mã mời: '+(window.DHTLShare?DHTLShare.shareCode():''),W/2,H-92);
+ ctx.fillStyle='#d8dcf0';ctx.font='28px system-ui';
  ctx.fillText('vienridehcm-art.github.io/dong-hanh-tam-linh',W/2,H-56);
 }
 function elWrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line='',yy=y;
@@ -1389,7 +1436,7 @@ async function elMakeVideo(){
    rec.onstop=()=>{download(new Blob(chunks,{type:mime}),'dong-hanh-tam-linh.'+(mime.includes('mp4')?'mp4':'webm'));
     elSay('Video của con xong rồi. Con đăng lên TikTok hoặc YouTube rồi gửi đường link vào ô bên dưới, ông tặng con 3 lượt xem miễn phí nhé.','smile')};
    rec.start();const t0=performance.now();
-   const frame=now=>{elDrawCard(ctx,W,H,now-t0);if(now-t0<6000)requestAnimationFrame(frame);else rec.stop()};
+   const frame=now=>{elDrawCard(ctx,W,H,now-t0);if(now-t0<8000)requestAnimationFrame(frame);else rec.stop()};
    requestAnimationFrame(frame);return}
  }
  elDrawCard(ctx,W,H,0);
@@ -1397,15 +1444,10 @@ async function elMakeVideo(){
   elSay('Máy của con chưa ghi video được, ông làm cho con một tấm thẻ ảnh dọc để đăng thay nhé. Đăng xong gửi link, ông vẫn tặng con 3 lượt xem miễn phí.','smile')},'image/png');
 }
 function elSubmitLink(){
- const link=elEl('elLink').value.trim();
- const ok=/^https?:\/\/(www\.)?(tiktok\.com|youtube\.com|youtu\.be)\//i.test(link);
- if(!ok){elEl('elCredit').textContent='Đường link này ông chưa nhận ra là TikTok hay YouTube. Con kiểm tra lại giúp ông nhé.';return}
- let credits={links:[],left:0};try{credits=JSON.parse(localStorage.getItem('dhtl_video_credits')||'{"links":[],"left":0}')}catch(e){}
- if(credits.links.includes(link)){elEl('elCredit').textContent='Video này con đã gửi rồi, mỗi video ông tặng một lần thôi con nhé.';return}
- credits.links.push(link);credits.left=(credits.left||0)+3;
- try{localStorage.setItem('dhtl_video_credits',JSON.stringify(credits))}catch(e){}
- elEl('elCredit').textContent='Ông cảm ơn con đã chia sẻ. Ông tặng con 3 lượt xem miễn phí, hiện con có '+credits.left+' lượt. Khi bản chính thức mở, lượt này sẽ được ghi vào tài khoản của con.';
- elExpr('greet');
+ const r=window.DHTLShare?DHTLShare.submitShareLink(elEl('elLink').value)
+  :{ok:false,msg:'Ông chưa ghi nhận được, con thử lại sau nhé.'};
+ elEl('elCredit').textContent=r.msg.replaceAll('bạn','con').replaceAll('Bạn','Con');
+ if(r.ok)elExpr('greet');
 }
 document.addEventListener('DOMContentLoaded',()=>{
  elEl('elSend').onclick=()=>elHandle(elEl('elInput').value);
@@ -1425,6 +1467,182 @@ document.addEventListener('DOMContentLoaded',()=>{
  else{let seen=false;try{seen=!!localStorage.getItem('dhtl_elder_seen')}catch(e){}
   if(seen)elStart(true);else elRitual();}
 });
+</script>
+<script>
+/* ===== Chia sẻ nhận lượt + mã mời (ghi nhận trên máy khách) ===== */
+(function(){
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shareCode(){var c=null;try{c=localStorage.getItem('dhtl_invite_code')}catch(e){}
+ if(!c){var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',x='';for(var i=0;i<6;i++)x+=a[Math.floor(Math.random()*a.length)];
+  c='DONGHANH-'+x;try{localStorage.setItem('dhtl_invite_code',c)}catch(e){}}return c}
+function shareTopic(t){t=(t||'').toLowerCase();
+ if(/tình|yêu|người ấy|duyên|cưới|chia tay|nhắn/.test(t))return'tinh-cam';
+ if(/tiền|tài|vay|đầu tư|số điện thoại|biển số/.test(t))return'tien-bac';
+ if(/việc|hợp đồng|sếp|quán|đối tác|kinh doanh|làm ăn/.test(t))return'cong-viec';
+ if(/sáng|hôm nay|may mắn/.test(t))return'buoi-sang';
+ return'chung'}
+function shareHook(topic){return {'tinh-cam':'Con đang chờ một người, đúng không?',
+ 'cong-viec':'Trước khi quyết việc này, con nghe ông một câu đã.',
+ 'tien-bac':'Tiền của con đang tắc ở đâu, ông nhìn cùng con nhé.',
+ 'buoi-sang':'Điểm may mắn hôm nay của con là…',
+ 'chung':'Hôm nay của con, ông thấy một điều này…'}[topic]||'Hôm nay của con, ông thấy một điều này…'}
+function topicQuestion(topic){return {'tinh-cam':'Chuyện tình cảm của mình sắp tới ra sao?',
+ 'cong-viec':'Mình có nên nhận công việc mới này không?',
+ 'tien-bac':'Việc tiền bạc của mình sắp tới ra sao?',
+ 'buoi-sang':'Hôm nay của mình sẽ như thế nào?',
+ 'chung':'Hôm nay của mình sẽ như thế nào?'}[topic]||'Hôm nay của mình sẽ như thế nào?'}
+function inviteLink(topic){var base=location.origin+location.pathname;
+ return base+'?moi='+encodeURIComponent(shareCode())+'&chu-de='+encodeURIComponent(topic||shareState.topic||'chung')+'#hoi'}
+function normLink(link){return (link||'').trim().toLowerCase().replace(/\/+$/,'').split('?')[0]}
+function platformOf(link){link=(link||'').trim();
+ if(/^https?:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.watch)\//i.test(link))return'facebook';
+ if(/^https?:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(link))return'tiktok';
+ if(/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(link))return'youtube';
+ return null}
+function rewardOf(platform){return platform==='facebook'?1:3}
+function loadCredits(){var c=lsGet('dhtl_share_credits',null);
+ if(!c){ /* chuyển dữ liệu cũ dhtl_video_credits */
+  var old=lsGet('dhtl_video_credits',null);c={items:[]};
+  if(old&&old.links)old.links.forEach(function(l){var pl=platformOf(l)||'tiktok';
+   c.items.push({link:normLink(l),platform:pl,amount:3,at:Date.now(),expires:Date.now()+90*864e5})});
+  lsSet('dhtl_share_credits',c)}
+ return c}
+function monthTotal(items,now){var d=new Date(now);
+ return items.filter(function(x){var t=new Date(x.at);
+  return t.getFullYear()===d.getFullYear()&&t.getMonth()===d.getMonth()})
+  .reduce(function(a,x){return a+x.amount},0)}
+function validTotal(items,now){return items.filter(function(x){return x.expires>now})
+ .reduce(function(a,x){return a+x.amount},0)}
+function submitShareLink(link,now){now=now||Date.now();
+ var pl=platformOf(link);
+ if(!pl)return{ok:false,msg:'Đường link này mình chưa nhận ra là Facebook, TikTok hay YouTube. Bạn kiểm tra lại giúp mình nhé.'};
+ var c=loadCredits(),nl=normLink(link);
+ if(c.items.some(function(x){return x.link===nl}))
+  return{ok:false,msg:'Bài này bạn đã gửi rồi, mỗi bài đăng chỉ tính một lần thôi bạn nhé.'};
+ var amount=rewardOf(pl),mt=monthTotal(c.items,now);
+ if(mt>=9)return{ok:false,msg:'Tháng này bạn đã nhận đủ 9 lượt từ chia sẻ rồi. Tháng sau mình lại tặng tiếp nhé.'};
+ if(mt+amount>9)amount=9-mt;
+ var item={link:nl,platform:pl,amount:amount,at:now,expires:now+90*864e5};
+ c.items.push(item);lsSet('dhtl_share_credits',c);
+ return{ok:true,amount:amount,platform:pl,total:validTotal(c.items,now),
+  msg:'Cảm ơn bạn đã chia sẻ niềm vui. Bạn nhận '+amount+' lượt xem miễn phí, hiện có '+validTotal(c.items,now)+' lượt còn hạn. Lượt được ghi nhận trước trên máy này, dùng khi mở bản trả phí nhé.'}}
+var shareState={topic:'chung'};
+function fmtDate(ts){return new Date(ts).toLocaleDateString('vi-VN')}
+function renderShare(){var codeEl=document.getElementById('shareCode');if(!codeEl)return;
+ codeEl.textContent=shareCode();
+ var il=document.getElementById('inviteLink');if(il)il.value=inviteLink();
+ var c=loadCredits(),now=Date.now(),list=document.getElementById('shareList');
+ if(list){if(!c.items.length)list.innerHTML='<p class="note">Bạn chưa ghi nhận lượt tặng nào. Chia sẻ xong gửi link vào ô trên nhé.</p>';
+  else list.innerHTML='<p class="note"><b>Bạn đang có '+validTotal(c.items,now)+' lượt còn hạn</b> (tháng này đã nhận '+monthTotal(c.items,now)+'/9 lượt).</p>'+
+   c.items.slice().reverse().map(function(x){return '<p class="note">• '+
+    ({facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube'}[x.platform]||x.platform)+
+    ': +'+x.amount+' lượt, nhận '+fmtDate(x.at)+', dùng trước '+fmtDate(x.expires)+(x.expires>now?'':' (đã hết hạn)')+'</p>'}).join('')}
+ drawPreview(0)}
+function wrap(ctx,text,x,y,maxW,lh){var words=(text||'').split(/\s+/),line='',yy=y;
+ words.forEach(function(w){var t=line?line+' '+w:w;
+  if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t});
+ if(line)ctx.fillText(line,x,yy);return yy}
+function drawShare(ctx,W,H,t){
+ var hook=(document.getElementById('shareHook')||{}).value||shareHook(shareState.topic);
+ var line=(document.getElementById('shareLine')||{}).value||'';
+ var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f9edcb');g.addColorStop(.5,'#f3d98b');g.addColorStop(1,'#101a3a');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.textAlign='center';ctx.fillStyle='#101a3a';ctx.font='bold '+(W*0.062)+'px Georgia';
+ ctx.fillText('Đồng Hành Tâm Linh',W/2,H*0.085);
+ ctx.font=(W*0.04)+'px Georgia';ctx.fillStyle='#5d4a12';
+ ctx.fillText('Đồng hành nhẹ nhàng, vững lòng mỗi quyết định',W/2,H*0.125);
+ var bob=Math.sin(t/600)*(H*0.006),cx=W/2;
+ ctx.fillStyle='#fdfaf2';ctx.beginPath();ctx.moveTo(cx,H*0.335+bob);
+ ctx.quadraticCurveTo(cx-W*0.26,H*0.44+bob,cx-W*0.24,H*0.64);
+ ctx.lineTo(cx+W*0.24,H*0.64);ctx.quadraticCurveTo(cx+W*0.26,H*0.44+bob,cx,H*0.335+bob);ctx.fill();
+ ctx.fillStyle='#f6cfa6';ctx.beginPath();ctx.arc(cx,H*0.28+bob,W*0.145,0,7);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(cx-W*0.11,H*0.31+bob);
+ ctx.quadraticCurveTo(cx,H*0.5+bob,cx+W*0.11,H*0.31+bob);
+ ctx.quadraticCurveTo(cx,H*0.37+bob,cx-W*0.11,H*0.31+bob);ctx.fill();
+ ctx.fillStyle='#2b2118';ctx.beginPath();
+ ctx.arc(cx-W*0.052,H*0.272+bob,W*0.013,0,7);ctx.arc(cx+W*0.052,H*0.272+bob,W*0.013,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=W*0.012;ctx.lineCap='round';
+ for(var i=0;i<3;i++){ctx.beginPath();var x=cx-W*0.08+i*W*0.08;
+  ctx.moveTo(x,H*0.7);ctx.quadraticCurveTo(x+Math.sin(t/700+i)*W*0.05,H*0.62,x+Math.sin(t/900+i)*W*0.03,H*0.545);ctx.stroke()}
+ ctx.fillStyle='#8a6d1f';ctx.fillRect(cx-W*0.125,H*0.7,W*0.25,H*0.026);
+ if(t<3000){ctx.fillStyle='#101a3a';ctx.font='bold '+(W*0.072)+'px system-ui';
+  wrap(ctx,hook,cx,H*0.79,W*0.86,H*0.062)}
+ else{ctx.fillStyle='#fff';ctx.font='bold '+(W*0.052)+'px system-ui';
+  var y=wrap(ctx,line,cx,H*0.765,W*0.86,H*0.05);
+  ctx.font=(W*0.042)+'px system-ui';ctx.fillStyle='#f3d98b';
+  wrap(ctx,'Bạn cũng muốn nghe một lời gợi ý nhẹ nhàng? Xem thử miễn phí, không cần đăng ký nhé.',cx,y+H*0.055,W*0.86,H*0.045)}
+ ctx.font='bold '+(W*0.044)+'px system-ui';ctx.fillStyle='#f3d98b';
+ ctx.fillText('Mã mời: '+shareCode(),cx,H*0.955);
+ ctx.font=(W*0.033)+'px system-ui';ctx.fillStyle='#d8dcf0';
+ ctx.fillText('Nhân vật đồng hành AI · giải trí, tham khảo',cx,H*0.982)}
+function drawPreview(t){var cv=document.getElementById('sharePreview');if(!cv)return;
+ drawShare(cv.getContext('2d'),cv.width,cv.height,t||0)}
+function download(blob,name){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+window.makeShareCard=function(){var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
+ drawShare(cv.getContext('2d'),720,1280,4000);
+ cv.toBlob(function(b){download(b,'dong-hanh-tam-linh-the-chia-se.png');
+  document.getElementById('shareMakeNote').textContent='Thẻ của bạn xong rồi. Đăng lên Facebook công khai rồi gửi link vào ô bên dưới, bạn nhận 1 lượt xem miễn phí nhé.'},'image/png')};
+window.makeShareVideo=function(){var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
+ var ctx=cv.getContext('2d'),note=document.getElementById('shareMakeNote');
+ if(cv.captureStream&&window.MediaRecorder){
+  var mime=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(m){
+   try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})[0];
+  if(mime){var rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime}),chunks=[];
+   rec.ondataavailable=function(e){chunks.push(e.data)};
+   rec.onstop=function(){download(new Blob(chunks,{type:mime}),
+     'dong-hanh-tam-linh-video.'+(mime.indexOf('mp4')>=0?'mp4':'webm'));
+    note.textContent='Video của bạn xong rồi. Đăng lên TikTok hoặc YouTube công khai rồi gửi link vào ô bên dưới, bạn nhận 3 lượt xem miễn phí nhé.'};
+   note.textContent='Mình đang làm video cho bạn, chờ vài giây nhé…';
+   rec.start();var t0=performance.now();
+   var frame=function(now){drawShare(ctx,720,1280,now-t0);
+    if(now-t0<8000)requestAnimationFrame(frame);else rec.stop()};
+   requestAnimationFrame(frame);return}}
+ drawShare(ctx,720,1280,4000);
+ cv.toBlob(function(b){download(b,'dong-hanh-tam-linh-the-chia-se.png');
+  note.textContent='Máy của bạn chưa ghi video được, mình làm thẻ ảnh dọc để bạn đăng thay nhé. Đăng xong gửi link, bạn vẫn nhận lượt tặng.'},'image/png')};
+window.prepareShare=function(kind){
+ if(kind==='morning'){shareState.topic='buoi-sang';
+  var sc=document.querySelector('.dailyScore');
+  document.getElementById('shareHook').value='Điểm may mắn hôm nay của con là '+(sc?sc.textContent.trim():'…');
+  document.getElementById('shareLine').value='Chào buổi sáng thân mến. Hôm nay cứ thong thả, làm một việc nhỏ cho lòng nhẹ, rồi mọi điều sẽ sáng dần.'}
+ else{var q=(document.getElementById('q')||{}).value||'';
+  shareState.topic=shareTopic(q);
+  document.getElementById('shareHook').value=shareHook(shareState.topic);
+  var res=document.getElementById('result');
+  var txt=res?res.textContent.replace(/\s+/g,' ').trim():'';
+  var m=txt.match(/Việc của bạn lúc này:\s*([^]*?)(Điều còn ẩn|Xu hướng|$)/);
+  var line=m?m[1].trim().slice(0,220):'Chậm một nhịp thôi, việc khó rồi sẽ tự mở.';
+  document.getElementById('shareLine').value=line}
+ renderShare();
+ document.getElementById('chia-se').scrollIntoView({behavior:'smooth'})};
+window.copyInvite=function(){var il=document.getElementById('inviteLink');
+ var done=function(){document.getElementById('copyInviteThanks').textContent='Đã sao chép liên kết mời. Bạn gửi cho bạn bè nhé, bạn ấy xem thử miễn phí không cần đăng ký.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(il.value).then(done,done);
+ else{il.select();try{document.execCommand('copy')}catch(e){}done()}};
+window.submitShareFromUI=function(){var r=submitShareLink(document.getElementById('shareLink').value);
+ document.getElementById('shareCredit').textContent=r.msg;renderShare()};
+window.shareFirstDone=function(){var pend=lsGet('dhtl_pending_invite',null);if(!pend||pend.done)return;
+ pend.done=true;pend.doneAt=Date.now();lsSet('dhtl_pending_invite',pend);
+ var b=document.getElementById('inviteBanner');
+ if(b){b.hidden=false;b.innerHTML='Cảm ơn bạn đã xem thử. Người bạn mời bạn sẽ được ghi nhận thêm 1 lượt khi có tài khoản đối chiếu. Nếu lời gợi ý làm lòng bạn nhẹ hơn, bạn cũng có thể <a href="#chia-se">chia sẻ nhận lượt xem miễn phí</a> nhé.'}};
+function inviteArrival(){var q=new URLSearchParams(location.search);
+ var moi=q.get('moi'),topic=q.get('chu-de')||'chung';if(!moi)return;
+ if(moi!==shareCode())lsSet('dhtl_pending_invite',{code:moi,topic:topic,at:Date.now(),done:false});
+ var b=document.getElementById('inviteBanner');
+ if(b){b.hidden=false;b.innerHTML='Chào bạn thân mến, một người bạn đã mời bạn ghé Đồng Hành Tâm Linh. Bạn xem thử miễn phí nhé, không cần đăng ký đâu. <a href="#hoi">Kể điều bạn đang băn khoăn</a> hoặc <a href="#ong-lao">trò chuyện cùng thầy</a>.'}
+ var qEl=document.getElementById('q');
+ if(qEl&&!qEl.value)qEl.value=topicQuestion(topic);
+ shareState.topic=topic}
+window.DHTLShare={shareCode:shareCode,shareTopic:shareTopic,shareHook:shareHook,
+ platformOf:platformOf,rewardOf:rewardOf,normLink:normLink,monthTotal:monthTotal,
+ validTotal:validTotal,submitShareLink:submitShareLink,inviteLink:inviteLink,loadCredits:loadCredits};
+document.addEventListener('DOMContentLoaded',function(){inviteArrival();renderShare();
+ ['shareHook','shareLine'].forEach(function(id){var el=document.getElementById(id);
+  if(el)el.addEventListener('input',function(){drawPreview(4000)})})});
+})();
 </script>
 <script src="i18n.js" defer></script>
 </body></html>
