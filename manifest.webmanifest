@@ -1,0 +1,22 @@
+{
+  "name": "Đồng Hành Tâm Linh",
+  "short_name": "Đồng Hành",
+  "description": "Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf6ec",
+  "theme_color": "#101a3a",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": [
+    "lifestyle"
+  ]
+}
