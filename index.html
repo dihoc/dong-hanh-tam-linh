@@ -82,7 +82,7 @@ section{scroll-margin-top:76px}
 </div></section>
 
 <section id="hoi"><h2>Hỏi một việc bạn đang phân vân</h2>
-<p class="sub">Bạn không cần biết thuật ngữ gì cả. Hệ thống tự tính hết cho bạn.</p>
+<p class="sub">Bạn không cần biết thuật ngữ gì cả. Chỉ cần viết câu hỏi rồi bấm xem kết quả — nếu bạn không nhập số nào, hệ thống tự lấy ngày giờ hiện tại làm dữ kiện cho bạn.</p>
 <label>Bước 1: Viết việc bạn đang phân vân</label>
 <textarea id="q" rows="2" placeholder="Ví dụ: Tôi có nên nhận công việc mới này không?"></textarea>
 <label>Bước 2: Chọn cách lấy số</label>
@@ -177,13 +177,19 @@ function luc(e,ta){return e===ta?"Huynh Đệ":SINH[e]===ta?"Phụ Mẫu":SINH[t
 function cast(){
  let P,T,note="";window.__dong=null;
  if(cur==="long"){const s=long.value.replace(/\D/g,"");if(s.length<2){result.textContent="Bạn chưa nhập số. Hãy nhập số điện thoại hoặc biển số của bạn vào ô trên, ví dụ 0975709643.";return}
-  const h=Math.floor(s.length/2),a=s.slice(0,h),b=s.slice(h);
+  else{const h=Math.floor(s.length/2),a=s.slice(0,h),b=s.slice(h);
   P=[...a].reduce((x,c)=>x+ +c,0);T=[...b].reduce((x,c)=>x+ +c,0);
-  note=`Hệ thống tự tính giúp bạn: nửa đầu ${a} cộng lại = ${P}, nửa sau ${b} cộng lại = ${T}.\n`;}
+  note=`Hệ thống tự tính giúp bạn: nửa đầu ${a} cộng lại = ${P}, nửa sau ${b} cộng lại = ${T}.\n`;}}
  else if(cur==="time"){const y=+yr.value,mo2=+mo.value,d2=+dy.value,h=+hr.value;
-  if(!(y>0&&mo2>0&&d2>0&&h>0)){result.textContent="Bạn chưa nhập đủ ngày giờ. Hãy nhập cả 4 ô: năm, tháng, ngày, giờ âm lịch. Ví dụ: năm 4, tháng 8, ngày 15, giờ 7.";return}
-  P=y+mo2+d2;T=P+h;window.__dong=T;note=`Hệ thống tự tính giúp bạn từ ngày giờ bạn nhập.\n`;}
- else{P=+p.value;T=+t.value;if(!(P>0&&T>0)){result.textContent="Bạn chưa nhập đủ hai số. Hãy nghĩ về việc đang hỏi, số đầu tiên hiện trong đầu ghi vào ô tay phải, số tiếp theo ghi vào ô tay trái. Ví dụ: tay phải 7, tay trái 3.";return}}
+  if(!(y>0&&mo2>0&&d2>0&&h>0)){const nd=nowLunarData();
+   P=nd.yearChi+nd.month+nd.day;T=P+nd.hourChi;window.__dong=T;
+   note=`Bạn không nhập ngày giờ, hệ thống tự lấy ngày giờ hiện tại làm dữ kiện: ${nd.label}.\n`;}
+  else{
+  P=y+mo2+d2;T=P+h;window.__dong=T;note=`Hệ thống tự tính giúp bạn từ ngày giờ bạn nhập.\n`;}}
+ else{P=+p.value;T=+t.value;
+  if(!(P>0&&T>0)){const nd=nowLunarData();
+   P=nd.yearChi+nd.month+nd.day;T=P+nd.hourChi;window.__dong=T;
+   note=`Bạn không nhập số, hệ thống tự lấy ngày giờ hiện tại làm dữ kiện: ${nd.label}.\n`;}}
  const u=tri(P),l=tri(T),m=(window.__dong||(P+T))%6||6,lines=[...TRI[l][2],...TRI[u][2]],bien=[...lines];bien[m-1]^=1;
  const hoU=REV[lines.slice(2,5).join("")],hoL=REV[lines.slice(1,4).join("")];
  const biU=REV[bien.slice(3,6).join("")],biL=REV[bien.slice(0,3).join("")];
@@ -204,7 +210,7 @@ function cast(){
  `• Xu hướng cuối cùng: ${HEX[biU+","+biL]} — ${MEAN[HEX[biU+","+biL]]||""}\n\n`+
  `Bạn trong việc này thuộc hành ${taE}. Việc bạn hỏi thuộc hành ${TRI[su][1]} — ${lucPlain[luc(TRI[su][1],taE)]}.\n\n`+
  `Diễn biến theo thời gian (từ gần đến xa, đến khi quay lại điểm đầu):${don}\n\n`+
- `Bạn nên làm gì tiếp: chọn một hành động nhỏ, làm được trong 24 giờ tới, rồi sau 7 ngày nhìn lại xem việc đã chuyển biến ra sao. Quẻ chỉ gợi ý để bạn suy nghĩ, quyết định vẫn là của bạn.`+interpretBang(bang)+recordReading(q.value.trim(),HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE));
+ `Bạn nên làm gì tiếp: chọn một hành động nhỏ, làm được trong 24 giờ tới, rồi sau 7 ngày nhìn lại xem việc đã chuyển biến ra sao. Quẻ chỉ gợi ý để bạn suy nghĩ, quyết định vẫn là của bạn.`+interpretBang(bang)+maiHoaLayer(u,l,m,ta,su)+lucHaoLayer(u,l,m)+kinhDichLayer(u,l,m)+recordReading(q.value.trim(),HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE));
 }
 
 // Thu vien 64 que
@@ -265,6 +271,124 @@ function interpretBang(bang){
  out+=`\n• Vị thế của bạn: ${taS.length>=3?"bạn giữ được vị thế chủ động trong phần lớn diễn biến, việc này nằm trong tay bạn nhiều hơn bạn nghĩ":taS.length?"bạn có những giai đoạn nắm được thế chủ động, hãy dồn việc quan trọng vào các giai đoạn "+taS.join(", "):"bạn ít nắm thế chủ động trong việc này, nên đi cùng người tin cậy"}.`;
  return out;
 }
+
+
+// ===== Ba lop luan bo sung sau bang quai kien chinh (thay chi 15/12/2026) =====
+const TUONG={1:"trời, mạnh mẽ, chủ động",2:"đầm, vui vẻ, giao tiếp",3:"lửa, sáng rõ, bám vào điều đúng",
+4:"sấm, chuyển động, khởi đầu",5:"gió, mềm mỏng, thấm dần",6:"nước, hiểm trở, cần thận trọng",
+7:"núi, dừng lại, tĩnh tâm",8:"đất, bao dung, nuôi dưỡng"};
+const HAO_VI=["vị trí khởi đầu: việc mới manh nha, chưa nên hành động lớn",
+"vị trí giữa dưới: việc đang hình thành, giữ vững và tìm người đồng hành",
+"vị trí chuyển tiếp: sắp qua giai đoạn mới, cẩn thận từng bước",
+"vị trí gần người quyết định: khiêm tốn, quan sát thái độ cấp trên/đối tác",
+"vị trí trung tâm: thời điểm nắm quyền chủ động, hành động rõ ràng",
+"vị trí cuối: việc sắp kết thúc, biết dừng đúng lúc để giữ thành quả"];
+function maiHoaLayer(u,l,m,ta,su){
+ const theE=TRI[ta][1],dungE=TRI[su][1];
+ const rel=theE===dungE?"bạn và việc cùng hành, ngang sức nhau, kết quả phụ thuộc nỗ lực của bạn"
+  :SINH[dungE]===theE?"việc sinh cho bạn, hoàn cảnh đang đỡ bạn, thuận lợi để tiến"
+  :SINH[theE]===dungE?"bạn sinh cho việc, bạn phải bỏ sức nhiều, kết quả đến chậm nhưng có"
+  :KHAC[theE]===dungE?"bạn khắc được việc, bạn nắm quyền chủ động, việc trong tầm tay"
+  :"việc khắc bạn, hoàn cảnh gây áp lực, nên chờ thời hoặc nhờ người đỡ";
+ return `\n\nNhìn thêm theo Mai Hoa: bạn là ${TRI[ta][0]} (${TUONG[ta]}), việc là ${TRI[su][0]} (${TUONG[su]}). ${rel.charAt(0).toUpperCase()+rel.slice(1)}. Quẻ ẩn bên trong cho thấy quá trình ngầm, quẻ biến cho thấy kết cục nếu bạn giữ nguyên cách làm hiện tại.`;
+}
+// Luc Hao: nap giap, bat cung, the/ung, luc than theo cung
+const NAP={1:["Giáp Tý","Giáp Dần","Giáp Thìn","Nhâm Ngọ","Nhâm Thân","Nhâm Tuất"],
+2:["Đinh Tỵ","Đinh Mão","Đinh Sửu","Đinh Hợi","Đinh Dậu","Đinh Mùi"],
+3:["Kỷ Mão","Kỷ Sửu","Kỷ Hợi","Kỷ Dậu","Kỷ Mùi","Kỷ Tỵ"],
+4:["Canh Tý","Canh Dần","Canh Thìn","Canh Ngọ","Canh Thân","Canh Tuất"],
+5:["Tân Sửu","Tân Hợi","Tân Dậu","Tân Mùi","Tân Tỵ","Tân Mão"],
+6:["Mậu Dần","Mậu Thìn","Mậu Ngọ","Mậu Thân","Mậu Tuất","Mậu Tý"],
+7:["Bính Thìn","Bính Ngọ","Bính Thân","Bính Tuất","Bính Tý","Bính Dần"],
+8:["Ất Mùi","Ất Tỵ","Ất Mão","Quý Sửu","Quý Hợi","Quý Dậu"]};
+const CHI_HANH={"Tý":"Thuỷ","Hợi":"Thuỷ","Dần":"Mộc","Mão":"Mộc","Tỵ":"Hoả","Ngọ":"Hoả",
+"Thân":"Kim","Dậu":"Kim","Thìn":"Thổ","Tuất":"Thổ","Sửu":"Thổ","Mùi":"Thổ"};
+function palaceOf(lines){
+ // lines hao1..6; tra {cung, the}
+ for(let c=1;c<=8;c++){
+  const base=[...TRI[c][2],...TRI[c][2]];
+  const steps=[[6,[]],[1,[0]],[2,[0,1]],[3,[0,1,2]],[4,[0,1,2,3]],[5,[0,1,2,3,4]],[4,[0,1,2,4]],[3,[3,4]]];
+  // du hon: lat 1-5 roi lat lai hao4 ; quy hon: ha quai ve thuan
+  const variants=[[],[0],[0,1],[0,1,2],[0,1,2,3],[0,1,2,3,4],[0,1,2,4],[3,4]];
+  const thes=[6,1,2,3,4,5,4,3];
+  for(let i=0;i<8;i++){const v=[...base];variants[i].forEach(j=>v[j]^=1);
+   if(v.join("")===lines.join(""))return{cung:c,the:thes[i]}}
+ }
+ return{cung:1,the:6};
+}
+function lucHaoLayer(u,l,m){
+ const lines=[...TRI[l][2],...TRI[u][2]];
+ const {cung,the}=palaceOf(lines);
+ const ung=((the+2)%6)+1;
+ const cungE=TRI[cung][1];
+ const nap=[...NAP[l].slice(0,3),...NAP[u].slice(3,6)];
+ const than=nap.map(n=>{const e=CHI_HANH[n.split(" ")[1]];
+  return e===cungE?"Huynh Đệ":SINH[e]===cungE?"Phụ Mẫu":SINH[cungE]===e?"Tử Tôn":KHAC[cungE]===e?"Thê Tài":"Quan Quỷ"});
+ const dongThan=than[m-1];
+ const plain={"Thê Tài":"tiền bạc/tài sản","Quan Quỷ":"công việc/áp lực/quy định",
+  "Phụ Mẫu":"giấy tờ/nhà cửa/người đỡ","Tử Tôn":"kết quả/lối thoát/con cái",
+  "Huynh Đệ":"người ngang hàng/cạnh tranh"};
+ const theThan=than[the-1],ungThan=than[ung-1];
+ return `\n\nNhìn thêm theo Lục Hào: quẻ thuộc cung ${TRI[cung][0]} hành ${cungE}. Vị trí của bạn (thế hào ${the}) mang yếu tố ${plain[theThan]}; phía đối tác/hoàn cảnh (ứng hào ${ung}) mang yếu tố ${plain[ungThan]}. Chỗ đang chuyển (hào ${m}, nạp ${nap[m-1]}) mang yếu tố ${plain[dongThan]} — đây là điểm việc sẽ thay đổi rõ nhất.`;
+}
+function kinhDichLayer(u,l,m){
+ return `\n\nNhìn thêm theo Kinh Dịch: trên là ${TRI[u][0]} (${TUONG[u]}), dưới là ${TRI[l][0]} (${TUONG[l]}). Chỗ đang chuyển ở ${HAO_VI[m-1]}. Lời khuyên chung: thuận theo tượng quẻ, hành động đúng vị trí của mình trong giai đoạn này thay vì cố ép kết quả.`;
+}
+
+
+// ===== Am lich Viet Nam (thuat toan Ho Ngoc Duc) + gio chi =====
+const CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+function jdFromDate(dd,mm,yy){const a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;
+ return dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045}
+function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;
+ let Jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;
+ Jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+ const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;
+ const Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;
+ const F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+ let C1=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr)-0.4068*Math.sin(Mpr*dr)
+  +0.0161*Math.sin(2*Mpr*dr)-0.0004*Math.sin(3*Mpr*dr)+0.0104*Math.sin(2*F*dr)
+  -0.0051*Math.sin((M+Mpr)*dr)-0.0074*Math.sin((M-Mpr)*dr)+0.0004*Math.sin((2*F+M)*dr)
+  -0.0004*Math.sin((2*F-M)*dr)-0.0006*Math.sin((2*F+Mpr)*dr)+0.0010*Math.sin((2*F-Mpr)*dr)
+  +0.0005*Math.sin((2*Mpr+M)*dr);
+ const deltat=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3
+  :-0.000278+0.000265*T+0.000262*T2;
+ return Jd1+C1-deltat}
+function sunLongitude(jdn){const T=(jdn-2451545.5)/36525,T2=T*T,dr=Math.PI/180;
+ const M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
+ const L0=280.46645+36000.76983*T+0.0003032*T2;
+ let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(M*dr)
+  +(0.019993-0.000101*T)*Math.sin(2*M*dr)+0.000290*Math.sin(3*M*dr);
+ let L=(L0+DL)*dr;L=L-Math.PI*2*Math.floor(L/(Math.PI*2));return L}
+function lunarMonth11(yy){const off=jdFromDate(31,12,yy)-2415021;
+ const k=Math.floor(off/29.530588853);let nm=newMoon(k);
+ if(sunLongitude(nm)>=Math.PI*1.5)nm=newMoon(k-1);
+ return Math.floor(nm+0.5)}
+function leapMonthOffset(a11){const k=Math.floor((a11-2415021.076998695)/29.530588853+0.5);
+ let last=0,i=1,arc=sunLongitude(newMoon(k+i));
+ do{last=arc;i++;arc=sunLongitude(newMoon(k+i))}while(arc!==last&&i<14);
+ return i-1}
+function solarToLunar(dd,mm,yy){const dayNumber=jdFromDate(dd,mm,yy);
+ const k=Math.floor((dayNumber-2415021.076998695)/29.530588853);
+ let monthStart=Math.floor(newMoon(k)+0.5);
+ if(monthStart>dayNumber)monthStart=Math.floor(newMoon(k-1)+0.5);
+ let a11=lunarMonth11(yy),b11=a11,lunarYear;
+ if(a11>=monthStart){lunarYear=yy;a11=lunarMonth11(yy-1)}
+ else{lunarYear=yy+1;b11=lunarMonth11(yy+1)}
+ const lunarDay=dayNumber-monthStart+1;
+ const diff=Math.floor((monthStart-a11)/29);
+ let lunarLeap=false,lunarMonth=diff+11;
+ if(b11-a11>365){const leapDiff=leapMonthOffset(a11);
+  if(diff>=leapDiff){lunarMonth=diff+10;if(diff===leapDiff)lunarLeap=true}}
+ if(lunarMonth>12)lunarMonth-=12;
+ if(lunarMonth>=11&&diff<4)lunarYear-=1;
+ return{day:lunarDay,month:lunarMonth,year:lunarYear,leap:lunarLeap}}
+function nowLunarData(){const now=new Date();
+ const lun=solarToLunar(now.getDate(),now.getMonth()+1,now.getFullYear());
+ const yearChi=((lun.year+8)%12)+1;               // 2024 Giap Thin = 5
+ const hourChi=Math.floor(((now.getHours()+1)%24)/2)+1; // 23-1h Ty=1
+ return{...lun,yearChi,hourChi,
+  label:`ngày ${lun.day} tháng ${lun.month}${lun.leap?" nhuận":""} âm lịch, năm ${CHI[yearChi-1]}, giờ ${CHI[hourChi-1]} (${now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})} hôm nay)`}}
 
 // Hoc tu moi que: luu lich su + phan hoi + ket qua sau 7 ngay, tren may khach
 let lastReading=null;
