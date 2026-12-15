@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a3a">
+<link rel="alternate" hreflang="vi" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/">
+<link rel="alternate" hreflang="en" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/en/">
+<link rel="alternate" hreflang="th" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/th/">
+<link rel="alternate" hreflang="ko" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/ko/">
+<link rel="alternate" hreflang="ja" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/ja/">
+<link rel="alternate" hreflang="es" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/es/">
+<link rel="alternate" hreflang="fil" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/fil/">
+<link rel="alternate" hreflang="fr" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/fr/">
+<link rel="alternate" hreflang="pt" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/pt/">
+<link rel="alternate" hreflang="hi" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/hi/">
+<link rel="alternate" hreflang="zh-tw" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/zh-tw/">
+<link rel="alternate" hreflang="x-default" href="https://vienridehcm-art.github.io/dong-hanh-tam-linh/">
 <link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin>
 <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <title>Đồng Hành Tâm Linh — Một nơi để lòng bạn nhẹ hơn</title>
@@ -979,6 +991,7 @@ function renderDaily(){const p=loadDailyProfile();const box=document.getElementB
  </div>
  <div id="dailyWeather" hidden></div>
  <label class="doneRow"><input type="checkbox" ${done[dailyKeyDate()]?'checked':''} onchange="markDailyDone(this)"><span>Mình đã làm việc nhỏ hôm nay rồi</span></label>
+ <button class="ghost" onclick="elPlayFixed('chuc-buoi-sang')">🔊 Nghe ông chúc buổi sáng</button>
  <button class="main" onclick="askAboutToday()">Hỏi thêm về ngày hôm nay của mình</button>
  <button class="ghost" onclick="editDailyProfile()">Sửa thông tin của mình</button>
  <button class="ghost" onclick="deleteDailyProfile()">Xoá thông tin đã lưu trên máy này</button>
@@ -1040,8 +1053,7 @@ function elSpokenScript(full,isFollow){
   ? 'Ừ con'+name+' ạ. Ông nhìn tiếp điều này cho con rồi.'
   : 'Con'+name+' ạ. Ông đã lắng nghe điều con kể, và nhìn kỹ cho con rồi.';
  const body=elShortSpeech(full);
- const close='Con cứ thong thả một bước nhỏ hôm nay thôi. Ông chúc con vững lòng, và khi lòng chưa yên, con cứ quay lại kể với ông nhé.';
- return [open,body,close].filter(Boolean).join(' ');
+ return [open,body].filter(Boolean).join(' ');
 }
 function elVoiceSettings(){
  let v={mode:'warm',rate:0.8};
@@ -1085,16 +1097,49 @@ function elBreathParts(text){
  }
  return parts.filter(Boolean);
 }
-const EL={stage:'idle',name:'',dob:'',concern:'',nums:null,lastSpeech:'',lastSpoken:'',warned:false,rec:null,listening:false,speakToken:0};
+const EL={stage:'idle',name:'',dob:'',concern:'',nums:null,lastSpeech:'',lastSpoken:'',warned:false,rec:null,listening:false,speakToken:0,_audio:null,lastAudioKey:'',lastChainKey:'',lastAfterKey:''};
 function elEl(id){return document.getElementById(id)}
 function elExpr(e){const s=elEl('elStage');if(s)s.dataset.expr=e}
-function elSay(text,expr,speakIt){
+function elSay(text,expr,speakIt,audioKey,chainKey,afterKey){
  const shown=elToElder(text);
  elEl('elText').textContent=shown;if(expr)elExpr(expr);
  EL.lastSpeech=shown;EL.lastSpoken=elCleanSpeech(shown);
- if(speakIt!==false)elSpeak(EL.lastSpoken);
+ EL.lastAudioKey=audioKey||'';EL.lastChainKey=chainKey||'';EL.lastAfterKey=afterKey||'';
+ if(speakIt===false)return;
+ if(audioKey)elPlayFixed(audioKey,EL.lastSpoken,chainKey);
+ else elSpeak(EL.lastSpoken,afterKey);
 }
-function elSpeak(text){
+/* Giọng ông lão thu sẵn cho câu cố định; câu trả lời động vẫn giọng trình duyệt, chờ máy chủ giọng đọc */
+const EL_FIXED_FALLBACK={'chuc-ket-buoi':'Con cứ thong thả một bước nhỏ hôm nay thôi. Ông chúc con vững lòng, và khi lòng chưa yên, con cứ quay lại kể với ông nhé.','go-cua':'Khi lòng đã yên, con gõ cửa nhé. Ông đang đợi con ở trong này đây.','chuc-buoi-sang':'Chào buổi sáng con. Ông chúc con một ngày an lành, lòng nhẹ nhàng, việc đến đâu cũng thong thả mà vững vàng nhé.'};
+function elStopAudio(){if(EL._audio){try{EL._audio.pause()}catch(e){}EL._audio=null}}
+function elPlayFixed(key,fallbackText,chainKey){
+ const stage=elEl('elStage');
+ if(elVoiceSettings().mode==='off'){if(stage)stage.classList.remove('speaking');return}
+ const token=++EL.speakToken;
+ try{speechSynthesis.cancel()}catch(e){}
+ elStopAudio();
+ let fell=false;
+ const fallback=()=>{if(fell||token!==EL.speakToken)return;fell=true;EL._audio=null;
+  if(stage)stage.classList.remove('speaking');
+  elSpeak(fallbackText||EL_FIXED_FALLBACK[key]||'');};
+ if(stage)stage.classList.add('speaking');
+ const playUrl=url=>{if(token!==EL.speakToken)return;
+  const a=new Audio(url);EL._audio=a;
+  a.onended=()=>{if(token!==EL.speakToken)return;EL._audio=null;
+   if(chainKey)elPlayFixed(chainKey,EL_FIXED_FALLBACK[chainKey]||'');
+   else if(stage)stage.classList.remove('speaking')};
+  a.onerror=fallback;
+  const pr=a.play();if(pr&&pr.catch)pr.catch(fallback);};
+ EL._audioCache=EL._audioCache||{};
+ if(EL._audioCache[key]){playUrl(EL._audioCache[key]);return}
+ fetch('audio/'+key+'.txt').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
+  .then(b64=>{const bin=atob(b64.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   const url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+   EL._audioCache[key]=url;playUrl(url);})
+  .catch(fallback);
+}
+function elSpeak(text,afterKey){
  try{
   if(!('speechSynthesis'in window))return;
   const set=elVoiceSettings();
@@ -1111,7 +1156,8 @@ function elSpeak(text){
   let i=0;
   const next=()=>{
    if(token!==EL.speakToken)return;
-   if(i>=parts.length){stage.classList.remove('speaking');return}
+   if(i>=parts.length){stage.classList.remove('speaking');
+    if(afterKey)elPlayFixed(afterKey,EL_FIXED_FALLBACK[afterKey]||'');return}
    const part=parts[i];const last=i===parts.length-1;i++;
    const u=new SpeechSynthesisUtterance(part);
    u.lang='vi-VN';if(voice)u.voice=voice;
@@ -1170,10 +1216,10 @@ function elStart(returning){
  if(p){EL.name=p.name||'';EL.dob=p.dob||''}
  elEl('elStage').classList.add('open');
  if(EL.name){EL.stage='concern';
-  elSay('Chào '+EL.name+' thân mến, ông vẫn nhớ con đây. Hôm nay trong lòng con đang hướng về điều gì?','greet');
+  elSay('Chào '+EL.name+' thân mến, ông vẫn nhớ con đây. Hôm nay trong lòng con đang hướng về điều gì?','greet',true,'chao-quay-lai');
   elChips(['Hôm nay của con sẽ như thế nào?','Chiều nay con ký hợp đồng được không?','Việc làm ăn của con sắp tới ra sao?']);
  }else{EL.stage='name';
-  elSay('Chào con, mời con ngồi xuống đây với ông. Ông là ông lão đồng hành AI của Đồng Hành Tâm Linh. Con tên gì để ông gọi cho thân?','greet');
+  elSay('Chào con, mời con ngồi xuống đây với ông. Ông là ông lão đồng hành AI của Đồng Hành Tâm Linh. Con tên gì để ông gọi cho thân?','greet',true,'chao-moi');
   elChips(['Con tên Nam','Con không muốn nói tên']);}
 }
 function elRitual(){
@@ -1182,18 +1228,18 @@ function elRitual(){
  r.innerHTML='<div class="elBreathCircle"></div><p class="elNote">Trước khi gõ cửa, con ngồi yên một chút nhé. Hít vào thật chậm, thở ra thật nhẹ. Điều con đang băn khoăn, cứ để nó hiện lên rõ ràng trong lòng.</p>'+
  '<div class="elRow"><button class="elBtn" type="button" onclick="elKnock()">Con đã tĩnh tâm, gõ cửa</button>'+
  '<button class="elBtn ghost2" type="button" onclick="elSkipRitual()">Vào thẳng với ông</button></div>';
- elSay('Trước khi gõ cửa, con hãy tĩnh tâm một chút. Hít vào thật chậm, thở ra thật nhẹ nhé con.','meditate');
+ elSay('Trước khi gõ cửa, con hãy tĩnh tâm một chút. Hít vào thật chậm, thở ra thật nhẹ nhé con.','meditate',true,'tinh-tam','go-cua');
 }
 function elKnock(){elEl('elRitual').innerHTML='';elStart(false)}
 function elSkipRitual(){elEl('elRitual').innerHTML='';elStart(true)}
 function elChooseNumber(){
  EL.stage='number';elExpr('listen');
- elSay('Để ông xem cho con, con chọn một cách lấy số mà lòng con thích nhé. Lắc xúc xắc, lắc xăm, tự chọn hai con số, hay chỉ cần điều con vừa kể cũng đủ.','listen');
+ elSay('Để ông xem cho con, con chọn một cách lấy số mà lòng con thích nhé. Lắc xúc xắc, lắc xăm, tự chọn hai con số, hay chỉ cần điều con vừa kể cũng đủ.','listen',true,'chon-so');
  elChips(['Lắc xúc xắc','Lắc xăm','Con tự chọn số','Chỉ cần điều con vừa kể']);
 }
 function elMeditateThenAnswer(){
  EL.stage='meditate';elExpr('meditate');elChips([]);
- elSay('Con ngồi yên với ông một chút nhé. Ông lắng nghe điều con đang hỏi, và nhìn xem hôm nay của con đang chuyển theo hướng nào.','meditate');
+ elSay('Con ngồi yên với ông một chút nhé. Ông lắng nghe điều con đang hỏi, và nhìn xem hôm nay của con đang chuyển theo hướng nào.','meditate',true,'thien');
  const r=elEl('elRitual');
  r.innerHTML='<div class="elRow"><button class="elBtn" type="button" onclick="elAnswer()">Nghe kết quả ngay</button></div>';
  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1216,7 +1262,7 @@ function elAnswer(){
  EL.lastFull=full;EL.stage='follow';
  const elderFull=elToElder(full);
  EL.lastSpoken=elSpokenScript(full,false);
- elSay(EL.lastSpoken,'smile');
+ elSay(EL.lastSpoken,'smile',true,'','', 'chuc-ket-buoi');
  elEl('elText').textContent=elderFull+'\n\nCon muốn hỏi tiếp điều gì liên quan, cứ kể với ông nhé.';
  elChips(['Chiều nay con ký hợp đồng được không?','Việc này tiền bạc ra sao?','Khi nào thì nên làm?','Có ai đỡ con trong việc này không?']);
  elEl('elVideoBtn').hidden=false;elEl('elShare').hidden=false;
@@ -1231,7 +1277,7 @@ function elHandle(raw){
   elSay('Con ơi, ông nghe lòng con đang rất nặng. Lúc này điều quan trọng nhất là con được an toàn. Con gọi cấp cứu 115 ngay, hoặc gọi một người thân ở bên cạnh con nhé. Ông ở đây với con, mình chưa xem việc gì khác lúc này đâu.','sad');
   elChips(['Con sẽ gọi người thân']);return}
  if(mood==='rude'&&!EL.warned){EL.warned=true;
-  elSay('Ở đây mình nói với nhau nhẹ nhàng thôi con nhé. Ông vẫn ở đây lắng nghe con. Con đang thật lòng băn khoăn điều gì, kể ông nghe nào?','stern');
+  elSay('Ở đây mình nói với nhau nhẹ nhàng thôi con nhé. Ông vẫn ở đây lắng nghe con. Con đang thật lòng băn khoăn điều gì, kể ông nghe nào?','stern',true,'nhac-nhe');
   return}
  if(EL.stage==='name'){
   if(/không muốn|không nói|bỏ qua/.test(text.toLowerCase())){EL.name=''}
@@ -1241,7 +1287,7 @@ function elHandle(raw){
   elChips(['26/02/1987','Con không nhớ rõ']);return}
  if(EL.stage==='dob'){
   EL.dob=elParseDob(text);EL.stage='concern';elExpr('listen');
-  elSay('Ông nhớ rồi con nhé. Hôm nay trong lòng con đang hướng về điều gì?','listen');
+  elSay('Ông nhớ rồi con nhé. Hôm nay trong lòng con đang hướng về điều gì?','listen',true,'hoi-ban-khoan');
   elChips(['Hôm nay của con sẽ như thế nào?','Công việc làm ăn của con có tốt không?','Chuyện tình cảm của con sắp tới ra sao?']);return}
  if(EL.stage==='number'){
   const low=text.toLowerCase();
@@ -1366,8 +1412,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  elEl('elSend').onclick=()=>elHandle(elEl('elInput').value);
  elEl('elInput').addEventListener('keydown',e=>{if(e.key==='Enter')elHandle(elEl('elInput').value)});
  elEl('elMic').onclick=elMic;
- elEl('elStop').onclick=()=>{EL.speakToken++;try{speechSynthesis.cancel()}catch(e){}elEl('elStage').classList.remove('speaking')};
- elEl('elReplay').onclick=()=>elSpeak(EL.lastSpoken||elShortSpeech(EL.lastFull||EL.lastSpeech)||EL.lastSpeech);
+ elEl('elStop').onclick=()=>{EL.speakToken++;elStopAudio();try{speechSynthesis.cancel()}catch(e){}elEl('elStage').classList.remove('speaking')};
+ elEl('elReplay').onclick=()=>{if(EL.lastAudioKey)elPlayFixed(EL.lastAudioKey,EL.lastSpoken,EL.lastChainKey);else elSpeak(EL.lastSpoken||elShortSpeech(EL.lastFull||EL.lastSpeech)||EL.lastSpeech,EL.lastAfterKey)};
  elEl('elRitualBtn').onclick=elRitual;
  elEl('elVideoBtn').onclick=elMakeVideo;
  elEl('elLinkBtn').onclick=elSubmitLink;
@@ -1381,4 +1427,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(seen)elStart(true);else elRitual();}
 });
 </script>
+<script src="i18n.js" defer></script>
 </body></html>
