@@ -93,3 +93,6 @@ Mục `#ong-lao` đầu trang chủ: cảnh cổng vườn thiền, khói nhang,
 
 ## Hai dạng xem trên trang chủ (thầy lệnh 15/12/2026 21:13)
 Đầu trang chủ có hai lựa chọn lớn: **Trò chuyện cùng thầy** (nghi thức + giọng nói với ông lão; BẮT BUỘC cung cấp thông tin cơ bản trước — tên, ngày sinh; giờ sinh/nơi ở không bắt buộc — lưu trên máy khách, lần sau không hỏi lại, sửa/xoá ở mục Buổi sáng) và **Nhắn tin xem nhanh** (gõ điều băn khoăn nhận lời gợi ý ngay, không bắt buộc thông tin). Hai dạng dùng chung hồ sơ/mạch/nhật ký: nhắn tin có điền tên+ngày sinh thì lưu chung hồ sơ, sang trò chuyện không nhập lại; kết quả nối mạch. Menu: Trang chủ, Trò chuyện cùng thầy, Nhắn tin xem nhanh, Buổi sáng của bạn, Nhật ký, Bài viết, Hỏi đáp, Hỏi ngay.
+
+## Hài hoà toàn website (thầy lệnh 15/12/2026 21:55)
+Thứ tự trang chủ: Trò chuyện cùng thầy → Nhắn tin xem nhanh → Buổi sáng của bạn → Ba bước → Nhật ký → Bài viết → Hỏi đáp. Mọi trang (gồm bài viết) cùng khung: logo, nút Chữ to hơn, menu xổ đủ hai dạng xem + buổi sáng, chân trang đủ mục, theme-color #101a3a. Bo góc/bóng/khoảng cách thống nhất, nút vàng đậm #8a6d1f cho tương phản, tôn trọng giảm chuyển động. Hội đồng mỗi lượt rà/sửa toàn diện, không dừng ở một hai mục nhỏ.
