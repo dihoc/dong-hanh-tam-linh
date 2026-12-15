@@ -81,3 +81,6 @@ Logo hoa sen cách điệu SVG vàng #f3d98b trên xanh đậm #101a3a (`logo.sv
 ## Chuẩn giọng văn (thầy chốt 15/12/2026 20:15)
 Khẩu hiệu duy nhất toàn website: "Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định." Không dùng khẩu hiệu cũ ("Không mê tín dị đoan...", "Không hù doạ · Không phán chắc...") ở bất cứ chỗ khách nhìn thấy.
 Giọng văn: nhẹ nhàng, ấm áp, như người bạn đồng hành hiền hoà; xưng "bạn", tự xưng "mình"; câu ngắn, dễ nghe; tránh mệnh lệnh khô (nhập/chọn/bấm lặp lại), tránh chữ cứng và kỹ thuật, không thuật ngữ phương pháp, không phán xét, không hù doạ. Ví dụ: "Điều bạn đang băn khoăn" thay cho "Việc bạn muốn xem"; nút "Nghe lời gợi ý cho mình" thay cho "Xem kết quả".
+
+## Hỏi tiếp liên tục, mạch lạc (thầy lệnh 15/12/2026 20:27)
+Sau mỗi kết quả có ô "Bạn muốn hỏi tiếp điều gì liên quan?" kèm câu gợi ý bấm nhanh và nút "Bắt đầu một điều mới". Khách hỏi tiếp không nhập lại tên/ngày sinh/số; hệ thống giữ ngữ cảnh cả mạch (tên, ngày sinh, các câu đã hỏi + ý chính), luận câu mới theo khoảnh khắc hỏi tiếp, mở đầu nối với câu trước, chỉ ra nhất quán/nét mới, không mâu thuẫn, không lặp nguyên văn. Hiển thị dòng trò chuyện liên tục (câu hỏi → lời gợi ý → hỏi tiếp), tự cuộn tới câu mới nhất. Nhật ký lưu cả mạch (turns) trong một bản ghi, ghi kết quả thực tế sau 7 ngày cho cả mạch; dữ liệu cũ không mất.

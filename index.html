@@ -115,7 +115,16 @@ section,h2[id],h3[id]{scroll-margin-top:84px}
 .skip-link:focus{top:0}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b8912f;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-</style><link rel="icon" type="image/svg+xml" href="logo.svg"></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
+</style><link rel="icon" type="image/svg+xml" href="logo.svg"><style>
+#thread{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.bubbleQ{align-self:flex-end;max-width:88%;background:var(--navy);color:#fff;border-radius:18px 18px 4px 18px;padding:14px 18px;font-size:17px;white-space:pre-wrap}
+.bubbleQ small{display:block;opacity:.75;font-size:13px;margin-bottom:4px}
+.bubbleA{align-self:flex-start;max-width:96%;background:var(--cream);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:18px 20px;font-size:17px;white-space:pre-wrap}
+#followBox{margin-top:20px;background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:18px}
+#followBox .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#followBox .chips button{background:#eee3c8;color:var(--ink);border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;min-height:46px;text-align:left}
+button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding:13px 20px;font-size:16px;cursor:pointer;min-height:50px;width:100%;margin-top:10px;color:var(--ink)}
+</style></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
 <header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
@@ -143,7 +152,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <p>Bạn ghi lại dãy số quen thuộc của mình, phần còn lại cứ để mình lo.</p>
 <label>Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0988819951"></div>
 <button class="main" onclick="cast()">Nghe lời gợi ý cho mình</button>
-<div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 26/02/1987, đang băn khoăn số điện thoại 0988819951 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div>
+<div id="thread"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 26/02/1987, đang băn khoăn số điện thoại 0988819951 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div></div>
 <div id="feedbackBox" hidden>
 <label>Lời gợi ý này có chạm tới điều bạn đang trải qua không?</label>
 <div class="tabs">
@@ -152,6 +161,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <button onclick="giveFeedback('Chưa đúng lắm')">Chưa đúng lắm</button>
 <button onclick="giveFeedback('Mình chờ xem thêm đã')">Mình chờ xem thêm đã</button>
 </div><p class="note" id="feedbackThanks"></p></div>
+<div id="followBox" hidden>
+<label>Bạn muốn hỏi tiếp điều gì liên quan?</label>
+<p class="note" style="margin:4px 0">Cứ hỏi tiếp như đang trò chuyện với mình thôi. Mình vẫn nhớ điều bạn vừa kể, bạn không cần kể lại từ đầu đâu.</p>
+<div class="chips">
+<button type="button" onclick="chipFollow(this)">Chiều nay tôi ký hợp đồng được không?</button>
+<button type="button" onclick="chipFollow(this)">Việc này tiền bạc ra sao?</button>
+<button type="button" onclick="chipFollow(this)">Khi nào thì nên làm?</button>
+<button type="button" onclick="chipFollow(this)">Có ai đỡ mình trong việc này không?</button>
+</div>
+<textarea id="fq" rows="2" placeholder="Ví dụ: 1 giờ chiều nay tôi ký hợp đồng được không?"></textarea>
+<button class="main" onclick="askFollow()">Hỏi tiếp với mình</button>
+<button class="ghost" onclick="newThread()">Bắt đầu một điều mới</button>
+</div>
 <p class="note">Mình nói thật với bạn nhé: người đang trò chuyện cùng bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật. Lời gợi ý chỉ để bạn có thêm một góc nhìn, quyết định vẫn luôn là của bạn, và không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lúc này lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm một người thân bên cạnh ngay nhé.</p>
 </section>
 
@@ -189,7 +211,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <section id="hoi-dap"><h2>Bạn thắc mắc, mình thưa</h2>
 <details><summary>Mình không biết gì về tâm linh, có dùng được không?</summary><p>Được chứ bạn. Bạn chỉ cần kể điều đang băn khoăn bằng lời của mình. Phần còn lại cứ để mình lo, lời gợi ý cũng sẽ bằng lời thường ngày thôi.</p></details>
 <details><summary>Lời gợi ý có chắc chắn đúng không?</summary><p>Mình không dám hứa chắc điều gì đâu bạn. Đây chỉ là một góc nhìn để bạn tham khảo, để lòng sáng hơn trước khi quyết định. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé.</p></details>
-<details><summary>Một điều mình hỏi nhiều lần được không?</summary><p>Bạn cứ hỏi lại khi lòng còn chưa yên. Chỉ là hỏi dồn dập nhiều lần trong lúc đang rối thường làm mình rối thêm. Bạn thử để vài ngày, nhìn lại xem việc đã chuyển thế nào, rồi hẵng hỏi tiếp nhé.</p></details>
+<details><summary>Mình hỏi tiếp những điều liên quan được không?</summary><p>Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp ngay bên dưới, chẳng hạn hỏi hôm nay thế nào rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ mạch điều bạn đang kể và nối lời gợi ý cho liền mạch, bạn không cần kể lại từ đầu. Khi muốn hỏi một điều khác hẳn, bạn chạm "Bắt đầu một điều mới" nhé.</p></details>
 <details><summary>Điều mình kể có bị gửi đi đâu không?</summary><p>Không đâu bạn. Nhật ký và những điều bạn đã kể chỉ ở ngay trên máy của bạn. Lời gợi ý cũng được tính ngay tại đây, câu chuyện của bạn không đi đâu cả.</p></details>
 </section>
 </main>
@@ -235,7 +257,7 @@ function cast(){
  const dob=(document.getElementById('cdob').value||'').trim();
  const question=q.value.trim();
  let P,T,note="";window.__dong=null;
- const useNow=()=>{const nd=nowLunarData();P=nd.yearChi+nd.month+nd.day;T=P+nd.hourChi;window.__dong=T;
+ const useNow=()=>{const nd=nowLunarData();P=nd.yearChi+nd.month+nd.day;T=P+nd.hourChi+(window.__nowOffset||0);window.__dong=T;
    note="Mình dựa vào chính khoảnh khắc bạn đang kể, lúc "+new Date().toLocaleString('vi-VN')+", để gửi lời gợi ý này.";};
  if(cur==="long"){const digits=long.value.replace(/\D/g,"");
   if(digits.length<2){useNow()}
@@ -261,16 +283,28 @@ function cast(){
   "Thê Tài":"việc này gắn với tiền bạc, và bạn nắm được nếu chủ động một chút",
   "Quan Quỷ":"việc này mang theo chút áp lực, thường từ công việc, cấp trên hay quy định"};
  const rel=relPlain[luc(TRI[su][1],taE)];
- const hello=name?`Chào ${name} thân mến${dob?` (sinh ngày ${dob})`:""},\n`:"Chào bạn thân mến,\n";
- result.textContent=hello+(question?`Điều bạn đang băn khoăn: ${question}\n`:"")+note+"\n\n"+
+ const summary=cap(MEAN[HEX[u+","+l]]||"")+". Nhìn chung, "+rel+".";
+ const isFollow=!!window.__follow;
+ let hello;
+ if(isFollow&&thread&&thread.turns.length){
+  const prev=thread.turns[thread.turns.length-1];
+  const same=prev.relKey===luc(TRI[su][1],taE);
+  hello=`Nối với điều bạn vừa hỏi${prev.q?` — “${prev.q}”`:""}, mình cùng nhìn tiếp nhé. `+
+   (same?`Mạch việc vẫn nhất quán với điều mình vừa chia sẻ: ${prev.summary} Điều bạn hỏi thêm lần này nằm ngay trong mạch ấy.\n\n`
+        :`Lần này có một nét mới hiện lên, nhưng vẫn nối liền với mạch trước: ${prev.summary} Bạn cứ yên tâm, hai điều này bổ sung cho nhau chứ không trái nhau đâu.\n\n`);
+ } else {
+  hello=name?`Chào ${name} thân mến${dob?` (sinh ngày ${dob})`:""},\n`:"Chào bạn thân mến,\n";
+ }
+ const answerText=hello+(question&&!isFollow?`Điều bạn đang băn khoăn: ${question}\n`:"")+note+"\n\n"+
  `Việc của bạn lúc này:\n${cap(MEAN[HEX[u+","+l]]||"")}. Nhìn chung, ${rel}.\n${L.tien}\n${L.viec}\n\n`+
  `Điều còn ẩn bên trong:\n${cap(MEAN[HEX[hoU+","+hoL]]||"")}.\n${L.giup}\n${L.canh}\n\n`+
  `Xu hướng sắp tới:\n${cap(MEAN[HEX[biU+","+biL]]||"")}.\n${L.thoat}\n${L.viThe}\n\n`+
  `Diễn biến theo thời gian, từ gần đến xa:${don}\n\n`+
  `Một bước nhỏ cho bạn:\nBạn thử chọn một việc thật nhỏ, làm được ngay trong hôm nay thôi. Rồi vài ngày sau, mình cùng nhìn lại xem mọi thứ đã chuyển thế nào nhé. Đây chỉ là lời gợi ý, quyết định vẫn luôn là của bạn.\n\n`+
- `Lúc bạn nên để ý:\n${L.thoiDiem}\n\nChúc bạn vững lòng. Khi nào lòng còn chưa yên, bạn cứ quay lại kể với mình nhé.`+
- recordReading(question,HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE),name);
- const hdr=document.querySelector('header.site');const y=result.getBoundingClientRect().top+window.scrollY-((hdr?hdr.offsetHeight:0)+16);window.scrollTo({top:y,behavior:'smooth'});
+ `Lúc bạn nên để ý:\n${L.thoiDiem}\n\nChúc bạn vững lòng. Khi nào lòng còn chưa yên, bạn cứ hỏi tiếp ngay bên dưới, mình vẫn ở đây cùng bạn.`;
+ const pastNote=recordReading(question,HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE),name,summary,dob);
+ appendTurn(question,answerText+pastNote);
+ window.__follow=false;
 }
 function cap(t){return t?t.charAt(0).toUpperCase()+t.slice(1):t}
 
@@ -455,11 +489,58 @@ function nowLunarData(){const now=new Date();
 let lastReading=null;
 function loadReadings(){try{return JSON.parse(localStorage.getItem('dhtl_readings')||'[]')}catch(e){return[]}}
 function saveReadings(a){localStorage.setItem('dhtl_readings',JSON.stringify(a.slice(0,200)))}
-function recordReading(q,chanh,ho,bien,rel,name){
+let thread=null;
+function esc(t){return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function appendTurn(question,answer){
+ const th=document.getElementById('thread');
+ const ph=document.getElementById('result');if(ph)ph.remove();
+ const bq=document.createElement('div');bq.className='bubbleQ';
+ bq.innerHTML='<small>Bạn hỏi</small>'+esc(question||'(bạn chưa kể rõ điều băn khoăn)');
+ const ba=document.createElement('div');ba.className='bubbleA';ba.textContent=answer;
+ th.appendChild(bq);th.appendChild(ba);
+ const fb=document.getElementById('followBox');if(fb)fb.hidden=false;
+ const hdr=document.querySelector('header.site');
+ const y=bq.getBoundingClientRect().top+window.scrollY-((hdr?hdr.offsetHeight:0)+16);
+ window.scrollTo({top:y,behavior:'smooth'});
+}
+function chipFollow(btn){document.getElementById('fq').value=btn.textContent.trim();askFollow()}
+function askFollow(){
+ const fq=document.getElementById('fq');const question=fq.value.trim();
+ if(!question){fq.focus();return}
+ if(!thread)return;
+ // Du kien moi theo khoanh khac hoi tiep; moi luot hoi la mot khoanh khac rieng
+ const nd=nowLunarData();const turn=thread.turns.length;
+ window.__follow=true;
+ document.getElementById('q').value=question;
+ // cast() doc form; tam dat che do khoanh khac hien tai + lech theo luot hoi
+ const savedCur=cur;cur='none';
+ const origNow=window.__nowOffset||0;window.__nowOffset=turn;
+ cast();
+ window.__nowOffset=origNow;cur=savedCur;
+ fq.value='';
+}
+function newThread(){
+ thread=null;lastReading=null;window.__follow=false;
+ document.getElementById('thread').innerHTML='<div id="result">Mình sẵn sàng lắng nghe một điều mới của bạn. Cứ kể bằng lời của bạn thôi, nhẹ nhàng nhé.</div>';
+ document.getElementById('followBox').hidden=true;
+ document.getElementById('feedbackBox').hidden=true;
+ document.getElementById('q').value='';document.getElementById('fq').value='';
+ document.getElementById('hoi').scrollIntoView({behavior:'smooth'});
+}
+function recordReading(q,chanh,ho,bien,rel,name,summary,dob){
  const arr=loadReadings();
- const past=arr.filter(x=>x.chanh===chanh&&x.outcome);
- lastReading={d:new Date().toISOString(),q:q||'(bạn chưa kể rõ điều băn khoăn)',name:name||'',chanh,ho,bien,rel,bang:window.__bang||[],feedback:'',outcome:''};
- arr.unshift(lastReading);saveReadings(arr);
+ const past=arr.filter(x=>x.chanh===chanh&&x.outcome&&(!thread||x.threadId!==thread.id));
+ const turnRec={q:q||'(bạn chưa kể rõ điều băn khoăn)',summary:summary||'',relKey:rel,chanh,ho,bien,d:new Date().toISOString()};
+ if(window.__follow&&thread){
+  thread.turns.push(turnRec);
+  const entry=arr.find(x=>x.threadId===thread.id);
+  if(entry){entry.turns=thread.turns;entry.q=thread.turns.map(t=>t.q).join(' → ');lastReading=entry;}
+  saveReadings(arr);
+ }else{
+  thread={id:'t'+Date.now(),name:name||'',dob:dob||'',turns:[turnRec]};
+  lastReading={d:new Date().toISOString(),q:turnRec.q,name:name||'',dob:dob||'',threadId:thread.id,turns:thread.turns,chanh,ho,bien,rel,bang:window.__bang||[],feedback:'',outcome:''};
+  arr.unshift(lastReading);saveReadings(arr);
+ }
  const fb=document.getElementById('feedbackBox');if(fb){fb.hidden=false;
   document.getElementById('feedbackThanks').textContent='';}
  renderLearning();
@@ -468,7 +549,7 @@ function recordReading(q,chanh,ho,bien,rel,name){
 Mình còn nhớ lần trước bạn cũng từng băn khoăn một điều có diễn biến tương tự, và bạn ghi lại là "${past[0].outcome}". Bạn thử so với lần này xem sao nhé.`:'';
 }
 function giveFeedback(v){if(!lastReading)return;
- const arr=loadReadings();if(arr[0])arr[0].feedback=v;saveReadings(arr);
+ const arr=loadReadings();const e=thread?arr.find(x=>x.threadId===thread.id):arr[0];if(e)e.feedback=v;saveReadings(arr);
  document.getElementById('feedbackThanks').textContent=
   'Cảm ơn bạn đã chia sẻ với mình. Mình đã ghi nhớ rồi. Vài ngày nữa bạn quay lại góc nhỏ của mình, kể xem việc đã diễn ra thế nào nhé.';
  renderLearning()}
@@ -491,7 +572,7 @@ function renderLearning(){const el=document.getElementById('learnStats');if(!el)
      <button onclick="setOutcome(${i},'Đúng như lời gợi ý')">Đúng như lời gợi ý</button>
      <button onclick="setOutcome(${i},'Khác hẳn lời gợi ý')">Khác hẳn lời gợi ý</button></div>`;
   return `<div class="jitem"><small>${new Date(x.d).toLocaleString('vi-VN')}</small>
-   <p><b>${x.q.replace(/</g,'&lt;')}</b></p>
+   <p><b>${x.q.replace(/</g,'&lt;')}</b></p>${x.turns&&x.turns.length>1?`<p class="note">Mạch trò chuyện ${x.turns.length} câu hỏi liên tục. Ý chính gần nhất: ${esc(x.turns[x.turns.length-1].summary||'')}</p>`:''}
    ${x.feedback?`<p>Bạn từng chia sẻ: ${x.feedback}</p>`:''}${ask}</div>`}).join('')}
 function exportLearning(){const data={exported:new Date().toISOString(),
  readings:loadReadings(),journal:JSON.parse(localStorage.getItem('dhtl_journal')||'[]')};
