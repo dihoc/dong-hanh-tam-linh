@@ -122,6 +122,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 body.bigfont{font-size:20px}body.bigfont .bubbleA,body.bigfont .bubbleQ{font-size:20px}
 body.bigfont input,body.bigfont textarea,body.bigfont select{font-size:19px}
 #fontBtn{background:none;border:1px solid #f3d98b;color:#f3d98b;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:44px;margin-right:8px}
+
+#buoi-sang{background:linear-gradient(160deg,#fffdf6,#fdf3d8)}
+.dailyCard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.dailyScore{font-size:52px;font-weight:800;color:#101a3a;line-height:1}
+.dailyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.dailyGrid .card{margin:0}
+.dailyGrid h3{margin:0 0 6px;font-size:17px}
+#dailyWeather{margin-top:14px;background:#eef4fb;border-radius:12px;padding:14px 16px}
+.doneRow{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:17px}
+.doneRow input{width:24px;height:24px;flex:none;margin-top:2px}
 </style><link rel="icon" type="image/svg+xml" href="logo.svg"><style>
 #thread{margin-top:16px;display:flex;flex-direction:column;gap:14px}
 .bubbleQ{align-self:flex-end;max-width:88%;background:var(--navy);color:#fff;border-radius:18px 18px 4px 18px;padding:14px 18px;font-size:17px;white-space:pre-wrap}
@@ -132,7 +142,7 @@ body.bigfont input,body.bigfont textarea,body.bigfont select{font-size:19px}
 #followBox .chips button{background:#eee3c8;color:var(--ink);border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;min-height:46px;text-align:left}
 button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding:13px 20px;font-size:16px;cursor:pointer;min-height:50px;width:100%;margin-top:10px;color:var(--ink)}
 </style></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
-<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
+<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
 <p>Bạn cứ kể ra ở đây. Mình cùng bạn nhìn lại việc đang diễn ra, điều còn ẩn bên trong và hướng đi sắp tới. Tất cả bằng lời thường ngày, nhẹ nhàng thôi, để lòng bạn sáng hơn một chút.</p>
@@ -140,6 +150,29 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 <div class="trust"><span>Miễn phí</span><span>Chỉ cần kể bằng lời của bạn</span><span>Một phút là có lời gợi ý</span><span>Riêng tư, chỉ ở trên máy của bạn</span></div>
 </header>
 <main id="noi-dung" tabindex="-1">
+<section id="buoi-sang"><h2>Buổi sáng của bạn</h2>
+<p class="sub">Mỗi buổi sáng, mình gửi bạn một lời chúc an lành và vài gợi ý nhỏ dành riêng cho bạn trong ngày hôm nay. Bạn chỉ cần chia sẻ một lần thôi, những lần sau mình sẽ nhớ để chào bạn.</p>
+<div id="dailyForm">
+<label>Mình gọi bạn là gì cho thân mật?</label>
+<input id="dName" placeholder="Ví dụ: Nam">
+<label>Ngày sinh của bạn</label>
+<input id="dDob" placeholder="Ví dụ: 26/02/1987">
+<label>Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
+<select id="dHour"><option value="">Mình không nhớ rõ</option>
+<option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option>
+<option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option>
+<option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
+<option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option>
+<option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
+<option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
+<label>Nơi bạn đang sống <span style="font-weight:400;color:#454c63">(để mình xem thời tiết giúp bạn, không bắt buộc)</span></label>
+<input id="dCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh">
+<button class="main" onclick="saveDailyProfile()">Lưu lại, mỗi sáng chào mình nhé</button>
+<p class="reassure">Những điều này chỉ ở trên máy của bạn. Riêng tên thành phố, mình dùng để tra thời tiết giúp bạn thôi.</p>
+</div>
+<div id="dailyResult" hidden></div>
+</section>
+
 <section id="hoi"><h2>Mình lắng nghe bạn</h2>
 <p class="sub">Bạn không cần chuẩn bị gì đâu. Cứ kể điều đang ở trong lòng, mình sẽ gửi lại một góc nhìn dịu dàng để bạn tham khảo.</p>
 <label>Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#5a6076">(không bắt buộc)</span></label>
@@ -603,7 +636,131 @@ function exportLearning(){const data={exported:new Date().toISOString(),
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  a.download='dong-hanh-tam-linh-du-lieu-hoc.json';a.click()}
 
-document.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem('dhtl_bigfont')){document.body.classList.add('bigfont');document.getElementById('fontBtn').textContent='Chữ vừa lại'}}catch(e){}renderJournal();renderLearning();
+
+// Goi y moi ngay danh rieng cho tung nguoi (may ben trong tinh tu ngay gio sinh)
+const CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+const CAN_HANH=["Mộc","Mộc","Hoả","Hoả","Thổ","Thổ","Kim","Kim","Thuỷ","Thuỷ"];
+const CHI_HANH2=["Thuỷ","Thổ","Mộc","Mộc","Thổ","Hoả","Hoả","Thổ","Kim","Kim","Thổ","Thuỷ"];
+function pillarYear(lunarYear){const i=((lunarYear-4)%60+60)%60;return{can:i%10,chi:i%12}}
+function pillarMonth(yearCan,lunarMonth){const start=[2,4,6,8,0][yearCan%5];return{can:(start+lunarMonth-1)%10,chi:(lunarMonth+1)%12}}
+function pillarDay(dd,mm,yy){const i=((jdFromDate(dd,mm,yy)-11)%60+60)%60;return{can:i%10,chi:i%12}}
+function pillarHour(dayCan,hourChi){const start=[0,2,4,6,8][dayCan%5];return{can:(start+hourChi-1)%10,chi:hourChi-1}}
+function fourPillars(dd,mm,yy,hourChi){const lun=solarToLunar(dd,mm,yy);const y=pillarYear(lun.year);
+ const mo=pillarMonth(y.can,lun.month);const d=pillarDay(dd,mm,yy);
+ const h=hourChi?pillarHour(d.can,hourChi):null;return{year:y,month:mo,day:d,hour:h}}
+function hashStr(t){let h=2166136261;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return Math.abs(h)}
+const DAILY_COLOR={"Mộc":"xanh lá cây","Hoả":"đỏ hoặc hồng nhạt","Thổ":"vàng hoặc nâu ấm","Kim":"trắng hoặc bạc","Thuỷ":"xanh dương hoặc đen"};
+const DAILY_CAUTION={
+ "Mộc":"Hôm nay bạn nhẹ nhàng với lời nói một chút, tránh quyết định lúc đang nóng lòng nhé.",
+ "Hoả":"Hôm nay bạn để ý giữ bình tĩnh khi đi đường và khi trò chuyện việc quan trọng nhé.",
+ "Thổ":"Hôm nay bạn đừng ôm quá nhiều việc một lúc, chia nhỏ ra sẽ nhẹ hơn nhiều.",
+ "Kim":"Hôm nay bạn cẩn thận giấy tờ và tiền bạc, kiểm tra lại một lần trước khi gửi đi nhé.",
+ "Thuỷ":"Hôm nay bạn để ý sức khoẻ và giấc nghỉ, đừng thức quá khuya nhé."};
+const DAILY_SMALL=["Gửi một lời cảm ơn tới người đã giúp bạn gần đây.","Đi bộ thong thả mười phút và hít thở sâu.","Dọn một góc nhỏ trong nhà cho thoáng mắt.","Uống đủ nước và ăn một bữa thật tử tế.","Viết ra ba điều bạn biết ơn trong hôm nay.","Gọi hỏi thăm một người thân đã lâu chưa trò chuyện.","Hoàn thành một việc nhỏ đã để lâu, chỉ một việc thôi.","Ngồi yên năm phút, không điện thoại, chỉ nghe hơi thở của mình.","Mỉm cười với chính mình trong gương trước khi ra khỏi nhà.","Đọc vài trang sách bạn yêu thích trước khi ngủ."];
+const DAILY_WISH=["Chúc bạn một ngày an lành, lòng nhẹ như mây sớm.","Chúc bạn hôm nay vững lòng, việc đến đâu gỡ đến đó.","Chúc bạn một buổi sáng trong trẻo và một ngày nhiều niềm vui nhỏ.","Chúc bạn hôm nay gặp người hiền, nghe lời dễ thương.","Chúc bạn thân khoẻ, tâm yên, bước chân thong thả.","Chúc bạn hôm nay làm việc gì cũng suôn sẻ và nhẹ nhàng.","Chúc bạn một ngày đủ đầy, không vội, không lo."];
+const GOOD_HOURS={0:["7–9 giờ sáng","11 giờ trưa – 1 giờ chiều"],1:["5–7 giờ sáng","9–11 giờ trưa"],2:["7–9 giờ sáng","3–5 giờ chiều"],3:["5–7 giờ sáng","11 giờ trưa – 1 giờ chiều"],4:["9–11 giờ trưa","5–7 giờ tối"],5:["7–9 giờ sáng","1–3 giờ chiều"]};
+function parseDob(t){const m=(t||"").trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);if(!m)return null;
+ const d=+m[1],mo=+m[2],y=+m[3];if(d<1||d>31||mo<1||mo>12||y<1900||y>2100)return null;return{d,mo,y}}
+function dailySuggestion(profile,when){
+ const dob=parseDob(profile.dob);if(!dob)return null;
+ const fp=fourPillars(dob.d,dob.mo,dob.y,profile.hourChi||null);
+ const me=CAN_HANH[fp.day.can];
+ const counts={};[fp.year,fp.month,fp.day,fp.hour].filter(Boolean).forEach(p=>{
+  counts[CAN_HANH[p.can]]=(counts[CAN_HANH[p.can]]||0)+1;
+  counts[CHI_HANH2[p.chi]]=(counts[CHI_HANH2[p.chi]]||0)+1});
+ const today=pillarDay(when.getDate(),when.getMonth()+1,when.getFullYear());
+ const todayEl=CAN_HANH[today.can];
+ let score=68,rel="";
+ if(SINH[todayEl]===me){score+=14;rel="nâng đỡ"}
+ else if(todayEl===me){score+=8;rel="đồng hành"}
+ else if(KHAC[me]===todayEl){score+=10;rel="chủ động"}
+ else if(KHAC[todayEl]===me){score-=5;rel="thong thả"}
+ else{score-=1;rel="cho đi"}
+ const key=(profile.name||"")+"|"+profile.dob+"|"+when.getFullYear()+"-"+(when.getMonth()+1)+"-"+when.getDate();
+ const h=hashStr(key);score+=(h%11)-4;score=Math.max(55,Math.min(96,score));
+ const favour=Object.keys(SINH).find(e=>SINH[e]===me);
+ const colorEl=(score>=78?favour:me);
+ const hours=GOOD_HOURS[today.chi%6];
+ return{name:profile.name||"bạn",score,rel,me,todayEl,
+  caution:DAILY_CAUTION[todayEl],color:DAILY_COLOR[colorEl],
+  goHour:hours[h%hours.length],small:DAILY_SMALL[h%DAILY_SMALL.length],
+  wish:DAILY_WISH[(h+when.getDate())%DAILY_WISH.length],
+  pillars:fp};}
+function dailyKeyDate(){const n=new Date();return n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate()}
+function loadDailyProfile(){try{return JSON.parse(localStorage.getItem('dhtl_daily_profile')||'null')}catch(e){return null}}
+function saveDailyProfile(){
+ const name=document.getElementById('dName').value.trim();
+ const dob=document.getElementById('dDob').value.trim();
+ const hourChi=+document.getElementById('dHour').value||null;
+ const city=document.getElementById('dCity').value.trim();
+ if(!parseDob(dob)){alert('Bạn ghi giúp mình ngày sinh dạng ngày/tháng/năm nhé, ví dụ 26/02/1987.');return}
+ const profile={name,dob,hourChi,city};
+ localStorage.setItem('dhtl_daily_profile',JSON.stringify(profile));
+ if(name)document.getElementById('cname').value=name;
+ document.getElementById('cdob').value=dob;
+ renderDaily();}
+function editDailyProfile(){const p=loadDailyProfile();if(!p)return;
+ document.getElementById('dName').value=p.name||'';document.getElementById('dDob').value=p.dob||'';
+ document.getElementById('dHour').value=p.hourChi||'';document.getElementById('dCity').value=p.city||'';
+ document.getElementById('dailyForm').hidden=false;document.getElementById('dailyResult').hidden=true;}
+function deleteDailyProfile(){localStorage.removeItem('dhtl_daily_profile');localStorage.removeItem('dhtl_daily_done');
+ document.getElementById('dailyForm').hidden=false;document.getElementById('dailyResult').hidden=true;}
+function markDailyDone(box){const p=loadDailyProfile();if(!p)return;const sug=dailySuggestion(p,new Date());
+ let done={};try{done=JSON.parse(localStorage.getItem('dhtl_daily_done')||'{}')}catch(e){}
+ done[dailyKeyDate()]=box.checked;localStorage.setItem('dhtl_daily_done',JSON.stringify(done));
+ if(box.checked){const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
+  arr.unshift({date:new Date().toLocaleDateString('vi-VN'),mood:'Bình yên',
+   text:`Hôm nay điểm may mắn của mình là ${sug.score}%. Việc nhỏ mình đã làm: ${sug.small}`});
+  localStorage.setItem('dhtl_journal',JSON.stringify(arr.slice(0,100)));renderJournal();}}
+function askAboutToday(){const p=loadDailyProfile();
+ if(p){if(p.name)document.getElementById('cname').value=p.name;document.getElementById('cdob').value=p.dob||''}
+ document.getElementById('q').value='Hôm nay mình nên chú ý điều gì nhất?';
+ document.getElementById('hoi').scrollIntoView({behavior:'smooth'});}
+function weatherText(code){if(code===0)return'trời quang đãng';if(code<=2)return'trời ít mây';if(code===3)return'trời nhiều mây';
+ if(code===45||code===48)return'có sương mù';if(code>=51&&code<=57)return'có mưa phùn';
+ if(code>=61&&code<=67)return'có mưa';if(code>=71&&code<=77)return'có tuyết';
+ if(code>=80&&code<=82)return'có mưa rào';if(code>=95)return'có dông';return'trời thay đổi'}
+async function loadWeather(city){
+ const el=document.getElementById('dailyWeather');if(!el||!city)return;
+ try{
+  const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=vi')).json();
+  if(!g.results||!g.results.length){el.hidden=true;return}
+  const r=g.results[0];
+  const w=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${r.latitude}&longitude=${r.longitude}&current=temperature_2m,weather_code,precipitation&timezone=auto`)).json();
+  const c=w.current;if(!c){el.hidden=true;return}
+  let advice='Bạn mặc thoải mái và mang theo nước uống nhé.';
+  if(c.precipitation>0||c.weather_code>=51)advice='Trời có mưa, bạn nhớ mang áo mưa hoặc ô, đi đường thong thả nhé.';
+  else if(c.temperature_2m>=33)advice='Trời khá nóng, bạn uống đủ nước và tránh nắng gắt giữa trưa nhé.';
+  else if(c.temperature_2m<=18)advice='Trời se lạnh, bạn mặc thêm áo ấm giữ sức khoẻ nhé.';
+  el.innerHTML=`<b>Thời tiết nơi bạn ở:</b> khoảng ${Math.round(c.temperature_2m)}°C, ${weatherText(c.weather_code)}. ${advice}`;
+  el.hidden=false;
+ }catch(e){el.hidden=true}}
+function renderDaily(){const p=loadDailyProfile();const box=document.getElementById('dailyResult');
+ if(!p||!box)return;const sug=dailySuggestion(p,new Date());if(!sug)return;
+ document.getElementById('dailyForm').hidden=true;box.hidden=false;
+ let done={};try{done=JSON.parse(localStorage.getItem('dhtl_daily_done')||'{}')}catch(e){}
+ const today=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'});
+ box.innerHTML=`<div class="dailyCard">
+ <p style="margin:0">Chào buổi sáng, <b>${esc(sug.name)}</b> thân mến. Hôm nay là ${today}.</p>
+ <p style="font-size:19px">${sug.wish}</p>
+ <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+  <div class="dailyScore">${sug.score}%</div>
+  <p style="margin:0;max-width:420px">Điểm may mắn hôm nay của bạn. Đây là gợi ý tham khảo cho vui và để bạn thêm vững lòng thôi, không phải điều chắc chắn đâu nhé.</p></div>
+ <div class="dailyGrid">
+  <div class="card"><h3>Điều nên cẩn trọng</h3><p>${sug.caution}</p></div>
+  <div class="card"><h3>Màu đồ hợp hôm nay</h3><p>Bạn thử mặc màu <b>${sug.color}</b> nhé, nhìn sẽ tươi và lòng cũng nhẹ hơn.</p></div>
+  <div class="card"><h3>Giờ đẹp để bắt đầu việc</h3><p>Khoảng <b>${sug.goHour}</b> là lúc thuận để bạn xuất hành hoặc bắt đầu việc quan trọng.</p></div>
+  <div class="card"><h3>Một việc nhỏ cho hôm nay</h3><p>${sug.small}</p></div>
+ </div>
+ <div id="dailyWeather" hidden></div>
+ <label class="doneRow"><input type="checkbox" ${done[dailyKeyDate()]?'checked':''} onchange="markDailyDone(this)"><span>Mình đã làm việc nhỏ hôm nay rồi</span></label>
+ <button class="main" onclick="askAboutToday()">Hỏi thêm về ngày hôm nay của mình</button>
+ <button class="ghost" onclick="editDailyProfile()">Sửa thông tin của mình</button>
+ <button class="ghost" onclick="deleteDailyProfile()">Xoá thông tin đã lưu trên máy này</button>
+ </div>`;
+ if(p.city)loadWeather(p.city);}
+
+document.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem('dhtl_bigfont')){document.body.classList.add('bigfont');document.getElementById('fontBtn').textContent='Chữ vừa lại'}}catch(e){}renderJournal();renderLearning();renderDaily();
  const today=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const el=document.getElementById('todayLine');if(el)el.textContent='Hôm nay là '+today+'.';});
 </script><script>
