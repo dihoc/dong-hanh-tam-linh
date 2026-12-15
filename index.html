@@ -109,7 +109,13 @@ footer.site .brand{display:flex;align-items:center;gap:10px}
 footer.site .brand img{width:34px;height:34px;border-radius:8px}
 section,h2[id],h3[id]{scroll-margin-top:84px}
 @media(max-width:640px){section,h2[id],h3[id]{scroll-margin-top:84px}header.site .brand{font-size:18px}}
-</style><link rel="icon" type="image/svg+xml" href="logo.svg"></head><body>
+
+/* tiếp cận dễ hơn (15/12/2026): bỏ qua menu, focus rõ, giảm chuyển động */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#101a3a;color:#f3d98b;padding:12px 18px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none;min-height:48px}
+.skip-link:focus{top:0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b8912f;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style><link rel="icon" type="image/svg+xml" href="logo.svg"></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
 <header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
@@ -117,7 +123,7 @@ section,h2[id],h3[id]{scroll-margin-top:84px}
 <div class="heroBtns"><a class="btn" href="#hoi">Kể điều mình đang băn khoăn</a></div>
 <div class="trust"><span>Miễn phí</span><span>Chỉ cần kể bằng lời của bạn</span><span>Một phút là có lời gợi ý</span><span>Riêng tư, chỉ ở trên máy của bạn</span></div>
 </header>
-<main>
+<main id="noi-dung" tabindex="-1">
 <section id="hoi"><h2>Mình lắng nghe bạn</h2>
 <p class="sub">Bạn không cần chuẩn bị gì đâu. Cứ kể điều đang ở trong lòng, mình sẽ gửi lại một góc nhìn dịu dàng để bạn tham khảo.</p>
 <label>Mình gọi bạn là gì cho thân mật?</label>
