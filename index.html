@@ -24,35 +24,42 @@ footer{text-align:center;padding:28px;color:#555;font-size:15px}
 </style></head><body>
 <header><span class="badge">Không hù doạ · Không phán chắc · Chỉ đồng hành</span>
 <h1>Đồng Hành Tâm Linh</h1>
-<p>Định hướng tinh thần thời đại số cho người trẻ Việt Nam: Liên Hoa Độn, nhật ký chữa lành và chuyên gia thật — nền tảng để sau này lên app.</p></header>
+<p>Bạn đang phân vân một việc? Viết câu hỏi, nghĩ hai số, chúng tôi giúp bạn nhìn rõ hơn để tự quyết định. Không hù doạ, không phán chắc.</p></header>
 <main>
-<section><h2>Liên Hoa Độn — Thầy Chánh (AI)</h2>
-<p>Một câu hỏi rõ ràng, một lần lấy số. P là tay phải, T là tay trái. Số dài như điện thoại/SIM/biển số: tách đôi rồi <b>cộng các chữ số từng nửa</b> thành P và T.</p>
-<div class="tabs"><button id="tabPT" class="on" onclick="mode('pt')">Nhập P / T</button><button id="tabLong" onclick="mode('long')">Số dài</button></div>
-<div id="ptBox"><label>Số P (tay phải)</label><input id="p" type="number" min="1" placeholder="Ví dụ 28">
-<label>Số T (tay trái)</label><input id="t" type="number" min="1" placeholder="Ví dụ 22"></div>
-<div id="longBox" hidden><label>Số dài (điện thoại / SIM / biển số)</label><input id="long" inputmode="numeric" placeholder="Ví dụ 0975709643"></div>
-<label>Câu hỏi của bạn</label><textarea id="q" rows="2" placeholder="Một việc cụ thể bạn đang phân vân"></textarea>
-<button onclick="cast()">Lập quẻ</button>
-<div id="result">Ví dụ mẫu: P=28, T=22 → Lôi Thuỷ Giải động 2. Hoặc nhập số dài 0975709643.</div>
-<p><small>Nhãn AI: đây là nhân cách AI, không phải người thật hay chức sắc tôn giáo. Luận giải là gợi ý tham khảo văn hoá và tự phản chiếu, không thay thế tư vấn y tế, tâm lý, pháp lý hay tài chính. Nếu bạn đang khủng hoảng, hãy gọi cấp cứu 115 hoặc liên hệ người thân/chuyên gia ngay.</small></p>
+<section><h2>Hỏi một việc bạn đang phân vân</h2>
+<p>Bạn không cần biết thuật ngữ gì cả. Chỉ làm 3 bước dưới đây, hệ thống tự tính hết cho bạn.</p>
+<label>Bước 1: Viết việc bạn đang phân vân</label>
+<textarea id="q" rows="2" placeholder="Ví dụ: Tôi có nên nhận công việc mới này không?"></textarea>
+<label>Bước 2: Chọn cách lấy số</label>
+<div class="tabs"><button id="tabPT" class="on" onclick="mode('pt')">Tôi tự nghĩ hai số</button><button id="tabLong" onclick="mode('long')">Dùng số điện thoại / biển số</button></div>
+<div id="ptBox">
+<p>Nhắm mắt nghĩ về việc bạn vừa viết. Số đầu tiên hiện trong đầu, ghi vào ô <b>tay phải</b>. Số tiếp theo hiện trong đầu, ghi vào ô <b>tay trái</b>. Không cần tính toán gì thêm.</p>
+<label>Số ở tay phải (số bạn nghĩ ra đầu tiên)</label><input id="p" type="number" min="1" placeholder="Ví dụ: 7">
+<label>Số ở tay trái (số bạn nghĩ ra tiếp theo)</label><input id="t" type="number" min="1" placeholder="Ví dụ: 3"></div>
+<div id="longBox" hidden>
+<p>Nhập nguyên số điện thoại, số SIM hoặc biển số xe của bạn. Hệ thống tự tách và tự cộng giúp bạn, bạn không phải tính.</p>
+<label>Số điện thoại / SIM / biển số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0975709643"></div>
+<label>Bước 3: Bấm nút này để xem kết quả</label>
+<button onclick="cast()">Xem kết quả của tôi</button>
+<div id="result">Kết quả sẽ hiện ở đây, viết bằng lời dễ hiểu. Chưa biết bắt đầu thế nào? Hãy viết một câu hỏi ở Bước 1, nghĩ hai số bất kỳ ghi vào hai ô, rồi bấm "Xem kết quả của tôi".</div>
+<p><small>Người trả lời bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật. Kết quả chỉ là gợi ý để bạn suy nghĩ thêm, không phải lời phán chắc chắn, và không thay thế bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu bạn đang rất khủng hoảng, hãy gọi cấp cứu 115 hoặc liên hệ người thân ngay.</small></p>
 </section>
-<section><h2>Ba trụ cột</h2><div class="grid">
-<div class="card"><h3>Liên Hoa Độn</h3><p>Quyết định: Chánh → TA/SỰ → lục thân → Hổ → Biến → Độn 5/9/13 Không Thời Sự.</p></div>
-<div class="card"><h3>Nhật ký chữa lành</h3><p>Ý định buổi sáng, check-in buổi tối, chuỗi 7–21–49 ngày nhân văn, hồi cứu quyết định sau 7/30 ngày.</p></div>
-<div class="card"><h3>Chuyên gia thật</h3><p>Giai đoạn sau: đặt lịch 1-1 với chuyên gia đã kiểm duyệt, quy tắc ứng xử công khai, chưa thu tiền khi chưa đủ pháp lý.</p></div>
+<section><h2>Trang này giúp bạn những gì?</h2><div class="grid">
+<div class="card"><h3>Hỏi việc đang phân vân</h3><p>Bạn viết câu hỏi, nghĩ hai số, hệ thống cho bạn một góc nhìn để cân nhắc trước khi quyết định.</p></div>
+<div class="card"><h3>Nhật ký mỗi ngày</h3><p>Sáng viết một ý định, tối ghi lại tâm trạng. Làm đều 7 ngày, 21 ngày rồi 49 ngày để thấy mình thay đổi.</p></div>
+<div class="card"><h3>Gặp chuyên gia thật</h3><p>Sau này bạn có thể đặt lịch nói chuyện riêng với chuyên gia đã được kiểm tra kỹ. Hiện chưa thu tiền.</p></div>
 </div></section>
-<section><h2>Ba nhân cách AI</h2><div class="grid">
-<div class="card"><h3>Thầy Chánh (AI)</h3><p>Liên Hoa Độn — điềm tĩnh, ít lời, đi thẳng vào bước tiếp theo.</p></div>
-<div class="card"><h3>Thầy Minh (AI)</h3><p>Dòng đời — tỉnh táo, hệ thống, giải thích rõ nguyên do.</p></div>
-<div class="card"><h3>Thầy Hạnh (AI)</h3><p>Tâm tính — thân thiện, khích lệ, nhìn vào điểm mạnh.</p></div>
+<section><h2>Ba người bạn AI đồng hành cùng bạn</h2><div class="grid">
+<div class="card"><h3>Thầy Chánh (AI)</h3><p>Giúp bạn hỏi việc đang phân vân. Nói ít, rõ ràng, chỉ thẳng bước tiếp theo.</p></div>
+<div class="card"><h3>Thầy Minh (AI)</h3><p>Giúp bạn nhìn lại đường đời của mình. Giải thích rõ nguyên do.</p></div>
+<div class="card"><h3>Thầy Hạnh (AI)</h3><p>Giúp bạn hiểu tính cách và điểm mạnh của mình. Thân thiện, khích lệ.</p></div>
 </div></section>
-<section><h2>Hội đồng Đồng Hành</h2>
-<p>Website được quản lý bởi hội đồng 11 vị trí: sản phẩm/định hướng, chuyên môn Liên Hoa Độn, kỹ thuật/dữ liệu, QA độc lập, an toàn/pháp lý, trải nghiệm, nội dung, chuyên gia/thương mại, học tập/sửa lỗi và thư ký. Mọi sửa đổi qua QA bằng thao tác thật và ghi sổ học. Xem <a href="HOI-DONG.md">quy chế hội đồng</a> và <a href="BIEN-BAN-01.md">biên bản họp buổi đầu</a>.</p></section>
-<section><h2>Gói dự kiến</h2><div class="grid">
-<div class="card"><h3>Miễn phí</h3><p class="gold">0đ</p><p>Vận ngày cơ bản, 1 quẻ Liên Hoa Độn mỗi ngày.</p></div>
-<div class="card"><h3>Thân Tín</h3><p class="gold">99.000đ/tháng</p><p>Quẻ không giới hạn, nhật ký quyết định, hành trình 7–21–49.</p></div>
-<div class="card"><h3>Chăm Sóc Tinh Thần</h3><p class="gold">199.000đ/tháng</p><p>Thêm ưu tiên chuyên gia và nội dung chuyên sâu. Chưa mở bán.</p></div>
+<section><h2>Ai trông coi trang này?</h2>
+<p>Một hội đồng 11 vị trí trông coi trang này: người lo định hướng, người lo chuyên môn, người lo kỹ thuật, người kiểm tra độc lập, người lo an toàn và pháp lý, người lo trải nghiệm dễ dùng, người lo nội dung, người lo chuyên gia, người ghi lại lỗi để sửa và thư ký. Lỗi nào phát hiện cũng được ghi lại và sửa tận gốc. Xem <a href="HOI-DONG.md">quy chế hội đồng</a> và <a href="BIEN-BAN-01.md">biên bản họp buổi đầu</a>.</p></section>
+<section><h2>Giá dự kiến (chưa mở bán)</h2><div class="grid">
+<div class="card"><h3>Miễn phí</h3><p class="gold">0đ</p><p>Mỗi ngày xem gợi ý cơ bản và hỏi 1 việc.</p></div>
+<div class="card"><h3>Thân Tín</h3><p class="gold">99.000đ/tháng</p><p>Hỏi không giới hạn, nhật ký quyết định, hành trình 7–21–49 ngày.</p></div>
+<div class="card"><h3>Chăm Sóc Tinh Thần</h3><p class="gold">199.000đ/tháng</p><p>Thêm ưu tiên gặp chuyên gia và nội dung sâu hơn. Chưa mở bán.</p></div>
 </div></section>
 </main>
 <footer>Đồng Hành Tâm Linh · Tôn trọng mọi niềm tin, không thuộc hay thay thế tôn giáo nào.</footer>
@@ -67,22 +74,25 @@ function tri(n){return n%8||8}
 function luc(e,ta){return e===ta?"Huynh Đệ":SINH[e]===ta?"Phụ Mẫu":SINH[ta]===e?"Tử Tôn":KHAC[ta]===e?"Thê Tài":"Quan Quỷ"}
 function cast(){
  let P,T,note="";
- if(cur==="long"){const s=long.value.replace(/\D/g,"");if(s.length<2){result.textContent="Hãy nhập số dài ít nhất 2 chữ số.";return}
+ if(cur==="long"){const s=long.value.replace(/\D/g,"");if(s.length<2){result.textContent="Bạn chưa nhập số. Hãy nhập số điện thoại hoặc biển số của bạn vào ô trên, ví dụ 0975709643.";return}
   const h=Math.floor(s.length/2),a=s.slice(0,h),b=s.slice(h);
   P=[...a].reduce((x,c)=>x+ +c,0);T=[...b].reduce((x,c)=>x+ +c,0);
-  note=`Tách ${a} | ${b}\nP=${[...a].join("+")}=${P}; T=${[...b].join("+")}=${T}\n`;}
- else{P=+p.value;T=+t.value;if(!(P>0&&T>0)){result.textContent="Hãy nhập P và T là số nguyên dương.";return}}
+  note=`Hệ thống tự tính giúp bạn: nửa đầu ${a} cộng lại = ${P}, nửa sau ${b} cộng lại = ${T}.\n`;}
+ else{P=+p.value;T=+t.value;if(!(P>0&&T>0)){result.textContent="Bạn chưa nhập đủ hai số. Hãy nghĩ về việc đang hỏi, số đầu tiên hiện trong đầu ghi vào ô tay phải, số tiếp theo ghi vào ô tay trái. Ví dụ: tay phải 7, tay trái 3.";return}}
  const u=tri(P),l=tri(T),m=(P+T)%6||6,lines=[...TRI[l][2],...TRI[u][2]],bien=[...lines];bien[m-1]^=1;
  const hoU=REV[lines.slice(2,5).join("")],hoL=REV[lines.slice(1,4).join("")];
  const biU=REV[bien.slice(3,6).join("")],biL=REV[bien.slice(0,3).join("")];
  const ta=m<=3?u:l,su=m<=3?l:u,taE=TRI[ta][1];
  const rounds=m<=2?3:m<=4?1:2,kts={1:5,2:9,3:13}[rounds];
  let don="",cp=P,ct=T;[4,6,4].slice(0,rounds).forEach((inc,i)=>{cp+=inc;ct+=inc;don+=`\n  vòng ${i+1} (+${inc}): ${HEX[tri(cp)+","+tri(ct)]}`});
- result.textContent=note+
- `Thượng ${TRI[u][0]} ${TRI[u][1]} · Hạ ${TRI[l][0]} ${TRI[l][1]} · Hào động ${m}\n`+
- `TA = ${TRI[ta][0]} ${taE} · SỰ = ${TRI[su][0]} ${TRI[su][1]} (${luc(TRI[su][1],taE)})\n`+
- `Chánh: ${HEX[u+","+l]}\nHổ: ${HEX[hoU+","+hoL]}\nBiến: ${HEX[biU+","+biL]}\n`+
- `Độn ${rounds} vòng, ${kts} Không Thời Sự:${don}\n\n`+
- `Gợi ý: nhìn TA–SỰ sinh khắc trước, rồi lục thân, Hổ là quá trình ẩn, Biến là xu hướng cuối. Hãy chọn một hành động nhỏ trong 24 giờ và ghi lại để hồi cứu sau 7 ngày.`;
+ const lucPlain={"Huynh Đệ":"ngang hàng với bạn, dễ có cạnh tranh hoặc hao tiền vì người ngang hàng","Phụ Mẫu":"đỡ cho bạn, như có người giúp, giấy tờ và nền tảng thuận","Tử Tôn":"bạn sinh ra kết quả, có lối thoát và giảm áp lực","Thê Tài":"việc này liên quan tiền bạc, bạn nắm được nếu chủ động","Quan Quỷ":"việc này gây áp lực cho bạn, liên quan công việc, cấp trên hoặc quy định"};
+ result.textContent=(q.value.trim()?`Câu hỏi của bạn: ${q.value.trim()}\n\n`:"")+note+
+ `Kết quả của bạn:\n`+
+ `• Quẻ chính (tình hình hiện tại): ${HEX[u+","+l]}\n`+
+ `• Bên trong việc này (điều chưa nhìn thấy rõ): ${HEX[hoU+","+hoL]}\n`+
+ `• Xu hướng cuối cùng: ${HEX[biU+","+biL]}\n\n`+
+ `Bạn trong việc này thuộc hành ${taE}. Việc bạn hỏi thuộc hành ${TRI[su][1]} — ${lucPlain[luc(TRI[su][1],taE)]}.\n\n`+
+ `Diễn biến theo thời gian (từ gần đến xa):${don.replace(/vòng (\d+) \(\+\d+\):/g,"giai đoạn $1:")}\n\n`+
+ `Bạn nên làm gì tiếp: chọn một hành động nhỏ, làm được trong 24 giờ tới, rồi sau 7 ngày nhìn lại xem việc đã chuyển biến ra sao. Quẻ chỉ gợi ý để bạn suy nghĩ, quyết định vẫn là của bạn.`;
 }
 </script></body></html>
