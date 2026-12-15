@@ -195,6 +195,7 @@ function cast(){
  const drawQue=(title,uu,ll,mark)=>{const ls=[...TRI[ll][2],...TRI[uu][2]];
   return `<div class="que"><b>${title}</b>`+ls.map((v,i)=>`<div class="hao ${v?"duong":"am"}${mark===i+1?" dong":""}">${v?"":"<i></i><i></i>"}</div>`).reverse().join("")+`<small>${HEX[uu+","+ll]}${mark?" · vạch đỏ là chỗ đang chuyển":""}</small></div>`};
  ban.innerHTML=drawQue("Quẻ chính",u,l,m)+drawQue("Bên trong việc này",hoU,hoL,0)+drawQue("Xu hướng cuối cùng",biU,biL,0);
+ const bang=buildBang(u,l,m,ta,taE);window.__bang=bang;
  const lucPlain={"Huynh Đệ":"ngang hàng với bạn, dễ có cạnh tranh hoặc hao tiền vì người ngang hàng","Phụ Mẫu":"đỡ cho bạn, như có người giúp, giấy tờ và nền tảng thuận","Tử Tôn":"bạn sinh ra kết quả, có lối thoát và giảm áp lực","Thê Tài":"việc này liên quan tiền bạc, bạn nắm được nếu chủ động","Quan Quỷ":"việc này gây áp lực cho bạn, liên quan công việc, cấp trên hoặc quy định"};
  result.textContent=(q.value.trim()?`Câu hỏi của bạn: ${q.value.trim()}\n\n`:"")+note+
  `Kết quả của bạn:\n`+
@@ -203,7 +204,7 @@ function cast(){
  `• Xu hướng cuối cùng: ${HEX[biU+","+biL]} — ${MEAN[HEX[biU+","+biL]]||""}\n\n`+
  `Bạn trong việc này thuộc hành ${taE}. Việc bạn hỏi thuộc hành ${TRI[su][1]} — ${lucPlain[luc(TRI[su][1],taE)]}.\n\n`+
  `Diễn biến theo thời gian (từ gần đến xa, đến khi quay lại điểm đầu):${don}\n\n`+
- `Bạn nên làm gì tiếp: chọn một hành động nhỏ, làm được trong 24 giờ tới, rồi sau 7 ngày nhìn lại xem việc đã chuyển biến ra sao. Quẻ chỉ gợi ý để bạn suy nghĩ, quyết định vẫn là của bạn.`+recordReading(q.value.trim(),HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE));
+ `Bạn nên làm gì tiếp: chọn một hành động nhỏ, làm được trong 24 giờ tới, rồi sau 7 ngày nhìn lại xem việc đã chuyển biến ra sao. Quẻ chỉ gợi ý để bạn suy nghĩ, quyết định vẫn là của bạn.`+interpretBang(bang)+recordReading(q.value.trim(),HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE));
 }
 
 // Thu vien 64 que
@@ -227,6 +228,44 @@ function renderJournal(){const el=document.getElementById('jList');if(!el)return
 function delJournal(i){const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
  arr.splice(i,1);localStorage.setItem('dhtl_journal',JSON.stringify(arr));renderJournal()}
 
+
+// ===== Bang quai kien (du lieu noi bo de luan, khach chi doc loi giai) =====
+function lucCode(e,taE){return e===taE?"H":SINH[e]===taE?"P":SINH[taE]===e?"C":KHAC[taE]===e?"T":"Q"}
+function buildBang(u,l,m,ta,taE){
+ const seq=[[u,l,m]];let cp=u,ct=l,cd=m;
+ while(true){cp=(cp+4)%8||8;ct=(ct+6)%8||8;cd=(cd+4)%6||6;seq.push([cp,ct,cd]);
+  if(cp===u&&ct===l&&(cd>=4)===(m>=4))break}
+ return seq.map(([a,b,d],i)=>{
+  const lines=[...TRI[b][2],...TRI[a][2]],bien=[...lines];bien[d-1]^=1;
+  const hoU=REV[lines.slice(2,5).join("")],hoL=REV[lines.slice(1,4).join("")];
+  const biU=REV[bien.slice(3,6).join("")],biL=REV[bien.slice(0,3).join("")];
+  const lab=c=>c===ta?"TA":lucCode(TRI[c][1],taE);
+  const cells=[[a,hoU,biU],[b,hoL,biL]].map(row=>row.map(c=>({quai:c,ten:TRI[c][0],hanh:TRI[c][1],luc:lab(c)})));
+  const conclTri=d>=4?biL:biU;
+  return {so:i+1,tren:a,duoi:b,dong:d,chanh:HEX[a+","+b],ho:HEX[hoU+","+hoL],bien:HEX[biU+","+biL],
+          cells,ketLuan:lab(conclTri)};
+ });
+}
+function interpretBang(bang){
+ const concl=bang.map(x=>x.ketLuan);
+ const stages=c=>concl.map((v,i)=>v===c?i+1:null).filter(Boolean);
+ const allCells=bang.flatMap(x=>x.cells.flat().map(c=>c.luc));
+ const count=c=>allCells.filter(v=>v===c).length;
+ const first=a=>a.length?a[0]:null;
+ const tai=stages("T"),quan=stages("Q"),phu=stages("P"),tu=stages("C"),taS=stages("TA");
+ let out="\n\nLuận đủ mọi mặt cho bạn (từ toàn bộ diễn biến của việc):";
+ out+=`\n• Tiền bạc và kết quả: ${count("T")?`yếu tố tiền/kết quả xuất hiện ${count("T")} lần trong diễn biến`:"yếu tố tiền/kết quả ít xuất hiện, việc này thiên về ý nghĩa khác hơn là tiền"}`+
+      `${tai.length?`, rõ nhất ở giai đoạn ${tai.join(", ")} — đó là lúc nên chốt việc liên quan tiền bạc`:", chưa thấy giai đoạn chốt tiền rõ ràng, đừng vội đầu tư lớn"}.`;
+ out+=`\n• Công việc và áp lực: ${quan.length?`áp lực/quy định/cấp trên nổi rõ ở giai đoạn ${quan.join(", ")} — những lúc đó nên chuẩn bị giấy tờ kỹ, tránh đối đầu`:"áp lực từ cấp trên/quy định không quá nặng trong diễn biến này"}.`;
+ out+=`\n• Người giúp và giấy tờ: ${phu.length?`có người đỡ hoặc giấy tờ thuận ở giai đoạn ${phu.join(", ")} — tranh thủ nhờ đúng người, làm thủ tục vào lúc đó`:"ít thấy người đỡ rõ ràng, bạn nên chủ động tìm người hỗ trợ thay vì chờ"}.`;
+ out+=`\n• Cạnh tranh và hao hụt: ${count("H")>=6?"người ngang hàng xuất hiện nhiều, dễ có cạnh tranh hoặc hao tiền vì người ngang hàng — giữ kín kế hoạch và chặt chẽ tiền bạc":"cạnh tranh từ người ngang hàng ở mức vừa phải"}.`;
+ out+=`\n• Lối thoát khi khó: ${count("C")?`luôn có lối thoát/kết quả do chính bạn tạo ra (${count("C")} lần xuất hiện), khó đến đâu cũng có đường gỡ nếu bạn hành động`:"lối thoát chưa rõ, cần tạo phương án dự phòng từ sớm"}.`;
+ const good=[...tai,...phu,...tu].sort((a,b)=>a-b);
+ out+=`\n• Thời điểm nên hành động: ${good.length?`giai đoạn ${first(good)} là điểm thuận đầu tiên (có tiền, người giúp hoặc lối thoát); các điểm thuận tiếp theo: ${good.slice(1).join(", ")||"không nhiều, hãy nắm điểm đầu"}`:"chưa thấy điểm thuận rõ, giai đoạn đầu nên quan sát và chuẩn bị"}.`;
+ out+=`\n• Vị thế của bạn: ${taS.length>=3?"bạn giữ được vị thế chủ động trong phần lớn diễn biến, việc này nằm trong tay bạn nhiều hơn bạn nghĩ":taS.length?"bạn có những giai đoạn nắm được thế chủ động, hãy dồn việc quan trọng vào các giai đoạn "+taS.join(", "):"bạn ít nắm thế chủ động trong việc này, nên đi cùng người tin cậy"}.`;
+ return out;
+}
+
 // Hoc tu moi que: luu lich su + phan hoi + ket qua sau 7 ngay, tren may khach
 let lastReading=null;
 function loadReadings(){try{return JSON.parse(localStorage.getItem('dhtl_readings')||'[]')}catch(e){return[]}}
@@ -234,7 +273,7 @@ function saveReadings(a){localStorage.setItem('dhtl_readings',JSON.stringify(a.s
 function recordReading(q,chanh,ho,bien,rel){
  const arr=loadReadings();
  const past=arr.filter(x=>x.chanh===chanh&&x.outcome);
- lastReading={d:new Date().toISOString(),q:q||'(không ghi câu hỏi)',chanh,ho,bien,rel,feedback:'',outcome:''};
+ lastReading={d:new Date().toISOString(),q:q||'(không ghi câu hỏi)',chanh,ho,bien,rel,bang:window.__bang||[],feedback:'',outcome:''};
  arr.unshift(lastReading);saveReadings(arr);
  const fb=document.getElementById('feedbackBox');if(fb){fb.hidden=false;
   document.getElementById('feedbackThanks').textContent='';}
