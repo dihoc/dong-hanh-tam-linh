@@ -142,6 +142,17 @@ body.bigfont input,body.bigfont textarea,body.bigfont select{font-size:19px}
 #followBox .chips button{background:#eee3c8;color:var(--ink);border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;min-height:46px;text-align:left}
 button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding:13px 20px;font-size:16px;cursor:pointer;min-height:50px;width:100%;margin-top:10px;color:var(--ink)}
 </style><style>
+/* Hai dạng xem (thầy lệnh 15/12/2026 21:13) */
+.modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:26px auto 0;text-align:left}
+.modeCard{display:block;background:rgba(255,255,255,.08);border:2px solid rgba(243,217,139,.55);border-radius:20px;padding:20px;color:#fff;text-decoration:none;min-height:150px}
+.modeCard:hover,.modeCard:focus{background:rgba(255,255,255,.15)}
+.modeCard b{display:block;font-size:22px;color:var(--gold2);margin-bottom:8px;font-family:Georgia,serif}
+.modeCard span{display:block;font-size:16px;line-height:1.55;color:#e8e2cf}
+.modeCard em{display:inline-block;margin-top:12px;font-style:normal;font-weight:700;background:var(--gold);color:#fff;border-radius:999px;padding:9px 18px}
+@media(max-width:640px){.modeGrid{grid-template-columns:1fr}.modeCard{min-height:0}}
+#elGate{background:#fffdf6;border:2px solid var(--gold2);border-radius:18px;padding:20px;margin:18px auto;max-width:760px;text-align:left}
+#elGate h3{margin:0 0 6px;color:var(--navy);font-family:Georgia,serif;font-size:22px}
+.modeTag{display:inline-block;background:var(--navy);color:var(--gold2);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px;margin-bottom:10px}
 /* ===== Ông lão đồng hành (bản mẫu 15/12/2026) ===== */
 #ong-lao{background:linear-gradient(170deg,#101a3a,#1d2c5e 55%,#2a3a6e);color:#f3ecd8;border:0}
 #ong-lao h2{color:#f3d98b}
@@ -203,15 +214,18 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 .elDice{font-size:54px;letter-spacing:14px;text-align:center}
 @media(prefers-reduced-motion:reduce){.elSmoke,.elBreath,.elBeard,.elEye,.elHalo,.elPetal,.elBreathCircle{animation:none!important}.elDoorL,.elDoorR,.elMaster{transition:none}}
 </style></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
-<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#ong-lao">Ông lão đồng hành</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
+<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
 <p>Bạn cứ kể ra ở đây. Mình cùng bạn nhìn lại việc đang diễn ra, điều còn ẩn bên trong và hướng đi sắp tới. Tất cả bằng lời thường ngày, nhẹ nhàng thôi, để lòng bạn sáng hơn một chút.</p>
-<div class="heroBtns"><a class="btn" href="#hoi">Kể điều mình đang băn khoăn</a></div>
+<div class="modeGrid">
+<a class="modeCard" href="#ong-lao"><b>Trò chuyện cùng thầy</b><span>Bước vào vườn thiền, gõ cửa gặp ông lão, trò chuyện trực tiếp bằng lời nói hoặc chữ viết. Trước khi trò chuyện, bạn chia sẻ tên và ngày sinh để thầy nhớ và chào bạn mỗi sáng.</span><em>Vào trò chuyện cùng thầy</em></a>
+<a class="modeCard" href="#hoi"><b>Nhắn tin xem nhanh</b><span>Gõ điều bạn đang băn khoăn, nhận lời gợi ý ngay. Không cần chia sẻ thông tin trước, không cần đăng ký, miễn phí.</span><em>Nhắn tin xem ngay</em></a>
+</div>
 <div class="trust"><span>Miễn phí</span><span>Chỉ cần kể bằng lời của bạn</span><span>Một phút là có lời gợi ý</span><span>Riêng tư, chỉ ở trên máy của bạn</span></div>
 </header>
 <main id="noi-dung" tabindex="-1">
-<section id="ong-lao"><h2>Gặp ông lão đồng hành</h2>
+<section id="ong-lao"><span class="modeTag">Dạng 1 · Trò chuyện cùng thầy</span><h2>Trò chuyện cùng thầy</h2>
 <p class="sub">Một góc vườn thiền yên tĩnh. Ông lão ở đây lắng nghe điều con đang băn khoăn, trò chuyện trực tiếp bằng lời nói hoặc chữ viết.</p>
 <div class="elStage" id="elStage" data-expr="greet" role="img" aria-label="Ông lão râu trắng áo trắng ngồi tĩnh toạ trong vườn thiền, khói nhang bay nhẹ">
 <svg viewBox="0 0 800 600" aria-hidden="true">
@@ -264,6 +278,24 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 </g></g></g>
 </svg></div>
 <p class="elNote">Ông lão đồng hành AI — nhân vật hoạt hình của Đồng Hành Tâm Linh, không phải người thật hay chức sắc tôn giáo.</p>
+<div id="elGate" hidden>
+<h3>Trước khi trò chuyện, thầy muốn biết con một chút</h3>
+<p>Con chia sẻ tên và ngày sinh để thầy gọi con cho thân, nhớ mạch điều con kể và chào con mỗi buổi sáng. Thông tin chỉ ở trên máy của con, lần sau thầy không hỏi lại. Con sửa hoặc xoá bất cứ lúc nào ở mục Buổi sáng của bạn.</p>
+<label>Tên của con</label>
+<input id="gName" placeholder="Ví dụ: Nam" autocomplete="name">
+<label>Ngày sinh của con</label>
+<input id="gDob" placeholder="Ví dụ: 26/02/1987">
+<label>Con sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
+<select id="gHour"><option value="">Con không nhớ rõ</option>
+<option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option><option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option><option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
+<option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option><option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
+<option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
+<label>Nơi con đang sống <span style="font-weight:400;color:#454c63">(để thầy xem thời tiết chào con buổi sáng, không bắt buộc)</span></label>
+<input id="gCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh">
+<button class="main" type="button" onclick="elSaveGate()">Lưu lại, vào trò chuyện cùng thầy</button>
+<p class="reassure">Miễn phí, không cần đăng ký. Muốn xem ngay không chia sẻ thông tin, con chọn <a href="#hoi">Nhắn tin xem nhanh</a> nhé.</p>
+</div>
+<div id="elChat" hidden>
 <div id="elRitual"></div>
 <div class="elBubble" id="elBubble" aria-live="polite"><small>Ông lão đồng hành</small><span id="elText">Chào con, mời con vào vườn thiền ngồi với ông một chút.</span></div>
 <div class="elChips" id="elChips"></div>
@@ -283,6 +315,7 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 <p class="elNote">Con tự nguyện đăng video lên TikTok hoặc YouTube rồi gửi đường link vào đây, ông tặng con <b>3 lượt xem miễn phí</b>. Video mặc định không có tên, ngày sinh hay số điện thoại của con.</p>
 <div class="elRow"><input type="text" id="elLink" placeholder="Dán đường link video TikTok hoặc YouTube của con"><button class="elBtn" id="elLinkBtn" type="button">Gửi link, nhận 3 lượt</button></div>
 <p class="elNote" id="elCredit"></p>
+</div>
 </div>
 </section>
 
@@ -309,7 +342,7 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 <div id="dailyResult" hidden></div>
 </section>
 
-<section id="hoi"><h2>Mình lắng nghe bạn</h2>
+<section id="hoi"><span class="modeTag">Dạng 2 · Nhắn tin xem nhanh</span><h2>Nhắn tin xem nhanh</h2>
 <p class="sub">Bạn không cần chuẩn bị gì đâu. Cứ kể điều đang ở trong lòng, mình sẽ gửi lại một góc nhìn dịu dàng để bạn tham khảo.</p>
 <label>Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#5a6076">(không bắt buộc)</span></label>
 <input id="cname" placeholder="Ví dụ: Nam">
@@ -400,7 +433,7 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 <details><summary>Điều mình kể có bị gửi đi đâu không?</summary><p>Không đâu bạn. Nhật ký và những điều bạn đã kể chỉ ở ngay trên máy của bạn. Lời gợi ý cũng được tính ngay tại đây, câu chuyện của bạn không đi đâu cả.</p></details>
 </section>
 </main>
-<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin của bạn, và không thuộc về hay thay thế tôn giáo nào. Những lời ở đây chỉ là gợi ý tham khảo, không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm người thân bên cạnh ngay nhé.</p></footer>
+<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#ong-lao">Trò chuyện cùng thầy</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin của bạn, và không thuộc về hay thay thế tôn giáo nào. Những lời ở đây chỉ là gợi ý tham khảo, không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm người thân bên cạnh ngay nhé.</p></footer>
 <script>
 const TRI={1:["Càn","Kim",[1,1,1]],2:["Đoài","Kim",[1,1,0]],3:["Ly","Hoả",[1,0,1]],4:["Chấn","Mộc",[1,0,0]],5:["Tốn","Mộc",[0,1,1]],6:["Khảm","Thuỷ",[0,1,0]],7:["Cấn","Thổ",[0,0,1]],8:["Khôn","Thổ",[0,0,0]]};
 const HEX={"1,1":"Càn Vi Thiên","1,2":"Thiên Trạch Lý","1,3":"Thiên Hoả Đồng Nhân","1,4":"Thiên Lôi Vô Vọng","1,5":"Thiên Phong Cấu","1,6":"Thiên Thuỷ Tụng","1,7":"Thiên Sơn Độn","1,8":"Thiên Địa Bỉ","2,1":"Trạch Thiên Quải","2,2":"Đoài Vi Trạch","2,3":"Trạch Hoả Cách","2,4":"Trạch Lôi Tuỳ","2,5":"Trạch Phong Đại Quá","2,6":"Trạch Thuỷ Khốn","2,7":"Trạch Sơn Hàm","2,8":"Trạch Địa Tuỵ","3,1":"Hoả Thiên Đại Hữu","3,2":"Hoả Trạch Khuê","3,3":"Ly Vi Hoả","3,4":"Hoả Lôi Phệ Hạp","3,5":"Hoả Phong Đỉnh","3,6":"Hoả Thuỷ Vị Tế","3,7":"Hoả Sơn Lữ","3,8":"Hoả Địa Tấn","4,1":"Lôi Thiên Đại Tráng","4,2":"Lôi Trạch Quy Muội","4,3":"Lôi Hoả Phong","4,4":"Chấn Vi Lôi","4,5":"Lôi Phong Hằng","4,6":"Lôi Thuỷ Giải","4,7":"Lôi Sơn Tiểu Quá","4,8":"Lôi Địa Dự","5,1":"Phong Thiên Tiểu Súc","5,2":"Phong Trạch Trung Phu","5,3":"Phong Hoả Gia Nhân","5,4":"Phong Lôi Ích","5,5":"Tốn Vi Phong","5,6":"Phong Thuỷ Hoán","5,7":"Phong Sơn Tiệm","5,8":"Phong Địa Quan","6,1":"Thuỷ Thiên Nhu","6,2":"Thuỷ Trạch Tiết","6,3":"Thuỷ Hoả Ký Tế","6,4":"Thuỷ Lôi Truân","6,5":"Thuỷ Phong Tỉnh","6,6":"Khảm Vi Thuỷ","6,7":"Thuỷ Sơn Kiển","6,8":"Thuỷ Địa Tỷ","7,1":"Sơn Thiên Đại Súc","7,2":"Sơn Trạch Tổn","7,3":"Sơn Hoả Bí","7,4":"Sơn Lôi Di","7,5":"Sơn Phong Cổ","7,6":"Sơn Thuỷ Mông","7,7":"Cấn Vi Sơn","7,8":"Sơn Địa Bác","8,1":"Địa Thiên Thái","8,2":"Địa Trạch Lâm","8,3":"Địa Hoả Minh Di","8,4":"Địa Lôi Phục","8,5":"Địa Phong Thăng","8,6":"Địa Thuỷ Sư","8,7":"Địa Sơn Khiêm","8,8":"Khôn Vi Địa"};
@@ -437,7 +470,7 @@ function plainLines(bang){
          :"Lúc thuận chưa hiện rõ. Chặng đầu bạn cứ quan sát và chuẩn bị thong thả, không cần vội."
  };
 }
-function cast(){
+function cast(){syncSharedProfile();
  const name=(document.getElementById('cname').value||'').trim();
  const dob=(document.getElementById('cdob').value||'').trim();
  const question=q.value.trim();
@@ -825,6 +858,14 @@ function dailySuggestion(profile,when){
   pillars:fp};}
 function dailyKeyDate(){const n=new Date();return n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate()}
 function loadDailyProfile(){try{return JSON.parse(localStorage.getItem('dhtl_daily_profile')||'null')}catch(e){return null}}
+function syncSharedProfile(){
+ const name=(document.getElementById('cname').value||'').trim();
+ const dob=elParseDob(document.getElementById('cdob').value||'');
+ if(!name||!dob)return;
+ const old=loadDailyProfile()||{};
+ try{localStorage.setItem('dhtl_daily_profile',JSON.stringify({name,dob,hourChi:old.hourChi||null,city:old.city||''}))}catch(e){}
+ if(typeof elGateRender==='function')elGateRender();
+ renderDaily();}
 function saveDailyProfile(){
  const name=document.getElementById('dName').value.trim();
  const dob=document.getElementById('dDob').value.trim();
@@ -968,6 +1009,33 @@ function elChips(list){const c=elEl('elChips');c.innerHTML='';
  list.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;
   b.onclick=()=>elHandle(t);c.appendChild(b)})}
 function elProfile(){try{return JSON.parse(localStorage.getItem('dhtl_daily_profile')||'null')}catch(e){return null}}
+function elHasProfile(){const p=elProfile();return !!(p&&p.name&&elParseDob(p.dob||''))}
+function elGateRender(){
+ const ok=elHasProfile();
+ elEl('elGate').hidden=ok;elEl('elChat').hidden=!ok;
+ if(ok){const p=elProfile();EL.name=p.name||'';EL.dob=p.dob||'';
+  const cn=document.getElementById('cname'),cd=document.getElementById('cdob');
+  if(cn&&!cn.value)cn.value=EL.name;if(cd&&!cd.value)cd.value=EL.dob;}
+ return ok}
+function elRequireProfile(){
+ if(elGateRender())return true;
+ elExpr('greet');
+ elEl('elText').textContent='Chào con, mời con vào vườn thiền ngồi với ông một chút. Trước khi trò chuyện, con chia sẻ tên và ngày sinh ở ô bên dưới để thầy nhớ con nhé.';
+ document.getElementById('ong-lao').scrollIntoView({behavior:'smooth'});
+ setTimeout(()=>{const n=elEl('gName');if(n)n.focus()},450);
+ return false}
+function elSaveGate(){
+ const name=elEl('gName').value.trim(),dob=elParseDob(elEl('gDob').value.trim());
+ if(!name){alert('Con ghi giúp thầy tên của con nhé, để thầy gọi con cho thân.');elEl('gName').focus();return}
+ if(!dob){alert('Con ghi giúp thầy ngày sinh dạng ngày/tháng/năm nhé, ví dụ 26/02/1987.');elEl('gDob').focus();return}
+ const old=elProfile()||{};
+ const profile={name,dob,hourChi:+elEl('gHour').value||old.hourChi||null,city:elEl('gCity').value.trim()||old.city||''};
+ try{localStorage.setItem('dhtl_daily_profile',JSON.stringify(profile))}catch(e){}
+ EL.name=name;EL.dob=dob;
+ const cn=document.getElementById('cname'),cd=document.getElementById('cdob');
+ if(cn)cn.value=name;if(cd)cd.value=dob;
+ if(typeof renderDaily==='function')renderDaily();
+ elGateRender();elRitual();}
 function elStart(returning){
  const p=elProfile();
  if(p){EL.name=p.name||'';EL.dob=p.dob||''}
@@ -980,6 +1048,7 @@ function elStart(returning){
   elChips(['Con tên Nam','Con không muốn nói tên']);}
 }
 function elRitual(){
+ if(!elRequireProfile())return;
  const r=elEl('elRitual');elEl('elStage').classList.remove('open');elExpr('meditate');
  r.innerHTML='<div class="elBreathCircle"></div><p class="elNote">Trước khi gõ cửa, con ngồi yên một chút nhé. Hít vào thật chậm, thở ra thật nhẹ. Điều con đang băn khoăn, cứ để nó hiện lên rõ ràng trong lòng.</p>'+
  '<div class="elRow"><button class="elBtn" type="button" onclick="elKnock()">Con đã tĩnh tâm, gõ cửa</button>'+
@@ -1024,6 +1093,7 @@ function elAnswer(){
  try{localStorage.setItem('dhtl_elder_seen','1')}catch(e){}
 }
 function elHandle(raw){
+ if(!elRequireProfile())return;
  const text=(raw||'').trim();if(!text)return;
  elEl('elInput').value='';
  const mood=elMood(text);
@@ -1080,6 +1150,7 @@ function elHandle(raw){
 }
 /* Giọng nói: nghe khách nói */
 function elMic(){
+ if(!elRequireProfile())return;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){elSay('Máy của con chưa nghe giọng nói được. Con gõ chữ kể với ông vẫn đầy đủ như thường nhé.','smile');elEl('elInput').focus();return}
  if(EL.listening){try{EL.rec.stop()}catch(e){}return}
@@ -1168,8 +1239,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  elEl('elRitualBtn').onclick=elRitual;
  elEl('elVideoBtn').onclick=elMakeVideo;
  elEl('elLinkBtn').onclick=elSubmitLink;
- let seen=false;try{seen=!!localStorage.getItem('dhtl_elder_seen')}catch(e){}
- if(seen)elStart(true);else elRitual();
+ if(!elGateRender()){elExpr('greet');
+  elEl('elText').textContent='Chào con, mời con vào vườn thiền ngồi với ông một chút. Trước khi trò chuyện, con chia sẻ tên và ngày sinh ở ô bên dưới để thầy nhớ con nhé.';}
+ else{let seen=false;try{seen=!!localStorage.getItem('dhtl_elder_seen')}catch(e){}
+  if(seen)elStart(true);else elRitual();}
 });
 </script>
 </body></html>
