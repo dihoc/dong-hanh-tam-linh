@@ -10,10 +10,6 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
 a{color:var(--navy2)}
-nav{position:sticky;top:0;z-index:10;background:rgba(16,26,58,.97);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
-nav .brand{font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;text-decoration:none;margin-right:auto}
-nav a{color:#e8e2cf;text-decoration:none;font-size:15px}nav a:hover{color:var(--gold2)}
-nav .cta{background:var(--gold);color:#fff!important;padding:8px 16px;border-radius:999px;font-weight:600}
 header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:72px 20px 64px;text-align:center}
 .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:4px 16px;font-size:14px}
 header h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,58px);margin:16px 0 10px;line-height:1.15}
@@ -58,14 +54,46 @@ button.mini{background:none;border:1px solid #cbbd93;border-radius:8px;padding:6
 .price{font-size:28px;color:var(--gold);font-weight:800;margin:6px 0}
 details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:12px;background:#fffdf6}
 summary{font-weight:700;color:var(--navy);cursor:pointer;font-size:17px}
-footer{background:var(--navy);color:#cfd6ee;text-align:center;padding:36px 20px;font-size:15px}
-footer a{color:var(--gold2)}
-@media(max-width:640px){section{padding:24px 18px}nav a:not(.brand):not(.cta){display:none}}
-section{scroll-margin-top:76px}
+@media(max-width:640px){section{padding:24px 18px}header{padding:48px 16px 44px}}
+
+
+/*DHTL-FRAME-START*/
+:root{--navy:#101a3a;--navy2:#1d2c5e;--gold:#b8912f;--gold2:#f3d98b;--cream:#faf6ec;--ink:#1c2340;--mut:#5a6076;--line:#e7ddc4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;font-size:17px;overflow-x:hidden}
+a{color:var(--navy2)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(16,26,58,.98);color:#fff;padding:12px 20px;box-shadow:0 2px 10px rgba(16,26,58,.25)}
+header.site .brand{font-family:Georgia,serif;font-size:22px;font-weight:700;color:var(--gold2);text-decoration:none;display:inline-block;margin-bottom:6px}
+header.site nav.menu{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+header.site nav.menu a{color:#e8e2cf;text-decoration:none;font-weight:600;font-size:16px;padding:7px 2px;min-height:40px;display:inline-flex;align-items:center}
+header.site nav.menu a:hover{color:var(--gold2)}
+header.site nav.menu a.cta-link{background:var(--gold);color:#fff;border-radius:999px;padding:7px 16px;font-weight:700}
+footer.site{background:var(--navy);color:#cfd6ee;padding:34px 20px 40px;margin-top:44px;font-size:15px;text-align:center}
+footer.site .brand{font-family:Georgia,serif;font-size:20px;font-weight:700;color:var(--gold2)}
+footer.site nav.foot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:14px 0}
+footer.site nav.foot a{color:#e8e2cf;text-decoration:none;font-weight:600;padding:6px 2px}
+footer.site nav.foot a:hover{color:var(--gold2)}
+footer.site p{max-width:760px;margin:8px auto}
+section{scroll-margin-top:118px}
+h2[id],h3[id]{scroll-margin-top:118px}
+nav.toc{background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0}
+nav.toc b{color:var(--navy)}
+nav.toc ol{margin:8px 0 0;padding-left:22px}
+nav.toc li{margin:5px 0}
+nav.toc a{text-decoration:none;font-weight:600}
+@media(max-width:640px){
+ header.site{padding:10px 14px}
+ header.site .brand{font-size:20px}
+ header.site nav.menu{gap:2px 10px}
+ header.site nav.menu a{font-size:15px;padding:6px 1px;min-height:38px}
+ section{scroll-margin-top:150px}
+ h2[id],h3[id]{scroll-margin-top:150px}
+}
+/*DHTL-FRAME-END*/
 </style></head><body>
-<nav><a class="brand" href="#">Đồng Hành Tâm Linh</a>
-<a href="#cach">Cách hoạt động</a><a href="#hoi">Hỏi việc</a><a href="#hoc">Trang học</a><a href="#thu-vien">Thư viện quẻ</a><a href="#nhat-ky">Nhật ký</a><a href="#gia">Giá</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a>
-<a class="cta" href="#hoi">Hỏi ngay</a></nav>
+<header class="site"><a class="brand" href="./">Đồng Hành Tâm Linh</a>
+<nav class="menu"><a href="./">Trang chủ</a><a href="#cach">Cách hoạt động</a><a href="#hoi">Hỏi việc</a><a href="#hoc">Trang học</a><a href="#thu-vien">Thư viện quẻ</a><a href="#nhat-ky">Nhật ký</a><a href="#gia">Giá</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Không hù doạ · Không phán chắc · Chỉ đồng hành</span>
 <h1>Bạn đang phân vân một việc?</h1>
 <p>Viết câu hỏi, nghĩ hai số, chúng tôi giúp bạn nhìn rõ tình hình, điều chưa thấy và xu hướng sắp tới — bằng lời dễ hiểu, để bạn tự quyết định.</p>
@@ -135,7 +163,7 @@ section{scroll-margin-top:76px}
 <button class="main" onclick="saveJournal()">Lưu vào nhật ký</button>
 <div id="jList"></div></section>
 
-<section><h2>Ba người bạn AI đồng hành cùng bạn</h2>
+<section id="thay-ai"><h2>Ba người bạn AI đồng hành cùng bạn</h2>
 <p class="sub">Mỗi người một thế mạnh. Tất cả đều là AI, nói rõ ngay từ đầu, không giả danh người thật.</p>
 <div class="grid">
 <div class="card"><h3>Thầy Chánh (AI)</h3><p>Giúp bạn hỏi việc đang phân vân. Nói ít, rõ ràng, chỉ thẳng bước tiếp theo.</p></div>
@@ -151,6 +179,8 @@ section{scroll-margin-top:76px}
 <div class="card"><h3>Chăm Sóc Tinh Thần</h3><p class="price">199.000đ/tháng</p><p>Thêm ưu tiên gặp chuyên gia thật và nội dung sâu hơn.</p></div>
 </div></section>
 
+<section id="bai-viet"><h2>Bài viết mới nhất</h2><p class="sub">Mỗi câu hỏi mọi người hay tìm kiếm là một bài viết dài, dễ hiểu. Đọc thêm trong <a href="baiviet/">trang bài viết</a> — có ô tìm kiếm và lọc theo chủ đề.</p><div class="grid"><div class="card"><h3><a href="baiviet/kinh-dich-la-gi-chu-dich-am-duong-bat-quai-hieu-sao-cho-de.html">Kinh dịch là gì? Chu Dịch, Âm Dương, Bát Quái hiểu sao cho dễ?</a></h3><p class="note">15/12/2026 · Kinh dịch là gì</p><p>Kinh Dịch là một hệ thống biểu tượng và triết học cổ của phương Đông, dùng hình ảnh Âm Dương, Bát Quái và sáu mươi bốn quẻ để mô tả sự biến đổi của đời sống. Hiểu đơn giản, đây khô…</p></div><div class="card"><h3><a href="baiviet/kinh-dich-gom-nhung-gi-kinh-dich-co-bao-nhieu-que-bao-nhieu-hao.html">Kinh dịch gồm những gì? Kinh dịch có bao nhiêu quẻ, bao nhiêu hào?</a></h3><p class="note">15/12/2026 · Kinh dịch gồm những gì</p><p>Kinh Dịch gồm phần lõi là sáu mươi bốn quẻ kép, mỗi quẻ có sáu hào, kèm lời quẻ và lời từng hào, cùng phần giải thích truyền thống thường gọi là Thập Dực. Nếu chỉ đếm hình quẻ, ta …</p></div><div class="card"><h3><a href="baiviet/kinh-dich-cua-nuoc-nao-ai-viet-ra-kinh-dich.html">Kinh dịch của nước nào? Ai viết ra Kinh dịch?</a></h3><p class="note">15/12/2026 · Kinh dịch của nước nào</p><p>Kinh Dịch bắt nguồn từ Trung Hoa cổ đại, gắn với truyền thống nhà Chu nên còn gọi là Chu Dịch, rồi lan truyền và được nghiên cứu sâu ở nhiều nước Á Đông, trong đó có Việt Nam. Khôn…</p></div><div class="card"><h3><a href="baiviet/kinh-dich-va-chu-dich-khac-nhau-nhu-the-nao.html">Kinh dịch và Chu dịch khác nhau như thế nào?</a></h3><p class="note">15/12/2026 · Kinh dịch và Chu dịch khác nhau</p><p>Kinh Dịch và Chu Dịch về cơ bản chỉ cùng một truyền thống sách, khác nhau chủ yếu ở tên gọi và phạm vi nhấn mạnh. Chu Dịch là tên gắn với nhà Chu, thường chỉ phần lõi cổ gồm sáu mư…</p></div><div class="card"><h3><a href="baiviet/cach-gieo-que-kinh-dich-nhu-the-nao-3-dong-xu-co-thi-hay-lap-que-theo-thoi-gian.html">Cách gieo quẻ kinh dịch như thế nào? 3 đồng xu, cỏ thi hay lập quẻ theo thời gian?</a></h3><p class="note">15/12/2026 · cách gieo quẻ kinh dịch</p><p>Cách gieo quẻ Kinh Dịch phổ biến nhất hiện nay là dùng ba đồng xu, gieo sáu lần để tạo sáu hào từ dưới lên trên. Cách cổ dùng cỏ thi phức tạp hơn nhiều, chủ yếu còn ý nghĩa lịch sử…</p></div><div class="card"><h3><a href="baiviet/cach-doc-que-kinh-dich-cho-nguoi-moi-bat-dau-luan-giai-tung-buoc-ra-sao.html">Cách đọc quẻ kinh dịch cho người mới bắt đầu: luận giải từng bước ra sao?</a></h3><p class="note">15/12/2026 · cách đọc quẻ kinh dịch</p><p>Đọc quẻ Kinh Dịch không bắt đầu bằng việc tra một câu phán sẵn, mà bằng việc nhìn cấu trúc của quẻ theo thứ tự: tên quẻ nói về chủ đề chung, quẻ thượng và quẻ hạ cho thấy hai lực đ…</p></div></div><p style="margin-top:18px"><a class="btn" href="baiviet/">Xem tất cả bài viết</a></p></section>
+
 <section id="hoi-dap"><h2>Hỏi đáp</h2>
 <details><summary>Tôi không biết gì về quẻ, có dùng được không?</summary><p>Được. Bạn chỉ cần viết câu hỏi và nghĩ hai số. Mọi phép tính và thuật ngữ hệ thống tự lo, kết quả viết bằng lời thường.</p></details>
 <details><summary>Kết quả có chắc chắn đúng không?</summary><p>Không ai dám chắc. Đây là một góc nhìn tham khảo để bạn suy nghĩ kỹ hơn trước khi quyết định, không phải lời phán và không thay thế chuyên gia y tế, tâm lý, pháp lý hay tài chính.</p></details>
@@ -159,11 +189,10 @@ section{scroll-margin-top:76px}
 <details><summary>Khi nào có chuyên gia thật?</summary><p>Sau khi kiểm tra kỹ chuyên môn và quy tắc ứng xử. Khi chưa đủ điều kiện pháp lý, chúng tôi chưa thu tiền.</p></details>
 </section>
 
-<section><h2>Ai trông coi trang này?</h2>
+<section id="hoi-dong"><h2>Ai trông coi trang này?</h2>
 <p>Một hội đồng 11 vị trí trông coi trang này: người lo định hướng, người lo chuyên môn, người lo kỹ thuật, người kiểm tra độc lập, người lo an toàn và pháp lý, người lo trải nghiệm dễ dùng, người lo nội dung, người lo chuyên gia, người ghi lại lỗi để sửa và thư ký. Lỗi nào phát hiện cũng được ghi lại và sửa tận gốc. Xem <a href="HOI-DONG.md">quy chế hội đồng</a> và <a href="BIEN-BAN-01.md">biên bản họp buổi đầu</a>.</p></section>
 </main>
-<footer><p><b>Đồng Hành Tâm Linh</b> · Tôn trọng mọi niềm tin, không thuộc hay thay thế tôn giáo nào.</p>
-<p>Không hù doạ · Không phán chắc · Chỉ đồng hành</p></footer>
+<footer class="site"><div class="brand">Đồng Hành Tâm Linh</div><p>Không mê tín dị đoan — chỉ định hướng quyết định và chữa lành. Không hù doạ · Không phán chắc · Chỉ đồng hành.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#cach">Cách hoạt động</a><a href="#hoi">Hỏi việc</a><a href="#hoc">Trang học</a><a href="#thu-vien">Thư viện quẻ</a><a href="#nhat-ky">Nhật ký</a><a href="#gia">Giá</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Tôn trọng mọi niềm tin, không thuộc hay thay thế tôn giáo nào. Nội dung là gợi ý tham khảo, không thay thế tư vấn y tế, tâm lý, pháp lý hay tài chính. Nếu bạn đang rất khủng hoảng, hãy gọi cấp cứu 115 hoặc liên hệ người thân ngay.</p></footer>
 <script>
 const TRI={1:["Càn","Kim",[1,1,1]],2:["Đoài","Kim",[1,1,0]],3:["Ly","Hoả",[1,0,1]],4:["Chấn","Mộc",[1,0,0]],5:["Tốn","Mộc",[0,1,1]],6:["Khảm","Thuỷ",[0,1,0]],7:["Cấn","Thổ",[0,0,1]],8:["Khôn","Thổ",[0,0,0]]};
 const HEX={"1,1":"Càn Vi Thiên","1,2":"Thiên Trạch Lý","1,3":"Thiên Hoả Đồng Nhân","1,4":"Thiên Lôi Vô Vọng","1,5":"Thiên Phong Cấu","1,6":"Thiên Thuỷ Tụng","1,7":"Thiên Sơn Độn","1,8":"Thiên Địa Bỉ","2,1":"Trạch Thiên Quải","2,2":"Đoài Vi Trạch","2,3":"Trạch Hoả Cách","2,4":"Trạch Lôi Tuỳ","2,5":"Trạch Phong Đại Quá","2,6":"Trạch Thuỷ Khốn","2,7":"Trạch Sơn Hàm","2,8":"Trạch Địa Tuỵ","3,1":"Hoả Thiên Đại Hữu","3,2":"Hoả Trạch Khuê","3,3":"Ly Vi Hoả","3,4":"Hoả Lôi Phệ Hạp","3,5":"Hoả Phong Đỉnh","3,6":"Hoả Thuỷ Vị Tế","3,7":"Hoả Sơn Lữ","3,8":"Hoả Địa Tấn","4,1":"Lôi Thiên Đại Tráng","4,2":"Lôi Trạch Quy Muội","4,3":"Lôi Hoả Phong","4,4":"Chấn Vi Lôi","4,5":"Lôi Phong Hằng","4,6":"Lôi Thuỷ Giải","4,7":"Lôi Sơn Tiểu Quá","4,8":"Lôi Địa Dự","5,1":"Phong Thiên Tiểu Súc","5,2":"Phong Trạch Trung Phu","5,3":"Phong Hoả Gia Nhân","5,4":"Phong Lôi Ích","5,5":"Tốn Vi Phong","5,6":"Phong Thuỷ Hoán","5,7":"Phong Sơn Tiệm","5,8":"Phong Địa Quan","6,1":"Thuỷ Thiên Nhu","6,2":"Thuỷ Trạch Tiết","6,3":"Thuỷ Hoả Ký Tế","6,4":"Thuỷ Lôi Truân","6,5":"Thuỷ Phong Tỉnh","6,6":"Khảm Vi Thuỷ","6,7":"Thuỷ Sơn Kiển","6,8":"Thuỷ Địa Tỷ","7,1":"Sơn Thiên Đại Súc","7,2":"Sơn Trạch Tổn","7,3":"Sơn Hoả Bí","7,4":"Sơn Lôi Di","7,5":"Sơn Phong Cổ","7,6":"Sơn Thuỷ Mông","7,7":"Cấn Vi Sơn","7,8":"Sơn Địa Bác","8,1":"Địa Thiên Thái","8,2":"Địa Trạch Lâm","8,3":"Địa Hoả Minh Di","8,4":"Địa Lôi Phục","8,5":"Địa Phong Thăng","8,6":"Địa Thuỷ Sư","8,7":"Địa Sơn Khiêm","8,8":"Khôn Vi Địa"};
