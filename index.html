@@ -156,8 +156,8 @@ body.bigfont input,body.bigfont textarea,body.bigfont select{font-size:19px}
 .dailyGrid .card{margin:0}
 .dailyGrid h3{margin:0 0 6px;font-size:17px}
 #dailyWeather{margin-top:14px;background:#eef4fb;border-radius:12px;padding:14px 16px}
-.doneRow{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:17px}
-.doneRow input{width:24px;height:24px;flex:none;margin-top:2px}
+.doneRow{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:17px;min-height:48px;padding:8px 4px;cursor:pointer}
+.doneRow input{width:26px;height:26px;flex:none}
 </style><link rel="icon" type="image/svg+xml" href="logo.svg"><style>
 #thread{margin-top:16px;display:flex;flex-direction:column;gap:14px}
 .bubbleQ{align-self:flex-end;max-width:88%;background:var(--navy);color:#fff;border-radius:18px 18px 4px 18px;padding:14px 18px;font-size:17px;white-space:pre-wrap}
@@ -351,14 +351,14 @@ header.site .brand img{flex:0 0 auto}
 <label for="gName">Tên của con</label>
 <input id="gName" placeholder="Ví dụ: Nam" autocomplete="name">
 <label for="gDob">Ngày sinh của con</label>
-<input id="gDob" placeholder="Ví dụ: 26/02/1987">
+<input id="gDob" placeholder="Ví dụ: 26/02/1987" autocomplete="bday" inputmode="numeric">
 <label for="gHour">Con sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
 <select id="gHour"><option value="">Con không nhớ rõ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option><option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option><option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
 <option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option><option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
 <option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
 <label for="gCity">Nơi con đang sống <span style="font-weight:400;color:#454c63">(để thầy xem thời tiết chào con buổi sáng, không bắt buộc)</span></label>
-<input id="gCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh">
+<input id="gCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh" autocomplete="address-level2">
 <button class="main" type="button" onclick="elSaveGate()">Lưu lại, vào trò chuyện cùng thầy</button>
 <p class="reassure">Miễn phí, không cần đăng ký. Muốn xem ngay không chia sẻ thông tin, con chọn <a href="#hoi">Nhắn tin xem nhanh</a> nhé.</p>
 </div>
@@ -387,7 +387,7 @@ header.site .brand img{flex:0 0 auto}
 <p class="elNote" id="elMicNote">Bấm nút nói để trò chuyện bằng giọng nói. Tiếng của con được trình duyệt chuyển thành chữ, trang không lưu âm thanh. Không nói được thì gõ chữ vẫn đầy đủ như thường.</p>
 <div id="elShare" hidden>
 <p class="elNote">Con tự nguyện chia sẻ lên Facebook nhận <b>1 lượt</b>, đăng video TikTok hoặc YouTube nhận <b>3 lượt xem miễn phí</b>. Gửi đường link vào đây hoặc ở mục <a href="#chia-se" style="color:#8a6d1f;font-weight:800">Chia sẻ nhận lượt</a>. Video mặc định không có tên, ngày sinh hay số điện thoại của con.</p>
-<div class="elRow"><input type="text" id="elLink" aria-label="Đường link bài đã đăng của con" placeholder="Dán đường link Facebook, TikTok hoặc YouTube của con"><button class="elBtn" id="elLinkBtn" type="button">Gửi link, nhận lượt tặng</button></div>
+<div class="elRow"><input type="url" inputmode="url" id="elLink" aria-label="Đường link bài đã đăng của con" placeholder="Dán đường link Facebook, TikTok hoặc YouTube của con"><button class="elBtn" id="elLinkBtn" type="button">Gửi link, nhận lượt tặng</button></div>
 <p class="elNote" id="elCredit"></p>
 </div>
 </div>
@@ -396,9 +396,9 @@ header.site .brand img{flex:0 0 auto}
 <section id="hoi"><span class="modeTag">Cách 2 · Nhắn tin xem nhanh</span><h2>Nhắn tin xem nhanh</h2>
 <p class="sub">Bạn không cần chuẩn bị gì đâu. Cứ kể điều đang ở trong lòng, mình sẽ gửi lại một góc nhìn dịu dàng để bạn tham khảo.</p>
 <label for="cname">Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#454c63">(không bắt buộc)</span></label>
-<input id="cname" placeholder="Ví dụ: Nam">
+<input id="cname" placeholder="Ví dụ: Nam" autocomplete="name">
 <label for="cdob">Ngày sinh của bạn <span style="font-weight:400;color:#454c63">(không bắt buộc, chỉ khi bạn muốn chia sẻ)</span></label>
-<input id="cdob" placeholder="Ví dụ: 26/02/1987">
+<input id="cdob" placeholder="Ví dụ: 26/02/1987" autocomplete="bday" inputmode="numeric">
 <label for="q">Điều bạn đang băn khoăn</label>
 <div class="chipsStart" aria-label="Điều nhiều người hay băn khoăn">
 <button type="button" onclick="chipStart(this)">Hôm nay của mình sẽ như thế nào?</button>
@@ -412,14 +412,14 @@ header.site .brand img{flex:0 0 auto}
 <div id="noneBox"><p>Vậy là đủ rồi bạn ạ. Mình sẽ dựa vào chính khoảnh khắc này, lúc bạn đang kể, để gửi lời gợi ý cho bạn.</p></div>
 <div id="ptBox" hidden>
 <p>Bạn thả lỏng một chút, nghĩ về điều vừa kể. Con số đầu tiên hiện lên trong lòng, bạn ghi vào ô thứ nhất nhé. Con số tiếp theo, ghi vào ô thứ hai.</p>
-<label for="p">Con số đầu tiên hiện lên</label><input id="p" type="number" min="1" placeholder="Ví dụ: 7">
-<label for="t">Con số tiếp theo</label><input id="t" type="number" min="1" placeholder="Ví dụ: 3"></div>
+<label for="p">Con số đầu tiên hiện lên</label><input id="p" type="number" inputmode="numeric" min="1" placeholder="Ví dụ: 7">
+<label for="t">Con số tiếp theo</label><input id="t" type="number" inputmode="numeric" min="1" placeholder="Ví dụ: 3"></div>
 <div id="longBox" hidden>
 <p>Bạn ghi lại dãy số quen thuộc của mình, phần còn lại cứ để mình lo.</p>
 <label for="long">Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0988819951"></div>
 <button class="main" onclick="cast()">Nghe lời gợi ý cho mình</button>
 <p class="reassure">Miễn phí, không cần đăng ký, không thu tiền về sau. Điều bạn kể chỉ ở trên máy của bạn.</p>
-<div id="thread"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 26/02/1987, đang băn khoăn số điện thoại 0988819951 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div></div>
+<div id="thread" aria-live="polite"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 26/02/1987, đang băn khoăn số điện thoại 0988819951 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div></div>
 <div id="feedbackBox" hidden>
 <label>Lời gợi ý này có chạm tới điều bạn đang trải qua không?</label>
 <div class="tabs">
@@ -451,9 +451,9 @@ header.site .brand img{flex:0 0 auto}
 <p class="sub">Mỗi buổi sáng, mình gửi bạn một lời chúc an lành và vài gợi ý nhỏ dành riêng cho bạn trong ngày hôm nay. Bạn chỉ cần chia sẻ một lần thôi, những lần sau mình sẽ nhớ để chào bạn.</p>
 <div id="dailyForm">
 <label for="dName">Mình gọi bạn là gì cho thân mật?</label>
-<input id="dName" placeholder="Ví dụ: Nam">
+<input id="dName" placeholder="Ví dụ: Nam" autocomplete="name">
 <label for="dDob">Ngày sinh của bạn</label>
-<input id="dDob" placeholder="Ví dụ: 26/02/1987">
+<input id="dDob" placeholder="Ví dụ: 26/02/1987" autocomplete="bday" inputmode="numeric">
 <label for="dHour">Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
 <select id="dHour"><option value="">Mình không nhớ rõ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option>
@@ -463,7 +463,7 @@ header.site .brand img{flex:0 0 auto}
 <option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
 <option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
 <label for="dCity">Nơi bạn đang sống <span style="font-weight:400;color:#454c63">(để mình xem thời tiết giúp bạn, không bắt buộc)</span></label>
-<input id="dCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh">
+<input id="dCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh" autocomplete="address-level2">
 <button class="main" onclick="saveDailyProfile()">Lưu lại, mỗi sáng chào mình nhé</button>
 <p class="reassure">Những điều này chỉ ở trên máy của bạn. Riêng tên thành phố, mình dùng để tra thời tiết giúp bạn thôi.</p>
 </div>
@@ -520,7 +520,7 @@ header.site .brand img{flex:0 0 auto}
 </div>
 <p class="note" id="shareMakeNote"></p>
 <h3>Gửi link bài đã đăng, nhận lượt tặng</h3>
-<div class="elRow" style="max-width:none"><input type="text" id="shareLink" aria-label="Đường link bài đã đăng của bạn" placeholder="Dán đường link Facebook, TikTok hoặc YouTube của bạn"><button class="main" type="button" onclick="submitShareFromUI()" style="width:auto">Gửi link, nhận lượt tặng</button></div>
+<div class="elRow" style="max-width:none"><input type="url" inputmode="url" id="shareLink" aria-label="Đường link bài đã đăng của bạn" placeholder="Dán đường link Facebook, TikTok hoặc YouTube của bạn"><button class="main" type="button" onclick="submitShareFromUI()" style="width:auto">Gửi link, nhận lượt tặng</button></div>
 <p class="note" id="shareCredit" aria-live="polite"></p>
 <div id="shareList"></div>
 </section>
