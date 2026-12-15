@@ -571,10 +571,25 @@ function plainLines(bang){
          :"Lúc thuận chưa hiện rõ. Chặng đầu bạn cứ quan sát và chuẩn bị thong thả, không cần vội."
  };
 }
+function crisisText(t){t=(t||'').toLowerCase();
+ return /tự tử|tự hại|tự kết liễu|kết thúc đời|kết thúc cuộc đời|không muốn sống|không muốn tồn tại|muốn chết đi|chết đi cho rồi|hại bản thân|làm đau mình|rạch tay|treo cổ|nhảy lầu|kill myself|end my life|want to die|suicide|hurt myself|ฆ่าตัวตาย|อยากตาย|자살|죽고 싶|自殺|死にたい|suicidarme|quiero morir|quitarme la vida/.test(t)}
+function crisisReply(){let lang='vi';try{lang=localStorage.getItem('dhtl_lang')||'vi'}catch(e){}
+ const M={
+ vi:'Bạn ơi, mình nghe lòng bạn đang rất nặng. Lúc này điều quan trọng nhất là bạn được an toàn, mình chưa xem việc gì khác đâu. Bạn gọi cấp cứu 115 ngay nhé, hoặc gọi một người thân ở bên cạnh bạn lúc này. Bạn không phải chịu đựng một mình đâu, mình vẫn ở đây cùng bạn.',
+ en:'I hear how heavy your heart feels right now. Your safety matters most, so let us pause everything else. Please call your local emergency number right away (115 in Vietnam), or ask someone you trust to stay beside you. You do not have to carry this alone.',
+ th:'ผมได้ยินว่าตอนนี้ใจของคุณหนักมาก ความปลอดภัยของคุณสำคัญที่สุด เราหยุดเรื่องอื่นไว้ก่อนนะครับ โปรดโทรเบอร์ฉุกเฉินในพื้นที่ของคุณทันที (115 ในเวียดนาม) หรือขอให้คนที่คุณไว้ใจมาอยู่ข้าง ๆ คุณไม่ต้องแบกรับเรื่องนี้เพียงลำพัง',
+ ko:'지금 마음이 얼마나 무거운지 들려요. 무엇보다 당신의 안전이 가장 중요하니 다른 이야기는 잠시 멈출게요. 지금 바로 지역 응급 번호(베트남에서는 115)로 전화하거나, 믿는 사람에게 곁에 있어 달라고 해 주세요. 혼자 견디지 않으셔도 돼요.',
+ ja:'今、心がとても重いのが伝わってきます。何よりもあなたの安全が大切なので、ほかの話は一旦止めましょう。すぐに地域の緊急番号（ベトナムでは115）に電話するか、信頼できる人にそばにいてもらってください。一人で抱えなくて大丈夫です。',
+ es:'Escucho lo pesado que se siente tu corazón ahora. Tu seguridad es lo más importante, así que pausemos todo lo demás. Llama ahora mismo a tu número local de emergencias (115 en Vietnam) o pide a alguien de confianza que se quede a tu lado. No tienes que cargar con esto en soledad.'};
+ return M[lang]||M.vi}
 function cast(){syncSharedProfile();
  const name=(document.getElementById('cname').value||'').trim();
  const dob=(document.getElementById('cdob').value||'').trim();
  const question=q.value.trim();
+ if(crisisText(question)){appendTurn(question,crisisReply());
+  const fb=document.getElementById('feedbackBox');if(fb)fb.hidden=true;
+  const fo=document.getElementById('followBox');if(fo)fo.hidden=true;
+  window.__follow=false;return}
  let P,T,note="";window.__dong=null;
  const useNow=()=>{const nd=nowLunarData();P=nd.yearChi+nd.month+nd.day;T=P+nd.hourChi+(window.__nowOffset||0);window.__dong=T;
    note="Mình dựa vào chính khoảnh khắc bạn đang kể, lúc "+new Date().toLocaleString('vi-VN')+", để gửi lời gợi ý này.";};
@@ -1027,7 +1042,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 function elParseDob(t){const m=(t||'').match(/(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2,4})/);if(!m)return'';
  let y=+m[3];if(y<100)y+=y>30?1900:2000;return m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0')+'/'+y}
 function elMood(t){t=(t||'').toLowerCase();
- if(/tự tử|tự hại|muốn chết|không muốn sống|kết thúc đời/.test(t))return'crisis';
+ if(crisisText(t)||/muốn chết/.test(t))return'crisis';
  if(/đồ ngu|ngu quá|im đi|bố láo|vãi|đm|dm |câm/.test(t))return'rude';
  if(/buồn|khóc|mệt|lo quá|lo lắng|sợ|đau lòng|tuyệt vọng/.test(t))return'sad';
  if(/vui|mừng|hạnh phúc|tốt quá|cảm ơn/.test(t))return'happy';
