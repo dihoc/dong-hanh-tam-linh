@@ -1649,5 +1649,28 @@ document.addEventListener('DOMContentLoaded',function(){inviteArrival();renderSh
   if(el)el.addEventListener('input',function(){drawPreview(4000)})})});
 })();
 </script>
-<script src="i18n.js" defer></script>
+<script>
+/* Tai i18n.js (168KB) theo nhu cau: khach tieng Viet khong phai tai; chi tai khi da chon tieng khac hoac bam chon ngon ngu */
+(function(){
+ var LIVE={en:1,th:1,ko:1,ja:1,es:1},WAIT={fil:'fil/',fr:'fr/',pt:'pt/',hi:'hi/','zh-tw':'zh-tw/'};
+ var NAMES=[['vi','Tiếng Việt'],['en','English'],['th','ไทย'],['ko','한국어'],['ja','日本語'],['es','Español'],['fil','Filipino (sắp có)'],['fr','Français (bientôt)'],['pt','Português (em breve)'],['hi','हिन्दी (जल्द)'],['zh-tw','繁體中文（即將推出）']];
+ var loaded=false;
+ function load(){if(loaded)return;loaded=true;var sc=document.createElement('script');sc.src='i18n.js';document.body.appendChild(sc)}
+ function cur(){try{return localStorage.getItem('dhtl_lang')||'vi'}catch(e){return 'vi'}}
+ var bar=document.querySelector('header.site .bar');
+ if(bar&&!document.getElementById('langSel')){
+  var sel=document.createElement('select');sel.id='langSel';sel.setAttribute('aria-label','Language / Ngôn ngữ');
+  sel.style.cssText='min-height:48px;max-width:118px;border-radius:12px;border:2px solid #f3d98b;background:#101a3a;color:#f3d98b;font-weight:700;font-size:15px;padding:6px';
+  NAMES.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o)});
+  sel.value=cur();
+  var menu=document.getElementById('menuBtn');bar.insertBefore(sel,menu);
+  sel.onchange=function(){var v=sel.value;
+   try{localStorage.setItem('dhtl_lang',v)}catch(e){}
+   if(WAIT[v]){location.href=WAIT[v];return}
+   if(v!=='vi')load();};
+ }
+ var q=new URLSearchParams(location.search).get('lang');
+ if((q&&(LIVE[q]||q==='vi'))||LIVE[cur()])load();
+})();
+</script>
 </body></html>

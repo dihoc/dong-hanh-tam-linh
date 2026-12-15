@@ -35,15 +35,18 @@ function apply(lang){
  var dict=DICT[lang]||null;
  translateNode(document.body,dict);
  document.documentElement.lang=(lang==='vi'?'vi':lang);
+ if(TITLES[lang])document.title=TITLES[lang];
  window.__dhtlLang=lang;
  var sel=document.getElementById('langSel');if(sel)sel.value=lang;
 }
+var TITLES={vi:'Đồng Hành Tâm Linh — Một nơi để lòng bạn nhẹ hơn',en:'Đồng Hành Tâm Linh — A place for your heart to feel lighter',th:'Đồng Hành Tâm Linh — สถานที่ให้ใจของคุณเบาสบายขึ้น',ko:'Đồng Hành Tâm Linh — 마음이 한결 가벼워지는 곳',ja:'Đồng Hành Tâm Linh — 心が少し軽くなる場所',es:'Đồng Hành Tâm Linh — Un lugar para que tu corazón se sienta más ligero'};
 function build(){
- var bar=document.querySelector('header.site .bar');if(!bar||document.getElementById('langSel'))return;
- var sel=document.createElement('select');sel.id='langSel';sel.setAttribute('aria-label','Language / Ngôn ngữ');
+ var bar=document.querySelector('header.site .bar');if(!bar)return;
+ var sel=document.getElementById('langSel');
+ if(!sel){sel=document.createElement('select');sel.id='langSel';sel.setAttribute('aria-label','Language / Ngôn ngữ');
  sel.style.cssText='min-height:48px;max-width:118px;border-radius:12px;border:2px solid #f3d98b;background:#101a3a;color:#f3d98b;font-weight:700;font-size:15px;padding:6px';
  NAMES.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o)});
- var menu=document.getElementById('menuBtn');bar.insertBefore(sel,menu);
+ var menu=document.getElementById('menuBtn');bar.insertBefore(sel,menu);}
  sel.onchange=function(){var v=sel.value;
   try{localStorage.setItem('dhtl_lang',v)}catch(e){}
   if(WAIT[v]){location.href=WAIT[v];return}
