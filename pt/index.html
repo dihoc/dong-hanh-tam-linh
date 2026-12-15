@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a3a"><title>Dong Hanh Tam Linh — Português</title>
+<meta name="description" content="Companhia suave para você se sentir firme diante de cada decisão."><link rel="icon" href="../logo.svg">
+<style>body{font-family:system-ui,sans-serif;background:#faf6ec;color:#1c2340;margin:0;padding:24px;line-height:1.7;font-size:18px}main{max-width:640px;margin:auto;background:#fff;border:1px solid #e7ddc4;border-radius:18px;padding:28px}h1{color:#101a3a}input,button,a.btn{display:block;width:100%;box-sizing:border-box;min-height:52px;border-radius:12px;font-size:17px;margin-top:12px}input{padding:12px;border:1px solid #cbbf9d}button,a.btn{background:#101a3a;color:#f3d98b;border:0;font-weight:700;text-align:center;text-decoration:none;padding:13px;cursor:pointer}a.btn{background:#fff;color:#101a3a;border:2px solid #101a3a}</style></head>
+<body><main><img src="../logo.svg" alt="" width="56" height="56"><h1>Dong Hanh Tam Linh</h1>
+<p><b>Companhia suave para você se sentir firme diante de cada decisão.</b></p><p>A versão em português chega em breve. Deixe seu e-mail e avisaremos quando estiver pronta. Enquanto isso, você pode usar o inglês ou o espanhol.</p>
+<input id="em" type="email" placeholder="email@example.com" autocomplete="email">
+<button onclick="save()">Deixar meu e-mail</button><p id="msg" aria-live="polite"></p>
+<a class="btn" href="../?lang=en">Usar inglês agora</a>
+<p><a href="../">Tiếng Việt</a></p></main>
+<script>function save(){var v=document.getElementById('em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){document.getElementById('msg').textContent='Email?';return}
+try{var a=JSON.parse(localStorage.getItem('dhtl_waitlist')||'[]');a.push({lang:'pt',email:v,at:new Date().toISOString()});localStorage.setItem('dhtl_waitlist',JSON.stringify(a));localStorage.setItem('dhtl_lang','pt')}catch(e){}
+document.getElementById('msg').textContent='Obrigado! Seu e-mail ficou guardado neste aparelho.';}</script></body></html>
