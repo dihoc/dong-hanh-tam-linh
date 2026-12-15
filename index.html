@@ -361,7 +361,7 @@ details>*{display:block}
 <label for="gName">Tên của con</label>
 <input id="gName" placeholder="Ví dụ: Nam" autocomplete="name">
 <label for="gDob">Ngày sinh của con</label>
-<input id="gDob" placeholder="Ví dụ: 26/02/1987" autocomplete="bday" inputmode="numeric">
+<input id="gDob" placeholder="Ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
 <label for="gHour">Con sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
 <select id="gHour"><option value="">Con không nhớ rõ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option><option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option><option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
@@ -408,7 +408,7 @@ details>*{display:block}
 <label for="cname">Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#454c63">(không bắt buộc)</span></label>
 <input id="cname" placeholder="Ví dụ: Nam" autocomplete="name">
 <label for="cdob">Ngày sinh của bạn <span style="font-weight:400;color:#454c63">(không bắt buộc, chỉ khi bạn muốn chia sẻ)</span></label>
-<input id="cdob" placeholder="Ví dụ: 26/02/1987" autocomplete="bday" inputmode="numeric">
+<input id="cdob" placeholder="Ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
 <label for="q">Điều bạn đang băn khoăn</label>
 <div class="chipsStart" aria-label="Điều nhiều người hay băn khoăn">
 <button type="button" onclick="chipStart(this)">Hôm nay của mình sẽ như thế nào?</button>
@@ -416,7 +416,7 @@ details>*{display:block}
 <button type="button" onclick="chipStart(this)">Số điện thoại của mình có hợp với mình không?</button>
 <button type="button" onclick="chipStart(this)">Chuyện tình cảm của mình sắp tới ra sao?</button>
 </div>
-<textarea id="q" rows="2" placeholder="Ví dụ: Số điện thoại 0988819951 có hợp với mình không?"></textarea>
+<textarea id="q" rows="2" placeholder="Ví dụ: Số điện thoại 0900 000 000 có hợp với mình không?"></textarea>
 <label>Bạn muốn mình dựa vào điều gì để gợi ý?</label>
 <div class="tabs"><button id="tabNone" class="on" onclick="mode('none')">Chỉ cần điều mình vừa kể</button><button id="tabPT" onclick="mode('pt')">Mình tự nghĩ hai con số</button><button id="tabLong" onclick="mode('long')">Dùng số điện thoại hay biển số của mình</button></div>
 <div id="noneBox"><p>Vậy là đủ rồi bạn ạ. Mình sẽ dựa vào chính khoảnh khắc này, lúc bạn đang kể, để gửi lời gợi ý cho bạn.</p></div>
@@ -426,10 +426,10 @@ details>*{display:block}
 <label for="t">Con số tiếp theo</label><input id="t" type="number" inputmode="numeric" min="1" placeholder="Ví dụ: 3"></div>
 <div id="longBox" hidden>
 <p>Bạn ghi lại dãy số quen thuộc của mình, phần còn lại cứ để mình lo.</p>
-<label for="long">Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0988819951"></div>
+<label for="long">Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0900 000 000"></div>
 <button class="main" onclick="cast()">Nghe lời gợi ý cho mình</button>
 <p class="reassure">Miễn phí, không cần đăng ký, không thu tiền về sau. Điều bạn kể chỉ ở trên máy của bạn.</p>
-<div id="thread" aria-live="polite"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 26/02/1987, đang băn khoăn số điện thoại 0988819951 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div></div>
+<div id="thread" aria-live="polite"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 01/01/1990, đang băn khoăn số điện thoại 0900 000 000 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div></div>
 <div id="feedbackBox" hidden>
 <label>Lời gợi ý này có chạm tới điều bạn đang trải qua không?</label>
 <div class="tabs">
@@ -463,7 +463,7 @@ details>*{display:block}
 <label for="dName">Mình gọi bạn là gì cho thân mật?</label>
 <input id="dName" placeholder="Ví dụ: Nam" autocomplete="name">
 <label for="dDob">Ngày sinh của bạn</label>
-<input id="dDob" placeholder="Ví dụ: 26/02/1987" autocomplete="bday" inputmode="numeric">
+<input id="dDob" placeholder="Ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
 <label for="dHour">Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
 <select id="dHour"><option value="">Mình không nhớ rõ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option>
@@ -953,7 +953,7 @@ function saveDailyProfile(){
  const dob=document.getElementById('dDob').value.trim();
  const hourChi=+document.getElementById('dHour').value||null;
  const city=document.getElementById('dCity').value.trim();
- if(!parseDob(dob)){alert('Bạn ghi giúp mình ngày sinh dạng ngày/tháng/năm nhé, ví dụ 26/02/1987.');return}
+ if(!parseDob(dob)){alert('Bạn ghi giúp mình ngày sinh dạng ngày/tháng/năm nhé, ví dụ 01/01/1990.');return}
  const profile={name,dob,hourChi,city};
  localStorage.setItem('dhtl_daily_profile',JSON.stringify(profile));
  if(name)document.getElementById('cname').value=name;
@@ -1245,7 +1245,7 @@ function elRequireProfile(){
 function elSaveGate(){
  const name=elEl('gName').value.trim(),dob=elParseDob(elEl('gDob').value.trim());
  if(!name){alert('Con ghi giúp thầy tên của con nhé, để thầy gọi con cho thân.');elEl('gName').focus();return}
- if(!dob){alert('Con ghi giúp thầy ngày sinh dạng ngày/tháng/năm nhé, ví dụ 26/02/1987.');elEl('gDob').focus();return}
+ if(!dob){alert('Con ghi giúp thầy ngày sinh dạng ngày/tháng/năm nhé, ví dụ 01/01/1990.');elEl('gDob').focus();return}
  const old=elProfile()||{};
  const profile={name,dob,hourChi:+elEl('gHour').value||old.hourChi||null,city:elEl('gCity').value.trim()||old.city||''};
  try{localStorage.setItem('dhtl_daily_profile',JSON.stringify(profile))}catch(e){}
@@ -1327,7 +1327,7 @@ function elHandle(raw){
   else{const m=text.match(/(?:tên|la|là)\s+([A-Za-zÀ-ỹ]+)/i);EL.name=m?m[1]:text.split(/\s+/).pop()}
   EL.stage='dob';elExpr('listen');
   elSay((EL.name?'Chào con thân mến. ':'Không sao đâu con. ')+'Con sinh ngày nào để ông nhớ mà chào con mỗi sáng? Không nhớ hoặc không muốn nói cũng không sao.','listen');
-  elChips(['26/02/1987','Con không nhớ rõ']);return}
+  elChips(['01/01/1990','Con không nhớ rõ']);return}
  if(EL.stage==='dob'){
   EL.dob=elParseDob(text);EL.stage='concern';elExpr('listen');
   elSay('Ông nhớ rồi con nhé. Hôm nay trong lòng con đang hướng về điều gì?','listen',true,'hoi-ban-khoan');

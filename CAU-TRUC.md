@@ -36,8 +36,8 @@ mọi tên phương pháp/tên quẻ/thuật ngữ. Máy tính bên trong giữ 
 ## 2. Form hỏi việc kiểu khách thật
 
 - Tên của bạn (Ví dụ: Nam)
-- Ngày sinh của bạn, không bắt buộc (Ví dụ: 26/02/1987)
-- Việc bạn muốn xem (Ví dụ: Số điện thoại 0988819951 có tốt với tôi không?)
+- Ngày sinh của bạn, không bắt buộc (Ví dụ: 01/01/1990)
+- Việc bạn muốn xem (Ví dụ: Số điện thoại 0900 000 000 có tốt với tôi không?)
 - Lựa chọn: **Chỉ cần câu hỏi của tôi** (mặc định, tự lấy ngày giờ hiện tại) /
   Tôi tự nghĩ hai số / Dùng số điện thoại hoặc biển số của tôi.
 - Nhãn nào cũng có ví dụ, lời thường ngày.
@@ -102,3 +102,6 @@ Thứ tự trang chủ: Trò chuyện cùng thầy → Nhắn tin xem nhanh → 
 
 ## Chia sẻ nhận lượt, mã mời (thầy lệnh 15/12/2026 22:15)
 Mục `#chia-se` sau Buổi sáng: chia sẻ Facebook nhận 1 lượt, đăng video TikTok/YouTube nhận 3 lượt, bạn bè dùng mã mời xem thử lần đầu xong người mời thêm 1 lượt. Hiện chưa thu tiền: lượt ghi nhận trước trên máy khách (`dhtl_share_credits`, chuyển từ `dhtl_video_credits` cũ), dùng khi mở bản trả phí; trần 9 lượt/tháng, hạn 90 ngày, mỗi bài một lần, chống trùng link, không ép khen. Mã mời riêng `DONGHANH-XXXXXX` lưu máy khách; liên kết `?moi=<mã>&chu-de=<chủ đề>#hoi` dẫn bạn bè vào đúng chủ đề, banner mời nhẹ nhàng, xem thử miễn phí không đăng ký; bạn xem xong ghi `dhtl_pending_invite.done`, đối chiếu +1 cho người mời khi có tài khoản/máy chủ. Sau kết quả nhắn tin và buổi sáng có nút tạo video dọc 8 giây (3 giây đầu câu chạm băn khoăn, ý chính, lời chúc, mã mời, nhãn AI) / thẻ ảnh, chữ sửa được, mặc định không tên/ngày sinh/số điện thoại. Menu/chân trang/hỏi đáp có mục chia sẻ; giao diện mục mới dịch 5 tiếng live đợt đầu. Chưa máy chủ xác thực link/tài khoản.
+
+## Logic mạch khách (thầy phê 16/12/2026 05:49)
+Trang chủ kể một câu chuyện duy nhất: giới thiệu đây là gì + chọn Cách 1/Cách 2 → Website hoạt động thế nào (3 bước) → Cách 1 Trò chuyện cùng thầy → Cách 2 Nhắn tin xem nhanh → Buổi sáng → Nhật ký → Bài viết → Chia sẻ nhận lượt (chỉ sau khi xem xong) → Hỏi đáp. Menu/chân trang mọi trang theo đúng thứ tự này, thêm mục Cách hoạt động. Tên mục khớp menu: Nhật ký của bạn, Bài viết cho lòng nhẹ hơn, Hỏi đáp thường gặp. Không dùng chữ "Dạng 1/Dạng 2".
