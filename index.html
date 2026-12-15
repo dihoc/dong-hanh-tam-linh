@@ -141,8 +141,69 @@ body.bigfont input,body.bigfont textarea,body.bigfont select{font-size:19px}
 #followBox .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #followBox .chips button{background:#eee3c8;color:var(--ink);border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;min-height:46px;text-align:left}
 button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding:13px 20px;font-size:16px;cursor:pointer;min-height:50px;width:100%;margin-top:10px;color:var(--ink)}
+</style><style>
+/* ===== Ông lão đồng hành (bản mẫu 15/12/2026) ===== */
+#ong-lao{background:linear-gradient(170deg,#101a3a,#1d2c5e 55%,#2a3a6e);color:#f3ecd8;border:0}
+#ong-lao h2{color:#f3d98b}
+#ong-lao .sub{color:#d8dcf0}
+.elStage{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(#f7e8c8,#f3d98b 34%,#cfe0d8 62%,#8fb39a);aspect-ratio:4/3;max-height:520px;margin:14px auto;max-width:760px;box-shadow:inset 0 0 60px rgba(16,26,58,.25)}
+.elStage svg{width:100%;height:100%;display:block}
+.elSmoke{animation:elSmoke 7s ease-in-out infinite;transform-origin:center bottom}
+.elSmoke.s2{animation-delay:-2.4s}.elSmoke.s3{animation-delay:-4.8s}
+@keyframes elSmoke{0%{transform:translateY(0) translateX(0) scaleY(.7);opacity:0}25%{opacity:.55}100%{transform:translateY(-90px) translateX(14px) scaleY(1.25);opacity:0}}
+.elDoorL,.elDoorR{transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.elStage.open .elDoorL{transform:translateX(-118px)}
+.elStage.open .elDoorR{transform:translateX(118px)}
+.elMaster{transition:transform 1.8s cubic-bezier(.5,0,.2,1),opacity 1.2s;transform:translateY(14px);opacity:.25}
+.elStage.open .elMaster{transform:translateY(0);opacity:1}
+.elBreath{animation:elBreath 4.6s ease-in-out infinite;transform-origin:400px 330px}
+@keyframes elBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.012) translateY(-2px)}}
+.elBeard{animation:elSway 5.5s ease-in-out infinite;transform-origin:400px 215px}
+@keyframes elSway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.9deg)}}
+.elEye{transform-origin:center;transform-box:fill-box;animation:elBlink 4.8s infinite}
+@keyframes elBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.elHead{transition:transform .6s ease;transform-origin:400px 210px}
+.elStage[data-expr="listen"] .elHead{transform:rotate(-2.4deg)}
+.elStage[data-expr="think"] .elHead{transform:rotate(2deg) translateY(3px)}
+.elStage[data-expr="meditate"] .elHead{transform:translateY(5px)}
+.elBrow{transition:transform .45s ease}
+.elStage[data-expr="stern"] .elBrowL{transform:translateY(4px) rotate(9deg)}
+.elStage[data-expr="stern"] .elBrowR{transform:translateY(4px) rotate(-9deg)}
+.elStage[data-expr="sad"] .elBrowL{transform:rotate(-8deg) translateY(-2px)}
+.elStage[data-expr="sad"] .elBrowR{transform:rotate(8deg) translateY(-2px)}
+.elStage[data-expr="meditate"] .elEye,.elStage[data-expr="think"] .elEye{animation:none;transform:scaleY(.12)}
+.elMouth{transition:all .3s}
+.elStage.speaking .elMouth{animation:elTalk .32s ease-in-out infinite alternate;transform-origin:400px 226px}
+@keyframes elTalk{from{transform:scaleY(.45)}to{transform:scaleY(1.25)}}
+.elArmR{transition:transform .8s ease;transform-origin:452px 292px}
+.elStage[data-expr="think"] .elArmR,.elStage[data-expr="meditate"] .elArmR{transform:rotate(-38deg) translate(-6px,-16px)}
+.elArmL{transition:transform .8s ease;transform-origin:348px 292px}
+.elStage[data-expr="greet"] .elArmL{transform:rotate(26deg) translate(16px,-8px)}
+.elStage[data-expr="greet"] .elArmR{transform:rotate(-26deg) translate(-16px,-8px)}
+.elHalo{opacity:0;transition:opacity 1.2s}
+.elStage[data-expr="meditate"] .elHalo{opacity:.85;animation:elHalo 3.2s ease-in-out infinite;transform-origin:400px 300px}
+@keyframes elHalo{0%,100%{transform:scale(.96)}50%{transform:scale(1.05)}}
+.elPetal{opacity:0}
+.elStage[data-expr="meditate"] .elPetal{animation:elPetal 5s linear infinite}
+.elStage[data-expr="meditate"] .elPetal.p2{animation-delay:-1.7s}
+.elStage[data-expr="meditate"] .elPetal.p3{animation-delay:-3.4s}
+@keyframes elPetal{0%{transform:translateY(30px);opacity:0}30%{opacity:.9}100%{transform:translateY(-150px) translateX(24px) rotate(50deg);opacity:0}}
+.elBubble{background:#fffdf6;color:#1c2340;border-radius:16px;padding:16px 18px;margin:14px auto;max-width:760px;font-size:18px;white-space:pre-wrap;min-height:64px}
+.elBubble small{display:block;color:#8a6d1f;font-weight:700;margin-bottom:4px}
+.elRow{display:flex;gap:10px;max-width:760px;margin:10px auto;flex-wrap:wrap}
+.elRow input[type=text]{flex:1;min-width:200px}
+.elBtn{background:#f3d98b;color:#101a3a;border:0;border-radius:999px;padding:13px 22px;font-weight:800;font-size:16px;cursor:pointer;min-height:52px}
+.elBtn.ghost2{background:transparent;color:#f3d98b;border:1.5px solid #f3d98b}
+.elBtn:disabled{opacity:.55}
+.elChips{display:flex;gap:8px;flex-wrap:wrap;max-width:760px;margin:8px auto}
+.elChips button{background:rgba(243,217,139,.16);color:#f3ecd8;border:1px solid rgba(243,217,139,.6);border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;min-height:46px}
+.elNote{max-width:760px;margin:8px auto;color:#c9cfe6;font-size:15px;text-align:center}
+.elBreathCircle{width:110px;height:110px;border-radius:50%;border:3px solid #f3d98b;margin:16px auto;animation:elBreathC 11s ease-in-out infinite;background:radial-gradient(circle,rgba(243,217,139,.35),transparent 70%)}
+@keyframes elBreathC{0%{transform:scale(.72)}36%{transform:scale(1)}55%{transform:scale(1)}100%{transform:scale(.72)}}
+.elDice{font-size:54px;letter-spacing:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){.elSmoke,.elBreath,.elBeard,.elEye,.elHalo,.elPetal,.elBreathCircle{animation:none!important}.elDoorL,.elDoorR,.elMaster{transition:none}}
 </style></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
-<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
+<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#ong-lao">Ông lão đồng hành</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
 <p>Bạn cứ kể ra ở đây. Mình cùng bạn nhìn lại việc đang diễn ra, điều còn ẩn bên trong và hướng đi sắp tới. Tất cả bằng lời thường ngày, nhẹ nhàng thôi, để lòng bạn sáng hơn một chút.</p>
@@ -150,6 +211,81 @@ button.ghost{background:none;border:1px solid #cbbd93;border-radius:11px;padding
 <div class="trust"><span>Miễn phí</span><span>Chỉ cần kể bằng lời của bạn</span><span>Một phút là có lời gợi ý</span><span>Riêng tư, chỉ ở trên máy của bạn</span></div>
 </header>
 <main id="noi-dung" tabindex="-1">
+<section id="ong-lao"><h2>Gặp ông lão đồng hành</h2>
+<p class="sub">Một góc vườn thiền yên tĩnh. Ông lão ở đây lắng nghe điều con đang băn khoăn, trò chuyện trực tiếp bằng lời nói hoặc chữ viết.</p>
+<div class="elStage" id="elStage" data-expr="greet" role="img" aria-label="Ông lão râu trắng áo trắng ngồi tĩnh toạ trong vườn thiền, khói nhang bay nhẹ">
+<svg viewBox="0 0 800 600" aria-hidden="true">
+<defs><linearGradient id="elSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9edcb"/><stop offset=".55" stop-color="#f3d98b"/><stop offset="1" stop-color="#cfe0d8"/></linearGradient>
+<radialGradient id="elGlow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="600" fill="url(#elSky)"/>
+<circle cx="640" cy="95" r="120" fill="url(#elGlow)"/>
+<ellipse cx="150" cy="470" rx="230" ry="70" fill="#9dbfa8"/><ellipse cx="670" cy="485" rx="240" ry="66" fill="#8fb39a"/>
+<path d="M0 520 Q400 470 800 520 L800 600 L0 600 Z" fill="#7ea68c"/>
+<!-- cổng vườn thiền -->
+<g><rect x="118" y="150" width="26" height="330" rx="8" fill="#6b4a2f"/><rect x="656" y="150" width="26" height="330" rx="8" fill="#6b4a2f"/>
+<path d="M70 165 Q400 95 730 165 L700 205 Q400 145 100 205 Z" fill="#101a3a"/>
+<path d="M120 225 Q400 175 680 225 L660 252 Q400 208 140 252 Z" fill="#1d2c5e"/>
+<rect x="318" y="168" width="164" height="34" rx="8" fill="#101a3a"/><text x="400" y="191" text-anchor="middle" font-size="19" fill="#f3d98b" font-family="Georgia,serif">Đồng Hành Tâm Linh</text></g>
+<!-- cửa -->
+<g class="elDoorL"><rect x="285" y="255" width="115" height="245" rx="8" fill="#7a5636"/><rect x="300" y="275" width="85" height="90" rx="6" fill="none" stroke="#5d4025" stroke-width="5"/><rect x="300" y="385" width="85" height="90" rx="6" fill="none" stroke="#5d4025" stroke-width="5"/><circle cx="382" cy="382" r="9" fill="#f3d98b"/></g>
+<g class="elDoorR"><rect x="400" y="255" width="115" height="245" rx="8" fill="#7a5636"/><rect x="415" y="275" width="85" height="90" rx="6" fill="none" stroke="#5d4025" stroke-width="5"/><rect x="415" y="385" width="85" height="90" rx="6" fill="none" stroke="#5d4025" stroke-width="5"/><circle cx="418" cy="382" r="9" fill="#f3d98b"/></g>
+<!-- cây + đèn đá -->
+<g fill="#4e7a5c"><circle cx="105" cy="300" r="62"/><circle cx="160" cy="265" r="48"/><circle cx="700" cy="295" r="58"/><circle cx="650" cy="258" r="42"/></g>
+<g><rect x="196" y="430" width="16" height="58" fill="#8a8f9c"/><path d="M182 432 L204 402 L226 432 Z" fill="#6d7282"/><rect x="588" y="430" width="16" height="58" fill="#8a8f9c"/><path d="M574 432 L596 402 L618 432 Z" fill="#6d7282"/></g>
+<!-- lư hương + khói -->
+<g><path d="M352 512 h96 l-14 34 h-68 Z" fill="#8a6d1f"/><rect x="382" y="546" width="36" height="12" fill="#6d5516"/>
+<g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".7">
+<path class="elSmoke" d="M382 505 q-16-34 4-62 q18-26 4-56"/>
+<path class="elSmoke s2" d="M402 505 q16-36-4-64 q-18-26-2-58"/>
+<path class="elSmoke s3" d="M420 505 q-12-32 8-58 q16-24 6-52"/></g></g>
+<!-- vòng sáng + cánh sen -->
+<circle class="elHalo" cx="400" cy="300" r="185" fill="url(#elGlow)"/>
+<g fill="#f6c9d4"><path class="elPetal" d="M300 470 q14-22 30 0 q-15 12-30 0"/><path class="elPetal p2" d="M470 480 q14-22 30 0 q-15 12-30 0"/><path class="elPetal p3" d="M390 500 q14-22 30 0 q-15 12-30 0"/></g>
+<!-- ông lão -->
+<g class="elMaster"><g class="elBreath">
+<ellipse cx="400" cy="508" rx="150" ry="26" fill="#c9a86a"/><ellipse cx="400" cy="500" rx="150" ry="24" fill="#e3c98f"/>
+<path d="M400 268 C330 285 305 380 292 492 Q400 522 508 492 C495 380 470 285 400 268Z" fill="#fdfaf2" stroke="#d9cfae" stroke-width="3"/>
+<path d="M400 268 L362 340 L400 392 L438 340Z" fill="#f3ecd8"/>
+<g class="elArmL"><path d="M348 292 C312 330 308 392 338 438 L372 420 C352 382 356 340 372 312Z" fill="#f7f1de" stroke="#d9cfae" stroke-width="3"/><circle cx="356" cy="436" r="17" fill="#f2c9a0"/></g>
+<g class="elArmR"><path d="M452 292 C488 330 492 392 462 438 L428 420 C448 382 444 340 428 312Z" fill="#f7f1de" stroke="#d9cfae" stroke-width="3"/><circle cx="444" cy="436" r="17" fill="#f2c9a0"/></g>
+<g class="elHead">
+<circle cx="400" cy="196" r="62" fill="#f6cfA6"/><circle cx="400" cy="196" r="62" fill="#f6cfa6"/>
+<path d="M338 188 Q340 118 400 116 Q460 118 462 188 Q448 140 400 138 Q352 140 338 188Z" fill="#ffffff"/>
+<circle cx="400" cy="112" r="17" fill="#ffffff"/>
+<g class="elBeard"><path d="M352 222 Q356 330 400 372 Q444 330 448 222 Q430 262 400 264 Q370 262 352 222Z" fill="#ffffff"/>
+<path d="M372 250 Q380 320 400 348 Q420 320 428 250" fill="none" stroke="#e3ddcf" stroke-width="4"/></g>
+<path class="elBrow elBrowL" d="M356 182 Q372 174 388 182" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path class="elBrow elBrowR" d="M412 182 Q428 174 444 182" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<ellipse class="elEye" cx="372" cy="198" rx="7" ry="8" fill="#2b2118"/>
+<ellipse class="elEye" cx="428" cy="198" rx="7" ry="8" fill="#2b2118"/>
+<path d="M400 200 Q394 216 400 222" fill="none" stroke="#d9a878" stroke-width="4" stroke-linecap="round"/>
+<ellipse class="elMouth" cx="400" cy="232" rx="13" ry="6" fill="#a85f4d"/>
+<circle cx="348" cy="220" r="11" fill="#f0b49a" opacity=".55"/><circle cx="452" cy="220" r="11" fill="#f0b49a" opacity=".55"/>
+</g></g></g>
+</svg></div>
+<p class="elNote">Ông lão đồng hành AI — nhân vật hoạt hình của Đồng Hành Tâm Linh, không phải người thật hay chức sắc tôn giáo.</p>
+<div id="elRitual"></div>
+<div class="elBubble" id="elBubble" aria-live="polite"><small>Ông lão đồng hành</small><span id="elText">Chào con, mời con vào vườn thiền ngồi với ông một chút.</span></div>
+<div class="elChips" id="elChips"></div>
+<div class="elRow">
+<input type="text" id="elInput" placeholder="Con kể với ông ở đây, hoặc bấm nút nói nhé" aria-label="Điều con muốn kể với ông lão">
+<button class="elBtn" id="elMic" type="button">🎙 Nói với ông</button>
+<button class="elBtn" id="elSend" type="button">Gửi</button>
+</div>
+<div class="elRow">
+<button class="elBtn ghost2" id="elStop" type="button">Dừng đọc</button>
+<button class="elBtn ghost2" id="elReplay" type="button">Nghe lại</button>
+<button class="elBtn ghost2" id="elRitualBtn" type="button">Làm lại nghi thức</button>
+<button class="elBtn ghost2" id="elVideoBtn" type="button" hidden>Giữ khoảnh khắc này thành video</button>
+</div>
+<p class="elNote" id="elMicNote">Bấm nút nói để trò chuyện bằng giọng nói. Tiếng của con được trình duyệt chuyển thành chữ, trang không lưu âm thanh. Không nói được thì gõ chữ vẫn đầy đủ như thường.</p>
+<div id="elShare" hidden>
+<p class="elNote">Con tự nguyện đăng video lên TikTok hoặc YouTube rồi gửi đường link vào đây, ông tặng con <b>3 lượt xem miễn phí</b>. Video mặc định không có tên, ngày sinh hay số điện thoại của con.</p>
+<div class="elRow"><input type="text" id="elLink" placeholder="Dán đường link video TikTok hoặc YouTube của con"><button class="elBtn" id="elLinkBtn" type="button">Gửi link, nhận 3 lượt</button></div>
+<p class="elNote" id="elCredit"></p>
+</div>
+</section>
+
 <section id="buoi-sang"><h2>Buổi sáng của bạn</h2>
 <p class="sub">Mỗi buổi sáng, mình gửi bạn một lời chúc an lành và vài gợi ý nhỏ dành riêng cho bạn trong ngày hôm nay. Bạn chỉ cần chia sẻ một lần thôi, những lần sau mình sẽ nhớ để chào bạn.</p>
 <div id="dailyForm">
@@ -548,6 +684,7 @@ function appendTurn(question,answer){
  const ba=document.createElement('div');ba.className='bubbleA';ba.textContent=answer;
  th.appendChild(bq);th.appendChild(ba);
  const fb=document.getElementById('followBox');if(fb)fb.hidden=false;
+ if(window.__elder){window.__elder=false;return}
  const hdr=document.querySelector('header.site');
  const y=bq.getBoundingClientRect().top+window.scrollY-((hdr?hdr.offsetHeight:0)+16);
  window.scrollTo({top:y,behavior:'smooth'});
@@ -792,4 +929,247 @@ document.addEventListener('click',function(e){if(!m.contains(e.target))close();}
 m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
-</script></body></html>
+</script><script>
+/* ===== Ông lão đồng hành: nghi thức + trò chuyện trực tiếp (bản mẫu) ===== */
+function elParseDob(t){const m=(t||'').match(/(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2,4})/);if(!m)return'';
+ let y=+m[3];if(y<100)y+=y>30?1900:2000;return m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0')+'/'+y}
+function elMood(t){t=(t||'').toLowerCase();
+ if(/tự tử|tự hại|muốn chết|không muốn sống|kết thúc đời/.test(t))return'crisis';
+ if(/đồ ngu|ngu quá|im đi|bố láo|vãi|đm|dm |câm/.test(t))return'rude';
+ if(/buồn|khóc|mệt|lo quá|lo lắng|sợ|đau lòng|tuyệt vọng/.test(t))return'sad';
+ if(/vui|mừng|hạnh phúc|tốt quá|cảm ơn/.test(t))return'happy';
+ return'calm'}
+function elShortSpeech(answer){const lines=answer.split('\n').map(s=>s.trim()).filter(Boolean);
+ const pick=[];for(const l of lines){if(/^(Việc của bạn|Điều còn ẩn|Xu hướng|Diễn biến|Một bước|Lúc bạn|Điều bạn đang)/.test(l))continue;
+  pick.push(l);if(pick.join(' ').length>420)break}
+ return pick.slice(0,4).join(' ')}
+const EL={stage:'idle',name:'',dob:'',concern:'',nums:null,lastSpeech:'',warned:false,rec:null,listening:false};
+function elEl(id){return document.getElementById(id)}
+function elExpr(e){const s=elEl('elStage');if(s)s.dataset.expr=e}
+function elSay(text,expr,speakIt){
+ elEl('elText').textContent=text;if(expr)elExpr(expr);
+ EL.lastSpeech=text;
+ if(speakIt!==false)elSpeak(elShortSpeech(text)||text);
+}
+function elSpeak(text){
+ try{if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();
+  const parts=text.match(/[^.!?…]+[.!?…]?/g)||[text];
+  const voices=speechSynthesis.getVoices();
+  const v=voices.find(x=>/^vi/i.test(x.lang))||null;
+  let left=parts.length;elEl('elStage').classList.add('speaking');
+  parts.forEach(part=>{const u=new SpeechSynthesisUtterance(part.trim());
+   u.lang='vi-VN';if(v)u.voice=v;u.rate=.92;u.pitch=.9;
+   u.onend=u.onerror=()=>{if(--left<=0)elEl('elStage').classList.remove('speaking')};
+   speechSynthesis.speak(u)});
+ }catch(e){}
+}
+function elChips(list){const c=elEl('elChips');c.innerHTML='';
+ list.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+  b.onclick=()=>elHandle(t);c.appendChild(b)})}
+function elProfile(){try{return JSON.parse(localStorage.getItem('dhtl_daily_profile')||'null')}catch(e){return null}}
+function elStart(returning){
+ const p=elProfile();
+ if(p){EL.name=p.name||'';EL.dob=p.dob||''}
+ elEl('elStage').classList.add('open');
+ if(EL.name){EL.stage='concern';
+  elSay('Chào '+EL.name+' thân mến, ông vẫn nhớ con đây. Hôm nay trong lòng con đang hướng về điều gì?','greet');
+  elChips(['Hôm nay của con sẽ như thế nào?','Chiều nay con ký hợp đồng được không?','Việc làm ăn của con sắp tới ra sao?']);
+ }else{EL.stage='name';
+  elSay('Chào con, mời con ngồi xuống đây với ông. Ông là ông lão đồng hành AI của Đồng Hành Tâm Linh. Con tên gì để ông gọi cho thân?','greet');
+  elChips(['Con tên Nam','Con không muốn nói tên']);}
+}
+function elRitual(){
+ const r=elEl('elRitual');elEl('elStage').classList.remove('open');elExpr('meditate');
+ r.innerHTML='<div class="elBreathCircle"></div><p class="elNote">Trước khi gõ cửa, con ngồi yên một chút nhé. Hít vào thật chậm, thở ra thật nhẹ. Điều con đang băn khoăn, cứ để nó hiện lên rõ ràng trong lòng.</p>'+
+ '<div class="elRow"><button class="elBtn" type="button" onclick="elKnock()">Con đã tĩnh tâm, gõ cửa</button>'+
+ '<button class="elBtn ghost2" type="button" onclick="elSkipRitual()">Vào thẳng với ông</button></div>';
+ elSay('Trước khi gõ cửa, con hãy tĩnh tâm một chút. Hít vào thật chậm, thở ra thật nhẹ nhé con.','meditate');
+}
+function elKnock(){elEl('elRitual').innerHTML='';elStart(false)}
+function elSkipRitual(){elEl('elRitual').innerHTML='';elStart(true)}
+function elChooseNumber(){
+ EL.stage='number';elExpr('listen');
+ elSay('Để ông xem cho con, con chọn một cách lấy số mà lòng con thích nhé. Lắc xúc xắc, lắc xăm, tự chọn hai con số, hay chỉ cần điều con vừa kể cũng đủ.','listen');
+ elChips(['Lắc xúc xắc','Lắc xăm','Con tự chọn số','Chỉ cần điều con vừa kể']);
+}
+function elMeditateThenAnswer(){
+ EL.stage='meditate';elExpr('meditate');
+ elSay('Con ngồi yên với ông một chút nhé. Ông lắng nghe điều con đang hỏi, và nhìn xem hôm nay của con đang chuyển theo hướng nào.','meditate');
+ const r=elEl('elRitual');
+ r.innerHTML='<div class="elRow"><button class="elBtn" type="button" onclick="elAnswer()">Nghe kết quả ngay</button></div>';
+ const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ EL._timer=setTimeout(elAnswer,reduced?1200:5200);
+}
+function elAnswer(){
+ clearTimeout(EL._timer);elEl('elRitual').innerHTML='';
+ // Nối máy luận hiện có: điền form hỏi việc rồi gọi cast()
+ const p=elProfile();
+ document.getElementById('cname').value=EL.name||'';
+ document.getElementById('cdob').value=EL.dob||'';
+ document.getElementById('q').value=EL.concern;
+ window.__elder=true;
+ if(EL.nums){cur='pt';document.getElementById('p').value=EL.nums[0];document.getElementById('t').value=EL.nums[1];mode('pt')}
+ else{cur='none';mode('none')}
+ const before=document.querySelectorAll('#thread .bubbleA').length;
+ cast();
+ const bubbles=document.querySelectorAll('#thread .bubbleA');
+ const full=bubbles.length?bubbles[bubbles.length-1].textContent:'';
+ EL.lastFull=full;EL.stage='follow';
+ const spoken='Ông đã nhìn kỹ rồi con ạ. '+elShortSpeech(full)+' Con muốn hỏi tiếp điều gì liên quan, cứ kể với ông nhé.';
+ elSay(spoken,'smile');
+ elEl('elText').textContent=full+'\n\nCon muốn hỏi tiếp điều gì liên quan, cứ kể với ông nhé.';
+ elChips(['Chiều nay con ký hợp đồng được không?','Việc này tiền bạc ra sao?','Khi nào thì nên làm?','Có ai đỡ con trong việc này không?']);
+ elEl('elVideoBtn').hidden=false;elEl('elShare').hidden=false;
+ try{localStorage.setItem('dhtl_elder_seen','1')}catch(e){}
+}
+function elHandle(raw){
+ const text=(raw||'').trim();if(!text)return;
+ elEl('elInput').value='';
+ const mood=elMood(text);
+ if(mood==='crisis'){elExpr('sad');
+  elSay('Con ơi, ông nghe lòng con đang rất nặng. Lúc này điều quan trọng nhất là con được an toàn. Con gọi cấp cứu 115 ngay, hoặc gọi một người thân ở bên cạnh con nhé. Ông ở đây với con, mình chưa xem việc gì khác lúc này đâu.','sad');
+  elChips(['Con sẽ gọi người thân']);return}
+ if(mood==='rude'&&!EL.warned){EL.warned=true;
+  elSay('Ở đây mình nói với nhau nhẹ nhàng thôi con nhé. Ông vẫn ở đây lắng nghe con. Con đang thật lòng băn khoăn điều gì, kể ông nghe nào?','stern');
+  return}
+ if(EL.stage==='name'){
+  if(/không muốn|không nói|bỏ qua/.test(text.toLowerCase())){EL.name=''}
+  else{const m=text.match(/(?:tên|la|là)\s+([A-Za-zÀ-ỹ]+)/i);EL.name=m?m[1]:text.split(/\s+/).pop()}
+  EL.stage='dob';elExpr('listen');
+  elSay((EL.name?'Chào '+EL.name+' thân mến. ':'Không sao đâu con. ')+'Con sinh ngày nào để ông nhớ mà chào con mỗi sáng? Không nhớ hoặc không muốn nói cũng không sao.','listen');
+  elChips(['26/02/1987','Con không nhớ rõ']);return}
+ if(EL.stage==='dob'){
+  EL.dob=elParseDob(text);EL.stage='concern';elExpr('listen');
+  elSay('Ông nhớ rồi con nhé. Hôm nay trong lòng con đang hướng về điều gì?','listen');
+  elChips(['Hôm nay của con sẽ như thế nào?','Công việc làm ăn của con có tốt không?','Chuyện tình cảm của con sắp tới ra sao?']);return}
+ if(EL.stage==='number'){
+  const low=text.toLowerCase();
+  if(low.includes('xúc xắc')){
+   const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
+   EL.nums=[a,b];elEl('elRitual').innerHTML='<div class="elDice">🎲 '+a+' · '+b+'</div>';
+  }else if(low.includes('xăm')){
+   const n=1+Math.floor(Math.random()*99);
+   EL.nums=[Math.floor(n/10)||n,n%10||n];elEl('elRitual').innerHTML='<div class="elDice">🎋 '+n+'</div>';
+  }else if(low.includes('tự chọn')||low.includes('chọn số')){
+   EL.stage='picknums';elSay('Con thả lỏng, hai con số đầu tiên hiện lên trong lòng là gì? Con nói hoặc gõ hai số nhé, ví dụ 7 và 3.','listen');return;
+  }else{EL.nums=null}
+  elMeditateThenAnswer();return}
+ if(EL.stage==='picknums'){
+  const ns=text.match(/\d+/g);
+  if(ns&&ns.length>=2){EL.nums=[+ns[0],+ns[1]];elMeditateThenAnswer()}
+  else elSay('Con nói hai con số giúp ông nhé, ví dụ 7 và 3.','listen');
+  return}
+ // concern / follow / idle: điều băn khoăn hoặc hỏi tiếp
+ EL.concern=text.replace(/^(nhờ thầy|thầy ơi|ông ơi|ông lão ơi)[,\s]*/i,'');
+ if(EL.stage==='follow'){
+  // hỏi tiếp nối mạch bằng máy hiện có
+  document.getElementById('fq').value=EL.concern;
+  elExpr('think');elSay('Ừ, để ông nhìn tiếp điều này cho con nhé.','think',false);
+  setTimeout(()=>{window.__elder=true;askFollow();
+   const bubbles=document.querySelectorAll('#thread .bubbleA');
+   const full=bubbles.length?bubbles[bubbles.length-1].textContent:'';
+   EL.lastFull=full;elExpr(mood==='sad'?'sad':'smile');
+   elEl('elText').textContent=full;
+   elSpeak(elShortSpeech(full));
+  },900);
+  return}
+ elExpr(mood==='sad'?'sad':'listen');
+ elSay('Ông nghe rồi con ạ: '+EL.concern,'listen',false);
+ setTimeout(elChooseNumber,700);
+}
+/* Giọng nói: nghe khách nói */
+function elMic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){elSay('Máy của con chưa nghe giọng nói được. Con gõ chữ kể với ông vẫn đầy đủ như thường nhé.','smile');elEl('elInput').focus();return}
+ if(EL.listening){try{EL.rec.stop()}catch(e){}return}
+ const rec=new SR();EL.rec=rec;rec.lang='vi-VN';rec.interimResults=true;rec.continuous=false;
+ let finalText='',silence=null;
+ rec.onstart=()=>{EL.listening=true;elEl('elMic').textContent='⏹ Con nói xong rồi';elExpr('listen');
+  elEl('elText').textContent='Ông đang lắng nghe con đây…'};
+ rec.onresult=e=>{let interim='';
+  for(const r of e.results){if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript}
+  elEl('elInput').value=(finalText+interim).trim();
+  clearTimeout(silence);silence=setTimeout(()=>{try{rec.stop()}catch(err){}},2600)};
+ rec.onerror=()=>{EL.listening=false;elEl('elMic').textContent='🎙 Nói với ông';
+  elSay('Ông nghe chưa rõ lắm. Con nói lại chậm rãi, hoặc gõ chữ kể với ông cũng được nhé.','smile')};
+ rec.onend=()=>{EL.listening=false;elEl('elMic').textContent='🎙 Nói với ông';clearTimeout(silence);
+  const t=elEl('elInput').value.trim();if(t)elHandle(t)};
+ try{rec.start()}catch(e){}
+}
+/* Video chia sẻ dọc: ghi hình canvas, dự phòng ảnh thẻ */
+function elDrawCard(ctx,W,H,t){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f9edcb');g.addColorStop(.5,'#f3d98b');g.addColorStop(1,'#101a3a');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#101a3a';ctx.font='bold 44px Georgia';ctx.textAlign='center';
+ ctx.fillText('Đồng Hành Tâm Linh',W/2,110);
+ ctx.font='30px Georgia';ctx.fillStyle='#5d4a12';
+ ctx.fillText('Đồng hành nhẹ nhàng, vững lòng mỗi quyết định',W/2,160);
+ // ông lão đơn giản
+ const bob=Math.sin(t/600)*8;
+ ctx.fillStyle='#fdfaf2';ctx.beginPath();ctx.moveTo(W/2,430+bob);ctx.quadraticCurveTo(W/2-190,560+bob,W/2-170,820);ctx.lineTo(W/2+170,820);ctx.quadraticCurveTo(W/2+190,560+bob,W/2,430+bob);ctx.fill();
+ ctx.fillStyle='#f6cfa6';ctx.beginPath();ctx.arc(W/2,360+bob,105,0,7);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(W/2-78,400+bob);ctx.quadraticCurveTo(W/2,640+bob,W/2+78,400+bob);ctx.quadraticCurveTo(W/2,470+bob,W/2-78,400+bob);ctx.fill();
+ ctx.fillStyle='#2b2118';ctx.beginPath();ctx.arc(W/2-38,350+bob,9,0,7);ctx.arc(W/2+38,350+bob,9,0,7);ctx.fill();
+ ctx.strokeStyle='#a85f4d';ctx.lineWidth=7;ctx.beginPath();ctx.arc(W/2,392+bob,26,.15*Math.PI,.85*Math.PI);ctx.stroke();
+ // khói nhang
+ ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=9;ctx.lineCap='round';
+ for(let i=0;i<3;i++){ctx.beginPath();const x=W/2-60+i*60;
+  ctx.moveTo(x,900);ctx.quadraticCurveTo(x+Math.sin(t/700+i)*36,800,x+Math.sin(t/900+i)*22,700);ctx.stroke()}
+ ctx.fillStyle='#8a6d1f';ctx.fillRect(W/2-90,900,180,34);
+ // chữ
+ ctx.fillStyle='#fff';ctx.font='bold 40px system-ui';
+ const q=(EL.concern||'Điều mình đang băn khoăn').slice(0,90);
+ elWrap(ctx,q,W/2,1020,W-110,52);
+ ctx.font='32px system-ui';ctx.fillStyle='#f3d98b';
+ elWrap(ctx,elShortSpeech(EL.lastFull||'').slice(0,220),W/2,1160,W-110,44);
+ ctx.font='28px system-ui';ctx.fillStyle='#d8dcf0';
+ ctx.fillText('vienridehcm-art.github.io/dong-hanh-tam-linh',W/2,H-56);
+}
+function elWrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line='',yy=y;
+ for(const w of words){const test=line?line+' '+w:w;
+  if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=test}
+ if(line)ctx.fillText(line,x,yy);return yy}
+async function elMakeVideo(){
+ const W=720,H=1280,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d');
+ const download=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+ if(canvas.captureStream&&window.MediaRecorder){
+  const mime=['video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+  if(mime){const stream=canvas.captureStream(30);const rec=new MediaRecorder(stream,{mimeType:mime});
+   const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+   rec.onstop=()=>{download(new Blob(chunks,{type:mime}),'dong-hanh-tam-linh.'+(mime.includes('mp4')?'mp4':'webm'));
+    elSay('Video của con xong rồi. Con đăng lên TikTok hoặc YouTube rồi gửi đường link vào ô bên dưới, ông tặng con 3 lượt xem miễn phí nhé.','smile')};
+   rec.start();const t0=performance.now();
+   const frame=now=>{elDrawCard(ctx,W,H,now-t0);if(now-t0<6000)requestAnimationFrame(frame);else rec.stop()};
+   requestAnimationFrame(frame);return}
+ }
+ elDrawCard(ctx,W,H,0);
+ canvas.toBlob(b=>{download(b,'dong-hanh-tam-linh.png');
+  elSay('Máy của con chưa ghi video được, ông làm cho con một tấm thẻ ảnh dọc để đăng thay nhé. Đăng xong gửi link, ông vẫn tặng con 3 lượt xem miễn phí.','smile')},'image/png');
+}
+function elSubmitLink(){
+ const link=elEl('elLink').value.trim();
+ const ok=/^https?:\/\/(www\.)?(tiktok\.com|youtube\.com|youtu\.be)\//i.test(link);
+ if(!ok){elEl('elCredit').textContent='Đường link này ông chưa nhận ra là TikTok hay YouTube. Con kiểm tra lại giúp ông nhé.';return}
+ let credits={links:[],left:0};try{credits=JSON.parse(localStorage.getItem('dhtl_video_credits')||'{"links":[],"left":0}')}catch(e){}
+ if(credits.links.includes(link)){elEl('elCredit').textContent='Video này con đã gửi rồi, mỗi video ông tặng một lần thôi con nhé.';return}
+ credits.links.push(link);credits.left=(credits.left||0)+3;
+ try{localStorage.setItem('dhtl_video_credits',JSON.stringify(credits))}catch(e){}
+ elEl('elCredit').textContent='Ông cảm ơn con đã chia sẻ. Ông tặng con 3 lượt xem miễn phí, hiện con có '+credits.left+' lượt. Khi bản chính thức mở, lượt này sẽ được ghi vào tài khoản của con.';
+ elExpr('greet');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ elEl('elSend').onclick=()=>elHandle(elEl('elInput').value);
+ elEl('elInput').addEventListener('keydown',e=>{if(e.key==='Enter')elHandle(elEl('elInput').value)});
+ elEl('elMic').onclick=elMic;
+ elEl('elStop').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}elEl('elStage').classList.remove('speaking')};
+ elEl('elReplay').onclick=()=>elSpeak(elShortSpeech(EL.lastFull||EL.lastSpeech)||EL.lastSpeech);
+ elEl('elRitualBtn').onclick=elRitual;
+ elEl('elVideoBtn').onclick=elMakeVideo;
+ elEl('elLinkBtn').onclick=elSubmitLink;
+ let seen=false;try{seen=!!localStorage.getItem('dhtl_elder_seen')}catch(e){}
+ if(seen)elStart(true);else elRitual();
+});
+</script>
+</body></html>
