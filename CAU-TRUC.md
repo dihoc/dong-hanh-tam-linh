@@ -77,3 +77,7 @@ chứa tên phương pháp/tên quẻ/thuật ngữ.
 
 ## Logo + menu xổ (chuẩn 15/12/2026 20:11)
 Logo hoa sen cách điệu SVG vàng #f3d98b trên xanh đậm #101a3a (`logo.svg`, cũng là favicon). Đầu trang một hàng: logo + tên bên trái, nút Menu 3 gạch bên phải; bấm xổ danh mục (Trang chủ, Hỏi việc, Nhật ký, Bài viết, Hỏi đáp, Hỏi ngay), bấm lại/bấm ra ngoài/chọn mục thì đóng. Không để hàng danh mục dài. Chân trang có logo nhỏ. scroll-margin-top 84px khớp đầu trang gọn.
+
+## Chuẩn giọng văn (thầy chốt 15/12/2026 20:15)
+Khẩu hiệu duy nhất toàn website: "Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định." Không dùng khẩu hiệu cũ ("Không mê tín dị đoan...", "Không hù doạ · Không phán chắc...") ở bất cứ chỗ khách nhìn thấy.
+Giọng văn: nhẹ nhàng, ấm áp, như người bạn đồng hành hiền hoà; xưng "bạn", tự xưng "mình"; câu ngắn, dễ nghe; tránh mệnh lệnh khô (nhập/chọn/bấm lặp lại), tránh chữ cứng và kỹ thuật, không thuật ngữ phương pháp, không phán xét, không hù doạ. Ví dụ: "Điều bạn đang băn khoăn" thay cho "Việc bạn muốn xem"; nút "Nghe lời gợi ý cho mình" thay cho "Xem kết quả".

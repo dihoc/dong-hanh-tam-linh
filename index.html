@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Đồng Hành Tâm Linh — Hỏi một việc bạn đang phân vân</title>
-<meta name="description" content="Đồng Hành Tâm Linh: viết việc bạn muốn xem, nhận góc nhìn bằng lời thường ngày để tự quyết định. Không hù doạ, không phán chắc, chỉ đồng hành.">
+<title>Đồng Hành Tâm Linh — Một nơi để lòng bạn nhẹ hơn</title>
+<meta name="description" content="Đồng Hành Tâm Linh: Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định. Kể điều bạn đang băn khoăn, nhận một góc nhìn dịu dàng bằng lời thường ngày.">
 <meta property="og:title" content="Đồng Hành Tâm Linh">
-<meta property="og:description" content="Hỏi một việc bạn đang phân vân — nhận góc nhìn dễ hiểu để tự quyết định.">
+<meta property="og:description" content="Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.">
 <meta property="og:type" content="website">
 <style>
 :root{--navy:#101a3a;--navy2:#1d2c5e;--gold:#b8912f;--gold2:#f3d98b;--cream:#faf6ec;--ink:#1c2340;--mut:#5a6076;--line:#e7ddc4}
@@ -111,66 +111,66 @@ section,h2[id],h3[id]{scroll-margin-top:84px}
 @media(max-width:640px){section,h2[id],h3[id]{scroll-margin-top:84px}header.site .brand{font-size:18px}}
 </style><link rel="icon" type="image/svg+xml" href="logo.svg"></head><body>
 <header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
-<header><span class="badge">Không hù doạ · Không phán chắc · Chỉ đồng hành</span>
-<h1>Bạn đang phân vân một việc?</h1>
-<p>Chỉ cần viết việc bạn muốn xem. Chúng tôi giúp bạn nhìn rõ việc lúc này, điều đang ẩn bên trong và xu hướng sắp tới — bằng lời thường ngày, để bạn tự quyết định.</p>
-<div class="heroBtns"><a class="btn" href="#hoi">Hỏi việc của tôi</a></div>
-<div class="trust"><span>Miễn phí</span><span>Không cần biết thuật ngữ</span><span>Kết quả trong 1 phút</span><span>Riêng tư trên máy của bạn</span></div>
+<header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
+<h1>Có điều gì đang làm bạn băn khoăn?</h1>
+<p>Bạn cứ kể ra ở đây. Mình cùng bạn nhìn lại việc đang diễn ra, điều còn ẩn bên trong và hướng đi sắp tới. Tất cả bằng lời thường ngày, nhẹ nhàng thôi, để lòng bạn sáng hơn một chút.</p>
+<div class="heroBtns"><a class="btn" href="#hoi">Kể điều mình đang băn khoăn</a></div>
+<div class="trust"><span>Miễn phí</span><span>Chỉ cần kể bằng lời của bạn</span><span>Một phút là có lời gợi ý</span><span>Riêng tư, chỉ ở trên máy của bạn</span></div>
 </header>
 <main>
-<section id="hoi"><h2>Hỏi việc của bạn</h2>
-<p class="sub">Bạn không cần biết thuật ngữ gì cả. Viết việc bạn muốn xem, bấm nút, đọc kết quả bằng lời thường.</p>
-<label>Tên của bạn</label>
+<section id="hoi"><h2>Mình lắng nghe bạn</h2>
+<p class="sub">Bạn không cần chuẩn bị gì đâu. Cứ kể điều đang ở trong lòng, mình sẽ gửi lại một góc nhìn dịu dàng để bạn tham khảo.</p>
+<label>Mình gọi bạn là gì cho thân mật?</label>
 <input id="cname" placeholder="Ví dụ: Nam">
-<label>Ngày sinh của bạn (không bắt buộc)</label>
+<label>Ngày sinh của bạn, nếu bạn muốn chia sẻ</label>
 <input id="cdob" placeholder="Ví dụ: 26/02/1987">
-<label>Việc bạn muốn xem</label>
-<textarea id="q" rows="2" placeholder="Ví dụ: Số điện thoại 0988819951 có tốt với tôi không?"></textarea>
-<label>Bạn muốn xem dựa trên điều gì?</label>
-<div class="tabs"><button id="tabNone" class="on" onclick="mode('none')">Chỉ cần câu hỏi của tôi</button><button id="tabPT" onclick="mode('pt')">Tôi tự nghĩ hai số</button><button id="tabLong" onclick="mode('long')">Dùng số điện thoại hoặc biển số của tôi</button></div>
-<div id="noneBox"><p>Không cần nhập thêm gì. Hệ thống tự lấy ngày giờ hiện tại để xem việc của bạn.</p></div>
+<label>Điều bạn đang băn khoăn</label>
+<textarea id="q" rows="2" placeholder="Ví dụ: Số điện thoại 0988819951 có hợp với mình không?"></textarea>
+<label>Bạn muốn mình dựa vào điều gì để gợi ý?</label>
+<div class="tabs"><button id="tabNone" class="on" onclick="mode('none')">Chỉ cần điều mình vừa kể</button><button id="tabPT" onclick="mode('pt')">Mình tự nghĩ hai con số</button><button id="tabLong" onclick="mode('long')">Dùng số điện thoại hay biển số của mình</button></div>
+<div id="noneBox"><p>Vậy là đủ rồi bạn ạ. Mình sẽ dựa vào chính khoảnh khắc này, lúc bạn đang kể, để gửi lời gợi ý cho bạn.</p></div>
 <div id="ptBox" hidden>
-<p>Nhắm mắt nghĩ về việc bạn vừa viết. Số đầu tiên hiện trong đầu, ghi vào ô thứ nhất. Số tiếp theo, ghi vào ô thứ hai.</p>
-<label>Số thứ nhất bạn nghĩ ra</label><input id="p" type="number" min="1" placeholder="Ví dụ: 7">
-<label>Số thứ hai bạn nghĩ ra</label><input id="t" type="number" min="1" placeholder="Ví dụ: 3"></div>
+<p>Bạn thả lỏng một chút, nghĩ về điều vừa kể. Con số đầu tiên hiện lên trong lòng, bạn ghi vào ô thứ nhất nhé. Con số tiếp theo, ghi vào ô thứ hai.</p>
+<label>Con số đầu tiên hiện lên</label><input id="p" type="number" min="1" placeholder="Ví dụ: 7">
+<label>Con số tiếp theo</label><input id="t" type="number" min="1" placeholder="Ví dụ: 3"></div>
 <div id="longBox" hidden>
-<p>Nhập nguyên số điện thoại hoặc biển số xe của bạn, hệ thống tự tính giúp bạn.</p>
-<label>Số điện thoại hoặc biển số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0988819951"></div>
-<button class="main" onclick="cast()">Xem kết quả của tôi</button>
-<div id="result">Kết quả sẽ hiện ở đây, viết bằng lời thường ngày. Ví dụ: bạn tên Nam, sinh ngày 26/02/1987, muốn xem số điện thoại 0988819951 có tốt với mình không — chỉ cần điền như vậy rồi bấm nút trên.</div>
+<p>Bạn ghi lại dãy số quen thuộc của mình, phần còn lại cứ để mình lo.</p>
+<label>Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0988819951"></div>
+<button class="main" onclick="cast()">Nghe lời gợi ý cho mình</button>
+<div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 26/02/1987, đang băn khoăn số điện thoại 0988819951 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div>
 <div id="feedbackBox" hidden>
-<label>Kết quả này có đúng với bạn không?</label>
+<label>Lời gợi ý này có chạm tới điều bạn đang trải qua không?</label>
 <div class="tabs">
-<button onclick="giveFeedback('Đúng nhiều')">Đúng nhiều</button>
-<button onclick="giveFeedback('Đúng một phần')">Đúng một phần</button>
-<button onclick="giveFeedback('Không đúng')">Không đúng</button>
-<button onclick="giveFeedback('Chưa biết, chờ xem')">Chưa biết, chờ xem</button>
+<button onclick="giveFeedback('Rất đúng với mình')">Rất đúng với mình</button>
+<button onclick="giveFeedback('Đúng một phần nào đó')">Đúng một phần nào đó</button>
+<button onclick="giveFeedback('Chưa đúng lắm')">Chưa đúng lắm</button>
+<button onclick="giveFeedback('Mình chờ xem thêm đã')">Mình chờ xem thêm đã</button>
 </div><p class="note" id="feedbackThanks"></p></div>
-<p class="note">Người trả lời bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật. Kết quả chỉ là gợi ý để bạn suy nghĩ thêm, không phải lời phán chắc chắn, và không thay thế bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu bạn đang rất khủng hoảng, hãy gọi cấp cứu 115 hoặc liên hệ người thân ngay.</p>
+<p class="note">Mình nói thật với bạn nhé: người đang trò chuyện cùng bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật. Lời gợi ý chỉ để bạn có thêm một góc nhìn, quyết định vẫn luôn là của bạn, và không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lúc này lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm một người thân bên cạnh ngay nhé.</p>
 </section>
 
-<section id="cach"><h2>Chỉ 3 bước, ai cũng làm được</h2>
+<section id="cach"><h2>Ba bước nhỏ, nhẹ nhàng thôi</h2>
 <div class="grid">
-<div class="card"><span class="stepnum">1</span><h3>Viết việc bạn muốn xem</h3><p>Một việc cụ thể thôi. Ví dụ: "Số điện thoại của tôi có tốt với tôi không?" hay "Tôi có nên nhận công việc mới này không?"</p></div>
-<div class="card"><span class="stepnum">2</span><h3>Chọn cách xem đơn giản nhất</h3><p>Chỉ cần câu hỏi của bạn là đủ. Hoặc tự nghĩ hai số, hoặc dùng số điện thoại, biển số của bạn.</p></div>
-<div class="card"><span class="stepnum">3</span><h3>Đọc kết quả bằng lời thường</h3><p>Việc lúc này, điều đang ẩn bên trong, xu hướng sắp tới và bạn nên làm gì — không thuật ngữ, không rối.</p></div>
+<div class="card"><span class="stepnum">1</span><h3>Kể điều đang ở trong lòng</h3><p>Một điều thôi cũng đủ. Chẳng hạn: "Số điện thoại này có hợp với mình không?" hay "Mình có nên nhận công việc mới này không?"</p></div>
+<div class="card"><span class="stepnum">2</span><h3>Chọn cách bạn thấy thoải mái</h3><p>Chỉ cần điều bạn vừa kể là đủ. Nếu thích, bạn cũng có thể nghĩ hai con số, hoặc dùng dãy số quen thuộc của mình.</p></div>
+<div class="card"><span class="stepnum">3</span><h3>Đọc lời gợi ý, thong thả thôi</h3><p>Mình sẽ cùng bạn nhìn việc lúc này, điều còn ẩn bên trong và hướng đi sắp tới, bằng lời thường ngày dễ nghe.</p></div>
 </div></section>
 
-<section id="nhat-ky"><h2>Nhật ký của bạn</h2>
-<p class="sub">Ghi lại tâm trạng mỗi ngày và những việc bạn đã hỏi. Chỉ lưu trên máy của bạn, không gửi đi đâu cả. Sau 7 ngày, quay lại ghi việc đã diễn ra thế nào.</p>
-<label>Hôm nay bạn thấy thế nào?</label>
+<section id="nhat-ky"><h2>Góc nhỏ của riêng bạn</h2>
+<p class="sub">Nơi bạn ghi lại cảm xúc mỗi ngày và những điều đã từng băn khoăn. Tất cả chỉ ở trên máy của bạn thôi, không đi đâu cả. Vài ngày sau quay lại, bạn sẽ thấy lòng mình đã đi được một đoạn thế nào.</p>
+<label>Hôm nay lòng bạn thế nào?</label>
 <select id="jMood"><option>Bình yên</option><option>Vui</option><option>Lo lắng</option><option>Mệt mỏi</option><option>Hy vọng</option><option>Buồn</option></select>
-<label>Viết vài dòng cho hôm nay</label>
-<textarea id="jText" rows="3" placeholder="Ví dụ: Hôm nay tôi quyết định nhận việc mới. Tôi sẽ chuẩn bị hồ sơ trong tuần này."></textarea>
-<button class="main" onclick="saveJournal()">Lưu vào nhật ký</button>
+<label>Viết vài dòng cho hôm nay, nếu bạn muốn</label>
+<textarea id="jText" rows="3" placeholder="Ví dụ: Hôm nay mình đã quyết định nhận việc mới. Tuần này mình sẽ thong thả chuẩn bị hồ sơ."></textarea>
+<button class="main" onclick="saveJournal()">Giữ lại dòng này cho mình</button>
 <div id="jList"></div>
-<h3 style="margin-top:28px">Những việc bạn đã hỏi</h3>
+<h3 style="margin-top:28px">Những điều bạn đã từng băn khoăn</h3>
 <div id="learnStats"></div>
 <div id="historyList"></div>
 </section>
 
-<section id="bai-viet"><h2>Bài viết mới nhất</h2>
-<p class="sub">Những câu hỏi mọi người hay tìm kiếm, trả lời bằng lời dễ hiểu. Đọc thêm trong <a href="baiviet/">trang bài viết</a>.</p>
+<section id="bai-viet"><h2>Đọc thêm cho lòng nhẹ hơn</h2>
+<p class="sub">Những điều nhiều người cũng từng băn khoăn như bạn, được kể lại bằng lời dễ nghe. Bạn ghé <a href="baiviet/">trang bài viết</a> xem thêm nhé.</p>
 <div class="grid">
 <div class="card"><h3><a href="baiviet/chua-lanh-la-gi-bat-dau-tu-dau-khi-dang-met-moi.html">Chữa lành là gì? Bắt đầu từ đâu khi đang mệt mỏi?</a></h3><p>Khi lòng mệt mà không gọi tên được, bắt đầu từ những bước nhỏ nào?</p></div>
 <div class="card"><h3><a href="baiviet/van-menh-co-thay-doi-duoc-khong-goc-nhin-tinh-tao.html">Vận mệnh có thay đổi được không? Góc nhìn tỉnh táo</a></h3><p>Số phận có cố định không, và phần nào nằm trong tay bạn?</p></div>
@@ -178,20 +178,20 @@ section,h2[id],h3[id]{scroll-margin-top:84px}
 <div class="card"><h3><a href="baiviet/so-dien-thoai-phong-thuy-xem-nhu-the-nao-so-dep-co-that-su-hop-menh.html">Số điện thoại phong thủy xem như thế nào? Số đẹp có thật sự hợp mệnh?</a></h3><p>Chọn số điện thoại thế nào cho yên tâm mà không tốn tiền oan.</p></div>
 <div class="card"><h3><a href="baiviet/xem-boi-su-nghiep-nen-doi-viec-hay-o-lai.html">Xem bói sự nghiệp: nên đổi việc hay ở lại?</a></h3><p>Khi phân vân chuyện công việc, hỏi sao cho ra quyết định rõ ràng.</p></div>
 <div class="card"><h3><a href="baiviet/xem-boi-tinh-duyen-hoi-sao-cho-khong-tu-lam-minh-dau.html">Xem bói tình duyên: hỏi sao cho không tự làm mình đau?</a></h3><p>Hỏi chuyện tình cảm thế nào để nhẹ lòng hơn, không tự làm khổ mình.</p></div>
-</div><p style="margin-top:18px"><a class="btn" href="baiviet/">Xem tất cả bài viết</a></p></section>
+</div><p style="margin-top:18px"><a class="btn" href="baiviet/">Đọc thêm các bài khác</a></p></section>
 
-<section id="hoi-dap"><h2>Hỏi đáp</h2>
-<details><summary>Tôi không biết gì về tâm linh, có dùng được không?</summary><p>Được. Bạn chỉ cần viết việc bạn muốn xem. Mọi phép tính hệ thống tự lo, kết quả viết bằng lời thường.</p></details>
-<details><summary>Kết quả có chắc chắn đúng không?</summary><p>Không ai dám chắc. Đây là một góc nhìn tham khảo để bạn suy nghĩ kỹ hơn trước khi quyết định, không phải lời phán và không thay thế chuyên gia y tế, tâm lý, pháp lý hay tài chính.</p></details>
-<details><summary>Một việc hỏi nhiều lần được không?</summary><p>Nên hỏi một lần cho một việc và ghi lại để sau 7 ngày nhìn lại. Hỏi đi hỏi lại vì không thích kết quả sẽ làm bạn rối thêm.</p></details>
-<details><summary>Dữ liệu của tôi có bị gửi đi đâu không?</summary><p>Nhật ký và những việc bạn đã hỏi chỉ lưu ngay trên máy của bạn. Phần hỏi việc tính ngay trên trình duyệt, không gửi câu hỏi của bạn lên máy chủ.</p></details>
+<section id="hoi-dap"><h2>Bạn thắc mắc, mình thưa</h2>
+<details><summary>Mình không biết gì về tâm linh, có dùng được không?</summary><p>Được chứ bạn. Bạn chỉ cần kể điều đang băn khoăn bằng lời của mình. Phần còn lại cứ để mình lo, lời gợi ý cũng sẽ bằng lời thường ngày thôi.</p></details>
+<details><summary>Lời gợi ý có chắc chắn đúng không?</summary><p>Mình không dám hứa chắc điều gì đâu bạn. Đây chỉ là một góc nhìn để bạn tham khảo, để lòng sáng hơn trước khi quyết định. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé.</p></details>
+<details><summary>Một điều mình hỏi nhiều lần được không?</summary><p>Bạn cứ hỏi lại khi lòng còn chưa yên. Chỉ là hỏi dồn dập nhiều lần trong lúc đang rối thường làm mình rối thêm. Bạn thử để vài ngày, nhìn lại xem việc đã chuyển thế nào, rồi hẵng hỏi tiếp nhé.</p></details>
+<details><summary>Điều mình kể có bị gửi đi đâu không?</summary><p>Không đâu bạn. Nhật ký và những điều bạn đã kể chỉ ở ngay trên máy của bạn. Lời gợi ý cũng được tính ngay tại đây, câu chuyện của bạn không đi đâu cả.</p></details>
 </section>
 </main>
-<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Không mê tín dị đoan — chỉ định hướng quyết định và chữa lành. Không hù doạ · Không phán chắc · Chỉ đồng hành.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Tôn trọng mọi niềm tin, không thuộc hay thay thế tôn giáo nào. Nội dung là gợi ý tham khảo, không thay thế tư vấn y tế, tâm lý, pháp lý hay tài chính. Nếu bạn đang rất khủng hoảng, hãy gọi cấp cứu 115 hoặc liên hệ người thân ngay.</p></footer>
+<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#hoi">Hỏi việc</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin của bạn, và không thuộc về hay thay thế tôn giáo nào. Những lời ở đây chỉ là gợi ý tham khảo, không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm người thân bên cạnh ngay nhé.</p></footer>
 <script>
 const TRI={1:["Càn","Kim",[1,1,1]],2:["Đoài","Kim",[1,1,0]],3:["Ly","Hoả",[1,0,1]],4:["Chấn","Mộc",[1,0,0]],5:["Tốn","Mộc",[0,1,1]],6:["Khảm","Thuỷ",[0,1,0]],7:["Cấn","Thổ",[0,0,1]],8:["Khôn","Thổ",[0,0,0]]};
 const HEX={"1,1":"Càn Vi Thiên","1,2":"Thiên Trạch Lý","1,3":"Thiên Hoả Đồng Nhân","1,4":"Thiên Lôi Vô Vọng","1,5":"Thiên Phong Cấu","1,6":"Thiên Thuỷ Tụng","1,7":"Thiên Sơn Độn","1,8":"Thiên Địa Bỉ","2,1":"Trạch Thiên Quải","2,2":"Đoài Vi Trạch","2,3":"Trạch Hoả Cách","2,4":"Trạch Lôi Tuỳ","2,5":"Trạch Phong Đại Quá","2,6":"Trạch Thuỷ Khốn","2,7":"Trạch Sơn Hàm","2,8":"Trạch Địa Tuỵ","3,1":"Hoả Thiên Đại Hữu","3,2":"Hoả Trạch Khuê","3,3":"Ly Vi Hoả","3,4":"Hoả Lôi Phệ Hạp","3,5":"Hoả Phong Đỉnh","3,6":"Hoả Thuỷ Vị Tế","3,7":"Hoả Sơn Lữ","3,8":"Hoả Địa Tấn","4,1":"Lôi Thiên Đại Tráng","4,2":"Lôi Trạch Quy Muội","4,3":"Lôi Hoả Phong","4,4":"Chấn Vi Lôi","4,5":"Lôi Phong Hằng","4,6":"Lôi Thuỷ Giải","4,7":"Lôi Sơn Tiểu Quá","4,8":"Lôi Địa Dự","5,1":"Phong Thiên Tiểu Súc","5,2":"Phong Trạch Trung Phu","5,3":"Phong Hoả Gia Nhân","5,4":"Phong Lôi Ích","5,5":"Tốn Vi Phong","5,6":"Phong Thuỷ Hoán","5,7":"Phong Sơn Tiệm","5,8":"Phong Địa Quan","6,1":"Thuỷ Thiên Nhu","6,2":"Thuỷ Trạch Tiết","6,3":"Thuỷ Hoả Ký Tế","6,4":"Thuỷ Lôi Truân","6,5":"Thuỷ Phong Tỉnh","6,6":"Khảm Vi Thuỷ","6,7":"Thuỷ Sơn Kiển","6,8":"Thuỷ Địa Tỷ","7,1":"Sơn Thiên Đại Súc","7,2":"Sơn Trạch Tổn","7,3":"Sơn Hoả Bí","7,4":"Sơn Lôi Di","7,5":"Sơn Phong Cổ","7,6":"Sơn Thuỷ Mông","7,7":"Cấn Vi Sơn","7,8":"Sơn Địa Bác","8,1":"Địa Thiên Thái","8,2":"Địa Trạch Lâm","8,3":"Địa Hoả Minh Di","8,4":"Địa Lôi Phục","8,5":"Địa Phong Thăng","8,6":"Địa Thuỷ Sư","8,7":"Địa Sơn Khiêm","8,8":"Khôn Vi Địa"};
-const MEAN={"Càn Vi Thiên": "mạnh mẽ, chủ động, đi thẳng; hợp việc lớn nhưng tránh cứng quá", "Thiên Trạch Lý": "đi từng bước đúng mực, giữ lễ và giữ lời hứa thì qua được chỗ khó", "Thiên Hoả Đồng Nhân": "hợp tác với người cùng chí hướng, việc chung dễ thành", "Thiên Lôi Vô Vọng": "đừng tính toán quá mức, giữ thật thà thì tránh được rắc rối", "Thiên Phong Cấu": "gặp gỡ bất ngờ, cần tỉnh táo trước lời mời hấp dẫn", "Thiên Thuỷ Tụng": "dễ tranh cãi, nên hoà giải sớm thay vì hơn thua", "Thiên Sơn Độn": "lùi một bước để giữ sức, chờ thời tốt hơn", "Thiên Địa Bỉ": "bế tắc tạm thời, việc chưa thông, nên kiên nhẫn", "Trạch Thiên Quải": "đến lúc quyết dứt khoát, cắt bỏ điều không còn phù hợp", "Đoài Vi Trạch": "vui vẻ, giao tiếp tốt; cẩn thận lời nói quá đà", "Trạch Hoả Cách": "thay đổi lớn, bỏ cũ làm mới thì thuận", "Trạch Lôi Tuỳ": "thuận theo hoàn cảnh, linh hoạt thì được việc", "Trạch Phong Đại Quá": "gánh nặng quá sức, cần giảm tải và nhờ người đỡ", "Trạch Thuỷ Khốn": "khó khăn bủa vây, giữ bình tĩnh và tiết kiệm sức", "Trạch Sơn Hàm": "cảm ứng, tình cảm nảy nở, chân thành thì được đáp lại", "Trạch Địa Tuỵ": "tụ họp, đông người; cần người dẫn dắt rõ ràng", "Hoả Thiên Đại Hữu": "thuận lợi, có của, có người giúp; giữ khiêm tốn", "Hoả Trạch Khuê": "ý kiến trái nhau, cần tìm điểm chung nhỏ trước", "Ly Vi Hoả": "sáng rõ, nổi bật; cần chỗ dựa vững để không cháy nhanh", "Hoả Lôi Phệ Hạp": "có vướng mắc cần xử lý thẳng thắn, rõ ràng", "Hoả Phong Đỉnh": "xây nền mới, đổi mới cách làm thì tốt", "Hoả Thuỷ Vị Tế": "việc chưa xong, gần đích nhưng chưa tới, chớ vội", "Hoả Sơn Lữ": "đi xa, thay đổi chỗ ở/công việc; giữ lễ và cẩn thận", "Hoả Địa Tấn": "tiến lên, được ghi nhận, thời cơ đang mở", "Lôi Thiên Đại Tráng": "sức mạnh đang lên, hành động được nhưng tránh bốc đồng", "Lôi Trạch Quy Muội": "quan hệ/việc đến không đúng lúc, cần cân nhắc kỹ", "Lôi Hoả Phong": "thịnh vượng, rực rỡ; nên chia sẻ và chuẩn bị cho lúc thoái", "Lôi Vi Chấn": "biến động bất ngờ, giữ bình tĩnh sẽ qua", "Chấn Vi Lôi": "biến động bất ngờ, giữ bình tĩnh sẽ qua", "Lôi Phong Hằng": "bền bỉ, lâu dài; giữ nhịp đều thì thành", "Lôi Thuỷ Giải": "tháo gỡ khó khăn, nút thắt đang được mở", "Lôi Sơn Tiểu Quá": "việc nhỏ làm được, việc lớn chưa nên; cẩn thận chi tiết", "Lôi Địa Dự": "vui vẻ, thuận lợi, chuẩn bị tốt thì hưởng kết quả", "Phong Thiên Tiểu Súc": "tích luỹ dần, chưa đủ lực cho việc lớn", "Phong Trạch Trung Phu": "tin cậy, chân thành; giữ chữ tín là chìa khoá", "Phong Hoả Gia Nhân": "gia đình, nội bộ yên ấm thì việc ngoài thuận", "Phong Lôi Ích": "có lợi, được giúp; tranh thủ làm việc tốt", "Tốn Vi Phong": "mềm mỏng, thấm dần; kiên trì nhẹ nhàng thì vào được", "Phong Thuỷ Hoán": "tan rã lo âu, phân tán rồi tụ lại tốt hơn", "Phong Sơn Tiệm": "tiến dần từng bước chắc chắn, không đốt cháy giai đoạn", "Phong Địa Quan": "quan sát, học hỏi trước khi hành động", "Thuỷ Thiên Nhu": "chờ đợi đúng lúc, nuôi sức trong lúc chờ", "Thuỷ Trạch Tiết": "tiết chế, đặt giới hạn rõ ràng thì bền", "Thuỷ Hoả Ký Tế": "việc đã thành hình, giữ gìn cẩn thận ở chặng cuối", "Thuỷ Lôi Truân": "khởi đầu gian nan, cần người giúp và kiên nhẫn", "Thuỷ Phong Tỉnh": "nguồn lực sẵn có, chăm sóc nền tảng của mình", "Khảm Vi Thuỷ": "hiểm trở, nhiều thử thách; đi chậm và giữ lòng ngay", "Thuỷ Sơn Kiển": "trở ngại phía trước, lùi lại tìm đường khác", "Thuỷ Địa Tỷ": "gắn kết, hợp tác, tìm người đồng hành tin cậy", "Sơn Thiên Đại Súc": "tích trữ sức lực và kiến thức cho việc lớn sau này", "Sơn Trạch Tổn": "bớt đi một phần để được phần lớn hơn, biết buông", "Sơn Hoả Bí": "trang sức bề ngoài; đẹp nhưng cần chất thật bên trong", "Sơn Lôi Di": "nuôi dưỡng thân tâm, ăn nói và sinh hoạt điều độ", "Sơn Phong Cổ": "sửa chữa việc cũ hỏng, dọn dẹp tồn đọng", "Sơn Thuỷ Mông": "mới bắt đầu, cần thầy/người hướng dẫn", "Cấn Vi Sơn": "dừng lại đúng lúc, tĩnh tâm trước khi đi tiếp", "Sơn Địa Bác": "hao mòn, suy yếu; giữ gìn và chờ chu kỳ mới", "Địa Thiên Thái": "thông suốt, hoà hợp, thời kỳ thuận lợi", "Địa Trạch Lâm": "tiếp cận, cơ hội đến gần; chủ động nắm lấy", "Địa Hoả Minh Di": "ánh sáng bị che, nên kín đáo và giữ mình", "Địa Lôi Phục": "hồi phục, quay lại đúng đường sau thời gian lệch", "Địa Phong Thăng": "thăng tiến dần, được nâng đỡ", "Địa Thuỷ Sư": "tổ chức, kỷ luật; cần người cầm trịch rõ ràng", "Địa Sơn Khiêm": "khiêm tốn thì được người quý và giúp", "Địa Lôi Dự": "vui vẻ, thuận lợi", "Khôn Vi Địa": "thuận theo, bao dung, nuôi dưỡng; bền bỉ thì thành"};
+const MEAN={"Càn Vi Thiên": "bạn đang có sức và chủ động, cứ đi thẳng; chỉ là đừng cứng quá với mình và với người", "Thiên Trạch Lý": "cứ đi từng bước thong thả, giữ lời hứa với mình và với người, rồi chỗ khó sẽ qua", "Thiên Hoả Đồng Nhân": "hợp tác với người cùng chí hướng, việc chung dễ thành", "Thiên Lôi Vô Vọng": "bạn không cần tính toán quá nhiều đâu, cứ thật thà và nhẹ lòng thì rắc rối tự tránh xa", "Thiên Phong Cấu": "có cuộc gặp bất ngờ, bạn cứ tỉnh táo một chút trước những lời mời nghe thật hấp dẫn", "Thiên Thuỷ Tụng": "dễ có lời qua tiếng lại, bạn nhường một bước sớm sẽ nhẹ lòng hơn nhiều", "Thiên Sơn Độn": "lùi một bước lúc này không phải thua, mà là giữ sức chờ lúc thuận hơn", "Thiên Địa Bỉ": "việc đang chậm lại một chút thôi, chưa thông ngay được, bạn kiên nhẫn với nó nhé", "Trạch Thiên Quải": "đã đến lúc bạn nhẹ nhàng buông điều không còn hợp với mình nữa", "Đoài Vi Trạch": "không khí vui vẻ, trò chuyện thuận; bạn để ý lời nói một chút là trọn vẹn", "Trạch Hoả Cách": "một đổi thay lớn đang tới, bạn bỏ điều cũ xuống thì đường mới sẽ mở", "Trạch Lôi Tuỳ": "bạn cứ mềm mại thuận theo hoàn cảnh, linh hoạt một chút là việc thành", "Trạch Phong Đại Quá": "bạn đang gánh hơi nhiều rồi, hãy đặt bớt xuống và nhờ người đỡ một tay nhé", "Trạch Thuỷ Khốn": "lúc này hơi khó khăn, bạn giữ lòng bình tĩnh và dành sức cho mình nhé", "Trạch Sơn Hàm": "cảm ứng, tình cảm nảy nở, chân thành thì được đáp lại", "Trạch Địa Tuỵ": "tụ họp, đông người; cần người dẫn dắt rõ ràng", "Hoả Thiên Đại Hữu": "thuận lợi, có của, có người giúp; giữ khiêm tốn", "Hoả Trạch Khuê": "hai bên đang khác ý nhau, bạn thử tìm một điểm chung thật nhỏ trước đã", "Ly Vi Hoả": "bạn đang sáng rõ và nổi bật, chỉ cần một chỗ dựa vững để ngọn lửa bền lâu", "Hoả Lôi Phệ Hạp": "có một vướng mắc nhỏ cần gỡ, bạn cứ nhẹ nhàng mà rõ ràng là xong", "Hoả Phong Đỉnh": "xây nền mới, đổi mới cách làm thì tốt", "Hoả Thuỷ Vị Tế": "việc gần tới nơi rồi nhưng chưa xong hẳn, bạn đừng vội ở chặng cuối nhé", "Hoả Sơn Lữ": "có chuyến đi xa hoặc đổi thay nơi chốn, bạn giữ mình cẩn thận và nhẹ nhàng", "Hoả Địa Tấn": "tiến lên, được ghi nhận, thời cơ đang mở", "Lôi Thiên Đại Tráng": "sức mạnh đang lên, hành động được nhưng tránh bốc đồng", "Lôi Trạch Quy Muội": "việc này đến chưa đúng lúc lắm, bạn cứ cân nhắc thong thả, không cần vội", "Lôi Hoả Phong": "lúc này đang rực rỡ và đủ đầy, bạn chia sẻ một chút và dành dụm cho ngày sau", "Lôi Vi Chấn": "có biến động bất ngờ, bạn giữ lòng bình tĩnh rồi mọi thứ sẽ qua", "Chấn Vi Lôi": "có biến động bất ngờ, bạn giữ lòng bình tĩnh rồi mọi thứ sẽ qua", "Lôi Phong Hằng": "bền bỉ, lâu dài; giữ nhịp đều thì thành", "Lôi Thuỷ Giải": "tháo gỡ khó khăn, nút thắt đang được mở", "Lôi Sơn Tiểu Quá": "việc nhỏ làm được, việc lớn chưa nên; cẩn thận chi tiết", "Lôi Địa Dự": "vui vẻ, thuận lợi, chuẩn bị tốt thì hưởng kết quả", "Phong Thiên Tiểu Súc": "bạn đang tích luỹ dần, chưa đủ lực cho việc lớn đâu, cứ thong thả", "Phong Trạch Trung Phu": "sự tin cậy và chân thành là điều quý nhất lúc này, bạn giữ chữ tín nhé", "Phong Hoả Gia Nhân": "trong nhà yên ấm, lòng người gần gũi thì việc bên ngoài cũng thuận theo", "Phong Lôi Ích": "đang có điều lợi và người giúp, bạn tranh thủ làm điều tốt nhé", "Tốn Vi Phong": "mềm mỏng, thấm dần; kiên trì nhẹ nhàng thì vào được", "Phong Thuỷ Hoán": "tan rã lo âu, phân tán rồi tụ lại tốt hơn", "Phong Sơn Tiệm": "bạn cứ tiến dần từng bước chắc chắn, không cần vội vàng", "Phong Địa Quan": "quan sát, học hỏi trước khi hành động", "Thuỷ Thiên Nhu": "bạn cứ chờ đúng lúc, trong lúc chờ hãy nuôi dưỡng sức cho mình", "Thuỷ Trạch Tiết": "tiết chế, đặt giới hạn rõ ràng thì bền", "Thuỷ Hoả Ký Tế": "việc đã thành hình, giữ gìn cẩn thận ở chặng cuối", "Thuỷ Lôi Truân": "khởi đầu hơi gian nan, bạn cần một người đỡ và thêm chút kiên nhẫn", "Thuỷ Phong Tỉnh": "nguồn lực sẵn có, chăm sóc nền tảng của mình", "Khảm Vi Thuỷ": "đường hơi gập ghềnh và nhiều thử thách, bạn đi chậm lại và giữ lòng ngay thẳng nhé", "Thuỷ Sơn Kiển": "phía trước có trở ngại, bạn lùi lại một chút để tìm đường khác nhẹ hơn", "Thuỷ Địa Tỷ": "gắn kết, hợp tác, tìm người đồng hành tin cậy", "Sơn Thiên Đại Súc": "tích trữ sức lực và kiến thức cho việc lớn sau này", "Sơn Trạch Tổn": "bớt đi một phần để được phần lớn hơn, biết buông", "Sơn Hoả Bí": "bề ngoài đang đẹp, bạn chăm thêm phần thật bên trong nữa là trọn", "Sơn Lôi Di": "nuôi dưỡng thân tâm, ăn nói và sinh hoạt điều độ", "Sơn Phong Cổ": "đây là lúc sửa lại việc cũ và dọn dẹp những tồn đọng cho lòng nhẹ", "Sơn Thuỷ Mông": "bạn mới bắt đầu thôi, có một người hướng dẫn bên cạnh sẽ nhẹ hơn nhiều", "Cấn Vi Sơn": "dừng lại một chút lúc này là đúng, bạn tĩnh tâm rồi hẵng đi tiếp", "Sơn Địa Bác": "sức đang hao dần, bạn giữ gìn cho mình và chờ một vòng mới bắt đầu", "Địa Thiên Thái": "mọi thứ đang thông suốt và hoà hợp, một thời kỳ thuận lợi cho bạn", "Địa Trạch Lâm": "tiếp cận, cơ hội đến gần; chủ động nắm lấy", "Địa Hoả Minh Di": "ánh sáng của bạn tạm bị che khuất, lúc này kín đáo và giữ mình là khôn ngoan", "Địa Lôi Phục": "bạn đang hồi phục và quay lại đúng đường của mình, nhẹ nhàng thôi", "Địa Phong Thăng": "bạn đang đi lên dần và có người nâng đỡ", "Địa Thuỷ Sư": "tổ chức, kỷ luật; cần người cầm trịch rõ ràng", "Địa Sơn Khiêm": "bạn càng khiêm tốn, người quanh bạn càng quý và sẵn lòng giúp", "Địa Lôi Dự": "vui vẻ, thuận lợi", "Khôn Vi Địa": "bạn cứ bao dung và nuôi dưỡng điều mình tin, bền bỉ rồi sẽ thành"};
 const REV={};for(const k in TRI)REV[TRI[k][2].join("")]=+k;
 const SINH={"Mộc":"Hoả","Hoả":"Thổ","Thổ":"Kim","Kim":"Thuỷ","Thuỷ":"Mộc"},KHAC={"Mộc":"Thổ","Thổ":"Thuỷ","Thuỷ":"Hoả","Hoả":"Kim","Kim":"Mộc"};
 let cur="none";
@@ -207,21 +207,21 @@ function plainLines(bang){
  const tai=stages("T"),quan=stages("Q"),phu=stages("P"),tu=stages("C"),taS=stages("TA");
  const good=[...tai,...phu,...tu].sort((a,b)=>a-b);
  return {
-  tien: count("T")?`Về tiền bạc và kết quả: yếu tố này xuất hiện ${count("T")} lần trong diễn biến${tai.length?`, rõ nhất ở giai đoạn ${tai.join(", ")} — đó là lúc nên chốt việc liên quan tiền bạc`:""}.`
-        :"Về tiền bạc: việc này thiên về ý nghĩa khác hơn là tiền, chưa nên đầu tư lớn.",
-  viec: quan.length?`Về công việc và áp lực: áp lực, quy định hoặc cấp trên nổi rõ ở giai đoạn ${quan.join(", ")} — những lúc đó nên chuẩn bị giấy tờ kỹ, tránh đối đầu.`
-        :"Về công việc: áp lực từ cấp trên hay quy định không quá nặng trong việc này.",
-  giup: phu.length?`Có người đỡ hoặc giấy tờ thuận ở giai đoạn ${phu.join(", ")} — tranh thủ nhờ đúng người, làm thủ tục vào lúc đó.`
-        :"Chưa thấy người đỡ rõ ràng, bạn nên chủ động tìm người hỗ trợ thay vì chờ.",
-  canh: count("H")>=6?"Người ngang hàng xuất hiện nhiều, dễ có cạnh tranh hoặc hao tiền vì người ngang hàng — giữ kín kế hoạch và chặt chẽ tiền bạc."
-        :"Cạnh tranh từ người ngang hàng ở mức vừa phải.",
-  thoat: count("C")?`Luôn có lối thoát do chính bạn tạo ra (${count("C")} lần xuất hiện), khó đến đâu cũng có đường gỡ nếu bạn hành động.`
-         :"Lối thoát chưa rõ, cần tạo phương án dự phòng từ sớm.",
-  viThe: taS.length>=3?"Bạn giữ được vị thế chủ động trong phần lớn diễn biến, việc này nằm trong tay bạn nhiều hơn bạn nghĩ."
-        :taS.length?`Bạn nắm được thế chủ động ở giai đoạn ${taS.join(", ")}, hãy dồn việc quan trọng vào những lúc đó.`
-        :"Bạn ít nắm thế chủ động trong việc này, nên đi cùng người tin cậy.",
-  thoiDiem: good.length?`Giai đoạn ${good[0]} là điểm thuận đầu tiên${good.length>1?`; các điểm thuận tiếp theo: ${good.slice(1).join(", ")}`:" — hãy nắm lấy điểm này"}.`
-         :"Chưa thấy điểm thuận rõ, giai đoạn đầu nên quan sát và chuẩn bị."
+  tien: count("T")?`Về tiền bạc, khía cạnh này gắn bó khá rõ với việc của bạn${tai.length?`, nhất là ở chặng ${tai.join(", ")} — đó là lúc bạn có thể thong thả tính chuyện tiền nong`:""}.`
+        :"Về tiền bạc, việc này dường như nghiêng về ý nghĩa tinh thần hơn. Bạn cứ từ từ, chưa cần vội bỏ ra khoản lớn đâu.",
+  viec: quan.length?`Về công việc, có những lúc áp lực hiện lên rõ hơn, ở chặng ${quan.join(", ")}. Những lúc ấy bạn cứ chuẩn bị giấy tờ chu đáo, mềm mỏng một chút là qua được.`
+        :"Về công việc, áp lực từ cấp trên hay quy định không quá nặng nề trong việc này đâu bạn.",
+  giup: phu.length?`Mình thấy có người sẵn lòng đỡ bạn, hoặc giấy tờ sẽ thuận hơn, ở chặng ${phu.join(", ")}. Bạn đừng ngại mở lời nhờ nhé.`
+        :"Người đỡ chưa hiện rõ lắm. Bạn thử chủ động tìm một người tin cậy để chia sẻ, đừng ôm một mình nhé.",
+  canh: count("H")>=6?"Quanh bạn có khá nhiều người ngang hàng, nên đôi lúc dễ va chạm hoặc hao hụt vì nhau. Bạn cứ giữ kế hoạch của mình kín đáo một chút, tiền bạc rõ ràng là yên."
+        :"Sự cạnh tranh quanh bạn ở mức vừa phải thôi, không đáng lo nhiều.",
+  thoat: count("C")?`Điều mình mừng cho bạn là luôn có lối ra, và lối ra ấy do chính bạn mở được. Khó đến đâu cũng có đường gỡ, miễn là bạn bước từng bước nhỏ.`
+         :"Lối ra chưa hiện rõ lắm. Bạn thử chuẩn bị sẵn một phương án dự phòng cho yên lòng nhé.",
+  viThe: taS.length>=3?"Phần lớn chặng đường, bạn vẫn nắm được tay lái. Việc này nằm trong tay bạn nhiều hơn bạn nghĩ đấy."
+        :taS.length?`Ở chặng ${taS.join(", ")}, bạn nắm được thế chủ động rõ nhất. Việc quan trọng, bạn dành vào những lúc ấy nhé.`
+        :"Trong việc này bạn chưa nắm được nhiều thế chủ động. Đi cùng một người tin cậy sẽ nhẹ hơn cho bạn.",
+  thoiDiem: good.length?`Chặng ${good[0]} là lúc thuận đầu tiên${good.length>1?`, rồi đến chặng ${good.slice(1).join(", ")}`:" — bạn nhớ đón lấy lúc này nhé"}.`
+         :"Lúc thuận chưa hiện rõ. Chặng đầu bạn cứ quan sát và chuẩn bị thong thả, không cần vội."
  };
 }
 function cast(){
@@ -230,14 +230,14 @@ function cast(){
  const question=q.value.trim();
  let P,T,note="";window.__dong=null;
  const useNow=()=>{const nd=nowLunarData();P=nd.yearChi+nd.month+nd.day;T=P+nd.hourChi;window.__dong=T;
-   note="Dựa trên câu hỏi của bạn vào lúc này ("+new Date().toLocaleString('vi-VN')+").";};
+   note="Mình dựa vào chính khoảnh khắc bạn đang kể, lúc "+new Date().toLocaleString('vi-VN')+", để gửi lời gợi ý này.";};
  if(cur==="long"){const digits=long.value.replace(/\D/g,"");
   if(digits.length<2){useNow()}
   else{const h=Math.floor(digits.length/2),a=digits.slice(0,h),b=digits.slice(h);
    P=[...a].reduce((x,c)=>x+ +c,0);T=[...b].reduce((x,c)=>x+ +c,0);
-   note=`Dựa trên số ${digits} của bạn.`;}}
+   note=`Mình dựa vào dãy số ${digits} của bạn để gửi lời gợi ý này.`;}}
  else if(cur==="pt"){P=+p.value;T=+t.value;
-  if(!(P>0&&T>0))useNow(); else note="Dựa trên hai số bạn vừa nghĩ.";}
+  if(!(P>0&&T>0))useNow(); else note="Mình dựa vào hai con số vừa hiện lên trong lòng bạn để gửi lời gợi ý này.";}
  else useNow();
  const u=tri(P),l=tri(T),m=(window.__dong||(P+T))%6||6,lines=[...TRI[l][2],...TRI[u][2]],bien=[...lines];bien[m-1]^=1;
  const hoU=REV[lines.slice(2,5).join("")],hoL=REV[lines.slice(1,4).join("")];
@@ -245,24 +245,24 @@ function cast(){
  const ta=m<=3?u:l,su=m<=3?l:u,taE=TRI[ta][1];
  let don="",cp=u,ct=l,cd=m,step=0;
  while(true){cp=(cp+4)%8||8;ct=(ct+6)%8||8;cd=(cd+4)%6||6;step++;
-  don+=`\n  Giai đoạn ${step}: ${MEAN[HEX[cp+","+ct]]||""}`;
+  don+=`\n  Chặng ${step}: ${MEAN[HEX[cp+","+ct]]||""}`;
   if(cp===u&&ct===l&&(cd>=4)===(m>=4))break}
  const bang=buildBang(u,l,m,ta,taE);window.__bang=bang;
  const L=plainLines(bang);
- const relPlain={"Huynh Đệ":"việc này ngang sức với bạn, dễ có cạnh tranh hoặc hao tiền vì người ngang hàng",
-  "Phụ Mẫu":"việc này đỡ cho bạn, như có người giúp, giấy tờ và nền tảng thuận",
-  "Tử Tôn":"việc này sinh kết quả cho bạn, có lối thoát và giảm áp lực",
-  "Thê Tài":"việc này liên quan tiền bạc, bạn nắm được nếu chủ động",
-  "Quan Quỷ":"việc này gây áp lực cho bạn, liên quan công việc, cấp trên hoặc quy định"};
+ const relPlain={"Huynh Đệ":"việc này ngang sức với bạn, quanh bạn có người cùng vai nên đôi lúc dễ va chạm",
+  "Phụ Mẫu":"việc này như có bàn tay đỡ bạn, người giúp và giấy tờ đều thuận",
+  "Tử Tôn":"việc này mở ra kết quả cho bạn, áp lực nhẹ dần và có lối ra",
+  "Thê Tài":"việc này gắn với tiền bạc, và bạn nắm được nếu chủ động một chút",
+  "Quan Quỷ":"việc này mang theo chút áp lực, thường từ công việc, cấp trên hay quy định"};
  const rel=relPlain[luc(TRI[su][1],taE)];
- const hello=name?`Chào ${name}${dob?` (sinh ngày ${dob})`:""},\n`:"";
- result.textContent=hello+(question?`Việc bạn hỏi: ${question}\n`:"")+note+"\n\n"+
+ const hello=name?`Chào ${name} thân mến${dob?` (sinh ngày ${dob})`:""},\n`:"Chào bạn thân mến,\n";
+ result.textContent=hello+(question?`Điều bạn đang băn khoăn: ${question}\n`:"")+note+"\n\n"+
  `Việc của bạn lúc này:\n${cap(MEAN[HEX[u+","+l]]||"")}. Nhìn chung, ${rel}.\n${L.tien}\n${L.viec}\n\n`+
- `Điều đang ẩn bên trong:\n${cap(MEAN[HEX[hoU+","+hoL]]||"")}.\n${L.giup}\n${L.canh}\n\n`+
+ `Điều còn ẩn bên trong:\n${cap(MEAN[HEX[hoU+","+hoL]]||"")}.\n${L.giup}\n${L.canh}\n\n`+
  `Xu hướng sắp tới:\n${cap(MEAN[HEX[biU+","+biL]]||"")}.\n${L.thoat}\n${L.viThe}\n\n`+
- `Diễn biến theo thời gian (từ gần đến xa):${don}\n\n`+
- `Bạn nên làm gì:\nChọn một hành động nhỏ, làm được trong 24 giờ tới, rồi sau 7 ngày nhìn lại xem việc đã chuyển biến ra sao. Đây là gợi ý để bạn suy nghĩ thêm, quyết định vẫn là của bạn.\n\n`+
- `Thời điểm nên chú ý:\n${L.thoiDiem}`+
+ `Diễn biến theo thời gian, từ gần đến xa:${don}\n\n`+
+ `Một bước nhỏ cho bạn:\nBạn thử chọn một việc thật nhỏ, làm được ngay trong hôm nay thôi. Rồi vài ngày sau, mình cùng nhìn lại xem mọi thứ đã chuyển thế nào nhé. Đây chỉ là lời gợi ý, quyết định vẫn luôn là của bạn.\n\n`+
+ `Lúc bạn nên để ý:\n${L.thoiDiem}\n\nChúc bạn vững lòng. Khi nào lòng còn chưa yên, bạn cứ quay lại kể với mình nhé.`+
  recordReading(question,HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE),name);
  const hdr=document.querySelector('header.site');const y=result.getBoundingClientRect().top+window.scrollY-((hdr?hdr.offsetHeight:0)+16);window.scrollTo({top:y,behavior:'smooth'});
 }
@@ -277,7 +277,7 @@ function renderLib(f=""){const g=document.getElementById('libGrid');if(!g)return
 // Nhat ky tren may nguoi dung
 function saveJournal(){const t=document.getElementById('jText').value.trim();
  const m=document.getElementById('jMood').value;
- if(!t){alert('Bạn hãy viết vài dòng trước đã nhé.');return}
+ if(!t){alert('Bạn viết vài dòng trước đã nhé, ngắn thôi cũng được.');return}
  const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
  arr.unshift({d:new Date().toLocaleString('vi-VN'),m,t});
  localStorage.setItem('dhtl_journal',JSON.stringify(arr.slice(0,100)));
@@ -285,7 +285,7 @@ function saveJournal(){const t=document.getElementById('jText').value.trim();
 function renderJournal(){const el=document.getElementById('jList');if(!el)return;
  const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
  el.innerHTML=arr.length?arr.map((x,i)=>`<div class="jitem"><small>${x.d} · Tâm trạng: ${x.m}</small><p>${x.t.replace(/</g,'&lt;')}</p><button class="mini" onclick="delJournal(${i})">Xoá dòng này</button></div>`).join("")
- :'<p>Chưa có dòng nhật ký nào. Viết dòng đầu tiên hôm nay nhé.</p>'}
+ :'<p>Góc nhỏ của bạn còn trống. Hôm nay bạn viết dòng đầu tiên nhé, vài chữ thôi cũng quý.</p>'}
 function delJournal(i){const arr=JSON.parse(localStorage.getItem('dhtl_journal')||'[]');
  arr.splice(i,1);localStorage.setItem('dhtl_journal',JSON.stringify(arr));renderJournal()}
 
@@ -452,41 +452,41 @@ function saveReadings(a){localStorage.setItem('dhtl_readings',JSON.stringify(a.s
 function recordReading(q,chanh,ho,bien,rel,name){
  const arr=loadReadings();
  const past=arr.filter(x=>x.chanh===chanh&&x.outcome);
- lastReading={d:new Date().toISOString(),q:q||'(không ghi câu hỏi)',name:name||'',chanh,ho,bien,rel,bang:window.__bang||[],feedback:'',outcome:''};
+ lastReading={d:new Date().toISOString(),q:q||'(bạn chưa kể rõ điều băn khoăn)',name:name||'',chanh,ho,bien,rel,bang:window.__bang||[],feedback:'',outcome:''};
  arr.unshift(lastReading);saveReadings(arr);
  const fb=document.getElementById('feedbackBox');if(fb){fb.hidden=false;
   document.getElementById('feedbackThanks').textContent='';}
  renderLearning();
  return past.length?`
 
-Trang nhớ lần trước của bạn: bạn từng hỏi một việc có diễn biến tương tự và ghi lại kết quả "${past[0].outcome}". Hãy so với lần này nhé.`:'';
+Mình còn nhớ lần trước bạn cũng từng băn khoăn một điều có diễn biến tương tự, và bạn ghi lại là "${past[0].outcome}". Bạn thử so với lần này xem sao nhé.`:'';
 }
 function giveFeedback(v){if(!lastReading)return;
  const arr=loadReadings();if(arr[0])arr[0].feedback=v;saveReadings(arr);
  document.getElementById('feedbackThanks').textContent=
-  'Cảm ơn bạn. Trang đã ghi nhớ: "'+v+'". Sau 7 ngày, quay lại mục Nhật ký ghi việc diễn ra thế nào nhé.';
+  'Cảm ơn bạn đã chia sẻ với mình. Mình đã ghi nhớ rồi. Vài ngày nữa bạn quay lại góc nhỏ của mình, kể xem việc đã diễn ra thế nào nhé.';
  renderLearning()}
 function setOutcome(i,v){const arr=loadReadings();if(arr[i])arr[i].outcome=v;saveReadings(arr);renderLearning()}
 function renderLearning(){const el=document.getElementById('learnStats');if(!el)return;
  const arr=loadReadings();
- if(!arr.length){el.innerHTML='<p>Chưa có việc nào được ghi lại. Hãy hỏi việc đầu tiên ở mục trên.</p>';
+ if(!arr.length){el.innerHTML='<p>Chưa có điều băn khoăn nào được ghi lại. Khi nào lòng chưa yên, bạn kể với mình ở phía trên nhé.</p>';
   document.getElementById('historyList').innerHTML='';return}
  const fb=arr.filter(x=>x.feedback),oc=arr.filter(x=>x.outcome);
- const dung=fb.filter(x=>x.feedback==='Đúng nhiều'||x.feedback==='Đúng một phần').length;
+ const dung=fb.filter(x=>x.feedback==='Rất đúng với mình'||x.feedback==='Đúng một phần nào đó'||x.feedback==='Đúng nhiều'||x.feedback==='Đúng một phần').length;
  el.innerHTML=`<div class="grid">
-  <div class="card"><h3>${arr.length}</h3><p>việc đã hỏi và được ghi nhớ</p></div>
-  <div class="card"><h3>${fb.length?Math.round(dung/fb.length*100)+'%':'—'}</h3><p>kết quả bạn thấy đúng (${dung}/${fb.length} lần phản hồi)</p></div>
-  <div class="card"><h3>${oc.length}</h3><p>việc đã ghi lại kết quả thực tế sau đó</p></div></div>`;
+  <div class="card"><h3>${arr.length}</h3><p>điều bạn đã kể và được ghi nhớ</p></div>
+  <div class="card"><h3>${fb.length?Math.round(dung/fb.length*100)+'%':'—'}</h3><p>lời gợi ý chạm đúng lòng bạn (${dung}/${fb.length} lần bạn chia sẻ)</p></div>
+  <div class="card"><h3>${oc.length}</h3><p>điều bạn đã kể lại kết quả sau đó</p></div></div>`;
  document.getElementById('historyList').innerHTML=arr.slice(0,10).map((x,i)=>{
   const days=Math.floor((Date.now()-new Date(x.d))/86400000);
-  const ask=x.outcome?`<p>Kết quả thực tế bạn ghi: <b>${x.outcome}</b></p>`
-   :`<p>${days>=7?'Đã đủ 7 ngày. ':''}Việc diễn ra thế nào?</p><div class="tabs">
-     <button onclick="setOutcome(${i},'Tốt hơn mong đợi')">Tốt hơn mong đợi</button>
-     <button onclick="setOutcome(${i},'Đúng như gợi ý')">Đúng như gợi ý</button>
-     <button onclick="setOutcome(${i},'Khác hẳn gợi ý')">Khác hẳn gợi ý</button></div>`;
+  const ask=x.outcome?`<p>Bạn đã kể lại: <b>${x.outcome}</b></p>`
+   :`<p>${days>=7?'Đã qua một tuần rồi. ':''}Việc của bạn diễn ra thế nào rồi?</p><div class="tabs">
+     <button onclick="setOutcome(${i},'Tốt hơn mình mong đợi')">Tốt hơn mình mong đợi</button>
+     <button onclick="setOutcome(${i},'Đúng như lời gợi ý')">Đúng như lời gợi ý</button>
+     <button onclick="setOutcome(${i},'Khác hẳn lời gợi ý')">Khác hẳn lời gợi ý</button></div>`;
   return `<div class="jitem"><small>${new Date(x.d).toLocaleString('vi-VN')}</small>
    <p><b>${x.q.replace(/</g,'&lt;')}</b></p>
-   ${x.feedback?`<p>Bạn phản hồi: ${x.feedback}</p>`:''}${ask}</div>`}).join('')}
+   ${x.feedback?`<p>Bạn từng chia sẻ: ${x.feedback}</p>`:''}${ask}</div>`}).join('')}
 function exportLearning(){const data={exported:new Date().toISOString(),
  readings:loadReadings(),journal:JSON.parse(localStorage.getItem('dhtl_journal')||'[]')};
  const a=document.createElement('a');
