@@ -24,4 +24,4 @@
     if(cta){cta.addEventListener("click",function(){send("reading_started");});}
   }catch(e){}
 })();
-</script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");if(b)b.textContent="Tài khoản của bạn";}}catch(e){}</script></body></html>
+</script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của bạn · "+a.email):"Tài khoản của bạn";}}catch(e){}</script></body></html>
