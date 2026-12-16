@@ -633,6 +633,10 @@ function mode(m){cur=m;noneBox.hidden=m!=="none";ptBox.hidden=m!=="pt";longBox.h
  tabNone.classList.toggle("on",m==="none");tabPT.classList.toggle("on",m==="pt");tabLong.classList.toggle("on",m==="long")}
 function tri(n){return n%8||8}
 function luc(e,ta){return e===ta?"Huynh Đệ":SINH[e]===ta?"Phụ Mẫu":SINH[ta]===e?"Tử Tôn":KHAC[ta]===e?"Thê Tài":"Quan Quỷ"}
+function curLang(){try{return localStorage.getItem('dhtl_lang')||'vi'}catch(e){return 'vi'}}
+function resultPack(){const p=window.DHTL_RESULT;return p?p[curLang()]||null:null}
+function meanText(name){const pk=resultPack();if(pk&&pk.mean){const i=Object.keys(MEAN).indexOf(name);if(i>=0&&pk.mean[i])return pk.mean[i]}return MEAN[name]||""}
+function fillTpl(t,o){return String(t).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m)}
 function plainLines(bang){
  const concl=bang.map(x=>x.ketLuan);
  const stages=c=>concl.map((v,i)=>v===c?i+1:null).filter(Boolean);
@@ -640,6 +644,17 @@ function plainLines(bang){
  const count=c=>allCells.filter(v=>v===c).length;
  const tai=stages("T"),quan=stages("Q"),phu=stages("P"),tu=stages("C"),taS=stages("TA");
  const good=[...tai,...phu,...tu].sort((a,b)=>a-b);
+ const pk=resultPack();
+ if(pk&&pk.lines){const L=pk.lines,j=a=>a.join(", ");
+  return {
+   tien: count("T")?(tai.length?fillTpl(L.tienStage,{s:j(tai)}):L.tien):L.tienNone,
+   viec: quan.length?fillTpl(L.viecStage,{s:j(quan)}):L.viecNone,
+   giup: phu.length?fillTpl(L.giupStage,{s:j(phu)}):L.giupNone,
+   canh: count("H")>=6?L.canhMany:L.canhFew,
+   thoat: count("C")?L.thoat:L.thoatNone,
+   viThe: taS.length>=3?L.viMany:taS.length?fillTpl(L.viStage,{s:j(taS)}):L.viNone,
+   thoiDiem: good.length?fillTpl(L.thoiFirst,{a:good[0]})+(good.length>1?fillTpl(L.thoiRest,{b:j(good.slice(1))}):L.thoiOnly):L.thoiNone
+  };}
  return {
   tien: count("T")?`Về tiền bạc, khía cạnh này gắn bó khá rõ với việc của bạn${tai.length?`, nhất là ở chặng ${tai.join(", ")} — đó là lúc bạn có thể thong thả tính chuyện tiền nong`:""}.`
         :"Về tiền bạc, việc này dường như nghiêng về ý nghĩa tinh thần hơn. Bạn cứ từ từ, chưa cần vội bỏ ra khoản lớn đâu.",
@@ -659,7 +674,7 @@ function plainLines(bang){
  };
 }
 function crisisText(t){t=(t||'').toLowerCase();
- return /tự tử|tự hại|tự kết liễu|kết thúc đời|kết thúc cuộc đời|không muốn sống|không muốn tồn tại|muốn chết đi|chết đi cho rồi|hại bản thân|làm đau mình|rạch tay|treo cổ|nhảy lầu|kill myself|end my life|want to die|suicide|hurt myself|ฆ่าตัวตาย|อยากตาย|자살|죽고 싶|自殺|死にたい|suicidarme|quiero morir|quitarme la vida/.test(t)}
+ return /tự tử|tự hại|tự kết liễu|kết thúc đời|kết thúc cuộc đời|không muốn sống|không muốn tồn tại|không thiết sống|chán sống|muốn chết đi|chết đi cho rồi|hại bản thân|làm đau mình|rạch tay|treo cổ|nhảy lầu|kill myself|end my life|end it all|want to die|no reason to live|better off dead|suicide|hurt myself|ฆ่าตัวตาย|อยากตาย|ไม่อยากมีชีวิต|자살|죽고 싶|살고 싶지 않|自殺|死にたい|生きたくない|suicidarme|quiero morir|quitarme la vida|no quiero vivir/.test(t)||/(^|[.!?]\s*|tôi |mình |em |con |tớ |tao )muốn chết(\s|$|[.!?,])/.test(t)}
 function crisisReply(){let lang='vi';try{lang=localStorage.getItem('dhtl_lang')||'vi'}catch(e){}
  const M={
  vi:'Bạn ơi, mình nghe lòng bạn đang rất nặng. Lúc này điều quan trọng nhất là bạn được an toàn, mình chưa xem việc gì khác đâu. Bạn gọi cấp cứu 115 ngay nhé, hoặc gọi một người thân ở bên cạnh bạn lúc này. Bạn không phải chịu đựng một mình đâu, mình vẫn ở đây cùng bạn.',
@@ -679,14 +694,14 @@ function cast(){syncSharedProfile();
   window.__follow=false;return}
  let P,T,note="";window.__dong=null;
  const useNow=()=>{const nd=nowLunarData();P=nd.yearChi+nd.month+nd.day;T=P+nd.hourChi+(window.__nowOffset||0);window.__dong=T;
-   note="Mình dựa vào chính khoảnh khắc bạn đang kể, lúc "+new Date().toLocaleString('vi-VN')+", để gửi lời gợi ý này.";};
+   const _pk=resultPack();note=_pk?fillTpl(_pk.noteNow,{time:new Date().toLocaleString(curLang()==='vi'?'vi-VN':curLang())}):"Mình dựa vào chính khoảnh khắc bạn đang kể, lúc "+new Date().toLocaleString('vi-VN')+", để gửi lời gợi ý này.";};
  if(cur==="long"){const digits=long.value.replace(/\D/g,"");
   if(digits.length<2){useNow()}
   else{const h=Math.floor(digits.length/2),a=digits.slice(0,h),b=digits.slice(h);
    P=[...a].reduce((x,c)=>x+ +c,0);T=[...b].reduce((x,c)=>x+ +c,0);
-   note=`Mình dựa vào dãy số ${digits} của bạn để gửi lời gợi ý này.`;}}
+   note=resultPack()?fillTpl(resultPack().noteDigits,{d:digits}):`Mình dựa vào dãy số ${digits} của bạn để gửi lời gợi ý này.`;}}
  else if(cur==="pt"){P=+p.value;T=+t.value;
-  if(!(P>0&&T>0))useNow(); else note="Mình dựa vào hai con số vừa hiện lên trong lòng bạn để gửi lời gợi ý này.";}
+  if(!(P>0&&T>0))useNow(); else note=resultPack()?resultPack().noteTwo:"Mình dựa vào hai con số vừa hiện lên trong lòng bạn để gửi lời gợi ý này.";}
  else useNow();
  const u=tri(P),l=tri(T),m=(window.__dong||(P+T))%6||6,lines=[...TRI[l][2],...TRI[u][2]],bien=[...lines];bien[m-1]^=1;
  const hoU=REV[lines.slice(2,5).join("")],hoL=REV[lines.slice(1,4).join("")];
@@ -694,7 +709,7 @@ function cast(){syncSharedProfile();
  const ta=m<=3?u:l,su=m<=3?l:u,taE=TRI[ta][1];
  let don="",cp=u,ct=l,cd=m,step=0;
  while(true){cp=(cp+4)%8||8;ct=(ct+6)%8||8;cd=(cd+4)%6||6;step++;
-  don+=`\n  Chặng ${step}: ${MEAN[HEX[cp+","+ct]]||""}`;
+  don+=resultPack()?"\n"+fillTpl(resultPack().stage,{n:step,m:meanText(HEX[cp+","+ct])}):`\n  Chặng ${step}: ${MEAN[HEX[cp+","+ct]]||""}`;
   if(cp===u&&ct===l&&(cd>=4)===(m>=4))break}
  const bang=buildBang(u,l,m,ta,taE);window.__bang=bang;
  const L=plainLines(bang);
@@ -703,27 +718,31 @@ function cast(){syncSharedProfile();
   "Tử Tôn":"việc này mở ra kết quả cho bạn, áp lực nhẹ dần và có lối ra",
   "Thê Tài":"việc này gắn với tiền bạc, và bạn nắm được nếu chủ động một chút",
   "Quan Quỷ":"việc này mang theo chút áp lực, thường từ công việc, cấp trên hay quy định"};
- const rel=relPlain[luc(TRI[su][1],taE)];
- const summary=cap(MEAN[HEX[u+","+l]]||"")+". Nhìn chung, "+rel+".";
+ const relKeyNow=luc(TRI[su][1],taE);
+ const pk=resultPack();
+ const rel=pk?pk.rel[["Huynh Đệ","Phụ Mẫu","Tử Tôn","Thê Tài","Quan Quỷ"].indexOf(relKeyNow)]:relPlain[relKeyNow];
+ const summary=pk?cap(meanText(HEX[u+","+l]))+". "+fillTpl(pk.overall,{rel}):cap(MEAN[HEX[u+","+l]]||"")+". Nhìn chung, "+rel+".";
  const isFollow=!!window.__follow;
  let hello;
  if(isFollow&&thread&&thread.turns.length){
   const prev=thread.turns[thread.turns.length-1];
-  const same=prev.relKey===luc(TRI[su][1],taE);
-  hello=`Nối với điều bạn vừa hỏi${prev.q?` — “${prev.q}”`:""}, mình cùng nhìn tiếp nhé. `+
+  const same=prev.relKey===relKeyNow;
+  hello=pk?fillTpl(same?pk.followSame:pk.followNew,{q:prev.q?` — “${prev.q}”`:"",s:prev.summary})
+   :`Nối với điều bạn vừa hỏi${prev.q?` — “${prev.q}”`:""}, mình cùng nhìn tiếp nhé. `+
    (same?`Mạch việc vẫn nhất quán với điều mình vừa chia sẻ: ${prev.summary} Điều bạn hỏi thêm lần này nằm ngay trong mạch ấy.\n\n`
         :`Lần này có một nét mới hiện lên, nhưng vẫn nối liền với mạch trước: ${prev.summary} Bạn cứ yên tâm, hai điều này bổ sung cho nhau chứ không trái nhau đâu.\n\n`);
  } else {
-  hello="Chào con thân mến,\n";
+  hello=pk?pk.hello:"Chào con thân mến,\n";
  }
- const answerText=hello+(question&&!isFollow?`Điều bạn đang băn khoăn: ${question}\n`:"")+note+"\n\n"+
- `Ý chính cho bạn:\n${summary}\n\n`+
- `Việc của bạn lúc này:\n${L.tien}\n${L.viec}\n\n`+
- `Điều còn ẩn bên trong:\n${cap(MEAN[HEX[hoU+","+hoL]]||"")}.\n${L.giup}\n${L.canh}\n\n`+
- `Xu hướng sắp tới:\n${cap(MEAN[HEX[biU+","+biL]]||"")}.\n${L.thoat}\n${L.viThe}\n\n`+
- `Diễn biến theo thời gian, từ gần đến xa:${don}\n\n`+
- `Một bước nhỏ cho bạn:\nBạn thử chọn một việc thật nhỏ, làm được ngay trong hôm nay thôi. Rồi vài ngày sau, mình cùng nhìn lại xem mọi thứ đã chuyển thế nào nhé. Đây chỉ là lời gợi ý, quyết định vẫn luôn là của bạn.\n\n`+
- `Lúc bạn nên để ý:\n${L.thoiDiem}\n\nChúc bạn vững lòng. Khi nào lòng còn chưa yên, bạn cứ hỏi tiếp ngay bên dưới, mình vẫn ở đây cùng bạn.`;
+ const H=pk?pk.heads:["Ý chính cho bạn","Việc của bạn lúc này","Điều còn ẩn bên trong","Xu hướng sắp tới","Diễn biến theo thời gian, từ gần đến xa","Một bước nhỏ cho bạn","Lúc bạn nên để ý"];
+ const answerText=hello+(question&&!isFollow?(pk?fillTpl(pk.concern,{q:question}):`Điều bạn đang băn khoăn: ${question}\n`):"")+note+"\n\n"+
+ `${H[0]}:\n${summary}\n\n`+
+ `${H[1]}:\n${L.tien}\n${L.viec}\n\n`+
+ `${H[2]}:\n${cap(meanText(HEX[hoU+","+hoL]))}.\n${L.giup}\n${L.canh}\n\n`+
+ `${H[3]}:\n${cap(meanText(HEX[biU+","+biL]))}.\n${L.thoat}\n${L.viThe}\n\n`+
+ `${H[4]}:${don}\n\n`+
+ `${H[5]}:\n${pk?pk.step:"Bạn thử chọn một việc thật nhỏ, làm được ngay trong hôm nay thôi. Rồi vài ngày sau, mình cùng nhìn lại xem mọi thứ đã chuyển thế nào nhé. Đây chỉ là lời gợi ý, quyết định vẫn luôn là của bạn."}\n\n`+
+ `${H[6]}:\n${L.thoiDiem}\n\n${pk?pk.closing:"Chúc bạn vững lòng. Khi nào lòng còn chưa yên, bạn cứ hỏi tiếp ngay bên dưới, mình vẫn ở đây cùng bạn."}`;
  const pastNote=recordReading(question,HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE),name,summary,dob);
  appendTurn(question,answerText+pastNote);
  window.__follow=false;
@@ -749,8 +768,9 @@ function saveJournal(){const t=document.getElementById('jText').value.trim();
  document.getElementById('jText').value='';renderJournal()}
 function renderJournal(){const el=document.getElementById('jList');if(!el)return;
  const arr=loadJournal();
- el.innerHTML=arr.length?arr.map((x,i)=>`<div class="jitem"><small>${esc(x.d||x.date)} · Tâm trạng: ${esc(x.m||x.mood)}</small><p>${esc(x.t||x.text)}</p><button class="mini" onclick="delJournal(${i})">Xoá dòng này</button></div>`).join("")
- :'<p>Góc nhỏ của bạn còn trống. Hôm nay bạn viết dòng đầu tiên nhé, vài chữ thôi cũng quý.</p>'}
+ const pk=resultPack();
+ el.innerHTML=arr.length?arr.map((x,i)=>`<div class="jitem"><small>${esc(x.d||x.date)} · ${esc(pk?pk.journal.mood:'Tâm trạng')}: ${esc(x.m||x.mood)}</small><p>${esc(x.t||x.text)}</p><button class="mini" onclick="delJournal(${i})">${esc(pk?pk.journal.del:'Xoá dòng này')}</button></div>`).join("")
+ :'<p>'+esc(pk?pk.journal.empty:'Góc nhỏ của bạn còn trống. Hôm nay bạn viết dòng đầu tiên nhé, vài chữ thôi cũng quý.')+'</p>'}
 function delJournal(i){const arr=loadJournal();
  arr.splice(i,1);saveJournalArr(arr);renderJournal()}
 
@@ -867,7 +887,7 @@ function appendTurn(question,answer){
  const th=document.getElementById('thread');
  const ph=document.getElementById('result');if(ph)ph.remove();
  const bq=document.createElement('div');bq.className='bubbleQ';
- bq.innerHTML='<small>Bạn hỏi</small>'+esc(question||'(bạn chưa kể rõ điều băn khoăn)');
+ const _pk=resultPack();bq.innerHTML='<small>'+esc(_pk?_pk.youAsked:'Bạn hỏi')+'</small>'+esc(question||(_pk?_pk.noQ:'(bạn chưa kể rõ điều băn khoăn)'));
  const ba=document.createElement('div');ba.className='bubbleA';ba.textContent=answer;
  th.appendChild(bq);th.appendChild(ba);
  const fb=document.getElementById('followBox');if(fb)fb.hidden=false;
@@ -924,9 +944,9 @@ function recordReading(q,chanh,ho,bien,rel,name,summary,dob){
  const fb=document.getElementById('feedbackBox');if(fb){fb.hidden=false;if(window.shareFirstDone)shareFirstDone();
   document.getElementById('feedbackThanks').textContent='';}
  renderLearning();
- return past.length?`
-
-Mình còn nhớ lần trước bạn cũng từng băn khoăn một điều có diễn biến tương tự, và bạn ghi lại là "${past[0].outcome}". Bạn thử so với lần này xem sao nhé.`:'';
+ if(!past.length)return'';
+ const pk=resultPack();
+ return pk?fillTpl(pk.past,{o:past[0].outcome}):`\n\nMình còn nhớ lần trước bạn cũng từng băn khoăn một điều có diễn biến tương tự, và bạn ghi lại là "${past[0].outcome}". Bạn thử so với lần này xem sao nhé.`;
 }
 function giveFeedback(v){if(!lastReading)return;
  const arr=loadReadings();const e=thread?arr.find(x=>x.threadId===thread.id):arr[0];if(e)e.feedback=v;saveReadings(arr);
@@ -1164,9 +1184,10 @@ function elShortSpeech(answer){
  return out;
 }
 function elSpokenScript(full,isFollow){
- const open=isFollow
+ const pk=resultPack();
+ const open=pk?(isFollow?pk.elderOpenFollow:pk.elderOpen):(isFollow
   ? 'Ừ con ạ. Ông nhìn tiếp điều này cho con rồi.'
-  : 'Con ạ. Ông đã lắng nghe điều con kể, và nhìn kỹ cho con rồi.';
+  : 'Con ạ. Ông đã lắng nghe điều con kể, và nhìn kỹ cho con rồi.');
  const body=elShortSpeech(full);
  return [open,body].filter(Boolean).join(' ');
 }
@@ -1378,7 +1399,7 @@ function elAnswer(){
  const elderFull=elToElder(full);
  EL.lastSpoken=elSpokenScript(full,false);
  elSay(EL.lastSpoken,'smile',true,'','', 'chuc-ket-buoi');
- elEl('elText').textContent=elderFull+'\n\nCon muốn hỏi tiếp điều gì liên quan, cứ kể với ông nhé.';
+ elEl('elText').textContent=elderFull+(resultPack()?resultPack().askMore:'\n\nCon muốn hỏi tiếp điều gì liên quan, cứ kể với ông nhé.');
  elChips(['Chiều nay con ký hợp đồng được không?','Việc này tiền bạc ra sao?','Khi nào thì nên làm?','Có ai đỡ con trong việc này không?']);
  elEl('elVideoBtn').hidden=false;elEl('elShare').hidden=false;
  try{localStorage.setItem('dhtl_elder_seen','1')}catch(e){}
@@ -1431,7 +1452,7 @@ function elHandle(raw){
    const bubbles=document.querySelectorAll('#thread .bubbleA');
    const full=bubbles.length?bubbles[bubbles.length-1].textContent:'';
    EL.lastFull=full;elExpr(mood==='sad'?'sad':'smile');
-   elEl('elText').textContent=elToElder(full)+'\n\nCon muốn hỏi tiếp điều gì nữa, cứ kể với ông nhé.';
+   elEl('elText').textContent=elToElder(full)+(resultPack()?resultPack().askMore:'\n\nCon muốn hỏi tiếp điều gì nữa, cứ kể với ông nhé.');
    EL.lastSpoken=elSpokenScript(full,true);
    elSpeak(EL.lastSpoken);
    elChips(['Chiều nay con ký hợp đồng được không?','Việc này tiền bạc ra sao?','Khi nào thì nên làm?','Có ai đỡ con trong việc này không?']);
