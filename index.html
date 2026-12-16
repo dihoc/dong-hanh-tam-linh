@@ -159,7 +159,8 @@ body.bigfont input,body.bigfont textarea,body.bigfont select{font-size:19px}
 #dailyWeather{margin-top:14px;background:#eef4fb;border-radius:12px;padding:14px 16px}
 .doneRow{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:17px;min-height:48px;padding:8px 4px;cursor:pointer}
 .doneRow input{width:26px;height:26px;flex:none}
-.priceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}.priceCard{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fffdf6}.priceCard b{font-size:26px;color:var(--navy)}.priceCard .soon{display:inline-block;background:#f3e5bd;color:#6b5310;border-radius:999px;padding:3px 10px;font-size:15px;font-weight:700}.priceCard ul{padding-left:20px}.trustGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}</style><link rel="icon" type="image/svg+xml" href="logo.svg"><style>
+.priceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}.priceCard{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fffdf6}.priceCard b{font-size:26px;color:var(--navy)}.priceCard .soon{display:inline-block;background:#f3e5bd;color:#6b5310;border-radius:999px;padding:3px 10px;font-size:15px;font-weight:700}.priceCard ul{padding-left:20px}.trustGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.deepBox{border:2px dashed #c9a227;border-radius:16px;padding:16px;margin:12px 0;background:rgba(201,162,39,.08)}.deepBox h3{margin-top:0}
+</style><link rel="icon" type="image/svg+xml" href="logo.svg"><style>
 #thread{margin-top:16px;display:flex;flex-direction:column;gap:14px}
 .bubbleQ{align-self:flex-end;max-width:88%;background:var(--navy);color:#fff;border-radius:18px 18px 4px 18px;padding:14px 18px;font-size:17px;white-space:pre-wrap}
 .bubbleQ small{display:block;opacity:.92;font-size:15px;margin-bottom:4px}
@@ -624,8 +625,8 @@ details>*{display:block}
 <section id="gia"><h2>Gói đồng hành sắp mở</h2>
 <p class="sub">Hiện nay bạn dùng miễn phí, chưa thu tiền. Các gói dưới đây là dự kiến để bạn xem trước; khi mở bán, giá và quyền lợi sẽ được báo rõ trước khi bạn quyết định, không tự trừ tiền.</p>
 <div class="priceGrid">
-<div class="priceCard"><span class="soon">Đang dùng</span><h3>Miễn phí</h3><b>0đ</b><ul><li>Buổi sáng cơ bản</li><li>3 lượt nhắn tin mỗi tháng khi mở bản trả phí</li><li>Đọc bài viết</li></ul><button class="btn" type="button" onclick="planInterest('Miễn phí')">Tôi quan tâm</button></div>
-<div class="priceCard"><span class="soon">Sắp mở</span><h3>Một lượt sâu</h3><b>29.000đ</b><ul><li>Một mạch hỏi sâu</li><li>Hỏi tiếp liên quan</li><li>Video hoặc thẻ chia sẻ</li></ul><button class="btn" type="button" onclick="planInterest('Một lượt sâu 29.000đ')">Báo tôi khi mở</button></div>
+<div class="priceCard"><span class="soon">Đang dùng</span><h3>Miễn phí</h3><b>0đ</b><ul><li>Buổi sáng cơ bản</li><li>Phần chính của mỗi lượt, khoảng 70% nội dung</li><li>3 lượt nhắn tin mỗi tháng khi mở bản trả phí</li><li>Đọc bài viết</li></ul><button class="btn" type="button" onclick="planInterest('Miễn phí')">Tôi quan tâm</button></div>
+<div class="priceCard"><span class="soon">Sắp mở</span><h3>Một lượt sâu</h3><b>29.000đ</b><ul><li>Phần sâu khoảng 30%: từng chặng, thời điểm chốt việc, kế hoạch 7–30 ngày</li><li>Một mạch hỏi sâu</li><li>Hỏi tiếp liên quan</li><li>Video hoặc thẻ chia sẻ</li></ul><button class="btn" type="button" onclick="planInterest('Một lượt sâu 29.000đ')">Báo tôi khi mở</button></div>
 <div class="priceCard"><span class="soon">Sắp mở</span><h3>Thân Tín</h3><b>49.000đ/tháng</b><ul><li>30 lượt mỗi tháng</li><li>Buổi sáng đầy đủ</li><li>Nhật ký đồng bộ khi có tài khoản</li><li>Nói chuyện trực tiếp khi giai đoạn 2 mở</li></ul><button class="btn" type="button" onclick="planInterest('Thân Tín 49.000đ/tháng')">Báo tôi khi mở</button></div>
 <div class="priceCard"><span class="soon">Sắp mở</span><h3>Chăm Sóc</h3><b>99.000đ/tháng</b><ul><li>100 lượt mỗi tháng</li><li>Ưu tiên hỗ trợ</li><li>Báo cáo nhìn lại mỗi tháng</li><li>Ưu đãi chuyên gia thật</li></ul><button class="btn" type="button" onclick="planInterest('Chăm Sóc 99.000đ/tháng')">Báo tôi khi mở</button></div>
 <div class="priceCard"><span class="soon">Sắp mở</span><h3>Chuyên gia thật</h3><b>từ 299.000đ/30 phút</b><ul><li>Chỉ mở khi chuyên gia đã xác minh</li><li>Quy tắc ứng xử rõ ràng</li><li>Đổi lịch và hoàn tiền minh bạch</li></ul><button class="btn" type="button" onclick="planInterest('Chuyên gia thật từ 299.000đ')">Báo tôi khi mở</button></div>
@@ -655,6 +656,7 @@ details>*{display:block}
 <details><summary>Điều mình kể có bị gửi đi đâu không?</summary><p>Không đâu bạn. Nhật ký và những điều bạn đã kể chỉ ở ngay trên máy của bạn. Lời gợi ý cũng được tính ngay tại đây, câu chuyện của bạn không đi đâu cả.</p></details>
 <details><summary>Chia sẻ nhận lượt xem miễn phí thế nào?</summary><p>Bạn chia sẻ thẻ lên Facebook công khai nhận 1 lượt, đăng video TikTok hoặc YouTube nhận 3 lượt, bạn bè dùng mã mời xem thử lần đầu xong bạn thêm 1 lượt. Hiện trang chưa thu tiền nên lượt được ghi nhận trước trên máy của bạn, dùng khi mở bản trả phí; tối đa 9 lượt mỗi tháng, hạn dùng 90 ngày, mỗi bài đăng tính một lần. Bạn không cần khen hay nói điều không thật, chia sẻ hoàn toàn tự nguyện nhé.</p></details>
 <details><summary>Hiện nay có thu tiền không?</summary><p>Chưa đâu bạn. Bạn đang dùng miễn phí. Các gói ở mục Gói sắp mở chỉ để xem trước; khi mở bán, trang sẽ báo rõ giá, quyền lợi, hoàn tiền và huỷ gia hạn trước khi bạn quyết định.</p></details>
+<details><summary>Phần miễn phí và phần sâu khác nhau thế nào?</summary><p>Phần miễn phí cho bạn phần chính, khoảng 70%: ý chính, việc lúc này, điều còn ẩn, xu hướng, bước nhỏ và lúc nên để ý — đủ để bạn quyết định bước tiếp theo. Phần sâu dự kiến khoảng 30% chiều sâu thêm: diễn biến từng chặng, thời điểm thuận nhất, đối chiếu nền tảng của bạn và kế hoạch nhìn lại 7–30 ngày. Cảnh báo an toàn, sức khoẻ, pháp lý và tiền bạc quan trọng không bao giờ bị giấu sau gói trả phí.</p></details>
 <details><summary>Khi mở gói trả phí, thanh toán và hoàn tiền thế nào?</summary><p>Dự kiến thanh toán qua ví và chuyển khoản phổ biến ở Việt Nam, sau đó mở thêm cho khách quốc tế. Hoàn tiền dự thảo: lượt chưa dùng được hoàn, gói tháng huỷ gia hạn bất cứ lúc nào và dùng tới hết kỳ đã trả, buổi chuyên gia huỷ trước giờ hẹn theo mốc rõ ràng. Chi tiết ở trang Hoàn tiền dự thảo.</p></details>
 </section>
 </main>
@@ -779,12 +781,24 @@ function cast(){syncSharedProfile();
  `${H[1]}:\n${L.tien}\n${L.viec}\n\n`+
  `${H[2]}:\n${cap(meanText(HEX[hoU+","+hoL]))}.\n${L.giup}\n${L.canh}\n\n`+
  `${H[3]}:\n${cap(meanText(HEX[biU+","+biL]))}.\n${L.thoat}\n${L.viThe}\n\n`+
- `${H[4]}:${don}\n\n`+
+ `${H[4]}:\n${L.thoiDiem}\n\n`+
  `${H[5]}:\n${pk?pk.step:"Bạn thử chọn một việc thật nhỏ, làm được ngay trong hôm nay thôi. Rồi vài ngày sau, mình cùng nhìn lại xem mọi thứ đã chuyển thế nào nhé. Đây chỉ là lời gợi ý, quyết định vẫn luôn là của bạn."}\n\n`+
- `${H[6]}:\n${L.thoiDiem}\n\n${pk?pk.closing:"Chúc bạn vững lòng. Khi nào lòng còn chưa yên, bạn cứ hỏi tiếp ngay bên dưới, mình vẫn ở đây cùng bạn."}`;
+ `${H[6]}:\nPhần chính mình đã nói đủ để bạn quyết định bước tiếp theo. Cảnh báo an toàn, sức khoẻ, pháp lý và tiền bạc quan trọng mình không bao giờ giấu sau gói trả phí.\n\n${pk?pk.closing:"Chúc bạn vững lòng. Khi nào lòng còn chưa yên, bạn cứ hỏi tiếp ngay bên dưới, mình vẫn ở đây cùng bạn."}`;
  const pastNote=recordReading(question,HEX[u+","+l],HEX[hoU+","+hoL],HEX[biU+","+biL],luc(TRI[su][1],taE),name,summary,dob);
  appendTurn(question,answerText+pastNote);
+ showDeepBox(step);
  window.__follow=false;
+}
+function showDeepBox(step){
+ const th=document.getElementById('thread');if(!th)return;
+ const d=document.createElement('div');d.className='deepBox';
+ d.innerHTML='<h3>Phần sâu hơn — sắp mở</h3><p>Phần trên là phần chính, đủ để bạn hiểu việc và quyết định bước nhỏ tiếp theo. Khi gói sâu mở, bạn có thể xem thêm khoảng 30% chiều sâu: diễn biến từng chặng trong '+step+' chặng, thời điểm thuận nhất để chốt việc, đối chiếu nền tảng và giai đoạn hiện tại của bạn, cùng kế hoạch nhìn lại sau 7 và 30 ngày.</p><p><b>Dự kiến 29.000đ cho một lượt sâu.</b> Hiện chưa thu tiền và chưa khoá phần chính của bạn.</p><button class="btn" type="button" onclick="deepInterest(this)">Tôi muốn xem phần sâu khi mở</button><p class="note" aria-live="polite"></p>';
+ th.appendChild(d);
+}
+function deepInterest(btn){
+ try{var v=dhtlStats();v.deepInterest=(v.deepInterest||0)+1;v.deepInterestAt=new Date().toISOString();dhtlSaveStats(v);}catch(e){}
+ var n=btn.parentElement.querySelector('.note');if(n)n.textContent='Cảm ơn bạn. Mình đã ghi nhận quan tâm ngay trên máy của bạn để đo nhu cầu; hiện chưa thu tiền, khi mở trang sẽ báo rõ giá và hoàn tiền trước nhé.';
+ btn.disabled=true;btn.textContent='Đã ghi nhận quan tâm';
 }
 function cap(t){return t?t.charAt(0).toUpperCase()+t.slice(1):t}
 
