@@ -1,3 +1,5 @@
+> **GIAI ĐOẠN 1 (thầy chốt 16/12/2026 08:23):** khách chỉ trao đổi qua tin nhắn (Nhắn tin xem nhanh là luồng chính). Trò chuyện trực tiếp bằng giọng nói với ông lão là giai đoạn 2, tạm ẩn khỏi mặt khách (mục #ong-lao hidden, menu/chân trang/bài viết không còn lời mời gõ cửa/micro); máy giọng/ông lão giữ nguyên trong code để mở giai đoạn 2. Nền lá số, agent bên dưới, chọn cách xem/khu vực, gói sắp mở, buổi sáng, nhật ký, bài viết, chia sẻ giữ nguyên.
+
 # Cấu trúc chuẩn website Đồng Hành Tâm Linh
 
 Định hình 15/12/2026, làm gọn cùng ngày theo lệnh thầy 20:06: **khách không cần
