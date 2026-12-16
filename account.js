@@ -409,6 +409,8 @@
   }
 
   function renderAccount() {
+    var ab = document.getElementById('authBtn');
+    if (ab) ab.textContent = session() ? 'Tài khoản của bạn' : 'Đăng nhập / Đăng ký';
     var box = document.getElementById('accountBox');
     if (!box) return;
     var s = session();

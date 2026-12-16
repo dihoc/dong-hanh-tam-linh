@@ -138,3 +138,8 @@ Thuật ngữ dịch ngay tại chỗ bằng lời thường hoặc bỏ. Câu n
 phải tách). Ví dụ đời thường cụ thể, cấm sáo rỗng và văn khuôn lặp giữa các bài.
 Trước khi đăng đọc lại như người chưa biết gì: không hiểu ngay là viết lại.
 Chi tiết: skill dong-hanh-council, mục "Chuẩn văn bài viết".
+
+## Nút đăng nhập/đăng ký đầu trang (16/12/2026 10:47)
+Mọi trang: nút vàng `#authBtn` "Đăng nhập / Đăng ký" ngay đầu trang, không
+cần mở menu (điện thoại một hàng riêng, cao ≥48px); đã đăng nhập đổi thành
+"Tài khoản của bạn". Menu xổ + chân trang ghi "Đăng nhập / Đăng ký".
