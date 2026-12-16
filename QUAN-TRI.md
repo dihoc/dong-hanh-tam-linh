@@ -48,12 +48,29 @@ Không có bước duyệt, không có chỗ thử. Vì vậy mục 3 là bắt 
 | Kích thước repo | 11,4 MB (bản làm việc) | Pages báo 34 MB |
 | Backend | `api.lll.vn` sống | trả 404 ở gốc, tức máy chủ có nhưng không có route `/` |
 
-### Ba điểm nặng cần xử lý sớm
-1. **`i18n.js` = 1.735 KB** — tải như một khối duy nhất, chặn hiển thị trên 3G.
-   Đây là món nặng nhất của site, lớn hơn toàn bộ phần còn lại cộng lại.
-2. **`index.html` = 246 KB** — trang chủ là trang khách vào đầu tiên, nặng gấp ~6 lần mức lành mạnh.
-3. **Phiên bản cache không đồng bộ** — `?v=20261216q` cho 4 tệp nhưng `pwa.js` còn `20261216f`,
-   `ui.js` còn `20261216g`. Dễ khiến khách chạy JS cũ ghép với HTML mới.
+### Kích thước thật sau nén (đo qua HTTPS, 16/12/2026)
+
+| Tệp | Thô | Sau nén | Ghi chú |
+|---|---|---|---|
+| `/index.html` | 244 KB | **75 KB** | nặng nhất trong số tệp khách luôn phải tải |
+| `/baiviet/` | 186 KB | 36 KB | |
+| `/i18n.js` | 1.735 KB | 424 KB | **chỉ tải khi khách chọn tiếng khác tiếng Việt** |
+| `/chat.js` | 48 KB | 15 KB | |
+
+### Đính chính một nhận định sai (ghi để không lặp lại)
+Bản đầu của sổ này ghi `i18n.js` là "món nặng nhất chặn hiển thị". **Sai.** Kiểm lại thì
+21 trang đã dùng bộ tải lười từ trước: khách tiếng Việt không tải `i18n.js` chút nào.
+Chỉ `dieu-khoan.html` còn tải thẳng — đã sửa hôm nay. Bài học: **đo trước, sửa sau**;
+tên tệp to không có nghĩa là khách phải tải nó.
+
+### Điểm nặng thật còn lại
+1. **`index.html` = 244 KB thô / 75 KB nén.** Cấu trúc: 140 KB JS viết thẳng trong trang,
+   25 KB CSS viết thẳng, 49 KB HTML, 4 KB JSON-LD. Riêng bảng dữ liệu quẻ `TRI` là **55 KB**
+   nhưng bị dùng ngay khi nạp trang (dòng 700 duyệt `for(const k in TRI)` để dựng bảng ngược),
+   nên **không thể tách rời đơn giản** — cần sửa cả đoạn dựng bảng, phải kiểm kỹ.
+2. **`baiviet/index.html` = 186 KB** — danh sách 290 bài dựng sẵn một lượt.
+3. Phiên bản cache: đã thống nhất `ui.js?v=20261216g` cho cả 312 trang (16/12).
+   Còn `pwa.js` có 5 trang không gắn phiên bản.
 
 ---
 
@@ -91,11 +108,11 @@ Không có bước duyệt, không có chỗ thử. Vì vậy mục 3 là bắt 
 
 | Mức | Rủi ro | Vì sao |
 |---|---|---|
+| CAO | **Hai phiên AI cùng ghi vào `main`** | Thầy xác nhận đang có phiên khác làm song song. Bên đẩy sau thắng, việc bên kia có thể mất âm thầm. Trước mỗi lần đẩy: `git fetch` rồi `git log HEAD..origin/main`, có mới thì rebase |
 | CAO | Đẩy thẳng `main` là lên live, không CI | Một lỗi cú pháp JS là hỏng toàn site cho khách thật |
-| CAO | `i18n.js` 1,7 MB | Khách 3G/4G yếu gần như không tải nổi; đây là rào cản tăng trưởng thật |
+| VỪA | `index.html` 244 KB thô / 75 KB nén | Bảng dữ liệu quẻ 55 KB nằm trong trang, khó tách vì dùng ngay khi nạp |
 | VỪA | Không có `tests/` | Lỗi đã sửa (tách số, tên quẻ) có thể quay lại mà không ai bắt |
-| VỪA | Phiên bản cache lệch | Khách có thể chạy bản JS cũ với HTML mới |
-| VỪA | Không có `.gitignore` | Rác hệ điều hành lọt vào commit (đã bổ sung) |
+| THẤP | `baiviet/index.html` 186 KB | Dựng sẵn 290 bài một lượt |
 | THẤP | Chứng chỉ hết hạn 15/03/2027 | GitHub tự gia hạn, nhưng nên ghi lịch nhắc |
 
 ---
@@ -109,6 +126,8 @@ Không có bước duyệt, không có chỗ thử. Vì vậy mục 3 là bắt 
 | 16/12/2026 | Gắn tag `v0.1-20261216` làm mốc quay lui | `git tag` |
 | 16/12/2026 | Thêm `.gitignore`, lập sổ này | commit kèm theo |
 | 16/12/2026 | Viết script kiểm link `_qa/check_links.py` | chạy được, tái dùng được |
+| 16/12/2026 | `dieu-khoan.html`: bỏ tải thẳng `i18n.js` (1,7 MB thô / 424 KB nén cho **mọi** khách), chuyển sang tải theo nhu cầu như 19 trang khác | Kiểm bằng trình duyệt khổ điện thoại: khách Việt chỉ tải `ui.css` + `ui.js`; chọn English thì `i18n.js` tự tải, tiêu đề dịch đúng, console sạch |
+| 16/12/2026 | Thống nhất `ui.js?v=20261216g` trên 312 trang (trước đó có 3 phiên bản `g`/`m`/`n` = 3 bản cache trùng) | Quét lại: chỉ còn một phiên bản |
 
 ---
 
