@@ -36,6 +36,17 @@ var TOPICS=[
 {id:"mind",label:"tâm trạng",kw:["mệt mỏi","căng thẳng","lo lắng","mất ngủ","cô đơn","buồn","chữa lành","thất tình"]},
 {id:"decision",label:"quyết định",kw:["có nên","nên hay không","chọn","quyết định","đi hay ở"]}
 ];
+/* Bài học từ ví dụ thực thầy gửi 16/12/2026 (hồ sơ Phong Thuy Sinh, đã ẩn danh).
+   Chỉ dùng bên dưới để luận sát hơn; mặt khách luôn lời thường, không thuật ngữ. */
+var LESSONS=[
+{id:"thong-quan",rule:"Việc khắc thẳng nền của khách thì không đối đầu trực tiếp: tìm cầu nối trung gian để dòng chảy thuận lại (màu sắc, vật dùng, cách bố trí, người trung gian), gợi ý nhẹ không hứa chắc."},
+{id:"song-kiem",rule:"Hai dãy số độc lập của khách cùng cho một nhịp thì độ tin cậy tăng; dãy số hợp nền giữ cố định dùng lâu dài."},
+{id:"tai-an",rule:"Hỏi tiền chưa thấy mà khía cạnh tiền bạc không hiện trong chuỗi chặng: tiền nhiều khả năng chưa đi đâu, chưa mất; khuyên nhu hòa chờ và kiểm tra giấy tờ, không nóng vội."},
+{id:"chuoi-chang",rule:"Kết luận theo toàn chuỗi chặng: đầu áp lực/giấy tờ, giữa rủi ro, cuối có người đỡ và tự giải thì nói rõ diễn biến, không phán theo một chặng."},
+{id:"thoi-diem-chot",rule:"Giai đoạn còn mù mờ chỉ chuẩn bị; việc lớn chốt vào mốc thuận đầu chu kỳ mới. Thủ cuối kỳ, mở đầu kỳ."},
+{id:"dinh-vi-hai-ben",rule:"Việc hai bên (quan hệ, đối tác): cố định ai là khách trước khi xem; đọc diễn biến từng chặng ai đỡ, ai hao sức, ai nắm thế."},
+{id:"che-do-gieo",rule:"Dữ kiện mẫu cho trước thượng/hạ/hào động là chế độ tìm, không suy hào động từ tổng số; nạp ví dụ phải ghi rõ chế độ và kiểm số học bằng máy trước."}
+];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(s){return (s||"").toLowerCase()}
 function route(text,chosen){
@@ -112,5 +123,5 @@ window.agentFeedback=function(v){
   }
   var t=document.getElementById("agentThanks");if(t)t.textContent="Cảm ơn bạn, mình ghi nhận để lần sau gợi ý sát hơn nhé.";
 };
-window.DHTL_AGENT={KB:KB,TOPICS:TOPICS,route:route};
+window.DHTL_AGENT={KB:KB,TOPICS:TOPICS,LESSONS:LESSONS,route:route};
 })();
