@@ -1665,13 +1665,82 @@ function drawElderPhoto(ctx,x,y,w,h){
   else{sw=im.width;sh=sw/tr;sx=0;sy=(im.height-sh)*0.18}
   ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h);return true}
  ctx.fillStyle='#1d2c5e';ctx.fillRect(x,y,w,h);return false}
+window.dhCardTxt=function(k){var L='vi';try{L=localStorage.getItem('dhtl_lang')||'vi'}catch(e){}
+var T={vi:{tag:'Kể việc của bạn, mình lắng nghe cùng bạn',invite:'Mã mời: ',
+ai:'Nhân vật đồng hành AI · bạn xem cho vui thôi nhé',
+cta:'Bạn cũng muốn nghe một lời gợi ý nhẹ nhàng? Xem thử miễn phí, không cần đăng ký nhé.',
+calm:'Cứ thong thả nhé. Việc khó thường rõ dần khi mình không vội.',
+calmTitle:'Cứ thong thả nhé',calmLine:'Việc khó thường rõ dần khi mình không vội.',
+concern:'Điều mình đang băn khoăn',
+hookLove:'Con đang chờ một người, đúng không?',
+hookWork:'Trước khi quyết việc này, con nghe ông một câu đã.',
+hookMoney:'Tiền của con đang tắc ở đâu, ông nhìn cùng con nhé.',
+hookMorning:'Điểm may mắn hôm nay của con là…',
+hookGeneral:'Hôm nay của con, ông thấy một điều này…'},
+en:{tag:'Tell me what is on your mind, and I will listen with you',invite:'Invite code: ',
+ai:'AI companion character · just for gentle reflection',
+cta:'Would you like a gentle suggestion too? Try it free, no sign-up needed.',
+calm:'Take it one calm step at a time. Hard things often become clearer when we do not rush.',
+calmTitle:'Take it one calm step at a time',calmLine:'Hard things often become clearer when we do not rush.',
+concern:'What is on my mind',
+hookLove:'You are waiting for someone, are you not?',
+hookWork:'Before you decide this, hear one gentle word first.',
+hookMoney:'Where is your money feeling stuck? Let us look together.',
+hookMorning:'Your lucky score today is…',
+hookGeneral:'For your day today, I see one thing…'},
+th:{tag:'เล่าเรื่องที่อยู่ในใจของคุณมาได้เลย ฉันจะรับฟังไปพร้อมกับคุณ',invite:'รหัสเชิญ: ',
+ai:'ตัวละครเพื่อนร่วมทาง AI · ดูเพื่อความสบายใจเท่านั้น',
+cta:'อยากฟังคำแนะนำเบา ๆ ด้วยไหม ลองดูฟรี ไม่ต้องสมัครเลย',
+calm:'ค่อย ๆ ไปทีละก้าวนะ เรื่องยากมักจะชัดขึ้นเมื่อเราไม่รีบ',
+calmTitle:'ค่อย ๆ ไปทีละก้าวนะ',calmLine:'เรื่องยากมักจะชัดขึ้นเมื่อเราไม่รีบ',
+concern:'เรื่องที่ฉันกำลังกังวล',
+hookLove:'คุณกำลังรอใครบางคนอยู่ ใช่ไหม',
+hookWork:'ก่อนตัดสินใจเรื่องนี้ ฟังคำแนะนำเบา ๆ สักคำก่อนนะ',
+hookMoney:'เงินของคุณติดขัดตรงไหน มาดูไปด้วยกันนะ',
+hookMorning:'คะแนนโชคดีของคุณวันนี้คือ…',
+hookGeneral:'สำหรับวันนี้ของคุณ ฉันเห็นสิ่งหนึ่ง…'},
+ko:{tag:'마음에 있는 이야기를 들려주세요. 함께 들어 드릴게요',invite:'초대 코드: ',
+ai:'AI 동행 캐릭터 · 가볍게 참고만 해 주세요',
+cta:'부드러운 제안도 들어 보시겠어요? 가입 없이 무료로 볼 수 있어요.',
+calm:'천천히 한 걸음씩 가 보세요. 서두르지 않으면 어려운 일도 조금씩 또렷해져요.',
+calmTitle:'천천히 한 걸음씩 가 보세요',calmLine:'서두르지 않으면 어려운 일도 조금씩 또렷해져요.',
+concern:'내가 고민하고 있는 일',
+hookLove:'누군가를 기다리고 계시죠?',
+hookWork:'이 일을 결정하기 전에, 부드러운 한마디만 먼저 들어 보세요.',
+hookMoney:'돈이 어디에서 막혀 있는지 함께 살펴봐요.',
+hookMorning:'오늘 당신의 행운 점수는…',
+hookGeneral:'오늘 당신의 하루에서 한 가지가 보여요…'},
+ja:{tag:'心にあることを話してくださいね。いっしょに耳を傾けます',invite:'招待コード：',
+ai:'AIの寄り添いキャラクター · 気軽な参考としてどうぞ',
+cta:'やさしい提案も聞いてみませんか。登録なしで無料で試せます。',
+calm:'ゆっくり一歩ずつ進みましょう。急がないとき、難しいことも少しずつ見えてきます。',
+calmTitle:'ゆっくり一歩ずつ進みましょう',calmLine:'急がないとき、難しいことも少しずつ見えてきます。',
+concern:'私が気にしていること',
+hookLove:'誰かを待っているのですね？',
+hookWork:'このことを決める前に、やさしい一言を先に聞いてくださいね。',
+hookMoney:'お金がどこで滞っているか、いっしょに見てみましょう。',
+hookMorning:'今日のあなたの幸運スコアは…',
+hookGeneral:'今日のあなたの一日に、ひとつ見えることがあります…'},
+es:{tag:'Cuéntame lo que llevas en el corazón y te escucharé con calma',invite:'Código de invitación: ',
+ai:'Personaje acompañante de IA · solo para reflexionar con calma',
+cta:'¿También quieres una sugerencia suave? Pruébalo gratis, sin registrarte.',
+calm:'Ve paso a paso, con calma. Las cosas difíciles suelen aclararse cuando no nos apresuramos.',
+calmTitle:'Ve paso a paso, con calma',calmLine:'Las cosas difíciles suelen aclararse cuando no nos apresuramos.',
+concern:'Lo que me preocupa',
+hookLove:'Estás esperando a alguien, ¿verdad?',
+hookWork:'Antes de decidir esto, escucha primero una palabra suave.',
+hookMoney:'¿Dónde sientes que tu dinero está atascado? Mirémoslo juntos.',
+hookMorning:'Tu puntuación de suerte de hoy es…',
+hookGeneral:'Para tu día de hoy, veo una cosa…'}};
+if(k==='tagDot'){var b=(T[L]&&T[L].tag)||T.vi.tag;return b+(L==='ja'?'。':'.')}
+return (T[L]&&T[L][k])||T.vi[k]||k};
 function elDrawCard(ctx,W,H,t){
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f9edcb');g.addColorStop(.5,'#f3d98b');g.addColorStop(1,'#101a3a');
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#101a3a';ctx.font='bold 44px Georgia';ctx.textAlign='center';
  ctx.fillText('Đồng Hành Tâm Linh',W/2,110);
  ctx.font='30px Georgia';ctx.fillStyle='#5d4a12';
- ctx.fillText('Kể việc của bạn, mình lắng nghe cùng bạn',W/2,160);
+ ctx.fillText(dhCardTxt('tag'),W/2,160);
  // ông lão 3D cùng nhân vật cảnh vườn thiền
  const bob=Math.sin(t/600)*6;
  ctx.save();ctx.beginPath();ctx.roundRect(56,196+bob,W-112,700,36);ctx.clip();
@@ -1679,12 +1748,12 @@ function elDrawCard(ctx,W,H,t){
  ctx.strokeStyle='rgba(243,217,139,.85)';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(56,196+bob,W-112,700,36);ctx.stroke();
  // chữ
  ctx.fillStyle='#fff';ctx.font='bold 40px system-ui';
- const q=(t<3000&&window.DHTLShare?DHTLShare.shareHook(DHTLShare.shareTopic(EL.concern||'')):(EL.concern||'Điều mình đang băn khoăn')).slice(0,90);
+ const q=(t<3000&&window.DHTLShare?DHTLShare.shareHook(DHTLShare.shareTopic(EL.concern||'')):(EL.concern||dhCardTxt('concern'))).slice(0,90);
  elWrap(ctx,q,W/2,1020,W-110,52);
  ctx.font='32px system-ui';ctx.fillStyle='#f3d98b';
  elWrap(ctx,elShortSpeech(EL.lastFull||'').slice(0,220),W/2,1160,W-110,44);
  ctx.font='28px system-ui';ctx.fillStyle='#d8dcf0';
- ctx.fillStyle='#f3d98b';ctx.font='bold 34px system-ui';ctx.fillText('Mã mời: '+(window.DHTLShare?DHTLShare.shareCode():''),W/2,H-92);
+ ctx.fillStyle='#f3d98b';ctx.font='bold 34px system-ui';ctx.fillText(dhCardTxt('invite')+(window.DHTLShare?DHTLShare.shareCode():''),W/2,H-92);
  ctx.fillStyle='#d8dcf0';ctx.font='28px system-ui';
  ctx.fillText('lll.vn',W/2,H-56);
 }
@@ -1749,11 +1818,11 @@ function shareTopic(t){t=(t||'').toLowerCase();
  if(/việc|hợp đồng|sếp|quán|đối tác|kinh doanh|làm ăn/.test(t))return'cong-viec';
  if(/sáng|hôm nay|may mắn/.test(t))return'buoi-sang';
  return'chung'}
-function shareHook(topic){return {'tinh-cam':'Con đang chờ một người, đúng không?',
- 'cong-viec':'Trước khi quyết việc này, con nghe ông một câu đã.',
- 'tien-bac':'Tiền của con đang tắc ở đâu, ông nhìn cùng con nhé.',
- 'buoi-sang':'Điểm may mắn hôm nay của con là…',
- 'chung':'Hôm nay của con, ông thấy một điều này…'}[topic]||'Hôm nay của con, ông thấy một điều này…'}
+function shareHook(topic){return {'tinh-cam':dhCardTxt('hookLove'),
+ 'cong-viec':dhCardTxt('hookWork'),
+ 'tien-bac':dhCardTxt('hookMoney'),
+ 'buoi-sang':dhCardTxt('hookMorning'),
+ 'chung':dhCardTxt('hookGeneral')}[topic]||dhCardTxt('hookGeneral')}
 function topicQuestion(topic){return {'tinh-cam':'Chuyện tình cảm của mình sắp tới ra sao?',
  'cong-viec':'Mình có nên nhận công việc mới này không?',
  'tien-bac':'Việc tiền bạc của mình sắp tới ra sao?',
@@ -1845,7 +1914,7 @@ function drawShare(ctx,W,H,t){
  ctx.textAlign='center';ctx.fillStyle='#101a3a';ctx.font='bold '+(W*0.062)+'px Georgia';
  ctx.fillText('Đồng Hành Tâm Linh',W/2,H*0.085);
  ctx.font=(W*0.04)+'px Georgia';ctx.fillStyle='#5d4a12';
- ctx.fillText('Kể việc của bạn, mình lắng nghe cùng bạn',W/2,H*0.125);
+ ctx.fillText(dhCardTxt('tag'),W/2,H*0.125);
  var bob=Math.sin(t/600)*(H*0.005);
  ctx.save();ctx.beginPath();ctx.roundRect(W*0.07,H*0.155+bob,W*0.86,H*0.545,W*0.05);ctx.clip();
  drawElderPhoto(ctx,W*0.07,H*0.155+bob,W*0.86,H*0.545);ctx.restore();
@@ -1856,11 +1925,11 @@ function drawShare(ctx,W,H,t){
  else{ctx.fillStyle='#fff';ctx.font='bold '+(W*0.052)+'px system-ui';
   var y=wrap(ctx,line,cx,H*0.765,W*0.86,H*0.05);
   ctx.font=(W*0.042)+'px system-ui';ctx.fillStyle='#f3d98b';
-  wrap(ctx,'Bạn cũng muốn nghe một lời gợi ý nhẹ nhàng? Xem thử miễn phí, không cần đăng ký nhé.',cx,y+H*0.055,W*0.86,H*0.045)}
+  wrap(ctx,dhCardTxt('cta'),cx,y+H*0.055,W*0.86,H*0.045)}
  ctx.font='bold '+(W*0.044)+'px system-ui';ctx.fillStyle='#f3d98b';
- ctx.fillText('Mã mời: '+shareCode(),cx,H*0.955);
+ ctx.fillText(dhCardTxt('invite')+shareCode(),cx,H*0.955);
  ctx.font=(W*0.033)+'px system-ui';ctx.fillStyle='#d8dcf0';
- ctx.fillText('Nhân vật đồng hành AI · bạn xem cho vui thôi nhé',cx,H*0.982)}
+ ctx.fillText(dhCardTxt('ai'),cx,H*0.982)}
 function drawPreview(t){var cv=document.getElementById('sharePreview');if(!cv)return;
  drawShare(cv.getContext('2d'),cv.width,cv.height,t||0)}
 function download(blob,name){var a=document.createElement('a');
@@ -1933,7 +2002,7 @@ document.addEventListener('DOMContentLoaded',function(){inviteArrival();renderSh
 })();
 </script>
 <script>
-/* Tai i18n.js theo nhu cau: khach tieng Viet khong phai tai; chi tai khi da chon tieng khac hoac bam chon ngon ngu */
+/* Tai i18n.js (168KB) theo nhu cau: khach tieng Viet khong phai tai; chi tai khi da chon tieng khac hoac bam chon ngon ngu */
 (function(){
  var LIVE={en:1,th:1,ko:1,ja:1,es:1},WAIT={fil:'fil/',fr:'fr/',pt:'pt/',hi:'hi/','zh-tw':'zh-tw/'};
  var NAMES=[['vi','Tiếng Việt'],['en','English'],['th','ไทย'],['ko','한국어'],['ja','日本語'],['es','Español'],['fil','Filipino (sắp có)'],['fr','Français (bientôt)'],['pt','Português (em breve)'],['hi','हिन्दी (जल्द)'],['zh-tw','繁體中文（即將推出）']];
