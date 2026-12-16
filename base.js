@@ -82,8 +82,9 @@ function computeRaw(profile,when){
  /* Lá số cơ bản: mệnh/thân/cục. Cần giờ sinh; thiếu giờ thì ghi rõ chưa đủ. */
  var chart=null;
  if(hourChi){
-  var menhChi=((2+(lun.month-1)-(hourChi-1))%12+12)%12;
-  var thanChi=(2+(lun.month-1)+(hourChi-1))%12;
+  var effMonth=lun.month+(lun.leap&&lun.day>15?1:0);if(effMonth>12)effMonth-=12;
+  var menhChi=((2+(effMonth-1)-(hourChi-1))%12+12)%12;
+  var thanChi=(2+(effMonth-1)+(hourChi-1))%12;
   /* Can cung Dần theo ngũ hổ độn từ can năm, rồi tiến tới cung mệnh */
   var danCan=[2,4,6,8,0][fp.year.can%5];
   var menhCan=(danCan+((menhChi-2+12)%12))%10;
@@ -214,9 +215,12 @@ var AUX_PLAIN={"Tả Phù":"người giúp bên cạnh","Hữu Bật":"người 
  "Cô Thần":"thích một mình","Quả Tú":"lặng lẽ, ít chia sẻ",
  "Phá Toái":"vụn vặt, hao tâm","Kiếp Sát":"cẩn trọng điều bất ngờ",
  "Tuần Không":"khoảng trống cần lấp bằng thực tế","Triệt Không":"đứt đoạn, đổi hướng"};
+var BRIGHT={"Tử Vi":"BĐMBVM MĐMBVB".replace(/ /g,""),"Thiên Cơ":"ĐĐHMMVĐĐVMMH","Thái Dương":"HĐVVVMMĐHHHH","Vũ Khúc":"VMVĐMHVMVĐMH","Thiên Đồng":"VHMĐHĐHHMHHĐ","Liêm Trinh":"VĐVH MHVĐVHMH".replace(/ /g,""),"Thiên Phủ":"MBMBVĐMĐMBVĐ","Thái Âm":"VĐHHHHHĐVMMM","Tham Lang":"HMĐHVHHMĐHVH","Cự Môn":"VHV MHHVHĐMHĐ".replace(/ /g,""),"Thiên Tướng":"VĐMHVĐVĐMHVĐ","Thiên Lương":"VĐVV MH MĐVHMH".replace(/ /g,""),"Thất Sát":"MĐMHHVMĐMHHV","Phá Quân":"MVHHĐHMVHHĐH"};
+var CHU_MENH=["Tham Lang","Cự Môn","Lộc Tồn","Văn Khúc","Liêm Trinh","Vũ Khúc","Phá Quân","Vũ Khúc","Liêm Trinh","Văn Khúc","Lộc Tồn","Cự Môn"];
+var CHU_THAN=["Hỏa Tinh","Thiên Tướng","Thiên Lương","Thiên Đồng","Văn Xương","Thiên Cơ","Hỏa Tinh","Thiên Tướng","Thiên Lương","Thiên Đồng","Văn Xương","Thiên Cơ"];
 var MAIN_STARS=["Tử Vi","Thiên Cơ","Thái Dương","Vũ Khúc","Thiên Đồng","Liêm Trinh",
  "Thiên Phủ","Thái Âm","Tham Lang","Cự Môn","Thiên Tướng","Thiên Lương","Thất Sát","Phá Quân"];
-function palaceIndexAtChi(menh,chi){return ((menh-chi)%12+12)%12}
+function palaceIndexAtChi(menh,chi){return ((chi-menh)%12+12)%12}
 function tamHopGroup(chi){return chi%4} /* Dần(2) Ngọ(6) Tuất(10)->2; Thân8 Tý0 Thìn4->0; Tỵ5 Dậu9 Sửu1->1; Hợi11 Mão3 Mùi7->3 */
 function buildChart(ds,when){
  if(!ds.chart||!ds.profile.hourChi)return null;
@@ -229,8 +233,9 @@ function buildChart(ds,when){
   .forEach(function(x){put(x[0],zw+x[1],"main")});
  [["Thiên Phủ",0],["Thái Âm",1],["Tham Lang",2],["Cự Môn",3],["Thiên Tướng",4],
   ["Thiên Lương",5],["Thất Sát",6],["Phá Quân",10]].forEach(function(x){put(x[0],tf+x[1],"main")});
- var mo=ds.lunarBirth.month,h=ds.profile.hourChi,day=ds.lunarBirth.day;
+ var mo=ds.lunarBirth.month+(ds.lunarBirth.leap&&ds.lunarBirth.day>15?1:0);if(mo>12)mo-=12;var h=ds.profile.hourChi,day=ds.lunarBirth.day;
  var yearCan=ds.pillars.raw.year.can,yearChi=ds.pillars.raw.year.chi;
+ var forward=ds.chart.forward;
  var taPhu=4+(mo-1),huuBat=10-(mo-1),vanKhuc=4+(h-1),vanXuong=10-(h-1);
  put("Tả Phù",taPhu);put("Hữu Bật",huuBat);
  put("Văn Khúc",vanKhuc);put("Văn Xương",vanXuong);
@@ -241,8 +246,9 @@ function buildChart(ds,when){
  var g=tamHopGroup(yearChi);
  put("Thiên Mã",[2,11,8,5][g]);put("Đào Hoa",[9,6,3,0][g]);
  put("Kiếp Sát",[5,2,11,8][g],"hung");
- var hoaStart=[2,4,1,9][g],linhStart=[10,10,3,10][g];
- put("Hỏa Tinh",hoaStart+(h-1),"hung");put("Linh Tinh",linhStart+(h-1),"hung");
+ var hoaStart=[2,3,1,9][g],linhStart=[10,10,3,10][g];
+ var hoaDir=forward===null?1:(forward?1:-1);
+ put("Hỏa Tinh",hoaStart+hoaDir*(h-1),"hung");put("Linh Tinh",linhStart-hoaDir*(h-1),"hung");
  put("Địa Kiếp",11+(h-1),"hung");put("Địa Không",11-(h-1),"hung");
  var hongLoan=((3-yearChi)%12+12)%12;
  put("Hồng Loan",hongLoan);put("Thiên Hỷ",hongLoan+6);
@@ -250,13 +256,12 @@ function buildChart(ds,when){
  put("Tam Thai",taPhu+(day-1));put("Bát Tọa",huuBat-(day-1));
  var coQua={2:[5,1],3:[5,1],4:[5,1],5:[8,4],6:[8,4],7:[8,4],8:[11,7],9:[11,7],10:[11,7],11:[2,10],0:[2,10],1:[2,10]}[yearChi];
  put("Cô Thần",coQua[0],"hung");put("Quả Tú",coQua[1],"hung");
- put("Phá Toái",[5,9,1][yearChi%3],"hung");
+ put("Phá Toái",{2:9,8:9,5:9,11:9,0:1,6:1,3:1,9:1,4:7,10:7,1:7,7:7}[yearChi],"hung");
  var triet=[[8,9],[6,7],[4,5],[2,3],[0,1]][yearCan%5];
  triet.forEach(function(c){put("Triệt Không",c,"khong")});
  var giapChi=((yearChi-yearCan)%12+12)%12;
  [giapChi-2,giapChi-1].forEach(function(c){put("Tuần Không",c,"khong")});
  /* Vòng Trường Sinh theo cục, thuận/nghịch theo chiều đại vận */
- var forward=ds.chart.forward;
  if(forward!==null){
   var tsStart={"Thuỷ":8,"Mộc":11,"Kim":5,"Thổ":8,"Hoả":2}[ds.chart.cucEl];
   ["Trường Sinh","Mộc Dục","Quan Đới","Lâm Quan","Đế Vượng","Suy","Bệnh","Tử","Mộ","Tuyệt","Thai","Dưỡng"]
@@ -271,8 +276,9 @@ function buildChart(ds,when){
  /* Cung đi nghịch chiều chi từ Mệnh: Phụ Mẫu là chi trước Mệnh */
  var danCan0=[2,4,6,8,0][yearCan%5];
  var palaces=PALACES.map(function(name,i){
-  var chi=((menh-i)%12+12)%12;
+  var chi=((menh+i)%12+12)%12;
   var list=(stars[chi]||[]).map(function(st){return{name:st.name,kind:st.kind,
+   bright:BRIGHT[st.name]?BRIGHT[st.name][chi]:"",
    plain:STAR_PLAIN[st.name]||AUX_PLAIN[st.name]||"",hoa:hoa[st.name]||null}});
   var oppChi=(chi+6)%12;
   return{name:name,plain:PALACE_PLAIN[i],chi:chi,chiName:CHI[chi],can:(danCan0+((chi-2+12)%12))%10,
@@ -312,7 +318,7 @@ function buildChart(ds,when){
   plain:PALACE_PLAIN[palaceIndexAtChi(menh,chi)],
   mainStars:(stars[chi]||[]).filter(function(x){return x.kind==="main"})
    .map(function(x){return x.name})}}
- return{version:2,ziweiChi:zw,ziweiChiName:CHI[zw],palaces:palaces,daiVans:daiVans,
+ return{version:3,ziweiChi:zw,ziweiChiName:CHI[zw],palaces:palaces,daiVans:daiVans,
   hoa:hoa,locTonChiName:CHI[locTon],
   luuNien:Object.assign(luuNode(luuChi,"năm nay"),{lunarYear:nowLun.year,
    hoa:luuHoa,locTonChiName:CHI[luuLoc]}),
@@ -341,7 +347,8 @@ function chartGridHTML(ds){
   "<div>Giờ sinh: giờ "+hourName+" · "+yinYang+"</div>"+
   "<div>Bản mệnh: "+napAmName(ds.pillars.raw.year)+" ("+ds.yearNapAmEl+")</div>"+
   "<div>Cục mệnh: "+CUC_NAME[ds.chart.cucEl]+"</div>"+
-  "<div>Chủ Mệnh: "+esc(mainOf(menh)||"—")+" · Chủ Thân: "+esc(mainOf(thanPl)||"—")+"</div>"+
+  "<div>Chủ Mệnh: "+CHU_MENH[ds.chart.menhChi]+" · Chủ Thân: "+CHU_THAN[ds.pillars.raw.year.chi]+"</div>"+
+  (thanPl?"<div>Thân cư "+thanPl.name+"</div>":"")+
   (laiNhan?"<div>Lai nhân cung: "+laiNhan.name+"</div>":"")+
   "<div>Năm xem: "+fc.luuNien.lunarYear+" · Tuổi âm: "+ds.chart.lunarAge+"</div></div>";
  function cell(chi){
@@ -350,7 +357,7 @@ function chartGridHTML(ds){
   var aux=pl.stars.filter(function(x){return x.kind!=="main"});
   return "<div class=\"lsCell"+(pl.name==="Mệnh"?" lsMenh":"")+"\">"+
    "<div class=\"lsHead\"><span>"+CAN[pl.can]+"."+pl.chiName+"</span><b>"+pl.name.toUpperCase()+(pl.isThan?" <i>THÂN</i>":"")+"</b><span>"+(dvAge[chi]!=null?dvAge[chi]:"")+"</span></div>"+
-   main.map(function(st){return "<div class=\"lsMain\">"+esc(st.name)+(st.hoa?" <em>("+esc(st.hoa)+")</em>":"")+"</div>"}).join("")+
+   main.map(function(st){return "<div class=\"lsMain\">"+esc(st.name)+(st.bright?"("+st.bright+")":"")+(st.hoa?" <em>("+esc(st.hoa)+")</em>":"")+"</div>"}).join("")+
    aux.map(function(st){return "<div class=\"lsAux"+(st.kind==="hung"||st.kind==="khong"?" lsHung":"")+"\">"+esc(st.name)+(st.hoa?" ("+esc(st.hoa)+")":"")+"</div>"}).join("")+
    "</div>"}
  var order=[5,6,7,8,4,-1,-2,9,3,-3,-4,10,2,1,0,11];
@@ -383,7 +390,7 @@ function loadProfile(){
 function loadDataset(){
  try{var d=JSON.parse(localStorage.getItem("dhtl_base_dataset")||"null");
   var today=new Date();var dayKey=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate()+"-"+today.getHours();
-  if(d&&(d.version===2||d.version===3)&&d.tree&&d.fullChart&&d.fullChart.version===2){
+  if(d&&(d.version===2||d.version===3)&&d.tree&&d.fullChart&&d.fullChart.version===3){
    if(d.dhtlDatasetDay===dayKey)return d;
    var p0=d.profile||loadProfile();if(p0){var fresh=compute(p0);if(fresh){fresh.dhtlDatasetDay=dayKey;saveDataset(fresh);return fresh}}
    return d}}catch(e){}
