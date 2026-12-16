@@ -572,23 +572,33 @@ function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){
 var MAX_BYTES=12*1024*1024;
 var pending=null; /* {file,url,quality} */
 var flow=null;    /* {kind:'palm'|'face',step,answers:{},note} */
+var chosenKind=null; /* khách chọn bàn tay/khuôn mặt trước khi chọn ảnh */
 
 var READINGS={
  palm:{
-  lines:{
-   clear:"Đường chính trên tay bạn hiện rõ. Điều này thường gợi một nếp sống khá nhất quán: bạn đã chọn hướng nào thì hay đi tới nơi. Điểm cần giữ là đừng tự ép mình quá chặt khi hoàn cảnh đổi.",
-   faint:"Đường chính trên tay bạn hiện nhẹ. Điều này thường gợi một người linh hoạt, dễ đổi cách làm khi thấy chưa hợp. Điểm cần giữ là chọn một việc nhỏ và làm đều, để lòng mình có một điểm tựa rõ.",
-   mixed:"Đường chính trên tay bạn có đoạn rõ, đoạn nhẹ. Điều này thường gợi một chặng sống đang chuyển: điều cũ chưa hẳn rời đi, điều mới đang thành hình. Bạn cứ đi từng bước nhỏ, không cần quyết hết mọi việc trong một ngày."
+  sinh:{
+   clear:"Đường Sinh mệnh của bạn dài và rõ, vòng ôm rộng quanh ngón cái. Cách xem truyền thống đọc nét này là sức bền tốt và nhịp sống ổn: bạn đã bắt tay vào việc gì thì thường cố làm cho xong. Mình không đọc tuổi thọ từ đường này đâu bạn nhé, đường này nói về sức sống và cách bạn giữ nhịp cho mình thôi.",
+   faint:"Đường Sinh mệnh của bạn ngắn hoặc hiện nhẹ. Cách xem truyền thống đọc nét này là người dễ mệt khi ôm quá nhiều việc một lúc, cần chừa khoảng nghỉ rõ ràng. Bạn cứ chia việc nhỏ ra và ngủ đủ, sức bền sẽ khác hẳn.",
+   broken:"Đường Sinh mệnh của bạn có đoạn đứt hoặc rẽ nhánh. Cách xem truyền thống hay đọc nét này là những chặng đổi nhịp sống: đổi việc, đổi chỗ ở hoặc đổi cách sống. Đổi không hẳn là xấu đâu bạn ạ, quan trọng là mỗi lần đổi bạn cho mình một khoảng lặng để quen dần.",
+   unseen:"Đường Sinh mệnh bạn chưa nhìn rõ thì mình không ép luận đâu. Bạn chụp lại ảnh sáng hơn, xòe tay phẳng ra là đường này hiện rõ hơn nhiều."
   },
-  fingers:{
-   long:"Ngón tay bạn trông dài và thon. Trong cách xem truyền thống, nét này hay gắn với người thích suy nghĩ kỹ, để ý chi tiết và làm việc có chuẩn riêng.",
-   balanced:"Ngón tay và lòng bàn tay bạn trông cân nhau. Nét này hay gắn với cách làm vừa nghĩ vừa làm, không quá vội mà cũng không chần chừ lâu.",
-   short:"Ngón tay bạn trông gọn, lòng bàn tay đầy hơn. Nét này hay gắn với người thực tế, thích bắt tay làm và nhìn kết quả thật trước khi nói nhiều."
+  tri:{
+   straight:"Đường Trí đạo của bạn dài và khá thẳng. Cách xem truyền thống đọc nét này là đầu óc thực tế, nghĩ kỹ trước khi làm và thích mọi việc có thứ tự rõ ràng.",
+   curved:"Đường Trí đạo của bạn hơi cong xuống. Cách xem truyền thống đọc nét này là người giàu cảm xúc và trí tưởng tượng, hợp việc cần sáng tạo hoặc cảm nhận con người.",
+   short:"Đường Trí đạo của bạn ngắn. Cách xem truyền thống đọc nét này là người quyết nhanh, thích bắt tay làm ngay hơn là ngồi tính lâu. Điểm cần giữ là dừng một nhịp trước quyết định lớn.",
+   unseen:"Đường Trí đạo bạn chưa nhìn rõ thì mình bỏ qua, không đoán thay bạn đâu."
   },
-  palm:{
-   full:"Lòng bàn tay bạn trông đầy đặn. Cách xem truyền thống hay đọc nét này như sức bền và khả năng tự lo cho mình, miễn là bạn vẫn nghỉ ngơi đủ.",
-   flat:"Lòng bàn tay bạn trông phẳng và gọn. Nét này hay gắn với người thích mọi việc rõ ràng, gọn gàng, không thích vòng vo.",
-   soft:"Lòng bàn tay bạn trông mềm. Nét này hay gắn với người dễ cảm, dễ thương người khác. Bạn nhớ giữ ranh giới nhẹ nhàng cho mình nhé."
+  tam:{
+   long:"Đường Tâm đạo của bạn dài và rõ. Cách xem truyền thống đọc nét này là người coi trọng tình cảm và gia đình, đã thương ai thì thương bền và nghĩ cho người kia nhiều.",
+   short:"Đường Tâm đạo của bạn ngắn. Cách xem truyền thống đọc nét này là người giữ tình cảm kín đáo, ít nói lời ngọt nhưng hay thể hiện bằng việc làm cụ thể.",
+   curved:"Đường Tâm đạo của bạn cong hướng lên. Cách xem truyền thống đọc nét này là người ấm áp, dễ mở lòng và hay mang lại cảm giác dễ chịu cho người bên cạnh.",
+   unseen:"Đường Tâm đạo bạn chưa nhìn rõ thì mình không ép luận, để dành khi ảnh rõ hơn bạn nhé."
+  },
+  van:{
+   clear:"Đường Vận mệnh của bạn rõ và liền một mạch hướng lên ngón giữa. Cách xem truyền thống đọc nét này là hướng đi nghề nghiệp khá rõ: bạn biết mình muốn gì và bền bỉ đi theo hướng đó.",
+   broken:"Đường Vận mệnh của bạn mờ hoặc đứt đoạn. Cách xem truyền thống đọc nét này là đường công việc có vài lần đổi hướng. Mỗi lần đổi thường là một lần bạn hiểu mình rõ hơn, không phải đi lùi đâu bạn ạ.",
+   none:"Tay bạn không hiện rõ đường Vận mệnh. Cách xem truyền thống đọc nét này là người tự tạo đường đi cho mình, ít đi theo khuôn sẵn, hợp làm việc tự chủ.",
+   unseen:"Đường Vận mệnh vốn là đường mờ nhất trên tay, bạn chưa nhìn rõ cũng không sao đâu."
   },
   focus:{
    work:"Với công việc, bạn hợp nhất khi tự đặt một nhịp rõ: một mục tiêu chính, một việc nhỏ mỗi ngày, và một lúc nhìn lại cuối tuần.",
@@ -622,12 +632,14 @@ var READINGS={
 
 var QUESTIONS={
  palm:[
-  {key:"lines",q:"Bạn nhìn lòng bàn tay mình nhé. Đường chính trên tay bạn hiện ra sao?",
-   options:[["Đường hiện rõ","clear"],["Đường hiện nhẹ","faint"],["Có đoạn rõ, đoạn nhẹ","mixed"]]},
-  {key:"fingers",q:"Ngón tay của bạn trông thế nào so với lòng bàn tay?",
-   options:[["Ngón dài và thon","long"],["Ngón và lòng bàn tay cân nhau","balanced"],["Ngón gọn, lòng bàn tay đầy hơn","short"]]},
-  {key:"palm",q:"Lòng bàn tay của bạn trông ra sao?",
-   options:[["Đầy đặn","full"],["Phẳng và gọn","flat"],["Mềm","soft"]]},
+  {key:"sinh",q:"Mình cùng bạn nhìn từng đường chính trên tay nhé. Đầu tiên là đường Sinh mệnh: đường cong ôm quanh gò ngón cái, bắt đầu giữa ngón cái và ngón trỏ rồi vòng xuống cổ tay. Đường này trên tay bạn ra sao?",
+   options:[["Dài, rõ, vòng ôm rộng","clear"],["Ngắn hoặc hiện nhẹ","faint"],["Có đoạn đứt hoặc rẽ nhánh","broken"],["Mình không nhìn rõ đường này","unseen"]]},
+  {key:"tri",q:"Tiếp theo là đường Trí đạo: đường ngang ở giữa lòng bàn tay, nằm dưới đường ngang trên cùng. Đường này của bạn thế nào?",
+   options:[["Dài và khá thẳng","straight"],["Hơi cong xuống","curved"],["Ngắn","short"],["Mình không nhìn rõ đường này","unseen"]]},
+  {key:"tam",q:"Giờ là đường Tâm đạo: đường ngang trên cùng, ngay dưới các ngón tay. Đường này trên tay bạn ra sao?",
+   options:[["Dài và rõ","long"],["Ngắn","short"],["Cong hướng lên","curved"],["Mình không nhìn rõ đường này","unseen"]]},
+  {key:"van",q:"Cuối cùng là đường Vận mệnh: đường dọc ở giữa lòng bàn tay, hướng lên ngón giữa. Bạn có thấy đường này không?",
+   options:[["Rõ và liền một mạch","clear"],["Mờ hoặc đứt đoạn","broken"],["Không thấy rõ đường này","none"],["Mình không nhìn rõ","unseen"]]},
   {key:"focus",q:"Bạn muốn mình gợi ý thêm về điều nào?",
    options:[["Công việc của mình","work"],["Chuyện tình cảm của mình","love"],["Giữ lòng mình bình yên","calm"]]}
  ],
@@ -697,20 +709,18 @@ function measureQuality(img){
  }catch(e){return null}
 }
 function qualityNote(q){
- if(!q)return "Ảnh của bạn mình đã nhận được rồi nhé.";
+ if(!q)return "";
  if(q.mean<45)return "Ảnh của bạn hơi tối một chút. Bạn vẫn xem tiếp được, nhưng ảnh sáng hơn sẽ giúp bạn tự nhìn rõ hơn.";
  if(q.mean>225)return "Ảnh của bạn hơi sáng quá. Bạn vẫn xem tiếp được, nhưng ảnh dịu sáng hơn sẽ dễ nhìn hơn.";
  if(q.sd<18||q.edge<2.2)return "Ảnh của bạn hơi mờ hoặc ít tương phản. Bạn vẫn xem tiếp được, nhưng ảnh rõ nét hơn sẽ giúp bạn chọn đúng điều mình thấy.";
- return "Ảnh của bạn đủ sáng và rõ để mình cùng bạn nhìn tiếp rồi nhé.";
+ return "";
 }
 
 function finishReading(){
  var kind=flow.kind,a=flow.answers,note=flow.note;
  var r=READINGS[kind];
  var title=kind==="palm"?"Mình gợi ý từ ảnh bàn tay của bạn nhé":"Mình gợi ý từ ảnh khuôn mặt của bạn nhé";
- var keys=kind==="palm"?["lines","fingers","palm"]:["forehead","eyes","mouth"];
  var html="<p><b>"+title+"</b></p>";
- keys.forEach(function(k){if(r[k]&&r[k][a[k]])html+="<p>"+esc(r[k][a[k]])+"</p>"});
  if(r.focus[a.focus])html+="<p>"+esc(r.focus[a.focus])+"</p>";
  if(note)html+="<p>Về điều bạn nhắn kèm, bạn cứ giữ lời gợi ý này như một góc nhìn thêm để tự cân nhắc nhé. Quyết định cuối vẫn là của bạn.</p>";
  html+="<p class=\"note\">Đây là lời gợi ý tham khảo theo cách xem truyền thống và điều bạn tự nhìn thấy trong ảnh. "+
@@ -719,7 +729,7 @@ function finishReading(){
  flow=null;
  addMsg(html);
  addChips([["Mình muốn gửi ảnh khác","again"],["Mình muốn hỏi một điều khác","other"]],function(v){
-  if(v==="again"){var f=$("chatPhotoFile");if(f)f.click()}
+  if(v==="again"){chooseKindThenPick()}
   else{
    addMsg("<p>Được rồi bạn ạ. Bạn hãy kể ra những điều trong lòng nhé, mình nghe đây.</p>");
    var input=$("chatInput");if(input)input.focus();
@@ -734,13 +744,16 @@ function askStep(){
  addChips(item.options,function(v){
   flow.answers[item.key]=v;
   flow.step++;
+  var r=READINGS[flow.kind][item.key];
+  if(item.key!=="focus"&&r&&r[v])addMsg("<p>"+esc(r[v])+"</p>");
   askStep();
  });
 }
 function startFlow(kind,note){
  flow={kind:kind,step:0,answers:{},note:note||""};
- addMsg("<p>Được rồi bạn ạ. Mình chưa tự nhìn ảnh như một chuyên gia đâu, "+
-  "nên mình hỏi bạn vài điều bạn tự nhìn thấy nhé. Từ đó mình gợi ý cho bạn một góc nhìn tham khảo.</p>");
+ addMsg(kind==="palm"
+  ?"<p>Được rồi bạn ạ. Bạn nhìn ảnh bàn tay của mình, mình hỏi từng đường chính một, bạn chạm chọn điều giống nhất là mình luận ngay đường đó cho bạn nhé.</p>"
+  :"<p>Được rồi bạn ạ. Bạn nhìn ảnh khuôn mặt của mình, mình hỏi từng nét chính một, bạn chạm chọn điều giống nhất là mình gợi ý ngay cho bạn nhé.</p>");
  askStep();
 }
 
@@ -792,10 +805,19 @@ function sendPending(){
  var msg=addMsg('<img class="chatPhotoImg" alt="Ảnh bạn đã gửi trong cuộc trò chuyện">'+
   (note?"<p>"+esc(note)+"</p>":"<p>Mình gửi ảnh này nhé.</p>"),true);
  if(msg)msg.querySelector("img").src=url;
- addMsg("<p>"+esc(qualityNote(quality))+"</p>"+
-  "<p>Ảnh này là bàn tay hay khuôn mặt của bạn vậy?</p>");
- addChips([["Ảnh bàn tay của mình","palm"],["Ảnh khuôn mặt của mình","face"]],function(kind){
-  startFlow(kind,note);
+ var kind=chosenKind;
+ if(!kind){
+  var t=note.toLowerCase();
+  if(/tay|chi tay|chỉ tay/.test(t))kind="palm";
+  else if(/mat|mặt|khuon|khuôn|nhan tuong|nhân tướng/.test(t))kind="face";
+ }
+ chosenKind=null;
+ var qn=qualityNote(quality);
+ if(qn)addMsg("<p>"+esc(qn)+"</p>");
+ if(kind){startFlow(kind,note);return}
+ addMsg("<p>Bạn muốn mình xem ảnh này theo cách nào vậy?</p>");
+ addChips([["Xem chỉ tay","palm"],["Xem nhân tướng khuôn mặt","face"]],function(k){
+  startFlow(k,note);
  });
 }
 function onFile(file){
@@ -818,6 +840,16 @@ function onFile(file){
  img.src=url;
 }
 
+function chooseKindThenPick(){
+ addMsg("<p>Bạn muốn gửi ảnh bàn tay để xem chỉ tay, hay ảnh khuôn mặt để xem nhân tướng vậy?</p>");
+ addChips([["Ảnh bàn tay, xem chỉ tay","palm"],["Ảnh khuôn mặt, xem nhân tướng","face"]],function(kind){
+  chosenKind=kind;
+  addMsg(kind==="palm"
+   ?"<p>Bạn chọn ảnh lòng bàn tay xòe phẳng, đủ sáng nhé. Ảnh chỉ ở trên máy của bạn thôi.</p>"
+   :"<p>Bạn chọn ảnh khuôn mặt nhìn thẳng, đủ sáng nhé. Ảnh chỉ ở trên máy của bạn thôi.</p>");
+  var f=$("chatPhotoFile");if(f)f.click();
+ });
+}
 function init(){
  var form=$("chatForm"),input=$("chatInput");
  if(!form||!input||$("chatPhotoBtn"))return false;
@@ -833,7 +865,7 @@ function init(){
  file.type="file";file.id="chatPhotoFile";file.accept="image/*";
  file.hidden=true;
  file.setAttribute("aria-label","Chọn ảnh bàn tay hoặc khuôn mặt");
- btn.addEventListener("click",function(){file.click()});
+ btn.addEventListener("click",function(){chooseKindThenPick()});
  file.addEventListener("change",function(){
   onFile(file.files&&file.files[0]);
   file.value="";
