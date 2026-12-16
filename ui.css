@@ -130,3 +130,27 @@ footer.site nav.foot a:active{background:rgba(243,217,139,.16)}
  .dh-reveal{opacity:1;transform:none}
 }
 @media print{.dh-bottomnav,.dh-top{display:none!important}body{padding-bottom:0;background:#fff}}
+
+/* Rà toàn site theo unslop + unslop-anything + taste-skill (16/12/2026):
+   khung phẳng yên navy-kem, vàng là màu nhấn duy nhất, cảnh ông lão là
+   khoảnh khắc giàu duy nhất. Sửa ở lớp chung để áp mọi trang. */
+header.site .brand img{box-shadow:none}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.25}
+h2{font-size:clamp(22px,4vw,30px)}
+h3{font-size:19px;line-height:1.35}
+/* Thẻ lồng trong thẻ: bỏ bóng và nền, chỉ còn viền nhẹ */
+section .card,section .libcard,section .jitem,section .shareCard,section .modeCard{
+ box-shadow:none;background:#fffdf7}
+@media(hover:hover){section .card:hover,section .libcard:hover,section .modeCard:hover{
+ transform:none;box-shadow:none}}
+/* Vùng chạm tối thiểu 48px mọi nút và liên kết điều hướng */
+button,.btn,a.btn{min-height:48px}
+header.site nav.menu a,footer.site nav.foot a{min-height:48px;display:inline-flex;align-items:center}
+details summary{min-height:48px}
+/* Ô nhập chữ đủ lớn, điện thoại không tự phóng to khi chạm */
+input,textarea,select{font-size:16px}
+/* Bài viết: dòng chữ vừa mắt, bảng cuộn ngang thay vì tràn trang */
+article p,section p{max-width:72ch}
+table{display:block;overflow-x:auto;max-width:100%}
+.dh-bottomnav a{font-size:13px}
