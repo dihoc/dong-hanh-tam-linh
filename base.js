@@ -29,11 +29,11 @@ var EL_TRAIT={
 "Kim":"rõ ràng, nguyên tắc và quyết đoán, hợp việc cần kỷ luật và chất lượng",
 "Thuỷ":"mềm, sâu và linh hoạt, hợp lắng nghe, nghiên cứu và thích nghi"};
 var EL_SUPPORT={
-"Mộc":"nước, sự nghỉ ngơi và người nâng đỡ nhẹ nhàng",
-"Hoả":"củi khô là kỷ luật nhỏ mỗi ngày và người cùng chí hướng",
-"Thổ":"ánh sáng, vận động đều và niềm vui nhỏ",
-"Kim":"nền tảng chắc, giấy tờ rõ ràng và người đáng tin",
-"Thuỷ":"khuôn khổ vừa đủ, lịch trình rõ và sự gọn gàng"};
+"Mộc":"nghỉ ngơi đủ, gần thiên nhiên và có người nâng đỡ nhẹ nhàng",
+"Hoả":"kỷ luật nhỏ mỗi ngày và những người cùng chí hướng",
+"Thổ":"ánh sáng, vận động đều đặn và những niềm vui nhỏ",
+"Kim":"nền tảng chắc chắn, giấy tờ rõ ràng và người đáng tin",
+"Thuỷ":"lịch trình rõ ràng, khuôn khổ vừa đủ và sự gọn gàng"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pack(){try{var l=localStorage.getItem("dhtl_lang")||"vi";return (window.DHTL_BASE_T||{})[l]||null}catch(e){return null}}
 function tr(x){var p=pack();return p&&p.map&&p.map[x]?p.map[x]:x}
@@ -57,7 +57,7 @@ function relation(el,me){
  if(SINH[el]===me)return{key:"support",text:"nâng đỡ bạn, hợp nhờ người giúp và nhận thêm nguồn lực"};
  if(SINH[me]===el)return{key:"output",text:"cho đi và sáng tạo nhiều, hợp chia sẻ giá trị, nhớ giữ sức cho mình"};
  if(KHAC[me]===el)return{key:"control",text:"chủ động, bạn nắm được việc, hợp chốt điều cụ thể từng bước"};
- return{key:"pressure",text:"áp lực và khuôn khổ vừa phải, hợp đi chậm, rõ giấy tờ, tránh đối đầu"}};
+ return{key:"pressure",text:"áp lực và khuôn khổ vừa phải, hợp đi chậm, làm rõ giấy tờ và tránh đối đầu"}};
 function lifeStage(age){
  if(age<13)return"giai đoạn gieo nền: học, gia đình và thói quen tốt là quý nhất";
  if(age<23)return"giai đoạn mở đường: học nghề, thử sức và chọn người đồng hành";
@@ -351,12 +351,12 @@ function contextText(text){
  var sc=scopeOf(text),c=ds.current,dm=ds.dayMaster;
  var levels=routeLevels(sc.key),parts=[];
  levels.forEach(function(lv){var n=ds.tree&&ds.tree[lv];if(!n)return;
-  if(lv==="life")parts.push(tpl("ctxLife","bạn là người {trait}",{trait:tr(dm.trait)}));
+  if(lv==="life")parts.push(tpl("ctxLife","Bạn là người {trait}",{trait:tr(dm.trait)}));
   else if(n.relation)parts.push(tpl("ctxRel","{label} có nhịp {rel}",{label:trLabel(n.label),rel:tr(n.relation.text)}));
   else if(n.note)parts.push(tpl("ctxNote","{label}: {note}",{label:trLabel(n.label),note:tr(n.note)}))});
  var chartLine=chartReading(ds,text);
- return tpl("ctxHead","Nhìn trên nền tảng của bạn: {parts}. ",{parts:parts.join("; ")})+(chartLine?chartLine+" ":"")+
-  tpl("ctxTail","Điều bạn hỏi thuộc {scope}, nên mình đi từ bức tranh lớn xuống đúng tầng ấy rồi mới xem việc cụ thể, để lời gợi ý không rời khỏi mạch đời của bạn.",{scope:tr(sc.label)})}
+ return tpl("ctxHead","Mình nhìn trên nền tảng của bạn trước nhé. {parts}. ",{parts:parts.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join(". ")})+(chartLine?chartLine+" ":"")+
+  tpl("ctxTail","Mình hiểu bạn đang hỏi về {scope}. Mình sẽ đi từ bức tranh lớn xuống việc cụ thể của bạn. Như vậy, lời gợi ý sẽ sát với mạch đời của bạn hơn.",{scope:tr(sc.label)})}
 var TOPIC_PALACE=[
  {id:"work",label:"công việc",palace:"Quan Lộc",kw:/công việc|nghỉ việc|đổi việc|sếp|hợp đồng|khởi nghiệp|mở quán|sự nghiệp|thăng chức/},
  {id:"money",label:"tiền bạc",palace:"Tài Bạch",kw:/tiền|tài lộc|đầu tư|cho vay|mua nhà|kinh doanh|làm ăn|thu nhập|lương/},
@@ -371,8 +371,8 @@ function palaceOf(ds,name){if(!ds||!ds.fullChart)return null;
 function palacePlainText(pl){
  if(!pl)return"";
  if(pl.mainStars.length)return pl.mainStars.map(function(st){
-  return st.name+(st.plain?" ("+tr(st.plain)+")":"")+(st.hoa?", "+tr(st.hoa):"")}).join(", ");
- return tpl("noMain","không có chính tinh, mượn nhịp {opp}{stars} đối diện",{opp:tr(pl.oppositePalace),
+  return st.name+((st.plain||st.hoa)?" ("+[st.plain?tr(st.plain):"",st.hoa?tr(st.hoa):""].filter(Boolean).join("; ")+")":"")}).join(", ");
+ return tpl("noMain","một khoảng trống, nên mình xem thêm {opp}{stars} ở phía đối diện",{opp:tr(PALACE_PLAIN[PALACES.indexOf(pl.oppositePalace)]||pl.oppositePalace),
   stars:pl.oppositeMain.length?" ("+pl.oppositeMain.join(", ")+")":""})}
 function topicOf(text){var t=String(text||"").toLowerCase();
  for(var i=0;i<TOPIC_PALACE.length;i++)if(TOPIC_PALACE[i].kw.test(t))return TOPIC_PALACE[i];
@@ -381,55 +381,55 @@ function chartReading(ds,text){
  if(!ds||!ds.fullChart)return "";
  var fc=ds.fullChart,topic=topicOf(text);
  var menh=palaceOf(ds,"Mệnh");
- var parts=[tpl("chartHead","Nền lá số của bạn: {stars} ở lĩnh vực con người của bạn",{stars:palacePlainText(menh)})];
+ var parts=[tpl("chartHead","Trên lá số của bạn, lĩnh vực con người của bạn có {stars}",{stars:palacePlainText(menh)})];
  if(topic){var pl=palaceOf(ds,topic.palace);
-  parts.push(tpl("chartTopic","về {topic}, lĩnh vực {plain} có {stars}",{topic:tr(topic.label),plain:tr(pl.plain),stars:palacePlainText(pl)}))}
+  parts.push(tpl("chartTopic","Về {topic}, lĩnh vực {plain} của bạn có {stars}",{topic:tr(topic.label),plain:tr(pl.plain),stars:palacePlainText(pl)}))}
  if(ds.chart&&ds.chart.daiVan){var dv=fc.daiVans[ds.chart.daiVan.index];
-  if(dv)parts.push(tpl("chartStage","giai đoạn tuổi {a}–{b} gắn với {plain}{stars}",{a:dv.fromAge,b:dv.toAge,plain:tr(dv.plain),
+  if(dv)parts.push(tpl("chartStage","Giai đoạn tuổi {a}–{b} của bạn gắn với {plain}{stars}",{a:dv.fromAge,b:dv.toAge,plain:tr(dv.plain),
    stars:dv.mainStars.length?" ("+dv.mainStars.join(", ")+")":""}))}
- parts.push(tpl("chartTouch","năm nay nhịp năm chạm {y}, tháng này chạm {m}, hôm nay chạm {d}",{y:tr(fc.luuNien.plain),m:tr(fc.luuNguyet.plain),d:tr(fc.luuNhat.plain)}));
- return parts.join("; ")+". "+tpl("chartNote","Đây là gợi ý để bạn soi chiếu, không phải phán chắc.")}
+ parts.push(tpl("chartTouch","Năm nay nổi bật là {y}. Tháng này nổi bật là {m}. Hôm nay nổi bật là {d}",{y:tr(fc.luuNien.plain),m:tr(fc.luuNguyet.plain),d:tr(fc.luuNhat.plain)}));
+ return parts.join(". ")+". "+tpl("chartNote","Bạn cứ xem đây là một góc nhìn để tham khảo nhé. Đây không phải lời phán chắc đâu.")}
 function coupleReading(dsA,dsB){
  if(!dsA||!dsB)return "";
  var relAB=relation(dsB.dayMaster.element,dsA.dayMaster.element);
  var relBA=relation(dsA.dayMaster.element,dsB.dayMaster.element);
  var phuA=palaceOf(dsA,"Phu Thê"),phuB=palaceOf(dsB,"Phu Thê");
  var menhA=palaceOf(dsA,"Mệnh"),menhB=palaceOf(dsB,"Mệnh");
- return tpl("couple","Hai nhịp lõi: người thứ nhất {a}; người thứ hai {b}. Với người thứ nhất, người kia mang nhịp {ab}; ngược lại là nhịp {ba}.{love}{core} Hợp nhau bền nhất vẫn là lắng nghe, nhường nhau một nhịp và nói rõ điều mình cần; đây là gợi ý tham khảo, không phán chắc duyên số.",
+ return tpl("couple","Mình xem hai bạn cùng nhau nhé. Người thứ nhất là người {a}. Người thứ hai là người {b}. Với người thứ nhất, người kia mang nhịp {ab}. Ngược lại, với người thứ hai, người kia mang nhịp {ba}.{love}{core} Muốn hợp nhau bền lâu, hai bạn cứ lắng nghe nhau nhé. Nhường nhau một nhịp. Nói rõ điều mình cần. Đây chỉ là gợi ý để hai bạn tham khảo thôi, không phải lời phán chắc về duyên số đâu. Hai bạn muốn hỏi tiếp điều gì không?",
   {a:tr(dsA.dayMaster.trait),b:tr(dsB.dayMaster.trait),ab:tr(relAB.text),ba:tr(relBA.text),
-   love:phuA&&phuB?tpl("coupleLove"," Lĩnh vực hôn nhân/đối tác của hai bạn lần lượt có {a} và {b}.",{a:palacePlainText(phuA),b:palacePlainText(phuB)}):"",
-   core:menhA&&menhB?tpl("coupleCore"," Con người lõi trên lá số: {a} — {b}.",{a:palacePlainText(menhA),b:palacePlainText(menhB)}):""})}
+   love:phuA&&phuB?tpl("coupleLove"," Lĩnh vực hôn nhân và đối tác của người thứ nhất có {a}. Của người thứ hai có {b}.",{a:palacePlainText(phuA),b:palacePlainText(phuB)}):"",
+   core:menhA&&menhB?tpl("coupleCore"," Trên lá số, con người của người thứ nhất có {a}. Của người thứ hai có {b}.",{a:palacePlainText(menhA),b:palacePlainText(menhB)}):""})}
 function morningChartLine(ds){
  if(!ds||!ds.fullChart)return "";
  var fc=ds.fullChart;
- return tpl("morning","Hôm nay nhịp ngày chạm {d}, giờ này chạm {h}; tháng này nền là {m}. Bạn cứ đi thong thả, làm một việc nhỏ cho trọn nhé.",{d:tr(fc.luuNhat.plain),h:tr(fc.luuThoi.plain),m:tr(fc.luuNguyet.plain)})}
+ return tpl("morning","Trên lá số của bạn, hôm nay nổi bật là {d}. Giờ này nghiêng về {h}. Cả tháng này, nền chung là {m}. Bạn cứ thong thả đi từng bước nhỏ nhé.",{d:tr(fc.luuNhat.plain),h:tr(fc.luuThoi.plain),m:tr(fc.luuNguyet.plain)})}
 function render(){
  var box=document.getElementById("baseOut");if(!box)return;
  var ds=loadDataset();
  var form=document.getElementById("baseForm");
- if(!ds){box.innerHTML=tpl("empty","<p>Bạn điền một lần ở trên. Mình dựng nền riêng và lưu trên máy này. Sau đó, mỗi câu bạn hỏi đều được đối chiếu với nền ấy trước.</p>");return}
+ if(!ds){box.innerHTML=tpl("empty","<p>Bạn điền giúp mình một lần ở trên nhé. Mình sẽ dựng nền riêng cho bạn và lưu ngay trên máy này. Từ đó, mỗi câu bạn hỏi, mình đều đối chiếu với nền của bạn trước.</p>");return}
  if(form)form.hidden=true;
  var c=ds.current,dm=ds.dayMaster;
  var stage=ds.chart&&ds.chart.daiVan
-  ?"<p>"+tpl("stage","<b>Giai đoạn hiện tại:</b> khoảng tuổi {a}–{b}, nhịp {rel}. Giai đoạn kế tiếp bắt đầu khoảng tuổi {next}.",{a:ds.chart.daiVan.fromAge,b:ds.chart.daiVan.toAge,rel:esc(tr(ds.chart.daiVan.relation.text)),next:ds.chart.daiVan.nextFromAge})+"</p>"
-  :"<p>"+tpl("stagePlain","<b>Giai đoạn hiện tại:</b> {stage}.{add}",{stage:esc(tr(c.lifeStage)),add:ds.profile.hourChi?"":tpl("stageAdd"," Bạn bổ sung khoảng giờ sinh và giới tính nếu muốn mình tính rõ nhịp từng mười năm nhé.")})+"</p>";
+  ?"<p>"+tpl("stage","<b>Giai đoạn hiện tại của bạn:</b> khoảng tuổi {a}–{b}. Nhịp của giai đoạn này là {rel}. Giai đoạn kế tiếp bắt đầu vào khoảng tuổi {next}.",{a:ds.chart.daiVan.fromAge,b:ds.chart.daiVan.toAge,rel:esc(tr(ds.chart.daiVan.relation.text)),next:ds.chart.daiVan.nextFromAge})+"</p>"
+  :"<p>"+tpl("stagePlain","<b>Giai đoạn hiện tại của bạn:</b> {stage}.{add}",{stage:esc(tr(c.lifeStage)),add:ds.profile.hourChi?"":tpl("stageAdd"," Bạn bổ sung thêm khoảng giờ sinh và giới tính nhé, nếu bạn muốn mình tính rõ nhịp từng mười năm cho bạn.")})+"</p>";
  box.innerHTML=
-  "<p>"+tpl("greet","Chào con thân mến, nền tảng của con đã sẵn sàng và chỉ ở trên máy của con.")+"</p>"+
-  "<p>"+tpl("core","<b>Con người lõi của bạn:</b> {trait}. Điều nuôi bạn tốt nhất là {support}.",{trait:esc(tr(dm.trait)),support:esc(tr(dm.support))})+"</p>"+
+  "<p>"+tpl("greet","Chào con thân mến, nền tảng của bạn đã sẵn sàng rồi. Nền này chỉ nằm trên máy của bạn thôi.")+"</p>"+
+  "<p>"+tpl("core","<b>Con người của bạn:</b> bạn {trait}. Điều giúp bạn vững vàng nhất là {support}.",{trait:esc(tr(dm.trait)),support:esc(tr(dm.support))})+"</p>"+
   stage+
   "<p>"+tpl("yearMonth","<b>Năm nay:</b> nhịp {y}. <b>Tháng này:</b> nhịp {m}.",{y:esc(tr(c.yearRelation.text)),m:esc(tr(c.monthRelation.text))})+"</p>"+
   (ds.tree?"<p>"+tpl("todayHour","<b>Hôm nay:</b> nhịp {d}. <b>Giờ này:</b> nhịp {h}.",{d:esc(tr(ds.tree.day.relation.text)),h:esc(tr(ds.tree.hour.relation.text))})+"</p>":"")+
-  "<p>"+tpl("fromNow","Từ nay, bạn hỏi việc trong tháng tới, công việc, tình cảm hay một quyết định cụ thể, mình đều đối chiếu nền tảng này trước rồi mới xem việc nhỏ, để mọi lời gợi ý nối thành một mạch.")+"</p>"+
-  (ds.fullChart?"<p>"+tpl("explore","<b>Xem thêm từ lá số của bạn:</b> bấm một lĩnh vực, mình đọc ngay từ lá số của bạn.")+"</p><div class=\"tabs\">"+
+  "<p>"+tpl("fromNow","Từ nay, bạn cứ hỏi mình bất cứ việc gì nhé. Việc trong tháng tới, công việc, tình cảm hay một quyết định cụ thể đều được. Mình sẽ đối chiếu với nền tảng này trước, rồi mới xem việc nhỏ cùng bạn. Như vậy, mọi lời gợi ý đều nối với nhau thành một mạch rõ ràng. Bạn muốn bắt đầu bằng điều gì?")+"</p>"+
+  (ds.fullChart?"<p>"+tpl("explore","<b>Bạn muốn xem thêm lĩnh vực nào?</b> Bạn bấm một nút dưới đây nhé. Mình đọc ngay từ lá số của bạn cho bạn nghe.")+"</p><div class=\"tabs\">"+
    [["work","Công việc"],["money","Tiền bạc"],["love","Tình cảm"],["family","Gia đình"],["health","Sức khoẻ tinh thần"],["home","Nhà cửa"],["travel","Đi xa"],["friends","Bạn bè · đối tác"],["year","Năm nay"],["month","Tháng này"],["today","Hôm nay · giờ này"]].map(function(x){return "<button type=\"button\" onclick=\"chartTopic(\'"+x[0]+"\')\">"+esc(tr(x[1]))+"</button>"}).join("")+"</div><div id=\"chartTopicOut\" aria-live=\"polite\"></div>":"")+
-  "<p class=\"note\">"+tpl("note","Đây là nền cơ bản để bạn dùng lâu dài, không phải lời phán chắc về số phận. Bản sâu hơn đang được kiểm chứng trước khi mở.")+"</p>"+
+  "<p class=\"note\">"+tpl("note","Đây là nền cơ bản để bạn dùng lâu dài. Đây không phải lời phán chắc về số phận đâu nhé. Bản sâu hơn đang được mình kiểm chứng kỹ, xong mới mở cho bạn.")+"</p>"+
   (ds.fullChart?"<details><summary>"+tpl("mapSummary","Xem bản đồ 12 lĩnh vực của bạn")+"</summary>"+
    ds.fullChart.palaces.map(function(pl){return "<p><b>"+esc(tr(pl.plain))+"</b>"+(pl.isThan?tpl("than"," (nơi bạn gửi gắm nhiều nhất)"):"")+": "+
     (pl.stars.length?pl.stars.map(function(st){return (st.kind==="main"?"<b>"+esc(st.name)+"</b>":esc(st.name))+(st.plain?" — "+esc(tr(st.plain)):"")+(st.hoa?" ("+esc(tr(st.hoa))+")":"")}).join("; ")
-     :tpl("emptyPalace","trống chính tinh, mình mượn nhịp lĩnh vực đối diện để gợi ý"))+"</p>"}).join("")+
+     :tpl("emptyPalace","lĩnh vực này trống sao chính, nên mình xem thêm lĩnh vực đối diện để gợi ý cho bạn"))+"</p>"}).join("")+
    (ds.fullChart.daiVans.length?"<p>"+tpl("decadeHead","<b>Nhịp từng mười năm:</b> ")+ds.fullChart.daiVans.map(function(dv){
-     return tpl("decadeItem","{a}–{b} tuổi gắn với {p}",{a:dv.fromAge,b:dv.toAge,p:esc(tr(dv.palace))})}).join("; ")+".</p>":"")+
-   "<p>"+tpl("touches","<b>Năm nay</b> nhịp năm chạm {y}; <b>tháng này</b> chạm {m}; <b>hôm nay</b> chạm {d}; <b>giờ này</b> chạm {h}.",{y:esc(tr(ds.fullChart.luuNien.plain)),m:esc(tr(ds.fullChart.luuNguyet.plain)),d:esc(tr(ds.fullChart.luuNhat.plain)),h:esc(tr(ds.fullChart.luuThoi.plain))})+"</p></details>":"")+
+     return tpl("decadeItem","{a}–{b} tuổi gắn với {p}",{a:dv.fromAge,b:dv.toAge,p:esc(tr(dv.plain))})}).join("; ")+".</p>":"")+
+   "<p>"+tpl("touches","<b>Năm nay</b> nổi bật là {y}. <b>Tháng này</b> nổi bật là {m}. <b>Hôm nay</b> nổi bật là {d}. <b>Giờ này</b> nổi bật là {h}.",{y:esc(tr(ds.fullChart.luuNien.plain)),m:esc(tr(ds.fullChart.luuNguyet.plain)),d:esc(tr(ds.fullChart.luuNhat.plain)),h:esc(tr(ds.fullChart.luuThoi.plain))})+"</p></details>":"")+
   "<div class=\"elRow\" style=\"max-width:none\"><button class=\"ghost\" type=\"button\" style=\"width:auto\" onclick=\"editBaseProfile()\">"+tpl("edit","Sửa nền tảng")+"</button>"+
   "<button class=\"ghost\" type=\"button\" style=\"width:auto\" onclick=\"deleteBaseProfile()\">"+tpl("del","Xoá nền tảng trên máy này")+"</button></div>"+
   "<p><a href=\"#hoi\">"+tpl("askSpecific","Hỏi một việc cụ thể")+"</a> · <a href=\"#cach-xem\">"+tpl("chooseWay","Chọn cách xem bạn thích")+"</a></p>";
@@ -452,8 +452,8 @@ window.saveBaseProfile=function(){
   hourChi:+document.getElementById("baseHour").value||null,
   birthPlace:document.getElementById("basePlace").value.trim(),
   gender:document.getElementById("baseGender").value||null};
- var dobP=parseDob(p.dob);if(!dobP){alert(tpl("alertDob","Bạn ghi giúp mình ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990."));return}p.dob=fmtDob(dobP);
- var ds=compute(p);if(!ds){alert(tpl("alertFail","Mình chưa dựng được nền tảng từ ngày sinh này, bạn kiểm tra lại giúp mình nhé."));return}
+ var dobP=parseDob(p.dob);if(!dobP){alert(tpl("alertDob","Bạn ghi giúp mình ngày sinh nhé. Ví dụ: 01/01/1990, hoặc bạn gõ liền 01011990 cũng được."));return}p.dob=fmtDob(dobP);
+ var ds=compute(p);if(!ds){alert(tpl("alertFail","Mình chưa dựng được nền tảng từ ngày sinh này. Bạn kiểm tra lại giúp mình một chút nhé."));return}
  saveDataset(ds);syncForms(ds.profile);render();
  if(typeof renderDaily==="function")renderDaily();
  if(typeof elGateRender==="function")elGateRender();
@@ -481,10 +481,10 @@ window.chartTopic=function(id){
   family:"gia đình của mình",health:"sức khoẻ tinh thần của mình",home:"nhà cửa của mình",
   travel:"đi xa",friends:"bạn bè đối tác",year:"năm nay",month:"tháng này",today:"hôm nay"}[id]||"";
  var extra="";
- if(id==="health")extra="<p>"+tpl("health","Mình chỉ gợi ý cách chăm sóc thân tâm nhẹ nhàng. Nếu mệt kéo dài, bạn nên gặp bác sĩ hoặc chuyên gia tâm lý.")+"</p>";
- if(id==="money")extra="<p>"+tpl("money","Về tiền bạc, mình chỉ đưa một góc nhìn để tham khảo. Quyết định đầu tư vẫn cần bạn cân nhắc kỹ, và hỏi chuyên gia khi cần.")+"</p>";
+ if(id==="health")extra="<p>"+tpl("health","Mình chỉ gợi ý cách chăm sóc thân tâm nhẹ nhàng thôi. Nếu bạn mệt kéo dài, bạn nên gặp bác sĩ hoặc chuyên gia tâm lý nhé. Sức khoẻ của bạn là quan trọng nhất.")+"</p>";
+ if(id==="money")extra="<p>"+tpl("money","Về tiền bạc, mình chỉ đưa một góc nhìn để bạn tham khảo thôi. Quyết định đầu tư vẫn cần bạn cân nhắc thật kỹ. Khi cần, bạn hỏi thêm chuyên gia nhé.")+"</p>";
  out.innerHTML="<p>"+(pack()?tpl("greetShort","Chào con thân mến, "):"Chào con thân mến, ")+esc(chartReading(ds,q))+"</p>"+extra+
-  "<p class=\"note\">"+tpl("topicNote","Gợi ý tham khảo từ lá số của bạn, không phán chắc.")+"</p>"};
+  "<p class=\"note\">"+tpl("topicNote","Đây là gợi ý tham khảo từ lá số của bạn thôi, không phải lời phán chắc đâu nhé. Bạn muốn hỏi tiếp điều gì không?")+"</p>"};
 window.DHTL_BASE={compute:compute,loadDataset:loadDataset,loadProfile:loadProfile,
  contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,chartReading:chartReading,coupleReading:coupleReading,morningChartLine:morningChartLine,palaceOf:palaceOf,topicOf:topicOf,MAIN_STARS:MAIN_STARS,
  _test:{napAmEl:napAmEl,relation:relation}};

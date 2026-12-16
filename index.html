@@ -17,8 +17,8 @@
 <link rel="alternate" hreflang="x-default" href="https://lll.vn/">
 <link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin>
 <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
-<title>Đồng Hành Tâm Linh — Xem bói online qua tin nhắn, lời thường dễ hiểu</title>
-<meta name="description" content="Kể điều bạn băn khoăn qua tin nhắn — tình cảm, công việc, tiền bạc, thời điểm — nhận góc nhìn dịu dàng bằng lời thường. Miễn phí, không đăng ký, chuyện của bạn ở trên máy bạn.">
+<title>Đồng Hành Tâm Linh — Bạn hãy kể điều trong lòng, mình lắng nghe cùng bạn</title>
+<meta name="description" content="Bạn hãy kể ra những điều trong lòng qua tin nhắn, dù là chuyện tình cảm, công việc hay tiền bạc. Mình sẽ gợi ý nhẹ nhàng bằng lời thường để bạn vững lòng hơn. Miễn phí, không cần đăng ký, chuyện của bạn chỉ ở trên máy của bạn.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:title" content="Đồng Hành Tâm Linh">
 <meta property="og:description" content="Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.">
@@ -314,25 +314,25 @@ header.site .brand img{flex:0 0 auto}
 #sharePreview{width:min(300px,80vw);aspect-ratio:9/16;border-radius:18px;box-shadow:0 8px 28px rgba(16,26,58,.25);display:block;margin:14px auto;background:#101a3a}
 .inviteBanner{background:#101a3a;color:#f3ecd8;border-radius:16px;padding:16px 18px;margin:18px 0}
 .inviteBanner a{color:#f3d98b;font-weight:800}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Đồng Hành Tâm Linh", "url": "https://lll.vn/", "description": "Đồng Hành Tâm Linh: Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định. Kể điều bạn đang băn khoăn, nhận một góc nhìn dịu dàng bằng lời thường ngày.", "inLanguage": "vi", "publisher": {"@type": "Organization", "name": "Đồng Hành Tâm Linh", "url": "https://lll.vn/", "logo": {"@type": "ImageObject", "url": "https://lll.vn/logo.svg"}}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Đồng Hành Tâm Linh", "url": "https://lll.vn/", "description": "Đồng Hành Tâm Linh: Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định. Bạn hãy kể ra những điều trong lòng, mình sẽ gợi ý nhẹ nhàng bằng lời thường ngày để bạn cân nhắc.", "inLanguage": "vi", "publisher": {"@type": "Organization", "name": "Đồng Hành Tâm Linh", "url": "https://lll.vn/", "logo": {"@type": "ImageObject", "url": "https://lll.vn/logo.svg"}}}
 /* ===== Chuẩn thu phí: đo lường riêng tư trên máy khách + danh sách chờ + dữ liệu của bạn ===== */
 function dhtlStats(){try{return JSON.parse(localStorage.getItem('dhtl_stats')||'{}')}catch(e){return{}}}
 function dhtlSaveStats(v){try{localStorage.setItem('dhtl_stats',JSON.stringify(v))}catch(e){}}
 (function(){var v=dhtlStats(),today=new Date().toISOString().slice(0,10);v.first=v.first||today;v.days=v.days||{};v.days[today]=1;v.visits=(v.visits||0)+1;dhtlSaveStats(v);renderLocalStats();loadPoints();})();
-function renderLocalStats(){var el=document.getElementById('localStats');if(!el)return;var v=dhtlStats();var readings=0,journal=0,credits=0;try{readings=(JSON.parse(localStorage.getItem('dhtl_readings')||'[]')).length}catch(e){}try{journal=(JSON.parse(localStorage.getItem('dhtl_journal')||'[]')).length}catch(e){}try{credits=(JSON.parse(localStorage.getItem('dhtl_credits')||'[]')).length}catch(e){}var days=Object.keys(v.days||{}).length;var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.stats.replace('{days}',days).replace('{readings}',readings).replace('{journal}',journal).replace('{credits}',credits):'Trên máy này: bạn đã ghé '+days+' ngày khác nhau, có '+readings+' lượt đã hỏi, '+journal+' ghi chép nhật ký và '+credits+' lượt tặng đã ghi nhận. Số này chỉ ở trên máy của bạn, không gửi đi đâu.';}
-function planInterest(plan){var v=dhtlStats();v.plan=plan;v.planAt=new Date().toISOString();dhtlSaveStats(v);var el=document.getElementById('planThanks');if(el)var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.thanks.replace('{plan}',plan):'Cảm ơn bạn đã quan tâm gói '+plan+'. Hiện chưa thu tiền; khi mở bán, trang sẽ báo rõ trước nhé.';}
+function renderLocalStats(){var el=document.getElementById('localStats');if(!el)return;var v=dhtlStats();var readings=0,journal=0,credits=0;try{readings=(JSON.parse(localStorage.getItem('dhtl_readings')||'[]')).length}catch(e){}try{journal=(JSON.parse(localStorage.getItem('dhtl_journal')||'[]')).length}catch(e){}try{credits=(JSON.parse(localStorage.getItem('dhtl_credits')||'[]')).length}catch(e){}var days=Object.keys(v.days||{}).length;var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.stats.replace('{days}',days).replace('{readings}',readings).replace('{journal}',journal).replace('{credits}',credits):'Trên máy này, bạn đã ghé thăm mình '+days+' ngày khác nhau. Bạn đã hỏi mình '+readings+' lượt, ghi '+journal+' dòng nhật ký, và có '+credits+' lượt tặng đã ghi nhận. Những số này chỉ ở trên máy của bạn thôi, mình không gửi đi đâu cả.';}
+function planInterest(plan){var v=dhtlStats();v.plan=plan;v.planAt=new Date().toISOString();dhtlSaveStats(v);var el=document.getElementById('planThanks');if(el)var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.thanks.replace('{plan}',plan):'Cảm ơn bạn đã quan tâm gói '+plan+' nhé. Hiện tại mình chưa thu tiền đâu. Khi mở bán, mình sẽ báo rõ cho bạn trước.';}
 function loadPoints(){var w;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
- if(!w||typeof w.balance!=='number'){w={balance:300,welcome:1,ledger:[{d:new Date().toISOString(),n:300,why:'Tặng chào mừng 300 điểm'}]};savePoints(w)}
+ if(!w||typeof w.balance!=='number'){w={balance:300,welcome:1,ledger:[{d:new Date().toISOString(),n:300,why:'Mình tặng bạn 300 điểm chào mừng'}]};savePoints(w)}
  return w}
 function savePoints(w){try{localStorage.setItem('dhtl_points',JSON.stringify(w))}catch(e){}renderPoints()}
 function spendPoints(n,why){var w=loadPoints();if(w.balance<n)return false;w.balance-=n;w.ledger.unshift({d:new Date().toISOString(),n:-n,why:why});w.ledger=w.ledger.slice(0,100);savePoints(w);return true}
 function addPoints(n,why){var w=loadPoints();w.balance+=n;w.ledger.unshift({d:new Date().toISOString(),n:n,why:why});w.ledger=w.ledger.slice(0,100);savePoints(w);return w.balance}
 function renderPoints(){var el=document.getElementById('pointsBalance');if(!el)return;var w;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
- if(!w)return;el.textContent='Bạn đang có '+w.balance+' điểm trên máy này (đã gồm 300 điểm chào mừng). Giai đoạn thử chưa thu tiền thật; hết điểm phần chính vẫn miễn phí, nạp điểm sẽ mở sau.'}
-function topupInterest(plan){planInterest(plan);var el=document.getElementById('pointsThanks');if(el)el.textContent='Cảm ơn bạn quan tâm '+plan+'. Hiện chưa thu tiền thật; khi mở nạp, trang sẽ báo rõ giá, hạn điểm và hoàn tiền trước nhé.'}
-function saveWaitlist(){var input=document.getElementById('waitEmail'),el=document.getElementById('waitThanks');var email=(input.value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.waitBad:'Bạn kiểm tra lại email giúp mình nhé, ví dụ ban@example.com.';return;}try{localStorage.setItem('dhtl_waitlist_email',email)}catch(e){}var v=dhtlStats();v.waitlist=1;dhtlSaveStats(v);var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.waitOk:'Đã lưu email trên máy của bạn. Khi hệ thống gửi thư thật sẵn sàng, trang sẽ hướng dẫn bạn xác nhận lại.';}
+ if(!w)return;el.textContent='Bạn đang có '+w.balance+' điểm trên máy này, đã gồm 300 điểm mình tặng chào mừng bạn. Hiện tại mình chưa thu tiền thật đâu. Nếu bạn hết điểm, phần chính vẫn miễn phí nhé. Nạp điểm mình sẽ mở sau.'}
+function topupInterest(plan){planInterest(plan);var el=document.getElementById('pointsThanks');if(el)el.textContent='Cảm ơn bạn đã quan tâm '+plan+' nhé. Hiện tại mình chưa thu tiền thật đâu. Khi mở nạp, mình sẽ báo rõ giá, hạn điểm và hoàn tiền cho bạn trước.'}
+function saveWaitlist(){var input=document.getElementById('waitEmail'),el=document.getElementById('waitThanks');var email=(input.value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.waitBad:'Bạn hãy kiểm tra lại email giúp mình nhé, ví dụ: ban@example.com.';return;}try{localStorage.setItem('dhtl_waitlist_email',email)}catch(e){}var v=dhtlStats();v.waitlist=1;dhtlSaveStats(v);var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.waitOk:'Mình đã lưu email trên máy của bạn rồi nhé. Khi hệ thống gửi thư thật sẵn sàng, mình sẽ hướng dẫn bạn xác nhận lại.';}
 function exportMyData(){var out={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('dhtl_')===0)out[k]=localStorage.getItem(k);}var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dong-hanh-tam-linh-du-lieu-cua-toi.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);}
-function deleteMyData(){var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);if(!confirm(pk?pk.confirm:'Xoá nhật ký, hồ sơ, lượt tặng và dữ liệu Đồng Hành trên máy này? Việc này không khôi phục được.'))return;var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('dhtl_')===0)keys.push(k);}keys.forEach(function(k){localStorage.removeItem(k)});var el=document.getElementById('dataThanks');if(el)el.textContent=pk?pk.deleted:'Đã xoá dữ liệu Đồng Hành trên máy này.';renderLocalStats();}
+function deleteMyData(){var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);if(!confirm(pk?pk.confirm:'Bạn có chắc muốn xoá nhật ký, hồ sơ, lượt tặng và dữ liệu Đồng Hành trên máy này không? Việc này không khôi phục được đâu bạn ạ.'))return;var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('dhtl_')===0)keys.push(k);}keys.forEach(function(k){localStorage.removeItem(k)});var el=document.getElementById('dataThanks');if(el)el.textContent=pk?pk.deleted:'Mình đã xoá dữ liệu Đồng Hành trên máy này giúp bạn rồi nhé.';renderLocalStats();}
 </script><style id="print-css">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media print{header.site,footer.site nav,button,input,select,textarea,.inviteBanner{display:none!important}
 body{background:#fff!important;color:#111!important}
@@ -343,28 +343,28 @@ section,article,.card{box-shadow:none!important;break-inside:avoid-page}
 h1,h2,h3{break-after:avoid}
 details>*{display:block}
 @page{margin:16mm}}</style>
-<script type="application/ld+json" id="seo-faq-schema">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Mình không biết gì về tâm linh, có dùng được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được chứ. Bạn cứ kể bằng lời của mình. Mình sẽ trả lời bằng lời thường, dễ hiểu."}}, {"@type": "Question", "name": "Hiện tại mình trao đổi bằng cách nào?", "acceptedAnswer": {"@type": "Answer", "text": "Giai đoạn này bạn trao đổi bằng tin nhắn: gõ điều đang băn khoăn, nhận lời gợi ý ngay và hỏi tiếp trong cùng một mạch, không cần chia sẻ thông tin trước. Nói chuyện trực tiếp bằng giọng nói sẽ mở ở giai đoạn sau. Nhắn tin xem nhanh hiện miễn phí, không cần đăng ký."}}, {"@type": "Question", "name": "Lời gợi ý có chắc chắn đúng không?", "acceptedAnswer": {"@type": "Answer", "text": "Mình không hứa chắc điều gì. Đây là một góc nhìn để bạn cân nhắc thêm trước khi quyết định. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé."}}, {"@type": "Question", "name": "Mình hỏi tiếp những điều liên quan được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp ngay bên dưới, chẳng hạn hỏi hôm nay thế nào rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ mạch điều bạn đang kể và nối lời gợi ý cho liền mạch, bạn không cần kể lại từ đầu. Khi muốn hỏi một điều khác hẳn, bạn chạm \"Bắt đầu một điều mới\" nhé."}}, {"@type": "Question", "name": "Điều mình kể có bị gửi đi đâu không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Nhật ký và điều bạn kể chỉ lưu trên máy của bạn. Lời gợi ý cũng được tính ngay tại đây."}}, {"@type": "Question", "name": "Chia sẻ nhận lượt xem miễn phí thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn chia sẻ thẻ lên Facebook công khai nhận 1 lượt, đăng video TikTok hoặc YouTube nhận 3 lượt, bạn bè dùng mã mời xem thử lần đầu xong bạn thêm 1 lượt. Hiện trang chưa thu tiền nên lượt được ghi nhận trước trên máy của bạn, dùng khi mở bản trả phí; tối đa 9 lượt mỗi tháng, hạn dùng 90 ngày, mỗi bài đăng tính một lần. Bạn không cần khen hay nói điều không thật, chia sẻ hoàn toàn tự nguyện nhé."}}, {"@type": "Question", "name": "Hiện nay có thu tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Chưa đâu bạn. Bạn đang dùng miễn phí. Các gói ở mục Gói sắp mở chỉ để xem trước; khi mở bán, trang sẽ báo rõ giá, quyền lợi, hoàn tiền và huỷ gia hạn trước khi bạn quyết định."}}, {"@type": "Question", "name": "Khi mở gói trả phí, thanh toán và hoàn tiền thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Dự kiến thanh toán qua ví và chuyển khoản phổ biến ở Việt Nam, sau đó mở thêm cho khách quốc tế. Hoàn tiền dự thảo: lượt chưa dùng được hoàn, gói tháng huỷ gia hạn bất cứ lúc nào và dùng tới hết kỳ đã trả, buổi chuyên gia huỷ trước giờ hẹn theo mốc rõ ràng. Chi tiết ở trang Hoàn tiền dự thảo."}}]}</script></head><body><a class="skip-link" href="#noi-dung">Đi thẳng tới nội dung chính</a>
-<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="./#cach">Cách hoạt động</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#nen-tang">Nền tảng của bạn</a><a href="#cach-xem">Chọn cách xem</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#chia-se">Chia sẻ nhận lượt</a><a href="#gia">Gói sắp mở</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Hỏi ngay</a></nav></header>
+<script type="application/ld+json" id="seo-faq-schema">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Mình không biết gì về tâm linh, có dùng được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được chứ bạn. Bạn hãy kể ra những điều trong lòng bằng lời của mình nhé. Mình sẽ trả lời bằng lời thường, dễ hiểu thôi."}}, {"@type": "Question", "name": "Hiện tại mình và bạn trao đổi bằng cách nào?", "acceptedAnswer": {"@type": "Answer", "text": "Hiện tại mình và bạn trao đổi bằng tin nhắn nhé. Bạn hãy gõ ra điều đang băn khoăn, mình sẽ gợi ý cho bạn ngay. Rồi bạn hỏi tiếp trong cùng một mạch cũng được, bạn không cần chia sẻ thông tin trước đâu. Sau này mình sẽ mở thêm cách nói chuyện trực tiếp bằng giọng nói. Nhắn cho mình hiện hoàn toàn miễn phí, bạn không cần đăng ký."}}, {"@type": "Question", "name": "Lời gợi ý có chắc chắn đúng không?", "acceptedAnswer": {"@type": "Answer", "text": "Mình không hứa chắc điều gì đâu bạn ạ. Đây chỉ là một góc nhìn để bạn cân nhắc thêm trước khi quyết định thôi. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé."}}, {"@type": "Question", "name": "Mình hỏi tiếp những điều liên quan được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp ngay bên dưới, chẳng hạn hỏi hôm nay thế nào rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ mạch điều bạn đang kể và nối lời gợi ý cho liền mạch, bạn không cần kể lại từ đầu. Khi muốn hỏi một điều khác hẳn, bạn chạm \"Bắt đầu một điều mới\" nhé."}}, {"@type": "Question", "name": "Điều mình kể có bị gửi đi đâu không?", "acceptedAnswer": {"@type": "Answer", "text": "Không đâu bạn ạ. Nhật ký và những điều bạn kể chỉ lưu trên máy của bạn thôi. Lời gợi ý cũng được tính ngay tại đây."}}, {"@type": "Question", "name": "Bạn chia sẻ cùng bạn bè thì nhận điểm thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn hãy chia sẻ thẻ lên Facebook công khai nhé, mình tặng bạn 30 điểm. Bạn đăng video TikTok hoặc YouTube, mình tặng bạn 90 điểm. Bạn bè dùng mã mời của bạn xem thử lần đầu xong, mình tặng bạn thêm 30 điểm. Hiện tại mình chưa thu tiền, nên điểm được ghi nhận trước trên máy của bạn, để bạn dùng khi mở bản trả phí. Mỗi tháng bạn nhận tối đa 270 điểm từ chia sẻ, điểm tặng dùng trong 90 ngày, và mỗi bài đăng chỉ tính một lần. Bạn không cần khen mình hay nói điều không thật đâu, chia sẻ hoàn toàn tự nguyện nhé."}}, {"@type": "Question", "name": "Hiện nay có thu tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Chưa đâu bạn ạ. Bạn đang dùng miễn phí nhé. Các gói ở mục Điểm và gói sắp mở chỉ để bạn xem trước thôi. Khi mở bán, mình sẽ báo rõ giá, quyền lợi, hoàn tiền và huỷ gia hạn, trước khi bạn quyết định."}}, {"@type": "Question", "name": "Khi mở gói trả phí, thanh toán và hoàn tiền thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Dự kiến bạn thanh toán qua ví và chuyển khoản phổ biến ở Việt Nam nhé. Sau đó mình sẽ mở thêm cho khách quốc tế. Hoàn tiền dự thảo như thế này: lượt bạn chưa dùng sẽ được hoàn. Gói tháng bạn huỷ gia hạn bất cứ lúc nào cũng được, và bạn dùng tới hết kỳ đã trả. Buổi chuyên gia bạn huỷ trước giờ hẹn theo mốc rõ ràng. Mời bạn đọc chi tiết ở trang Hoàn tiền dự thảo."}}]}</script></head><body><a class="skip-link" href="#noi-dung">Mời bạn tới nội dung chính</a>
+<header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="./#cach">Mình đồng hành thế nào</a><a href="#hoi">Nhắn cho mình nhé</a><a href="#nen-tang">Hiểu bạn hơn một chút</a><a href="#cach-xem">Cách xem bạn thích</a><a href="#buoi-sang">Lời chào buổi sáng</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#chia-se">Chia sẻ cùng bạn bè</a><a href="#gia">Điểm và gói sắp mở</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Bạn hãy hỏi mình nhé</a></nav></header>
 <header><span class="badge">Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
-<p><b>Đây là nơi bạn kể một điều đang băn khoăn</b> — chuyện tình cảm, công việc, tiền bạc hay một quyết định khó — rồi nhận một lời gợi ý nhẹ nhàng bằng lời thường ngày để lòng sáng hơn trước khi quyết định. Miễn phí, không cần đăng ký. Hiện tại bạn trao đổi với mình bằng tin nhắn nhé:</p>
+<p><b>Bạn hãy kể ra những điều trong lòng</b> nhé. Dù là chuyện tình cảm, công việc, tiền bạc hay một quyết định khó, mình đều ở đây lắng nghe bạn. Sau đó mình sẽ gợi ý nhẹ nhàng bằng lời thường ngày, để lòng bạn sáng hơn trước khi quyết định. Hoàn toàn miễn phí, bạn không cần đăng ký đâu. Mình và bạn trao đổi bằng tin nhắn nhé:</p>
 <div class="modeGrid">
-<a class="modeCard" href="#hoi"><b>Nhắn tin xem nhanh</b><span>Bạn gõ điều đang băn khoăn. Khoảng một phút sau sẽ có lời gợi ý, rồi bạn hỏi tiếp ngay trong đoạn tin nhắn ấy. Không cần kể thông tin cá nhân trước.</span><em>Nhắn tin xem ngay</em></a>
+<a class="modeCard" href="#hoi"><b>Bạn hãy nhắn cho mình nhé</b><span>Bạn chỉ cần gõ ra điều đang làm mình băn khoăn. Khoảng một phút sau, mình sẽ gợi ý cho bạn. Rồi bạn hỏi tiếp mình ngay trong đoạn tin nhắn ấy cũng được. Bạn không cần kể thông tin cá nhân trước đâu.</span><em>Mình bắt đầu kể nhé</em></a>
 </div>
-<p class="note" style="text-align:center">Giai đoạn này mình trao đổi bằng tin nhắn. Nói chuyện trực tiếp bằng giọng nói sẽ mở ở giai đoạn sau nhé.</p>
-<div class="trust"><span>Miễn phí</span><span>Chỉ cần kể bằng lời của bạn</span><span>Một phút là có lời gợi ý</span><span>Riêng tư, chỉ ở trên máy của bạn</span></div>
+<p class="note" style="text-align:center">Hiện tại mình và bạn trao đổi bằng tin nhắn nhé. Sau này, mình sẽ mở thêm cách nói chuyện trực tiếp bằng giọng nói cho bạn.</p>
+<div class="trust"><span>Miễn phí</span><span>Bạn chỉ cần kể bằng lời của mình</span><span>Khoảng một phút là mình gợi ý xong</span><span>Chuyện của bạn chỉ ở trên máy của bạn</span></div>
 </header>
 <main id="noi-dung" tabindex="-1">
 <div class="inviteBanner" id="inviteBanner" hidden></div>
-<section id="cach"><h2>Website này hoạt động thế nào?</h2><p class="sub">Trước hết mình dựng nền riêng từ ngày giờ sinh của bạn. Sau đó, mỗi việc nhỏ đều được xem trên nền ấy. Bạn không cần biết thuật ngữ gì đâu.</p>
+<section id="cach"><h2>Mình sẽ đồng hành cùng bạn như thế này nhé</h2><p class="sub">Trước hết, mình sẽ hiểu bạn hơn một chút từ ngày giờ sinh của bạn. Sau đó, mỗi việc bạn hỏi đều được mình xem trên nền ấy, để lời gợi ý sát với lòng bạn hơn. Bạn không cần biết thuật ngữ gì đâu, cứ kể bằng lời của mình là được.</p>
 <div class="grid">
-<div class="card"><span class="stepnum">1</span><h3>Kể điều đang ở trong lòng</h3><p>Một điều thôi cũng đủ. Chẳng hạn: "Số điện thoại này có hợp với mình không?" hay "Mình có nên nhận công việc mới này không?"</p></div>
-<div class="card"><span class="stepnum">2</span><h3>Nhắn tin kể điều ấy</h3><p>Bạn gõ điều đang băn khoăn như nhắn tin cho một người bạn. Chỉ cần điều bạn vừa kể là đủ; nếu thích, bạn cũng có thể nghĩ hai con số hay dùng dãy số quen thuộc của mình.</p></div>
-<div class="card"><span class="stepnum">3</span><h3>Đọc lời gợi ý, hỏi tiếp nếu muốn</h3><p>Bạn sẽ đọc được ba ý chính: việc lúc này ra sao, điều gì còn ẩn bên trong, và hướng sắp tới nên đi thế nào. Chưa rõ chỗ nào thì hỏi tiếp ngay bên dưới. Nhật ký giữ lại để vài ngày sau bạn xem lại.</p></div>
+<div class="card"><span class="stepnum">1</span><h3>Bạn hãy kể ra những điều trong lòng</h3><p>Bạn chỉ cần kể một điều thôi cũng đủ rồi. Chẳng hạn bạn hỏi mình: "Số điện thoại này có hợp với mình không?" Hay bạn hỏi: "Mình có nên nhận công việc mới này không?"</p></div>
+<div class="card"><span class="stepnum">2</span><h3>Bạn hãy nhắn cho mình như nhắn với một người bạn</h3><p>Bạn cứ gõ ra điều đang băn khoăn, như đang nhắn tin cho một người bạn thân vậy. Chỉ cần điều bạn vừa kể là đủ rồi. Nếu bạn thích, bạn cũng có thể tự nghĩ hai con số, hoặc dùng dãy số quen thuộc của mình.</p></div>
+<div class="card"><span class="stepnum">3</span><h3>Bạn hãy thong thả đọc, rồi hỏi tiếp mình nếu muốn</h3><p>Mình sẽ gợi ý cho bạn ba ý chính. Việc lúc này ra sao. Điều gì còn ẩn bên trong. Và hướng sắp tới bạn nên đi thế nào. Chỗ nào bạn chưa rõ, bạn cứ hỏi tiếp mình ngay bên dưới nhé. Nhật ký sẽ giữ lại giúp bạn, để vài ngày sau bạn xem lại.</p></div>
 </div></section>
 
 <section id="ong-lao" hidden aria-hidden="true"><!-- Giai doan 2: tro chuyen truc tiep bang giong noi, tam an khoi mat khach giai doan 1 --><span class="modeTag">Cách 1 · Trò chuyện cùng thầy</span><h2>Trò chuyện cùng thầy</h2>
-<p class="sub">Một góc vườn thiền yên tĩnh. Ông lão ở đây lắng nghe điều con đang băn khoăn, trò chuyện trực tiếp bằng lời nói hoặc chữ viết.</p>
+<p class="sub">Mời con vào một góc vườn thiền yên tĩnh. Ông ở đây lắng nghe những điều trong lòng con, trò chuyện trực tiếp cùng con bằng lời nói hoặc chữ viết.</p>
 <div class="elStage" id="elStage" data-expr="greet" role="img" aria-label="Ông lão 3D râu trắng áo trắng ngồi tĩnh toạ chắp tay trong vườn thiền, khói nhang bay nhẹ">
 <img class="elPhoto" id="elPhoto" loading="lazy" decoding="async" alt="Ông lão đồng hành 3D hiền từ, tóc búi bạc, râu dài trắng, áo trắng chắp tay ngồi tĩnh toạ trong vườn thiền lúc bình minh">
 <span class="elAura"></span><span class="elLid l"></span><span class="elLid r"></span><span class="elMouthGlow"></span>
@@ -377,190 +377,190 @@ details>*{display:block}
 </div>
 <p class="elNote">Ông lão đồng hành AI — nhân vật hoạt hình của Đồng Hành Tâm Linh, không phải người thật hay chức sắc tôn giáo.</p>
 <div id="elGate" hidden>
-<h3>Trước khi trò chuyện, thầy muốn biết con một chút</h3>
-<p>Con chia sẻ tên và ngày sinh để thầy gọi con cho thân, nhớ mạch điều con kể và chào con mỗi buổi sáng. Thông tin chỉ ở trên máy của con, lần sau thầy không hỏi lại. Con sửa hoặc xoá bất cứ lúc nào ở mục Buổi sáng của bạn.</p>
-<label for="gName">Tên của con</label>
-<input id="gName" placeholder="Ví dụ: Nam" autocomplete="name">
-<label for="gDob">Ngày sinh của con</label>
-<input id="gDob" placeholder="Ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
-<label for="gHour">Con sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
-<select id="gHour"><option value="">Con không nhớ rõ</option>
+<h3>Trước khi trò chuyện, con hãy cho ông biết về con một chút nhé</h3>
+<p>Con hãy chia sẻ tên và ngày sinh của mình nhé. Ông sẽ gọi con cho thân, nhớ mạch điều con kể, và chào con mỗi buổi sáng. Thông tin của con chỉ ở trên máy của con thôi, lần sau ông không hỏi lại đâu. Con sửa hoặc xoá bất cứ lúc nào cũng được, ở mục Lời chào buổi sáng.</p>
+<label for="gName">Con cho ông biết tên của con nhé</label>
+<input id="gName" placeholder="Con hãy ghi tên của mình, ví dụ: Nam" autocomplete="name">
+<label for="gDob">Con sinh ngày nào vậy?</label>
+<input id="gDob" placeholder="Con hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
+<label for="gHour">Con sinh vào khoảng giờ nào vậy? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
+<select id="gHour"><option value="">Con không nhớ rõ ông ạ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option><option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option><option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
 <option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option><option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
 <option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
-<label for="gCity">Nơi con đang sống <span style="font-weight:400;color:#454c63">(để thầy xem thời tiết chào con buổi sáng, không bắt buộc)</span></label>
-<input id="gCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh" autocomplete="address-level2">
-<button class="main" type="button" onclick="elSaveGate()">Lưu lại, vào trò chuyện cùng thầy</button>
-<p class="reassure">Miễn phí, không cần đăng ký. Muốn xem ngay không chia sẻ thông tin, con chọn <a href="#hoi">Nhắn tin xem nhanh</a> nhé.</p>
+<label for="gCity">Con đang sống ở đâu vậy? <span style="font-weight:400;color:#454c63">(để ông xem thời tiết chào con buổi sáng, không bắt buộc đâu con)</span></label>
+<input id="gCity" placeholder="Con hãy ghi nơi mình đang sống, ví dụ: Thành phố Hồ Chí Minh" autocomplete="address-level2">
+<button class="main" type="button" onclick="elSaveGate()">Con kể xong rồi, mời ông trò chuyện cùng con</button>
+<p class="reassure">Hoàn toàn miễn phí, con không cần đăng ký đâu. Nếu con muốn xem ngay mà chưa chia sẻ thông tin, con hãy chọn <a href="#hoi">Nhắn cho mình nhé</a> nhé.</p>
 </div>
 <div id="elChat" hidden>
 <div id="elRitual"></div>
-<div class="elBubble" id="elBubble" aria-live="polite"><small>Ông lão đồng hành</small><span id="elText">Chào con, mời con vào vườn thiền ngồi với ông một chút.</span></div>
+<div class="elBubble" id="elBubble" aria-live="polite"><small>Ông lão đồng hành</small><span id="elText">Chào con thân mến, mời con vào vườn thiền ngồi với ông một chút nhé.</span></div>
 <div class="elChips" id="elChips"></div>
 <div class="elRow">
-<input type="text" id="elInput" placeholder="Con kể với ông ở đây, hoặc bấm nút nói nhé" aria-label="Điều con muốn kể với ông lão">
-<button class="elBtn" id="elMic" type="button">🎙 Nói với ông</button>
-<button class="elBtn" id="elSend" type="button">Gửi</button>
+<input type="text" id="elInput" placeholder="Con hãy kể với ông ở đây nhé, hoặc con bấm nút nói cũng được" aria-label="Điều con muốn kể với ông lão">
+<button class="elBtn" id="elMic" type="button">🎙 Con muốn nói với ông</button>
+<button class="elBtn" id="elSend" type="button">Con gửi cho ông</button>
 </div>
 <div class="elRow">
-<button class="elBtn ghost2" id="elStop" type="button">Dừng đọc</button>
-<button class="elBtn ghost2" id="elReplay" type="button">Nghe lại</button>
-<button class="elBtn ghost2" id="elRitualBtn" type="button">Làm lại nghi thức</button>
+<button class="elBtn ghost2" id="elStop" type="button">Ông dừng đọc giúp con</button>
+<button class="elBtn ghost2" id="elReplay" type="button">Con muốn nghe lại</button>
+<button class="elBtn ghost2" id="elRitualBtn" type="button">Con muốn làm lại nghi thức</button>
 </div>
 <div class="elRow" aria-label="Giọng đọc của ông lão">
 <label class="elNote" for="elVoiceMode">Giọng ông đọc</label>
 <select id="elVoiceMode"><option value="warm">Ấm trầm</option><option value="gentle">Nhẹ nhàng</option><option value="off">Tắt giọng</option></select>
 <label class="elNote" for="elVoiceRate">Nhịp đọc</label>
 <select id="elVoiceRate"><option value="0.8">Chậm rãi</option><option value="0.88">Vừa phải</option><option value="0.96">Nhanh hơn</option></select>
-<span class="elNote">Giọng sẵn của mỗi điện thoại nghe hơi khác nhau con nhé.</span>
-<button class="elBtn ghost2" id="elVideoBtn" type="button" hidden>Giữ khoảnh khắc này thành video</button>
+<span class="elNote">Giọng sẵn của mỗi điện thoại nghe hơi khác nhau một chút, con thông cảm nhé.</span>
+<button class="elBtn ghost2" id="elVideoBtn" type="button" hidden>Con muốn giữ khoảnh khắc này thành video</button>
 </div>
-<p class="elNote" id="elMicNote">Bấm nút nói để trò chuyện bằng giọng nói. Tiếng của con được trình duyệt chuyển thành chữ, trang không lưu âm thanh. Không nói được thì gõ chữ vẫn đầy đủ như thường.</p>
+<p class="elNote" id="elMicNote">Con hãy bấm nút nói để trò chuyện bằng giọng nói nhé. Tiếng của con được trình duyệt chuyển thành chữ, trang không lưu âm thanh của con đâu. Nếu con không nói được, con gõ chữ vẫn đầy đủ như thường.</p>
 <div id="elShare" hidden>
-<p class="elNote">Con tự nguyện chia sẻ lên Facebook nhận <b>1 lượt</b>, đăng video TikTok hoặc YouTube nhận <b>3 lượt xem miễn phí</b>. Gửi đường link vào đây hoặc ở mục <a href="#chia-se" style="color:#8a6d1f;font-weight:800">Chia sẻ nhận lượt</a>. Video mặc định không có tên, ngày sinh hay số điện thoại của con.</p>
-<div class="elRow"><input type="url" inputmode="url" id="elLink" aria-label="Đường link bài đã đăng của con" placeholder="Dán đường link Facebook, TikTok hoặc YouTube của con"><button class="elBtn" id="elLinkBtn" type="button">Gửi link, nhận lượt tặng</button></div>
+<p class="elNote">Nếu con thấy nhẹ lòng, con có thể tự nguyện chia sẻ lên Facebook để nhận <b>30 điểm</b>, hoặc đăng video TikTok, YouTube để nhận <b>90 điểm</b>. Con hãy gửi đường link vào đây, hoặc ở mục <a href="#chia-se" style="color:#8a6d1f;font-weight:800">Chia sẻ cùng bạn bè</a>. Video của con mặc định không có tên, ngày sinh hay số điện thoại đâu.</p>
+<div class="elRow"><input type="url" inputmode="url" id="elLink" aria-label="Đường link bài đã đăng của con" placeholder="Con hãy dán đường link Facebook, TikTok hoặc YouTube của mình vào đây nhé"><button class="elBtn" id="elLinkBtn" type="button">Con gửi link đây, ông ghi điểm tặng cho con nhé</button></div>
 <p class="elNote" id="elCredit"></p>
 </div>
 </div>
 </section>
 
-<section id="hoi"><span class="modeTag">Nhắn tin xem nhanh</span><h2>Nhắn tin xem nhanh</h2>
-<p class="sub">Bạn không cần chuẩn bị gì. Cứ kể điều đang nghĩ trong lòng, mình đọc rồi gợi ý cho bạn một hướng để cân nhắc.</p>
+<section id="hoi"><span class="modeTag">Mình đang lắng nghe bạn đây</span><h2>Bạn hãy kể ra những điều trong lòng</h2>
+<p class="sub">Bạn không cần chuẩn bị gì đâu. Bạn hãy kể ra những điều trong lòng, mình sẽ đọc thật kỹ rồi gợi ý cho bạn một hướng để cân nhắc nhé.</p>
 <label for="cname">Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#454c63">(không bắt buộc)</span></label>
-<input id="cname" placeholder="Ví dụ: Nam" autocomplete="name">
-<label for="cdob">Ngày sinh của bạn <span style="font-weight:400;color:#454c63">(không bắt buộc, chỉ khi bạn muốn chia sẻ)</span></label>
-<input id="cdob" placeholder="Ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
-<label for="q">Điều bạn đang băn khoăn</label>
-<div class="chipsStart" aria-label="Điều nhiều người hay băn khoăn">
+<input id="cname" placeholder="Bạn hãy ghi tên của mình, ví dụ: Nam" autocomplete="name">
+<label for="cdob">Bạn sinh ngày nào vậy? <span style="font-weight:400;color:#454c63">(không bắt buộc, chỉ khi bạn muốn chia sẻ)</span></label>
+<input id="cdob" placeholder="Bạn hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
+<label for="q">Bạn hãy kể ra những điều trong lòng</label>
+<div class="chipsStart" aria-label="Bạn có thể bắt đầu bằng một trong những điều này">
 <button type="button" onclick="chipStart(this)">Hôm nay của mình sẽ như thế nào?</button>
 <button type="button" onclick="chipStart(this)">Mình có nên nhận công việc mới này không?</button>
 <button type="button" onclick="chipStart(this)">Số điện thoại của mình có hợp với mình không?</button>
 <button type="button" onclick="chipStart(this)">Chuyện tình cảm của mình sắp tới ra sao?</button>
 </div>
-<textarea id="q" rows="2" placeholder="Ví dụ: Số điện thoại 0900 000 000 có hợp với mình không?"></textarea>
-<label>Bạn muốn mình dựa vào điều gì để gợi ý?</label>
-<div class="tabs"><button id="tabNone" class="on" onclick="mode('none')">Chỉ cần điều mình vừa kể</button><button id="tabPT" onclick="mode('pt')">Mình tự nghĩ hai con số</button><button id="tabLong" onclick="mode('long')">Dùng số điện thoại hay biển số của mình</button></div>
-<div id="noneBox"><p>Vậy là đủ rồi. Mình lấy chính lúc bạn đang kể làm mốc để xem cho bạn.</p></div>
+<textarea id="q" rows="2" placeholder="Bạn hãy kể ở đây nhé, ví dụ: Số điện thoại 0900 000 000 có hợp với mình không?"></textarea>
+<label>Bạn muốn mình dựa vào điều gì để gợi ý cho bạn?</label>
+<div class="tabs"><button id="tabNone" class="on" onclick="mode('none')">Chỉ cần điều mình vừa kể thôi</button><button id="tabPT" onclick="mode('pt')">Mình sẽ tự nghĩ hai con số</button><button id="tabLong" onclick="mode('long')">Mình muốn dùng số điện thoại hay biển số của mình</button></div>
+<div id="noneBox"><p>Vậy là đủ rồi bạn ạ. Mình sẽ lấy chính lúc bạn đang kể làm mốc để xem cho bạn nhé.</p></div>
 <div id="ptBox" hidden>
-<p>Bạn nghĩ về điều vừa kể một lúc. Số đầu tiên hiện lên trong đầu, ghi vào ô thứ nhất. Số tiếp theo ghi vào ô thứ hai.</p>
-<label for="p">Con số đầu tiên hiện lên</label><input id="p" type="number" inputmode="numeric" min="1" placeholder="Ví dụ: 7">
-<label for="t">Con số tiếp theo</label><input id="t" type="number" inputmode="numeric" min="1" placeholder="Ví dụ: 3"></div>
+<p>Bạn hãy nghĩ về điều vừa kể một lúc nhé. Con số đầu tiên hiện lên trong đầu, bạn ghi vào ô thứ nhất. Con số tiếp theo hiện lên, bạn ghi vào ô thứ hai.</p>
+<label for="p">Con số đầu tiên hiện lên trong đầu bạn</label><input id="p" type="number" inputmode="numeric" min="1" placeholder="Bạn hãy ghi số đầu tiên, ví dụ: 7">
+<label for="t">Con số tiếp theo hiện lên</label><input id="t" type="number" inputmode="numeric" min="1" placeholder="Bạn hãy ghi số tiếp theo, ví dụ: 3"></div>
 <div id="longBox" hidden>
-<p>Bạn ghi dãy số quen thuộc của mình vào đây.</p>
-<label for="long">Dãy số của bạn</label><input id="long" inputmode="numeric" placeholder="Ví dụ: 0900 000 000"></div>
-<button class="main" onclick="cast()">Nghe lời gợi ý cho mình</button>
-<p class="reassure">Miễn phí, không cần đăng ký, không thu tiền về sau. Điều bạn kể chỉ ở trên máy của bạn.</p>
-<div id="thread" aria-live="polite"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên Nam, sinh ngày 01/01/1990, đang băn khoăn số điện thoại 0900 000 000 có hợp với mình không — cứ kể như vậy, rồi chạm vào nút phía trên nhé.</div></div>
+<p>Bạn hãy ghi dãy số quen thuộc của mình vào đây nhé.</p>
+<label for="long">Dãy số quen thuộc của bạn</label><input id="long" inputmode="numeric" placeholder="Bạn hãy ghi dãy số của mình, ví dụ: 0900 000 000"></div>
+<button class="main" onclick="cast()">Mình muốn nghe lời gợi ý của bạn</button>
+<p class="reassure">Hoàn toàn miễn phí, bạn không cần đăng ký, và mình không thu tiền về sau đâu. Những điều bạn kể chỉ ở trên máy của bạn thôi.</p>
+<div id="thread" aria-live="polite"><div id="result">Lời gợi ý dành cho bạn sẽ hiện ở đây, bằng lời thường ngày thôi. Chẳng hạn bạn tên là Nam, sinh ngày 01/01/1990, và đang băn khoăn số điện thoại 0900 000 000 có hợp với mình không. Bạn cứ kể như vậy nhé, rồi bạn chạm vào nút phía trên, mình sẽ gợi ý cho bạn.</div></div>
 <div id="feedbackBox" hidden>
-<label>Lời gợi ý này có đúng với điều bạn đang gặp không?</label>
+<label>Bạn thấy lời gợi ý này có gần với điều bạn đang gặp không?</label>
 <div class="tabs">
 <button onclick="giveFeedback('Rất đúng với mình')">Rất đúng với mình</button>
-<button onclick="giveFeedback('Đúng một phần nào đó')">Đúng một phần nào đó</button>
-<button onclick="giveFeedback('Chưa đúng lắm')">Chưa đúng lắm</button>
+<button onclick="giveFeedback('Đúng một phần nào đó')">Đúng một phần với mình</button>
+<button onclick="giveFeedback('Chưa đúng lắm')">Chưa gần với mình lắm</button>
 <button onclick="giveFeedback('Mình chờ xem thêm đã')">Mình chờ xem thêm đã</button>
 </div><p class="note" id="feedbackThanks"></p></div>
 <div id="followBox" hidden>
-<label for="fq">Bạn muốn hỏi tiếp điều gì liên quan?</label>
-<p class="note" style="margin:4px 0">Bạn cứ hỏi tiếp. Mình nhớ điều bạn vừa kể, không cần kể lại từ đầu.</p>
+<label for="fq">Bạn còn điều gì muốn hỏi tiếp mình không?</label>
+<p class="note" style="margin:4px 0">Bạn cứ hỏi tiếp nhé. Mình vẫn nhớ điều bạn vừa kể, bạn không cần kể lại từ đầu đâu.</p>
 <div class="chips">
-<button type="button" onclick="chipFollow(this)">Chiều nay tôi ký hợp đồng được không?</button>
-<button type="button" onclick="chipFollow(this)">Việc này tiền bạc ra sao?</button>
-<button type="button" onclick="chipFollow(this)">Khi nào thì nên làm?</button>
+<button type="button" onclick="chipFollow(this)">Chiều nay mình ký hợp đồng được không?</button>
+<button type="button" onclick="chipFollow(this)">Việc này về tiền bạc thì sao hả bạn?</button>
+<button type="button" onclick="chipFollow(this)">Khi nào thì mình nên làm hả bạn?</button>
 <button type="button" onclick="chipFollow(this)">Có ai đỡ mình trong việc này không?</button>
 </div>
-<textarea id="fq" rows="2" placeholder="Ví dụ: 1 giờ chiều nay tôi ký hợp đồng được không?"></textarea>
-<button class="main" onclick="askFollow()">Hỏi tiếp với mình</button>
-<button class="ghost" onclick="prepareShare('result')">Tạo video/thẻ chia sẻ, nhận lượt xem miễn phí</button>
-<button class="ghost" onclick="copyThread()">Giữ lại lời gợi ý này (sao chép để lưu hoặc gửi người thân)</button>
+<textarea id="fq" rows="2" placeholder="Bạn hãy hỏi tiếp ở đây nhé, ví dụ: 1 giờ chiều nay mình ký hợp đồng được không?"></textarea>
+<button class="main" onclick="askFollow()">Mình hỏi tiếp nhé</button>
+<button class="ghost" onclick="prepareShare('result')">Mình muốn tạo video hoặc thẻ để chia sẻ cùng bạn bè</button>
+<button class="ghost" onclick="copyThread()">Mình muốn giữ lại lời gợi ý này</button>
 <p class="note" id="copyThanks" style="text-align:center"></p>
-<button class="ghost" onclick="newThread()">Bắt đầu một điều mới</button>
+<button class="ghost" onclick="newThread()">Mình muốn bắt đầu một điều mới</button>
 </div>
-<p class="note">Mình nói thật với bạn nhé: người đang trò chuyện cùng bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật. Lời gợi ý chỉ để bạn có thêm một góc nhìn, quyết định vẫn luôn là của bạn, và không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lúc này lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm một người thân bên cạnh ngay nhé.</p>
+<p class="note">Mình nói thật với bạn nhé. Người đang trò chuyện cùng bạn ở đây là trí tuệ nhân tạo (AI), không phải người thật đâu. Lời gợi ý của mình chỉ để bạn có thêm một góc nhìn thôi, quyết định vẫn luôn là của bạn. Mình cũng không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lúc này lòng bạn đang rất nặng, bạn hãy gọi cấp cứu 115, hoặc tìm một người thân bên cạnh ngay nhé.</p>
 </section>
 
 
-<section id="nen-tang"><h2>Nền tảng của bạn</h2>
-<p class="sub">Bạn kể ngày giờ sinh một lần. Mình dựng nền riêng cho bạn: con người lõi, nhịp từng giai đoạn mười năm, rồi năm, tháng, ngày và giờ. Sau đó bạn hỏi việc gì — công việc trong tháng tới, tình cảm, tiền bạc hay một quyết định — mình đều đối chiếu nền ấy trước rồi mới xem việc cụ thể, để mọi lời gợi ý nối thành một mạch.</p>
+<section id="nen-tang"><h2>Để mình hiểu bạn hơn một chút</h2>
+<p class="sub">Bạn chỉ cần kể ngày giờ sinh của mình một lần thôi. Mình sẽ hiểu bạn hơn: tính cách của bạn, nhịp từng giai đoạn mười năm, rồi từng năm, từng tháng, từng ngày và từng giờ. Sau đó bạn hỏi việc gì cũng được, mình đều nhìn lại nền ấy trước, rồi mới xem việc cụ thể cho bạn. Như vậy mọi lời gợi ý sẽ nối thành một mạch, không rời rạc.</p>
 <div class="grid">
-<div class="card"><h3>1 · Bức tranh cả đời</h3><p>Từ ngày giờ sinh, mình thấy con người lõi của bạn và điều gì nuôi bạn tốt nhất. Các lời gợi ý sau này đều dựa trên nền đó.</p></div>
-<div class="card"><h3>2 · Nhịp từng giai đoạn</h3><p>Mỗi giai đoạn mười năm, mỗi năm, mỗi tháng, mỗi ngày và mỗi giờ đều có nhịp riêng, nối nhau thành một mạch. Biết mình đang ở nhịp nào, bạn sẽ biết lúc nên tiến, lúc nên giữ và lúc nên nghỉ.</p></div>
-<div class="card"><h3>3 · Việc cụ thể trước mắt</h3><p>Việc trong tháng tới, hay một quyết định hôm nay, sẽ được xem riêng. Nhưng mình vẫn đối chiếu với nền của bạn và giai đoạn bạn đang ở.</p></div>
+<div class="card"><h3>1 · Cả đời bạn là một bức tranh lớn</h3><p>Từ ngày giờ sinh, mình hiểu tính cách của bạn hơn, và điều gì nuôi dưỡng bạn tốt nhất. Mọi lời gợi ý sau này của mình đều dựa trên nền đó.</p></div>
+<div class="card"><h3>2 · Mỗi giai đoạn đều có nhịp riêng</h3><p>Mỗi giai đoạn mười năm, mỗi năm, mỗi tháng, mỗi ngày và mỗi giờ đều có nhịp riêng của nó. Các nhịp ấy nối nhau thành một mạch. Khi bạn biết mình đang ở nhịp nào, bạn sẽ biết lúc nào nên tiến, lúc nào nên giữ, và lúc nào nên nghỉ ngơi.</p></div>
+<div class="card"><h3>3 · Việc cụ thể ngay trước mắt bạn</h3><p>Việc trong tháng tới, hay một quyết định hôm nay, mình sẽ xem riêng cho bạn. Nhưng mình vẫn nhìn lại nền của bạn và giai đoạn bạn đang ở, để gợi ý cho sát.</p></div>
 </div>
-<div class="card" style="margin-top:18px"><h3>Kể một lần, dùng xuyên suốt</h3>
+<div class="card" style="margin-top:18px"><h3>Bạn chỉ cần kể một lần, mình sẽ nhớ để đồng hành cùng bạn</h3>
 <div id="baseForm">
 <label for="baseName">Mình gọi bạn là gì cho thân mật? <span style="font-weight:400;color:#454c63">(không bắt buộc)</span></label>
-<input id="baseName" placeholder="Ví dụ: Nam" autocomplete="name">
-<label for="baseDob">Ngày sinh của bạn</label>
-<input id="baseDob" placeholder="Ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
-<label for="baseHour">Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao, có giờ thì nền tảng rõ hơn)</span></label>
+<input id="baseName" placeholder="Bạn hãy ghi tên của mình, ví dụ: Nam" autocomplete="name">
+<label for="baseDob">Bạn sinh ngày nào vậy?</label>
+<input id="baseDob" placeholder="Bạn hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
+<label for="baseHour">Bạn sinh vào khoảng giờ nào vậy? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao đâu, có giờ thì mình hiểu bạn rõ hơn)</span></label>
 <select id="baseHour"><option value="">Mình không nhớ rõ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option><option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option><option value="5">Khoảng 7 – 9 giờ sáng</option><option value="6">Khoảng 9 – 11 giờ trưa</option>
 <option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option><option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
 <option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
-<label for="basePlace">Nơi bạn sinh ra <span style="font-weight:400;color:#454c63">(không bắt buộc, để nền tảng đầy đủ hơn về sau)</span></label>
-<input id="basePlace" placeholder="Ví dụ: Thành phố Hồ Chí Minh" autocomplete="address-level2">
-<label for="baseGender">Bạn là nam hay nữ? <span style="font-weight:400;color:#454c63">(không bắt buộc, giúp tính rõ nhịp từng mười năm)</span></label>
-<select id="baseGender"><option value="">Mình không chia sẻ</option><option value="nam">Nam</option><option value="nu">Nữ</option></select>
-<button class="main" type="button" onclick="saveBaseProfile()">Dựng nền tảng của mình</button>
-<p class="reassure">Miễn phí, không cần đăng ký. Những điều này chỉ ở trên máy của bạn, bạn sửa hoặc xoá bất cứ lúc nào.</p>
+<label for="basePlace">Bạn sinh ra ở đâu vậy? <span style="font-weight:400;color:#454c63">(không bắt buộc đâu, để sau này mình hiểu bạn đầy đủ hơn)</span></label>
+<input id="basePlace" placeholder="Bạn hãy ghi nơi mình đang sống, ví dụ: Thành phố Hồ Chí Minh" autocomplete="address-level2">
+<label for="baseGender">Bạn là nam hay nữ vậy? <span style="font-weight:400;color:#454c63">(không bắt buộc đâu, giúp mình xem rõ nhịp từng mười năm của bạn)</span></label>
+<select id="baseGender"><option value="">Mình chưa muốn chia sẻ</option><option value="nam">Nam</option><option value="nu">Nữ</option></select>
+<button class="main" type="button" onclick="saveBaseProfile()">Mình kể xong rồi, bạn hãy nhớ giúp mình nhé</button>
+<p class="reassure">Hoàn toàn miễn phí, bạn không cần đăng ký đâu. Những điều này chỉ ở trên máy của bạn thôi, bạn sửa hoặc xoá bất cứ lúc nào cũng được.</p>
 </div>
 <div id="baseOut" aria-live="polite"></div></div>
 </section>
 
-<section id="cach-xem"><h2>Chọn cách xem bạn thích</h2>
-<p class="sub">Ngoài hai cách ở trên, bạn có thể thử các cách xem nổi tiếng trên thế giới. Hiện nay dùng miễn phí; giá ghi kèm là giá dự kiến khi mở gói, chưa thu tiền.</p>
-<div class="card" id="khu-vuc" style="margin-bottom:18px"><h3>🌍 Cách xem hợp với nơi bạn sống</h3>
-<p id="regionGuess">Mình tự đoán khu vực từ ngôn ngữ và múi giờ trên máy bạn — không xin vị trí, không gửi đi đâu. Chưa đúng thì bạn chọn lại nhé.</p>
-<label for="regionSel">Khu vực của bạn</label>
+<section id="cach-xem"><h2>Bạn thích cách xem nào, mình cùng bạn thử cách ấy nhé</h2>
+<p class="sub">Ngoài cách nhắn cho mình ở trên, bạn còn có thể thử nhiều cách xem nổi tiếng trên thế giới. Hiện tại bạn dùng miễn phí nhé. Giá ghi kèm chỉ là giá dự kiến khi mở gói, mình chưa thu tiền của bạn đâu.</p>
+<div class="card" id="khu-vuc" style="margin-bottom:18px"><h3>🌍 Mình chọn cách xem hợp với nơi bạn sống nhé</h3>
+<p id="regionGuess">Mình tự đoán khu vực từ ngôn ngữ và múi giờ trên máy của bạn. Mình không xin vị trí của bạn, cũng không gửi đi đâu cả. Nếu mình đoán chưa đúng, bạn hãy chọn lại giúp mình nhé.</p>
+<label for="regionSel">Bạn đang sống ở khu vực nào vậy?</label>
 <select id="regionSel" onchange="setRegion(this.value)">
 <option value="vn">Việt Nam</option><option value="eastasia">Đông Á</option><option value="sea">Đông Nam Á</option><option value="southasia">Nam Á</option><option value="europe">Châu Âu</option><option value="northamerica">Bắc Mỹ</option><option value="latam">Mỹ Latinh</option><option value="africa">Châu Phi</option><option value="middleeast">Trung Đông</option>
 </select>
 <div id="regionOut" aria-live="polite"></div>
-<p class="note">Ở khu vực nào cũng vậy, nền của bạn vẫn giữ nguyên: cả đời, từng giai đoạn, rồi việc trước mắt. Khu vực chỉ giúp mình chọn cách xem quen thuộc với bạn trước.</p></div>
-<div class="card" style="margin-bottom:18px"><h3>Kể một điều, mình tự chọn cách xem giúp bạn</h3>
-<p>Bạn chỉ cần kể điều đang băn khoăn. Hỏi về thời gian, tình cảm, công việc, tiền bạc hay giấc mơ — mình tự chọn cách xem phù hợp bên dưới, bạn không cần biết tên phương pháp. Thích cách nào riêng thì chọn ở ô bên cạnh.</p>
-<textarea id="agentQ" rows="2" placeholder="Ví dụ: Khi nào mình nên ký hợp đồng? Hoặc: Mình mơ thấy rắn và nước" aria-label="Điều bạn băn khoăn"></textarea>
-<label for="agentProg">Cách xem (không chọn cũng được)</label>
-<select id="agentProg"><option value="auto">Mình tự chọn giúp bạn</option><option value="core">Xem quẻ</option><option value="time">Thời điểm · ngày tốt</option><option value="tarot">Tarot</option><option value="numerology">Thần số học</option><option value="astro">Chiêm tinh mặt trời</option><option value="cards">Bài Tây</option><option value="lenormand">Lenormand</option><option value="rune">Rune</option><option value="dream">Giải giấc mơ</option><option value="goodday">Chọn ngày tốt</option><option value="sim">Số điện thoại · biển số</option><option value="xam">Xin xăm</option><option value="hop">Hợp tuổi · hợp đôi</option><option value="tuvi">Tử Vi</option><option value="battu">Bát Tự</option><option value="phongthuy">Phong thủy nhà</option><option value="birthchart">Bản đồ sao</option><option value="oracle">Thẻ Oracle</option><option value="baraja">Baraja</option><option value="palm">Chỉ tay</option><option value="face">Nhân tướng</option></select>
-<button class="main" type="button" onclick="agentAsk()">Nghe lời gợi ý</button>
-<label style="font-weight:400"><input type="checkbox" id="agentConsent" style="width:auto"> Cho phép mình nhớ phản hồi của bạn trên máy này để gợi ý sát hơn lần sau</label>
+<p class="note">Bạn sống ở khu vực nào cũng vậy, nền của bạn vẫn giữ nguyên: cả đời, từng giai đoạn, rồi việc trước mắt. Khu vực chỉ giúp mình chọn trước cách xem quen thuộc với bạn thôi.</p></div>
+<div class="card" style="margin-bottom:18px"><h3>Bạn hãy kể một điều, mình sẽ chọn cách xem hợp nhất cho bạn</h3>
+<p>Bạn chỉ cần kể ra những điều trong lòng thôi. Bạn hỏi về thời gian, tình cảm, công việc, tiền bạc hay giấc mơ đều được. Mình sẽ tự chọn cách xem hợp nhất cho bạn, bạn không cần biết tên cách xem đâu. Nếu bạn thích một cách riêng, bạn hãy chọn ở ô bên dưới nhé.</p>
+<textarea id="agentQ" rows="2" placeholder="Bạn hãy kể ở đây nhé, ví dụ: Khi nào mình nên ký hợp đồng?" aria-label="Điều bạn muốn kể với mình"></textarea>
+<label for="agentProg">Bạn muốn chọn cách xem nào? Không chọn cũng không sao</label>
+<select id="agentProg"><option value="auto">Bạn hãy tự chọn giúp mình</option><option value="core">Hỏi việc của mình</option><option value="time">Thời điểm · ngày tốt</option><option value="tarot">Tarot</option><option value="numerology">Thần số học</option><option value="astro">Chiêm tinh mặt trời</option><option value="cards">Bài Tây</option><option value="lenormand">Lenormand</option><option value="rune">Rune</option><option value="dream">Giải giấc mơ</option><option value="goodday">Chọn ngày tốt</option><option value="sim">Số điện thoại · biển số</option><option value="xam">Xin xăm</option><option value="hop">Hợp tuổi · hợp đôi</option><option value="tuvi">Tử Vi</option><option value="battu">Bát Tự</option><option value="phongthuy">Phong thủy nhà</option><option value="birthchart">Bản đồ sao</option><option value="oracle">Thẻ Oracle</option><option value="baraja">Baraja</option><option value="palm">Chỉ tay</option><option value="face">Nhân tướng</option></select>
+<button class="main" type="button" onclick="agentAsk()">Mình muốn nghe lời gợi ý của bạn</button>
+<label style="font-weight:400"><input type="checkbox" id="agentConsent" style="width:auto"> Bạn cho phép mình nhớ phản hồi của bạn trên máy này nhé, để lần sau mình gợi ý sát lòng bạn hơn</label>
 <div id="agentOut" aria-live="polite"></div></div>
 <div class="grid">
-<div class="card"><h3>🃏 Tarot</h3><p>Rút 3 lá cho điều đang băn khoăn. <b>Miễn phí nay · dự kiến 19.000đ</b></p><input id="tarotQ" placeholder="Ví dụ: Công việc sắp tới của mình ra sao?" aria-label="Câu hỏi Tarot"><button class="btn" type="button" onclick="drawTarot(this)">Rút 3 lá Tarot</button><div id="tarotOut" aria-live="polite"></div></div>
-<div class="card"><h3>🔢 Thần số học</h3><p>Con số đường đời từ ngày sinh của bạn. <b>Cơ bản miễn phí · báo cáo dự kiến 49.000đ</b></p><input id="numDob" placeholder="Ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh thần số học"><button class="btn" type="button" onclick="doNumerology(this)">Xem con số của mình</button><div id="numOut" aria-live="polite"></div></div>
-<div class="card"><h3>☀️ Chiêm tinh mặt trời</h3><p>Cung hoàng đạo và nhịp hôm nay của bạn. <b>Hằng ngày miễn phí trong gói</b></p><input id="astroDob" placeholder="Ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh chiêm tinh"><button class="btn" type="button" onclick="doAstro(this)">Xem cung của mình</button><div id="astroOut" aria-live="polite"></div></div>
-<div class="card"><h3>♠️ Bài Tây 52 lá</h3><p>Rút 3 lá bài Tây quen thuộc. <b>Miễn phí nay · dự kiến 19.000đ</b></p><button class="btn" type="button" onclick="drawCards(this)">Rút 3 lá bài Tây</button><div id="cardsOut" aria-live="polite"></div></div>
-<div class="card"><h3>🌿 Lenormand</h3><p>Bộ bài 36 lá châu Âu, đọc thành một câu chuyện. <b>Dự kiến 19.000đ</b></p><button class="btn" type="button" onclick="drawLenormand(this)">Rút 3 lá Lenormand</button><div id="lenOut" aria-live="polite"></div></div>
-<div class="card"><h3>ᚱ Rune Bắc Âu</h3><p>Bốc một ký tự cổ cho hôm nay. <b>Miễn phí nay</b></p><button class="btn" type="button" onclick="drawRune(this)">Bốc một Rune</button><div id="runeOut" aria-live="polite"></div></div>
-<div class="card"><h3>🌙 Giải giấc mơ</h3><p>Kể giấc mơ, mình gợi ý ý nghĩa nhẹ nhàng. <b>Miễn phí nay · sâu dự kiến 19.000đ</b></p><input id="dreamQ" placeholder="Ví dụ: Mình mơ thấy rắn và nước" aria-label="Giấc mơ của bạn"><button class="btn" type="button" onclick="doDream(this)">Giải giấc mơ</button><div id="dreamOut" aria-live="polite"></div></div>
-<div class="card"><h3>📅 Chọn ngày tốt</h3><p>Ngày dự định có thuận cho việc của bạn không. <b>Miễn phí nay</b></p><input id="goodDate" placeholder="Ví dụ: 20/12/2026" inputmode="numeric" aria-label="Ngày dự định"><button class="btn" type="button" onclick="doGoodDay(this)">Xem ngày này</button><div id="goodOut" aria-live="polite"></div></div>
-<div class="card"><h3>📱 Số điện thoại · biển số</h3><p>Dãy số của bạn mang nhịp gì. <b>Miễn phí nay · sâu dự kiến 19.000đ</b></p><input id="simNum" placeholder="Ví dụ: 0900 000 000" inputmode="numeric" aria-label="Dãy số của bạn"><button class="btn" type="button" onclick="doSim(this)">Xem dãy số</button><div id="simOut" aria-live="polite"></div></div>
+<div class="card"><h3>🃏 Tarot</h3><p>Bạn hãy nghĩ về điều đang băn khoăn, mình sẽ rút 3 lá Tarot cho bạn. <b>Miễn phí nay · dự kiến 19.000đ</b></p><input id="tarotQ" placeholder="Bạn hãy kể điều mình muốn hỏi nhé, ví dụ: Công việc sắp tới của mình ra sao?" aria-label="Điều bạn muốn hỏi Tarot"><button class="btn" type="button" onclick="drawTarot(this)">Mình muốn rút 3 lá Tarot</button><div id="tarotOut" aria-live="polite"></div></div>
+<div class="card"><h3>🔢 Thần số học</h3><p>Mình sẽ xem con số đường đời của bạn từ ngày sinh. <b>Cơ bản miễn phí · báo cáo dự kiến 49.000đ</b></p><input id="numDob" placeholder="Bạn hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh của bạn"><button class="btn" type="button" onclick="doNumerology(this)">Mình muốn xem con số của mình</button><div id="numOut" aria-live="polite"></div></div>
+<div class="card"><h3>☀️ Chiêm tinh mặt trời</h3><p>Mình sẽ xem cung hoàng đạo và nhịp hôm nay của bạn. <b>Hằng ngày miễn phí trong gói</b></p><input id="astroDob" placeholder="Bạn hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh của bạn"><button class="btn" type="button" onclick="doAstro(this)">Mình muốn xem cung của mình</button><div id="astroOut" aria-live="polite"></div></div>
+<div class="card"><h3>♠️ Bài Tây 52 lá</h3><p>Bạn hãy nghĩ về điều đang băn khoăn, mình sẽ rút 3 lá bài Tây quen thuộc cho bạn. <b>Miễn phí nay · dự kiến 19.000đ</b></p><button class="btn" type="button" onclick="drawCards(this)">Mình muốn rút 3 lá bài Tây</button><div id="cardsOut" aria-live="polite"></div></div>
+<div class="card"><h3>🌿 Lenormand</h3><p>Đây là bộ bài 36 lá của châu Âu. Mình sẽ rút và kể thành một câu chuyện cho bạn nghe. <b>Dự kiến 19.000đ</b></p><button class="btn" type="button" onclick="drawLenormand(this)">Mình muốn rút 3 lá Lenormand</button><div id="lenOut" aria-live="polite"></div></div>
+<div class="card"><h3>ᚱ Rune Bắc Âu</h3><p>Bạn hãy bốc một ký tự cổ cho hôm nay nhé, mình sẽ gợi ý ý nghĩa cho bạn. <b>Miễn phí nay</b></p><button class="btn" type="button" onclick="drawRune(this)">Mình muốn bốc một Rune</button><div id="runeOut" aria-live="polite"></div></div>
+<div class="card"><h3>🌙 Giải giấc mơ</h3><p>Bạn hãy kể giấc mơ của mình nhé, mình sẽ gợi ý ý nghĩa nhẹ nhàng cho bạn. <b>Miễn phí nay · sâu dự kiến 19.000đ</b></p><input id="dreamQ" placeholder="Bạn hãy kể giấc mơ của mình nhé, ví dụ: Mình mơ thấy rắn và nước" aria-label="Giấc mơ của bạn"><button class="btn" type="button" onclick="doDream(this)">Mình muốn nghe gợi ý về giấc mơ này</button><div id="dreamOut" aria-live="polite"></div></div>
+<div class="card"><h3>📅 Chọn ngày tốt</h3><p>Bạn đang dự định một ngày nào đó phải không? Mình sẽ xem ngày ấy có thuận cho việc của bạn không. <b>Miễn phí nay</b></p><input id="goodDate" placeholder="Bạn hãy ghi ngày mình dự định nhé, ví dụ: 20/12/2026" inputmode="numeric" aria-label="Ngày bạn dự định"><button class="btn" type="button" onclick="doGoodDay(this)">Mình muốn xem ngày này</button><div id="goodOut" aria-live="polite"></div></div>
+<div class="card"><h3>📱 Số điện thoại · biển số</h3><p>Dãy số quen thuộc của bạn mang nhịp gì, mình xem cùng bạn nhé. <b>Miễn phí nay · sâu dự kiến 19.000đ</b></p><input id="simNum" placeholder="Bạn hãy ghi dãy số của mình, ví dụ: 0900 000 000" inputmode="numeric" aria-label="Dãy số quen thuộc của bạn"><button class="btn" type="button" onclick="doSim(this)">Mình muốn xem dãy số của mình</button><div id="simOut" aria-live="polite"></div></div>
 
-<div class="card"><h3>🎋 Xin xăm</h3><p>Lắc một quẻ xăm lời thường cho điều đang hỏi. <b>Miễn phí</b></p><button class="btn" type="button" onclick="drawXam(this)">Lắc xăm</button><div id="xamOut" aria-live="polite"></div></div>
-<div class="card"><h3>💞 Hợp tuổi · hợp đôi</h3><p>Hai ngày sinh có nhịp hợp nhau không. <b>Dự kiến 49.000đ</b></p><input id="hop1" placeholder="Ngày sinh người thứ nhất: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh người thứ nhất"><input id="hop2" placeholder="Ngày sinh người thứ hai: 02/02/1992" inputmode="numeric" aria-label="Ngày sinh người thứ hai"><button class="btn" type="button" onclick="doHop(this)">Xem độ hợp</button><div id="hopOut" aria-live="polite"></div></div>
-<div class="card"><h3>🌌 Tử Vi cơ bản</h3><p>Mệnh, cung và nhịp năm nay từ ngày sinh. <b>Cơ bản miễn phí · trọn đời dự kiến 129.000đ</b></p><input id="tvDob" placeholder="Ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh tử vi"><button class="btn" type="button" onclick="doTuVi(this)">Xem tử vi cơ bản</button><div id="tvOut" aria-live="polite"></div></div>
-<div class="card"><h3>☯️ Bát Tự cơ bản</h3><p>Năm sinh thuộc hành gì, nhịp năm nay ra sao. <b>Dự kiến 99.000đ bản đầy đủ</b></p><input id="btDob" placeholder="Ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh bát tự"><button class="btn" type="button" onclick="doBatTu(this)">Xem bát tự cơ bản</button><div id="btOut" aria-live="polite"></div></div>
-<div class="card"><h3>🏠 Phong thủy nhà</h3><p>Hướng nhà và năm sinh có hợp nhau không. <b>Dự kiến 99.000đ</b></p><input id="ptYear" placeholder="Năm sinh: 1990" inputmode="numeric" aria-label="Năm sinh phong thủy"><select id="ptDir" aria-label="Hướng nhà"><option>Bắc</option><option>Đông Bắc</option><option>Đông</option><option>Đông Nam</option><option>Nam</option><option>Tây Nam</option><option>Tây</option><option>Tây Bắc</option></select><button class="btn" type="button" onclick="doPhongThuy(this)">Xem hướng nhà</button><div id="ptOut" aria-live="polite"></div></div>
-<div class="card"><h3>✨ Bản đồ sao cơ bản</h3><p>Mặt trời, mặt trăng gần đúng và nguyên tố của bạn. <b>Dự kiến 99.000đ bản đầy đủ</b></p><input id="bcDob" placeholder="Ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh bản đồ sao"><button class="btn" type="button" onclick="doBirthChart(this)">Xem bản đồ sao</button><div id="bcOut" aria-live="polite"></div></div>
-<div class="card"><h3>🕊️ Thẻ Oracle chữa lành</h3><p>Rút một thẻ lời nhắn cho hôm nay. <b>Trong gói tháng</b></p><button class="btn" type="button" onclick="drawOracle(this)">Rút thẻ hôm nay</button><div id="oracleOut" aria-live="polite"></div></div>
-<div class="card"><h3>🇪🇸 Baraja Tây Ban Nha</h3><p>Bộ bài 40 lá Địa Trung Hải, rút 3 lá. <b>Dự kiến 19.000đ</b></p><button class="btn" type="button" onclick="drawBaraja(this)">Rút 3 lá Baraja</button><div id="barajaOut" aria-live="polite"></div></div>
-<div class="card"><h3>✋ Chỉ tay tự quan sát</h3><p>Chọn điều bạn thấy trên bàn tay mình. <b>Dự kiến 49.000đ bản sâu</b></p><select id="palmSel" aria-label="Điều bạn thấy trên tay"><option value="0">Đường đời dài và rõ</option><option value="1">Đường trí tuệ dài, hơi dốc xuống</option><option value="2">Đường tâm đạo cong rõ</option><option value="3">Gò dưới ngón cái đầy đặn</option></select><button class="btn" type="button" onclick="doPalm(this)">Xem gợi ý</button><div id="palmOut" aria-live="polite"></div></div>
+<div class="card"><h3>🎋 Xin xăm</h3><p>Bạn hãy nghĩ về điều đang hỏi, rồi lắc một thẻ xăm nhé. Mình sẽ đọc bằng lời thường cho bạn nghe. <b>Miễn phí</b></p><button class="btn" type="button" onclick="drawXam(this)">Mình muốn lắc xăm</button><div id="xamOut" aria-live="polite"></div></div>
+<div class="card"><h3>💞 Hợp tuổi · hợp đôi</h3><p>Hai người có nhịp hợp nhau không, mình xem cùng bạn nhé. Bạn hãy ghi hai ngày sinh vào đây. <b>Dự kiến 49.000đ</b></p><input id="hop1" placeholder="Bạn hãy ghi ngày sinh người thứ nhất, ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh người thứ nhất"><input id="hop2" placeholder="Bạn hãy ghi ngày sinh người thứ hai, ví dụ: 02/02/1992" inputmode="numeric" aria-label="Ngày sinh người thứ hai"><button class="btn" type="button" onclick="doHop(this)">Mình muốn xem hai người có hợp nhau không</button><div id="hopOut" aria-live="polite"></div></div>
+<div class="card"><h3>🌌 Tử Vi cơ bản</h3><p>Mình sẽ xem tính cách và nhịp năm nay của bạn từ ngày sinh. <b>Cơ bản miễn phí · trọn đời dự kiến 129.000đ</b></p><input id="tvDob" placeholder="Bạn hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh của bạn"><button class="btn" type="button" onclick="doTuVi(this)">Mình muốn xem tử vi cơ bản</button><div id="tvOut" aria-live="polite"></div></div>
+<div class="card"><h3>☯️ Bát Tự cơ bản</h3><p>Năm sinh của bạn thuộc nhóm nào, nhịp năm nay ra sao, mình xem cùng bạn nhé. <b>Dự kiến 99.000đ bản đầy đủ</b></p><input id="btDob" placeholder="Bạn hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh của bạn"><button class="btn" type="button" onclick="doBatTu(this)">Mình muốn xem bát tự cơ bản</button><div id="btOut" aria-live="polite"></div></div>
+<div class="card"><h3>🏠 Phong thủy nhà</h3><p>Hướng nhà của bạn và năm sinh có hợp nhau không, mình xem cùng bạn nhé. <b>Dự kiến 99.000đ</b></p><input id="ptYear" placeholder="Bạn hãy ghi năm sinh của mình nhé, ví dụ: 1990" inputmode="numeric" aria-label="Năm sinh của bạn"><select id="ptDir" aria-label="Hướng nhà của bạn"><option>Bắc</option><option>Đông Bắc</option><option>Đông</option><option>Đông Nam</option><option>Nam</option><option>Tây Nam</option><option>Tây</option><option>Tây Bắc</option></select><button class="btn" type="button" onclick="doPhongThuy(this)">Mình muốn xem hướng nhà của mình</button><div id="ptOut" aria-live="polite"></div></div>
+<div class="card"><h3>✨ Bản đồ sao cơ bản</h3><p>Mình sẽ xem vị trí mặt trời, mặt trăng gần đúng, và nhóm tính cách của bạn. <b>Dự kiến 99.000đ bản đầy đủ</b></p><input id="bcDob" placeholder="Bạn hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh của bạn"><button class="btn" type="button" onclick="doBirthChart(this)">Mình muốn xem bản đồ sao của mình</button><div id="bcOut" aria-live="polite"></div></div>
+<div class="card"><h3>🕊️ Thẻ Oracle chữa lành</h3><p>Bạn hãy rút một thẻ lời nhắn cho hôm nay nhé. <b>Trong gói tháng</b></p><button class="btn" type="button" onclick="drawOracle(this)">Mình muốn rút thẻ hôm nay</button><div id="oracleOut" aria-live="polite"></div></div>
+<div class="card"><h3>🇪🇸 Baraja Tây Ban Nha</h3><p>Đây là bộ bài 40 lá vùng Địa Trung Hải. Mình sẽ rút 3 lá cho bạn. <b>Dự kiến 19.000đ</b></p><button class="btn" type="button" onclick="drawBaraja(this)">Mình muốn rút 3 lá Baraja</button><div id="barajaOut" aria-live="polite"></div></div>
+<div class="card"><h3>✋ Chỉ tay tự quan sát</h3><p>Bạn hãy nhìn bàn tay mình một chút, rồi chọn điều bạn thấy nhé. <b>Dự kiến 49.000đ bản sâu</b></p><select id="palmSel" aria-label="Điều bạn thấy trên bàn tay mình"><option value="0">Đường đời dài và rõ</option><option value="1">Đường trí tuệ dài, hơi dốc xuống</option><option value="2">Đường tâm đạo cong rõ</option><option value="3">Gò dưới ngón cái đầy đặn</option></select><button class="btn" type="button" onclick="doPalm(this)">Mình muốn nghe gợi ý</button><div id="palmOut" aria-live="polite"></div></div>
 </div>
-<details><summary>Xem tất cả chương trình trên thế giới và giá dự kiến</summary>
-<p><b>Đông Á:</b> Hỏi việc sâu cùng thầy (đã có, sâu 29.000đ), Tử Vi trọn đời 129.000đ, Bát Tự 99.000đ, phong thủy nhà 99.000đ, hợp tuổi 49.000đ, xin xăm miễn phí — sắp mở dần.</p>
-<p><b>Âu–Mỹ:</b> Tarot Celtic Cross 29.000đ, bản đồ sao sinh 99.000đ, hợp đôi 79.000đ, vận hành sao trong gói tháng 49.000đ, oracle trong gói.</p>
-<p><b>Nam Á:</b> Jyotish 149.000đ và Vastu 99.000đ khi có chuyên gia bản địa kiểm chứng. <b>Chỉ tay/nhân tướng:</b> 49.000đ khi kiểm xong riêng tư ảnh. <b>Bài địa phương</b> baraja/Kipper/Sibilla: 19.000đ.</p>
-<p>Mình không bắt chước nghi lễ thiêng của tôn giáo nào. Cũng không hù doạ, không phán chắc, không bán giải hạn. Kết quả chỉ để bạn tham khảo.</p></details>
+<details><summary>Bạn muốn xem thêm các cách xem khác và giá dự kiến không?</summary>
+<p><b>Đông Á:</b> bạn có thể hỏi việc sâu hơn (29.000đ), xem Tử Vi trọn đời 129.000đ, Bát Tự 99.000đ, phong thủy nhà 99.000đ, hợp tuổi 49.000đ, và xin xăm miễn phí. Mình sẽ mở dần cho bạn nhé.</p>
+<p><b>Âu–Mỹ:</b> Tarot Celtic Cross 29.000đ, bản đồ sao lúc sinh 99.000đ, hợp đôi 79.000đ, nhịp sao hằng tháng trong gói tháng 49.000đ, và thẻ lời nhắn trong gói.</p>
+<p><b>Nam Á:</b> Jyotish (cách xem sao của Ấn Độ) 149.000đ và Vastu (cách xem nhà của Ấn Độ) 99.000đ, khi có chuyên gia bản địa kiểm chứng giúp mình. <b>Chỉ tay và nhân tướng:</b> 49.000đ, khi mình kiểm xong phần riêng tư của ảnh. <b>Bài địa phương</b> như Baraja, Kipper, Sibilla: 19.000đ.</p>
+<p>Mình không bắt chước nghi lễ thiêng của tôn giáo nào đâu. Mình cũng không hù doạ bạn, không phán chắc điều gì, và không bán giải hạn. Mọi lời gợi ý chỉ để bạn tham khảo thôi nhé.</p></details>
 </section>
 
-<section id="buoi-sang"><h2>Buổi sáng của bạn</h2>
-<p class="sub">Mỗi sáng, bạn sẽ thấy một lời chúc và vài gợi ý nhỏ cho ngày hôm nay. Bạn chỉ cần điền một lần, lần sau trang sẽ nhớ.</p>
+<section id="buoi-sang"><h2>Chào buổi sáng, bạn của mình</h2>
+<p class="sub">Mỗi sáng, mình sẽ chào bạn bằng một lời chúc và vài gợi ý nhỏ cho ngày hôm nay. Bạn chỉ cần kể cho mình một lần thôi, lần sau mình sẽ nhớ bạn.</p>
 <div id="dailyForm">
 <label for="dName">Mình gọi bạn là gì cho thân mật?</label>
-<input id="dName" placeholder="Ví dụ: Nam" autocomplete="name">
-<label for="dDob">Ngày sinh của bạn</label>
-<input id="dDob" placeholder="Ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
-<label for="dHour">Bạn sinh vào khoảng giờ nào? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
+<input id="dName" placeholder="Bạn hãy ghi tên của mình, ví dụ: Nam" autocomplete="name">
+<label for="dDob">Bạn sinh ngày nào vậy?</label>
+<input id="dDob" placeholder="Bạn hãy ghi ngày sinh của mình, ví dụ: 01/01/1990" autocomplete="bday" inputmode="numeric">
+<label for="dHour">Bạn sinh vào khoảng giờ nào vậy? <span style="font-weight:400;color:#454c63">(không nhớ cũng không sao)</span></label>
 <select id="dHour"><option value="">Mình không nhớ rõ</option>
 <option value="1">Khoảng 11 giờ đêm – 1 giờ sáng</option><option value="2">Khoảng 1 – 3 giờ sáng</option>
 <option value="3">Khoảng 3 – 5 giờ sáng</option><option value="4">Khoảng 5 – 7 giờ sáng</option>
@@ -568,109 +568,109 @@ details>*{display:block}
 <option value="7">Khoảng 11 giờ trưa – 1 giờ chiều</option><option value="8">Khoảng 1 – 3 giờ chiều</option>
 <option value="9">Khoảng 3 – 5 giờ chiều</option><option value="10">Khoảng 5 – 7 giờ tối</option>
 <option value="11">Khoảng 7 – 9 giờ tối</option><option value="12">Khoảng 9 – 11 giờ đêm</option></select>
-<label for="dCity">Nơi bạn đang sống <span style="font-weight:400;color:#454c63">(để mình xem thời tiết giúp bạn, không bắt buộc)</span></label>
-<input id="dCity" placeholder="Ví dụ: Thành phố Hồ Chí Minh" autocomplete="address-level2">
-<button class="main" onclick="saveDailyProfile()">Lưu lại, mỗi sáng chào mình nhé</button>
-<p class="reassure">Thông tin này chỉ lưu trên máy của bạn. Tên thành phố được dùng để tra thời tiết.</p>
+<label for="dCity">Bạn đang sống ở đâu vậy? <span style="font-weight:400;color:#454c63">(để mình xem thời tiết giúp bạn, không bắt buộc đâu)</span></label>
+<input id="dCity" placeholder="Bạn hãy ghi nơi mình đang sống, ví dụ: Thành phố Hồ Chí Minh" autocomplete="address-level2">
+<button class="main" onclick="saveDailyProfile()">Mình kể xong rồi, mỗi sáng bạn chào mình nhé</button>
+<p class="reassure">Thông tin này chỉ lưu trên máy của bạn thôi. Tên thành phố của bạn được dùng để mình tra thời tiết giúp bạn.</p>
 </div>
 <div id="dailyResult" hidden></div>
 </section>
 
-<section id="nhat-ky"><h2>Nhật ký của bạn</h2>
-<p class="sub">Nơi bạn ghi lại cảm xúc mỗi ngày và những điều đã từng băn khoăn. Tất cả chỉ ở trên máy của bạn thôi, không đi đâu cả. Vài ngày sau quay lại, bạn sẽ thấy lòng mình đã đi được một đoạn thế nào.</p>
+<section id="nhat-ky"><h2>Nhật ký nhỏ của bạn</h2>
+<p class="sub">Đây là nơi bạn ghi lại cảm xúc mỗi ngày, và những điều trong lòng mình. Tất cả chỉ ở trên máy của bạn thôi, không đi đâu cả. Vài ngày sau bạn quay lại, bạn sẽ thấy lòng mình đã đi được một đoạn thế nào.</p>
 <label for="jMood">Hôm nay lòng bạn thế nào?</label>
 <select id="jMood"><option>Bình yên</option><option>Vui</option><option>Lo lắng</option><option>Mệt mỏi</option><option>Hy vọng</option><option>Buồn</option></select>
-<label for="jText">Viết vài dòng cho hôm nay, nếu bạn muốn</label>
+<label for="jText">Bạn hãy viết vài dòng cho hôm nay nhé, nếu bạn muốn</label>
 <div class="chipsStart" aria-label="Gợi ý viết nhật ký"><button type="button" onclick="journalPrompt(this)">Hôm nay mình thấy lòng nhẹ hơn vì…</button><button type="button" onclick="journalPrompt(this)">Điều mình đang lo nhất lúc này là…</button><button type="button" onclick="journalPrompt(this)">Một việc nhỏ mình sẽ làm ngày mai là…</button></div>
-<textarea id="jText" rows="3" placeholder="Ví dụ: Hôm nay mình đã quyết định nhận việc mới. Tuần này mình sẽ thong thả chuẩn bị hồ sơ."></textarea>
-<button class="main" onclick="saveJournal()">Giữ lại dòng này cho mình</button>
+<textarea id="jText" rows="3" placeholder="Bạn hãy viết ở đây nhé, ví dụ: Hôm nay mình đã quyết định nhận việc mới."></textarea>
+<button class="main" onclick="saveJournal()">Mình muốn giữ lại dòng này</button>
 <div id="jList"></div>
-<h3 style="margin-top:28px">Những điều bạn đã từng băn khoăn</h3>
+<h3 style="margin-top:28px">Những điều bạn đã kể với mình trước đây</h3>
 <div id="learnStats"></div>
 <div id="historyList"></div>
 </section>
 
-<section id="bai-viet"><h2>Bài viết cho lòng nhẹ hơn</h2>
-<p class="sub">Những điều nhiều người cũng từng băn khoăn như bạn, được kể lại bằng lời dễ nghe. Bạn ghé <a href="baiviet/">trang bài viết</a> xem thêm nhé.</p>
+<section id="bai-viet"><h2>Mời bạn đọc vài bài viết cho lòng nhẹ hơn</h2>
+<p class="sub">Nhiều người cũng từng băn khoăn như bạn vậy. Mình kể lại những điều ấy bằng lời dễ nghe, để lòng bạn nhẹ hơn. Mời bạn ghé <a href="baiviet/">trang bài viết</a> xem thêm nhé.</p>
 <div class="grid">
-<div class="card"><h3><a href="baiviet/chua-lanh-la-gi-bat-dau-tu-dau-khi-dang-met-moi.html">Chữa lành là gì? Bắt đầu từ đâu khi đang mệt mỏi?</a></h3><p>Khi lòng mệt mà không gọi tên được, bắt đầu từ những bước nhỏ nào?</p></div>
-<div class="card"><h3><a href="baiviet/van-menh-co-thay-doi-duoc-khong-goc-nhin-tinh-tao.html">Vận mệnh có thay đổi được không? Góc nhìn tỉnh táo</a></h3><p>Số phận có cố định không, và phần nào nằm trong tay bạn?</p></div>
-<div class="card"><h3><a href="baiviet/phong-thuy-nha-o-5-dieu-nguoi-moi-nen-kiem-tra-truoc-tien.html">Phong thủy nhà ở: 5 điều người mới nên kiểm tra trước tiên</a></h3><p>Những điều đơn giản trong nhà ảnh hưởng đến cảm giác sống mỗi ngày.</p></div>
-<div class="card"><h3><a href="baiviet/so-dien-thoai-phong-thuy-xem-nhu-the-nao-so-dep-co-that-su-hop-menh.html">Số điện thoại phong thủy xem như thế nào? Số đẹp có thật sự hợp mệnh?</a></h3><p>Chọn số điện thoại thế nào cho yên tâm mà không tốn tiền oan.</p></div>
-<div class="card"><h3><a href="baiviet/xem-boi-su-nghiep-nen-doi-viec-hay-o-lai.html">Xem bói sự nghiệp: nên đổi việc hay ở lại?</a></h3><p>Khi phân vân chuyện công việc, hỏi sao cho ra quyết định rõ ràng.</p></div>
-<div class="card"><h3><a href="baiviet/xem-boi-tinh-duyen-hoi-sao-cho-khong-tu-lam-minh-dau.html">Xem bói tình duyên: hỏi sao cho không tự làm mình đau?</a></h3><p>Hỏi chuyện tình cảm thế nào để nhẹ lòng hơn, không tự làm khổ mình.</p></div>
-</div><p style="margin-top:18px"><a class="btn" href="baiviet/">Đọc thêm các bài khác</a></p></section>
+<div class="card"><h3><a href="baiviet/chua-lanh-la-gi-bat-dau-tu-dau-khi-dang-met-moi.html">Chữa lành là gì? Bắt đầu từ đâu khi đang mệt mỏi?</a></h3><p>Khi lòng bạn mệt mà chưa gọi tên được, bạn hãy bắt đầu từ những bước nhỏ này nhé.</p></div>
+<div class="card"><h3><a href="baiviet/van-menh-co-thay-doi-duoc-khong-goc-nhin-tinh-tao.html">Vận mệnh có thay đổi được không? Góc nhìn tỉnh táo</a></h3><p>Số phận có cố định không, và phần nào vẫn nằm trong tay bạn? Mời bạn đọc cùng mình.</p></div>
+<div class="card"><h3><a href="baiviet/phong-thuy-nha-o-5-dieu-nguoi-moi-nen-kiem-tra-truoc-tien.html">Phong thủy nhà ở: 5 điều người mới nên kiểm tra trước tiên</a></h3><p>Những điều đơn giản trong nhà của bạn ảnh hưởng đến cảm giác sống mỗi ngày thế nào?</p></div>
+<div class="card"><h3><a href="baiviet/so-dien-thoai-phong-thuy-xem-nhu-the-nao-so-dep-co-that-su-hop-menh.html">Số điện thoại phong thủy xem như thế nào? Số đẹp có thật sự hợp mệnh?</a></h3><p>Bạn chọn số điện thoại thế nào cho yên tâm, mà không tốn tiền oan?</p></div>
+<div class="card"><h3><a href="baiviet/xem-boi-su-nghiep-nen-doi-viec-hay-o-lai.html">Xem bói sự nghiệp: nên đổi việc hay ở lại?</a></h3><p>Khi bạn phân vân chuyện công việc, bạn hỏi thế nào để quyết định rõ ràng hơn?</p></div>
+<div class="card"><h3><a href="baiviet/xem-boi-tinh-duyen-hoi-sao-cho-khong-tu-lam-minh-dau.html">Xem bói tình duyên: hỏi sao cho không tự làm mình đau?</a></h3><p>Bạn hỏi chuyện tình cảm thế nào để nhẹ lòng hơn, không tự làm khổ mình?</p></div>
+</div><p style="margin-top:18px"><a class="btn" href="baiviet/">Mình muốn đọc thêm các bài khác</a></p></section>
 
-<section id="chia-se"><h2>Chia sẻ niềm vui, nhận lượt xem miễn phí</h2>
-<p class="sub">Nếu thấy nhẹ lòng hơn, bạn có thể chia sẻ video hoặc thẻ này cho bạn bè. Phần này chỉ hiện khi bạn đã xem xong và thấy lòng nhẹ hơn. Đây là quà cảm ơn tự nguyện thôi, bạn không cần khen hay nói điều gì không thật đâu.</p>
+<section id="chia-se"><h2>Bạn hãy chia sẻ niềm vui này cùng bạn bè nhé</h2>
+<p class="sub">Nếu bạn thấy lòng mình nhẹ hơn, bạn có thể chia sẻ video hoặc thẻ này cho bạn bè. Đây là món quà cảm ơn tự nguyện thôi. Bạn không cần khen mình, cũng không cần nói điều gì không thật đâu.</p>
 <div class="shareGrid">
-<div class="shareCard"><b>+30 điểm</b><h3>Chia sẻ Facebook</h3><p>Đăng thẻ hoặc kết quả lên Facebook công khai, gửi link về đây, bạn nhận 30 điểm.</p></div>
-<div class="shareCard"><b>+90 điểm</b><h3>Đăng video TikTok / YouTube</h3><p>Đăng video dọc công khai lên TikTok hoặc YouTube, gửi link về đây, bạn nhận 90 điểm.</p></div>
-<div class="shareCard"><b>+30 điểm</b><h3>Mời bạn bè</h3><p>Bạn bè dùng mã mời của bạn xem thử lần đầu xong, bạn được thêm 30 điểm. Bạn bè xem thử miễn phí, không cần đăng ký.</p></div>
+<div class="shareCard"><b>+30 điểm</b><h3>Chia sẻ lên Facebook</h3><p>Bạn hãy đăng thẻ hoặc kết quả lên Facebook công khai nhé. Rồi bạn gửi link về đây, mình sẽ tặng bạn 30 điểm.</p></div>
+<div class="shareCard"><b>+90 điểm</b><h3>Đăng video lên TikTok hoặc YouTube</h3><p>Bạn hãy đăng video dọc công khai lên TikTok hoặc YouTube nhé. Rồi bạn gửi link về đây, mình sẽ tặng bạn 90 điểm.</p></div>
+<div class="shareCard"><b>+30 điểm</b><h3>Mời bạn bè cùng thử</h3><p>Bạn hãy mời bạn bè dùng mã mời của bạn nhé. Khi bạn bè xem thử lần đầu xong, mình sẽ tặng bạn thêm 30 điểm. Bạn bè của bạn xem thử miễn phí, không cần đăng ký đâu.</p></div>
 </div>
-<p class="note">Hiện trang chưa thu tiền nên lượt tặng được ghi nhận trước trên máy của bạn, để dùng khi mở bản trả phí. Mỗi tháng tối đa 270 điểm từ chia sẻ, điểm tặng dùng trong 90 ngày. Mỗi bài đăng chỉ tính một lần. Bản này chưa có máy chủ xác thực nên lượt bạn bè mời sẽ được đối chiếu khi có tài khoản; bạn cứ giữ mã mời của mình nhé. Nội dung là nhân vật đồng hành AI, giải trí và tham khảo.</p>
-<h3>Mã mời riêng của bạn</h3>
-<div class="shareCode" id="shareCode">Đang tạo mã…</div>
-<div class="elRow" style="max-width:none"><input type="text" id="inviteLink" readonly aria-label="Liên kết mời bạn bè"><button class="main" type="button" onclick="copyInvite()" style="width:auto">Sao chép liên kết mời</button></div>
+<p class="note">Hiện tại mình chưa thu tiền, nên điểm tặng sẽ được ghi nhận trước trên máy của bạn, để bạn dùng khi mở bản trả phí. Mỗi tháng bạn nhận tối đa 270 điểm từ chia sẻ, và điểm tặng dùng trong 90 ngày. Mỗi bài đăng chỉ tính một lần thôi nhé. Hiện tại mình chưa có máy chủ xác thực, nên điểm mời bạn bè sẽ được đối chiếu khi có tài khoản. Bạn cứ giữ mã mời của mình nhé. Nội dung chia sẻ là nhân vật đồng hành AI, để giải trí và tham khảo thôi.</p>
+<h3>Đây là mã mời riêng của bạn</h3>
+<div class="shareCode" id="shareCode">Mình đang tạo mã cho bạn…</div>
+<div class="elRow" style="max-width:none"><input type="text" id="inviteLink" readonly aria-label="Liên kết mời bạn bè"><button class="main" type="button" onclick="copyInvite()" style="width:auto">Mình muốn sao chép liên kết mời</button></div>
 <p class="note" id="copyInviteThanks"></p>
-<h3>Video và thẻ của bạn</h3>
-<p class="note">Chữ trên video/thẻ mặc định không có tên, ngày sinh hay số điện thoại. Bạn xem trước và sửa chữ cho vừa lòng mình rồi mới tạo nhé.</p>
-<label for="shareHook">Câu mở đầu chạm lòng người xem</label>
-<input id="shareHook" value="Hôm nay của con, ông thấy một điều này…">
-<label for="shareLine">Ý chính muốn gửi bạn bè</label>
+<h3>Video và thẻ của riêng bạn</h3>
+<p class="note">Chữ trên video và thẻ của bạn mặc định không có tên, ngày sinh hay số điện thoại đâu. Bạn hãy xem trước nhé, sửa chữ cho vừa lòng mình, rồi mới tạo.</p>
+<label for="shareHook">Bạn muốn câu mở đầu thế nào để chạm lòng người xem?</label>
+<input id="shareHook" value="Hôm nay của bạn, mình thấy một điều này…">
+<label for="shareLine">Ý chính bạn muốn gửi tới bạn bè là gì?</label>
 <textarea id="shareLine" rows="2">Cứ thong thả một nhịp. Việc khó thường rõ dần khi mình không vội. Chúc bạn quyết định cho yên lòng.</textarea>
 <canvas id="sharePreview" width="360" height="640" aria-label="Xem trước video và thẻ chia sẻ dọc"></canvas>
 <div class="elRow" style="max-width:none;justify-content:center">
-<button class="main" type="button" onclick="makeShareVideo()" style="width:auto">Tạo video dọc để đăng TikTok/YouTube</button>
-<button class="ghost" type="button" onclick="makeShareCard()" style="width:auto">Tải thẻ ảnh để đăng Facebook</button>
+<button class="main" type="button" onclick="makeShareVideo()" style="width:auto">Mình muốn tạo video dọc để đăng TikTok hoặc YouTube</button>
+<button class="ghost" type="button" onclick="makeShareCard()" style="width:auto">Mình muốn tải thẻ ảnh để đăng Facebook</button>
 </div>
 <p class="note" id="shareMakeNote"></p>
-<h3>Gửi link bài đã đăng, nhận lượt tặng</h3>
-<div class="elRow" style="max-width:none"><input type="url" inputmode="url" id="shareLink" aria-label="Đường link bài đã đăng của bạn" placeholder="Dán đường link Facebook, TikTok hoặc YouTube của bạn"><button class="main" type="button" onclick="submitShareFromUI()" style="width:auto">Gửi link, nhận lượt tặng</button></div>
+<h3>Bạn đã đăng bài rồi thì gửi link cho mình nhé</h3>
+<div class="elRow" style="max-width:none"><input type="url" inputmode="url" id="shareLink" aria-label="Đường link bài bạn đã đăng" placeholder="Bạn hãy dán đường link Facebook, TikTok hoặc YouTube của mình vào đây nhé"><button class="main" type="button" onclick="submitShareFromUI()" style="width:auto">Mình gửi link đây, bạn ghi điểm tặng cho mình nhé</button></div>
 <p class="note" id="shareCredit" aria-live="polite"></p>
 <div id="shareList"></div>
 </section>
 
-<section id="gia"><h2>Điểm đồng hành và gói sắp mở</h2>
-<div class="card"><h3>Ví điểm của bạn</h3><p id="pointsBalance" aria-live="polite">Đang mở ví điểm…</p><p class="note">Cách tính dự kiến: phần chính mỗi lượt 30 điểm, hỏi tiếp 10 điểm, mở phần sâu thêm 70 điểm. Chia sẻ Facebook tặng 30 điểm, video TikTok/YouTube tặng 90 điểm, mời bạn bè tặng 30 điểm. Điểm tặng dùng trong 90 ngày, điểm mua dự kiến 12 tháng, không đổi thành tiền mặt và không chuyển nhượng. Ví điểm hiện chỉ lưu trên trình duyệt này, chưa phải tài khoản hay tiền thật: đổi máy, xoá dữ liệu trình duyệt hoặc lâu không dùng có thể làm mất điểm và lịch sử, trang chưa khôi phục được.</p><div class="elRow" style="max-width:none"><button class="btn" type="button" onclick="location.href='thanh-toan.html'" style="width:auto">Nạp 29.000đ · 300 điểm</button><button class="btn" type="button" onclick="topupInterest('Nạp 49.000đ được 600 điểm')" style="width:auto">49.000đ · 600 điểm</button><button class="btn" type="button" onclick="topupInterest('Nạp 99.000đ được 1.400 điểm')" style="width:auto">99.000đ · 1.400 điểm</button></div><p class="note" id="pointsThanks" aria-live="polite"></p></div>
-<p class="sub">Hiện nay bạn dùng miễn phí, chưa thu tiền. Các gói dưới đây là dự kiến để bạn xem trước; khi mở bán, giá và quyền lợi sẽ được báo rõ trước khi bạn quyết định, không tự trừ tiền.</p>
+<section id="gia"><h2>Điểm đồng hành của bạn và những gói sắp mở</h2>
+<div class="card"><h3>Đây là ví điểm của bạn</h3><p id="pointsBalance" aria-live="polite">Mình đang mở ví điểm cho bạn…</p><p class="note">Mình tính điểm dự kiến như thế này nhé. Phần chính mỗi lượt là 30 điểm. Bạn hỏi tiếp là 10 điểm. Bạn mở phần sâu thêm là 70 điểm. Bạn chia sẻ Facebook, mình tặng 30 điểm. Bạn đăng video TikTok hoặc YouTube, mình tặng 90 điểm. Bạn mời bạn bè, mình tặng 30 điểm. Điểm tặng bạn dùng trong 90 ngày. Điểm mua dự kiến bạn dùng trong 12 tháng. Điểm không đổi thành tiền mặt, cũng không chuyển nhượng được. Ví điểm hiện chỉ lưu trên trình duyệt này thôi, chưa phải tài khoản hay tiền thật đâu. Nếu bạn đổi máy, xoá dữ liệu trình duyệt, hoặc lâu không dùng, điểm và lịch sử có thể bị mất, và mình chưa khôi phục được cho bạn.</p><div class="elRow" style="max-width:none"><button class="btn" type="button" onclick="location.href='thanh-toan.html'" style="width:auto">Mình muốn nạp 29.000đ để có 300 điểm</button><button class="btn" type="button" onclick="topupInterest('Nạp 49.000đ được 600 điểm')" style="width:auto">Mình quan tâm gói nạp 49.000đ được 600 điểm</button><button class="btn" type="button" onclick="topupInterest('Nạp 99.000đ được 1.400 điểm')" style="width:auto">Mình quan tâm gói nạp 99.000đ được 1.400 điểm</button></div><p class="note" id="pointsThanks" aria-live="polite"></p></div>
+<p class="sub">Hiện tại bạn đang dùng miễn phí, mình chưa thu tiền của bạn đâu. Các gói dưới đây chỉ là dự kiến để bạn xem trước thôi. Khi mở bán, mình sẽ báo rõ giá và quyền lợi trước khi bạn quyết định, và không tự trừ tiền của bạn.</p>
 <div class="priceGrid">
-<div class="priceCard"><span class="soon">Đang dùng</span><h3>Miễn phí</h3><b>0đ</b><ul><li>Buổi sáng cơ bản</li><li>Phần chính của mỗi lượt, khoảng 70% nội dung</li><li>3 lượt nhắn tin mỗi tháng khi mở bản trả phí</li><li>Đọc bài viết</li></ul><button class="btn" type="button" onclick="planInterest('Miễn phí')">Tôi quan tâm</button></div>
-<div class="priceCard"><span class="soon">Sắp mở</span><h3>Một lượt sâu</h3><b>29.000đ</b><ul><li>Phần sâu khoảng 30%: từng chặng, thời điểm chốt việc, kế hoạch 7–30 ngày</li><li>Một mạch hỏi sâu</li><li>Hỏi tiếp liên quan</li><li>Video hoặc thẻ chia sẻ</li></ul><button class="btn" type="button" onclick="planInterest('Một lượt sâu 29.000đ')">Báo tôi khi mở</button></div>
-<div class="priceCard"><span class="soon">Sắp mở</span><h3>Thân Tín</h3><b>49.000đ/tháng</b><ul><li>30 lượt mỗi tháng</li><li>Buổi sáng đầy đủ</li><li>Nhật ký đồng bộ khi có tài khoản</li><li>Nói chuyện trực tiếp khi giai đoạn 2 mở</li></ul><button class="btn" type="button" onclick="planInterest('Thân Tín 49.000đ/tháng')">Báo tôi khi mở</button></div>
-<div class="priceCard"><span class="soon">Sắp mở</span><h3>Chăm Sóc</h3><b>99.000đ/tháng</b><ul><li>100 lượt mỗi tháng</li><li>Ưu tiên hỗ trợ</li><li>Báo cáo nhìn lại mỗi tháng</li><li>Ưu đãi chuyên gia thật</li></ul><button class="btn" type="button" onclick="planInterest('Chăm Sóc 99.000đ/tháng')">Báo tôi khi mở</button></div>
-<div class="priceCard"><span class="soon">Sắp mở</span><h3>Chuyên gia thật</h3><b>từ 299.000đ/30 phút</b><ul><li>Chỉ mở khi chuyên gia đã xác minh</li><li>Quy tắc ứng xử rõ ràng</li><li>Đổi lịch và hoàn tiền minh bạch</li></ul><button class="btn" type="button" onclick="planInterest('Chuyên gia thật từ 299.000đ')">Báo tôi khi mở</button></div>
+<div class="priceCard"><span class="soon">Bạn đang dùng gói này</span><h3>Miễn phí</h3><b>0đ</b><ul><li>Lời chào buổi sáng cơ bản</li><li>Bạn đọc được phần chính của mỗi lượt, khoảng 70% nội dung</li><li>Mỗi tháng bạn có 3 lượt nhắn tin khi mở bản trả phí</li><li>Bạn đọc bài viết thoải mái</li></ul><button class="btn" type="button" onclick="planInterest('Miễn phí')">Mình quan tâm gói này</button></div>
+<div class="priceCard"><span class="soon">Sắp mở cho bạn</span><h3>Một lượt sâu</h3><b>29.000đ</b><ul><li>Bạn đọc thêm phần sâu khoảng 30%: từng chặng của việc, thời điểm nên chốt việc, và kế hoạch 7–30 ngày</li><li>Bạn hỏi sâu trong một mạch liền</li><li>Bạn hỏi tiếp những điều liên quan</li><li>Bạn tạo video hoặc thẻ để chia sẻ</li></ul><button class="btn" type="button" onclick="planInterest('Một lượt sâu 29.000đ')">Khi mở, bạn báo cho mình nhé</button></div>
+<div class="priceCard"><span class="soon">Sắp mở cho bạn</span><h3>Thân Tín</h3><b>49.000đ/tháng</b><ul><li>Mỗi tháng bạn có 30 lượt</li><li>Lời chào buổi sáng đầy đủ cho bạn</li><li>Nhật ký của bạn được đồng bộ khi có tài khoản</li><li>Bạn nói chuyện trực tiếp khi mình mở giai đoạn 2</li></ul><button class="btn" type="button" onclick="planInterest('Thân Tín 49.000đ/tháng')">Khi mở, bạn báo cho mình nhé</button></div>
+<div class="priceCard"><span class="soon">Sắp mở cho bạn</span><h3>Chăm Sóc</h3><b>99.000đ/tháng</b><ul><li>Mỗi tháng bạn có 100 lượt</li><li>Bạn được ưu tiên hỗ trợ</li><li>Mỗi tháng mình gửi bạn một bản nhìn lại</li><li>Bạn được ưu đãi khi gặp chuyên gia thật</li></ul><button class="btn" type="button" onclick="planInterest('Chăm Sóc 99.000đ/tháng')">Khi mở, bạn báo cho mình nhé</button></div>
+<div class="priceCard"><span class="soon">Sắp mở cho bạn</span><h3>Chuyên gia thật</h3><b>từ 299.000đ/30 phút</b><ul><li>Mình chỉ mở khi chuyên gia đã được xác minh</li><li>Quy tắc ứng xử rõ ràng, để bạn yên tâm</li><li>Bạn đổi lịch và hoàn tiền minh bạch</li></ul><button class="btn" type="button" onclick="planInterest('Chuyên gia thật từ 299.000đ')">Khi mở, bạn báo cho mình nhé</button></div>
 </div>
 <p class="note" id="planThanks" aria-live="polite"></p>
-<h3>Bạn muốn được báo khi mở gói?</h3>
-<p class="note">Để lại email trong danh sách chờ. Hiện chưa có máy chủ nhận email nên địa chỉ chỉ lưu trên máy của bạn để bạn nhớ; trang sẽ nói rõ khi hệ thống gửi thư thật sẵn sàng. Không gửi thư rác, không bán dữ liệu.</p>
-<label for="waitEmail">Email của bạn (ví dụ: ban@example.com)</label>
-<div class="elRow" style="max-width:none"><input type="email" id="waitEmail" autocomplete="email" placeholder="ban@example.com"><button class="main" type="button" onclick="saveWaitlist()" style="width:auto">Lưu vào danh sách chờ</button></div>
+<h3>Bạn muốn mình báo cho bạn khi mở gói không?</h3>
+<p class="note">Bạn hãy để lại email của mình trong danh sách chờ nhé. Hiện tại mình chưa có máy chủ nhận email, nên địa chỉ của bạn chỉ lưu trên máy của bạn để bạn nhớ thôi. Khi hệ thống gửi thư thật sẵn sàng, mình sẽ nói rõ cho bạn. Mình không gửi thư rác, cũng không bán dữ liệu của bạn đâu.</p>
+<label for="waitEmail">Bạn hãy để lại email của mình nhé, ví dụ: ban@example.com</label>
+<div class="elRow" style="max-width:none"><input type="email" id="waitEmail" autocomplete="email" placeholder="Bạn hãy ghi email của mình, ví dụ: ban@example.com"><button class="main" type="button" onclick="saveWaitlist()" style="width:auto">Mình muốn được báo khi mở gói</button></div>
 <p class="note" id="waitThanks" aria-live="polite"></p>
 <div class="trustGrid">
-<div class="card"><h3>Riêng tư trước hết</h3><p>Nhật ký và điều bạn kể hiện chỉ ở trên máy của bạn. Bạn có thể tải dữ liệu về hoặc xoá sạch ngay bên dưới.</p><p><a href="chinh-sach-rieng-tu.html">Đọc chính sách riêng tư dự thảo</a></p></div>
-<div class="card"><h3>Rõ ràng trước khi trả tiền</h3><p>Chưa mở bán. Khi mở, điều khoản, hoàn tiền, huỷ gia hạn và hỗ trợ sẽ hiện rõ trước thanh toán.</p><p><a href="dieu-khoan.html">Điều khoản dự thảo</a> · <a href="hoan-tien.html">Hoàn tiền dự thảo</a></p></div>
-<div class="card"><h3>Chuyên gia thật có kiểm duyệt</h3><p>Chỉ mời người đã xác minh danh tính và kinh nghiệm, cam kết không hù doạ, không bán giải hạn, không hứa chắc, tôn trọng riêng tư.</p></div><div class="card" id="gioi-thieu"><h3>Giới thiệu và trách nhiệm nội dung</h3><p>Đồng Hành Tâm Linh đang ở giai đoạn thử nghiệm nhắn tin. Nội dung được chuẩn bị với hỗ trợ của trí tuệ nhân tạo và máy luận trên trình duyệt, chưa được chuyên gia độc lập xác minh toàn bộ; vì vậy trang không gọi đây là tư vấn chuyên môn và không hứa đúng chắc. Khi có chuyên gia rà soát, trang sẽ ghi rõ người rà soát và phạm vi đã rà soát.</p></div>
+<div class="card"><h3>Chuyện riêng tư của bạn là trước hết</h3><p>Nhật ký và những điều bạn kể hiện chỉ ở trên máy của bạn thôi. Bạn có thể tải dữ liệu về, hoặc xoá sạch ngay bên dưới.</p><p><a href="chinh-sach-rieng-tu.html">Mời bạn đọc chính sách riêng tư dự thảo</a></p></div>
+<div class="card"><h3>Mọi thứ rõ ràng trước khi bạn trả tiền</h3><p>Mình chưa mở bán đâu. Khi mở bán, điều khoản, hoàn tiền, huỷ gia hạn và hỗ trợ sẽ hiện rõ cho bạn, trước khi bạn thanh toán.</p><p><a href="dieu-khoan.html">Mời bạn đọc điều khoản dự thảo</a> · <a href="hoan-tien.html">hoàn tiền dự thảo</a></p></div>
+<div class="card"><h3>Chuyên gia thật đều được kiểm duyệt</h3><p>Mình chỉ mời người đã xác minh danh tính và kinh nghiệm. Họ cam kết không hù doạ bạn, không bán giải hạn, không hứa chắc điều gì, và tôn trọng riêng tư của bạn.</p></div><div class="card" id="gioi-thieu"><h3>Mình giới thiệu thật lòng về nội dung ở đây</h3><p>Đồng Hành Tâm Linh đang thử nghiệm cách nhắn tin cùng bạn. Nội dung được chuẩn bị với sự hỗ trợ của trí tuệ nhân tạo, và được tính ngay trên trình duyệt của bạn. Nội dung chưa được chuyên gia độc lập xác minh toàn bộ. Vì vậy mình không gọi đây là tư vấn chuyên môn, và không hứa đúng chắc đâu. Khi có chuyên gia rà soát, mình sẽ ghi rõ người rà soát và phạm vi đã rà soát cho bạn.</p></div>
 </div>
-<h3>Dữ liệu của bạn trên máy này</h3>
+<h3>Dữ liệu của bạn đang ở trên máy này</h3>
 <p class="note" id="localStats" aria-live="polite"></p>
-<div class="elRow" style="max-width:none"><button class="ghost" type="button" onclick="exportMyData()" style="width:auto">Tải dữ liệu của tôi</button><button class="ghost" type="button" onclick="deleteMyData()" style="width:auto">Xoá dữ liệu trên máy này</button></div>
+<div class="elRow" style="max-width:none"><button class="ghost" type="button" onclick="exportMyData()" style="width:auto">Mình muốn tải dữ liệu của mình về</button><button class="ghost" type="button" onclick="deleteMyData()" style="width:auto">Mình muốn xoá dữ liệu trên máy này</button></div>
 <p class="note" id="dataThanks" aria-live="polite"></p>
 </section>
 
-<section id="hoi-dap"><h2>Hỏi đáp thường gặp</h2>
-<details><summary>Mình không biết gì về tâm linh, có dùng được không?</summary><p>Được chứ. Bạn cứ kể bằng lời của mình. Mình sẽ trả lời bằng lời thường, dễ hiểu.</p></details>
-<details><summary>Hiện tại mình trao đổi bằng cách nào?</summary><p>Giai đoạn này bạn trao đổi bằng tin nhắn: gõ điều đang băn khoăn, nhận lời gợi ý ngay và hỏi tiếp trong cùng một mạch, không cần chia sẻ thông tin trước. Nói chuyện trực tiếp bằng giọng nói sẽ mở ở giai đoạn sau. Nhắn tin xem nhanh hiện miễn phí, không cần đăng ký.</p></details>
-<details><summary>Lời gợi ý có chắc chắn đúng không?</summary><p>Mình không hứa chắc điều gì. Đây là một góc nhìn để bạn cân nhắc thêm trước khi quyết định. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé.</p></details>
-<details><summary>Mình hỏi tiếp những điều liên quan được không?</summary><p>Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp ngay bên dưới, chẳng hạn hỏi hôm nay thế nào rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ mạch điều bạn đang kể và nối lời gợi ý cho liền mạch, bạn không cần kể lại từ đầu. Khi muốn hỏi một điều khác hẳn, bạn chạm "Bắt đầu một điều mới" nhé.</p></details>
-<details><summary>Điều mình kể có bị gửi đi đâu không?</summary><p>Không. Nhật ký và điều bạn kể chỉ lưu trên máy của bạn. Lời gợi ý cũng được tính ngay tại đây.</p></details>
-<details><summary>Chia sẻ nhận lượt xem miễn phí thế nào?</summary><p>Bạn chia sẻ thẻ lên Facebook công khai nhận 1 lượt, đăng video TikTok hoặc YouTube nhận 3 lượt, bạn bè dùng mã mời xem thử lần đầu xong bạn thêm 1 lượt. Hiện trang chưa thu tiền nên lượt được ghi nhận trước trên máy của bạn, dùng khi mở bản trả phí; tối đa 9 lượt mỗi tháng, hạn dùng 90 ngày, mỗi bài đăng tính một lần. Bạn không cần khen hay nói điều không thật, chia sẻ hoàn toàn tự nguyện nhé.</p></details>
-<details><summary>Hiện nay có thu tiền không?</summary><p>Chưa đâu bạn. Bạn đang dùng miễn phí. Các gói ở mục Gói sắp mở chỉ để xem trước; khi mở bán, trang sẽ báo rõ giá, quyền lợi, hoàn tiền và huỷ gia hạn trước khi bạn quyết định.</p></details>
-<details><summary>Phần miễn phí và phần sâu khác nhau thế nào?</summary><p>Phần miễn phí cho bạn phần chính, khoảng 70%: ý chính, việc lúc này, điều còn ẩn, xu hướng, bước nhỏ và lúc nên để ý — đủ để bạn quyết định bước tiếp theo. Phần sâu dự kiến khoảng 30% chiều sâu thêm: diễn biến từng chặng, thời điểm thuận nhất, đối chiếu nền tảng của bạn và kế hoạch nhìn lại 7–30 ngày. Cảnh báo an toàn, sức khoẻ, pháp lý và tiền bạc quan trọng không bao giờ bị giấu sau gói trả phí.</p></details>
-<details><summary>Khi mở gói trả phí, thanh toán và hoàn tiền thế nào?</summary><p>Dự kiến thanh toán qua ví và chuyển khoản phổ biến ở Việt Nam, sau đó mở thêm cho khách quốc tế. Hoàn tiền dự thảo: lượt chưa dùng được hoàn, gói tháng huỷ gia hạn bất cứ lúc nào và dùng tới hết kỳ đã trả, buổi chuyên gia huỷ trước giờ hẹn theo mốc rõ ràng. Chi tiết ở trang Hoàn tiền dự thảo.</p></details>
+<section id="hoi-dap"><h2>Bạn hỏi, mình trả lời thật lòng nhé</h2>
+<details><summary>Mình không biết gì về tâm linh, có dùng được không?</summary><p>Được chứ bạn. Bạn hãy kể ra những điều trong lòng bằng lời của mình nhé. Mình sẽ trả lời bằng lời thường, dễ hiểu thôi.</p></details>
+<details><summary>Hiện tại mình và bạn trao đổi bằng cách nào?</summary><p>Hiện tại mình và bạn trao đổi bằng tin nhắn nhé. Bạn hãy gõ ra điều đang băn khoăn, mình sẽ gợi ý cho bạn ngay. Rồi bạn hỏi tiếp trong cùng một mạch cũng được, bạn không cần chia sẻ thông tin trước đâu. Sau này mình sẽ mở thêm cách nói chuyện trực tiếp bằng giọng nói. Nhắn cho mình hiện hoàn toàn miễn phí, bạn không cần đăng ký.</p></details>
+<details><summary>Lời gợi ý có chắc chắn đúng không?</summary><p>Mình không hứa chắc điều gì đâu bạn ạ. Đây chỉ là một góc nhìn để bạn cân nhắc thêm trước khi quyết định thôi. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé.</p></details>
+<details><summary>Mình hỏi tiếp những điều liên quan được không?</summary><p>Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp mình ngay bên dưới nhé. Chẳng hạn bạn hỏi hôm nay thế nào, rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ mạch điều bạn đang kể, và nối lời gợi ý cho liền mạch. Bạn không cần kể lại từ đầu đâu. Khi bạn muốn hỏi một điều khác hẳn, bạn hãy chạm "Mình muốn bắt đầu một điều mới" nhé.</p></details>
+<details><summary>Điều mình kể có bị gửi đi đâu không?</summary><p>Không đâu bạn ạ. Nhật ký và những điều bạn kể chỉ lưu trên máy của bạn thôi. Lời gợi ý cũng được tính ngay tại đây.</p></details>
+<details><summary>Bạn chia sẻ cùng bạn bè thì nhận điểm thế nào?</summary><p>Bạn hãy chia sẻ thẻ lên Facebook công khai nhé, mình tặng bạn 30 điểm. Bạn đăng video TikTok hoặc YouTube, mình tặng bạn 90 điểm. Bạn bè dùng mã mời của bạn xem thử lần đầu xong, mình tặng bạn thêm 30 điểm. Hiện tại mình chưa thu tiền, nên điểm được ghi nhận trước trên máy của bạn, để bạn dùng khi mở bản trả phí. Mỗi tháng bạn nhận tối đa 270 điểm từ chia sẻ, điểm tặng dùng trong 90 ngày, và mỗi bài đăng chỉ tính một lần. Bạn không cần khen mình hay nói điều không thật đâu, chia sẻ hoàn toàn tự nguyện nhé.</p></details>
+<details><summary>Hiện nay có thu tiền không?</summary><p>Chưa đâu bạn ạ. Bạn đang dùng miễn phí nhé. Các gói ở mục Điểm và gói sắp mở chỉ để bạn xem trước thôi. Khi mở bán, mình sẽ báo rõ giá, quyền lợi, hoàn tiền và huỷ gia hạn, trước khi bạn quyết định.</p></details>
+<details><summary>Phần miễn phí và phần sâu khác nhau thế nào?</summary><p>Phần miễn phí cho bạn phần chính, khoảng 70% nội dung. Bạn sẽ đọc được ý chính, việc lúc này ra sao, điều còn ẩn bên trong, xu hướng sắp tới, bước nhỏ bạn nên làm, và lúc bạn nên để ý. Như vậy là đủ để bạn quyết định bước tiếp theo rồi. Phần sâu dự kiến thêm khoảng 30% chiều sâu: diễn biến từng chặng, thời điểm thuận nhất, đối chiếu với nền của bạn, và kế hoạch nhìn lại 7–30 ngày. Cảnh báo an toàn, sức khoẻ, pháp lý và tiền bạc quan trọng không bao giờ bị giấu sau gói trả phí đâu.</p></details>
+<details><summary>Khi mở gói trả phí, thanh toán và hoàn tiền thế nào?</summary><p>Dự kiến bạn thanh toán qua ví và chuyển khoản phổ biến ở Việt Nam nhé. Sau đó mình sẽ mở thêm cho khách quốc tế. Hoàn tiền dự thảo như thế này: lượt bạn chưa dùng sẽ được hoàn. Gói tháng bạn huỷ gia hạn bất cứ lúc nào cũng được, và bạn dùng tới hết kỳ đã trả. Buổi chuyên gia bạn huỷ trước giờ hẹn theo mốc rõ ràng. Mời bạn đọc chi tiết ở trang Hoàn tiền dự thảo.</p></details>
 </section>
 </main>
-<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#hoi">Nhắn tin xem nhanh</a><a href="#nen-tang">Nền tảng của bạn</a><a href="#buoi-sang">Buổi sáng của bạn</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#gia">Gói sắp mở</a><a href="chinh-sach-rieng-tu.html">Riêng tư</a><a href="dieu-khoan.html">Điều khoản</a><a href="hoan-tien.html">Hoàn tiền</a><a href="#gioi-thieu">Giới thiệu</a><a href="nguon-du-lieu.html">Nguồn dữ liệu</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin. Trang này không thuộc tôn giáo nào và không thay thế tôn giáo. Lời gợi ý ở đây cũng không thay được bác sĩ, chuyên gia tâm lý hay luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, xin bạn gọi cấp cứu 115 hoặc tìm người thân bên cạnh ngay nhé.</p><p>Nội dung ở đây có sự hỗ trợ của trí tuệ nhân tạo. Bạn đọc để tham khảo và tự ngẫm lại.</p></footer>
+<footer class="site"><div class="brand"><img src="logo.svg" alt="" width="34" height="34">Đồng Hành Tâm Linh</div><p>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.</p><nav class="foot"><a href="./">Trang chủ</a><a href="#hoi">Nhắn cho mình nhé</a><a href="#nen-tang">Hiểu bạn hơn một chút</a><a href="#buoi-sang">Lời chào buổi sáng</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#gia">Điểm và gói sắp mở</a><a href="chinh-sach-rieng-tu.html">Riêng tư</a><a href="dieu-khoan.html">Điều khoản</a><a href="hoan-tien.html">Hoàn tiền</a><a href="#gioi-thieu">Giới thiệu</a><a href="nguon-du-lieu.html">Nguồn dữ liệu</a><a href="#hoi-dap">Hỏi đáp</a></nav><p>Mình tôn trọng mọi niềm tin của bạn. Trang này không thuộc tôn giáo nào, và không thay thế tôn giáo đâu. Lời gợi ý ở đây cũng không thay được bác sĩ, chuyên gia tâm lý, luật sư hay chuyên gia tài chính. Nếu lòng bạn đang rất nặng, bạn hãy gọi cấp cứu 115, hoặc tìm người thân bên cạnh ngay nhé.</p><p>Nội dung ở đây có sự hỗ trợ của trí tuệ nhân tạo. Mời bạn đọc để tham khảo, rồi tự ngẫm lại cho lòng mình.</p></footer>
 <script>
 const TRI={1:["Càn","Kim",[1,1,1]],2:["Đoài","Kim",[1,1,0]],3:["Ly","Hoả",[1,0,1]],4:["Chấn","Mộc",[1,0,0]],5:["Tốn","Mộc",[0,1,1]],6:["Khảm","Thuỷ",[0,1,0]],7:["Cấn","Thổ",[0,0,1]],8:["Khôn","Thổ",[0,0,0]]};
 const HEX={"1,1":"Càn Vi Thiên","1,2":"Thiên Trạch Lý","1,3":"Thiên Hoả Đồng Nhân","1,4":"Thiên Lôi Vô Vọng","1,5":"Thiên Phong Cấu","1,6":"Thiên Thuỷ Tụng","1,7":"Thiên Sơn Độn","1,8":"Thiên Địa Bỉ","2,1":"Trạch Thiên Quải","2,2":"Đoài Vi Trạch","2,3":"Trạch Hoả Cách","2,4":"Trạch Lôi Tuỳ","2,5":"Trạch Phong Đại Quá","2,6":"Trạch Thuỷ Khốn","2,7":"Trạch Sơn Hàm","2,8":"Trạch Địa Tuỵ","3,1":"Hoả Thiên Đại Hữu","3,2":"Hoả Trạch Khuê","3,3":"Ly Vi Hoả","3,4":"Hoả Lôi Phệ Hạp","3,5":"Hoả Phong Đỉnh","3,6":"Hoả Thuỷ Vị Tế","3,7":"Hoả Sơn Lữ","3,8":"Hoả Địa Tấn","4,1":"Lôi Thiên Đại Tráng","4,2":"Lôi Trạch Quy Muội","4,3":"Lôi Hoả Phong","4,4":"Chấn Vi Lôi","4,5":"Lôi Phong Hằng","4,6":"Lôi Thuỷ Giải","4,7":"Lôi Sơn Tiểu Quá","4,8":"Lôi Địa Dự","5,1":"Phong Thiên Tiểu Súc","5,2":"Phong Trạch Trung Phu","5,3":"Phong Hoả Gia Nhân","5,4":"Phong Lôi Ích","5,5":"Tốn Vi Phong","5,6":"Phong Thuỷ Hoán","5,7":"Phong Sơn Tiệm","5,8":"Phong Địa Quan","6,1":"Thuỷ Thiên Nhu","6,2":"Thuỷ Trạch Tiết","6,3":"Thuỷ Hoả Ký Tế","6,4":"Thuỷ Lôi Truân","6,5":"Thuỷ Phong Tỉnh","6,6":"Khảm Vi Thuỷ","6,7":"Thuỷ Sơn Kiển","6,8":"Thuỷ Địa Tỷ","7,1":"Sơn Thiên Đại Súc","7,2":"Sơn Trạch Tổn","7,3":"Sơn Hoả Bí","7,4":"Sơn Lôi Di","7,5":"Sơn Phong Cổ","7,6":"Sơn Thuỷ Mông","7,7":"Cấn Vi Sơn","7,8":"Sơn Địa Bác","8,1":"Địa Thiên Thái","8,2":"Địa Trạch Lâm","8,3":"Địa Hoả Minh Di","8,4":"Địa Lôi Phục","8,5":"Địa Phong Thăng","8,6":"Địa Thuỷ Sư","8,7":"Địa Sơn Khiêm","8,8":"Khôn Vi Địa"};
@@ -1027,7 +1027,7 @@ function setOutcome(i,v){const arr=loadReadings();if(arr[i])arr[i].outcome=v;sav
 function renderLearning(){const el=document.getElementById('learnStats');if(!el)return;
  const arr=loadReadings();
  const lp=learnPack();
- if(!arr.length){el.innerHTML=lp?lp.empty:'<p>Chưa có điều băn khoăn nào được ghi lại. Khi nào lòng chưa yên, bạn <a href="#hoi">kể với mình ở mục Nhắn tin xem nhanh</a> nhé, mình sẽ ghi nhớ giúp bạn ở đây.</p>';
+ if(!arr.length){el.innerHTML=lp?lp.empty:'<p>Bạn chưa kể điều gì với mình ở đây cả. Khi nào lòng bạn chưa yên, bạn hãy <a href="#hoi">kể ra những điều trong lòng với mình</a> nhé, mình sẽ ghi nhớ giúp bạn ở đây.</p>';
   document.getElementById('historyList').innerHTML='';return}
  const fb=arr.filter(x=>x.feedback),oc=arr.filter(x=>x.outcome);
  const dung=fb.filter(x=>x.feedback==='Rất đúng với mình'||x.feedback==='Đúng một phần nào đó'||x.feedback==='Đúng nhiều'||x.feedback==='Đúng một phần').length;
@@ -1431,7 +1431,7 @@ function elGateRender(){
 function elRequireProfile(){
  if(elGateRender())return true;
  elExpr('greet');
- elEl('elText').textContent='Chào con, mời con vào vườn thiền ngồi với ông một chút. Trước khi trò chuyện, con chia sẻ tên và ngày sinh ở ô bên dưới để thầy nhớ con nhé.';
+ elEl('elText').textContent='Chào con thân mến, mời con vào vườn thiền ngồi với ông một chút nhé. Trước khi trò chuyện, con chia sẻ tên và ngày sinh ở ô bên dưới để thầy nhớ con nhé.';
  document.getElementById('ong-lao').scrollIntoView({behavior:'smooth'});
  setTimeout(()=>{const n=elEl('gName');if(n)n.focus()},450);
  return false}
@@ -1675,7 +1675,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  elEl('elVoiceMode').onchange=previewVoice;elEl('elVoiceRate').onchange=previewVoice;
  if('speechSynthesis'in window)speechSynthesis.getVoices();
  if(!elGateRender()){elExpr('greet');
-  elEl('elText').textContent='Chào con, mời con vào vườn thiền ngồi với ông một chút. Trước khi trò chuyện, con chia sẻ tên và ngày sinh ở ô bên dưới để thầy nhớ con nhé.';}
+  elEl('elText').textContent='Chào con thân mến, mời con vào vườn thiền ngồi với ông một chút nhé. Trước khi trò chuyện, con chia sẻ tên và ngày sinh ở ô bên dưới để thầy nhớ con nhé.';}
  else{let seen=false;try{seen=!!localStorage.getItem('dhtl_elder_seen')}catch(e){}
   if(seen)elStart(true);else elRitual();}
 });
@@ -1883,7 +1883,7 @@ function digitRoot(n){while(n>9&&n!==11&&n!==22){n=String(n).split('').reduce(fu
 var NUMMEAN={1:"độc lập, mở đường",2:"dịu dàng, hợp tác",3:"sáng tạo, biểu đạt",4:"bền bỉ, xây nền",5:"tự do, đổi mới",6:"chăm sóc, trách nhiệm",7:"sâu sắc, tìm hiểu",8:"tổ chức, thành tựu",9:"bao dung, phụng sự",11:"trực giác mạnh, truyền cảm hứng",22:"xây điều lớn cho nhiều người"};
 function doNumerology(){var b=parseDob(document.getElementById('numDob').value);var o=document.getElementById('numOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var life=digitRoot((b.d+b.mo+b.y).toString().split('').reduce(function(a,c){return a+ +c},0));var yr=digitRoot(b.d+b.mo+new Date().getFullYear());var mo=digitRoot(yr+new Date().getMonth()+1),dayN=digitRoot(b.d);o.innerHTML='<p><b>Chào con thân mến, con số đường đời của bạn là '+life+'</b> — '+NUMMEAN[life]+'. Đây là nhịp lõi đi cùng bạn lâu dài.</p><p><b>Năm nay</b> nhịp cá nhân của bạn là <b>'+yr+'</b> — '+NUMMEAN[yr]+'; <b>tháng này</b> nhịp là <b>'+mo+'</b> — '+NUMMEAN[mo]+'. Số ngày sinh <b>'+dayN+'</b> gợi cách bạn bắt đầu mọi việc: '+NUMMEAN[dayN]+'.</p><p><b>Một bước nhỏ:</b> việc quan trọng trong tháng, bạn chọn ngày mà lòng thấy nhẹ và làm một việc thật nhỏ trước, nhịp sẽ tự mở. Đây là gợi ý tham khảo thôi bạn nhé.</p>'}
 var ZODIAC=[[1,19,"Ma Kết","Đất"],[2,18,"Bảo Bình","Khí"],[3,20,"Song Ngư","Nước"],[4,19,"Bạch Dương","Lửa"],[5,20,"Kim Ngưu","Đất"],[6,20,"Song Tử","Khí"],[7,22,"Cự Giải","Nước"],[8,22,"Sư Tử","Lửa"],[9,22,"Xử Nữ","Đất"],[10,22,"Thiên Bình","Khí"],[11,21,"Bọ Cạp","Nước"],[12,21,"Nhân Mã","Lửa"],[12,31,"Ma Kết","Đất"]];
-function doAstro(){var b=parseDob(document.getElementById('astroDob').value);var o=document.getElementById('astroOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});var tips={"Lửa":"hôm nay hợp bắt đầu việc mới, giữ lửa vừa đủ","Đất":"hôm nay hợp làm việc cụ thể, chăm chút từng bước","Khí":"hôm nay hợp trò chuyện, học điều mới","Nước":"hôm nay hợp lắng nghe lòng mình, nghỉ ngơi"};var strong={"Lửa":"nhiệt tình, dám bắt đầu","Đất":"thực tế, bền bỉ","Khí":"linh hoạt, ham học","Nước":"nhạy cảm, giàu cảm thông"};var care={"Lửa":"dễ nóng vội, nên nghỉ một nhịp trước khi quyết","Đất":"dễ ôm việc, nên chia nhỏ và nhờ người đỡ","Khí":"dễ phân tâm, nên chọn một việc chính mỗi ngày","Nước":"dễ mang cảm xúc của người khác, nên giữ khoảng lặng cho mình"};o.innerHTML='<p><b>Chào con thân mến, cung mặt trời của bạn là '+z[2]+'</b> (nhóm '+z[3]+') — điểm mạnh thường thấy là '+strong[z[3]]+'.</p><p><b>Nhịp hôm nay:</b> '+tips[z[3]]+' bạn nhé. Điều nên để ý: '+care[z[3]]+'.</p><p><b>Tuần này</b> bạn hợp dành sức cho một việc chính, gặp người làm lòng mình nhẹ và ngủ đủ giấc. Có giờ và nơi sinh ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình đối chiếu lá số nền đầy đủ hơn cho bạn.</p>'}
+function doAstro(){var b=parseDob(document.getElementById('astroDob').value);var o=document.getElementById('astroOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});var tips={"Lửa":"hôm nay hợp bắt đầu việc mới, giữ lửa vừa đủ","Đất":"hôm nay hợp làm việc cụ thể, chăm chút từng bước","Khí":"hôm nay hợp trò chuyện, học điều mới","Nước":"hôm nay hợp lắng nghe lòng mình, nghỉ ngơi"};var strong={"Lửa":"nhiệt tình, dám bắt đầu","Đất":"thực tế, bền bỉ","Khí":"linh hoạt, ham học","Nước":"nhạy cảm, giàu cảm thông"};var care={"Lửa":"dễ nóng vội, nên nghỉ một nhịp trước khi quyết","Đất":"dễ ôm việc, nên chia nhỏ và nhờ người đỡ","Khí":"dễ phân tâm, nên chọn một việc chính mỗi ngày","Nước":"dễ mang cảm xúc của người khác, nên giữ khoảng lặng cho mình"};o.innerHTML='<p><b>Chào con thân mến, cung mặt trời của bạn là '+z[2]+'</b> (nhóm '+z[3]+') — điểm mạnh thường thấy là '+strong[z[3]]+'.</p><p><b>Nhịp hôm nay:</b> '+tips[z[3]]+' bạn nhé. Điều nên để ý: '+care[z[3]]+'.</p><p><b>Tuần này</b> bạn hợp dành sức cho một việc chính, gặp người làm lòng mình nhẹ và ngủ đủ giấc. Có giờ và nơi sinh ở mục <a href="#nen-tang">Hiểu bạn hơn một chút</a>, mình đối chiếu lá số nền đầy đủ hơn cho bạn.</p>'}
 function drawCards(){var suits=[["Cơ","tình cảm, gia đình"],["Rô","tiền bạc, công việc"],["Chuồn","tin tức, học hỏi"],["Bích","thử thách, cần thận trọng"]];var ranks=["Át","2","3","4","5","6","7","8","9","10","Bồi","Đầm","Già"];var deck=[];suits.forEach(function(s){ranks.forEach(function(r){deck.push([r+" "+s[0],s[1]])})});var c=pickN(deck,3);document.getElementById('cardsOut').innerHTML=c.map(function(x,i){return '<p><b>Lá '+(i+1)+' — '+x[0]+':</b> '+x[1]+'.</p>'}).join('')+'<p><b>Tổng hợp:</b> lá đầu là điều đang tới, lá giữa là điều bạn cần giữ, lá cuối là hướng nên đi. Ba lá cùng kể một câu chuyện, bạn nghe xem điều nào chạm lòng mình nhất.</p><p><b>Một bước nhỏ hôm nay:</b> làm một việc cụ thể liên quan tới lá cuối, nhỏ thôi cũng được. Đây là gợi ý tham khảo, quyết định vẫn là của bạn nhé.</p>'}
 var LEN=["Người Cưỡi Ngựa: tin đang tới","Cỏ Ba Lá: may mắn nhỏ","Con Tàu: đi xa, đổi cảnh","Ngôi Nhà: gia đình, nền tảng","Cái Cây: sức khoẻ, lớn chậm","Đám Mây: còn mơ hồ","Con Rắn: khéo léo, tránh vòng vo","Quan Tài: khép lại điều cũ","Bó Hoa: niềm vui, quà tặng","Lưỡi Liềm: cắt bỏ, quyết nhanh","Cây Roi: tranh luận, cần dịu lời","Chim: trò chuyện, tin nhắn","Đứa Trẻ: khởi đầu mới","Con Cáo: tỉnh táo, việc làm","Con Gấu: người bảo trợ, tiền bạc","Ngôi Sao: hy vọng, định hướng","Con Cò: thay đổi, chuyển nhà","Con Chó: bạn trung thành","Toà Tháp: cơ quan, giấy tờ","Khu Vườn: cộng đồng, gặp gỡ","Ngọn Núi: trở ngại, cần kiên nhẫn","Con Đường: lựa chọn, ngã rẽ","Chuột: hao hụt nhỏ, giữ gìn","Trái Tim: tình cảm","Chiếc Nhẫn: cam kết, hợp đồng","Cuốn Sách: điều chưa biết, học hỏi","Lá Thư: văn bản, tin viết","Người Đàn Ông: một người nam liên quan","Người Phụ Nữ: một người nữ liên quan","Hoa Ly: bình yên, trưởng thành","Mặt Trời: thành công, sáng rõ","Mặt Trăng: danh tiếng, cảm xúc","Chìa Khoá: lời giải đang gần","Cá: tiền bạc, dòng chảy","Mỏ Neo: ổn định, bền lâu","Cây Thánh Giá: gánh nặng, bài học"];
 function drawLenormand(){var c=pickN(LEN,3);document.getElementById('lenOut').innerHTML='<p><b>'+c.join('</b> → <b>')+'</b></p><p class="note">Đọc ba lá như một câu: việc mở đầu, điều ở giữa, kết quả hướng tới.</p><p><b>Một bước nhỏ:</b> bạn để ý điều lá giữa nhắc tới trong hôm nay và xử lý nhẹ nhàng trước. Gợi ý tham khảo thôi bạn nhé.</p>'}
@@ -1919,7 +1919,7 @@ function doSim(){var v=document.getElementById('simNum').value.replace(/\D/g,'')
    :SINH[me]===taE?'Đối chiếu nền tảng của bạn: dãy số này là nơi bạn đổ sức ra để tạo kết quả; hợp khi bạn đang xây việc, nhưng nhớ giữ sức cho mình.'
    :KHAC[me]===taE?'Đối chiếu nền tảng của bạn: bạn nắm được dãy số này, nó gắn với tiền bạc và kết quả do chính bạn chủ động tạo ra.'
    :'Đối chiếu nền tảng của bạn: dãy số này tạo chút áp lực và kỷ luật; hợp khi cần sự nghiêm túc, nhưng đừng để nó làm bạn căng thẳng mỗi ngày.';
- }else hop='Bạn kể ngày giờ sinh một lần ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình đối chiếu dãy số này với lá số nền của bạn để nói rõ hợp mệnh tới đâu nhé.';
+ }else hop='Bạn kể ngày giờ sinh một lần ở mục <a href="#nen-tang">Hiểu bạn hơn một chút</a>, mình đối chiếu dãy số này với lá số nền của bạn để nói rõ hợp mệnh tới đâu nhé.';
  o.innerHTML='<p><b>Chào con thân mến,</b> mình đã xem kỹ dãy số <b>'+esc2(v)+'</b> cho bạn rồi.</p>'
  +'<p><b>Ý chính:</b> '+cap(MEAN[HEX[u+","+l]]||"")+'. Nhìn chung, '+relPlain[relKey]+'.</p>'
  +'<p><b>Nhịp của dãy số:</b> cộng tất cả các chữ số được <b>'+sum+'</b>, rút gọn thành <b>'+root+'</b> — nhịp '+NUMMEAN[root]+'. Hai chữ số cuối là <b>'+tail+'</b>, nhịp đuôi '+NUMMEAN[tailRoot]+', là phần người khác nhớ về bạn đầu tiên khi nhìn dãy số này.'+(rep.length?' Trong dãy có '+rep.join(', ')+', điểm nhấn ấy làm dãy số dễ nhớ và cá tính rõ hơn.':' Các chữ số khá đều nhau, không số nào lấn át, nên dãy số mang cảm giác cân bằng.')+'</p>'
@@ -1937,15 +1937,15 @@ var XAM=["Quẻ Thượng: việc đang thuận, cứ bền lòng mà đi, đừ
 function drawXam(){document.getElementById('xamOut').innerHTML='<p><b>'+pickN(XAM,1)[0]+'</b></p><p class="note">Xăm mô phỏng lời thường, không mạo danh đền chùa nào bạn nhé.</p><p><b>Áp dụng:</b> bạn giữ lời xăm này trong lòng hôm nay, việc gì tới cũng thong thả một nhịp rồi quyết.</p>'}
 function doHop(){var a=parseDob(document.getElementById('hop1').value),b=parseDob(document.getElementById('hop2').value),o=document.getElementById('hopOut');if(!a||!b){o.innerHTML='<p>Bạn nhập đủ hai ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}
  if(window.DHTL_BASE){var dsA=DHTL_BASE.compute({dob:fmtDobStr(a)}),dsB=DHTL_BASE.compute({dob:fmtDobStr(b)});
-  if(dsA&&dsB){o.innerHTML='<p>'+esc(DHTL_BASE.coupleReading(dsA,dsB))+'</p><p class="note">Có thêm giờ sinh của hai bạn ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình đối chiếu lá số đầy đủ hơn nhé.</p>';return}}
+  if(dsA&&dsB){o.innerHTML='<p>'+esc(DHTL_BASE.coupleReading(dsA,dsB))+'</p><p class="note">Có thêm giờ sinh của hai bạn ở mục <a href="#nen-tang">Hiểu bạn hơn một chút</a>, mình đối chiếu lá số đầy đủ hơn nhé.</p>';return}}
  o.innerHTML='<p>Hợp nhất vẫn là lắng nghe và nhường nhau một nhịp bạn nhé.</p>'}
 function doTuVi(){var b=parseDob(document.getElementById('tvDob').value),o=document.getElementById('tvOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}
  var ds=(window.DHTL_BASE)?DHTL_BASE.loadDataset():null;
  if(ds&&ds.fullChart){o.innerHTML='<p>Chào con thân mến, '+esc(DHTL_BASE.chartReading(ds,'cả đời'))+'</p><p><a href="#nen-tang">Xem 12 lĩnh vực trong lá số của bạn</a></p>';return}
- o.innerHTML='<p>Lá số đầy đủ cần ngày sinh và khoảng giờ sinh của bạn. Bạn kể một lần ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình lập lá số rồi từ đó xem trọn đời, từng giai đoạn, từng năm, tháng, ngày, giờ cho bạn nhé.</p>'}
-function doBatTu(){var b=parseDob(document.getElementById('btDob').value),o=document.getElementById('btOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var h=MENH[Math.floor(((b.y-4)%60)/12)%5]||"Mộc";var sup={"Mộc":"nước, cây xanh, học điều mới","Hoả":"ánh sáng, vận động, niềm vui","Thổ":"đất, sự ổn định, ăn ngủ điều độ","Kim":"sự rõ ràng, gọn gàng, kỷ luật nhẹ","Thuỷ":"nước, nghỉ ngơi, lắng nghe"};o.innerHTML='<p><b>Chào con thân mến,</b> năm sinh của bạn thuộc hành <b>'+h+'</b> (cơ bản).</p><p>Điều nuôi nhịp của bạn tốt thường là '+sup[h]+'. Giữ nhịp đều, bổ sung điều còn thiếu bằng thói quen nhỏ mỗi ngày bạn nhé.</p><p>Bản đầy đủ cần ngày giờ sinh để dựng tứ trụ và đối chiếu từng giai đoạn. Bạn kể một lần ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình xem sâu hơn cho bạn.</p>'}
+ o.innerHTML='<p>Lá số đầy đủ cần ngày sinh và khoảng giờ sinh của bạn. Bạn kể một lần ở mục <a href="#nen-tang">Hiểu bạn hơn một chút</a>, mình lập lá số rồi từ đó xem trọn đời, từng giai đoạn, từng năm, tháng, ngày, giờ cho bạn nhé.</p>'}
+function doBatTu(){var b=parseDob(document.getElementById('btDob').value),o=document.getElementById('btOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var h=MENH[Math.floor(((b.y-4)%60)/12)%5]||"Mộc";var sup={"Mộc":"nước, cây xanh, học điều mới","Hoả":"ánh sáng, vận động, niềm vui","Thổ":"đất, sự ổn định, ăn ngủ điều độ","Kim":"sự rõ ràng, gọn gàng, kỷ luật nhẹ","Thuỷ":"nước, nghỉ ngơi, lắng nghe"};o.innerHTML='<p><b>Chào con thân mến,</b> năm sinh của bạn thuộc hành <b>'+h+'</b> (cơ bản).</p><p>Điều nuôi nhịp của bạn tốt thường là '+sup[h]+'. Giữ nhịp đều, bổ sung điều còn thiếu bằng thói quen nhỏ mỗi ngày bạn nhé.</p><p>Bản đầy đủ cần ngày giờ sinh để dựng tứ trụ và đối chiếu từng giai đoạn. Bạn kể một lần ở mục <a href="#nen-tang">Hiểu bạn hơn một chút</a>, mình xem sâu hơn cho bạn.</p>'}
 function doPhongThuy(){var y=+document.getElementById('ptYear').value,dir=document.getElementById('ptDir').value,o=document.getElementById('ptOut');if(!y){o.innerHTML='<p>Bạn nhập năm sinh nhé, ví dụ 1990.</p>';return}var good=["Đông","Đông Nam","Nam","Bắc"].includes(dir);o.innerHTML='<p>Nhà hướng <b>'+dir+'</b> với người sinh năm '+y+': '+(good?'khá thuận sáng và gió, giữ cửa chính thông thoáng là tốt.':'vẫn ở tốt, chú ý ánh sáng, thông gió và góc yên tĩnh để nghỉ.')+'</p><p class="note">Nhà hợp nhất là nhà sạch, sáng, yên và người trong nhà hoà thuận bạn nhé.</p>';o.innerHTML+='<p><b>Ba việc nhỏ nên làm:</b> cửa chính thông thoáng, góc ngủ yên và tối vừa đủ, bếp sạch và sáng. Cây xanh nhỏ gần cửa sổ giúp nhà có sinh khí.</p>'}
-function doBirthChart(){var b=parseDob(document.getElementById('bcDob').value),o=document.getElementById('bcOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});o.innerHTML='<p><b>Chào con thân mến, Mặt trời '+z[2]+'</b> (nhóm '+z[3]+') là phần tính cách nổi bật của bạn.</p><p>Nhóm '+z[3]+' thường hợp nhịp sống '+(z[3]==='Lửa'?'chủ động, nhiều năng lượng':z[3]==='Đất'?'thực tế, bền bỉ':z[3]==='Khí'?'linh hoạt, ham học hỏi':'nhạy cảm, giàu cảm thông')+'. Hôm nay bạn dành sức cho một việc chính và một khoảng nghỉ thật yên nhé.</p><p>Bản đầy đủ có mặt trăng, cung mọc và các nhà cần giờ cùng nơi sinh, sẽ mở khi máy thiên văn kiểm chứng xong. Trong lúc chờ, lá số nền ở mục <a href="#nen-tang">Nền tảng của bạn</a> đã xem được trọn đời và từng giai đoạn cho bạn.</p>'}
+function doBirthChart(){var b=parseDob(document.getElementById('bcDob').value),o=document.getElementById('bcOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});o.innerHTML='<p><b>Chào con thân mến, Mặt trời '+z[2]+'</b> (nhóm '+z[3]+') là phần tính cách nổi bật của bạn.</p><p>Nhóm '+z[3]+' thường hợp nhịp sống '+(z[3]==='Lửa'?'chủ động, nhiều năng lượng':z[3]==='Đất'?'thực tế, bền bỉ':z[3]==='Khí'?'linh hoạt, ham học hỏi':'nhạy cảm, giàu cảm thông')+'. Hôm nay bạn dành sức cho một việc chính và một khoảng nghỉ thật yên nhé.</p><p>Bản đầy đủ có mặt trăng, cung mọc và các nhà cần giờ cùng nơi sinh, sẽ mở khi máy thiên văn kiểm chứng xong. Trong lúc chờ, lá số nền ở mục <a href="#nen-tang">Hiểu bạn hơn một chút</a> đã xem được trọn đời và từng giai đoạn cho bạn.</p>'}
 var ORACLE=["Chậm một nhịp thôi, việc khó rồi sẽ tự mở.","Bạn không cần gồng nữa, nghỉ cũng là một cách tiến lên.","Điều bạn chờ đang tới gần hơn bạn nghĩ.","Hãy nói lời thật lòng, nhẹ nhàng thôi.","Hôm nay chỉ cần làm một việc nhỏ cho xong.","Lòng biết ơn sẽ mở cánh cửa tiếp theo."];
 function drawOracle(){document.getElementById('oracleOut').innerHTML='<p style="font-size:1.15em"><b>'+pickN(ORACLE,1)[0]+'</b></p><p>Bạn giữ lời nhắn này trong lòng hôm nay nhé. Tối nay, bạn nhìn lại xem điều gì đã nhẹ hơn một chút.</p>'}
 function drawBaraja(){var suits=[["Oros (tiền)","tài chính, thành quả"],["Copas (chén)","tình cảm, niềm vui"],["Espadas (kiếm)","quyết định, lời nói"],["Bastos (gậy)","công việc, hành động"]];var c=pickN(suits,3);document.getElementById('barajaOut').innerHTML=c.map(function(x,i){return '<p><b>Lá '+(i+1)+' — '+x[0]+':</b> '+x[1]+'.</p>'}).join('')+'<p><b>Tổng hợp:</b> ba lá kể một nhịp từ điều đang tới, điều ở giữa, tới hướng nên đi. Bạn làm một việc nhỏ liên quan lá cuối hôm nay nhé. Gợi ý tham khảo thôi bạn.</p>'}
