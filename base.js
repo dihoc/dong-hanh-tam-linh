@@ -58,7 +58,7 @@ function lifeStage(age){
  if(age<53)return"giai đoạn chín muồi: chuyển kinh nghiệm thành giá trị cho người khác";
  if(age<63)return"giai đoạn thu hoạch và buông bớt: sức khoẻ, gia đình và bình an lên trước";
  return"giai đoạn an dưỡng và truyền lại: nhẹ nhàng, biết ơn và chăm sóc thân tâm"}
-function compute(profile,when){
+function computeRaw(profile,when){
  when=when||new Date();
  var b=parseDob(profile&&profile.dob);if(!b)return null;
  if(typeof solarToLunar!=="function"||typeof fourPillars!=="function")return null;
@@ -106,7 +106,7 @@ function compute(profile,when){
  var monthFp=fourPillars(when.getDate(),when.getMonth()+1,when.getFullYear(),null);
  var monthEl=CAN_EL[monthFp.month.can];
  return{
-  version:1,builtAt:new Date().toISOString(),
+  version:2,builtAt:new Date().toISOString(),
   profile:{name:profile.name||"",dob:fmtDob(b),hourChi:hourChi,
    birthPlace:profile.birthPlace||"",gender:profile.gender||null,
    city:profile.city||""},
@@ -126,6 +126,48 @@ function compute(profile,when){
    lifeStage:lifeStage(chart?chart.lunarAge:(when.getFullYear()-b.y))}
  };
 }
+
+/* Ban Logic 16/12/2026: cây dữ liệu trọn đời -> mười năm -> năm -> tháng
+   -> ngày -> giờ. Mỗi tầng tính một lần, lưu tái dùng theo khoá thời gian;
+   câu hỏi định tuyến đúng tầng, tầng dưới đối chiếu tầng trên. */
+function node(level,key,label,element,me,extra){
+ var n={level:level,key:key,label:label,element:element||null,
+  relation:element?relation(element,me):null};
+ if(extra)Object.keys(extra).forEach(function(k){n[k]=extra[k]});return n}
+function buildTree(ds,when){
+ when=when||new Date();var me=ds.dayMaster.element,c=ds.current;
+ var lun=solarToLunar(when.getDate(),when.getMonth()+1,when.getFullYear());
+ var fpToday=fourPillars(when.getDate(),when.getMonth()+1,when.getFullYear(),
+  Math.floor(((when.getHours()+1)%24)/2)+1);
+ var dayEl=CAN_EL[fpToday.day.can],hourEl=CAN_EL[fpToday.hour.can];
+ var decade=ds.chart&&ds.chart.daiVan
+  ?node("decade","age:"+ds.chart.daiVan.fromAge+"-"+ds.chart.daiVan.toAge,
+    "khoảng tuổi "+ds.chart.daiVan.fromAge+"–"+ds.chart.daiVan.toAge,
+    ds.chart.daiVan.element,me,{fromAge:ds.chart.daiVan.fromAge,toAge:ds.chart.daiVan.toAge})
+  :node("decade","age:"+Math.floor(c.age/10)*10+"-"+(Math.floor(c.age/10)*10+9),
+    "khoảng tuổi "+Math.floor(c.age/10)*10+"–"+(Math.floor(c.age/10)*10+9),null,me,
+    {note:c.lifeStage});
+ var tree={
+  life:node("life","life","bức tranh cả đời",me,me,
+   {trait:ds.dayMaster.trait,support:ds.dayMaster.support}),
+  decade:decade,
+  year:node("year","lunar:"+lun.year,"năm nay",c.yearElement,me,{lunarYear:lun.year}),
+  month:node("month","lunar:"+lun.year+"-"+lun.month,"tháng này",c.monthElement,me,
+   {lunarYear:lun.year,lunarMonth:lun.month}),
+  day:node("day","solar:"+when.getFullYear()+"-"+(when.getMonth()+1)+"-"+when.getDate(),
+   "hôm nay",dayEl,me,{lunarDay:lun.day}),
+  hour:node("hour","solar:"+when.getFullYear()+"-"+(when.getMonth()+1)+"-"+when.getDate()+"-"+when.getHours(),
+   "giờ này",hourEl,me,{clockHour:when.getHours()})
+ };
+ tree.order=["life","decade","year","month","day","hour"];
+ return tree}
+function routeLevels(scopeKey){
+ if(scopeKey==="life")return["life","decade"];
+ if(scopeKey==="year")return["life","decade","year"];
+ if(scopeKey==="month")return["life","decade","year","month"];
+ if(scopeKey==="day")return["life","decade","year","month","day","hour"];
+ return["life","decade","year","month"]}
+function compute(profile,when){var ds=computeRaw(profile,when);if(ds)ds.tree=buildTree(ds,when);return ds}
 function loadProfile(){
  try{var p=JSON.parse(localStorage.getItem("dhtl_base_profile")||"null");
   if(p&&p.dob)return p}catch(e){}
@@ -134,7 +176,7 @@ function loadProfile(){
  return null}
 function loadDataset(){
  try{var d=JSON.parse(localStorage.getItem("dhtl_base_dataset")||"null");
-  if(d&&d.version===1)return d}catch(e){}
+  if(d&&d.version===2&&d.tree)return d}catch(e){}
  var p=loadProfile();if(!p)return null;
  var ds=compute(p);if(ds)saveDataset(ds);return ds}
 function saveDataset(ds){
@@ -154,12 +196,13 @@ function scopeOf(text){
 function contextText(text){
  var ds=loadDataset();if(!ds)return "";
  var sc=scopeOf(text),c=ds.current,dm=ds.dayMaster;
- var stage=ds.chart&&ds.chart.daiVan
-  ?"Giai đoạn mười năm hiện tại của bạn (khoảng tuổi "+ds.chart.daiVan.fromAge+"–"+ds.chart.daiVan.toAge+") có nhịp "+ds.chart.daiVan.relation.text+". "
-  :c.lifeStage.charAt(0).toUpperCase()+c.lifeStage.slice(1)+". ";
- return "Nhìn trên nền tảng của bạn: bạn là người "+dm.trait+". "+stage+
-  "Năm nay nhịp "+c.yearRelation.text+"; tháng này nhịp "+c.monthRelation.text+". "+
-  "Điều bạn hỏi thuộc "+sc.label+", nên mình đối chiếu nền ấy trước rồi mới xem việc cụ thể, để lời gợi ý không rời khỏi mạch đời của bạn."}
+ var levels=routeLevels(sc.key),parts=[];
+ levels.forEach(function(lv){var n=ds.tree&&ds.tree[lv];if(!n)return;
+  if(lv==="life")parts.push("bạn là người "+dm.trait);
+  else if(n.relation)parts.push(n.label+" có nhịp "+n.relation.text);
+  else if(n.note)parts.push(n.label+": "+n.note)});
+ return "Nhìn trên nền tảng của bạn: "+parts.join("; ")+". "+
+  "Điều bạn hỏi thuộc "+sc.label+", nên mình đi từ bức tranh lớn xuống đúng tầng ấy rồi mới xem việc cụ thể, để lời gợi ý không rời khỏi mạch đời của bạn."}
 function render(){
  var box=document.getElementById("baseOut");if(!box)return;
  var ds=loadDataset();
@@ -175,6 +218,7 @@ function render(){
   "<p><b>Con người lõi của bạn:</b> "+esc(dm.trait)+". Điều nuôi bạn tốt nhất là "+esc(dm.support)+".</p>"+
   stage+
   "<p><b>Năm nay:</b> nhịp "+esc(c.yearRelation.text)+". <b>Tháng này:</b> nhịp "+esc(c.monthRelation.text)+".</p>"+
+  (ds.tree?"<p><b>Hôm nay:</b> nhịp "+esc(ds.tree.day.relation.text)+". <b>Giờ này:</b> nhịp "+esc(ds.tree.hour.relation.text)+".</p>":"")+
   "<p>Từ nay, bạn hỏi việc trong tháng tới, công việc, tình cảm hay một quyết định cụ thể, mình đều đối chiếu nền tảng này trước rồi mới xem việc nhỏ, để mọi lời gợi ý nối thành một mạch.</p>"+
   "<p class=\"note\">Đây là bức tranh cơ bản để đồng hành lâu dài, không phán chắc số phận. Bản sâu đầy đủ đang được kiểm chứng thêm trước khi mở.</p>"+
   "<div class=\"elRow\" style=\"max-width:none\"><button class=\"ghost\" type=\"button\" style=\"width:auto\" onclick=\"editBaseProfile()\">Sửa nền tảng</button>"+
@@ -222,7 +266,7 @@ window.deleteBaseProfile=function(){
  var form=document.getElementById("baseForm");if(form)form.hidden=false;
  render()};
 window.DHTL_BASE={compute:compute,loadDataset:loadDataset,loadProfile:loadProfile,
- contextText:contextText,scopeOf:scopeOf,render:render,parseDob:parseDob,
+ contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,render:render,parseDob:parseDob,
  _test:{napAmEl:napAmEl,relation:relation}};
 if(document.readyState==="loading")
  document.addEventListener("DOMContentLoaded",function(){render();
