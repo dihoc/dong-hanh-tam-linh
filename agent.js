@@ -47,6 +47,7 @@ var LESSONS=[
 {id:"dinh-vi-hai-ben",rule:"Việc hai bên (quan hệ, đối tác): cố định ai là khách trước khi xem; đọc diễn biến từng chặng ai đỡ, ai hao sức, ai nắm thế."},
 {id:"che-do-gieo",rule:"Dữ kiện mẫu cho trước thượng/hạ/hào động là chế độ tìm, không suy hào động từ tổng số; nạp ví dụ phải ghi rõ chế độ và kiểm số học bằng máy trước."}
 ];
+function aT(){try{var l=localStorage.getItem("dhtl_lang")||"vi";if(l!=="vi"&&window.DHTL_AGENT_T&&window.DHTL_AGENT_T[l])return window.DHTL_AGENT_T[l]}catch(e){}return null}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(s){return (s||"").toLowerCase()}
 function route(text,chosen){
@@ -79,15 +80,15 @@ function runEngine(p,text){
     case "hop":setVal("hop1",dobs[0]);setVal("hop2",dobs[1]);doHop();return grab("hopOut");
     case "tuvi":case "battu":{
       var ds=(window.DHTL_BASE)?DHTL_BASE.loadDataset():null;
-      if(ds)return "<p><b>Con người lõi của bạn:</b> "+esc(ds.dayMaster.trait)+".</p><p><b>Năm nay:</b> nhịp "+esc(ds.current.yearRelation.text)+". <b>Tháng này:</b> nhịp "+esc(ds.current.monthRelation.text)+".</p><p>Bức tranh đầy đủ và nhịp từng giai đoạn ở mục <a href=\"#nen-tang\">Nền tảng của bạn</a> nhé.</p>";
+      if(ds){var td=aT();if(td)return "<p><b>"+esc(td.trait)+":</b> "+esc(ds.dayMaster.trait)+".</p><p><b>"+esc(td.year)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.yearRelation.text)+". <b>"+esc(td.month)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.monthRelation.text)+".</p><p>"+esc(td.fullPic).replace("{link}",'<a href="#nen-tang">'+esc(td.baseLink)+"</a>")+"</p>";return "<p><b>Con người lõi của bạn:</b> "+esc(ds.dayMaster.trait)+".</p><p><b>Năm nay:</b> nhịp "+esc(ds.current.yearRelation.text)+". <b>Tháng này:</b> nhịp "+esc(ds.current.monthRelation.text)+".</p><p>Bức tranh đầy đủ và nhịp từng giai đoạn ở mục <a href=\"#nen-tang\">Nền tảng của bạn</a> nhé.</p>"}
       setVal("tvDob",dobs[0]);setVal("btDob",dobs[0]);
       if(p.id==="tuvi"){doTuVi();return grab("tvOut")}doBatTu();return grab("btOut")}
     case "birthchart":setVal("bcDob",dobs[0]);doBirthChart();return grab("bcOut");
     case "oracle":drawOracle();return grab("oracleOut");
     case "baraja":drawBaraja();return grab("barajaOut");
     case "palm":doPalm();return grab("palmOut");
-    case "face":return "<p>Bạn tự mô tả điều bạn thấy rõ nhất trên gương mặt mình lúc này — ánh mắt, khí sắc, nếp cười — mình sẽ gợi ý nhẹ nhàng từ đó. Mình không xếp hạng ngoại hình, không phán số phận từ hình dáng bạn nhé.</p>";
-    case "phongthuy":return "<p>Bạn cho mình năm sinh và hướng nhà ở mục Phong thủy nhà phía dưới, mình đối chiếu giúp bạn ngay.</p>";
+    case "face":{var tf=aT();return "<p>"+esc(tf?tf.face:"Bạn tự mô tả điều bạn thấy rõ nhất trên gương mặt mình lúc này — ánh mắt, khí sắc, nếp cười — mình sẽ gợi ý nhẹ nhàng từ đó. Mình không xếp hạng ngoại hình, không phán số phận từ hình dáng bạn nhé.")+"</p>"}
+    case "phongthuy":{var tp=aT();return "<p>"+esc(tp?tp.phong:"Bạn cho mình năm sinh và hướng nhà ở mục Phong thủy nhà phía dưới, mình đối chiếu giúp bạn ngay.")+"</p>"}
     default:return null; /* core/time: dùng luồng chính */
   }
 }
@@ -95,33 +96,34 @@ var lastTurn=null;
 window.agentAsk=function(){
   var text=document.getElementById("agentQ").value.trim();
   var out=document.getElementById("agentOut");
-  if(!text){out.innerHTML="<p>Bạn kể một điều đang băn khoăn nhé, ngắn thôi cũng được.</p>";return}
+  if(!text){var t0=aT();out.innerHTML="<p>"+esc(t0?t0.empty:"Bạn kể một điều đang băn khoăn nhé, ngắn thôi cũng được.")+"</p>";return}
   if(typeof crisisText==="function"&&crisisText(text)){out.innerHTML="<p>"+esc(crisisReply())+"</p>";return}
   var chosen=document.getElementById("agentProg").value;
   var r=route(text,chosen);
   lastTurn={at:new Date().toISOString(),q:text,program:r.program.id,topic:r.topic?r.topic.id:null};
-  var head="<p>Chào con thân mến, ông nghe rồi. Về điều con kể, ông xem giúp con đây.</p>";
+  var T=aT();var head="<p>"+esc(T?T.head:"Chào con thân mến, ông nghe rồi. Về điều con kể, ông xem giúp con đây.")+"</p>";
   var baseCtx=(window.DHTL_BASE)?DHTL_BASE.contextText(text):"";
   if(baseCtx)head+="<p>"+esc(baseCtx)+"</p>";
   else if(r.program.id==="tuvi"||r.program.id==="battu"||/cả đời|trọn đời|giai đoạn|năm nay|tháng tới/.test(norm(text)))
-    head+="<p>Điều này xem trên nền tảng riêng của con sẽ sát hơn nhiều. Con kể một lần ngày giờ sinh ở mục <a href=\"#nen-tang\">Nền tảng của bạn</a>, ông dựng bức tranh cả đời và nhịp từng giai đoạn cho con, rồi từ đó xem từng việc nhỏ.</p>";
+    head+="<p>"+(T?esc(T.baseInvite).replace("{link}",'<a href="#nen-tang">'+esc(T.baseLink)+"</a>"):'Điều này xem trên nền tảng riêng của con sẽ sát hơn nhiều. Con kể một lần ngày giờ sinh ở mục <a href="#nen-tang">Nền tảng của bạn</a>, ông dựng bức tranh cả đời và nhịp từng giai đoạn cho con, rồi từ đó xem từng việc nhỏ.')+"</p>";
   var body=runEngine(r.program,text);
   if(body===null){
     /* Lõi/thời điểm: giao cho máy chính (giờ âm lịch hiện tại + chuỗi thời điểm bên dưới) */
     setVal("q",text);if(typeof mode==="function")mode("none");
     if(typeof cast==="function")cast();
-    body="<p>Ông đã xem theo khoảnh khắc con kể"+(r.program.id==="time"?" và nhịp thời gian sắp tới":"")+". Lời gợi ý chi tiết hiện ở mục Nhắn tin xem nhanh ngay phía trên, con cuộn lên một chút nhé. Bước tiếp theo: làm một việc nhỏ nhất trong hôm nay, rồi quay lại kể ông nghe.</p>";
+    body="<p>"+(T?esc(T.core.replace("{time}",r.program.id==="time"?T.coreTime:"")):"Ông đã xem theo khoảnh khắc con kể"+(r.program.id==="time"?" và nhịp thời gian sắp tới":"")+". Lời gợi ý chi tiết hiện ở mục Nhắn tin xem nhanh ngay phía trên, con cuộn lên một chút nhé. Bước tiếp theo: làm một việc nhỏ nhất trong hôm nay, rồi quay lại kể ông nghe.")+"</p>";
     var th=document.getElementById("thread");if(th)th.scrollIntoView({behavior:"smooth",block:"center"});
   }
-  out.innerHTML=head+body+"<p class=\"note\">Nhân vật đồng hành AI · gợi ý tham khảo, quyết định vẫn là của bạn · "+esc(r.program.price)+" (chưa thu tiền).</p>"
-    +"<div class=\"tabs\"><button type=\"button\" onclick=\"agentFeedback('Đúng nhiều')\">Đúng nhiều</button><button type=\"button\" onclick=\"agentFeedback('Đúng một phần')\">Đúng một phần</button><button type=\"button\" onclick=\"agentFeedback('Chưa đúng')\">Chưa đúng</button></div><p class=\"note\" id=\"agentThanks\"></p>";
+  var price=T&&T.price[r.program.id]?T.price[r.program.id]:r.program.price;
+  out.innerHTML=head+body+"<p class=\"note\">"+(T?esc(T.note.replace("{price}",price)):"Nhân vật đồng hành AI · gợi ý tham khảo, quyết định vẫn là của bạn · "+esc(price)+" (chưa thu tiền).")+"</p>"
+    +"<div class=\"tabs\"><button type=\"button\" onclick=\"agentFeedback('Đúng nhiều')\">"+esc(T?T.fb[0]:"Đúng nhiều")+"</button><button type=\"button\" onclick=\"agentFeedback('Đúng một phần')\">"+esc(T?T.fb[1]:"Đúng một phần")+"</button><button type=\"button\" onclick=\"agentFeedback('Chưa đúng')\">"+esc(T?T.fb[2]:"Chưa đúng")+"</button></div><p class=\"note\" id=\"agentThanks\"></p>";
 };
 window.agentFeedback=function(v){
   var consent=document.getElementById("agentConsent");
   if(consent&&consent.checked&&lastTurn){
     try{var a=JSON.parse(localStorage.getItem("dhtl_agent_learn")||"[]");a.push({at:lastTurn.at,program:lastTurn.program,topic:lastTurn.topic,feedback:v});localStorage.setItem("dhtl_agent_learn",JSON.stringify(a.slice(-500)))}catch(e){}
   }
-  var t=document.getElementById("agentThanks");if(t)t.textContent="Cảm ơn bạn, mình ghi nhận để lần sau gợi ý sát hơn nhé.";
+  var t=document.getElementById("agentThanks");if(t){var tt=aT();t.textContent=tt?tt.thanks:"Cảm ơn bạn, mình ghi nhận để lần sau gợi ý sát hơn nhé."}
 };
 window.DHTL_AGENT={KB:KB,TOPICS:TOPICS,LESSONS:LESSONS,route:route};
 })();
