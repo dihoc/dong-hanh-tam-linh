@@ -63,7 +63,10 @@ function route(text,chosen){
 }
 function setVal(id,v){var e=document.getElementById(id);if(e&&v)e.value=v}
 function grab(id){var e=document.getElementById(id);return e?e.innerHTML:""}
-function dobIn(text){var m=text.match(/\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}/g);return m||[]}
+function dobIn(text){var out=[],re=/\d{4}[\/\-. ]\d{1,2}[\/\-. ]\d{1,2}|\d{1,2}[\/\-. ]\d{1,2}[\/\-. ](?:\d{4}|\d{2})|(?:^|\D)(\d{8})(?!\d)/g,m;
+ while((m=re.exec(String(text||"")))){var cand=m[1]||m[0],p=(typeof parseDob==="function")?parseDob(cand):null;
+  if(p)out.push(String(p.d).padStart(2,"0")+"/"+String(p.mo).padStart(2,"0")+"/"+p.y)}
+ return out}
 function runEngine(p,text){
   var dobs=dobIn(text),num=(text.match(/[\d][\d\s]{7,}[\d]/)||[])[0];
   switch(p.id){

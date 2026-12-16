@@ -736,7 +736,7 @@ function crisisReply(){let lang='vi';try{lang=localStorage.getItem('dhtl_lang')|
  return M[lang]||M.vi}
 function cast(){syncSharedProfile();
  const name=(document.getElementById('cname').value||'').trim();
- const dob=(document.getElementById('cdob').value||'').trim();
+ const dobRaw=(document.getElementById('cdob').value||'').trim();const dobP=parseDob(dobRaw);const dob=dobP?fmtDobStr(dobP):dobRaw;
  const question=q.value.trim();
  if(crisisText(question)){appendTurn(question,crisisReply());
   const fb=document.getElementById('feedbackBox');if(fb)fb.hidden=true;
@@ -1075,8 +1075,16 @@ const DAILY_CAUTION={
 const DAILY_SMALL=["Gửi một lời cảm ơn tới người đã giúp bạn gần đây.","Đi bộ thong thả mười phút và hít thở sâu.","Dọn một góc nhỏ trong nhà cho thoáng mắt.","Uống đủ nước và ăn một bữa thật tử tế.","Viết ra ba điều bạn biết ơn trong hôm nay.","Gọi hỏi thăm một người thân đã lâu chưa trò chuyện.","Hoàn thành một việc nhỏ đã để lâu, chỉ một việc thôi.","Ngồi yên năm phút, không điện thoại, chỉ nghe hơi thở của mình.","Mỉm cười với chính mình trong gương trước khi ra khỏi nhà.","Đọc vài trang sách bạn yêu thích trước khi ngủ."];
 const DAILY_WISH=["Chúc bạn một ngày an lành, lòng nhẹ như mây sớm.","Chúc bạn hôm nay vững lòng, việc đến đâu gỡ đến đó.","Chúc bạn một buổi sáng trong trẻo và một ngày nhiều niềm vui nhỏ.","Chúc bạn hôm nay gặp người hiền, nghe lời dễ thương.","Chúc bạn thân khoẻ, tâm yên, bước chân thong thả.","Chúc bạn hôm nay làm việc gì cũng suôn sẻ và nhẹ nhàng.","Chúc bạn một ngày đủ đầy, không vội, không lo."];
 const GOOD_HOURS={0:["7–9 giờ sáng","11 giờ trưa – 1 giờ chiều"],1:["5–7 giờ sáng","9–11 giờ trưa"],2:["7–9 giờ sáng","3–5 giờ chiều"],3:["5–7 giờ sáng","11 giờ trưa – 1 giờ chiều"],4:["9–11 giờ trưa","5–7 giờ tối"],5:["7–9 giờ sáng","1–3 giờ chiều"]};
-function parseDob(t){const m=(t||"").trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);if(!m)return null;
- const d=+m[1],mo=+m[2],y=+m[3];if(d<1||d>31||mo<1||mo>12||y<1900||y>2100)return null;return{d,mo,y}}
+function parseDob(t){t=String(t||'').trim();let d,mo,y,m;
+ if(m=t.match(/^(\d{4})[\/\-. ](\d{1,2})[\/\-. ](\d{1,2})$/)){y=+m[1];mo=+m[2];d=+m[3]}
+ else if(m=t.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{4}|\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=y>30?1900:2000}
+ else if(m=t.match(/^(\d{2})(\d{2})(\d{4})$/)){d=+m[1];mo=+m[2];y=+m[3];if(y<1900||y>2100){y=+t.slice(0,4);mo=+t.slice(4,6);d=+t.slice(6,8)}}
+ else if(m=t.match(/^(\d{2})(\d{2})(\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];y+=y>30?1900:2000}
+ else return null;
+ const dt=new Date(y,mo-1,d);
+ if(y<1900||y>2100||mo<1||mo>12||d<1||dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;
+ return{d,mo,y}}
+function fmtDobStr(b){return String(b.d).padStart(2,'0')+'/'+String(b.mo).padStart(2,'0')+'/'+b.y}
 function dailySuggestion(profile,when){
  const dob=parseDob(profile.dob);if(!dob)return null;
  const fp=fourPillars(dob.d,dob.mo,dob.y,profile.hourChi||null);
@@ -1119,7 +1127,7 @@ function syncSharedProfile(){
  renderDaily();}
 function saveDailyProfile(){
  const name=document.getElementById('dName').value.trim();
- const dob=document.getElementById('dDob').value.trim();
+ const dobRaw=document.getElementById('dDob').value.trim();const dobP=parseDob(dobRaw);const dob=dobP?fmtDobStr(dobP):dobRaw;
  const hourChi=+document.getElementById('dHour').value||null;
  const city=document.getElementById('dCity').value.trim();
  if(!parseDob(dob)){const pk=morningPack();alert(pk?pk.alertDob:'Bạn ghi giúp mình ngày sinh dạng ngày/tháng/năm nhé, ví dụ 01/01/1990.');return}
@@ -1239,8 +1247,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script><script>
 /* ===== Ông lão đồng hành: nghi thức + trò chuyện trực tiếp (bản mẫu) ===== */
-function elParseDob(t){const m=(t||'').match(/(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2,4})/);if(!m)return'';
- let y=+m[3];if(y<100)y+=y>30?1900:2000;return m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0')+'/'+y}
+function elParseDob(t){t=String(t||'');let p=parseDob(t);if(p)return fmtDobStr(p);
+ const m=t.match(/\d{4}[\/\-. ]\d{1,2}[\/\-. ]\d{1,2}|\d{1,2}[\/\-. ]\d{1,2}[\/\-. ](?:\d{4}|\d{2})|(?:^|\D)(\d{8})(?!\d)/);
+ if(!m)return'';p=parseDob(m[1]||m[0]);return p?fmtDobStr(p):''}
 function elMood(t){t=(t||'').toLowerCase();
  if(crisisText(t)||/muốn chết/.test(t))return'crisis';
  if(/đồ ngu|ngu quá|im đi|bố láo|vãi|đm|dm |câm/.test(t))return'rude';
@@ -1870,11 +1879,11 @@ function pickN(arr,n){var a=arr.slice(),o=[];while(o.length<n&&a.length){o.push(
 var TAROT=[["Chàng Khờ","một khởi đầu nhẹ, cứ bước chậm mà chắc"],["Ảo Thuật","bạn đang có đủ điều kiện trong tay"],["Nữ Tư Tế","lắng nghe trực giác, chưa cần vội nói ra"],["Hoàng Hậu","nuôi dưỡng và chăm sóc sẽ sinh hoa trái"],["Hoàng Đế","cần trật tự và một kế hoạch rõ"],["Giáo Hoàng","học từ người đi trước, giữ nếp bền"],["Người Yêu","một lựa chọn của trái tim đang chờ"],["Cỗ Xe","tiến lên có hướng, đừng tản lực"],["Sức Mạnh","mềm mà bền, thắng bằng kiên nhẫn"],["Ẩn Sĩ","lùi một nhịp để thấy rõ lòng mình"],["Bánh Xe Vận Mệnh","nhịp đang đổi, thuận theo mà đi"],["Công Lý","cân nhắc công bằng, giấy tờ rõ ràng"],["Người Treo Ngược","đổi góc nhìn, việc sẽ khác"],["Chuyển Hoá","khép một chương cũ để mở chương mới"],["Điều Hoà","chậm rãi pha trộn, tránh cực đoan"],["Bóng Tối","nhìn thẳng điều đang trói mình"],["Ngọn Tháp","điều không bền tự lộ, xây lại vững hơn"],["Ngôi Sao","hy vọng và chữa lành đang tới"],["Mặt Trăng","chưa rõ hết, đừng quyết khi còn mơ hồ"],["Mặt Trời","sáng rõ, niềm vui và sức sống"],["Phán Xét","một tiếng gọi thức tỉnh, dám đổi mới"],["Thế Giới","một vòng tròn khép lại trọn vẹn"]];
 function drawTarot(){var q=document.getElementById('tarotQ').value.trim();var c=pickN(TAROT,3);var pos=["Việc lúc này","Điều còn ẩn bên trong","Hướng đi sắp tới"];document.getElementById('tarotOut').innerHTML=(q?'<p>Về điều bạn kể: <b>'+esc2(q)+'</b></p>':'')+c.map(function(x,i){return '<p><b>'+pos[i]+' — '+x[0]+':</b> '+x[1]+'.</p>'}).join('')+'<p class="note">Gợi ý tham khảo thôi bạn nhé, quyết định vẫn là của bạn.</p>'}
 function digitRoot(n){while(n>9&&n!==11&&n!==22){n=String(n).split('').reduce(function(a,b){return a+ +b},0)}return n}
-function parseDob(v){var m=v.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);return m?{d:+m[1],mo:+m[2],y:+m[3]}:null}
+/* parseDob dùng chung ở trên: nhận 01011990, 01/01/1990, 01-01-1990, 1990-01-01 */
 var NUMMEAN={1:"độc lập, mở đường",2:"dịu dàng, hợp tác",3:"sáng tạo, biểu đạt",4:"bền bỉ, xây nền",5:"tự do, đổi mới",6:"chăm sóc, trách nhiệm",7:"sâu sắc, tìm hiểu",8:"tổ chức, thành tựu",9:"bao dung, phụng sự",11:"trực giác mạnh, truyền cảm hứng",22:"xây điều lớn cho nhiều người"};
-function doNumerology(){var b=parseDob(document.getElementById('numDob').value);var o=document.getElementById('numOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé, ví dụ 01/01/1990.</p>';return}var life=digitRoot((b.d+b.mo+b.y).toString().split('').reduce(function(a,c){return a+ +c},0));var yr=digitRoot(b.d+b.mo+new Date().getFullYear());o.innerHTML='<p><b>Con số đường đời của bạn là '+life+'</b> — '+NUMMEAN[life]+'.</p><p>Năm nay nhịp cá nhân của bạn là <b>'+yr+'</b> — '+NUMMEAN[yr]+'. Cứ đi theo nhịp ấy, chậm mà vững bạn nhé.</p>'}
+function doNumerology(){var b=parseDob(document.getElementById('numDob').value);var o=document.getElementById('numOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var life=digitRoot((b.d+b.mo+b.y).toString().split('').reduce(function(a,c){return a+ +c},0));var yr=digitRoot(b.d+b.mo+new Date().getFullYear());o.innerHTML='<p><b>Con số đường đời của bạn là '+life+'</b> — '+NUMMEAN[life]+'.</p><p>Năm nay nhịp cá nhân của bạn là <b>'+yr+'</b> — '+NUMMEAN[yr]+'. Cứ đi theo nhịp ấy, chậm mà vững bạn nhé.</p>'}
 var ZODIAC=[[1,19,"Ma Kết","Đất"],[2,18,"Bảo Bình","Khí"],[3,20,"Song Ngư","Nước"],[4,19,"Bạch Dương","Lửa"],[5,20,"Kim Ngưu","Đất"],[6,20,"Song Tử","Khí"],[7,22,"Cự Giải","Nước"],[8,22,"Sư Tử","Lửa"],[9,22,"Xử Nữ","Đất"],[10,22,"Thiên Bình","Khí"],[11,21,"Bọ Cạp","Nước"],[12,21,"Nhân Mã","Lửa"],[12,31,"Ma Kết","Đất"]];
-function doAstro(){var b=parseDob(document.getElementById('astroDob').value);var o=document.getElementById('astroOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});var tips={"Lửa":"hôm nay hợp bắt đầu việc mới, giữ lửa vừa đủ","Đất":"hôm nay hợp làm việc cụ thể, chăm chút từng bước","Khí":"hôm nay hợp trò chuyện, học điều mới","Nước":"hôm nay hợp lắng nghe lòng mình, nghỉ ngơi"};o.innerHTML='<p><b>Cung mặt trời của bạn là '+z[2]+'</b> (nhóm '+z[3]+').</p><p>Nhịp hôm nay: '+tips[z[3]]+' bạn nhé.</p>'}
+function doAstro(){var b=parseDob(document.getElementById('astroDob').value);var o=document.getElementById('astroOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});var tips={"Lửa":"hôm nay hợp bắt đầu việc mới, giữ lửa vừa đủ","Đất":"hôm nay hợp làm việc cụ thể, chăm chút từng bước","Khí":"hôm nay hợp trò chuyện, học điều mới","Nước":"hôm nay hợp lắng nghe lòng mình, nghỉ ngơi"};o.innerHTML='<p><b>Cung mặt trời của bạn là '+z[2]+'</b> (nhóm '+z[3]+').</p><p>Nhịp hôm nay: '+tips[z[3]]+' bạn nhé.</p>'}
 function drawCards(){var suits=[["Cơ","tình cảm, gia đình"],["Rô","tiền bạc, công việc"],["Chuồn","tin tức, học hỏi"],["Bích","thử thách, cần thận trọng"]];var ranks=["Át","2","3","4","5","6","7","8","9","10","Bồi","Đầm","Già"];var deck=[];suits.forEach(function(s){ranks.forEach(function(r){deck.push([r+" "+s[0],s[1]])})});var c=pickN(deck,3);document.getElementById('cardsOut').innerHTML=c.map(function(x,i){return '<p><b>Lá '+(i+1)+' — '+x[0]+':</b> '+x[1]+'.</p>'}).join('')+'<p class="note">Ba lá kể một nhịp: điều đang tới, điều cần giữ, hướng nên đi.</p>'}
 var LEN=["Người Cưỡi Ngựa: tin đang tới","Cỏ Ba Lá: may mắn nhỏ","Con Tàu: đi xa, đổi cảnh","Ngôi Nhà: gia đình, nền tảng","Cái Cây: sức khoẻ, lớn chậm","Đám Mây: còn mơ hồ","Con Rắn: khéo léo, tránh vòng vo","Quan Tài: khép lại điều cũ","Bó Hoa: niềm vui, quà tặng","Lưỡi Liềm: cắt bỏ, quyết nhanh","Cây Roi: tranh luận, cần dịu lời","Chim: trò chuyện, tin nhắn","Đứa Trẻ: khởi đầu mới","Con Cáo: tỉnh táo, việc làm","Con Gấu: người bảo trợ, tiền bạc","Ngôi Sao: hy vọng, định hướng","Con Cò: thay đổi, chuyển nhà","Con Chó: bạn trung thành","Toà Tháp: cơ quan, giấy tờ","Khu Vườn: cộng đồng, gặp gỡ","Ngọn Núi: trở ngại, cần kiên nhẫn","Con Đường: lựa chọn, ngã rẽ","Chuột: hao hụt nhỏ, giữ gìn","Trái Tim: tình cảm","Chiếc Nhẫn: cam kết, hợp đồng","Cuốn Sách: điều chưa biết, học hỏi","Lá Thư: văn bản, tin viết","Người Đàn Ông: một người nam liên quan","Người Phụ Nữ: một người nữ liên quan","Hoa Ly: bình yên, trưởng thành","Mặt Trời: thành công, sáng rõ","Mặt Trăng: danh tiếng, cảm xúc","Chìa Khoá: lời giải đang gần","Cá: tiền bạc, dòng chảy","Mỏ Neo: ổn định, bền lâu","Cây Thánh Giá: gánh nặng, bài học"];
 function drawLenormand(){var c=pickN(LEN,3);document.getElementById('lenOut').innerHTML='<p><b>'+c.join('</b> → <b>')+'</b></p><p class="note">Đọc ba lá như một câu: việc mở đầu, điều ở giữa, kết quả hướng tới.</p>'}
@@ -1882,7 +1891,7 @@ var RUNE=[["ᚠ Fehu","sung túc, giữ và chia sẻ"],["ᚢ Uruz","sức bền
 function drawRune(){var r=pickN(RUNE,1)[0];document.getElementById('runeOut').innerHTML='<p style="font-size:1.3em"><b>'+r[0]+'</b></p><p>Hôm nay gợi ý: '+r[1]+' bạn nhé.</p>'}
 var DREAMS=[["rắn","sự đổi thay và sức sống đang trỗi dậy"],["nước","cảm xúc đang dâng, cần được lắng nghe"],["răng","nỗi lo về hình ảnh hoặc mất mát nhỏ"],["bay","khát vọng tự do, nhẹ lòng"],["tiền|vàng","mong cầu an toàn và đủ đầy"],["cưới|đám cưới","cam kết hoặc một chương mới"],["người đã mất|người mất","nỗi nhớ và điều chưa nói hết"],["rơi|ngã","cảm giác mất kiểm soát tạm thời"],["nhà","nơi an toàn và gốc rễ của bạn"],["trẻ con|em bé","khởi đầu trong trẻo đang hình thành"],["mưa","gột rửa, cảm xúc được giải toả"],["lửa|cháy","năng lượng mạnh, cần hướng đúng chỗ"]];
 function doDream(){var q=document.getElementById('dreamQ').value.toLowerCase();var hits=DREAMS.filter(function(d){return new RegExp(d[0]).test(q)});document.getElementById('dreamOut').innerHTML=hits.length?hits.map(function(h){return '<p>Trong mơ có <b>'+h[0].split('|')[0]+'</b> thường gợi '+h[1]+'.</p>'}).join('')+'<p class="note">Giấc mơ là tiếng lòng, không phải điềm báo chắc chắn bạn nhé.</p>':'<p>Mình chưa thấy biểu tượng quen trong giấc mơ này. Bạn kể thêm chi tiết và cảm xúc lúc mơ nhé; cảm xúc ấy thường là chìa khoá.</p>'}
-function doGoodDay(){var b=parseDob(document.getElementById('goodDate').value);var o=document.getElementById('goodOut');if(!b){o.innerHTML='<p>Bạn nhập ngày dạng ngày/tháng/năm nhé.</p>';return}var dt=new Date(b.y,b.mo-1,b.d);var wd=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"][dt.getDay()];var score=55+((b.d*7+b.mo*3+b.y)%42);o.innerHTML='<p><b>'+wd+' '+b.d+'/'+b.mo+'/'+b.y+'</b> — mức thuận tham khảo <b>'+score+'%</b>.</p><p>'+(score>=80?'Ngày khá thuận, hợp khai trương, ký kết, xuất hành.':score>=65?'Ngày ổn, làm việc quan trọng vào buổi sáng sẽ nhẹ hơn.':'Ngày nên thong thả, việc lớn cân nhắc dời sang hôm khác.')+'</p><p class="note">Tham khảo cho yên tâm thôi, chuẩn bị kỹ vẫn là chính bạn nhé.</p>'}
+function doGoodDay(){var b=parseDob(document.getElementById('goodDate').value);var o=document.getElementById('goodOut');if(!b){o.innerHTML='<p>Bạn nhập ngày nhé, ví dụ 20/12/2026 hoặc gõ liền 20122026.</p>';return}var dt=new Date(b.y,b.mo-1,b.d);var wd=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"][dt.getDay()];var score=55+((b.d*7+b.mo*3+b.y)%42);o.innerHTML='<p><b>'+wd+' '+b.d+'/'+b.mo+'/'+b.y+'</b> — mức thuận tham khảo <b>'+score+'%</b>.</p><p>'+(score>=80?'Ngày khá thuận, hợp khai trương, ký kết, xuất hành.':score>=65?'Ngày ổn, làm việc quan trọng vào buổi sáng sẽ nhẹ hơn.':'Ngày nên thong thả, việc lớn cân nhắc dời sang hôm khác.')+'</p><p class="note">Tham khảo cho yên tâm thôi, chuẩn bị kỹ vẫn là chính bạn nhé.</p>'}
 function doSim(){var v=document.getElementById('simNum').value.replace(/\D/g,'');var o=document.getElementById('simOut');if(v.length<4){o.innerHTML='<p>Bạn nhập dãy số dài hơn một chút nhé.</p>';return}var sum=v.split('').reduce(function(a,c){return a+ +c},0);var root=digitRoot(sum);o.innerHTML='<p>Dãy số của bạn cộng lại là <b>'+sum+'</b>, rút gọn thành <b>'+root+'</b> — nhịp '+NUMMEAN[root]+'.</p><p>Số hợp nhất là số bạn dễ nhớ, dễ đọc và thấy yên lòng khi dùng mỗi ngày bạn nhé.</p>'}
 </script>
 
@@ -1890,17 +1899,17 @@ function doSim(){var v=document.getElementById('simNum').value.replace(/\D/g,'')
 /* ===== Chương trình thế giới đợt 2 ===== */
 var XAM=["Quẻ Thượng: việc đang thuận, cứ bền lòng mà đi, đừng vội khoe sớm.","Quẻ Trung Thượng: có người giúp, mở lời nhờ cậy sẽ nhẹ hơn.","Quẻ Trung: chưa rõ hết, chờ thêm một nhịp rồi quyết.","Quẻ Trung Hạ: việc chậm lại để tránh sai, thong thả là khôn.","Quẻ Hạ: nên dừng việc lớn hôm nay, giữ sức và giữ tiền.","Quẻ Thượng Thượng: lòng thành được đáp, việc tốt đang tới gần."];
 function drawXam(){document.getElementById('xamOut').innerHTML='<p><b>'+pickN(XAM,1)[0]+'</b></p><p class="note">Xăm mô phỏng lời thường, không mạo danh đền chùa nào bạn nhé.</p>'}
-function doHop(){var a=parseDob(document.getElementById('hop1').value),b=parseDob(document.getElementById('hop2').value),o=document.getElementById('hopOut');if(!a||!b){o.innerHTML='<p>Bạn nhập đủ hai ngày sinh dạng ngày/tháng/năm nhé.</p>';return}
- if(window.DHTL_BASE){var dsA=DHTL_BASE.compute({dob:document.getElementById('hop1').value.trim()}),dsB=DHTL_BASE.compute({dob:document.getElementById('hop2').value.trim()});
+function doHop(){var a=parseDob(document.getElementById('hop1').value),b=parseDob(document.getElementById('hop2').value),o=document.getElementById('hopOut');if(!a||!b){o.innerHTML='<p>Bạn nhập đủ hai ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}
+ if(window.DHTL_BASE){var dsA=DHTL_BASE.compute({dob:fmtDobStr(a)}),dsB=DHTL_BASE.compute({dob:fmtDobStr(b)});
   if(dsA&&dsB){o.innerHTML='<p>'+esc(DHTL_BASE.coupleReading(dsA,dsB))+'</p><p class="note">Có thêm giờ sinh của hai bạn ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình đối chiếu lá số đầy đủ hơn nhé.</p>';return}}
  o.innerHTML='<p>Hợp nhất vẫn là lắng nghe và nhường nhau một nhịp bạn nhé.</p>'}
-function doTuVi(){var b=parseDob(document.getElementById('tvDob').value),o=document.getElementById('tvOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé.</p>';return}
+function doTuVi(){var b=parseDob(document.getElementById('tvDob').value),o=document.getElementById('tvOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}
  var ds=(window.DHTL_BASE)?DHTL_BASE.loadDataset():null;
  if(ds&&ds.fullChart){o.innerHTML='<p>Chào con thân mến, '+esc(DHTL_BASE.chartReading(ds,'cả đời'))+'</p><p><a href="#nen-tang">Xem bản đồ 12 lĩnh vực và khai thác lá số của bạn</a></p>';return}
  o.innerHTML='<p>Lá số đầy đủ cần ngày sinh và khoảng giờ sinh của bạn. Bạn kể một lần ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình lập lá số rồi từ đó xem trọn đời, từng giai đoạn, từng năm, tháng, ngày, giờ cho bạn nhé.</p>'}
-function doBatTu(){var b=parseDob(document.getElementById('btDob').value),o=document.getElementById('btOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé.</p>';return}var h=MENH[Math.floor(((b.y-4)%60)/12)%5]||"Mộc";o.innerHTML='<p>Năm sinh của bạn thuộc hành <b>'+h+'</b> (cơ bản).</p><p>Giữ nhịp đều, bổ sung điều còn thiếu bằng thói quen nhỏ mỗi ngày bạn nhé. Bản đầy đủ cần giờ sinh.</p>'}
+function doBatTu(){var b=parseDob(document.getElementById('btDob').value),o=document.getElementById('btOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var h=MENH[Math.floor(((b.y-4)%60)/12)%5]||"Mộc";o.innerHTML='<p>Năm sinh của bạn thuộc hành <b>'+h+'</b> (cơ bản).</p><p>Giữ nhịp đều, bổ sung điều còn thiếu bằng thói quen nhỏ mỗi ngày bạn nhé. Bản đầy đủ cần giờ sinh.</p>'}
 function doPhongThuy(){var y=+document.getElementById('ptYear').value,dir=document.getElementById('ptDir').value,o=document.getElementById('ptOut');if(!y){o.innerHTML='<p>Bạn nhập năm sinh nhé, ví dụ 1990.</p>';return}var good=["Đông","Đông Nam","Nam","Bắc"].includes(dir);o.innerHTML='<p>Nhà hướng <b>'+dir+'</b> với người sinh năm '+y+': '+(good?'khá thuận sáng và gió, giữ cửa chính thông thoáng là tốt.':'vẫn ở tốt, chú ý ánh sáng, thông gió và góc yên tĩnh để nghỉ.')+'</p><p class="note">Nhà hợp nhất là nhà sạch, sáng, yên và người trong nhà hoà thuận bạn nhé.</p>'}
-function doBirthChart(){var b=parseDob(document.getElementById('bcDob').value),o=document.getElementById('bcOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});o.innerHTML='<p><b>Mặt trời '+z[2]+'</b> (nhóm '+z[3]+') là phần tính cách nổi bật của bạn.</p><p>Bản đầy đủ có mặt trăng, cung mọc và các nhà cần giờ cùng nơi sinh, sẽ mở khi máy thiên văn kiểm chứng xong.</p>'}
+function doBirthChart(){var b=parseDob(document.getElementById('bcDob').value),o=document.getElementById('bcOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});o.innerHTML='<p><b>Mặt trời '+z[2]+'</b> (nhóm '+z[3]+') là phần tính cách nổi bật của bạn.</p><p>Bản đầy đủ có mặt trăng, cung mọc và các nhà cần giờ cùng nơi sinh, sẽ mở khi máy thiên văn kiểm chứng xong.</p>'}
 var ORACLE=["Chậm một nhịp thôi, việc khó rồi sẽ tự mở.","Bạn không cần gồng nữa, nghỉ cũng là một cách tiến lên.","Điều bạn chờ đang tới gần hơn bạn nghĩ.","Hãy nói lời thật lòng, nhẹ nhàng thôi.","Hôm nay chỉ cần làm một việc nhỏ cho xong.","Lòng biết ơn sẽ mở cánh cửa tiếp theo."];
 function drawOracle(){document.getElementById('oracleOut').innerHTML='<p style="font-size:1.15em"><b>'+pickN(ORACLE,1)[0]+'</b></p>'}
 function drawBaraja(){var suits=[["Oros (tiền)","tài chính, thành quả"],["Copas (chén)","tình cảm, niềm vui"],["Espadas (kiếm)","quyết định, lời nói"],["Bastos (gậy)","công việc, hành động"]];var c=pickN(suits,3);document.getElementById('barajaOut').innerHTML=c.map(function(x,i){return '<p><b>Lá '+(i+1)+' — '+x[0]+':</b> '+x[1]+'.</p>'}).join('')}
@@ -1962,5 +1971,56 @@ document.addEventListener('DOMContentLoaded',function(){
  if(g&&!saved)g.textContent='Mình đoán bạn ở khu vực '+DHTL_REGIONS[v].label+' từ ngôn ngữ và múi giờ trên máy bạn — không xin vị trí, không gửi đi đâu. Chưa đúng thì bạn chọn lại nhé.';
  setRegion(v);
 });
+</script>
+<script>
+/* DHTL_DOB_INPUT: mọi ô ngày sinh tự chèn dấu / khi gõ (01011990 -> 01/01/1990),
+   nhận cả 01/01/1990, 01-01-1990, 1990-01-01; rời ô thì chuẩn hoá ngày/tháng/năm. */
+(function(){
+ var IDS=['gDob','cdob','baseDob','numDob','astroDob','goodDate','hop1','hop2','tvDob','btDob','bcDob','dDob'];
+ function fmtDigits(digits){
+  if(digits.length>4)return digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4);
+  if(digits.length>2)return digits.slice(0,2)+'/'+digits.slice(2);
+  return digits;
+ }
+ function normalize(el){
+  var p=(typeof parseDob==='function')?parseDob(el.value):null;
+  if(p)el.value=fmtDobStr(p);
+  el.setAttribute('aria-invalid',(!el.value.trim()||p)?'false':'true');
+  return p;
+ }
+ function onInput(el){
+  var raw=el.value;
+  if(/^\d{4}[-\/.]/.test(raw)){normalize(el);return} /* đang gõ/dán dạng năm-tháng-ngày */
+  if(typeof parseDob==='function'&&parseDob(raw)){normalize(el);return} /* dán đủ ngày: chuẩn hoá ngay */
+  if(/^\d{1,2}([\/\-.]\d{0,2})?([\/\-.]\d{0,4})?$/.test(raw)&&/[\/\-.]/.test(raw))return; /* khách tự gõ dấu, kể cả 6/2/1987 */
+  var pos=(typeof el.selectionStart==='number')?el.selectionStart:raw.length;
+  var digitsBefore=raw.slice(0,pos).replace(/\D/g,'').length;
+  var digits=raw.replace(/\D/g,'').slice(0,8);
+  var out;
+  if(digits.length===8&&typeof parseDob==='function'&&parseDob(digits))out=fmtDobStr(parseDob(digits));
+  else out=fmtDigits(digits);
+  if(out!==raw){
+   el.value=out;
+   var seen=0,np=out.length;
+   for(var i=0;i<out.length;i++){if(/\d/.test(out[i]))seen++;if(seen>=digitsBefore){np=i+1;break}}
+   if(digitsBefore===0)np=0;
+   try{el.setSelectionRange(np,np)}catch(e){}
+  }
+  el.setAttribute('aria-invalid','false');
+ }
+ function bind(){
+  IDS.forEach(function(id){
+   var el=document.getElementById(id);if(!el||el.dataset.dobBound)return;
+   el.dataset.dobBound='1';el.setAttribute('maxlength','10');
+   if(!el.getAttribute('inputmode'))el.setAttribute('inputmode','numeric');
+   el.addEventListener('input',function(){onInput(el)});
+   el.addEventListener('blur',function(){normalize(el)});
+   el.addEventListener('change',function(){normalize(el)});
+   if(el.value)normalize(el);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+ window.DHTL_DOB_INPUT={bind:bind,fmtDigits:fmtDigits,normalize:normalize,ids:IDS};
+})();
 </script>
 </body></html>

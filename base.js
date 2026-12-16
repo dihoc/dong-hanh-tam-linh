@@ -39,10 +39,14 @@ function pack(){try{var l=localStorage.getItem("dhtl_lang")||"vi";return (window
 function tr(x){var p=pack();return p&&p.map&&p.map[x]?p.map[x]:x}
 function tpl(k,vi,vars){var p=pack();var t=p&&p.tpl&&p.tpl[k]?p.tpl[k]:vi;if(vars)Object.keys(vars).forEach(function(x){t=t.split("{"+x+"}").join(vars[x])});return t}
 function trLabel(x){var m=String(x||"").match(/^khoảng tuổi (\d+)–(\d+)$/);if(m)return tpl("ageRange","khoảng tuổi {a}–{b}",{a:m[1],b:m[2]});return tr(x)}
-function parseDob(t){var m=String(t||"").trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
- if(!m)return null;var d=+m[1],mo=+m[2],y=+m[3];
+function parseDob(t){t=String(t||"").trim();var d,mo,y,m;
+ if(m=t.match(/^(\d{4})[\/\-. ](\d{1,2})[\/\-. ](\d{1,2})$/)){y=+m[1];mo=+m[2];d=+m[3]}
+ else if(m=t.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{4}|\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=y>30?1900:2000}
+ else if(m=t.match(/^(\d{2})(\d{2})(\d{4})$/)){d=+m[1];mo=+m[2];y=+m[3];if(y<1900||y>2100){y=+t.slice(0,4);mo=+t.slice(4,6);d=+t.slice(6,8)}}
+ else if(m=t.match(/^(\d{2})(\d{2})(\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];y+=y>30?1900:2000}
+ else return null;
  var dt=new Date(y,mo-1,d);
- if(d<1||mo<1||mo>12||y<1900||y>2100||dt.getDate()!==d||dt.getMonth()!==mo-1)return null;
+ if(y<1900||y>2100||mo<1||mo>12||d<1||dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;
  return{d:d,mo:mo,y:y}}
 function fmtDob(b){return (b.d<10?"0":"")+b.d+"/"+(b.mo<10?"0":"")+b.mo+"/"+b.y}
 function pillarName(p){return p?CAN[p.can]+" "+CHI[p.chi]:null}
@@ -448,7 +452,7 @@ window.saveBaseProfile=function(){
   hourChi:+document.getElementById("baseHour").value||null,
   birthPlace:document.getElementById("basePlace").value.trim(),
   gender:document.getElementById("baseGender").value||null};
- if(!parseDob(p.dob)){alert(tpl("alertDob","Bạn ghi giúp mình ngày sinh dạng ngày/tháng/năm nhé, ví dụ 01/01/1990."));return}
+ var dobP=parseDob(p.dob);if(!dobP){alert(tpl("alertDob","Bạn ghi giúp mình ngày sinh nhé, ví dụ 01/01/1990 hoặc gõ liền 01011990."));return}p.dob=fmtDob(dobP);
  var ds=compute(p);if(!ds){alert(tpl("alertFail","Mình chưa dựng được nền tảng từ ngày sinh này, bạn kiểm tra lại giúp mình nhé."));return}
  saveDataset(ds);syncForms(ds.profile);render();
  if(typeof renderDaily==="function")renderDaily();
