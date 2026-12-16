@@ -408,9 +408,31 @@
     });
   }
 
-  function renderAccount() {
+  function updateAuthBtn() {
     var ab = document.getElementById('authBtn');
-    if (ab) ab.textContent = session() ? 'Tài khoản của bạn' : 'Đăng nhập / Đăng ký';
+    if (!ab) return;
+    var s = session();
+    if (s && s.email) {
+      var pts = serverBalance();
+      ab.textContent = 'Tài khoản của bạn · ' + s.email + (pts ? ' · ' + pts + ' điểm' : '');
+      ab.title = 'Bạn đang đăng nhập bằng ' + s.email;
+      ab.setAttribute('aria-label', 'Tài khoản của bạn, bạn đang đăng nhập bằng ' + s.email);
+    } else if (s) {
+      ab.textContent = 'Tài khoản của bạn';
+      ab.title = 'Bạn đang đăng nhập';
+    } else {
+      ab.textContent = 'Đăng nhập / Đăng ký';
+      ab.removeAttribute('title');
+      ab.setAttribute('aria-label', 'Đăng nhập hoặc đăng ký tài khoản');
+    }
+    /* Menu xổ + chân trang cũng đổi theo trạng thái đăng nhập */
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$="#tai-khoan"]'), function (a) {
+      if (a.id === 'authBtn') return;
+      a.textContent = s ? 'Tài khoản của bạn' : 'Đăng nhập / Đăng ký';
+    });
+  }
+  function renderAccount() {
+    updateAuthBtn();
     var box = document.getElementById('accountBox');
     if (!box) return;
     var s = session();
@@ -598,12 +620,16 @@
     openReceipt: openReceipt,
     loadHistory: loadHistory,
     renderAccount: renderAccount,
+    updateAuthBtn: updateAuthBtn,
     track: track,
     api: api,
     errMsg: errMsg,
     emailOk: emailOk
   };
 
+  window.addEventListener('storage', function (e) {
+    if (e.key === SESSION_KEY || e.key === ACCOUNT_KEY) renderAccount();
+  });
   function init() {
     renderAccount();
     if (isLoggedIn()) claimLocalOrders().then(syncWallet);

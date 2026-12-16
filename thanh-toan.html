@@ -107,4 +107,4 @@ window.addEventListener('load',function(){if(window.DHTL_ACCOUNT)window.DHTL_ACC
   var pp=document.getElementById('paypallink');pp.removeAttribute('href');pp.setAttribute('aria-disabled','true');pp.style.opacity='.55';pp.textContent='Bạn tạo mã đơn mới giúp mình để trả bằng PayPal nhé';
   document.getElementById('paypalinfo').textContent='Mã đơn cũ này mình chưa tạo lại được liên kết PayPal bạn ạ. Bạn muốn trả bằng PayPal, bạn tạo mã đơn mới ở mục 1 giúp mình nhé. Bạn chuyển khoản VietQR bằng mã QR phía trên vẫn được nhé.';
   startPolling(last)}})();
-</script><script src="account.js" defer></script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");if(b)b.textContent="Tài khoản của bạn";}}catch(e){}</script></body></html>
+</script><script src="account.js" defer></script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của bạn · "+a.email):"Tài khoản của bạn";}}catch(e){}</script></body></html>
