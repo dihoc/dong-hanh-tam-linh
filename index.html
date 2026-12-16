@@ -1833,7 +1833,7 @@ function inviteArrival(){var q=new URLSearchParams(location.search);
  var moi=q.get('moi'),topic=q.get('chu-de')||'chung';if(!moi)return;
  if(moi!==shareCode())lsSet('dhtl_pending_invite',{code:moi,topic:topic,at:Date.now(),done:false});
  var b=document.getElementById('inviteBanner');
- if(b){b.hidden=false;b.innerHTML='Chào bạn thân mến, một người bạn đã mời bạn ghé Đồng Hành Tâm Linh. Bạn xem thử miễn phí nhé, không cần đăng ký đâu. <a href="#hoi">Kể điều bạn đang băn khoăn</a>.'}
+ if(b){b.hidden=false;b.innerHTML='Chào bạn thân mến, một người bạn đã mời bạn ghé Đồng Hành Tâm Linh. Bạn xem thử miễn phí nhé, không cần đăng ký đâu. <a href="#hoi">Bạn hãy kể ra những điều trong lòng</a>.'}
  var qEl=document.getElementById('q');
  if(qEl&&!qEl.value)qEl.value=topicQuestion(topic);
  shareState.topic=topic}
