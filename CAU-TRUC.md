@@ -131,3 +131,10 @@ và triển khai `base.js` + mục `#nen-tang` "Nền tảng của bạn":
    đoạn đối chiếu nền tảng bằng lời thường trước kết quả việc nhỏ.
 4. Mặt khách ẩn thuật ngữ: "bức tranh cả đời", "nhịp từng giai đoạn",
    "việc cụ thể"; chào duy nhất "Chào con thân mến".
+
+## Chuẩn văn bài viết (thầy phê 16/12/2026 09:24)
+Bài viết là để người ngoài đọc hiểu ngay. Mở bài trả lời thẳng 3–4 câu ngắn.
+Thuật ngữ dịch ngay tại chỗ bằng lời thường hoặc bỏ. Câu ngắn một ý (trên ~35 từ
+phải tách). Ví dụ đời thường cụ thể, cấm sáo rỗng và văn khuôn lặp giữa các bài.
+Trước khi đăng đọc lại như người chưa biết gì: không hiểu ngay là viết lại.
+Chi tiết: skill dong-hanh-council, mục "Chuẩn văn bài viết".
