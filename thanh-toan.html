@@ -4,12 +4,12 @@
 <style>body{font-family:system-ui,sans-serif;background:#f7f2e7;color:#1c2440;margin:0;line-height:1.65;font-size:18px}header,footer{background:#101a3a;color:#f3d98b;padding:18px 22px}header a,footer a{color:#f3d98b}main{max-width:760px;margin:0 auto;padding:28px 20px 50px}h1,h2{color:#101a3a}.card{background:#fff;border:1px solid #e5d9b8;border-radius:16px;padding:18px;margin:14px 0}button,.btn{background:#8a6d1f;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-size:18px;cursor:pointer;min-height:48px}button:disabled{opacity:.55}input,select{font-size:18px;padding:12px;border:1px solid #cbbd8f;border-radius:12px;width:100%;box-sizing:border-box;margin:6px 0 14px}.note{background:#fff8e6;border:1px solid #e5d9b8;border-radius:14px;padding:14px}.code{font-size:26px;font-weight:700;letter-spacing:1px}/* a11y-print-2026-12-16 */html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.skip{position:absolute;left:-9999px;top:0;background:#101a3a;color:#fff;padding:14px 20px;z-index:99;border-radius:0 0 12px 0}.skip:focus{left:0}:focus-visible{outline:3px solid #b8860b;outline-offset:3px}header a,footer a{display:inline-flex;align-items:center;min-height:44px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media print{header,button{display:none!important}body{background:#fff!important;color:#000!important}footer{background:#fff!important;color:#000!important}footer a{color:#000!important}a{color:#000!important;text-decoration:underline}@page{margin:16mm}}</style><meta property="og:title" content="Nạp điểm đồng hành — Đồng Hành Tâm Linh"><meta property="og:description" content="Bạn nạp điểm đồng hành để đọc phần gợi ý sâu hơn. Phần chính vẫn miễn phí nhé."><meta property="og:url" content="https://lll.vn/thanh-toan.html"><meta property="og:type" content="website"><meta property="og:image" content="https://lll.vn/logo.svg"></head>
 <body><a class="skip" href="#noi-dung">Bỏ qua tới nội dung chính</a><header><a href="./">← Đồng Hành Tâm Linh</a></header><main id="noi-dung" tabindex="-1">
 <h1>Nạp điểm đồng hành</h1>
-<p class="note"><b>Đồng Hành Tâm Linh do một cá nhân vận hành</b>, không phải công ty. Điểm là quyền dùng dịch vụ trên trang này, không phải tiền, không đổi thành tiền mặt, không chuyển nhượng. Nội dung là gợi ý tham khảo có hỗ trợ AI, không hứa chắc kết quả.</p>
-<div class="card"><h2>1. Chọn gói điểm</h2>
-<label>Gói nạp<select id="pack"><option value="29000|300">29.000đ — 300 điểm</option><option value="49000|600">49.000đ — 600 điểm</option><option value="99000|1400">99.000đ — 1.400 điểm</option></select></label>
+<p class="note"><b>Đồng Hành Tâm Linh do một cá nhân vận hành</b>, không phải công ty. Điểm là quyền dùng dịch vụ trên trang này, không phải tiền, không đổi thành tiền mặt, không chuyển nhượng. Nội dung là gợi ý tham khảo có hỗ trợ AI, không hứa chắc kết quả. Bạn cần hỗ trợ, bạn gửi thư về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> nhé.</p>
+<div class="card"><h2>1. Chọn gói điểm</h2><p>Mình tính bằng một đơn vị duy nhất là <b>điểm đồng hành</b>. Bốn cách chính (hỏi việc, Tarot, thần số học, số điện thoại) đều vậy: phần chính miễn phí, mở phần sâu 70 điểm một lần, hỏi tiếp trong cuộc trò chuyện hỏi việc 10 điểm một câu. Bạn chỉ trả tiền khi tự chọn nạp điểm, mình không tự trừ tiền và không tự gia hạn.</p>
+<label>Gói nạp<select id="pack"><option value="19000|200">Gói đầu 19.000đ — 200 điểm (khoảng 95đ một điểm, đủ mở gần 3 phần sâu)</option><option value="49000|600">49.000đ — 600 điểm (khoảng 82đ một điểm)</option><option value="99000|1400">99.000đ — 1.400 điểm (khoảng 71đ một điểm)</option></select></label>
 <label>Email nhận xác nhận<input id="email" type="email" placeholder="Ví dụ: ban@email.com" autocomplete="email"></label>
-<label><input id="agree" type="checkbox" style="width:auto"> Tôi đủ 18 tuổi, đã đọc <a href="dieu-khoan.html">Điều khoản</a> và <a href="hoan-tien.html">Hoàn tiền</a>, hiểu điểm mua dùng trong 12 tháng.</label>
-<p><button id="make" type="button">Tạo mã đơn</button></p><p id="msg" aria-live="polite"></p></div>
+<label><input id="agree" type="checkbox" style="width:auto"> Mình đủ 18 tuổi, đã đọc <a href="dieu-khoan.html">Điều khoản</a> và <a href="hoan-tien.html">Hoàn tiền</a>, hiểu điểm mua dùng trong 12 tháng.</label>
+<p><button id="make" type="button">Tạo mã đơn</button> <span>Điểm mua chưa dùng được hoàn trong 7 ngày kể từ ngày nạp, theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</span></p><p class="note">Khi bạn chạm nút này, email của bạn, số tiền, mã đơn và một mã nhận diện trình duyệt được gửi tới máy chủ đơn hàng api.lll.vn để tạo đơn và cộng điểm cho bạn. Bạn đăng nhập tài khoản ở trang chủ trước khi nạp nhé, điểm mua sẽ nằm trên máy chủ theo email của bạn, đổi máy cũng không mất. Chưa đăng nhập, điểm sẽ cộng vào ví trên trình duyệt này và bạn giữ mã đơn để khôi phục.</p><p id="msg" aria-live="polite"></p></div>
 <div class="card" id="order" hidden><h2>2. Thanh toán</h2>
 <p>Mã đơn của bạn: <span class="code" id="code"></span></p>
 <p id="amount"></p>
@@ -17,10 +17,10 @@
 <p>Mã QR dưới đây đã gắn sẵn số tiền và mã đơn của bạn. Quét bằng ứng dụng ngân hàng rồi kiểm lại tên người nhận trước khi xác nhận.</p>
 <p style="text-align:center"><img id="qr" alt="Mã VietQR ACB nhận tiền nạp điểm Đồng Hành Tâm Linh" width="300" height="340" style="max-width:100%;height:auto;border:1px solid #e5d9b8;border-radius:14px;background:#fff"></p>
 <p><b>Ngân hàng:</b> ACB<br><b>Chủ tài khoản:</b> DUONG VAN SINH<br><b>Số tài khoản:</b> <span id="acct">86600033</span> <button type="button" id="copyacct" style="padding:8px 14px;min-height:40px">Chép số tài khoản</button><br><b>Nội dung chuyển khoản:</b> <span id="memo"></span> <button type="button" id="copymemo" style="padding:8px 14px;min-height:40px">Chép mã đơn</button></p>
-<p class="note">Chỉ chuyển đúng số tiền của gói và ghi đúng mã đơn. Nếu ứng dụng ngân hàng hiện tên người nhận khác DUONG VAN SINH, bạn dừng lại và liên hệ hỗ trợ nhé.</p>
+<p class="note">Chỉ chuyển đúng số tiền của gói và ghi đúng mã đơn. Nếu ứng dụng ngân hàng hiện tên người nhận khác DUONG VAN SINH, bạn dừng lại và gửi thư cho mình về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> nhé. Điểm mua chưa dùng được hoàn theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</p>
 <h3>Quốc tế: PayPal</h3>
 <p id="paypalinfo"></p>
-<p><a class="btn" id="paypallink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Trả bằng PayPal</a></p>
+<p><a class="btn" id="paypallink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Trả bằng PayPal</a> <span>Điểm mua chưa dùng được hoàn trong 7 ngày kể từ ngày nạp, theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</span></p>
 <p>Người nhận PayPal: <b>moitruongxanhachau@gmail.com</b>. Giá USD đã gồm phần bù phí PayPal; PayPal có thể tính thêm phí quy đổi tiền tệ theo tài khoản của bạn.</p>
 <p id="paystatus" aria-live="polite"><b>Bạn hãy giữ trang này mở nhé.</b> Bạn trả bằng PayPal xong, mình sẽ tự cộng điểm vào ví trên trình duyệt này cho bạn. Bạn chuyển khoản VietQR xong, mình cần kiểm tiền vào tài khoản rồi mới cộng điểm cho bạn được, thường trong ít phút khi mình đang trực. Điểm chỉ cộng vào đúng trình duyệt bạn đang dùng để tạo mã đơn thôi bạn nhé.</p>
 <p><button type="button" id="checknow">Bạn đã trả xong chưa? Chạm để mình kiểm tra giúp bạn</button></p></div>
@@ -28,6 +28,7 @@
 </main><footer>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định. · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a><br>Nếu bạn đang gặp khủng hoảng hoặc nghĩ đến việc làm hại bản thân, hãy gọi 115 (cấp cứu tại Việt Nam) hoặc đến cơ sở y tế gần nhất ngay nhé.</footer>
 <script>
 var API='https://api.lll.vn';
+function authHeaders(){var t=null;try{t=localStorage.getItem('dhtl_session')}catch(e){}return t?{'Authorization':'Bearer '+t}:{}}
 function browserToken(){var t=null;try{t=localStorage.getItem('dhtl_browser_token')}catch(e){}
  if(!t){var a=new Uint8Array(24);crypto.getRandomValues(a);t=[].map.call(a,function(b){return b.toString(16).padStart(2,'0')}).join('');try{localStorage.setItem('dhtl_browser_token',t)}catch(e){}}
  return t}
@@ -35,7 +36,7 @@ function creditPoints(code,points){
  var claimed=[];try{claimed=JSON.parse(localStorage.getItem('dhtl_claimed_orders')||'[]')}catch(e){}
  if(claimed.indexOf(code)>=0)return false;
  var w=null;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
- if(!w||typeof w.balance!=='number')w={balance:300,welcome:1,ledger:[{d:new Date().toISOString(),n:300,why:'Mình tặng bạn 300 điểm chào mừng'}]};
+ if(!w||typeof w.balance!=='number')w={balance:30,welcome:1,ledger:[{d:new Date().toISOString(),n:30,why:'Mình tặng bạn 30 điểm chào mừng'}]};
  w.balance+=points;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:points,why:'Bạn nạp điểm, mã đơn '+code});w.ledger=w.ledger.slice(0,100);
  try{localStorage.setItem('dhtl_points',JSON.stringify(w));claimed.push(code);localStorage.setItem('dhtl_claimed_orders',JSON.stringify(claimed))}catch(e){}
  return true}
@@ -46,7 +47,7 @@ function checkOrder(code){
  .then(function(r){return r.json()}).then(function(d){
   if(d&&d.ok&&d.status==='paid'&&d.claimPoints){
     var added=creditPoints(code,d.claimPoints);
-    fetch(API+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,token:browserToken()})}).catch(function(){});
+    fetch(API+'/claim',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},authHeaders()),body:JSON.stringify({code:code,token:browserToken()})}).catch(function(){});
     setStatus('<b>Mình đã cộng '+d.claimPoints+' điểm vào ví của bạn rồi nhé.</b> Bạn hãy quay lại trang chủ để dùng điểm. Cảm ơn bạn nhiều.');
     if(pollTimer)clearInterval(pollTimer);
     return true;
@@ -58,6 +59,7 @@ function startPolling(code){currentCode=code;if(pollTimer)clearInterval(pollTime
  checkOrder(code);var n=0;pollTimer=setInterval(function(){n++;if(n>180){clearInterval(pollTimer);return}checkOrder(code)},10000)}
 document.getElementById('checknow').onclick=function(){if(currentCode)checkOrder(currentCode).then(function(done){if(!done)setStatus('Mình chưa thấy tiền vào cho mã đơn này bạn ạ. Bạn hãy kiểm tra lại số tiền và mã đơn trong nội dung chuyển khoản nhé. Nếu bạn trả bằng PayPal, bạn chờ thêm một hai phút rồi chạm kiểm tra lại giúp mình.')})};
 var qs=new URLSearchParams(location.search);
+try{var _a=JSON.parse(localStorage.getItem('dhtl_account')||'null');if(_a&&_a.email)document.getElementById('email').value=_a.email}catch(e){}
 if(qs.get('pack')){var sel=document.getElementById('pack');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.split('|')[0]===qs.get('pack'))sel.selectedIndex=i}}
 document.getElementById('make').onclick=function(){
  var email=document.getElementById('email').value.trim(),agree=document.getElementById('agree').checked,msg=document.getElementById('msg');
@@ -65,7 +67,7 @@ document.getElementById('make').onclick=function(){
  if(!agree){msg.textContent='Bạn hãy chạm xác nhận đủ 18 tuổi và đã đọc điều khoản giúp mình nhé.';return}
  var p=document.getElementById('pack').value.split('|');
  msg.textContent='Mình đang tạo mã đơn cho bạn…';
- fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:+p[0],email:email,token:browserToken()})})
+ fetch(API+'/order',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},authHeaders()),body:JSON.stringify({amount:+p[0],email:email,token:browserToken()})})
  .then(function(r){return r.json()}).then(function(d){
   if(!d||!d.ok)throw new Error('order');
   var code=d.code;
