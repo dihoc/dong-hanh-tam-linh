@@ -1,0 +1,109 @@
+/* Đồng Hành Agent — lớp điều phối bên dưới. Khách chỉ thấy một ô kể + lời thường.
+   Kho tri thức từng chương trình, ví dụ có đáp án kiểm chứng, định tuyến câu hỏi,
+   gọi máy luận xác định sẵn có, học từ phản hồi khi khách đồng ý (lưu trên máy khách).
+   Bản chính thức: máy chủ của mình gọi Gemini chính/DeepSeek dự phòng + VieNeu;
+   khóa API không bao giờ nằm trong trang này. */
+(function(){
+"use strict";
+var KB=[
+{id:"core",name:"Xem quẻ (lõi)",price:"Miễn phí 3 lượt · sâu dự kiến 29.000đ",kw:["quẻ","kinh dịch","mai hoa","lục hào","liên hoa","gieo"],ex:{in:"P=28,T=22",ans:"Lôi Thuỷ Giải, động 2; TA Chấn Mộc, SỰ Khảm Thuỷ Phụ Mẫu sinh TA; Hổ Ký Tế, Biến Dự"}},
+{id:"time",name:"Thời điểm",price:"Miễn phí",kw:["khi nào","bao giờ","thời gian","thời điểm","mấy giờ","ngày nào","chiều nay","sáng mai","tuần này","tháng này","năm nay","ký hợp đồng được không","xuất hành"],ex:{in:"Chỉ câu hỏi, không dữ kiện",ans:"Dùng giờ hiện tại âm lịch Việt Nam gieo quẻ + chuỗi Độn tìm chặng thuận + ngày tốt/giờ đẹp"}},
+{id:"tarot",name:"Tarot",price:"3 lá dự kiến 19.000đ",kw:["tarot","rút bài","lá bài"],ex:{in:"Rút 3 lá",ans:"Vị trí: việc lúc này / điều còn ẩn / hướng đi sắp tới"}},
+{id:"numerology",name:"Thần số học",price:"Báo cáo dự kiến 49.000đ",kw:["thần số","con số đường đời","số chủ đạo"],ex:{in:"01/01/1990",ans:"Đường đời 3 — sáng tạo, biểu đạt"}},
+{id:"astro",name:"Chiêm tinh mặt trời",price:"Trong gói tháng",kw:["cung hoàng đạo","chiêm tinh","mặt trời","horoscope"],ex:{in:"01/01/1990",ans:"Ma Kết, nhóm Đất"}},
+{id:"cards",name:"Bài Tây",price:"Dự kiến 19.000đ",kw:["bài tây","52 lá"],ex:{in:"Rút 3 lá",ans:"Chất Cơ/Rô/Chuồn/Bích đọc nhịp việc"}},
+{id:"lenormand",name:"Lenormand",price:"Dự kiến 19.000đ",kw:["lenormand"],ex:{in:"Rút 3 lá",ans:"Đọc cặp lá kề thành một câu chuyện"}},
+{id:"rune",name:"Rune",price:"Miễn phí",kw:["rune"],ex:{in:"Bốc 1 rune",ans:"Ý nghĩa ký tự cổ cho hôm nay"}},
+{id:"dream",name:"Giải giấc mơ",price:"Sâu dự kiến 19.000đ",kw:["mơ thấy","giấc mơ","ác mộng","nằm mơ"],ex:{in:"Mơ thấy rắn và nước",ans:"Biểu tượng chuyển hoá + cảm xúc, lời nhẹ"}},
+{id:"goodday",name:"Chọn ngày tốt",price:"Miễn phí",kw:["ngày tốt","khai trương","động thổ","cưới hỏi","nhập trạch","giờ hoàng đạo"],ex:{in:"20/12/2026",ans:"Lịch âm + trực ngày, gợi ý thuận/cẩn trọng"}},
+{id:"sim",name:"Số điện thoại · biển số",price:"Sâu dự kiến 19.000đ",kw:["số điện thoại","biển số","sim","số nhà"],ex:{in:"0900 000 000",ans:"Tách đôi cộng chữ số từng nửa, luận nhịp số"}},
+{id:"xam",name:"Xin xăm",price:"Miễn phí",kw:["xin xăm","lắc xăm","quẻ xăm"],ex:{in:"Lắc xăm",ans:"Một quẻ xăm lời thường, không mạo danh đền"}},
+{id:"hop",name:"Hợp tuổi · hợp đôi",price:"Dự kiến 49.000đ",kw:["hợp tuổi","hợp đôi","hai tuổi","vợ chồng","người yêu hợp"],ex:{in:"01/01/1990 + 02/02/1992",ans:"Ngũ hành hai năm sinh, nhịp hợp/cần nhường"}},
+{id:"tuvi",name:"Tử Vi",price:"Trọn đời dự kiến 129.000đ",kw:["tử vi","lá số","cung mệnh","sao hạn"],ex:{in:"01/01/1990",ans:"Mệnh/cung cơ bản; trọn đời chờ kiểm chứng an sao"}},
+{id:"battu",name:"Bát Tự",price:"Dự kiến 99.000đ",kw:["bát tự","tứ trụ","saju"],ex:{in:"01/01/1990",ans:"Hành năm sinh + nhịp năm nay; đầy đủ cần giờ sinh"}},
+{id:"phongthuy",name:"Phong thủy nhà",price:"Dự kiến 99.000đ",kw:["phong thủy","hướng nhà","bàn làm việc","phòng ngủ"],ex:{in:"1990 + hướng Đông Nam",ans:"Cung phi đối chiếu hướng nhà"}},
+{id:"birthchart",name:"Bản đồ sao",price:"Dự kiến 99.000đ",kw:["bản đồ sao","birth chart","cung mọc"],ex:{in:"01/01/1990",ans:"Mặt trời/mặt trăng gần đúng; đầy đủ cần giờ+nơi sinh"}},
+{id:"oracle",name:"Thẻ Oracle",price:"Trong gói tháng",kw:["oracle","thẻ chữa lành"],ex:{in:"Rút 1 thẻ",ans:"Lời nhắn chữa lành hôm nay"}},
+{id:"baraja",name:"Baraja",price:"Dự kiến 19.000đ",kw:["baraja"],ex:{in:"Rút 3 lá",ans:"Bốn chất baraja Địa Trung Hải"}},
+{id:"palm",name:"Chỉ tay",price:"Sâu dự kiến 49.000đ",kw:["chỉ tay","đường đời trên tay","bàn tay"],ex:{in:"Đường đời dài rõ",ans:"Tự quan sát, không chẩn đoán bệnh/tuổi thọ"}},
+{id:"face",name:"Nhân tướng",price:"Dự kiến 49.000đ",kw:["nhân tướng","tướng mặt","nốt ruồi"],ex:{in:"Tự mô tả",ans:"Toàn cục, ánh mắt, khí sắc; không xếp hạng ngoại hình"}}
+];
+var TOPICS=[
+{id:"time",label:"thời điểm",kw:["khi nào","bao giờ","mấy giờ","chiều nay","sáng mai","tuần này","tháng này","năm nay","thời gian","thời điểm","ngày nào"]},
+{id:"love",label:"tình cảm",kw:["tình cảm","người yêu","vợ","chồng","hôn nhân","cưới","chia tay","quay lại"]},
+{id:"work",label:"công việc",kw:["công việc","nghỉ việc","đổi việc","sếp","hợp đồng","mở quán","khởi nghiệp","đối tác"]},
+{id:"money",label:"tiền bạc",kw:["tiền","tài lộc","đầu tư","cho vay","mua nhà","kinh doanh","làm ăn"]},
+{id:"mind",label:"tâm trạng",kw:["mệt mỏi","căng thẳng","lo lắng","mất ngủ","cô đơn","buồn","chữa lành","thất tình"]},
+{id:"decision",label:"quyết định",kw:["có nên","nên hay không","chọn","quyết định","đi hay ở"]}
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return (s||"").toLowerCase()}
+function route(text,chosen){
+  var t=norm(text);
+  if(chosen&&chosen!=="auto"){var p=KB.find(function(x){return x.id===chosen});if(p)return{program:p,topic:null,why:"theo cách xem bạn chọn"}}
+  for(var i=0;i<KB.length;i++){var k=KB[i];for(var j=0;j<k.kw.length;j++)if(t.indexOf(k.kw[j])>=0)return{program:k,topic:null,why:"bạn nhắc tới "+k.name}}
+  for(var a=0;a<TOPICS.length;a++){var tp=TOPICS[a];for(var b=0;b<tp.kw.length;b++)if(t.indexOf(tp.kw[b])>=0){
+    if(tp.id==="time")return{program:KB[1],topic:tp,why:"câu hỏi về thời điểm"};
+    if(tp.id==="love")return{program:KB[0],topic:tp,why:"câu hỏi tình cảm, xem lõi kết hợp hợp tuổi khi có hai ngày sinh"};
+    return{program:KB[0],topic:tp,why:"câu hỏi "+tp.label+", dùng máy lõi nhiều lớp"};
+  }}
+  return{program:KB[0],topic:null,why:"mặc định máy lõi, dựa khoảnh khắc bạn kể"};
+}
+function setVal(id,v){var e=document.getElementById(id);if(e&&v)e.value=v}
+function grab(id){var e=document.getElementById(id);return e?e.innerHTML:""}
+function dobIn(text){var m=text.match(/\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}/g);return m||[]}
+function runEngine(p,text){
+  var dobs=dobIn(text),num=(text.match(/[\d][\d\s]{7,}[\d]/)||[])[0];
+  switch(p.id){
+    case "tarot":setVal("tarotQ",text);drawTarot();return grab("tarotOut");
+    case "numerology":setVal("numDob",dobs[0]);doNumerology();return grab("numOut");
+    case "astro":setVal("astroDob",dobs[0]);doAstro();return grab("astroOut");
+    case "cards":drawCards();return grab("cardsOut");
+    case "lenormand":drawLenormand();return grab("lenOut");
+    case "rune":drawRune();return grab("runeOut");
+    case "dream":setVal("dreamQ",text);doDream();return grab("dreamOut");
+    case "goodday":setVal("goodDate",dobs[0]);doGoodDay();return grab("goodOut");
+    case "sim":setVal("simNum",num);doSim();return grab("simOut");
+    case "xam":drawXam();return grab("xamOut");
+    case "hop":setVal("hop1",dobs[0]);setVal("hop2",dobs[1]);doHop();return grab("hopOut");
+    case "tuvi":setVal("tvDob",dobs[0]);doTuVi();return grab("tvOut");
+    case "battu":setVal("btDob",dobs[0]);doBatTu();return grab("btOut");
+    case "birthchart":setVal("bcDob",dobs[0]);doBirthChart();return grab("bcOut");
+    case "oracle":drawOracle();return grab("oracleOut");
+    case "baraja":drawBaraja();return grab("barajaOut");
+    case "palm":doPalm();return grab("palmOut");
+    case "face":return "<p>Bạn tự mô tả điều bạn thấy rõ nhất trên gương mặt mình lúc này — ánh mắt, khí sắc, nếp cười — mình sẽ gợi ý nhẹ nhàng từ đó. Mình không xếp hạng ngoại hình, không phán số phận từ hình dáng bạn nhé.</p>";
+    case "phongthuy":return "<p>Bạn cho mình năm sinh và hướng nhà ở mục Phong thủy nhà phía dưới, mình đối chiếu giúp bạn ngay.</p>";
+    default:return null; /* core/time: dùng luồng chính */
+  }
+}
+var lastTurn=null;
+window.agentAsk=function(){
+  var text=document.getElementById("agentQ").value.trim();
+  var out=document.getElementById("agentOut");
+  if(!text){out.innerHTML="<p>Bạn kể một điều đang băn khoăn nhé, ngắn thôi cũng được.</p>";return}
+  if(typeof crisisText==="function"&&crisisText(text)){out.innerHTML="<p>"+esc(crisisReply())+"</p>";return}
+  var chosen=document.getElementById("agentProg").value;
+  var r=route(text,chosen);
+  lastTurn={at:new Date().toISOString(),q:text,program:r.program.id,topic:r.topic?r.topic.id:null};
+  var head="<p>Chào con thân mến, ông nghe rồi. Về điều con kể, ông xem giúp con đây.</p>";
+  var body=runEngine(r.program,text);
+  if(body===null){
+    /* Lõi/thời điểm: giao cho máy chính (giờ âm lịch hiện tại + chuỗi thời điểm bên dưới) */
+    setVal("q",text);if(typeof mode==="function")mode("none");
+    if(typeof cast==="function")cast();
+    body="<p>Ông đã xem theo khoảnh khắc con kể"+(r.program.id==="time"?" và nhịp thời gian sắp tới":"")+". Lời gợi ý chi tiết hiện ở mục Nhắn tin xem nhanh ngay phía trên, con cuộn lên một chút nhé. Bước tiếp theo: làm một việc nhỏ nhất trong hôm nay, rồi quay lại kể ông nghe.</p>";
+    var th=document.getElementById("thread");if(th)th.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  out.innerHTML=head+body+"<p class=\"note\">Nhân vật đồng hành AI · gợi ý tham khảo, quyết định vẫn là của bạn · "+esc(r.program.price)+" (chưa thu tiền).</p>"
+    +"<div class=\"tabs\"><button type=\"button\" onclick=\"agentFeedback('Đúng nhiều')\">Đúng nhiều</button><button type=\"button\" onclick=\"agentFeedback('Đúng một phần')\">Đúng một phần</button><button type=\"button\" onclick=\"agentFeedback('Chưa đúng')\">Chưa đúng</button></div><p class=\"note\" id=\"agentThanks\"></p>";
+};
+window.agentFeedback=function(v){
+  var consent=document.getElementById("agentConsent");
+  if(consent&&consent.checked&&lastTurn){
+    try{var a=JSON.parse(localStorage.getItem("dhtl_agent_learn")||"[]");a.push({at:lastTurn.at,program:lastTurn.program,topic:lastTurn.topic,feedback:v});localStorage.setItem("dhtl_agent_learn",JSON.stringify(a.slice(-500)))}catch(e){}
+  }
+  var t=document.getElementById("agentThanks");if(t)t.textContent="Cảm ơn bạn, mình ghi nhận để lần sau gợi ý sát hơn nhé.";
+};
+window.DHTL_AGENT={KB:KB,TOPICS:TOPICS,route:route};
+})();

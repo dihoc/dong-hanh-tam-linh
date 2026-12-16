@@ -470,6 +470,14 @@ details>*{display:block}
 
 <section id="cach-xem"><h2>Chọn cách xem bạn thích</h2>
 <p class="sub">Ngoài hai cách ở trên, bạn có thể thử các cách xem nổi tiếng trên thế giới. Hiện nay dùng miễn phí; giá ghi kèm là giá dự kiến khi mở gói, chưa thu tiền.</p>
+<div class="card" style="margin-bottom:18px"><h3>Kể một điều, mình tự chọn cách xem giúp bạn</h3>
+<p>Bạn chỉ cần kể điều đang băn khoăn. Hỏi về thời gian, tình cảm, công việc, tiền bạc hay giấc mơ — mình tự chọn cách xem phù hợp bên dưới, bạn không cần biết tên phương pháp. Thích cách nào riêng thì chọn ở ô bên cạnh.</p>
+<textarea id="agentQ" rows="2" placeholder="Ví dụ: Khi nào mình nên ký hợp đồng? Hoặc: Mình mơ thấy rắn và nước" aria-label="Điều bạn băn khoăn"></textarea>
+<label for="agentProg">Cách xem (không chọn cũng được)</label>
+<select id="agentProg"><option value="auto">Mình tự chọn giúp bạn</option><option value="core">Xem quẻ</option><option value="time">Thời điểm · ngày tốt</option><option value="tarot">Tarot</option><option value="numerology">Thần số học</option><option value="astro">Chiêm tinh mặt trời</option><option value="cards">Bài Tây</option><option value="lenormand">Lenormand</option><option value="rune">Rune</option><option value="dream">Giải giấc mơ</option><option value="goodday">Chọn ngày tốt</option><option value="sim">Số điện thoại · biển số</option><option value="xam">Xin xăm</option><option value="hop">Hợp tuổi · hợp đôi</option><option value="tuvi">Tử Vi</option><option value="battu">Bát Tự</option><option value="phongthuy">Phong thủy nhà</option><option value="birthchart">Bản đồ sao</option><option value="oracle">Thẻ Oracle</option><option value="baraja">Baraja</option><option value="palm">Chỉ tay</option><option value="face">Nhân tướng</option></select>
+<button class="main" type="button" onclick="agentAsk()">Nghe lời gợi ý</button>
+<label style="font-weight:400"><input type="checkbox" id="agentConsent" style="width:auto"> Cho phép mình nhớ phản hồi của bạn trên máy này để gợi ý sát hơn lần sau</label>
+<div id="agentOut" aria-live="polite"></div></div>
 <div class="grid">
 <div class="card"><h3>🃏 Tarot</h3><p>Rút 3 lá cho điều đang băn khoăn. <b>Miễn phí nay · dự kiến 19.000đ</b></p><input id="tarotQ" placeholder="Ví dụ: Công việc sắp tới của mình ra sao?" aria-label="Câu hỏi Tarot"><button class="btn" type="button" onclick="drawTarot()">Rút 3 lá Tarot</button><div id="tarotOut" aria-live="polite"></div></div>
 <div class="card"><h3>🔢 Thần số học</h3><p>Con số đường đời từ ngày sinh của bạn. <b>Cơ bản miễn phí · báo cáo dự kiến 49.000đ</b></p><input id="numDob" placeholder="Ví dụ: 01/01/1990" inputmode="numeric" aria-label="Ngày sinh thần số học"><button class="btn" type="button" onclick="doNumerology()">Xem con số của mình</button><div id="numOut" aria-live="polite"></div></div>
@@ -1782,4 +1790,5 @@ function drawBaraja(){var suits=[["Oros (tiền)","tài chính, thành quả"],[
 var PALM=["Đường đời dài rõ gợi sức bền và nhịp sống đều; giữ giấc ngủ tốt là quý nhất.","Đường trí tuệ dài dốc gợi trí tưởng tượng và chiều sâu; hợp nghiên cứu, sáng tạo.","Đường tâm đạo cong rõ gợi tình cảm ấm, biết quan tâm người khác.","Gò dưới ngón cái đầy gợi sức sống và tình thân; nhớ cân bằng nghỉ ngơi."];
 function doPalm(){document.getElementById('palmOut').innerHTML='<p>'+PALM[+document.getElementById('palmSel').value]+'</p><p class="note">Chỉ là gợi ý tự soi chiếu, không nói về sức khoẻ hay tuổi thọ bạn nhé.</p>'}
 </script>
+<script src="agent.js" defer></script>
 </body></html>
