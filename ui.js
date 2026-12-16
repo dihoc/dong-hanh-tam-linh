@@ -18,19 +18,47 @@ var ICONS={
  book:icon('<path d="M5 4h13a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5z"/><path d="M5 4v16"/><path d="M9 8h6M9 12h6"/>'),
  user:icon('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/>')
 };
+/* Nhãn thanh dưới theo đúng tiếng của trang; mục tài khoản ghi rõ
+   "Đăng nhập" (chưa đăng nhập) hoặc "Tài khoản của bạn" (đã đăng nhập),
+   không ghi cụt "Tài khoản" (quy tắc thầy chốt 16/12/2026 10:47). */
+/* Trang ngoại ngữ theo đường dẫn; trang chủ theo tiếng khách đã chọn */
+var LANG=(document.documentElement.lang||"vi").toLowerCase();
+var seg=location.pathname.split("/")[1];
+if(["en","th","ko","ja","es","fil","fr","pt","hi","zh-tw"].indexOf(seg)>-1)LANG=seg;
+else{try{LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
+if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
+var LBL={
+ vi:{home:"Trang chủ",ask:"Hỏi việc",chart:"Lá số",book:"Bài viết",login:"Đăng nhập",account:"Tài khoản của bạn",nav:"Điều hướng chính",top:"Lên đầu trang"},
+ en:{home:"Home",ask:"Ask",chart:"My chart",book:"Articles",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
+ th:{home:"หน้าแรก",ask:"ถามเรื่อง",chart:"ดวงของฉัน",book:"บทความ",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
+ ko:{home:"홈",ask:"질문하기",chart:"내 차트",book:"글",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
+ ja:{home:"ホーム",ask:"相談する",chart:"私の星図",book:"記事",login:"ログイン",account:"あなたのアカウント",nav:"メインメニュー",top:"トップへ戻る"},
+ es:{home:"Inicio",ask:"Preguntar",chart:"Mi carta",book:"Artículos",login:"Iniciar sesión",account:"Tu cuenta",nav:"Navegación principal",top:"Volver arriba"},
+ fil:{home:"Home",ask:"Magtanong",chart:"Aking chart",book:"Mga artikulo",login:"Mag-log in",account:"Iyong account",nav:"Pangunahing nabigasyon",top:"Bumalik sa itaas"},
+ fr:{home:"Accueil",ask:"Poser une question",chart:"Mon thème",book:"Articles",login:"Se connecter",account:"Votre compte",nav:"Navigation principale",top:"Retour en haut"},
+ pt:{home:"Início",ask:"Perguntar",chart:"Meu mapa",book:"Artigos",login:"Entrar",account:"Sua conta",nav:"Navegação principal",top:"Voltar ao topo"},
+ hi:{home:"होम",ask:"पूछें",chart:"मेरी कुंडली",book:"लेख",login:"लॉग इन",account:"आपका खाता",nav:"मुख्य नेविगेशन",top:"ऊपर जाएं"},
+ "zh-tw":{home:"首頁",ask:"提問",chart:"我的星盤",book:"文章",login:"登入",account:"您的帳戶",nav:"主要導覽",top:"回到頂部"}
+};
+var T=LBL[LANG]||LBL.vi;
+var loggedIn=false;
+try{loggedIn=!!JSON.parse(localStorage.getItem("dhtl_account")||"null")}catch(e){}
+/* Trang ngoại ngữ: giữ tiếng đã chọn khi về trang chủ hỏi việc/lá số/tài khoản */
+/* 5 tiếng live giữ tiếng; trang chờ dẫn bản English như nút đăng nhập */
+var q=LANG==="vi"?"":("?lang="+((["en","th","ko","ja","es"].indexOf(LANG)>-1)?LANG:"en"));
 var ITEMS=[
- {key:"home",label:"Trang chủ",href:base+"./",icon:ICONS.home},
- {key:"ask",label:"Hỏi việc",href:base+"#hoi",icon:ICONS.ask,hash:"#hoi"},
- {key:"chart",label:"Lá số",href:base+"#nen-tang",icon:ICONS.chart,hash:"#nen-tang"},
- {key:"book",label:"Bài viết",href:base+"baiviet/",icon:ICONS.book},
- {key:"user",label:"Tài khoản",href:base+"#tai-khoan",icon:ICONS.user,hash:"#tai-khoan"}
+ {key:"home",label:T.home,href:base+"./",icon:ICONS.home},
+ {key:"ask",label:T.ask,href:base+q+"#hoi",icon:ICONS.ask,hash:"#hoi"},
+ {key:"chart",label:T.chart,href:base+q+"#nen-tang",icon:ICONS.chart,hash:"#nen-tang"},
+ {key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
+ {key:"user",label:loggedIn?T.account:T.login,href:base+q+"#tai-khoan",icon:ICONS.user,hash:"#tai-khoan"}
 ];
 
 function buildBottomNav(){
  if(document.querySelector(".dh-bottomnav"))return;
  var nav=document.createElement("nav");
  nav.className="dh-bottomnav";
- nav.setAttribute("aria-label","Điều hướng chính");
+ nav.setAttribute("aria-label",T.nav);
  ITEMS.forEach(function(it){
   var a=document.createElement("a");
   a.href=it.href;a.dataset.key=it.key;
@@ -90,7 +118,7 @@ function headerShadowAndTop(){
  var hdr=document.querySelector("header.site");
  var top=document.createElement("button");
  top.type="button";top.className="dh-top";
- top.setAttribute("aria-label","Lên đầu trang");
+ top.setAttribute("aria-label",T.top);
  top.innerHTML=icon('<path d="M12 19V6M6 11l6-6 6 6"/>');
  top.addEventListener("click",function(){
   window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
