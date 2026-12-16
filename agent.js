@@ -6,27 +6,27 @@
 (function(){
 "use strict";
 var KB=[
-{id:"core",name:"Xem quẻ",price:"3 lượt đầu miễn phí · bản sâu sau này 29.000đ",kw:["quẻ","kinh dịch","mai hoa","lục hào","liên hoa","gieo"],ex:{in:"P=28,T=22",ans:"Lôi Thuỷ Giải, động 2; TA Chấn Mộc, SỰ Khảm Thuỷ Phụ Mẫu sinh TA; Hổ Ký Tế, Biến Dự"}},
+{id:"core",name:"Xem quẻ",price:"Phần sâu 70 điểm",kw:["quẻ","kinh dịch","mai hoa","lục hào","liên hoa","gieo"],ex:{in:"P=28,T=22",ans:"Lôi Thuỷ Giải, động 2; TA Chấn Mộc, SỰ Khảm Thuỷ Phụ Mẫu sinh TA; Hổ Ký Tế, Biến Dự"}},
 {id:"time",name:"Thời điểm",price:"Miễn phí",kw:["khi nào","bao giờ","thời gian","thời điểm","mấy giờ","ngày nào","chiều nay","sáng mai","tuần này","tháng này","năm nay","ký hợp đồng được không","xuất hành"],ex:{in:"Chỉ câu hỏi, không dữ kiện",ans:"Dùng giờ hiện tại âm lịch Việt Nam gieo quẻ + chuỗi Độn tìm chặng thuận + ngày tốt/giờ đẹp"}},
-{id:"tarot",name:"Tarot",price:"Rút 3 lá, sau này 19.000đ",kw:["tarot","rút bài","lá bài"],ex:{in:"Rút 3 lá",ans:"Ba lá: việc lúc này / điều bạn chưa nhìn rõ / bạn nên đi hướng nào"}},
-{id:"numerology",name:"Thần số học",price:"Bản đầy đủ sau này 49.000đ",kw:["thần số","con số đường đời","số chủ đạo"],ex:{in:"01/01/1990",ans:"Đường đời 3 — sáng tạo, biểu đạt"}},
-{id:"astro",name:"Chiêm tinh mặt trời",price:"Nằm trong gói tháng",kw:["cung hoàng đạo","chiêm tinh","mặt trời","horoscope"],ex:{in:"01/01/1990",ans:"Ma Kết, nhóm Đất"}},
-{id:"cards",name:"Bài Tây",price:"Sau này 19.000đ",kw:["bài tây","52 lá"],ex:{in:"Rút 3 lá",ans:"Chất Cơ, Rô, Chuồn, Bích nói việc của bạn ra sao"}},
-{id:"lenormand",name:"Lenormand",price:"Sau này 19.000đ",kw:["lenormand"],ex:{in:"Rút 3 lá",ans:"Đọc cặp lá kề thành một câu chuyện"}},
+{id:"tarot",name:"Tarot",price:"Phần sâu 70 điểm",kw:["tarot","rút bài","lá bài"],ex:{in:"Rút 3 lá",ans:"Ba lá: việc lúc này / điều bạn chưa nhìn rõ / bạn nên đi hướng nào"}},
+{id:"numerology",name:"Thần số học",price:"Phần sâu 70 điểm",kw:["thần số","con số đường đời","số chủ đạo"],ex:{in:"01/01/1990",ans:"Đường đời 3 — sáng tạo, biểu đạt"}},
+{id:"astro",name:"Chiêm tinh mặt trời",price:"Phần sâu 70 điểm",kw:["cung hoàng đạo","chiêm tinh","mặt trời","horoscope"],ex:{in:"01/01/1990",ans:"Ma Kết, nhóm Đất"}},
+{id:"cards",name:"Bài Tây",price:"Phần sâu 70 điểm",kw:["bài tây","52 lá"],ex:{in:"Rút 3 lá",ans:"Chất Cơ, Rô, Chuồn, Bích nói việc của bạn ra sao"}},
+{id:"lenormand",name:"Lenormand",price:"Phần sâu 70 điểm",kw:["lenormand"],ex:{in:"Rút 3 lá",ans:"Đọc cặp lá kề thành một câu chuyện"}},
 {id:"rune",name:"Rune",price:"Miễn phí",kw:["rune"],ex:{in:"Bốc 1 rune",ans:"Ý nghĩa ký tự cổ cho hôm nay"}},
-{id:"dream",name:"Giải giấc mơ",price:"Bản sâu sau này 19.000đ",kw:["mơ thấy","giấc mơ","ác mộng","nằm mơ"],ex:{in:"Mơ thấy rắn và nước",ans:"Điều bạn thấy trong mơ và lòng bạn lúc mơ, mình nói bằng lời nhẹ"}},
+{id:"dream",name:"Giải giấc mơ",price:"Phần sâu 70 điểm",kw:["mơ thấy","giấc mơ","ác mộng","nằm mơ"],ex:{in:"Mơ thấy rắn và nước",ans:"Điều bạn thấy trong mơ và lòng bạn lúc mơ, mình nói bằng lời nhẹ"}},
 {id:"goodday",name:"Chọn ngày tốt",price:"Miễn phí",kw:["ngày tốt","khai trương","động thổ","cưới hỏi","nhập trạch","giờ hoàng đạo"],ex:{in:"20/12/2026",ans:"Lịch âm + trực ngày, gợi ý thuận/cẩn trọng"}},
-{id:"sim",name:"Số điện thoại · biển số",price:"Bản sâu sau này 19.000đ",kw:["số điện thoại","biển số","sim","số nhà"],ex:{in:"0900 000 000",ans:"Tách đôi dãy số, cộng chữ số từng nửa, rồi mình nói dãy số hợp với bạn ra sao"}},
+{id:"sim",name:"Số điện thoại · biển số",price:"Phần sâu 70 điểm",kw:["số điện thoại","biển số","sim","số nhà"],ex:{in:"0900 000 000",ans:"Tách đôi dãy số, cộng chữ số từng nửa, rồi mình nói dãy số hợp với bạn ra sao"}},
 {id:"xam",name:"Xin xăm",price:"Miễn phí",kw:["xin xăm","lắc xăm","quẻ xăm"],ex:{in:"Lắc xăm",ans:"Một quẻ xăm lời thường, không mạo danh đền"}},
-{id:"hop",name:"Hợp tuổi · hợp đôi",price:"Sau này 49.000đ",kw:["hợp tuổi","hợp đôi","hai tuổi","vợ chồng","người yêu hợp"],ex:{in:"01/01/1990 + 02/02/1992",ans:"Năm sinh của hai bạn hợp nhau ra sao, chỗ nào cần nhường nhau"}},
-{id:"tuvi",name:"Tử Vi",price:"Bản trọn đời sau này 129.000đ",kw:["tử vi","lá số","cung mệnh","sao hạn"],ex:{in:"01/01/1990",ans:"Phần cơ bản về mệnh và cung của bạn; bản trọn đời mình kiểm tra kỹ xong mới mở"}},
-{id:"battu",name:"Bát Tự",price:"Sau này 99.000đ",kw:["bát tự","tứ trụ","saju"],ex:{in:"01/01/1990",ans:"Năm sinh của bạn thuộc nhóm nào, năm nay của bạn ra sao; bản đầy đủ cần giờ sinh"}},
-{id:"phongthuy",name:"Phong thủy nhà",price:"Sau này 99.000đ",kw:["phong thủy","hướng nhà","bàn làm việc","phòng ngủ"],ex:{in:"1990 + hướng Đông Nam",ans:"Hướng nhà có hợp với năm sinh của bạn không"}},
-{id:"birthchart",name:"Bản đồ sao",price:"Sau này 99.000đ",kw:["bản đồ sao","birth chart","cung mọc"],ex:{in:"01/01/1990",ans:"Mặt trời và mặt trăng gần đúng; bản đầy đủ cần giờ sinh và nơi sinh"}},
-{id:"oracle",name:"Thẻ Oracle",price:"Nằm trong gói tháng",kw:["oracle","thẻ chữa lành"],ex:{in:"Rút 1 thẻ",ans:"Lời nhắn chữa lành hôm nay"}},
-{id:"baraja",name:"Baraja",price:"Sau này 19.000đ",kw:["baraja"],ex:{in:"Rút 3 lá",ans:"Bốn chất bài Baraja của vùng Địa Trung Hải"}},
-{id:"palm",name:"Chỉ tay",price:"Bản sâu sau này 49.000đ",kw:["chỉ tay","đường đời trên tay","bàn tay"],ex:{in:"Đường đời dài rõ",ans:"Bạn tự nhìn bàn tay mình, mình không nói về bệnh hay tuổi thọ"}},
-{id:"face",name:"Nhân tướng",price:"Sau này 49.000đ",kw:["nhân tướng","tướng mặt","nốt ruồi"],ex:{in:"Tự mô tả",ans:"Khuôn mặt, ánh mắt, sắc mặt của bạn; mình không chấm điểm ngoại hình"}}
+{id:"hop",name:"Hợp tuổi · hợp đôi",price:"Phần sâu 70 điểm",kw:["hợp tuổi","hợp đôi","hai tuổi","vợ chồng","người yêu hợp"],ex:{in:"01/01/1990 + 02/02/1992",ans:"Năm sinh của hai bạn hợp nhau ra sao, chỗ nào cần nhường nhau"}},
+{id:"tuvi",name:"Tử Vi",price:"Phần sâu 70 điểm",kw:["tử vi","lá số","cung mệnh","sao hạn"],ex:{in:"01/01/1990",ans:"Phần cơ bản về mệnh và cung của bạn; bản trọn đời mình kiểm tra kỹ xong mới mở"}},
+{id:"battu",name:"Bát Tự",price:"Phần sâu 70 điểm",kw:["bát tự","tứ trụ","saju"],ex:{in:"01/01/1990",ans:"Năm sinh của bạn thuộc nhóm nào, năm nay của bạn ra sao; bản đầy đủ cần giờ sinh"}},
+{id:"phongthuy",name:"Phong thủy nhà",price:"Phần sâu 70 điểm",kw:["phong thủy","hướng nhà","bàn làm việc","phòng ngủ"],ex:{in:"1990 + hướng Đông Nam",ans:"Hướng nhà có hợp với năm sinh của bạn không"}},
+{id:"birthchart",name:"Bản đồ sao",price:"Phần sâu 70 điểm",kw:["bản đồ sao","birth chart","cung mọc"],ex:{in:"01/01/1990",ans:"Mặt trời và mặt trăng gần đúng; bản đầy đủ cần giờ sinh và nơi sinh"}},
+{id:"oracle",name:"Thẻ Oracle",price:"Phần sâu 70 điểm",kw:["oracle","thẻ chữa lành"],ex:{in:"Rút 1 thẻ",ans:"Lời nhắn chữa lành hôm nay"}},
+{id:"baraja",name:"Baraja",price:"Phần sâu 70 điểm",kw:["baraja"],ex:{in:"Rút 3 lá",ans:"Bốn chất bài Baraja của vùng Địa Trung Hải"}},
+{id:"palm",name:"Chỉ tay",price:"Phần sâu 70 điểm",kw:["chỉ tay","đường đời trên tay","bàn tay"],ex:{in:"Đường đời dài rõ",ans:"Bạn tự nhìn bàn tay mình, mình không nói về bệnh hay tuổi thọ"}},
+{id:"face",name:"Nhân tướng",price:"Phần sâu 70 điểm",kw:["nhân tướng","tướng mặt","nốt ruồi"],ex:{in:"Tự mô tả",ans:"Khuôn mặt, ánh mắt, sắc mặt của bạn; mình không chấm điểm ngoại hình"}}
 ];
 var TOPICS=[
 {id:"time",label:"thời điểm",kw:["khi nào","bao giờ","mấy giờ","chiều nay","sáng mai","tuần này","tháng này","năm nay","thời gian","thời điểm","ngày nào"]},
@@ -120,7 +120,7 @@ window.agentAsk=function(){
   var price=T&&T.price[r.program.id]?T.price[r.program.id]:r.program.price;
   var closing=(!T&&["core","time","face","phongthuy"].indexOf(r.program.id)<0)
     ?"<p>Bước nhỏ tiếp theo: bạn chọn một điều dễ làm nhất trong lời gợi ý trên và thử ngay hôm nay nhé. Bạn muốn hỏi tiếp điều gì nữa không? Cứ kể ngắn gọn, mình xem cùng bạn.</p>":"";
-  out.innerHTML=head+body+closing+"<p class=\"note\">"+(T?esc(T.note.replace("{price}",price)):"Nhân vật đồng hành AI · Bạn đọc để cân nhắc thêm thôi nhé. Quyết định cuối cùng vẫn là của bạn · "+esc(price)+(/^(Miễn phí|Nằm trong)/.test(price)?".":" (hiện chưa thu tiền)."))+"</p>"
+  out.innerHTML=head+body+closing+"<p class=\"note\">"+(T?esc(T.note.replace("{price}",price)):"Nhân vật đồng hành AI · Bạn đọc để cân nhắc thêm thôi nhé. Quyết định cuối cùng vẫn là của bạn · "+esc(price)+(/^(Miễn phí|Nằm trong)/.test(price)?".":"."))+"</p>"
     +"<div class=\"tabs\"><button type=\"button\" onclick=\"agentFeedback('Đúng nhiều')\">"+esc(T?T.fb[0]:"Đúng nhiều")+"</button><button type=\"button\" onclick=\"agentFeedback('Đúng một phần')\">"+esc(T?T.fb[1]:"Đúng một phần")+"</button><button type=\"button\" onclick=\"agentFeedback('Chưa đúng')\">"+esc(T?T.fb[2]:"Chưa đúng")+"</button></div><p class=\"note\" id=\"agentThanks\"></p>";
 };
 window.agentFeedback=function(v){
