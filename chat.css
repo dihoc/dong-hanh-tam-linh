@@ -121,8 +121,8 @@ body.chatOnly main>details.chatShow{display:block}
   body.chatOnly header.site .brand img{width:30px;height:30px;flex:0 0 auto}
   body.chatOnly .authBtn{order:initial;flex:0 1 auto;max-width:44vw;min-height:44px;
     font-size:14.5px;padding:8px 12px;overflow:hidden;text-overflow:ellipsis}
-  body.chatOnly #menuBtn{order:initial;flex:0 0 auto;min-width:44px;min-height:44px;
-    padding:8px 11px;font-size:0;gap:0}
+  body.chatOnly #menuBtn{order:initial;flex:0 0 auto;min-width:44px;min-height:48px;
+    padding:8px 12px;font-size:15px}
   body.chatOnly header.site nav.menu #langSel{order:initial;flex:none;width:100%;
     max-width:none;min-height:48px;margin-top:8px;font-size:16px}
   body.chatOnly #chatBox{margin:6px auto 4px;padding:0 2px}

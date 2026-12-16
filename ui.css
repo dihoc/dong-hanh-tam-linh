@@ -154,3 +154,22 @@ input,textarea,select{font-size:16px}
 article p,section p{max-width:72ch}
 table{display:block;overflow-x:auto;max-width:100%}
 .dh-bottomnav a{font-size:13px}
+
+/* Tài khoản trong Menu (thầy phê 16/12/2026 14:11: menu dính quản lý
+   tài khoản tràn màn, ai xem cho nổi). Đầu trang chỉ logo + tên + Menu;
+   tài khoản, Chữ to hơn, chọn ngôn ngữ nằm trong menu xổ (ui.js chuyển
+   vào). Trước khi JS chạy, các nút này ẩn khỏi hàng đầu trang để không
+   tràn màn; menu vẫn còn link tài khoản thường nên không mất lối vào. */
+header.site .bar{flex-wrap:nowrap;gap:10px}
+header.site .brand{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.site .brand img{flex:0 0 auto}
+header.site .bar>#authBtn,header.site .bar>#fontBtn,header.site .bar>#langSel{display:none!important}
+header.site #menuBtn{flex:0 0 auto;min-height:48px}
+header.site nav.menu #authBtn{
+ display:flex;width:100%;max-width:none;min-height:52px;margin:4px 0 10px;
+ align-items:center;justify-content:center;text-align:center;
+ white-space:normal;overflow-wrap:anywhere;line-height:1.35;
+}
+header.site nav.menu #fontBtn,header.site nav.menu #langSel{
+ display:block;width:100%!important;max-width:none!important;min-height:48px;margin:8px 0 4px;
+}

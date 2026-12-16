@@ -85,6 +85,33 @@ function markActive(){
  });
 }
 
+
+/* Tài khoản trong Menu (thầy phê 16/12/2026 14:11): đầu trang chỉ
+   logo + tên + Menu. Nút tài khoản (kèm email/điểm khi đã đăng nhập),
+   Chữ to hơn và chọn ngôn ngữ chuyển vào menu xổ; bỏ link tài khoản
+   thường trùng trong menu. Bộ dịch gắn #langSel vào đầu trang sau khi
+   tải nên theo dõi hàng đầu trang rồi chuyển tiếp. */
+function moveHeaderIntoMenu(){
+ var menu=document.getElementById("siteMenu");
+ var bar=document.querySelector("header.site .bar");
+ if(!menu||!bar)return;
+ function move(){
+  var auth=document.getElementById("authBtn");
+  if(auth&&auth.parentNode!==menu){
+   menu.insertBefore(auth,menu.firstChild);
+   menu.querySelectorAll('a[href$="tai-khoan.html"],a[href*="tai-khoan.html?"]').forEach(function(a){
+    if(a!==auth)a.remove();
+   });
+  }
+  var font=document.getElementById("fontBtn");
+  if(font&&font.parentNode!==menu&&!menu.querySelector(".chatMenuExtra"))menu.appendChild(font);
+  var sel=document.getElementById("langSel");
+  if(sel&&sel.parentNode!==menu)menu.appendChild(sel);
+ }
+ move();
+ if(window.MutationObserver)new MutationObserver(move).observe(bar,{childList:true});
+}
+
 function closeMenuOnPick(){
  var menu=document.getElementById("siteMenu");
  var btn=document.getElementById("menuBtn");
@@ -142,6 +169,7 @@ function headerShadowAndTop(){
 
 function init(){
  buildBottomNav();
+ moveHeaderIntoMenu();
  closeMenuOnPick();
  revealOnScroll();
  headerShadowAndTop();
