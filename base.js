@@ -106,7 +106,7 @@ function computeRaw(profile,when){
  var monthFp=fourPillars(when.getDate(),when.getMonth()+1,when.getFullYear(),null);
  var monthEl=CAN_EL[monthFp.month.can];
  return{
-  version:2,builtAt:new Date().toISOString(),
+  version:3,builtAt:new Date().toISOString(),
   profile:{name:profile.name||"",dob:fmtDob(b),hourChi:hourChi,
    birthPlace:profile.birthPlace||"",gender:profile.gender||null,
    city:profile.city||""},
@@ -193,44 +193,125 @@ function ziweiChi(cuc,lunarDay){
  var q=(lunarDay+k)/cuc; /* Dần=2 là cung thứ 1 */
  var chi=(2+(q-1))%12;
  chi=(chi+(k%2===0?k:-k))%12;return (chi+12)%12}
+var AUX_PLAIN={"Tả Phù":"người giúp bên cạnh","Hữu Bật":"người nâng đỡ thầm lặng",
+ "Văn Khúc":"tài hoa, lời nói mềm","Văn Xương":"học hành, giấy tờ rõ",
+ "Lộc Tồn":"giữ của, tích luỹ","Kình Dương":"quyết liệt, dễ va chạm",
+ "Đà La":"chậm rãi, hay vướng mắc nhỏ","Thiên Khôi":"gặp người dẫn đường",
+ "Thiên Việt":"quý nhân âm thầm","Thiên Mã":"di chuyển, thay đổi",
+ "Đào Hoa":"duyên gặp gỡ","Hồng Loan":"tin vui tình cảm","Thiên Hỷ":"niềm vui, tin mừng",
+ "Hỏa Tinh":"nóng vội, bùng phát","Linh Tinh":"âm ỉ, khó nói ra",
+ "Địa Không":"buông bỏ, trống trải","Địa Kiếp":"hao hụt, thử thách",
+ "Long Trì":"danh tiếng, được ghi nhận","Phượng Các":"thanh nhã, được trọng",
+ "Tam Thai":"nâng đỡ, vị thế","Bát Tọa":"an vị, được nâng",
+ "Cô Thần":"thích một mình","Quả Tú":"lặng lẽ, ít chia sẻ",
+ "Phá Toái":"vụn vặt, hao tâm","Kiếp Sát":"cẩn trọng điều bất ngờ",
+ "Tuần Không":"khoảng trống cần lấp bằng thực tế","Triệt Không":"đứt đoạn, đổi hướng"};
+var MAIN_STARS=["Tử Vi","Thiên Cơ","Thái Dương","Vũ Khúc","Thiên Đồng","Liêm Trinh",
+ "Thiên Phủ","Thái Âm","Tham Lang","Cự Môn","Thiên Tướng","Thiên Lương","Thất Sát","Phá Quân"];
+function palaceIndexAtChi(menh,chi){return ((menh-chi)%12+12)%12}
+function tamHopGroup(chi){return chi%4} /* Dần(2) Ngọ(6) Tuất(10)->2; Thân8 Tý0 Thìn4->0; Tỵ5 Dậu9 Sửu1->1; Hợi11 Mão3 Mùi7->3 */
 function buildChart(ds,when){
  if(!ds.chart||!ds.profile.hourChi)return null;
  when=when||new Date();
  var menh=ds.chart.menhChi,zw=ziweiChi(ds.chart.cuc,ds.lunarBirth.day);
  var tf=((10-zw)%12+12)%12;
  var stars={};
- function put(name,chi){chi=((chi%12)+12)%12;(stars[chi]=stars[chi]||[]).push(name)}
+ function put(name,chi,kind){chi=((chi%12)+12)%12;(stars[chi]=stars[chi]||[]).push({name:name,kind:kind||"aux"})}
  [["Tử Vi",0],["Thiên Cơ",-1],["Thái Dương",-3],["Vũ Khúc",-4],["Thiên Đồng",-5],["Liêm Trinh",-8]]
-  .forEach(function(x){put(x[0],zw+x[1])});
+  .forEach(function(x){put(x[0],zw+x[1],"main")});
  [["Thiên Phủ",0],["Thái Âm",1],["Tham Lang",2],["Cự Môn",3],["Thiên Tướng",4],
-  ["Thiên Lương",5],["Thất Sát",6],["Phá Quân",10]].forEach(function(x){put(x[0],tf+x[1])});
- var mo=ds.lunarBirth.month,h=ds.profile.hourChi;
- put("Tả Phù",4+(mo-1));put("Hữu Bật",10-(mo-1));
- put("Văn Khúc",4+(h-1));put("Văn Xương",10-(h-1));
- var yearCan=ds.pillars.raw.year.can;
- put("Lộc Tồn",[2,3,5,6,5,6,8,9,11,0][yearCan]);
- var khoi=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[2,6],[3,5],[3,5]][yearCan];
+  ["Thiên Lương",5],["Thất Sát",6],["Phá Quân",10]].forEach(function(x){put(x[0],tf+x[1],"main")});
+ var mo=ds.lunarBirth.month,h=ds.profile.hourChi,day=ds.lunarBirth.day;
+ var yearCan=ds.pillars.raw.year.can,yearChi=ds.pillars.raw.year.chi;
+ var taPhu=4+(mo-1),huuBat=10-(mo-1),vanKhuc=4+(h-1),vanXuong=10-(h-1);
+ put("Tả Phù",taPhu);put("Hữu Bật",huuBat);
+ put("Văn Khúc",vanKhuc);put("Văn Xương",vanXuong);
+ var locTon=[2,3,5,6,5,6,8,9,11,0][yearCan];
+ put("Lộc Tồn",locTon);put("Kình Dương",locTon+1,"hung");put("Đà La",locTon-1,"hung");
+ var khoi=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[3,5],[3,5]][yearCan];
  put("Thiên Khôi",khoi[0]);put("Thiên Việt",khoi[1]);
+ var g=tamHopGroup(yearChi);
+ put("Thiên Mã",[2,11,8,5][g]);put("Đào Hoa",[9,6,3,0][g]);
+ put("Kiếp Sát",[5,2,11,8][g],"hung");
+ var hoaStart=[2,4,1,9][g],linhStart=[10,10,3,10][g];
+ put("Hỏa Tinh",hoaStart+(h-1),"hung");put("Linh Tinh",linhStart+(h-1),"hung");
+ put("Địa Kiếp",11+(h-1),"hung");put("Địa Không",11-(h-1),"hung");
+ var hongLoan=((3-yearChi)%12+12)%12;
+ put("Hồng Loan",hongLoan);put("Thiên Hỷ",hongLoan+6);
+ put("Long Trì",4+yearChi);put("Phượng Các",10-yearChi);
+ put("Tam Thai",taPhu+(day-1));put("Bát Tọa",huuBat-(day-1));
+ var coQua={2:[5,1],3:[5,1],4:[5,1],5:[8,4],6:[8,4],7:[8,4],8:[11,7],9:[11,7],10:[11,7],11:[2,10],0:[2,10],1:[2,10]}[yearChi];
+ put("Cô Thần",coQua[0],"hung");put("Quả Tú",coQua[1],"hung");
+ put("Phá Toái",[5,9,1][yearChi%3],"hung");
+ var triet=[[8,9],[6,7],[4,5],[2,3],[0,1]][yearCan%5];
+ triet.forEach(function(c){put("Triệt Không",c,"khong")});
+ var giapChi=((yearChi-yearCan)%12+12)%12;
+ [giapChi-2,giapChi-1].forEach(function(c){put("Tuần Không",c,"khong")});
+ /* Vòng Trường Sinh theo cục, thuận/nghịch theo chiều đại vận */
+ var forward=ds.chart.forward;
+ if(forward!==null){
+  var tsStart={"Thuỷ":8,"Mộc":11,"Kim":5,"Thổ":8,"Hoả":2}[ds.chart.cucEl];
+  ["Trường Sinh","Mộc Dục","Quan Đới","Lâm Quan","Đế Vượng","Suy","Bệnh","Tử","Mộ","Tuyệt","Thai","Dưỡng"]
+   .forEach(function(nm,i){put(nm,tsStart+(forward?i:-i),"vong")});
+  ["Bác Sĩ","Lực Sĩ","Thanh Long","Tiểu Hao","Tướng Quân","Tấu Thư","Phi Liêm","Hỷ Thần","Bệnh Phù","Đại Hao","Phục Binh","Quan Phủ"]
+   .forEach(function(nm,i){put(nm,locTon+(forward?i:-i),"vong")});
+ }
+ ["Thái Tuế","Thiếu Dương","Tang Môn","Thiếu Âm","Quan Phù","Tử Phù","Tuế Phá","Long Đức","Bạch Hổ","Phúc Đức","Điếu Khách","Trực Phù"]
+  .forEach(function(nm,i){put(nm,yearChi+i,"vong")});
  var hoaNames=["Hoá Lộc","Hoá Quyền","Hoá Khoa","Hoá Kỵ"],hoa={};
  TU_HOA[yearCan].forEach(function(star,i){hoa[star]=hoaNames[i]});
+ /* Cung đi nghịch chiều chi từ Mệnh: Phụ Mẫu là chi trước Mệnh */
  var palaces=PALACES.map(function(name,i){
-  var chi=(menh+i)%12;
+  var chi=((menh-i)%12+12)%12;
+  var list=(stars[chi]||[]).map(function(st){return{name:st.name,kind:st.kind,
+   plain:STAR_PLAIN[st.name]||AUX_PLAIN[st.name]||"",hoa:hoa[st.name]||null}});
+  var oppChi=(chi+6)%12;
   return{name:name,plain:PALACE_PLAIN[i],chi:chi,chiName:CHI[chi],
-   isThan:chi===ds.chart.thanChi,
-   stars:(stars[chi]||[]).map(function(st){return{name:st,plain:STAR_PLAIN[st]||"",
-    hoa:hoa[st]||null}})}});
+   isThan:chi===ds.chart.thanChi,stars:list,
+   mainStars:list.filter(function(x){return x.kind==="main"}),
+   oppositePalace:PALACES[palaceIndexAtChi(menh,oppChi)],
+   oppositeMain:(stars[oppChi]||[]).filter(function(x){return x.kind==="main"})
+     .map(function(x){return x.name})}});
  var daiVans=[];
- if(ds.chart.forward!==null){
+ if(forward!==null){
   for(var idx=0;idx<8;idx++){
-   var dvChi=((menh+(ds.chart.forward?idx:-idx))%12+12)%12;
+   var dvChi=((menh+(forward?idx:-idx))%12+12)%12;
+   var dvPalace=PALACES[palaceIndexAtChi(menh,dvChi)];
    daiVans.push({fromAge:ds.chart.cuc+idx*10,toAge:ds.chart.cuc+idx*10+9,
-    palace:PALACES[((dvChi-menh)%12+12)%12],chiName:CHI[dvChi]})}}
+    palace:dvPalace,plain:PALACE_PLAIN[palaceIndexAtChi(menh,dvChi)],chiName:CHI[dvChi],
+    mainStars:(stars[dvChi]||[]).filter(function(x){return x.kind==="main"})
+     .map(function(x){return x.name})})}}
  var nowLun=solarToLunar(when.getDate(),when.getMonth()+1,when.getFullYear());
- var luuChi=((nowLun.year-4)%12+12)%12;
- return{ziweiChi:zw,ziweiChiName:CHI[zw],palaces:palaces,daiVans:daiVans,
-  luuNien:{lunarYear:nowLun.year,chiName:CHI[luuChi],
-   palace:PALACES[((luuChi-menh)%12+12)%12]},
-  note:"12 cung, 14 chính tinh, phụ tinh cơ bản, tứ hoá; luận giải tự viết lời thường"}}
+ var luuYearPillar={can:((nowLun.year-4)%60+60)%60%10,chi:((nowLun.year-4)%60+60)%60%12};
+ var luuChi=luuYearPillar.chi,luuCan=luuYearPillar.can;
+ var luuHoa={};TU_HOA[luuCan].forEach(function(star,i){luuHoa[star]=hoaNames[i]});
+ var luuLoc=[2,3,5,6,5,6,8,9,11,0][luuCan];
+ var lunarAge=ds.chart.lunarAge;
+ var tieuVan=null;
+ if(ds.profile.gender){
+  var tvChi=((2+(ds.profile.gender==="nam"?lunarAge-1:-(lunarAge-1)))%12+12)%12;
+  tieuVan={chiName:CHI[tvChi],palace:PALACES[palaceIndexAtChi(menh,tvChi)],
+   plain:PALACE_PLAIN[palaceIndexAtChi(menh,tvChi)]}}
+ /* Đấu quân: lưu niên nghịch tháng sinh, thuận giờ sinh = tháng giêng lưu nguyệt */
+ var dauQuan=((luuChi-(mo-1)+(h-1))%12+12)%12;
+ var luuNguyetChi=(dauQuan+(nowLun.month-1))%12;
+ var luuNhatChi=(luuNguyetChi+(nowLun.day-1))%12;
+ var nowHourChi=Math.floor(((when.getHours()+1)%24)/2)+1;
+ var luuThoiChi=(luuNhatChi+(nowHourChi-1))%12;
+ function luuNode(chi,label){return{label:label,chiName:CHI[chi],
+  palace:PALACES[palaceIndexAtChi(menh,chi)],
+  plain:PALACE_PLAIN[palaceIndexAtChi(menh,chi)],
+  mainStars:(stars[chi]||[]).filter(function(x){return x.kind==="main"})
+   .map(function(x){return x.name})}}
+ return{version:2,ziweiChi:zw,ziweiChiName:CHI[zw],palaces:palaces,daiVans:daiVans,
+  hoa:hoa,locTonChiName:CHI[locTon],
+  luuNien:Object.assign(luuNode(luuChi,"năm nay"),{lunarYear:nowLun.year,
+   hoa:luuHoa,locTonChiName:CHI[luuLoc]}),
+  tieuVan:tieuVan,
+  luuNguyet:luuNode(luuNguyetChi,"tháng này"),
+  luuNhat:luuNode(luuNhatChi,"hôm nay"),
+  luuThoi:luuNode(luuThoiChi,"giờ này"),
+  note:"12 cung, 14 chính tinh, phụ tinh, tứ hoá, đại vận, tiểu vận, lưu niên/nguyệt/nhật/thời; luận giải tự viết lời thường"}}
 function compute(profile,when){var ds=computeRaw(profile,when);if(ds){ds.tree=buildTree(ds,when);ds.fullChart=buildChart(ds,when)}return ds}
 function loadProfile(){
  try{var p=JSON.parse(localStorage.getItem("dhtl_base_profile")||"null");
@@ -240,7 +321,7 @@ function loadProfile(){
  return null}
 function loadDataset(){
  try{var d=JSON.parse(localStorage.getItem("dhtl_base_dataset")||"null");
-  if(d&&d.version===2&&d.tree)return d}catch(e){}
+  if(d&&(d.version===2||d.version===3)&&d.tree&&d.fullChart&&d.fullChart.version===2)return d}catch(e){}
  var p=loadProfile();if(!p)return null;
  var ds=compute(p);if(ds)saveDataset(ds);return ds}
 function saveDataset(ds){
@@ -265,8 +346,60 @@ function contextText(text){
   if(lv==="life")parts.push("bạn là người "+dm.trait);
   else if(n.relation)parts.push(n.label+" có nhịp "+n.relation.text);
   else if(n.note)parts.push(n.label+": "+n.note)});
- return "Nhìn trên nền tảng của bạn: "+parts.join("; ")+". "+
+ var chartLine=chartReading(ds,text);
+ return "Nhìn trên nền tảng của bạn: "+parts.join("; ")+". "+(chartLine?chartLine+" ":"")+
   "Điều bạn hỏi thuộc "+sc.label+", nên mình đi từ bức tranh lớn xuống đúng tầng ấy rồi mới xem việc cụ thể, để lời gợi ý không rời khỏi mạch đời của bạn."}
+var TOPIC_PALACE=[
+ {id:"work",label:"công việc",palace:"Quan Lộc",kw:/công việc|nghỉ việc|đổi việc|sếp|hợp đồng|khởi nghiệp|mở quán|sự nghiệp|thăng chức/},
+ {id:"money",label:"tiền bạc",palace:"Tài Bạch",kw:/tiền|tài lộc|đầu tư|cho vay|mua nhà|kinh doanh|làm ăn|thu nhập|lương/},
+ {id:"love",label:"tình cảm",palace:"Phu Thê",kw:/tình cảm|người yêu|vợ|chồng|hôn nhân|cưới|chia tay|quay lại|duyên/},
+ {id:"family",label:"gia đình",palace:"Phụ Mẫu",kw:/gia đình|cha mẹ|bố mẹ|anh chị em|con cái/},
+ {id:"health",label:"sức khoẻ tinh thần",palace:"Tật Ách",kw:/sức khoẻ|sức khỏe|mệt mỏi|căng thẳng|lo lắng|mất ngủ|cô đơn|buồn|chữa lành/},
+ {id:"home",label:"nhà cửa",palace:"Điền Trạch",kw:/nhà cửa|chuyển nhà|mua đất|phong thủy nhà/},
+ {id:"travel",label:"đi xa",palace:"Thiên Di",kw:/đi xa|du lịch|định cư|nước ngoài|chuyển chỗ/},
+ {id:"friends",label:"bạn bè, đối tác",palace:"Nô Bộc",kw:/bạn bè|đối tác|đồng nghiệp|cộng sự/}];
+function palaceOf(ds,name){if(!ds||!ds.fullChart)return null;
+ return ds.fullChart.palaces.find(function(p){return p.name===name})||null}
+function palacePlainText(pl){
+ if(!pl)return"";
+ if(pl.mainStars.length)return pl.mainStars.map(function(st){
+  return st.name+(st.plain?" ("+st.plain+")":"")+(st.hoa?", "+st.hoa:"")}).join(", ");
+ return "không có chính tinh, mượn nhịp "+pl.oppositePalace+
+  (pl.oppositeMain.length?" ("+pl.oppositeMain.join(", ")+")":"")+" đối diện"}
+function topicOf(text){var t=String(text||"").toLowerCase();
+ for(var i=0;i<TOPIC_PALACE.length;i++)if(TOPIC_PALACE[i].kw.test(t))return TOPIC_PALACE[i];
+ return null}
+function chartReading(ds,text){
+ if(!ds||!ds.fullChart)return "";
+ var fc=ds.fullChart,topic=topicOf(text);
+ var menh=palaceOf(ds,"Mệnh");
+ var parts=["Nền lá số của bạn: "+palacePlainText(menh)+" ở lĩnh vực con người của bạn"];
+ if(topic){var pl=palaceOf(ds,topic.palace);
+  parts.push("về "+topic.label+", lĩnh vực "+pl.plain+" có "+palacePlainText(pl))}
+ if(ds.chart&&ds.chart.daiVan){var dv=fc.daiVans[ds.chart.daiVan.index];
+  if(dv)parts.push("giai đoạn tuổi "+dv.fromAge+"–"+dv.toAge+" gắn với "+dv.plain+
+   (dv.mainStars.length?" ("+dv.mainStars.join(", ")+")":""))}
+ parts.push("năm nay nhịp năm chạm "+fc.luuNien.plain+
+  ", tháng này chạm "+fc.luuNguyet.plain+", hôm nay chạm "+fc.luuNhat.plain);
+ return parts.join("; ")+". Đây là gợi ý để bạn soi chiếu, không phải phán chắc."}
+function coupleReading(dsA,dsB){
+ if(!dsA||!dsB)return "";
+ var relAB=relation(dsB.dayMaster.element,dsA.dayMaster.element);
+ var relBA=relation(dsA.dayMaster.element,dsB.dayMaster.element);
+ var phuA=palaceOf(dsA,"Phu Thê"),phuB=palaceOf(dsB,"Phu Thê");
+ var menhA=palaceOf(dsA,"Mệnh"),menhB=palaceOf(dsB,"Mệnh");
+ return "Hai nhịp lõi: người thứ nhất "+dsA.dayMaster.trait+"; người thứ hai "+
+  dsB.dayMaster.trait+". Với người thứ nhất, người kia mang nhịp "+relAB.text+
+  "; ngược lại là nhịp "+relBA.text+"."+
+  (phuA&&phuB?" Lĩnh vực hôn nhân/đối tác của hai bạn lần lượt có "+palacePlainText(phuA)+
+   " và "+palacePlainText(phuB)+".":"")+
+  (menhA&&menhB?" Con người lõi trên lá số: "+palacePlainText(menhA)+" — "+palacePlainText(menhB)+".":"")+
+  " Hợp nhau bền nhất vẫn là lắng nghe, nhường nhau một nhịp và nói rõ điều mình cần; đây là gợi ý tham khảo, không phán chắc duyên số."}
+function morningChartLine(ds){
+ if(!ds||!ds.fullChart)return "";
+ var fc=ds.fullChart;
+ return "Hôm nay nhịp ngày chạm "+fc.luuNhat.plain+", giờ này chạm "+fc.luuThoi.plain+
+  "; tháng này nền là "+fc.luuNguyet.plain+". Bạn cứ đi thong thả, làm một việc nhỏ cho trọn nhé."}
 function render(){
  var box=document.getElementById("baseOut");if(!box)return;
  var ds=loadDataset();
@@ -284,14 +417,16 @@ function render(){
   "<p><b>Năm nay:</b> nhịp "+esc(c.yearRelation.text)+". <b>Tháng này:</b> nhịp "+esc(c.monthRelation.text)+".</p>"+
   (ds.tree?"<p><b>Hôm nay:</b> nhịp "+esc(ds.tree.day.relation.text)+". <b>Giờ này:</b> nhịp "+esc(ds.tree.hour.relation.text)+".</p>":"")+
   "<p>Từ nay, bạn hỏi việc trong tháng tới, công việc, tình cảm hay một quyết định cụ thể, mình đều đối chiếu nền tảng này trước rồi mới xem việc nhỏ, để mọi lời gợi ý nối thành một mạch.</p>"+
+  (ds.fullChart?"<p><b>Khai thác lá số của bạn:</b> bấm một lĩnh vực, mình đọc ngay trên nền lá số.</p><div class=\"tabs\">"+
+   [["work","Công việc"],["money","Tiền bạc"],["love","Tình cảm"],["family","Gia đình"],["health","Sức khoẻ tinh thần"],["home","Nhà cửa"],["travel","Đi xa"],["friends","Bạn bè · đối tác"],["year","Năm nay"],["month","Tháng này"],["today","Hôm nay · giờ này"]].map(function(x){return "<button type=\"button\" onclick=\"chartTopic(\'"+x[0]+"\')\">"+x[1]+"</button>"}).join("")+"</div><div id=\"chartTopicOut\" aria-live=\"polite\"></div>":"")+
   "<p class=\"note\">Đây là bức tranh cơ bản để đồng hành lâu dài, không phán chắc số phận. Bản sâu đầy đủ đang được kiểm chứng thêm trước khi mở.</p>"+
   (ds.fullChart?"<details><summary>Xem bản đồ 12 lĩnh vực của bạn</summary>"+
    ds.fullChart.palaces.map(function(pl){return "<p><b>"+esc(pl.plain)+"</b>"+(pl.isThan?" (nơi bạn gửi gắm nhiều nhất)":"")+": "+
-    (pl.stars.length?pl.stars.map(function(st){return esc(st.name)+(st.plain?" — "+esc(st.plain):"")+(st.hoa?" ("+esc(st.hoa)+")":"")}).join("; ")
+    (pl.stars.length?pl.stars.map(function(st){return (st.kind==="main"?"<b>"+esc(st.name)+"</b>":esc(st.name))+(st.plain?" — "+esc(st.plain):"")+(st.hoa?" ("+esc(st.hoa)+")":"")}).join("; ")
      :"trống chính tinh, mình mượn nhịp lĩnh vực đối diện để gợi ý")+"</p>"}).join("")+
    (ds.fullChart.daiVans.length?"<p><b>Nhịp từng mười năm:</b> "+ds.fullChart.daiVans.map(function(dv){
      return dv.fromAge+"–"+dv.toAge+" tuổi gắn với "+esc(dv.palace)}).join("; ")+".</p>":"")+
-   "<p><b>Năm nay</b> nhịp năm chạm lĩnh vực "+esc(ds.fullChart.luuNien.palace)+".</p></details>":"")+
+   "<p><b>Năm nay</b> nhịp năm chạm "+esc(ds.fullChart.luuNien.plain)+"; <b>tháng này</b> chạm "+esc(ds.fullChart.luuNguyet.plain)+"; <b>hôm nay</b> chạm "+esc(ds.fullChart.luuNhat.plain)+"; <b>giờ này</b> chạm "+esc(ds.fullChart.luuThoi.plain)+".</p></details>":"")+
   "<div class=\"elRow\" style=\"max-width:none\"><button class=\"ghost\" type=\"button\" style=\"width:auto\" onclick=\"editBaseProfile()\">Sửa nền tảng</button>"+
   "<button class=\"ghost\" type=\"button\" style=\"width:auto\" onclick=\"deleteBaseProfile()\">Xoá nền tảng trên máy này</button></div>"+
   "<p><a href=\"#hoi\">Hỏi một việc cụ thể</a> · <a href=\"#cach-xem\">Chọn cách xem bạn thích</a></p>";
@@ -336,8 +471,19 @@ window.deleteBaseProfile=function(){
   localStorage.removeItem("dhtl_base_dataset")}catch(e){}
  var form=document.getElementById("baseForm");if(form)form.hidden=false;
  render()};
+window.chartTopic=function(id){
+ var ds=loadDataset(),out=document.getElementById("chartTopicOut");
+ if(!ds||!out)return;
+ var q={work:"công việc của mình",money:"tiền bạc của mình",love:"tình cảm của mình",
+  family:"gia đình của mình",health:"sức khoẻ tinh thần của mình",home:"nhà cửa của mình",
+  travel:"đi xa",friends:"bạn bè đối tác",year:"năm nay",month:"tháng này",today:"hôm nay"}[id]||"";
+ var extra="";
+ if(id==="health")extra="<p>Mình chỉ gợi ý chăm sóc thân tâm nhẹ nhàng thôi bạn nhé; nếu mệt kéo dài, bạn gặp bác sĩ hoặc chuyên gia tâm lý để được giúp đúng cách.</p>";
+ if(id==="money")extra="<p>Tiền bạc mình chỉ gợi ý góc nhìn tham khảo, quyết định đầu tư vẫn cần bạn cân nhắc kỹ và hỏi chuyên gia khi cần.</p>";
+ out.innerHTML="<p>Chào con thân mến, "+esc(chartReading(ds,q))+"</p>"+extra+
+  "<p class=\"note\">Gợi ý tham khảo từ lá số của bạn, không phán chắc.</p>"};
 window.DHTL_BASE={compute:compute,loadDataset:loadDataset,loadProfile:loadProfile,
- contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,
+ contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,chartReading:chartReading,coupleReading:coupleReading,morningChartLine:morningChartLine,palaceOf:palaceOf,topicOf:topicOf,MAIN_STARS:MAIN_STARS,
  _test:{napAmEl:napAmEl,relation:relation}};
 if(document.readyState==="loading")
  document.addEventListener("DOMContentLoaded",function(){render();

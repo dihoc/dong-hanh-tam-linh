@@ -1170,6 +1170,7 @@ function renderDaily(){const p=loadDailyProfile();const box=document.getElementB
  const hourLine=pk?fillTpl(pk.hourTpl,{h:pk.hours[sug.hourPair][sug.hourIdx]}):`Khoảng <b>${sug.goHour}</b> là lúc thuận để bạn xuất hành hoặc bắt đầu việc quan trọng.`;
  const small=pk?pk.small[sug.smallIdx]:sug.small;
  const doneLabel=pk?pk.done:'Mình đã làm việc nhỏ hôm nay rồi';
+ const chartLine=(!pk&&window.DHTL_BASE)?DHTL_BASE.morningChartLine(DHTL_BASE.loadDataset()):'';
  const btns=pk?pk.buttons:['🔊 Nghe ông chúc buổi sáng','Tạo thẻ buổi sáng chia sẻ, nhận lượt xem miễn phí','Hỏi thêm về ngày hôm nay của mình','Sửa thông tin của mình','Xoá thông tin đã lưu trên máy này'];
  box.innerHTML=`<div class="dailyCard">
  <p style="margin:0">${greet}</p>
@@ -1183,6 +1184,7 @@ function renderDaily(){const p=loadDailyProfile();const box=document.getElementB
   <div class="card"><h3>${heads[2]}</h3><p>${hourLine}</p></div>
   <div class="card"><h3>${heads[3]}</h3><p>${small}</p></div>
  </div>
+ ${chartLine?`<p>${chartLine}</p>`:''}
  <div id="dailyWeather" hidden></div>
  <label class="doneRow"><input type="checkbox" ${done[dailyKeyDate()]?'checked':''} onchange="markDailyDone(this)"><span>${doneLabel}</span></label>
  <button class="ghost" onclick="elPlayFixed('chuc-buoi-sang')">${btns[0]}</button>
@@ -1857,9 +1859,14 @@ function doSim(){var v=document.getElementById('simNum').value.replace(/\D/g,'')
 /* ===== Chương trình thế giới đợt 2 ===== */
 var XAM=["Quẻ Thượng: việc đang thuận, cứ bền lòng mà đi, đừng vội khoe sớm.","Quẻ Trung Thượng: có người giúp, mở lời nhờ cậy sẽ nhẹ hơn.","Quẻ Trung: chưa rõ hết, chờ thêm một nhịp rồi quyết.","Quẻ Trung Hạ: việc chậm lại để tránh sai, thong thả là khôn.","Quẻ Hạ: nên dừng việc lớn hôm nay, giữ sức và giữ tiền.","Quẻ Thượng Thượng: lòng thành được đáp, việc tốt đang tới gần."];
 function drawXam(){document.getElementById('xamOut').innerHTML='<p><b>'+pickN(XAM,1)[0]+'</b></p><p class="note">Xăm mô phỏng lời thường, không mạo danh đền chùa nào bạn nhé.</p>'}
-function doHop(){var a=parseDob(document.getElementById('hop1').value),b=parseDob(document.getElementById('hop2').value),o=document.getElementById('hopOut');if(!a||!b){o.innerHTML='<p>Bạn nhập đủ hai ngày sinh dạng ngày/tháng/năm nhé.</p>';return}var na=digitRoot(a.d+a.mo+a.y),nb=digitRoot(b.d+b.mo+b.y);var score=62+((na*7+nb*11)%34);o.innerHTML='<p>Nhịp hai bạn là <b>'+na+'</b> và <b>'+nb+'</b>, độ hợp tham khảo <b>'+score+'%</b>.</p><p>Hợp nhất vẫn là lắng nghe và nhường nhau một nhịp bạn nhé.</p>'}
-var MENH=["Kim","Thuỷ","Hoả","Thổ","Mộc"];
-function doTuVi(){var b=parseDob(document.getElementById('tvDob').value),o=document.getElementById('tvOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé.</p>';return}var can=["Canh","Tân","Nhâm","Quý","Giáp","Ất","Bính","Đinh","Mậu","Kỷ"][b.y%10];var chi=["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"][b.y%12];o.innerHTML='<p>Bạn sinh năm <b>'+can+' '+chi+'</b>.</p><p>Năm nay hợp củng cố nền tảng, việc lớn làm từng bước chắc chắn. Bản trọn đời 12 cung sẽ mở khi máy an sao kiểm chứng xong.</p>'}
+function doHop(){var a=parseDob(document.getElementById('hop1').value),b=parseDob(document.getElementById('hop2').value),o=document.getElementById('hopOut');if(!a||!b){o.innerHTML='<p>Bạn nhập đủ hai ngày sinh dạng ngày/tháng/năm nhé.</p>';return}
+ if(window.DHTL_BASE){var dsA=DHTL_BASE.compute({dob:document.getElementById('hop1').value.trim()}),dsB=DHTL_BASE.compute({dob:document.getElementById('hop2').value.trim()});
+  if(dsA&&dsB){o.innerHTML='<p>'+esc(DHTL_BASE.coupleReading(dsA,dsB))+'</p><p class="note">Có thêm giờ sinh của hai bạn ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình đối chiếu lá số đầy đủ hơn nhé.</p>';return}}
+ o.innerHTML='<p>Hợp nhất vẫn là lắng nghe và nhường nhau một nhịp bạn nhé.</p>'}
+function doTuVi(){var b=parseDob(document.getElementById('tvDob').value),o=document.getElementById('tvOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé.</p>';return}
+ var ds=(window.DHTL_BASE)?DHTL_BASE.loadDataset():null;
+ if(ds&&ds.fullChart){o.innerHTML='<p>Chào con thân mến, '+esc(DHTL_BASE.chartReading(ds,'cả đời'))+'</p><p><a href="#nen-tang">Xem bản đồ 12 lĩnh vực và khai thác lá số của bạn</a></p>';return}
+ o.innerHTML='<p>Lá số đầy đủ cần ngày sinh và khoảng giờ sinh của bạn. Bạn kể một lần ở mục <a href="#nen-tang">Nền tảng của bạn</a>, mình lập lá số rồi từ đó xem trọn đời, từng giai đoạn, từng năm, tháng, ngày, giờ cho bạn nhé.</p>'}
 function doBatTu(){var b=parseDob(document.getElementById('btDob').value),o=document.getElementById('btOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé.</p>';return}var h=MENH[Math.floor(((b.y-4)%60)/12)%5]||"Mộc";o.innerHTML='<p>Năm sinh của bạn thuộc hành <b>'+h+'</b> (cơ bản).</p><p>Giữ nhịp đều, bổ sung điều còn thiếu bằng thói quen nhỏ mỗi ngày bạn nhé. Bản đầy đủ cần giờ sinh.</p>'}
 function doPhongThuy(){var y=+document.getElementById('ptYear').value,dir=document.getElementById('ptDir').value,o=document.getElementById('ptOut');if(!y){o.innerHTML='<p>Bạn nhập năm sinh nhé, ví dụ 1990.</p>';return}var good=["Đông","Đông Nam","Nam","Bắc"].includes(dir);o.innerHTML='<p>Nhà hướng <b>'+dir+'</b> với người sinh năm '+y+': '+(good?'khá thuận sáng và gió, giữ cửa chính thông thoáng là tốt.':'vẫn ở tốt, chú ý ánh sáng, thông gió và góc yên tĩnh để nghỉ.')+'</p><p class="note">Nhà hợp nhất là nhà sạch, sáng, yên và người trong nhà hoà thuận bạn nhé.</p>'}
 function doBirthChart(){var b=parseDob(document.getElementById('bcDob').value),o=document.getElementById('bcOut');if(!b){o.innerHTML='<p>Bạn nhập ngày sinh dạng ngày/tháng/năm nhé.</p>';return}var z=ZODIAC.find(function(x){return b.mo<x[0]||(b.mo===x[0]&&b.d<=x[1])});o.innerHTML='<p><b>Mặt trời '+z[2]+'</b> (nhóm '+z[3]+') là phần tính cách nổi bật của bạn.</p><p>Bản đầy đủ có mặt trăng, cung mọc và các nhà cần giờ cùng nơi sinh, sẽ mở khi máy thiên văn kiểm chứng xong.</p>'}
