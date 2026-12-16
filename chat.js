@@ -26,7 +26,7 @@ box.innerHTML=
  '<p>Kể ngắn gọn, mình gợi ý trong một phút.</p></div>'+
  '<div id="chatLog" aria-live="polite"></div>'+
  '<form id="chatForm"><label class="sr-only" for="chatInput" style="position:absolute;left:-9999px">'+
- 'Bạn hãy kể ra những điều trong lòng</label>'+
+ 'Kể việc của bạn</label>'+
  '<textarea id="chatInput" rows="2" placeholder="Ví dụ: Mình có nên nhận công việc mới này không?"></textarea>'+
  '<div class="topicChips" aria-label="Chủ đề gợi ý">'+
  '<button type="button" data-topic="Mình có nên nhận công việc mới này không?">Công việc</button>'+
@@ -116,7 +116,7 @@ var START_CHIPS=[
  "Mình muốn gửi ảnh bàn tay hoặc khuôn mặt"
 ];
 function greet(){
- var g=addMsg("<p>Chào con thân mến, mình ở đây lắng nghe bạn. Bạn hãy kể ra những điều trong lòng nhé.</p>");
+ var g=addMsg("<p>Chào con thân mến, mình ở đây lắng nghe bạn. Kể việc của bạn nhé.</p>");
  g.classList.add("chatGreet");
 }
 /* Bớt rối (thầy phê 16/12/2026 12:30): mục phụ chuyển vào Menu để
@@ -197,10 +197,10 @@ document.addEventListener("click",function(e){
 });
 window.addEventListener("hashchange",function(){reveal(location.hash)});
 
-/* nút trong kết quả chép vào chat (mở phần sâu, xem lĩnh vực...) bấm xong
+/* nút trong kết quả chép vào chat (đọc thêm, xem lĩnh vực...) bấm xong
    thì làm mới bong bóng từ máy luận phía dưới */
 /* Không chép đè bong bóng sau khi bấm nút trong kết quả: bản chép trong chat
-   là nơi khách mở phần sâu/xem lĩnh vực, chép đè từ bản gốc phía dưới sẽ
+   là nơi khách đọc thêm/xem lĩnh vực, chép đè từ bản gốc phía dưới sẽ
    hoàn tác phần đã trừ điểm (lỗi thầy phê 16/12/2026). Chỉ đồng bộ lá số
    khi khách vừa mở khoá trọn đời để hiện nút lĩnh vực. */
 log.addEventListener("click",function(e){
@@ -331,15 +331,15 @@ function moveDeepBox(th){
  wrap.appendChild(db);
  var foot=document.createElement("p");foot.className="resultFoot";
  var n=balanceText();
- foot.innerHTML="<span>Hỏi tiếp · 10 điểm</span>"+
+ foot.innerHTML="<span>Hỏi tiếp (10 điểm)</span>"+
   (n==null?"":"<span>Số dư: "+n+" điểm</span>");
  wrap.appendChild(foot);
  log.appendChild(wrap);scrollChat(wrap);
 }
 function resultHTML(html){
  return '<h2 class="resultTitle">Gợi ý cho bạn</h2>'+
-  '<ol class="resultThree"><li>Việc lúc này ra sao</li>'+
-  '<li>Điều còn ẩn bên trong</li><li>Hướng sắp tới</li></ol>'+html;
+  '<ol class="resultThree"><li>Việc lúc này</li>'+
+  '<li>Điều bạn chưa thấy rõ</li><li>Hướng sắp tới</li></ol>'+html;
 }
 function runCore(text){
  setVal("q",text);
@@ -351,7 +351,7 @@ function runCore(text){
  if(last)addMsg(resultHTML(last.innerHTML));
  else addMsg("<p>Mình nghe rồi đây. Bạn kể rõ thêm một chút điều đang băn khoăn nhé, mình xem cùng bạn ngay.</p>");
  moveDeepBox(th);
- addChips([["Hỏi tiếp · 10 điểm","follow"],
+ addChips([["Hỏi tiếp (10 điểm)","follow"],
   "Mình muốn xem lá số của mình","Mình muốn hỏi một điều khác"]);
 }
 function runFollow(text){
@@ -362,7 +362,7 @@ function runFollow(text){
  var last=turns.length?turns[turns.length-1]:null;
  if(last)addMsg(resultHTML(last.innerHTML));
  moveDeepBox(th);
- addChips([["Hỏi tiếp · 10 điểm","follow"],
+ addChips([["Hỏi tiếp (10 điểm)","follow"],
   "Mình muốn hỏi một điều khác"]);
 }
 function runTarot(q){
@@ -405,7 +405,7 @@ function handle(text,val){
  }
  if(/^(thoi|huy|huy|dung lai|minh muon hoi mot dieu khac|hoi dieu khac)/.test(t)){
   endFlow();
-  addMsg("<p>Được rồi bạn ạ. Bạn hãy kể ra những điều trong lòng nhé, mình nghe đây.</p>");
+  addMsg("<p>Được rồi bạn ạ. Kể việc của bạn nhé, mình nghe đây.</p>");
   addChips(START_CHIPS);
   return;
  }
@@ -465,13 +465,13 @@ function handle(text,val){
   return;
  }
  if(/nap diem|nap tien|thanh toan|mua diem/.test(t)){
-  addMsg("<p>Bạn nạp điểm ở trang này nhé: <a href=\"thanh-toan.html\">Nạp điểm đồng hành</a>. "+
+  addMsg("<p>Bạn nạp điểm ở trang này nhé: <a href=\"thanh-toan.html\">Nạp điểm</a>. "+
    "Gói đầu 19.000đ được 200 điểm. Mình không tự trừ tiền của bạn đâu.</p>");
   return;
  }
  if(/diem cua minh|vi diem|bao nhieu diem|diem danh/.test(t)){
   if(/diem danh/.test(t)){addMsg("<p>Mình mở phần điểm danh cho bạn ngay phía dưới nhé. Mỗi ngày bạn điểm danh, mình tặng bạn 10 điểm.</p>");reveal("#gia");return}
-  addMsg("<p>Bạn xem ví điểm của mình ở trang tài khoản riêng nhé: <a href=\"tai-khoan.html\">Tài khoản của bạn</a>.</p>");
+  addMsg("<p>Bạn xem điểm của bạn của mình ở trang tài khoản riêng nhé: <a href=\"tai-khoan.html\">Tài khoản của bạn</a>.</p>");
   return;
  }
  if(/chia se|moi ban|link moi|facebook|tiktok|youtube/.test(t)){
@@ -797,7 +797,7 @@ function finishReading(){
  addChips([["Mình muốn gửi ảnh khác","again"],["Mình muốn hỏi một điều khác","other"]],function(v){
   if(v==="again"){chooseKindThenPick()}
   else{
-   addMsg("<p>Được rồi bạn ạ. Bạn hãy kể ra những điều trong lòng nhé, mình nghe đây.</p>");
+   addMsg("<p>Được rồi bạn ạ. Kể việc của bạn nhé, mình nghe đây.</p>");
    var input=$("chatInput");if(input)input.focus();
   }
  });

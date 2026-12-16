@@ -1,7 +1,7 @@
-/* Đồng Hành Tâm Linh — tài khoản + ví điểm server (api.lll.vn v2).
+/* Đồng Hành Tâm Linh — tài khoản + điểm của bạn server (trang này v2).
    Giọng bạn/mình. Không lưu mật khẩu, không lưu mã khôi phục:
    mã khôi phục chỉ hiện một lần sau đăng ký/khôi phục.
-   Điểm chào mừng/chia sẻ vẫn ở ví trên máy này; điểm đã mua khi
+   Điểm chào mừng/chia sẻ vẫn ở điểm trên máy này; điểm đã mua khi
    đăng nhập nằm ở ví server và đồng bộ về đây để bạn dùng chung. */
 (function () {
   'use strict';
@@ -222,7 +222,7 @@
       var w = localWallet();
       w.balance = Math.max(0, w.balance - points);
       w.ledger = w.ledger || [];
-      w.ledger.unshift({ d: new Date().toISOString(), n: -points, why: 'Mình đã chuyển điểm của mã đơn ' + code + ' vào ví tài khoản của bạn' });
+      w.ledger.unshift({ d: new Date().toISOString(), n: -points, why: 'Mình đã chuyển điểm của mã đơn ' + code + ' vào điểm trong tài khoản của bạn' });
       w.ledger = w.ledger.slice(0, 100);
       saveLocalWallet(w);
     }
@@ -311,13 +311,13 @@
       var hist = res[0].history || [];
       var orders = res[1].orders || [];
       setServerBalance(res[0].points);
-      var html = '<h4>Lịch sử điểm trong ví tài khoản của bạn</h4>';
+      var html = '<h4>Lịch sử điểm trong điểm trong tài khoản của bạn</h4>';
       html += hist.length ? '<ul>' + hist.map(function (h) {
         return '<li>' + esc(fmtDate(h.created)) + ' — ' + esc(reasonLabel(h.reason)) +
           ' <b>' + (h.delta > 0 ? '+' : '') + esc(h.delta) + ' điểm</b>' +
           (h.ref ? ' (mã ' + esc(h.ref) + ')' : '') +
           (typeof h.balanceAfter === 'number' ? ', còn ' + esc(h.balanceAfter) + ' điểm' : '') + '</li>';
-      }).join('') + '</ul>' : '<p class="note">Ví tài khoản của bạn chưa có lượt điểm nào bạn ạ.</p>';
+      }).join('') + '</ul>' : '<p class="note">Điểm trong tài khoản của bạn chưa có lượt điểm nào bạn ạ.</p>';
       html += '<h4>Đơn nạp điểm của bạn</h4>';
       html += orders.length ? '<ul>' + orders.map(function (o) {
         var paid = o.status === 'paid';
@@ -369,8 +369,8 @@
     renderAccount();
     return claimLocalOrders().then(syncWallet).then(function () {
       if (d.recoveryCode) showRecoveryOnce(d.recoveryCode);
-      say('Mình đã đồng bộ ví điểm của bạn rồi nhé. Bạn đang có ' + serverBalance() +
-        ' điểm trong ví tài khoản và ' + localWallet().balance + ' điểm trên máy này.');
+      say('Mình đã đồng bộ điểm của bạn rồi nhé. Bạn đang có ' + serverBalance() +
+        ' điểm trong điểm trong tài khoản và ' + localWallet().balance + ' điểm trên máy này.');
     });
   }
 
@@ -443,7 +443,7 @@
     var s = session();
     if (!s) {
       box.innerHTML =
-        '<p>Bạn chưa đăng nhập. Phần chính bạn đọc miễn phí, bạn không cần tài khoản đâu. ' +
+        '<p>Bạn chưa đăng nhập. Bạn đọc phần đầu miễn phí, bạn không cần tài khoản đâu. ' +
         'Bạn tạo tài khoản thì điểm đã mua nằm trong ví của bạn, đổi máy bạn đăng nhập lại là dùng tiếp được nhé. ' +
         'Điểm mình tặng chào mừng và điểm chia sẻ vẫn ở trên máy này bạn ạ.</p>' +
         '<label for="acctEmail">Email của bạn</label>' +
@@ -503,14 +503,14 @@
     var w = localWallet();
     box.innerHTML =
       '<p>Bạn đang đăng nhập bằng <b>' + esc(s.email || '') + '</b> nhé.</p>' +
-      '<p>Ví tài khoản của bạn: <b>' + esc(serverBalance()) + ' điểm</b>. ' +
+      '<p>Điểm trong tài khoản của bạn: <b>' + esc(serverBalance()) + ' điểm</b>. ' +
       'Ví trên máy này: <b>' + esc(w.balance) + ' điểm</b> (điểm chào mừng và điểm chia sẻ). ' +
       'Tổng bạn dùng được: <b>' + esc(serverBalance() + w.balance) + ' điểm</b>.</p>' +
-      '<p><button type="button" class="btn" id="acctSync" style="width:auto">Mình muốn đồng bộ ví điểm</button> ' +
+      '<p><button type="button" class="btn" id="acctSync" style="width:auto">Mình muốn đồng bộ điểm của bạn</button> ' +
       '<button type="button" class="ghost" id="acctHistory" style="width:auto">Mình muốn xem lịch sử điểm và đơn</button> ' +
       '<button type="button" class="ghost" id="acctLogout" style="width:auto">Mình muốn đăng xuất</button></p>' +
       '<details><summary>Bạn có mã đơn đã trả tiền ở máy khác không?</summary>' +
-      '<p>Bạn hãy ghi mã đơn vào đây nhé, mình chuyển điểm của đơn đó vào ví tài khoản của bạn. Email của đơn cần trùng email tài khoản của bạn nhé.</p>' +
+      '<p>Bạn hãy ghi mã đơn vào đây nhé, mình chuyển điểm của đơn đó vào điểm trong tài khoản của bạn. Email của đơn cần trùng email tài khoản của bạn nhé.</p>' +
       '<label for="recoverOrderCode">Mã đơn của bạn</label>' +
       '<input type="text" id="recoverOrderCode" autocomplete="off" placeholder="Ví dụ: DHAB12CD" style="width:100%;box-sizing:border-box">' +
       '<p><button type="button" class="btn" id="acctRecoverOrder" style="width:auto">Mình muốn chuyển điểm của mã đơn này vào ví</button></p></details>' +
@@ -525,7 +525,7 @@
       '<p><button type="button" class="btn" id="acctChangePass" style="width:auto">Mình muốn đổi mật khẩu</button></p></details>' +
       '<p><button type="button" class="ghost" id="acctLogoutAll" style="width:auto">Mình muốn đăng xuất khỏi mọi máy</button></p>' +
       '<details><summary>Xoá tài khoản của bạn</summary>' +
-      '<p>Bạn xoá tài khoản thì ví điểm, lịch sử điểm và hồ sơ trên máy chủ sẽ bị xoá hẳn, không khôi phục được bạn nhé. Đơn đã thanh toán mình giữ lại để đối soát, nhưng không còn gắn với tài khoản của bạn.</p>' +
+      '<p>Bạn xoá tài khoản thì điểm của bạn, lịch sử điểm và hồ sơ trên máy chủ sẽ bị xoá hẳn, không khôi phục được bạn nhé. Đơn đã thanh toán mình giữ lại để đối soát, nhưng không còn gắn với tài khoản của bạn.</p>' +
       '<label for="delPass">Mật khẩu của bạn (tài khoản Gmail thì bạn để trống cũng được)</label><input type="password" id="delPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
       '<label for="delConfirm">Bạn gõ chữ XOA để xác nhận nhé</label><input type="text" id="delConfirm" autocomplete="off" placeholder="XOA" style="width:100%;box-sizing:border-box">' +
       '<p><button type="button" class="ghost" id="acctDelete" style="width:auto">Mình muốn xoá tài khoản của mình</button></p></details>' +
@@ -533,9 +533,9 @@
       '<div id="accountHistory"></div>' +
       '<p class="note" id="accountMsg" aria-live="polite"></p>';
     document.getElementById('acctSync').onclick = function () {
-      say('Mình đang đồng bộ ví điểm cho bạn…');
+      say('Mình đang đồng bộ điểm của bạn cho bạn…');
       claimLocalOrders().then(syncWallet).then(function () {
-        say('Mình đã đồng bộ xong rồi nhé. Ví tài khoản của bạn có ' + serverBalance() + ' điểm.');
+        say('Mình đã đồng bộ xong rồi nhé. Điểm trong tài khoản của bạn có ' + serverBalance() + ' điểm.');
       });
     };
     document.getElementById('acctHistory').onclick = loadHistory;
@@ -544,7 +544,7 @@
         clearSession();
         if (typeof window.renderPoints === 'function') window.renderPoints();
         renderAccount();
-        say('Bạn đã đăng xuất rồi nhé. Điểm trong ví tài khoản vẫn còn nguyên, bạn đăng nhập lại là dùng tiếp được.');
+        say('Bạn đã đăng xuất rồi nhé. Điểm trong điểm trong tài khoản vẫn còn nguyên, bạn đăng nhập lại là dùng tiếp được.');
       });
     };
     document.getElementById('profSave').onclick = function () {
@@ -578,7 +578,7 @@
         clearSession();
         if (typeof window.renderPoints === 'function') window.renderPoints();
         renderAccount();
-        say('Bạn đã đăng xuất khỏi mọi máy rồi nhé. Điểm của bạn vẫn còn nguyên trong ví tài khoản.');
+        say('Bạn đã đăng xuất khỏi mọi máy rồi nhé. Điểm của bạn vẫn còn nguyên trong điểm trong tài khoản.');
       });
     };
     document.getElementById('acctDelete').onclick = function () {
@@ -602,8 +602,8 @@
       recoverOrder(code).then(function (d) {
         renderAccount();
         say(d.duplicate
-          ? 'Điểm của mã đơn này đã ở trong ví tài khoản của bạn rồi nhé. Ví của bạn có ' + d.balance + ' điểm.'
-          : 'Mình đã chuyển ' + d.points + ' điểm vào ví tài khoản của bạn rồi nhé. Ví của bạn có ' + d.balance + ' điểm.');
+          ? 'Điểm của mã đơn này đã ở trong điểm trong tài khoản của bạn rồi nhé. Ví của bạn có ' + d.balance + ' điểm.'
+          : 'Mình đã chuyển ' + d.points + ' điểm vào điểm trong tài khoản của bạn rồi nhé. Ví của bạn có ' + d.balance + ' điểm.');
       }).catch(function (err) { say(errMsg(err && err.code)); });
     };
     var emailInput = document.getElementById('email');

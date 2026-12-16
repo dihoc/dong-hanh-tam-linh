@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://lll.vn/diem.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
 <meta property="og:title" content="Điểm của bạn — Đồng Hành Tâm Linh">
-<meta property="og:description" content="Điểm danh mỗi ngày, chia sẻ cùng bạn bè và nạp thêm điểm khi bạn muốn đọc phần sâu.">
+<meta property="og:description" content="Điểm danh mỗi ngày, chia sẻ cùng bạn bè và nạp thêm điểm khi bạn muốn đọc phần đọc thêm.">
 <meta property="og:url" content="https://lll.vn/diem.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://lll.vn/logo.svg">
@@ -50,7 +50,7 @@ footer.site a{color:#3d4a43}
 :focus-visible{outline:3px solid #1d6f5c;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=20261216o"></head><body>
+<link rel="stylesheet" href="ui.css?v=20261216p"></head><body>
 <a class="skip" href="#noi-dung">Mời bạn tới nội dung chính</a>
 <header class="site"><div class="bar">
 <a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="38" height="38">Đồng Hành Tâm Linh</a>
@@ -68,7 +68,7 @@ footer.site a{color:#3d4a43}
 
 <section class="card" aria-label="Số dư điểm">
 <div class="balanceRow"><span class="lbl">Số dư của bạn</span><span class="balanceNum"><span id="balanceNum">…</span> <small>điểm</small></span></div>
-<p class="note" id="balanceNote">Mình đang mở ví điểm cho bạn…</p>
+<p class="note" id="balanceNote">Mình đang mở điểm của bạn cho bạn…</p>
 </section>
 
 <section class="card" aria-label="Điểm danh hằng ngày">
@@ -87,11 +87,11 @@ footer.site a{color:#3d4a43}
 </section>
 
 <a class="btn ghost" href="thanh-toan.html">Nạp thêm điểm</a>
-<p class="note">Phần chính bạn đọc miễn phí. Lá số trọn đời là 100 điểm, mở một lần. Hỏi việc sâu là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Mình luôn nói rõ giá và hỏi bạn trước khi trừ điểm nhé.</p>
+<p class="note">Bạn đọc phần đầu miễn phí. Lá số trọn đời là 100 điểm, mở một lần. Hỏi một việc kỹ hơn là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Mình luôn nói rõ giá và hỏi bạn trước khi trừ điểm nhé.</p>
 </main>
 <footer class="site"><div>
 <p><a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p>
-<p>Nội dung ở đây được chuẩn bị với sự hỗ trợ của trí tuệ nhân tạo, chỉ để tham khảo và tự soi chiếu. Nếu lòng bạn đang rất nặng, bạn hãy gọi cấp cứu 115 ngay nhé.</p>
+<p>AI viết nội dung này. Bạn chỉ nên tham khảo. Nếu bạn thấy không an toàn hoặc có ý nghĩ làm hại bản thân, hãy gọi 115 ngay. Hoặc nhờ người thân ở bên cạnh bạn ngay.</p>
 </div></footer>
 <script>
 function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -133,7 +133,7 @@ document.getElementById('checkinBtn').onclick=function(){
  w.checkin=today;w.checkins=Object.keys(days);w.checkins.push(today);
  w.balance+=10;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:10,why:'Điểm danh hằng ngày'});w.ledger=w.ledger.slice(0,100);
  saveWallet(w);render();
- document.getElementById('checkinThanks').textContent='Mình tặng bạn 10 điểm hôm nay nhé. Bảy ngày điểm danh là đủ mở một phần sâu.';
+ document.getElementById('checkinThanks').textContent='Mình tặng bạn 10 điểm hôm nay nhé. Bảy ngày điểm danh là đủ mở một phần đọc thêm.';
 };
 document.getElementById('menuBtn').onclick=function(){
  var m=document.getElementById('siteMenu'),open=m.classList.toggle('open');
@@ -146,5 +146,5 @@ render();
  }).catch(function(){})})();
 </script>
 <script src="ui.js?v=20261216m" data-base="" defer></script>
-<script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216m";document.body.appendChild(sc)}})();</script>
+<script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 </body></html>
