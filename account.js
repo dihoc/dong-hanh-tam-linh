@@ -85,7 +85,7 @@
   }
   function profile() { return lsGet(ACCOUNT_KEY, {}) || {}; }
   function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem(ACCOUNT_KEY); } catch (e) {}
+    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); } catch (e) {}
   }
   function isLoggedIn() { return !!session(); }
   function anonId() {
@@ -100,7 +100,7 @@
   function localWallet() {
     var w = lsGet(POINTS_KEY, null);
     if (!w || typeof w.balance !== 'number') {
-      w = { balance: 30, welcome: 1, ledger: [{ d: new Date().toISOString(), n: 30, why: 'Mình tặng bạn 30 điểm chào mừng' }] };
+      w = { balance: 100, welcome: 1, welcome100: 1, ledger: [{ d: new Date().toISOString(), n: 100, why: 'Mình tặng bạn 100 điểm chào mừng' }] };
       lsSet(POINTS_KEY, w);
     }
     return w;
@@ -167,7 +167,7 @@
   /* ---------- trừ điểm ví server (idempotent theo ref) ---------- */
   function queueSpend(points, ref) {
     var q = lsGet(PENDING_KEY, []);
-    if (!q.some(function (x) { return x.ref === ref; })) q.push({ points: points, ref: ref });
+    var em=(profile()||{}).email||''; if (!q.some(function (x) { return x.ref === ref; })) q.push({ points: points, ref: ref, email: em });
     lsSet(PENDING_KEY, q);
   }
   function spendServer(points) {
@@ -190,6 +190,7 @@
   }
   function flushPendingSpends() {
     var q = lsGet(PENDING_KEY, []);
+    var em=(profile()||{}).email||''; q=q.filter(function(x){return !x.email||x.email===em});
     if (!q.length || !isLoggedIn()) return Promise.resolve();
     var chain = Promise.resolve();
     q.slice().forEach(function (item) {
@@ -340,7 +341,10 @@
     var el = document.getElementById('accountMsg');
     if (el) el.textContent = text;
   }
+  var pendingRecoveryCode = null;
   function showRecoveryOnce(code) {
+    if (code) pendingRecoveryCode = code;
+    code = pendingRecoveryCode;
     var box = document.getElementById('recoveryOnce');
     if (!box || !code) return;
     box.hidden = false;
@@ -354,7 +358,7 @@
       if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copy.textContent = 'Mình đã chép giúp bạn rồi nhé'; });
     };
     var done = document.getElementById('recoveryDone');
-    if (done) done.onclick = function () { box.hidden = true; box.innerHTML = ''; };
+    if (done) done.onclick = function () { pendingRecoveryCode = null; box.hidden = true; box.innerHTML = ''; };
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -363,8 +367,8 @@
     setServerBalance(d.user.points, d.user.email);
     track(eventName);
     renderAccount();
-    if (d.recoveryCode) showRecoveryOnce(d.recoveryCode);
     return claimLocalOrders().then(syncWallet).then(function () {
+      if (d.recoveryCode) showRecoveryOnce(d.recoveryCode);
       say('Mình đã đồng bộ ví điểm của bạn rồi nhé. Bạn đang có ' + serverBalance() +
         ' điểm trong ví tài khoản và ' + localWallet().balance + ' điểm trên máy này.');
     });
@@ -432,6 +436,7 @@
     });
   }
   function renderAccount() {
+    if (window.dhtlRefreshAuthNav) window.dhtlRefreshAuthNav();
     updateAuthBtn();
     var box = document.getElementById('accountBox');
     if (!box) return;

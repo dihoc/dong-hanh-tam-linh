@@ -15,7 +15,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){
 function $(id){return document.getElementById(id)}
 function setVal(id,v){var e=$(id);if(e&&v!=null)e.value=v}
 function grab(id){var e=$(id);return e?e.innerHTML:""}
-function norm(s){return String(s||"").toLowerCase()}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
 
 /* ---------- dựng khung chat ---------- */
 var box=document.createElement("section");
@@ -131,15 +131,19 @@ window.addEventListener("hashchange",function(){reveal(location.hash)});
 
 /* nút trong kết quả chép vào chat (mở phần sâu, xem lĩnh vực...) bấm xong
    thì làm mới bong bóng từ máy luận phía dưới */
+/* Không chép đè bong bóng sau khi bấm nút trong kết quả: bản chép trong chat
+   là nơi khách mở phần sâu/xem lĩnh vực, chép đè từ bản gốc phía dưới sẽ
+   hoàn tác phần đã trừ điểm (lỗi thầy phê 16/12/2026). Chỉ đồng bộ lá số
+   khi khách vừa mở khoá trọn đời để hiện nút lĩnh vực. */
 log.addEventListener("click",function(e){
  var b=e.target.closest?e.target.closest("button"):null;
  if(!b)return;
  var msg=b.closest(".chatMsg");
- if(!msg||!msg.dataset.src)return;
+ if(!msg||msg.dataset.src!=="baseOut")return;
+ if(!/unlockChart/.test(b.getAttribute("onclick")||""))return;
  setTimeout(function(){
-  var fresh=grab(msg.dataset.src);
-  if(fresh&&msg.dataset.src==="baseOut")fresh=cleanBase(fresh);
-  if(fresh)msg.innerHTML=fresh;
+  var fresh=grab("baseOut");
+  if(fresh)msg.innerHTML=cleanBase(fresh);
  },350);
 });
 
@@ -250,6 +254,14 @@ function tuViStep(text,val){
 }
 
 /* ---------- các cách xem khác ---------- */
+function moveDeepBox(th){
+ if(!th)return;
+ var boxes=th.querySelectorAll(".deepBox");
+ var db=boxes.length?boxes[boxes.length-1]:null;
+ if(!db)return;
+ var wrap=document.createElement("div");wrap.className="chatMsg";
+ wrap.appendChild(db);log.appendChild(wrap);scrollChat(wrap);
+}
 function runCore(text){
  setVal("q",text);
  if(typeof mode==="function")mode("none");
@@ -259,6 +271,7 @@ function runCore(text){
  var last=turns.length?turns[turns.length-1]:null;
  if(last)addMsg(last.innerHTML);
  else addMsg("<p>Mình nghe rồi đây. Bạn kể rõ thêm một chút điều đang băn khoăn nhé, mình xem cùng bạn ngay.</p>");
+ moveDeepBox(th);
  addChips([["Mình muốn hỏi tiếp việc này (10 điểm)","follow"],
   "Mình muốn xem lá số của mình","Mình muốn hỏi một điều khác"]);
 }
@@ -269,6 +282,7 @@ function runFollow(text){
  var turns=th?th.querySelectorAll(".bubbleA"):[];
  var last=turns.length?turns[turns.length-1]:null;
  if(last)addMsg(last.innerHTML);
+ moveDeepBox(th);
  addChips([["Mình muốn hỏi tiếp việc này (10 điểm)","follow"],
   "Mình muốn hỏi một điều khác"]);
 }
@@ -307,14 +321,20 @@ function handle(text,val){
 
  if(typeof crisisText==="function"&&crisisText(text)){
   endFlow();
-  addMsg("<p>"+esc(crisisReply())+"</p>");
+  addMsg("<p>"+esc(crisisReply())+"</p><p><a href=\"tel:115\">Bạn gọi cấp cứu 115 ngay nhé</a></p>");
   return;
  }
- if(/^(thôi|hủy|huỷ|dừng lại|mình muốn hỏi một điều khác|hỏi điều khác)/.test(t)){
+ if(/^(thoi|huy|huy|dung lai|minh muon hoi mot dieu khac|hoi dieu khac)/.test(t)){
   endFlow();
   addMsg("<p>Được rồi bạn ạ. Bạn hãy kể ra những điều trong lòng nhé, mình nghe đây.</p>");
   addChips(START_CHIPS);
   return;
+ }
+ if(flow&&/tarot|rut bai|la so|tu vi|than so|hop tuoi|nhat ky|chi tay|nhan tuong/.test(t)){
+  /* khách đổi ý giữa chừng: bỏ luồng cũ, hiểu nhu cầu mới */
+  var kindMap={tarot:/tarot|rut bai/,tuvi:/la so|tu vi/,num:/than so/,hop:/hop tuoi/,journal:/nhat ky/};
+  var same=kindMap[flow.kind]&&kindMap[flow.kind].test(t);
+  if(!same&&flow.kind!=="follow")endFlow();
  }
  if(flow){
   if(flow.kind==="tuvi"){tuViStep(text,val);return}
@@ -360,59 +380,66 @@ function handle(text,val){
  }
 
  /* tài khoản, điểm, nạp điểm, chia sẻ, bài viết: mở đúng mục phía dưới */
- if(/đăng nhập|đăng ký|tài khoản|mật khẩu/.test(t)){
+ if(/dang nhap|dang ky|tai khoan|mat khau/.test(t)){
   addMsg("<p>Bạn vào trang tài khoản riêng này nhé: <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>. "+
    "Bạn tạo tài khoản bằng email thì điểm đã mua không bị mất đâu. Trang chủ này mình chỉ để trò chuyện cùng bạn thôi.</p>");
   return;
  }
- if(/nạp điểm|nạp tiền|thanh toán|mua điểm/.test(t)){
+ if(/nap diem|nap tien|thanh toan|mua diem/.test(t)){
   addMsg("<p>Bạn nạp điểm ở trang này nhé: <a href=\"thanh-toan.html\">Nạp điểm đồng hành</a>. "+
    "Gói đầu 19.000đ được 200 điểm. Mình không tự trừ tiền của bạn đâu.</p>");
   return;
  }
- if(/điểm của mình|ví điểm|bao nhiêu điểm|điểm danh/.test(t)){
+ if(/diem cua minh|vi diem|bao nhieu diem|diem danh/.test(t)){
+  if(/diem danh/.test(t)){addMsg("<p>Mình mở phần điểm danh cho bạn ngay phía dưới nhé. Mỗi ngày bạn điểm danh, mình tặng bạn 10 điểm.</p>");reveal("#gia");return}
   addMsg("<p>Bạn xem ví điểm của mình ở trang tài khoản riêng nhé: <a href=\"tai-khoan.html\">Tài khoản của bạn</a>.</p>");
   return;
  }
- if(/chia sẻ|mời bạn|link mời|facebook|tiktok|youtube/.test(t)){
+ if(/chia se|moi ban|link moi|facebook|tiktok|youtube/.test(t)){
   addMsg("<p>Mình mở phần chia sẻ cho bạn ngay phía dưới nhé. "+
    "Bạn chia sẻ lên Facebook được tặng 10 điểm, đăng video TikTok hay YouTube được tặng 30 điểm, "+
    "mời bạn bè xem thử lần đầu được tặng thêm 10 điểm.</p>");
   reveal("#chia-se");return;
  }
- if(/bài viết|đọc bài/.test(t)){
+ if(/bai viet|doc bai/.test(t)){
   addMsg("<p>Mời bạn đọc vài bài viết cho lòng nhẹ hơn nhé: "+
    "<a href=\"baiviet/\">Bài viết của Đồng Hành Tâm Linh</a>.</p>");
   return;
  }
- if(/nhật ký|ghi lại hôm nay/.test(t)){
+ if(/nhat ky|ghi lai hom nay/.test(t)){
   flow={kind:"journal",step:"text",data:{}};
   addMsg("<p>Bạn ghi một dòng về hôm nay của mình nhé. Ngắn thôi cũng được, mình giữ lại cho bạn.</p>");
   return;
  }
- if(/buổi sáng|chào buổi sáng|hôm nay của mình/.test(t)&&!/thế nào|ra sao|sẽ/.test(t)){
+ if(/buoi sang|chao buoi sang|hom nay cua minh/.test(t)&&!/the nao|ra sao|se/.test(t)){
   addMsg("<p>Mình mở lời chào buổi sáng cho bạn ngay phía dưới nhé.</p>");
   reveal("#buoi-sang");return;
  }
- if(/cài app|cài ứng dụng|thêm vào màn hình/.test(t)){
+ if(/cai app|cai ung dung|them vao man hinh/.test(t)){
   addMsg("<p>Bạn kéo xuống cuối trang, chạm dòng <b>Cài app về điện thoại</b> nhé. "+
    "Mình hướng dẫn bạn từng bước một, dễ lắm.</p>");
   return;
  }
 
  /* lá số và các cách xem */
- if(/lá số|tử vi|bát tự|tứ trụ|bản đồ sao|cung mệnh|vận mệnh|cả đời|trọn đời/.test(t)){
+ if(/la so|tu vi|bat tu|tu tru|ban do sao|cung menh|van menh|ca doi|tron doi/.test(t)){
   /* khách đã có lá số rồi mà hỏi một lĩnh vực cụ thể: đọc ngay từ lá số */
   var ds=(window.DHTL_BASE&&DHTL_BASE.loadDataset)?DHTL_BASE.loadDataset():null;
-  if(ds&&/công việc|tiền|tình cảm|gia đình|sức kho|nhà cửa|đi xa|bạn bè|năm nay|tháng này|hôm nay/.test(t)
-     &&!/xem lá số|lấy lá số|dựng lá số|lá số của mình$/.test(t)){
+  if(ds&&/cong viec|tien|tinh cam|gia dinh|suc kho|nha cua|di xa|ban be|nam nay|thang nay|hom nay/.test(t)
+     &&!/xem la so|lay la so|dung la so|la so cua minh$/.test(t)){
+   if(DHTL_BASE.chartUnlocked&&!DHTL_BASE.chartUnlocked(ds)){
+    addMsg("<p>Chào con thân mến, phần lĩnh vực này nằm trong lá số trọn đời của bạn. "+
+     "Bạn mở một lần bằng 100 điểm rồi xem lại không trừ thêm nhé. "+
+     "Khách mới mình tặng 100 điểm chào mừng, phần đầu bạn vẫn đọc miễn phí.</p>");
+    startTuVi(text);return;
+   }
    addMsg("<p>Chào con thân mến, "+esc(DHTL_BASE.chartReading(ds,text))+"</p>");
    addChips(["Năm nay của mình ra sao?","Mình muốn hỏi một điều khác"]);
    return;
   }
   startTuVi(text);return;
  }
- if(/hợp tuổi|hợp đôi|hai tuổi|vợ chồng.*hợp|người yêu.*hợp/.test(t)){
+ if(/hop tuoi|hop doi|hai tuoi|vo chong.*hop|nguoi yeu.*hop/.test(t)){
   var both=dobsIn(text);
   flow={kind:"hop",step:"dob1",data:{}};
   if(both.length>=2){flow.data.dob1=both[0];flow.data.dob2=both[1];finishHop();return}
@@ -422,7 +449,7 @@ function handle(text,val){
   askDob("Bạn sinh ngày nào vậy?");
   return;
  }
- if(/tarot|rút bài|lá bài/.test(t)){
+ if(/tarot|rut bai|la bai/.test(t)){
   var q=text.replace(/.*?(tarot|rút bài|lá bài)/i,"").replace(/^[\s:,-]+/,"").trim();
   if(q.length>=8){runTarot(text);return}
   flow={kind:"tarot",step:"q",data:{}};
@@ -430,7 +457,7 @@ function handle(text,val){
    "Bạn đang băn khoăn điều gì vậy? Bạn kể ngắn gọn thôi cũng được.</p>");
   return;
  }
- if(/thần số|con số đường đời|số chủ đạo/.test(t)){
+ if(/than so|con so duong doi|so chu dao/.test(t)){
   var nd=parseOneDob(text);
   if(nd){runNumerology(nd);return}
   var saved2=(window.DHTL_BASE&&DHTL_BASE.loadProfile)?DHTL_BASE.loadProfile():null;
@@ -440,14 +467,14 @@ function handle(text,val){
   askDob();
   return;
  }
- if(/số điện thoại|biển số|sim|số nhà/.test(t)){
+ if(/so dien thoai|bien so|sim|so nha/.test(t)){
   var digits2=text.replace(/\D/g,"");
   if(digits2.length>=7){runSim(digits2);return}
   flow={kind:"sim",step:"num",data:{}};
   addMsg("<p>Được rồi bạn ạ. Bạn ghi dãy số của mình cho mình nhé, ví dụ <b>0900 000 000</b>.</p>");
   return;
  }
- if(/chỉ tay|bàn tay|nhân tướng|tướng mặt|khuôn mặt/.test(t)){
+ if(/chi tay|ban tay|nhan tuong|tuong mat|khuon mat/.test(t)){
   addMsg("<p>Được rồi bạn ạ. Bạn chạm nút <b>Gửi ảnh</b> ngay bên dưới ô trò chuyện nhé. "+
    "Bạn chọn ảnh bàn tay hoặc khuôn mặt của mình, xem trước rồi chạm <b>Gửi ảnh</b> một lần nữa. "+
    "Ảnh chỉ ở trên máy của bạn, mình không gửi đi đâu.</p>");
@@ -739,6 +766,11 @@ function sendPending(){
  pending=null;
  var box=$("chatPhotoPending");
  if(box){box.classList.remove("show");box.innerHTML=""}
+ if(note&&typeof crisisText==="function"&&crisisText(note)){
+  addMsg("<p>"+esc(note)+"</p>",true);
+  addMsg("<p>"+esc(crisisReply())+"</p><p><a href=\"tel:115\">Bạn gọi cấp cứu 115 ngay nhé</a></p>");
+  return;
+ }
  var msg=addMsg('<img class="chatPhotoImg" alt="Ảnh bạn đã gửi trong cuộc trò chuyện">'+
   (note?"<p>"+esc(note)+"</p>":"<p>Mình gửi ảnh này nhé.</p>"),true);
  if(msg)msg.querySelector("img").src=url;

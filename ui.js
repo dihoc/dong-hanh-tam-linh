@@ -42,14 +42,14 @@ var LBL={
 };
 var T=LBL[LANG]||LBL.vi;
 var loggedIn=false;
-try{loggedIn=!!JSON.parse(localStorage.getItem("dhtl_account")||"null")}catch(e){}
+try{loggedIn=!!localStorage.getItem("dhtl_session")&&!!JSON.parse(localStorage.getItem("dhtl_account")||"null")}catch(e){}
 /* Trang ngoại ngữ: giữ tiếng đã chọn khi về trang chủ hỏi việc/lá số/tài khoản */
 /* 5 tiếng live giữ tiếng; trang chờ dẫn bản English như nút đăng nhập */
 var q=LANG==="vi"?"":("?lang="+((["en","th","ko","ja","es"].indexOf(LANG)>-1)?LANG:"en"));
 var ITEMS=[
  {key:"home",label:T.home,href:base+"./",icon:ICONS.home},
- {key:"ask",label:T.ask,href:base+q+"#hoi",icon:ICONS.ask,hash:"#hoi"},
- {key:"chart",label:T.chart,href:base+q+"#nen-tang",icon:ICONS.chart,hash:"#nen-tang"},
+ {key:"ask",label:T.ask,href:base+"./"+q+"#hoi",icon:ICONS.ask,hash:"#hoi"},
+ {key:"chart",label:T.chart,href:base+"./"+q+"#nen-tang",icon:ICONS.chart,hash:"#nen-tang"},
  {key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
  {key:"user",label:loggedIn?T.account:T.login,href:base+"tai-khoan.html"+q,icon:ICONS.user}
 ];
@@ -68,6 +68,8 @@ function buildBottomNav(){
  document.body.appendChild(nav);
  markActive();
 }
+window.dhtlRefreshAuthNav=function(){try{loggedIn=!!localStorage.getItem("dhtl_session")&&!!JSON.parse(localStorage.getItem("dhtl_account")||"null")}catch(e){loggedIn=false}var a=document.querySelector('.dh-bottomnav a[data-key="user"] span');if(a)a.textContent=loggedIn?T.account:T.login};
+window.addEventListener("storage",function(e){if(e.key==="dhtl_session"||e.key==="dhtl_account")window.dhtlRefreshAuthNav()});
 function markActive(){
  var nav=document.querySelector(".dh-bottomnav");if(!nav)return;
  var path=location.pathname,hash=location.hash,key="home";

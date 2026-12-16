@@ -329,7 +329,11 @@ function loadProfile(){
  return null}
 function loadDataset(){
  try{var d=JSON.parse(localStorage.getItem("dhtl_base_dataset")||"null");
-  if(d&&(d.version===2||d.version===3)&&d.tree&&d.fullChart&&d.fullChart.version===2)return d}catch(e){}
+  var today=new Date();var dayKey=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate()+"-"+today.getHours();
+  if(d&&(d.version===2||d.version===3)&&d.tree&&d.fullChart&&d.fullChart.version===2){
+   if(d.dhtlDatasetDay===dayKey)return d;
+   var p0=d.profile||loadProfile();if(p0){var fresh=compute(p0);if(fresh){fresh.dhtlDatasetDay=dayKey;saveDataset(fresh);return fresh}}
+   return d}}catch(e){}
  var p=loadProfile();if(!p)return null;
  var ds=compute(p);if(ds)saveDataset(ds);return ds}
 function saveDataset(ds){
@@ -484,7 +488,7 @@ window.editBaseProfile=function(){
  if(form)form.scrollIntoView({behavior:"smooth",block:"center"});
 };
 window.deleteBaseProfile=function(){
- try{localStorage.removeItem("dhtl_base_profile");
+ try{localStorage.removeItem("dhtl_base_profile");localStorage.removeItem("dhtl_daily_profile");localStorage.removeItem("dhtl_chart_unlocked");
   localStorage.removeItem("dhtl_base_dataset")}catch(e){}
  var form=document.getElementById("baseForm");if(form)form.hidden=false;
  render()};
@@ -501,7 +505,7 @@ window.chartTopic=function(id){
  out.innerHTML="<p>"+(pack()?tpl("greetShort","Chào con thân mến, "):"Chào con thân mến, ")+esc(chartReading(ds,q))+"</p>"+extra+
   "<p class=\"note\">"+tpl("topicNote","Bạn đọc lời gợi ý từ lá số của mình để cân nhắc thêm thôi nhé. Mình không nói chắc điều gì đâu. Bạn muốn hỏi tiếp điều gì không?")+"</p>"};
 window.DHTL_BASE={compute:compute,loadDataset:loadDataset,loadProfile:loadProfile,
- contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,chartReading:chartReading,coupleReading:coupleReading,morningChartLine:morningChartLine,palaceOf:palaceOf,topicOf:topicOf,MAIN_STARS:MAIN_STARS,
+ contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,chartReading:chartReading,chartUnlocked:chartUnlocked,coupleReading:coupleReading,morningChartLine:morningChartLine,palaceOf:palaceOf,topicOf:topicOf,MAIN_STARS:MAIN_STARS,
  _test:{napAmEl:napAmEl,relation:relation}};
 if(document.readyState==="loading")
  document.addEventListener("DOMContentLoaded",function(){render();

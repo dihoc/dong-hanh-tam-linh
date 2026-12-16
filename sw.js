@@ -1,8 +1,8 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy bạn. Việc nạp điểm và tài khoản
    vẫn cần mạng, mình không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-v10';
-var CORE = ['/', '/offline.html', '/logo.svg', '/manifest.webmanifest', '/pwa.js', '/ui.css', '/ui.js', '/gon.css', '/gon.js', '/chat.css', '/chat.js', 'https://api.lll.vn/icon-192.png'];
+var CACHE = 'dong-hanh-v11';
+var CORE = ['/', '/offline.html', '/logo.svg', '/manifest.webmanifest', '/pwa.js?v=20261216e', '/ui.css?v=20261216e', '/ui.js?v=20261216e', '/gon.css?v=20261216e', '/gon.js?v=20261216e', '/chat.css?v=20261216e', '/chat.js?v=20261216e', '/base.js?v=20261216e', '/agent.js?v=20261216e', '/account.js?v=20261216e', 'https://api.lll.vn/icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -34,8 +34,7 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
         return res;
       }).catch(function () {
         return caches.match(req, { ignoreSearch: true }).then(function (hit) {
