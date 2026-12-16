@@ -10,6 +10,24 @@
   "theme_color": "#101a3a",
   "icons": [
     {
+      "src": "https://api.lll.vn/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://api.lll.vn/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://api.lll.vn/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
@@ -33,9 +51,9 @@
       "url": "/tarot-online.html?nguon=manifest",
       "icons": [
         {
-          "src": "/logo.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
+          "src": "https://api.lll.vn/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -45,9 +63,9 @@
       "url": "/tu-vi-online.html?nguon=manifest",
       "icons": [
         {
-          "src": "/logo.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
+          "src": "https://api.lll.vn/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -57,9 +75,9 @@
       "url": "/than-so-hoc-online.html?nguon=manifest",
       "icons": [
         {
-          "src": "/logo.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
+          "src": "https://api.lll.vn/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -69,9 +87,9 @@
       "url": "/giai-giac-mo.html?nguon=manifest",
       "icons": [
         {
-          "src": "/logo.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
+          "src": "https://api.lll.vn/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -81,9 +99,9 @@
       "url": "/xem-ngay-tot.html?nguon=manifest",
       "icons": [
         {
-          "src": "/logo.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
+          "src": "https://api.lll.vn/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -93,9 +111,9 @@
       "url": "/xem-so-dien-thoai-hop-menh.html?nguon=manifest",
       "icons": [
         {
-          "src": "/logo.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
+          "src": "https://api.lll.vn/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     }
