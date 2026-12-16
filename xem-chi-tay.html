@@ -56,12 +56,15 @@ footer.site p{max-width:860px;margin:8px auto}
 <p><b>Bước 1.</b> Bạn mở lòng bàn tay, để dưới ánh sáng rõ. Bạn nhìn đường cong ôm quanh ngón cái: đường này rõ và dài thường cho thấy bạn có sức bền, việc gì cũng cố làm cho xong.</p>
 <p><b>Bước 2.</b> Bạn nhìn đường ngang ở giữa lòng bàn tay: đường này thẳng thường cho thấy bạn nghĩ kỹ trước khi làm, đường này cong thường cho thấy bạn giàu cảm xúc.</p>
 <p><b>Bước 3.</b> Bạn nhìn đường ngang phía trên cùng: đường này sâu thường cho thấy bạn coi trọng tình cảm và gia đình.</p>
+<p><b>Bước 4.</b> Bạn nhìn đường dọc ở giữa lòng bàn tay, hướng lên ngón giữa. Đường này rõ thường cho thấy hướng đi của bạn khá rõ. Đường này mờ hoặc gần như không có cũng là chuyện thường gặp, không phải điều xấu đâu bạn ạ.</p>
+<p>Nếu lòng bàn tay bạn chỉ có một đường ngang duy nhất, bạn đừng lo nhé. Đây là biến thể bình thường, gặp ở khoảng một trong ba mươi người.</p>
 <p class="note">Đây là gợi ý để bạn tự ngẫm thôi nhé, không phải lời phán chắc về đời bạn.</p></div>
 <div class="card"><h2>Bạn xem ảnh tay của mình ngay trên máy này</h2>
 <p>Bạn chọn một ảnh bàn tay để nhìn cho rõ nhé. Ảnh chỉ hiện trên máy của bạn, mình không tải ảnh đi đâu, bạn xoá lúc nào cũng được.</p>
 <label for="palmFile">Bạn chọn ảnh bàn tay của mình nhé</label>
 <input id="palmFile" type="file" accept="image/*">
 <img id="palmPreview" alt="Ảnh bàn tay bạn vừa chọn, chỉ hiện trên máy của bạn" hidden>
+<p id="palmMeasure" aria-live="polite"></p>
 <p><button class="btn" id="palmClear" type="button" hidden>Mình xoá ảnh này nhé</button></p>
 </div>
 <div class="card"><h2>Bạn muốn mình xem cùng bạn không?</h2>
@@ -74,9 +77,18 @@ footer.site p{max-width:860px;margin:8px auto}
   if(url)URL.revokeObjectURL(url);
   if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;return}
   url=URL.createObjectURL(f.files[0]);img.src=url;img.hidden=false;clr.hidden=false;
+  var note=document.getElementById("palmMeasure");
+  img.onload=function(){
+   if(window.DHTL_TUONG&&window.DHTL_TUONG.analyze){
+    window.DHTL_TUONG.analyze(img,"palm").then(function(res){
+     note.textContent=window.DHTL_TUONG.describe(res).join(" ");
+    }).catch(function(){note.textContent=""});
+   }
+  };
  });
  clr.addEventListener("click",function(){
   if(url)URL.revokeObjectURL(url);url=null;f.value="";img.removeAttribute("src");img.hidden=true;clr.hidden=true;
+  document.getElementById("palmMeasure").textContent="";
  });
 })();
 </script>
@@ -91,6 +103,7 @@ footer.site p{max-width:860px;margin:8px auto}
 </footer>
 <script>try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của bạn · "+a.email+(a.points?" · "+a.points+" điểm":"")):"Tài khoản của bạn";}}catch(e){}</script>
 <script src="pwa.js" defer></script>
+<script src="tuong-tay.js?v=20261216a" defer></script>
 <script src="ui.js?v=20261216b" data-base="" defer></script>
 
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216k";document.body.appendChild(sc)}})();</script>

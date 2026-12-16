@@ -722,6 +722,11 @@ function finishReading(){
  var title=kind==="palm"?"Mình gợi ý từ ảnh bàn tay của bạn nhé":"Mình gợi ý từ ảnh khuôn mặt của bạn nhé";
  var html="<p><b>"+title+"</b></p>";
  if(r.focus[a.focus])html+="<p>"+esc(r.focus[a.focus])+"</p>";
+ if(window.DHTL_TUONG&&window.DHTL_TUONG.extra){
+  window.DHTL_TUONG.extra(kind).forEach(function(line){
+   html+="<p>"+esc(line)+"</p>";
+  });
+ }
  if(note)html+="<p>Về điều bạn nhắn kèm, bạn cứ giữ lời gợi ý này như một góc nhìn thêm để tự cân nhắc nhé. Quyết định cuối vẫn là của bạn.</p>";
  html+="<p class=\"note\">Đây là lời gợi ý tham khảo theo cách xem truyền thống và điều bạn tự nhìn thấy trong ảnh. "+
   "Ảnh chỉ ở trên máy của bạn, mình không gửi đi đâu. Mình không nói chắc về sức khoẻ, tuổi thọ, hôn nhân hay tiền bạc, "+
@@ -749,12 +754,25 @@ function askStep(){
   askStep();
  });
 }
-function startFlow(kind,note){
+function startFlow(kind,note,imgEl){
  flow={kind:kind,step:0,answers:{},note:note||""};
  addMsg(kind==="palm"
   ?"<p>Được rồi bạn ạ. Bạn nhìn ảnh bàn tay của mình, mình hỏi từng đường chính một, bạn chạm chọn điều giống nhất là mình luận ngay đường đó cho bạn nhé.</p>"
   :"<p>Được rồi bạn ạ. Bạn nhìn ảnh khuôn mặt của mình, mình hỏi từng nét chính một, bạn chạm chọn điều giống nhất là mình gợi ý ngay cho bạn nhé.</p>");
- askStep();
+ /* Đo/nhận diện đặc điểm ảnh ngay trên máy khách (tuong-tay.js, thầy lệnh
+    16/12/2026 14:01). Chỉ nói điều máy thật sự đo được, không giả mắt AI. */
+ if(imgEl&&window.DHTL_TUONG&&window.DHTL_TUONG.analyze){
+  var curFlow=flow;
+  window.DHTL_TUONG.analyze(imgEl,kind).then(function(res){
+   if(flow!==curFlow)return;
+   window.DHTL_TUONG.describe(res).forEach(function(line){
+    addMsg("<p>"+esc(line)+"</p>");
+   });
+   askStep();
+  }).catch(function(){if(flow===curFlow)askStep()});
+ }else{
+  askStep();
+ }
 }
 
 function clearPending(revoke){
@@ -763,9 +781,9 @@ function clearPending(revoke){
  var box=$("chatPhotoPending");
  if(box){box.classList.remove("show");box.innerHTML=""}
 }
-function showPending(file,url,quality){
+function showPending(file,url,quality,img){
  clearPending(true);
- pending={file:file,url:url,quality:quality};
+ pending={file:file,url:url,quality:quality,img:img||null};
  var form=$("chatForm");
  var box=$("chatPhotoPending");
  if(!box){
@@ -793,7 +811,7 @@ function sendPending(){
  var input=$("chatInput");
  var note=input?input.value.trim():"";
  if(input){input.value="";input.style.height="auto"}
- var url=pending.url,quality=pending.quality;
+ var url=pending.url,quality=pending.quality,imgEl=pending.img;
  pending=null;
  var box=$("chatPhotoPending");
  if(box){box.classList.remove("show");box.innerHTML=""}
@@ -814,10 +832,10 @@ function sendPending(){
  chosenKind=null;
  var qn=qualityNote(quality);
  if(qn)addMsg("<p>"+esc(qn)+"</p>");
- if(kind){startFlow(kind,note);return}
+ if(kind){startFlow(kind,note,imgEl);return}
  addMsg("<p>Bạn muốn mình xem ảnh này theo cách nào vậy?</p>");
  addChips([["Xem chỉ tay","palm"],["Xem nhân tướng khuôn mặt","face"]],function(k){
-  startFlow(k,note);
+  startFlow(k,note,imgEl);
  });
 }
 function onFile(file){
@@ -832,7 +850,7 @@ function onFile(file){
  }
  var url=URL.createObjectURL(file);
  var img=new Image();
- img.onload=function(){showPending(file,url,measureQuality(img))};
+ img.onload=function(){showPending(file,url,measureQuality(img),img)};
  img.onerror=function(){
   URL.revokeObjectURL(url);
   addMsg("<p>Mình chưa mở được ảnh này. Bạn chọn giúp mình một ảnh khác nhé.</p>");
