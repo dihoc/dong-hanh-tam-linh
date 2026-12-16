@@ -34,14 +34,15 @@ box.innerHTML=
  '<button type="button" data-topic="Chuyện tiền bạc của mình sắp tới ra sao?">Tiền bạc</button>'+
  '<button type="button" data-topic="Số điện thoại của mình có hợp với mình không?">Số điện thoại</button></div>'+
  '<button id="chatSend" type="submit">Nhận gợi ý</button></form>'+
- '<p class="note chatFree">Phần chính miễn phí · Điều bạn kể lưu trên máy của bạn · '+
- 'Lòng rất nặng, bạn gọi <a href="tel:115">cấp cứu 115</a> ngay nhé.</p>'+
+ '<p class="note chatFree">Bạn đọc gợi ý đầu tiên miễn phí, không cần đăng ký. '+
+ 'Điều bạn kể chỉ lưu trên máy của bạn. Nếu bạn đang rất buồn, lo sợ hoặc thấy mình không an toàn, hãy gọi '+
+ '<a href="tel:115">cấp cứu 115</a> ngay.</p>'+
  '<div class="otherWays"><h2>Cách xem khác</h2><div class="otherGrid">'+
  '<button type="button" data-ask="Mình muốn rút 3 lá Tarot">Tarot</button>'+
  '<button type="button" data-ask="Mình muốn xem thần số học">Thần số học</button>'+
  '<button type="button" data-ask="Số điện thoại của mình có hợp với mình không?">Số điện thoại</button>'+
  '<a href="xem-que.html">Xem thêm</a></div></div>'+
- '<p class="threeSteps">3 bước: Kể · Đọc gợi ý · Hỏi tiếp</p>'+
+ '<p class="threeSteps">Bạn kể điều băn khoăn. Bạn đọc gợi ý. Nếu muốn, bạn hỏi tiếp.</p>'+
  '<p class="homeLinks"><a href="baiviet/">Bài viết nổi bật</a> · <a href="#hoi-dap">Hỏi đáp</a> · '+
  '<a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a></p>';
 main.insertBefore(box,main.firstChild);
