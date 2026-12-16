@@ -1,0 +1,135 @@
+/* Đồng Hành — lớp giao diện chung (thầy phê 16/12/2026 11:07: chưa mượt, đơn giản, không chuẩn)
+   Một hệ thiết kế cho mọi trang: khoảng cách, bo góc, bóng, chuyển động, thanh dưới điện thoại. */
+:root{
+ --dh-navy:#101a3a;--dh-navy2:#1d2c5e;--dh-gold:#b8912f;--dh-gold2:#f3d98b;
+ --dh-cream:#faf6ec;--dh-ink:#1c2340;--dh-mut:#454c63;--dh-line:#e7ddc4;
+ --dh-r:20px;--dh-r-sm:14px;
+ --dh-shadow:0 1px 2px rgba(16,26,58,.05),0 8px 28px rgba(16,26,58,.07);
+ --dh-shadow-lg:0 2px 4px rgba(16,26,58,.06),0 16px 40px rgba(16,26,58,.13);
+ --dh-ease:cubic-bezier(.22,.61,.21,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+body{
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ background:
+  radial-gradient(1100px 520px at 85% -120px,rgba(243,217,139,.35),transparent 60%),
+  radial-gradient(900px 480px at -10% 12%,rgba(29,44,94,.10),transparent 55%),
+  var(--dh-cream);
+ color:var(--dh-ink);line-height:1.7;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+ overflow-x:hidden;
+}
+::selection{background:rgba(243,217,139,.65)}
+img,video,svg{max-width:100%}
+img{height:auto}
+
+/* Đầu trang: nền đặc, bóng rõ khi cuộn, chuyển động nhẹ */
+header.site{
+ background:linear-gradient(135deg,#0d1530,var(--dh-navy) 55%,var(--dh-navy2));
+ border-bottom:1px solid rgba(243,217,139,.28);
+ box-shadow:0 6px 24px rgba(13,21,48,.28);
+ transition:box-shadow .3s var(--dh-ease);
+}
+header.site.dh-scrolled{box-shadow:0 10px 34px rgba(13,21,48,.42)}
+header.site .brand{letter-spacing:.2px}
+header.site .brand img{border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#menuBtn,#fontBtn,#langSel,.authBtn{transition:background .2s var(--dh-ease),transform .15s var(--dh-ease),box-shadow .2s var(--dh-ease)}
+#menuBtn:active,#fontBtn:active,.authBtn:active{transform:scale(.97)}
+.authBtn{box-shadow:0 4px 16px rgba(201,162,39,.45)}
+header.site nav.menu.open{animation:dhMenuIn .28s var(--dh-ease)}
+@keyframes dhMenuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+header.site nav.menu a{transition:background .18s var(--dh-ease),color .18s var(--dh-ease)}
+header.site nav.menu a:active{background:rgba(243,217,139,.22)}
+
+/* Nội dung: thẻ chuẩn, khoảng thở đều */
+main{max-width:1040px}
+section{
+ background:linear-gradient(180deg,#ffffff,#fffdf7);
+ border:1px solid var(--dh-line);border-radius:var(--dh-r);
+ box-shadow:var(--dh-shadow);
+}
+h1,h2,h3{letter-spacing:.1px}
+h2{line-height:1.3}
+p{margin:.65em 0}
+.card,.libcard,.jitem,.shareCard,.modeCard,details,nav.toc{
+ border-radius:var(--dh-r-sm);
+ transition:transform .25s var(--dh-ease),box-shadow .25s var(--dh-ease),border-color .25s var(--dh-ease);
+}
+@media(hover:hover){
+ .card:hover,.libcard:hover,.modeCard:hover{transform:translateY(-3px);box-shadow:var(--dh-shadow-lg);border-color:#dcc98f}
+}
+details summary{transition:color .18s var(--dh-ease)}
+details[open]{box-shadow:var(--dh-shadow)}
+
+/* Nút và ô nhập: chạm chuẩn điện thoại, phản hồi ngay khi bấm */
+button,.btn,a.btn,input,textarea,select{font:inherit}
+button,.btn{transition:background .2s var(--dh-ease),transform .13s var(--dh-ease),box-shadow .2s var(--dh-ease),opacity .2s}
+button:active,.btn:active{transform:scale(.98)}
+button:disabled,.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none}
+.btn,button.main{box-shadow:0 6px 20px rgba(16,26,58,.18)}
+input,textarea,select{
+ border-radius:12px;min-height:50px;
+ transition:border-color .18s var(--dh-ease),box-shadow .18s var(--dh-ease);
+}
+input:focus,textarea:focus,select:focus{
+ outline:none;border-color:var(--dh-gold);
+ box-shadow:0 0 0 4px rgba(184,145,47,.20);
+}
+a{transition:color .18s var(--dh-ease)}
+:focus-visible{outline:3px solid var(--dh-gold);outline-offset:2px;border-radius:6px}
+
+/* Hiện dần khi cuộn tới (chỉ khi có JS gắn lớp, không JS vẫn thấy đủ) */
+.dh-reveal{opacity:0;transform:translateY(16px)}
+.dh-reveal.dh-in{opacity:1;transform:none;transition:opacity .55s var(--dh-ease),transform .55s var(--dh-ease)}
+
+/* Thanh điều hướng dưới — chuẩn app điện thoại */
+.dh-bottomnav{display:none}
+@media(max-width:820px){
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .dh-bottomnav{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:#0d1530;border-top:1px solid rgba(243,217,139,.35);
+  box-shadow:0 -8px 28px rgba(13,21,48,.35);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+ }
+ .dh-bottomnav a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:56px;padding:5px 2px;border-radius:14px;
+  color:#cfd6ee;text-decoration:none;font-size:12.5px;font-weight:650;line-height:1.2;text-align:center;
+  transition:background .18s var(--dh-ease),color .18s var(--dh-ease),transform .13s var(--dh-ease);
+  -webkit-tap-highlight-color:transparent;
+ }
+ .dh-bottomnav a svg{width:23px;height:23px;flex:0 0 auto}
+ .dh-bottomnav a:active{transform:scale(.95)}
+ .dh-bottomnav a.dh-on{background:rgba(243,217,139,.16);color:var(--dh-gold2)}
+ .dh-bottomnav a.dh-on svg{color:var(--dh-gold2)}
+ main{padding-left:14px;padding-right:14px}
+ section{border-radius:18px}
+ html{scroll-padding-top:168px}
+}
+
+/* Nút lên đầu trang */
+.dh-top{
+ position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:59;
+ width:50px;height:50px;border-radius:50%;border:1px solid var(--dh-line);
+ background:#fff;color:var(--dh-navy);box-shadow:var(--dh-shadow-lg);
+ display:flex;align-items:center;justify-content:center;cursor:pointer;
+ opacity:0;pointer-events:none;transform:translateY(10px);
+ transition:opacity .25s var(--dh-ease),transform .25s var(--dh-ease);
+}
+.dh-top.dh-show{opacity:1;pointer-events:auto;transform:none}
+.dh-top svg{width:22px;height:22px}
+@media(min-width:821px){.dh-top{bottom:22px}}
+
+/* Chân trang gọn, rõ */
+footer.site{background:linear-gradient(180deg,var(--dh-navy),#0d1530)}
+footer.site nav.foot a{border-radius:10px;transition:background .18s var(--dh-ease),color .18s var(--dh-ease)}
+footer.site nav.foot a:active{background:rgba(243,217,139,.16)}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .dh-reveal{opacity:1;transform:none}
+}
+@media print{.dh-bottomnav,.dh-top{display:none!important}body{padding-bottom:0;background:#fff}}
