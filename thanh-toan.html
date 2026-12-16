@@ -80,11 +80,15 @@ document.getElementById('make').onclick=function(){
   orders.push({code:code,amount:+p[0],points:+p[1],email:email,at:new Date().toISOString(),status:'cho-thanh-toan'});
   try{localStorage.setItem('dhtl_orders',JSON.stringify(orders))}catch(e){}
   document.getElementById('code').textContent=code;
-  document.getElementById('amount').textContent='Số tiền: '+Number(p[0]).toLocaleString('vi-VN')+'đ cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
+  /* So tien theo tieng khach chon (mac dinh tieng Viet) */
+function dhtlLang(){try{var q=new URLSearchParams(location.search).get('lang');if(q)return q;return localStorage.getItem('dhtl_lang')||'vi'}catch(e){return 'vi'}}
+function amountText(a,p){var A=Number(a).toLocaleString('vi-VN'),P=Number(p).toLocaleString('vi-VN');var t={en:'Amount: '+A+'đ for '+P+' points.',th:'จำนวนเงิน: '+A+'đ สำหรับ '+P+' คะแนน',ko:'금액: '+A+'đ, '+P+'점',ja:'金額：'+A+'đ、'+P+'ポイント',es:'Importe: '+A+'đ por '+P+' puntos.'};return t[dhtlLang()]||('Số tiền: '+A+'đ cho '+P+' điểm.')}
+function paypalText(usd,p){var P=Number(p).toLocaleString('vi-VN');var t={en:'This pack paid internationally is '+usd+' USD for '+P+' points.',th:'แพ็กนี้จ่ายจากต่างประเทศ '+usd+' USD สำหรับ '+P+' คะแนน',ko:'이 팩의 해외 결제는 '+usd+' USD, '+P+'점이에요.',ja:'このパックの海外払いは '+usd+' USD、'+P+'ポイントです。',es:'Este paquete pagado desde el extranjero cuesta '+usd+' USD por '+P+' puntos.'};return t[dhtlLang()]||('Gói này trả quốc tế là '+usd+' USD cho '+P+' điểm.')}
+document.getElementById('amount').textContent=amountText(p[0],p[1]);
   var usd=d.usd;
   document.getElementById('memo').textContent=code;
   document.getElementById('qr').src='https://img.vietqr.io/image/970416-86600033-compact2.png?amount='+p[0]+'&addInfo='+encodeURIComponent(code)+'&accountName=DUONG%20VAN%20SINH';
-  document.getElementById('paypalinfo').textContent='Gói này trả quốc tế là '+usd+' USD cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
+  document.getElementById('paypalinfo').textContent=paypalText(usd,p[1]);
   var _pp=document.getElementById('paypallink');_pp.removeAttribute('aria-disabled');_pp.style.opacity='';_pp.href='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('moitruongxanhachau@gmail.com')+'&amount='+usd+'&currency_code=USD&item_name='+encodeURIComponent('Dong Hanh Tam Linh '+p[1]+' diem '+code)+'&custom='+encodeURIComponent(code)+'&notify_url='+encodeURIComponent(API+'/ipn')+'&return='+encodeURIComponent('https://lll.vn/thanh-toan.html?paid='+code)+'&cancel_return='+encodeURIComponent('https://lll.vn/thanh-toan.html');
   document.getElementById('order').hidden=false;msg.textContent='';if(window.DHTL_ACCOUNT){window.DHTL_ACCOUNT.track('order_created',{pack:p[0]});window.DHTL_ACCOUNT.track('payment_started',{pack:p[0]})}
   document.getElementById('order').scrollIntoView({behavior:'smooth'});
@@ -102,9 +106,9 @@ window.addEventListener('load',function(){if(window.DHTL_ACCOUNT)window.DHTL_ACC
  var last=paid||(orders.length?orders[orders.length-1].code:null);
  if(last){document.getElementById('order').hidden=false;document.getElementById('code').textContent=last;document.getElementById('memo').textContent=last;
   var ord=null;for(var i=0;i<orders.length;i++){if(orders[i].code===last)ord=orders[i]}
-  if(ord&&ord.amount){document.getElementById('amount').textContent='Số tiền: '+Number(ord.amount).toLocaleString('vi-VN')+'đ cho '+Number(ord.points).toLocaleString('vi-VN')+' điểm.';
+  if(ord&&ord.amount){document.getElementById('amount').textContent=amountText(ord.amount,ord.points);
    document.getElementById('qr').src='https://img.vietqr.io/image/970416-86600033-compact2.png?amount='+ord.amount+'&addInfo='+encodeURIComponent(last)+'&accountName=DUONG%20VAN%20SINH'}
   var pp=document.getElementById('paypallink');pp.removeAttribute('href');pp.setAttribute('aria-disabled','true');pp.style.opacity='.55';pp.textContent='Bạn tạo mã đơn mới giúp mình để trả bằng PayPal nhé';
   document.getElementById('paypalinfo').textContent='Mã đơn cũ này mình chưa tạo lại được liên kết PayPal bạn ạ. Bạn muốn trả bằng PayPal, bạn tạo mã đơn mới ở mục 1 giúp mình nhé. Bạn chuyển khoản VietQR bằng mã QR phía trên vẫn được nhé.';
   startPolling(last)}})();
-</script><script src="account.js?v=20261216c" defer></script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của bạn · "+a.email):"Tài khoản của bạn";}}catch(e){}</script><script src="ui.js?v=20261216b" data-base="" defer></script></body></html>
+</script><script src="account.js?v=20261216c" defer></script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của bạn · "+a.email):"Tài khoản của bạn";}}catch(e){}</script><script src="ui.js?v=20261216b" data-base="" defer></script><script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216e";document.body.appendChild(sc)}})();</script></body></html>
