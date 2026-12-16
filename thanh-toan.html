@@ -22,30 +22,73 @@
 <p id="paypalinfo"></p>
 <p><a class="btn" id="paypallink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Trả bằng PayPal</a></p>
 <p>Người nhận PayPal: <b>moitruongxanhachau@gmail.com</b>. Giá USD đã gồm phần bù phí PayPal; PayPal có thể tính thêm phí quy đổi tiền tệ theo tài khoản của bạn.</p>
-<p>Sau khi thanh toán, điểm được cộng vào ví trên trình duyệt này sau khi đối soát. Giữ mã đơn và email để hỗ trợ hoàn tiền khi cần.</p></div>
+<p id="paystatus" aria-live="polite"><b>Bạn hãy giữ trang này mở nhé.</b> Bạn trả bằng PayPal xong, mình sẽ tự cộng điểm vào ví trên trình duyệt này cho bạn. Bạn chuyển khoản VietQR xong, mình cần kiểm tiền vào tài khoản rồi mới cộng điểm cho bạn được, thường trong ít phút khi mình đang trực. Điểm chỉ cộng vào đúng trình duyệt bạn đang dùng để tạo mã đơn thôi bạn nhé.</p>
+<p><button type="button" id="checknow">Bạn đã trả xong chưa? Chạm để mình kiểm tra giúp bạn</button></p></div>
 <p><a href="./#gia">← Xem ví điểm và các gói</a></p>
 </main><footer>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định. · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a><br>Nếu bạn đang gặp khủng hoảng hoặc nghĩ đến việc làm hại bản thân, hãy gọi 115 (cấp cứu tại Việt Nam) hoặc đến cơ sở y tế gần nhất ngay nhé.</footer>
 <script>
+var API='https://api.lll.vn';
+function browserToken(){var t=null;try{t=localStorage.getItem('dhtl_browser_token')}catch(e){}
+ if(!t){var a=new Uint8Array(24);crypto.getRandomValues(a);t=[].map.call(a,function(b){return b.toString(16).padStart(2,'0')}).join('');try{localStorage.setItem('dhtl_browser_token',t)}catch(e){}}
+ return t}
+function creditPoints(code,points){
+ var claimed=[];try{claimed=JSON.parse(localStorage.getItem('dhtl_claimed_orders')||'[]')}catch(e){}
+ if(claimed.indexOf(code)>=0)return false;
+ var w=null;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
+ if(!w||typeof w.balance!=='number')w={balance:300,welcome:1,ledger:[{d:new Date().toISOString(),n:300,why:'Mình tặng bạn 300 điểm chào mừng'}]};
+ w.balance+=points;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:points,why:'Bạn nạp điểm, mã đơn '+code});w.ledger=w.ledger.slice(0,100);
+ try{localStorage.setItem('dhtl_points',JSON.stringify(w));claimed.push(code);localStorage.setItem('dhtl_claimed_orders',JSON.stringify(claimed))}catch(e){}
+ return true}
+var pollTimer=null,currentCode=null;
+function setStatus(t){var el=document.getElementById('paystatus');if(el)el.innerHTML=t}
+function checkOrder(code){
+ return fetch(API+'/status?code='+encodeURIComponent(code)+'&token='+encodeURIComponent(browserToken()))
+ .then(function(r){return r.json()}).then(function(d){
+  if(d&&d.ok&&d.status==='paid'&&d.claimPoints){
+    var added=creditPoints(code,d.claimPoints);
+    fetch(API+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,token:browserToken()})}).catch(function(){});
+    setStatus('<b>Mình đã cộng '+d.claimPoints+' điểm vào ví của bạn rồi nhé.</b> Bạn hãy quay lại trang chủ để dùng điểm. Cảm ơn bạn nhiều.');
+    if(pollTimer)clearInterval(pollTimer);
+    return true;
+  }
+  if(d&&d.ok&&d.claimed){setStatus('<b>Điểm của mã đơn này đã được cộng vào ví của bạn rồi nhé.</b>');if(pollTimer)clearInterval(pollTimer);return true}
+  return false;
+ }).catch(function(){return false})}
+function startPolling(code){currentCode=code;if(pollTimer)clearInterval(pollTimer);
+ checkOrder(code);var n=0;pollTimer=setInterval(function(){n++;if(n>180){clearInterval(pollTimer);return}checkOrder(code)},10000)}
+document.getElementById('checknow').onclick=function(){if(currentCode)checkOrder(currentCode).then(function(done){if(!done)setStatus('Mình chưa thấy tiền vào cho mã đơn này bạn ạ. Bạn hãy kiểm tra lại số tiền và mã đơn trong nội dung chuyển khoản nhé. Nếu bạn trả bằng PayPal, bạn chờ thêm một hai phút rồi chạm kiểm tra lại giúp mình.')})};
+var qs=new URLSearchParams(location.search);
+if(qs.get('pack')){var sel=document.getElementById('pack');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.split('|')[0]===qs.get('pack'))sel.selectedIndex=i}}
 document.getElementById('make').onclick=function(){
  var email=document.getElementById('email').value.trim(),agree=document.getElementById('agree').checked,msg=document.getElementById('msg');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Bạn nhập email đúng giúp mình nhé.';return}
- if(!agree){msg.textContent='Bạn tick xác nhận đủ 18 tuổi và đã đọc điều khoản giúp mình nhé.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Bạn hãy nhập email đúng giúp mình nhé.';return}
+ if(!agree){msg.textContent='Bạn hãy chạm xác nhận đủ 18 tuổi và đã đọc điều khoản giúp mình nhé.';return}
  var p=document.getElementById('pack').value.split('|');
- var code='DH'+Date.now().toString(36).toUpperCase().slice(-6)+Math.floor(Math.random()*90+10);
- var orders=[];try{orders=JSON.parse(localStorage.getItem('dhtl_orders')||'[]')}catch(e){}
- orders.push({code:code,amount:+p[0],points:+p[1],email:email,at:new Date().toISOString(),status:'cho-thanh-toan'});
- try{localStorage.setItem('dhtl_orders',JSON.stringify(orders))}catch(e){}
- document.getElementById('code').textContent=code;
- document.getElementById('amount').textContent='Số tiền: '+Number(p[0]).toLocaleString('vi-VN')+'đ cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
- var usd={'29000':'1.59','49000':'2.49','99000':'4.59'}[p[0]];
- document.getElementById('memo').textContent=code;
- document.getElementById('qr').src='https://img.vietqr.io/image/970416-86600033-compact2.png?amount='+p[0]+'&addInfo='+encodeURIComponent(code)+'&accountName=DUONG%20VAN%20SINH';
- document.getElementById('paypalinfo').textContent='Gói này trả quốc tế là '+usd+' USD cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
- document.getElementById('paypallink').href='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('moitruongxanhachau@gmail.com')+'&amount='+usd+'&currency_code=USD&item_name='+encodeURIComponent('Dong Hanh Tam Linh '+p[1]+' diem '+code)+'&custom='+encodeURIComponent(code);
- document.getElementById('order').hidden=false;msg.textContent='';
- document.getElementById('order').scrollIntoView({behavior:'smooth'});
+ msg.textContent='Mình đang tạo mã đơn cho bạn…';
+ fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:+p[0],email:email,token:browserToken()})})
+ .then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.ok)throw new Error('order');
+  var code=d.code;
+  var orders=[];try{orders=JSON.parse(localStorage.getItem('dhtl_orders')||'[]')}catch(e){}
+  orders.push({code:code,amount:+p[0],points:+p[1],email:email,at:new Date().toISOString(),status:'cho-thanh-toan'});
+  try{localStorage.setItem('dhtl_orders',JSON.stringify(orders))}catch(e){}
+  document.getElementById('code').textContent=code;
+  document.getElementById('amount').textContent='Số tiền: '+Number(p[0]).toLocaleString('vi-VN')+'đ cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
+  var usd=d.usd;
+  document.getElementById('memo').textContent=code;
+  document.getElementById('qr').src='https://img.vietqr.io/image/970416-86600033-compact2.png?amount='+p[0]+'&addInfo='+encodeURIComponent(code)+'&accountName=DUONG%20VAN%20SINH';
+  document.getElementById('paypalinfo').textContent='Gói này trả quốc tế là '+usd+' USD cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
+  document.getElementById('paypallink').href='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('moitruongxanhachau@gmail.com')+'&amount='+usd+'&currency_code=USD&item_name='+encodeURIComponent('Dong Hanh Tam Linh '+p[1]+' diem '+code)+'&custom='+encodeURIComponent(code)+'&notify_url='+encodeURIComponent(API+'/ipn')+'&return='+encodeURIComponent('https://lll.vn/thanh-toan.html?paid='+code)+'&cancel_return='+encodeURIComponent('https://lll.vn/thanh-toan.html');
+  document.getElementById('order').hidden=false;msg.textContent='';
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  startPolling(code);
+ }).catch(function(){msg.textContent='Mình chưa tạo được mã đơn lúc này bạn ạ. Bạn hãy thử lại sau ít phút nhé. Mình chưa trừ tiền của bạn đâu.'});
 };
 function copyText(t,b){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Đã chép'});}
 document.getElementById('copyacct').onclick=function(){copyText('86600033',this)};
 document.getElementById('copymemo').onclick=function(){copyText(document.getElementById('memo').textContent,this)};
+// Returning from PayPal, or reopening with a pending order: resume auto-check.
+(function(){var paid=qs.get('paid');var orders=[];try{orders=JSON.parse(localStorage.getItem('dhtl_orders')||'[]')}catch(e){}
+ var last=paid||(orders.length?orders[orders.length-1].code:null);
+ if(last){document.getElementById('order').hidden=false;document.getElementById('code').textContent=last;document.getElementById('memo').textContent=last;startPolling(last)}})();
 </script></body></html>
