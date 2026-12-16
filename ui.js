@@ -51,7 +51,7 @@ var ITEMS=[
  {key:"ask",label:T.ask,href:base+q+"#hoi",icon:ICONS.ask,hash:"#hoi"},
  {key:"chart",label:T.chart,href:base+q+"#nen-tang",icon:ICONS.chart,hash:"#nen-tang"},
  {key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
- {key:"user",label:loggedIn?T.account:T.login,href:base+q+"#tai-khoan",icon:ICONS.user,hash:"#tai-khoan"}
+ {key:"user",label:loggedIn?T.account:T.login,href:base+"tai-khoan.html"+q,icon:ICONS.user}
 ];
 
 function buildBottomNav(){
@@ -74,7 +74,7 @@ function markActive(){
  if(path.indexOf("/baiviet/")>-1)key="book";
  else if(hash==="#hoi")key="ask";
  else if(hash==="#nen-tang")key="chart";
- else if(hash==="#tai-khoan")key="user";
+ else if(path.indexOf("tai-khoan.html")>-1)key="user";
  else if(path!=="/"&&path!=="/index.html"&&base==="")key="";
  nav.querySelectorAll("a").forEach(function(a){
   var on=a.dataset.key===key;

@@ -361,9 +361,9 @@ function handle(text,val){
 
  /* tài khoản, điểm, nạp điểm, chia sẻ, bài viết: mở đúng mục phía dưới */
  if(/đăng nhập|đăng ký|tài khoản|mật khẩu/.test(t)){
-  addMsg("<p>Mình mở phần tài khoản cho bạn ngay phía dưới nhé. "+
-   "Bạn tạo tài khoản bằng email thì điểm đã mua không bị mất đâu.</p>");
-  reveal("#tai-khoan");return;
+  addMsg("<p>Bạn vào trang tài khoản riêng này nhé: <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>. "+
+   "Bạn tạo tài khoản bằng email thì điểm đã mua không bị mất đâu. Trang chủ này mình chỉ để trò chuyện cùng bạn thôi.</p>");
+  return;
  }
  if(/nạp điểm|nạp tiền|thanh toán|mua điểm/.test(t)){
   addMsg("<p>Bạn nạp điểm ở trang này nhé: <a href=\"thanh-toan.html\">Nạp điểm đồng hành</a>. "+
@@ -371,8 +371,8 @@ function handle(text,val){
   return;
  }
  if(/điểm của mình|ví điểm|bao nhiêu điểm|điểm danh/.test(t)){
-  addMsg("<p>Mình mở ví điểm của bạn ngay phía dưới nhé.</p>");
-  reveal("#gia");return;
+  addMsg("<p>Bạn xem ví điểm của mình ở trang tài khoản riêng nhé: <a href=\"tai-khoan.html\">Tài khoản của bạn</a>.</p>");
+  return;
  }
  if(/chia sẻ|mời bạn|link mời|facebook|tiktok|youtube/.test(t)){
   addMsg("<p>Mình mở phần chia sẻ cho bạn ngay phía dưới nhé. "+

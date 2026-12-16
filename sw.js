@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy bạn. Việc nạp điểm và tài khoản
    vẫn cần mạng, mình không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-v8';
+var CACHE = 'dong-hanh-v9';
 var CORE = ['/', '/offline.html', '/logo.svg', '/manifest.webmanifest', '/pwa.js', '/ui.css', '/ui.js', '/gon.css', '/gon.js', '/chat.css', '/chat.js', 'https://api.lll.vn/icon-192.png'];
 
 self.addEventListener('install', function (e) {
@@ -29,7 +29,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; /* api.lll.vn, thời tiết: để mạng lo */
-  if (url.pathname.indexOf('thanh-toan') !== -1) return; /* trang nạp điểm luôn lấy bản mới */
+  if (url.pathname.indexOf('thanh-toan') !== -1 || url.pathname.indexOf('tai-khoan') !== -1) return; /* nạp điểm + tài khoản luôn lấy bản mới */
 
   if (req.mode === 'navigate') {
     e.respondWith(

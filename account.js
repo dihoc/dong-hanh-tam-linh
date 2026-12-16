@@ -426,7 +426,7 @@
       ab.setAttribute('aria-label', 'Đăng nhập hoặc đăng ký tài khoản');
     }
     /* Menu xổ + chân trang cũng đổi theo trạng thái đăng nhập */
-    Array.prototype.forEach.call(document.querySelectorAll('a[href$="#tai-khoan"]'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$="#tai-khoan"],a[href*="tai-khoan.html"]'), function (a) {
       if (a.id === 'authBtn') return;
       a.textContent = s ? 'Tài khoản của bạn' : 'Đăng nhập / Đăng ký';
     });

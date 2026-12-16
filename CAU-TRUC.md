@@ -143,3 +143,9 @@ Chi tiết: skill dong-hanh-council, mục "Chuẩn văn bài viết".
 Mọi trang: nút vàng `#authBtn` "Đăng nhập / Đăng ký" ngay đầu trang, không
 cần mở menu (điện thoại một hàng riêng, cao ≥48px); đã đăng nhập đổi thành
 "Tài khoản của bạn". Menu xổ + chân trang ghi "Đăng nhập / Đăng ký".
+
+## Trang tài khoản riêng (16/12/2026 11:54)
+Quản trị tài khoản chỉ ở `tai-khoan.html` (noindex). Trang chủ chỉ chat +
+nút đăng nhập đầu trang dẫn sang đó; không đặt form tài khoản trong
+index.html. Mọi link tài khoản toàn site trỏ `tai-khoan.html`, không trỏ
+`#tai-khoan`; neo cũ `/#tai-khoan` tự chuyển sang trang riêng.
