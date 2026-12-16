@@ -91,13 +91,13 @@ function apply(lang){
 }
 var TITLES={vi:'Đồng Hành Tâm Linh — Xem bói online qua tin nhắn, lời thường dễ hiểu',en:'Đồng Hành Tâm Linh — Online readings by message, in plain everyday words',th:'Đồng Hành Tâm Linh — ดูออนไลน์ทางข้อความ ด้วยภาษาธรรมดาเข้าใจง่าย',ko:'Đồng Hành Tâm Linh — 메시지로 보는 온라인 상담, 쉬운 일상 언어로',ja:'Đồng Hành Tâm Linh — メッセージで受けるオンライン相談、わかりやすい日常の言葉で',es:'Đồng Hành Tâm Linh — Lecturas en línea por mensaje, en palabras sencillas'};
 function build(){
- var bar=document.querySelector('header.site .bar');if(!bar)return;
+ var bar=document.querySelector('header.site .bar')||document.querySelector('header');
  var sel=document.getElementById('langSel');
- if(!sel){sel=document.createElement('select');sel.id='langSel';sel.setAttribute('aria-label','Language / Ngôn ngữ');
+ if(!sel&&bar){sel=document.createElement('select');sel.id='langSel';sel.setAttribute('aria-label','Language / Ngôn ngữ');
  sel.style.cssText='min-height:48px;max-width:118px;border-radius:12px;border:2px solid #f3d98b;background:#101a3a;color:#f3d98b;font-weight:700;font-size:15px;padding:6px';
  NAMES.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o)});
  var menu=document.getElementById('menuBtn');bar.insertBefore(sel,menu);}
- sel.onchange=function(){var v=sel.value;
+ if(sel)sel.onchange=function(){var v=sel.value;
   try{localStorage.setItem('dhtl_lang',v)}catch(e){}
   if(WAIT[v]){location.href=WAIT[v];return}
   apply(v);};
