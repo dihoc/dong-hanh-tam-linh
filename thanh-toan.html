@@ -13,9 +13,15 @@
 <div class="card" id="order" hidden><h2>2. Thanh toán</h2>
 <p>Mã đơn của bạn: <span class="code" id="code"></span></p>
 <p id="amount"></p>
-<p><b>Trong nước:</b> chuyển khoản VietQR theo thông tin hiện tại đây khi mở bán, ghi đúng mã đơn vào nội dung chuyển khoản.</p>
-<p><b>Quốc tế:</b> PayPal (giá USD tương đương hiện trước khi trả; phí PayPal và quy đổi do PayPal tính).</p>
-<p class="note" id="payinfo">Cổng nạp đang hoàn thiện bước cuối. Chưa chuyển tiền khi trang chưa hiện thông tin nhận tiền chính thức tại đây nhé.</p>
+<h3>Trong nước: quét VietQR</h3>
+<p>Mã QR dưới đây đã gắn sẵn số tiền và mã đơn của bạn. Quét bằng ứng dụng ngân hàng rồi kiểm lại tên người nhận trước khi xác nhận.</p>
+<p style="text-align:center"><img id="qr" alt="Mã VietQR ACB nhận tiền nạp điểm Đồng Hành Tâm Linh" width="300" height="340" style="max-width:100%;height:auto;border:1px solid #e5d9b8;border-radius:14px;background:#fff"></p>
+<p><b>Ngân hàng:</b> ACB<br><b>Chủ tài khoản:</b> DUONG VAN SINH<br><b>Số tài khoản:</b> <span id="acct">86600033</span> <button type="button" id="copyacct" style="padding:8px 14px;min-height:40px">Chép số tài khoản</button><br><b>Nội dung chuyển khoản:</b> <span id="memo"></span> <button type="button" id="copymemo" style="padding:8px 14px;min-height:40px">Chép mã đơn</button></p>
+<p class="note">Chỉ chuyển đúng số tiền của gói và ghi đúng mã đơn. Nếu ứng dụng ngân hàng hiện tên người nhận khác DUONG VAN SINH, bạn dừng lại và liên hệ hỗ trợ nhé.</p>
+<h3>Quốc tế: PayPal</h3>
+<p id="paypalinfo"></p>
+<p><a class="btn" id="paypallink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Trả bằng PayPal</a></p>
+<p>Người nhận PayPal: <b>moitruongxanhachau@gmail.com</b>. Giá USD đã gồm phần bù phí PayPal; PayPal có thể tính thêm phí quy đổi tiền tệ theo tài khoản của bạn.</p>
 <p>Sau khi thanh toán, điểm được cộng vào ví trên trình duyệt này sau khi đối soát. Giữ mã đơn và email để hỗ trợ hoàn tiền khi cần.</p></div>
 <p><a href="./#gia">← Xem ví điểm và các gói</a></p>
 </main><footer>Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định. · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a><br>Nếu bạn đang gặp khủng hoảng hoặc nghĩ đến việc làm hại bản thân, hãy gọi 115 (cấp cứu tại Việt Nam) hoặc đến cơ sở y tế gần nhất ngay nhé.</footer>
@@ -31,7 +37,15 @@ document.getElementById('make').onclick=function(){
  try{localStorage.setItem('dhtl_orders',JSON.stringify(orders))}catch(e){}
  document.getElementById('code').textContent=code;
  document.getElementById('amount').textContent='Số tiền: '+Number(p[0]).toLocaleString('vi-VN')+'đ cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
+ var usd={'29000':'1.59','49000':'2.49','99000':'4.59'}[p[0]];
+ document.getElementById('memo').textContent=code;
+ document.getElementById('qr').src='https://img.vietqr.io/image/970416-86600033-compact2.png?amount='+p[0]+'&addInfo='+encodeURIComponent(code)+'&accountName=DUONG%20VAN%20SINH';
+ document.getElementById('paypalinfo').textContent='Gói này trả quốc tế là '+usd+' USD cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
+ document.getElementById('paypallink').href='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('moitruongxanhachau@gmail.com')+'&amount='+usd+'&currency_code=USD&item_name='+encodeURIComponent('Dong Hanh Tam Linh '+p[1]+' diem '+code)+'&custom='+encodeURIComponent(code);
  document.getElementById('order').hidden=false;msg.textContent='';
  document.getElementById('order').scrollIntoView({behavior:'smooth'});
 };
+function copyText(t,b){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Đã chép'});}
+document.getElementById('copyacct').onclick=function(){copyText('86600033',this)};
+document.getElementById('copymemo').onclick=function(){copyText(document.getElementById('memo').textContent,this)};
 </script></body></html>
