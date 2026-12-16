@@ -193,3 +193,12 @@ footer.site nav.foot a{color:#3d4a43}
 .dh-bottomnav a.dh-on svg{color:#14532d}
 section{background:#fff;border-color:#dfe7e1;box-shadow:0 1px 3px rgba(23,33,28,.05)}
 .btn,button.main{background:#1d6f5c;color:#fff;box-shadow:none}
+
+/* man3-man4-diem: token + thanh phan dung chung man Diem/Nap diem,
+   phac thao thay 16/12/2026 14:17; nen sang, mot mau nhan #1d6f5c */
+:root{--dh-bg:#f4f7f5;--dh-card:#fff;--dh-ink:#17211c;--dh-muted:#5b6a62;--dh-line:#dfe7e1;--dh-accent:#1d6f5c;--dh-accent-dark:#14532d;--dh-soft:#e7ede9;--dh-radius:20px}
+.dh-card{background:var(--dh-card);border:1px solid var(--dh-line);border-radius:var(--dh-radius);padding:22px;box-shadow:0 1px 3px rgba(23,33,28,.05)}
+.dh-btn-main{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:var(--dh-accent);color:#fff;border:0;border-radius:16px;padding:16px 22px;font-weight:800;min-height:58px;cursor:pointer;text-decoration:none}
+.dh-btn-ghost{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:#fff;color:var(--dh-accent-dark);border:1.5px solid #cfdcd4;border-radius:16px;padding:16px 22px;font-weight:800;min-height:58px;cursor:pointer;text-decoration:none}
+.dh-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:10px 2px;border-bottom:1px solid var(--dh-soft);color:var(--dh-ink);text-decoration:none;font-weight:600}
+.dh-plus{color:var(--dh-accent-dark);font-size:20px;font-weight:800;white-space:nowrap}

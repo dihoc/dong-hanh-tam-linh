@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Điểm của bạn — Đồng Hành Tâm Linh</title>
+<meta name="description" content="Số dư điểm, điểm danh hằng ngày nhận 10 điểm, chia sẻ và mời bạn bè nhận thêm điểm Đồng Hành Tâm Linh.">
+<link rel="canonical" href="https://lll.vn/diem.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
+<meta property="og:title" content="Điểm của bạn — Đồng Hành Tâm Linh">
+<meta property="og:description" content="Điểm danh mỗi ngày, chia sẻ cùng bạn bè và nạp thêm điểm khi bạn muốn đọc phần sâu.">
+<meta property="og:url" content="https://lll.vn/diem.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lll.vn/logo.svg">
+<meta name="theme-color" content="#f4f7f5">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f7f5;color:#17211c;margin:0;line-height:1.6;font-size:18px}
+header.site{background:#fff;border-bottom:1px solid #dfe7e1;padding:14px 20px}
+header.site .bar{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;color:#17211c;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
+#menuBtn{background:#fff;border:1.5px solid #cfdcd4;color:#17211c;border-radius:12px;min-height:48px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+nav.menu{display:none;max-width:640px;margin:12px auto 0}
+nav.menu.open{display:block}
+nav.menu a{display:flex;align-items:center;min-height:52px;padding:8px 14px;color:#17211c;text-decoration:none;border-radius:12px;font-weight:600}
+nav.menu a:active,nav.menu a[aria-current]{background:#e7ede9}
+nav.menu .authBtn{background:#1d6f5c;color:#fff;justify-content:center;margin:4px 0 10px}
+main{max-width:640px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:30px;line-height:1.25;margin:6px 0 18px}
+.card{background:#fff;border:1px solid #dfe7e1;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 1px 3px rgba(23,33,28,.05)}
+.balanceRow{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.balanceRow .lbl{color:#5b6a62;font-weight:600}
+.balanceNum{font-size:44px;font-weight:800;line-height:1}
+.balanceNum small{font-size:19px;font-weight:600;color:#5b6a62}
+.note{color:#5b6a62;font-size:16px;margin:10px 0 0}
+h2{font-size:22px;margin:0 0 6px}
+.streak{color:#5b6a62;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}
+.week span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#eef3f0;color:#8a978f;font-weight:700}
+.week span.done{background:#dcefe4;color:#14532d}
+.week span.today{outline:2.5px solid #1d6f5c;color:#14532d;background:#fff}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:#1d6f5c;color:#fff;border:0;border-radius:16px;padding:16px 22px;font:inherit;font-size:19px;font-weight:800;min-height:58px;cursor:pointer;text-decoration:none}
+.btn:disabled{background:#c9d6ce;color:#43534a;cursor:default}
+.btn.ghost{background:#fff;color:#14532d;border:1.5px solid #cfdcd4}
+.earn a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:10px 2px;color:#17211c;text-decoration:none;font-weight:600;border-bottom:1px solid #e7ede9}
+.earn a:last-of-type{border-bottom:0}
+.earn b{color:#14532d;font-size:20px;white-space:nowrap}
+footer.site{background:#eef3f0;color:#3d4a43;padding:24px 20px;font-size:16px}
+footer.site div{max-width:640px;margin:0 auto}
+footer.site a{color:#3d4a43}
+.skip{position:absolute;left:-9999px;top:0;background:#14532d;color:#fff;padding:14px 20px;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #1d6f5c;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="ui.css?v=20261216m"></head><body>
+<a class="skip" href="#noi-dung">Mời bạn tới nội dung chính</a>
+<header class="site"><div class="bar">
+<a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="38" height="38">Đồng Hành Tâm Linh</a>
+<button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button></div>
+<nav class="menu" id="siteMenu" aria-label="Mục chính">
+<a id="authBtn" class="authBtn" href="tai-khoan.html">Đăng nhập / Đăng ký</a>
+<a href="./">Trang chủ</a>
+<a href="baiviet/">Bài viết</a>
+<a href="nhat-ky.html">Nhật ký</a>
+<a href="diem.html" aria-current="page">Điểm</a>
+<a href="./#hoi-dap">Hỏi đáp</a>
+</nav></header>
+<main id="noi-dung" tabindex="-1">
+<h1>Điểm của bạn</h1>
+
+<section class="card" aria-label="Số dư điểm">
+<div class="balanceRow"><span class="lbl">Số dư của bạn</span><span class="balanceNum"><span id="balanceNum">…</span> <small>điểm</small></span></div>
+<p class="note" id="balanceNote">Mình đang mở ví điểm cho bạn…</p>
+</section>
+
+<section class="card" aria-label="Điểm danh hằng ngày">
+<h2>Điểm danh hôm nay <span class="streak" id="streakText"></span></h2>
+<div class="week" id="weekRow" aria-label="Bảy ngày trong tuần"></div>
+<button class="btn" id="checkinBtn" type="button">Nhận 10 điểm hôm nay</button>
+<p class="note" id="checkinThanks" aria-live="polite"></p>
+</section>
+
+<section class="card earn" aria-label="Nhận thêm điểm">
+<h2>Nhận thêm điểm</h2>
+<a href="chia-se.html"><span>Chia sẻ thẻ lên Facebook</span><b>+10</b></a>
+<a href="chia-se.html"><span>Đăng video TikTok hoặc YouTube</span><b>+30</b></a>
+<a href="chia-se.html"><span>Mời bạn bè dùng thử</span><b>+10</b></a>
+<p class="note">Mỗi tháng bạn nhận tối đa 90 điểm từ chia sẻ và mời bạn bè. Điểm tặng bạn dùng trong 90 ngày. Bạn nhớ kèm link mời riêng của bạn trong bài đăng nhé, mình kiểm tra xong sẽ cộng điểm vào tài khoản của bạn.</p>
+</section>
+
+<a class="btn ghost" href="thanh-toan.html">Nạp thêm điểm</a>
+<p class="note">Phần chính bạn đọc miễn phí. Lá số trọn đời là 100 điểm, mở một lần. Hỏi việc sâu là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Mình luôn nói rõ giá và hỏi bạn trước khi trừ điểm nhé.</p>
+</main>
+<footer class="site"><div>
+<p><a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p>
+<p>Nội dung ở đây được chuẩn bị với sự hỗ trợ của trí tuệ nhân tạo, chỉ để tham khảo và tự soi chiếu. Nếu lòng bạn đang rất nặng, bạn hãy gọi cấp cứu 115 ngay nhé.</p>
+</div></footer>
+<script>
+function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function loadWallet(){var w=null;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
+ if(!w||typeof w.balance!=='number'){w={balance:100,welcome:1,welcome100:1,ledger:[{d:new Date().toISOString(),n:100,why:'Mình tặng bạn 100 điểm chào mừng'}]};saveWallet(w)}
+ else if(!w.welcome100){w.welcome100=1;w.balance+=70;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:70,why:'Mình tặng thêm 70 điểm để bạn đủ mở lá số trọn đời'});saveWallet(w)}
+ return w}
+function saveWallet(w){try{localStorage.setItem('dhtl_points',JSON.stringify(w))}catch(e){}}
+function accountInfo(){try{return JSON.parse(localStorage.getItem('dhtl_account')||'null')}catch(e){return null}}
+function checkinDays(w){var days={};(w.checkins||[]).forEach(function(d){days[d]=1});
+ if(w.checkin)days[w.checkin]=1;
+ (w.ledger||[]).forEach(function(x){if(x&&x.why==='Điểm danh hằng ngày'&&x.d)days[localDay(new Date(x.d))]=1});
+ return days}
+function streakOf(days){var n=0,d=new Date();if(!days[localDay(d)])d.setDate(d.getDate()-1);
+ while(days[localDay(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function render(){
+ var w=loadWallet(),a=accountInfo(),server=a&&typeof a.points==='number'?a.points:0;
+ document.getElementById('balanceNum').textContent=(w.balance+server).toLocaleString('vi-VN');
+ document.getElementById('balanceNote').textContent=server>0
+  ?('Trong đó '+server+' điểm nằm trong tài khoản của bạn, đổi máy bạn đăng nhập lại là thấy. '+w.balance+' điểm tặng nằm trên máy này.')
+  :(a&&a.email?'Điểm tặng đang nằm trên máy này. Bạn nạp điểm thì điểm mua nằm trong tài khoản của bạn, đổi máy cũng không mất nhé.'
+             :'Khách mới mình tặng 100 điểm chào mừng. Bạn đăng nhập thì điểm bạn mua nằm trong tài khoản, đổi máy cũng không mất nhé.');
+ var ab=document.getElementById('authBtn'),tok=null;try{tok=localStorage.getItem('dhtl_session')}catch(e){}
+ if(tok&&a&&a.email)ab.textContent='Tài khoản của bạn · '+a.email+(server?' · '+server+' điểm':'');
+ else if(tok)ab.textContent='Tài khoản của bạn';
+ var days=checkinDays(w),today=localDay(),streak=streakOf(days);
+ document.getElementById('streakText').textContent=streak>0?('· chuỗi '+streak+' ngày'):'';
+ var labels=['T2','T3','T4','T5','T6','T7','CN'],now=new Date(),dow=(now.getDay()+6)%7,html='';
+ for(var i=0;i<7;i++){var d=new Date(now);d.setDate(now.getDate()-dow+i);var key=localDay(d);
+  html+='<span class="'+(days[key]?'done':'')+(key===today?' today':'')+'"'+(key===today?' aria-label="Hôm nay"':'')+'>'+labels[i]+'</span>'}
+ document.getElementById('weekRow').innerHTML=html;
+ var btn=document.getElementById('checkinBtn'),done=!!days[today];
+ btn.disabled=done;
+ btn.textContent=done?'Hôm nay bạn đã điểm danh rồi':'Nhận 10 điểm hôm nay';
+}
+document.getElementById('checkinBtn').onclick=function(){
+ var w=loadWallet(),today=localDay(),days=checkinDays(w);
+ if(days[today]){render();return}
+ w.checkin=today;w.checkins=Object.keys(days);w.checkins.push(today);
+ w.balance+=10;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:10,why:'Điểm danh hằng ngày'});w.ledger=w.ledger.slice(0,100);
+ saveWallet(w);render();
+ document.getElementById('checkinThanks').textContent='Mình tặng bạn 10 điểm hôm nay nhé. Bảy ngày điểm danh là đủ mở một phần sâu.';
+};
+document.getElementById('menuBtn').onclick=function(){
+ var m=document.getElementById('siteMenu'),open=m.classList.toggle('open');
+ this.setAttribute('aria-expanded',open?'true':'false');
+};
+render();
+(function(){var tok=null;try{tok=localStorage.getItem('dhtl_session')}catch(e){}if(!tok)return;
+ fetch('https://api.lll.vn/me',{headers:{'Authorization':'Bearer '+tok}}).then(function(r){return r.json()}).then(function(d){
+  if(d&&d.ok){try{localStorage.setItem('dhtl_account',JSON.stringify({email:d.user.email,points:d.user.points}))}catch(e){}render()}
+ }).catch(function(){})})();
+</script>
+<script src="ui.js?v=20261216m" data-base="" defer></script>
+<script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216m";document.body.appendChild(sc)}})();</script>
+</body></html>
