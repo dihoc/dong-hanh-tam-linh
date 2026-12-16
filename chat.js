@@ -24,7 +24,8 @@ box.setAttribute("aria-label","Trò chuyện cùng Đồng Hành Tâm Linh");
 box.innerHTML=
  '<div class="chatHead"><h1>Có điều gì đang làm bạn băn khoăn?</h1>'+
  '<p>Bạn hãy kể ra những điều trong lòng nhé. Bạn muốn xem lá số, hỏi một việc, '+
- 'rút bài hay xem số điện thoại, bạn cứ gõ ra đây, mình lo phần còn lại.</p></div>'+
+ 'rút bài hay xem số điện thoại, bạn cứ gõ ra đây. Bạn muốn xem bàn tay hay khuôn mặt, '+
+ 'bạn chạm nút Gửi ảnh bên dưới nhé.</p></div>'+
  '<div id="chatLog" aria-live="polite"></div>'+
  '<form id="chatForm"><label class="sr-only" for="chatInput" style="position:absolute;left:-9999px">'+
  'Bạn hãy kể ra những điều trong lòng</label>'+
@@ -77,7 +78,8 @@ var START_CHIPS=[
  "Mình có nên nhận công việc mới này không?",
  "Chuyện tình cảm của mình sắp tới ra sao?",
  "Mình muốn rút 3 lá Tarot",
- "Số điện thoại của mình có hợp với mình không?"
+ "Số điện thoại của mình có hợp với mình không?",
+ "Mình muốn gửi ảnh bàn tay hoặc khuôn mặt"
 ];
 function greet(){
  addMsg("<p>Chào con thân mến, mình ở đây lắng nghe bạn. Bạn hãy kể ra những điều trong lòng nhé.</p>"+
@@ -445,7 +447,15 @@ function handle(text,val){
   addMsg("<p>Được rồi bạn ạ. Bạn ghi dãy số của mình cho mình nhé, ví dụ <b>0900 000 000</b>.</p>");
   return;
  }
- if(/chỉ tay|nhân tướng|tướng mặt|jyotish|vastu/.test(t)){
+ if(/chỉ tay|bàn tay|nhân tướng|tướng mặt|khuôn mặt/.test(t)){
+  addMsg("<p>Được rồi bạn ạ. Bạn chạm nút <b>Gửi ảnh</b> ngay bên dưới ô trò chuyện nhé. "+
+   "Bạn chọn ảnh bàn tay hoặc khuôn mặt của mình, xem trước rồi chạm <b>Gửi ảnh</b> một lần nữa. "+
+   "Ảnh chỉ ở trên máy của bạn, mình không gửi đi đâu.</p>");
+  var photoBtn=document.getElementById("chatPhotoBtn");
+  if(photoBtn)photoBtn.focus();
+  return;
+ }
+ if(/jyotish|vastu/.test(t)){
   addMsg("<p>Cách xem này mình chưa mở bạn ạ, mình đang kiểm tra kỹ rồi mới mở cho bạn. "+
    "Hiện mình giúp bạn được bốn cách này nhé: hỏi một việc, xem lá số, rút Tarot, "+
    "xem con số đường đời và số điện thoại. Bạn muốn bắt đầu bằng điều nào?</p>");
@@ -498,4 +508,305 @@ try{
 }catch(e){}
 if(location.hash)reveal(location.hash);
 window.DHTL_CHAT={send:send,reveal:reveal};
+})();
+
+/* Gửi ảnh bàn tay/khuôn mặt ngay trong ô chat (thầy lệnh 16/12/2026 11:21).
+   Riêng tư: ảnh chỉ xem trước và đo sáng/nét ngay trên máy khách.
+   Ảnh không được tải lên máy chủ, không lưu vào nhật ký hay tài khoản.
+   Trung thực: trang chưa có mắt AI nhìn ảnh như chuyên gia, nên sau khi
+   kiểm tra ảnh đủ sáng/rõ, mình hỏi bạn điều bạn tự nhìn thấy rồi gợi ý
+   tham khảo từ chính lựa chọn của bạn. Không chẩn đoán sức khoẻ, tuổi thọ,
+   hôn nhân, tài lộc; không chấm điểm hay xếp hạng ngoại hình. */
+(function(){
+"use strict";
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+var MAX_BYTES=12*1024*1024;
+var pending=null; /* {file,url,quality} */
+var flow=null;    /* {kind:'palm'|'face',step,answers:{},note} */
+
+var READINGS={
+ palm:{
+  lines:{
+   clear:"Đường chính trên tay bạn hiện rõ. Điều này thường gợi một nếp sống khá nhất quán: bạn đã chọn hướng nào thì hay đi tới nơi. Điểm cần giữ là đừng tự ép mình quá chặt khi hoàn cảnh đổi.",
+   faint:"Đường chính trên tay bạn hiện nhẹ. Điều này thường gợi một người linh hoạt, dễ đổi cách làm khi thấy chưa hợp. Điểm cần giữ là chọn một việc nhỏ và làm đều, để lòng mình có một điểm tựa rõ.",
+   mixed:"Đường chính trên tay bạn có đoạn rõ, đoạn nhẹ. Điều này thường gợi một chặng sống đang chuyển: điều cũ chưa hẳn rời đi, điều mới đang thành hình. Bạn cứ đi từng bước nhỏ, không cần quyết hết mọi việc trong một ngày."
+  },
+  fingers:{
+   long:"Ngón tay bạn trông dài và thon. Trong cách xem truyền thống, nét này hay gắn với người thích suy nghĩ kỹ, để ý chi tiết và làm việc có chuẩn riêng.",
+   balanced:"Ngón tay và lòng bàn tay bạn trông cân nhau. Nét này hay gắn với cách làm vừa nghĩ vừa làm, không quá vội mà cũng không chần chừ lâu.",
+   short:"Ngón tay bạn trông gọn, lòng bàn tay đầy hơn. Nét này hay gắn với người thực tế, thích bắt tay làm và nhìn kết quả thật trước khi nói nhiều."
+  },
+  palm:{
+   full:"Lòng bàn tay bạn trông đầy đặn. Cách xem truyền thống hay đọc nét này như sức bền và khả năng tự lo cho mình, miễn là bạn vẫn nghỉ ngơi đủ.",
+   flat:"Lòng bàn tay bạn trông phẳng và gọn. Nét này hay gắn với người thích mọi việc rõ ràng, gọn gàng, không thích vòng vo.",
+   soft:"Lòng bàn tay bạn trông mềm. Nét này hay gắn với người dễ cảm, dễ thương người khác. Bạn nhớ giữ ranh giới nhẹ nhàng cho mình nhé."
+  },
+  focus:{
+   work:"Với công việc, bạn hợp nhất khi tự đặt một nhịp rõ: một mục tiêu chính, một việc nhỏ mỗi ngày, và một lúc nhìn lại cuối tuần.",
+   love:"Với tình cảm, điều giúp bạn nhất là nói điều mình cần bằng lời nhẹ và sớm, đừng để trong lòng quá lâu.",
+   calm:"Với lòng mình, bạn nên giữ một khoảng yên ngắn mỗi ngày. Chỉ cần vài phút thở chậm và ghi một dòng thật lòng cũng đủ."
+  }
+ },
+ face:{
+  forehead:{
+   wide:"Vầng trán của bạn trông rộng và sáng. Cách xem truyền thống hay gắn nét này với đầu óc ham hiểu, thích nhìn việc từ nhiều phía.",
+   balanced:"Vầng trán của bạn trông cân với khuôn mặt. Nét này hay gắn với cách nghĩ vừa phải, biết cân nhắc trước khi quyết.",
+   narrow:"Vầng trán của bạn trông gọn. Nét này hay gắn với người tập trung vào điều trước mắt và làm việc khá quyết."
+  },
+  eyes:{
+   bright:"Ánh mắt của bạn trông sáng và rõ. Nét này thường gợi sự tỉnh táo, dễ tạo cảm giác tin cậy khi bạn nói chuyện thẳng và nhẹ.",
+   gentle:"Ánh mắt của bạn trông dịu. Nét này thường gợi một người biết lắng nghe và không thích làm người khác khó xử.",
+   deep:"Ánh mắt của bạn trông sâu và trầm. Nét này thường gợi một người nghĩ nhiều trước khi nói, giữ điều quan trọng trong lòng khá lâu."
+  },
+  mouth:{
+   smile:"Khóe miệng của bạn hơi hướng lên. Cách xem truyền thống hay đọc nét này như người dễ mở lòng và hay mang lại cảm giác dễ chịu cho người bên cạnh.",
+   balanced:"Miệng và cằm của bạn trông cân nhau. Nét này hay gắn với cách nói vừa đủ, biết giữ lời và biết dừng đúng lúc.",
+   firm:"Cằm của bạn trông chắc. Nét này hay gắn với ý chí bền và khả năng tự đứng vững khi việc khó tới."
+  },
+  focus:{
+   work:"Với công việc, điểm mạnh của bạn nằm ở cách giữ uy tín: nói điều mình làm được, làm điều mình đã nói, và báo sớm khi có thay đổi.",
+   love:"Với tình cảm, bạn hợp với sự rõ ràng và ấm áp. Một lời hỏi thăm đúng lúc thường quý hơn nhiều lời hứa lớn.",
+   calm:"Với lòng mình, bạn nên tránh tự so mình với người khác. Bạn chỉ cần nhìn lại hôm nay mình đã nhẹ hơn hôm qua ở điểm nào."
+  }
+ }
+};
+
+var QUESTIONS={
+ palm:[
+  {key:"lines",q:"Bạn nhìn lòng bàn tay mình nhé. Đường chính trên tay bạn hiện ra sao?",
+   options:[["Đường hiện rõ","clear"],["Đường hiện nhẹ","faint"],["Có đoạn rõ, đoạn nhẹ","mixed"]]},
+  {key:"fingers",q:"Ngón tay của bạn trông thế nào so với lòng bàn tay?",
+   options:[["Ngón dài và thon","long"],["Ngón và lòng bàn tay cân nhau","balanced"],["Ngón gọn, lòng bàn tay đầy hơn","short"]]},
+  {key:"palm",q:"Lòng bàn tay của bạn trông ra sao?",
+   options:[["Đầy đặn","full"],["Phẳng và gọn","flat"],["Mềm","soft"]]},
+  {key:"focus",q:"Bạn muốn mình gợi ý thêm về điều nào?",
+   options:[["Công việc của mình","work"],["Chuyện tình cảm của mình","love"],["Giữ lòng mình bình yên","calm"]]}
+ ],
+ face:[
+  {key:"forehead",q:"Bạn nhìn vầng trán của mình nhé. Trán của bạn trông ra sao?",
+   options:[["Rộng và sáng","wide"],["Cân với khuôn mặt","balanced"],["Gọn","narrow"]]},
+  {key:"eyes",q:"Ánh mắt của bạn trong ảnh trông thế nào?",
+   options:[["Sáng và rõ","bright"],["Dịu","gentle"],["Sâu và trầm","deep"]]},
+  {key:"mouth",q:"Miệng và cằm của bạn trông ra sao?",
+   options:[["Khóe miệng hơi hướng lên","smile"],["Miệng và cằm cân nhau","balanced"],["Cằm chắc","firm"]]},
+  {key:"focus",q:"Bạn muốn mình gợi ý thêm về điều nào?",
+   options:[["Công việc của mình","work"],["Chuyện tình cảm của mình","love"],["Giữ lòng mình bình yên","calm"]]}
+ ]
+};
+
+function scrollToEl(el){
+ var hdr=document.querySelector("header.site");
+ var y=el.getBoundingClientRect().top+window.scrollY-((hdr?hdr.offsetHeight:0)+10);
+ window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+}
+function addMsg(html,me){
+ var log=$("chatLog");if(!log)return null;
+ var d=document.createElement("div");
+ d.className="chatMsg"+(me?" me":"");
+ d.innerHTML=html;
+ log.appendChild(d);
+ scrollToEl(d);
+ return d;
+}
+function addChips(items,onPick){
+ var log=$("chatLog");if(!log)return;
+ var wrap=document.createElement("div");
+ wrap.className="chatPhotoChips";
+ items.forEach(function(it){
+  var b=document.createElement("button");
+  b.type="button";b.textContent=it[0];
+  b.addEventListener("click",function(){
+   wrap.remove();
+   addMsg("<p>"+esc(it[0])+"</p>",true);
+   onPick(it[1],it[0]);
+  });
+  wrap.appendChild(b);
+ });
+ log.appendChild(wrap);
+ scrollToEl(wrap);
+}
+
+function measureQuality(img){
+ try{
+  var w=Math.min(160,img.naturalWidth||160);
+  var h=Math.max(1,Math.round(w*(img.naturalHeight||w)/(img.naturalWidth||w)));
+  var c=document.createElement("canvas");c.width=w;c.height=h;
+  var ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(img,0,0,w,h);
+  var data=ctx.getImageData(0,0,w,h).data;
+  var sum=0,sumSq=0,n=w*h,edge=0,edgeN=0,prev=null;
+  for(var i=0;i<data.length;i+=4){
+   var lum=0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2];
+   sum+=lum;sumSq+=lum*lum;
+   if(prev!==null){edge+=Math.abs(lum-prev);edgeN++}
+   prev=lum;
+  }
+  var mean=sum/n;
+  var sd=Math.sqrt(Math.max(0,sumSq/n-mean*mean));
+  return {mean:mean,sd:sd,edge:edgeN?edge/edgeN:0,
+   width:img.naturalWidth||0,height:img.naturalHeight||0};
+ }catch(e){return null}
+}
+function qualityNote(q){
+ if(!q)return "Ảnh của bạn mình đã nhận được rồi nhé.";
+ if(q.mean<45)return "Ảnh của bạn hơi tối một chút. Bạn vẫn xem tiếp được, nhưng ảnh sáng hơn sẽ giúp bạn tự nhìn rõ hơn.";
+ if(q.mean>225)return "Ảnh của bạn hơi sáng quá. Bạn vẫn xem tiếp được, nhưng ảnh dịu sáng hơn sẽ dễ nhìn hơn.";
+ if(q.sd<18||q.edge<2.2)return "Ảnh của bạn hơi mờ hoặc ít tương phản. Bạn vẫn xem tiếp được, nhưng ảnh rõ nét hơn sẽ giúp bạn chọn đúng điều mình thấy.";
+ return "Ảnh của bạn đủ sáng và rõ để mình cùng bạn nhìn tiếp rồi nhé.";
+}
+
+function finishReading(){
+ var kind=flow.kind,a=flow.answers,note=flow.note;
+ var r=READINGS[kind];
+ var title=kind==="palm"?"Mình gợi ý từ ảnh bàn tay của bạn nhé":"Mình gợi ý từ ảnh khuôn mặt của bạn nhé";
+ var keys=kind==="palm"?["lines","fingers","palm"]:["forehead","eyes","mouth"];
+ var html="<p><b>"+title+"</b></p>";
+ keys.forEach(function(k){if(r[k]&&r[k][a[k]])html+="<p>"+esc(r[k][a[k]])+"</p>"});
+ if(r.focus[a.focus])html+="<p>"+esc(r.focus[a.focus])+"</p>";
+ if(note)html+="<p>Về điều bạn nhắn kèm, bạn cứ giữ lời gợi ý này như một góc nhìn thêm để tự cân nhắc nhé. Quyết định cuối vẫn là của bạn.</p>";
+ html+="<p class=\"note\">Đây là lời gợi ý tham khảo theo cách xem truyền thống và điều bạn tự nhìn thấy trong ảnh. "+
+  "Ảnh chỉ ở trên máy của bạn, mình không gửi đi đâu. Mình không nói chắc về sức khoẻ, tuổi thọ, hôn nhân hay tiền bạc, "+
+  "và mình cũng không chấm điểm ngoại hình của bạn đâu.</p>";
+ flow=null;
+ addMsg(html);
+ addChips([["Mình muốn gửi ảnh khác","again"],["Mình muốn hỏi một điều khác","other"]],function(v){
+  if(v==="again"){var f=$("chatPhotoFile");if(f)f.click()}
+  else{
+   addMsg("<p>Được rồi bạn ạ. Bạn hãy kể ra những điều trong lòng nhé, mình nghe đây.</p>");
+   var input=$("chatInput");if(input)input.focus();
+  }
+ });
+}
+function askStep(){
+ var qs=QUESTIONS[flow.kind];
+ if(flow.step>=qs.length){finishReading();return}
+ var item=qs[flow.step];
+ addMsg("<p>"+esc(item.q)+"</p>");
+ addChips(item.options,function(v){
+  flow.answers[item.key]=v;
+  flow.step++;
+  askStep();
+ });
+}
+function startFlow(kind,note){
+ flow={kind:kind,step:0,answers:{},note:note||""};
+ addMsg("<p>Được rồi bạn ạ. Mình chưa tự nhìn ảnh như một chuyên gia đâu, "+
+  "nên mình hỏi bạn vài điều bạn tự nhìn thấy nhé. Từ đó mình gợi ý cho bạn một góc nhìn tham khảo.</p>");
+ askStep();
+}
+
+function clearPending(revoke){
+ if(pending&&revoke&&pending.url)URL.revokeObjectURL(pending.url);
+ pending=null;
+ var box=$("chatPhotoPending");
+ if(box){box.classList.remove("show");box.innerHTML=""}
+}
+function showPending(file,url,quality){
+ clearPending(true);
+ pending={file:file,url:url,quality:quality};
+ var form=$("chatForm");
+ var box=$("chatPhotoPending");
+ if(!box){
+  box=document.createElement("div");
+  box.id="chatPhotoPending";
+  form.parentNode.insertBefore(box,form);
+ }
+ box.innerHTML='<img alt="Ảnh bạn vừa chọn để xem trước">'+
+  '<div class="chatPhotoMeta"><b></b><span>Ảnh chỉ xem trước trên máy của bạn, mình không gửi đi đâu. '+
+  'Bạn có thể nhắn kèm một câu ở ô bên dưới rồi chạm Gửi ảnh nhé.</span></div>'+
+  '<div class="chatPhotoActions"><button type="button" class="primary" id="chatPhotoSend">Gửi ảnh</button>'+
+  '<button type="button" id="chatPhotoRemove">Bỏ ảnh</button></div>';
+ box.querySelector("img").src=url;
+ box.querySelector("b").textContent=file.name||"Ảnh của bạn";
+ box.classList.add("show");
+ $("chatPhotoRemove").addEventListener("click",function(){
+  clearPending(true);
+  var input=$("chatInput");if(input)input.focus();
+ });
+ $("chatPhotoSend").addEventListener("click",sendPending);
+ scrollToEl(box);
+}
+function sendPending(){
+ if(!pending)return;
+ var input=$("chatInput");
+ var note=input?input.value.trim():"";
+ if(input){input.value="";input.style.height="auto"}
+ var url=pending.url,quality=pending.quality;
+ pending=null;
+ var box=$("chatPhotoPending");
+ if(box){box.classList.remove("show");box.innerHTML=""}
+ var msg=addMsg('<img class="chatPhotoImg" alt="Ảnh bạn đã gửi trong cuộc trò chuyện">'+
+  (note?"<p>"+esc(note)+"</p>":"<p>Mình gửi ảnh này nhé.</p>"),true);
+ if(msg)msg.querySelector("img").src=url;
+ addMsg("<p>"+esc(qualityNote(quality))+"</p>"+
+  "<p>Ảnh này là bàn tay hay khuôn mặt của bạn vậy?</p>");
+ addChips([["Ảnh bàn tay của mình","palm"],["Ảnh khuôn mặt của mình","face"]],function(kind){
+  startFlow(kind,note);
+ });
+}
+function onFile(file){
+ if(!file)return;
+ if(!/^image\//.test(file.type||"")){
+  addMsg("<p>Mình chỉ nhận được ảnh thôi bạn ạ. Bạn chọn giúp mình một ảnh bàn tay hoặc khuôn mặt nhé.</p>");
+  return;
+ }
+ if(file.size>MAX_BYTES){
+  addMsg("<p>Ảnh này hơi lớn bạn ạ. Bạn chọn giúp mình ảnh dưới 12 MB nhé.</p>");
+  return;
+ }
+ var url=URL.createObjectURL(file);
+ var img=new Image();
+ img.onload=function(){showPending(file,url,measureQuality(img))};
+ img.onerror=function(){
+  URL.revokeObjectURL(url);
+  addMsg("<p>Mình chưa mở được ảnh này. Bạn chọn giúp mình một ảnh khác nhé.</p>");
+ };
+ img.src=url;
+}
+
+function init(){
+ var form=$("chatForm"),input=$("chatInput");
+ if(!form||!input||$("chatPhotoBtn"))return false;
+ var btn=document.createElement("button");
+ btn.type="button";btn.id="chatPhotoBtn";
+ btn.setAttribute("aria-label","Gửi ảnh bàn tay hoặc khuôn mặt");
+ btn.title="Gửi ảnh bàn tay hoặc khuôn mặt";
+ btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>'+
+  '<circle cx="12" cy="13" r="4"/></svg><span class="chatPhotoLabel">Gửi ảnh</span>';
+ var file=document.createElement("input");
+ file.type="file";file.id="chatPhotoFile";file.accept="image/*";
+ file.hidden=true;
+ file.setAttribute("aria-label","Chọn ảnh bàn tay hoặc khuôn mặt");
+ btn.addEventListener("click",function(){file.click()});
+ file.addEventListener("change",function(){
+  onFile(file.files&&file.files[0]);
+  file.value="";
+ });
+ form.insertBefore(btn,input);
+ form.appendChild(file);
+ /* Đang chờ gửi ảnh mà khách chạm Gửi/Enter: gửi ảnh kèm câu nhắn,
+    không gửi câu nhắn rời khỏi ảnh. */
+ document.addEventListener("submit",function(e){
+  if(pending&&e.target&&e.target.id==="chatForm"){
+   e.preventDefault();e.stopPropagation();
+   sendPending();
+  }
+ },true);
+ return true;
+}
+
+if(!init()){
+ var tries=0;
+ var timer=setInterval(function(){
+  tries++;
+  if(init()||tries>40)clearInterval(timer);
+ },250);
+}
+window.DHTL_CHAT_PHOTO={init:init};
 })();
