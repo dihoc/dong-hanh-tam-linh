@@ -198,3 +198,51 @@ body.chatOnly main{max-width:680px;padding-top:10px}
  .pointsPill{font-size:14px;padding:7px 11px}
  header.site .brand{font-size:17px}
 }
+
+/* ===== PHONG CÁCH MẪU THẦY CHỐT 16/12/2026 14:20 (trang chủ) =====
+   Nền gần đen, thẻ xám đậm bo góc lớn, nút chính trắng chữ đen,
+   chủ đề/chip viền tối, chọn viền xanh dương. Giữ luôn. */
+body.chatOnly{background:#0b0b0d;color:#f5f5f7}
+#chatBox .chatHead h1{color:#f5f5f7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#chatBox .chatHead p{color:#a7a7ad}
+.chatMsg{background:#1c1c1f;border:1px solid #2e2e33;border-radius:22px;
+ box-shadow:none;color:#f5f5f7}
+.chatMsg.me{background:#fff;border-color:#fff;color:#111}
+.chatMsg .note{color:#a7a7ad}
+.chatChips button,.chatPhotoChips button{
+ border:1px solid #3a3a40;background:#232327;color:#f5f5f7;border-radius:14px}
+.chatChips button:active,.chatPhotoChips button:active{background:#2a2a2f}
+#chatForm{background:transparent}
+#chatInput{background:#232327;color:#f5f5f7;border:1px solid #3a3a40;border-radius:18px}
+#chatInput::placeholder{color:#7d7d84}
+#chatInput:focus{border-color:#0a84ff;box-shadow:0 0 0 1px #0a84ff}
+.topicChips button{background:#232327;color:#f5f5f7;border:1px solid #3a3a40;
+ border-radius:14px}
+.topicChips button:active{background:#2a2a2f}
+#chatPhotoBtn{background:#232327;color:#f5f5f7;border:1px solid #3a3a40;border-radius:16px}
+#chatPhotoBtn:active{background:#2a2a2f}
+#chatSend{background:#fff;color:#111;border-radius:16px;font-weight:800}
+#chatSend:active{background:#e8e8ec}
+.chatFree{color:#a7a7ad}
+.otherWays{border-top:1px solid #2e2e33}
+.otherWays h2{color:#f5f5f7}
+.otherGrid button,.otherGrid a{background:#1c1c1f;border:1px solid #2e2e33;
+ border-radius:18px;color:#f5f5f7}
+.threeSteps{border-top:1px solid #2e2e33;color:#a7a7ad}
+.homeLinks{color:#a7a7ad}
+.homeLinks a{color:#64b5ff}
+.pointsPill{background:#232327;border:1px solid #3a3a40;color:#f5f5f7!important}
+.resultTitle{color:#f5f5f7}
+.resultThree{color:#f5f5f7}
+.deepWrap .deepBox{background:#232327!important;border:1px solid #2e2e33!important;
+ border-radius:20px}
+.deepWrap .deepBox h3{color:#f5f5f7}
+.deepWrap .deepBox .btn{background:#fff!important;color:#111!important;border-radius:16px}
+.resultFoot{color:#a7a7ad}
+#chatPhotoPending{background:#1c1c1f;border:1px solid #3a3a40}
+#chatPhotoPending .chatPhotoMeta{color:#a7a7ad}
+#chatPhotoPending .chatPhotoMeta b{color:#f5f5f7}
+#chatPhotoPending button{background:#232327;color:#f5f5f7;border:1px solid #3a3a40}
+#chatPhotoPending button.primary{background:#fff;color:#111;border-color:#fff}
+.chatTyping{color:#a7a7ad}
+.chatBack{background:transparent;color:#f5f5f7;border:1.5px solid #3a3a40}

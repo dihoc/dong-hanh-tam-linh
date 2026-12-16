@@ -31,3 +31,9 @@ details.gonMini[open]{padding-bottom:18px}
 @media(prefers-reduced-motion:reduce){
   details.gonBox>summary::after{transition:none}
 }
+/* PHONG CÁCH MẪU THẦY CHỐT 16/12/2026 14:20: hộp gập tối bo góc */
+details.gonBox{background:#1c1c1f;border:1px solid #2e2e33;border-radius:20px}
+details.gonBox>summary span{color:#f5f5f7}
+details.gonBox>summary small{color:#a7a7ad}
+details.gonBox>summary::after{border-color:#a7a7ad}
+details.gonMini{background:#232327}
