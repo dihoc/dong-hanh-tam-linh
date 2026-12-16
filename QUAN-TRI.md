@@ -128,6 +128,7 @@ tên tệp to không có nghĩa là khách phải tải nó.
 | 16/12/2026 | Viết script kiểm link `_qa/check_links.py` | chạy được, tái dùng được |
 | 16/12/2026 | `dieu-khoan.html`: bỏ tải thẳng `i18n.js` (1,7 MB thô / 424 KB nén cho **mọi** khách), chuyển sang tải theo nhu cầu như 19 trang khác | Kiểm bằng trình duyệt khổ điện thoại: khách Việt chỉ tải `ui.css` + `ui.js`; chọn English thì `i18n.js` tự tải, tiêu đề dịch đúng, console sạch |
 | 16/12/2026 | Thống nhất `ui.js?v=20261216g` trên 312 trang (trước đó có 3 phiên bản `g`/`m`/`n` = 3 bản cache trùng) | Quét lại: chỉ còn một phiên bản |
+| 16/12/2026 | `sw.js`: sửa danh sách nạp sẵn lệch phiên bản (`ui.css?v=o` trong khi trang dùng `p`, `chat.css?v=p` trong khi trang dùng `q`), nâng bộ nhớ đệm `v32`→`v33` | Đối chiếu tự động sw.js với 312 trang: 0 mục lệch; `node --check` hợp lệ |
 
 ---
 
