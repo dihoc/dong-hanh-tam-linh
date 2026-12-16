@@ -407,7 +407,7 @@ function render(){
  var box=document.getElementById("baseOut");if(!box)return;
  var ds=loadDataset();
  var form=document.getElementById("baseForm");
- if(!ds){box.innerHTML=tpl("empty","<p>Bạn chia sẻ một lần ở trên, mình dựng nền tảng riêng cho bạn và nhớ trên máy này. Sau đó mỗi điều bạn hỏi, mình đều đối chiếu nền ấy trước.</p>");return}
+ if(!ds){box.innerHTML=tpl("empty","<p>Bạn điền một lần ở trên. Mình dựng nền riêng và lưu trên máy này. Sau đó, mỗi câu bạn hỏi đều được đối chiếu với nền ấy trước.</p>");return}
  if(form)form.hidden=true;
  var c=ds.current,dm=ds.dayMaster;
  var stage=ds.chart&&ds.chart.daiVan
@@ -420,9 +420,9 @@ function render(){
   "<p>"+tpl("yearMonth","<b>Năm nay:</b> nhịp {y}. <b>Tháng này:</b> nhịp {m}.",{y:esc(tr(c.yearRelation.text)),m:esc(tr(c.monthRelation.text))})+"</p>"+
   (ds.tree?"<p>"+tpl("todayHour","<b>Hôm nay:</b> nhịp {d}. <b>Giờ này:</b> nhịp {h}.",{d:esc(tr(ds.tree.day.relation.text)),h:esc(tr(ds.tree.hour.relation.text))})+"</p>":"")+
   "<p>"+tpl("fromNow","Từ nay, bạn hỏi việc trong tháng tới, công việc, tình cảm hay một quyết định cụ thể, mình đều đối chiếu nền tảng này trước rồi mới xem việc nhỏ, để mọi lời gợi ý nối thành một mạch.")+"</p>"+
-  (ds.fullChart?"<p>"+tpl("explore","<b>Khai thác lá số của bạn:</b> bấm một lĩnh vực, mình đọc ngay trên nền lá số.")+"</p><div class=\"tabs\">"+
+  (ds.fullChart?"<p>"+tpl("explore","<b>Xem thêm từ lá số của bạn:</b> bấm một lĩnh vực, mình đọc ngay từ lá số của bạn.")+"</p><div class=\"tabs\">"+
    [["work","Công việc"],["money","Tiền bạc"],["love","Tình cảm"],["family","Gia đình"],["health","Sức khoẻ tinh thần"],["home","Nhà cửa"],["travel","Đi xa"],["friends","Bạn bè · đối tác"],["year","Năm nay"],["month","Tháng này"],["today","Hôm nay · giờ này"]].map(function(x){return "<button type=\"button\" onclick=\"chartTopic(\'"+x[0]+"\')\">"+esc(tr(x[1]))+"</button>"}).join("")+"</div><div id=\"chartTopicOut\" aria-live=\"polite\"></div>":"")+
-  "<p class=\"note\">"+tpl("note","Đây là bức tranh cơ bản để đồng hành lâu dài, không phán chắc số phận. Bản sâu đầy đủ đang được kiểm chứng thêm trước khi mở.")+"</p>"+
+  "<p class=\"note\">"+tpl("note","Đây là nền cơ bản để bạn dùng lâu dài, không phải lời phán chắc về số phận. Bản sâu hơn đang được kiểm chứng trước khi mở.")+"</p>"+
   (ds.fullChart?"<details><summary>"+tpl("mapSummary","Xem bản đồ 12 lĩnh vực của bạn")+"</summary>"+
    ds.fullChart.palaces.map(function(pl){return "<p><b>"+esc(tr(pl.plain))+"</b>"+(pl.isThan?tpl("than"," (nơi bạn gửi gắm nhiều nhất)"):"")+": "+
     (pl.stars.length?pl.stars.map(function(st){return (st.kind==="main"?"<b>"+esc(st.name)+"</b>":esc(st.name))+(st.plain?" — "+esc(tr(st.plain)):"")+(st.hoa?" ("+esc(tr(st.hoa))+")":"")}).join("; ")
@@ -481,8 +481,8 @@ window.chartTopic=function(id){
   family:"gia đình của mình",health:"sức khoẻ tinh thần của mình",home:"nhà cửa của mình",
   travel:"đi xa",friends:"bạn bè đối tác",year:"năm nay",month:"tháng này",today:"hôm nay"}[id]||"";
  var extra="";
- if(id==="health")extra="<p>"+tpl("health","Mình chỉ gợi ý chăm sóc thân tâm nhẹ nhàng thôi bạn nhé; nếu mệt kéo dài, bạn gặp bác sĩ hoặc chuyên gia tâm lý để được giúp đúng cách.")+"</p>";
- if(id==="money")extra="<p>"+tpl("money","Tiền bạc mình chỉ gợi ý góc nhìn tham khảo, quyết định đầu tư vẫn cần bạn cân nhắc kỹ và hỏi chuyên gia khi cần.")+"</p>";
+ if(id==="health")extra="<p>"+tpl("health","Mình chỉ gợi ý cách chăm sóc thân tâm nhẹ nhàng. Nếu mệt kéo dài, bạn nên gặp bác sĩ hoặc chuyên gia tâm lý.")+"</p>";
+ if(id==="money")extra="<p>"+tpl("money","Về tiền bạc, mình chỉ đưa một góc nhìn để tham khảo. Quyết định đầu tư vẫn cần bạn cân nhắc kỹ, và hỏi chuyên gia khi cần.")+"</p>";
  out.innerHTML="<p>"+(pack()?tpl("greetShort","Chào con thân mến, "):"Chào con thân mến, ")+esc(chartReading(ds,q))+"</p>"+extra+
   "<p class=\"note\">"+tpl("topicNote","Gợi ý tham khảo từ lá số của bạn, không phán chắc.")+"</p>"};
 window.DHTL_BASE={compute:compute,loadDataset:loadDataset,loadProfile:loadProfile,

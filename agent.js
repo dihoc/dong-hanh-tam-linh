@@ -83,7 +83,7 @@ function runEngine(p,text){
     case "hop":setVal("hop1",dobs[0]);setVal("hop2",dobs[1]);doHop();return grab("hopOut");
     case "tuvi":case "battu":{
       var ds=(window.DHTL_BASE)?DHTL_BASE.loadDataset():null;
-      if(ds){var td=aT();if(td)return "<p><b>"+esc(td.trait)+":</b> "+esc(ds.dayMaster.trait)+".</p><p><b>"+esc(td.year)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.yearRelation.text)+". <b>"+esc(td.month)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.monthRelation.text)+".</p><p>"+esc(td.fullPic).replace("{link}",'<a href="#nen-tang">'+esc(td.baseLink)+"</a>")+"</p>";return "<p><b>Con người lõi của bạn:</b> "+esc(ds.dayMaster.trait)+".</p><p><b>Năm nay:</b> nhịp "+esc(ds.current.yearRelation.text)+". <b>Tháng này:</b> nhịp "+esc(ds.current.monthRelation.text)+".</p><p>Bức tranh đầy đủ và nhịp từng giai đoạn ở mục <a href=\"#nen-tang\">Nền tảng của bạn</a> nhé.</p>"}
+      if(ds){var td=aT();if(td)return "<p><b>"+esc(td.trait)+":</b> "+esc(ds.dayMaster.trait)+".</p><p><b>"+esc(td.year)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.yearRelation.text)+". <b>"+esc(td.month)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.monthRelation.text)+".</p><p>"+esc(td.fullPic).replace("{link}",'<a href="#nen-tang">'+esc(td.baseLink)+"</a>")+"</p>";return "<p><b>Con người lõi của bạn:</b> "+esc(ds.dayMaster.trait)+".</p><p><b>Năm nay:</b> nhịp "+esc(ds.current.yearRelation.text)+". <b>Tháng này:</b> nhịp "+esc(ds.current.monthRelation.text)+".</p><p>Nền đầy đủ và nhịp từng giai đoạn ở mục <a href=\"#nen-tang\">Nền tảng của bạn</a> nhé.</p>"}
       setVal("tvDob",dobs[0]);setVal("btDob",dobs[0]);
       if(p.id==="tuvi"){doTuVi();return grab("tvOut")}doBatTu();return grab("btOut")}
     case "birthchart":setVal("bcDob",dobs[0]);doBirthChart();return grab("bcOut");
@@ -108,7 +108,7 @@ window.agentAsk=function(){
   var baseCtx=(window.DHTL_BASE)?DHTL_BASE.contextText(text):"";
   if(baseCtx)head+="<p>"+esc(baseCtx)+"</p>";
   else if(r.program.id==="tuvi"||r.program.id==="battu"||/cả đời|trọn đời|giai đoạn|năm nay|tháng tới/.test(norm(text)))
-    head+="<p>"+(T?esc(T.baseInvite).replace("{link}",'<a href="#nen-tang">'+esc(T.baseLink)+"</a>"):'Điều này xem trên nền tảng riêng của con sẽ sát hơn nhiều. Con kể một lần ngày giờ sinh ở mục <a href="#nen-tang">Nền tảng của bạn</a>, ông dựng bức tranh cả đời và nhịp từng giai đoạn cho con, rồi từ đó xem từng việc nhỏ.')+"</p>";
+    head+="<p>"+(T?esc(T.baseInvite).replace("{link}",'<a href="#nen-tang">'+esc(T.baseLink)+"</a>"):'Việc này xem trên nền riêng của con sẽ sát hơn. Con kể ngày giờ sinh một lần ở mục <a href="#nen-tang">Nền tảng của bạn</a>, ông dựng nền cả đời và nhịp từng giai đoạn cho con, rồi từ đó xem từng việc nhỏ.')+"</p>";
   var body=runEngine(r.program,text);
   if(body===null){
     /* Lõi/thời điểm: giao cho máy chính (giờ âm lịch hiện tại + chuỗi thời điểm bên dưới) */
