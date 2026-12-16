@@ -318,9 +318,18 @@ header.site .brand img{flex:0 0 auto}
 /* ===== Chuẩn thu phí: đo lường riêng tư trên máy khách + danh sách chờ + dữ liệu của bạn ===== */
 function dhtlStats(){try{return JSON.parse(localStorage.getItem('dhtl_stats')||'{}')}catch(e){return{}}}
 function dhtlSaveStats(v){try{localStorage.setItem('dhtl_stats',JSON.stringify(v))}catch(e){}}
-(function(){var v=dhtlStats(),today=new Date().toISOString().slice(0,10);v.first=v.first||today;v.days=v.days||{};v.days[today]=1;v.visits=(v.visits||0)+1;dhtlSaveStats(v);renderLocalStats();})();
+(function(){var v=dhtlStats(),today=new Date().toISOString().slice(0,10);v.first=v.first||today;v.days=v.days||{};v.days[today]=1;v.visits=(v.visits||0)+1;dhtlSaveStats(v);renderLocalStats();loadPoints();})();
 function renderLocalStats(){var el=document.getElementById('localStats');if(!el)return;var v=dhtlStats();var readings=0,journal=0,credits=0;try{readings=(JSON.parse(localStorage.getItem('dhtl_readings')||'[]')).length}catch(e){}try{journal=(JSON.parse(localStorage.getItem('dhtl_journal')||'[]')).length}catch(e){}try{credits=(JSON.parse(localStorage.getItem('dhtl_credits')||'[]')).length}catch(e){}var days=Object.keys(v.days||{}).length;var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.stats.replace('{days}',days).replace('{readings}',readings).replace('{journal}',journal).replace('{credits}',credits):'Trên máy này: bạn đã ghé '+days+' ngày khác nhau, có '+readings+' lượt đã hỏi, '+journal+' ghi chép nhật ký và '+credits+' lượt tặng đã ghi nhận. Số này chỉ ở trên máy của bạn, không gửi đi đâu.';}
 function planInterest(plan){var v=dhtlStats();v.plan=plan;v.planAt=new Date().toISOString();dhtlSaveStats(v);var el=document.getElementById('planThanks');if(el)var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.thanks.replace('{plan}',plan):'Cảm ơn bạn đã quan tâm gói '+plan+'. Hiện chưa thu tiền; khi mở bán, trang sẽ báo rõ trước nhé.';}
+function loadPoints(){var w;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
+ if(!w||typeof w.balance!=='number'){w={balance:300,welcome:1,ledger:[{d:new Date().toISOString(),n:300,why:'Tặng chào mừng 300 điểm'}]};savePoints(w)}
+ return w}
+function savePoints(w){try{localStorage.setItem('dhtl_points',JSON.stringify(w))}catch(e){}renderPoints()}
+function spendPoints(n,why){var w=loadPoints();if(w.balance<n)return false;w.balance-=n;w.ledger.unshift({d:new Date().toISOString(),n:-n,why:why});w.ledger=w.ledger.slice(0,100);savePoints(w);return true}
+function addPoints(n,why){var w=loadPoints();w.balance+=n;w.ledger.unshift({d:new Date().toISOString(),n:n,why:why});w.ledger=w.ledger.slice(0,100);savePoints(w);return w.balance}
+function renderPoints(){var el=document.getElementById('pointsBalance');if(!el)return;var w;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
+ if(!w)return;el.textContent='Bạn đang có '+w.balance+' điểm trên máy này (đã gồm 300 điểm chào mừng). Giai đoạn thử chưa thu tiền thật; hết điểm phần chính vẫn miễn phí, nạp điểm sẽ mở sau.'}
+function topupInterest(plan){planInterest(plan);var el=document.getElementById('pointsThanks');if(el)el.textContent='Cảm ơn bạn quan tâm '+plan+'. Hiện chưa thu tiền thật; khi mở nạp, trang sẽ báo rõ giá, hạn điểm và hoàn tiền trước nhé.'}
 function saveWaitlist(){var input=document.getElementById('waitEmail'),el=document.getElementById('waitThanks');var email=(input.value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.waitBad:'Bạn kiểm tra lại email giúp mình nhé, ví dụ ban@example.com.';return;}try{localStorage.setItem('dhtl_waitlist_email',email)}catch(e){}var v=dhtlStats();v.waitlist=1;dhtlSaveStats(v);var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);el.textContent=pk?pk.waitOk:'Đã lưu email trên máy của bạn. Khi hệ thống gửi thư thật sẵn sàng, trang sẽ hướng dẫn bạn xác nhận lại.';}
 function exportMyData(){var out={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('dhtl_')===0)out[k]=localStorage.getItem(k);}var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dong-hanh-tam-linh-du-lieu-cua-toi.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);}
 function deleteMyData(){var pk=(window.DHTL_PLAN&&DHTL_PLAN[curLang()]);if(!confirm(pk?pk.confirm:'Xoá nhật ký, hồ sơ, lượt tặng và dữ liệu Đồng Hành trên máy này? Việc này không khôi phục được.'))return;var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('dhtl_')===0)keys.push(k);}keys.forEach(function(k){localStorage.removeItem(k)});var el=document.getElementById('dataThanks');if(el)el.textContent=pk?pk.deleted:'Đã xoá dữ liệu Đồng Hành trên máy này.';renderLocalStats();}
@@ -595,11 +604,11 @@ details>*{display:block}
 <section id="chia-se"><h2>Chia sẻ niềm vui, nhận lượt xem miễn phí</h2>
 <p class="sub">Nếu lời gợi ý làm lòng bạn nhẹ hơn, bạn có thể chia sẻ video hoặc thẻ đẹp của mình để bạn bè cũng được chúc một câu. Phần này chỉ dành cho lúc bạn đã xem xong và thấy lòng nhẹ hơn. Đây là quà cảm ơn tự nguyện thôi, bạn không cần khen hay nói điều gì không thật đâu.</p>
 <div class="shareGrid">
-<div class="shareCard"><b>1 lượt</b><h3>Chia sẻ Facebook</h3><p>Đăng thẻ hoặc kết quả lên Facebook công khai, gửi link về đây, bạn nhận 1 lượt xem miễn phí.</p></div>
-<div class="shareCard"><b>3 lượt</b><h3>Đăng video TikTok / YouTube</h3><p>Đăng video dọc công khai lên TikTok hoặc YouTube, gửi link về đây, bạn nhận 3 lượt xem miễn phí.</p></div>
-<div class="shareCard"><b>+1 lượt</b><h3>Mời bạn bè</h3><p>Bạn bè dùng mã mời của bạn xem thử lần đầu xong, bạn được thêm 1 lượt. Bạn bè xem thử miễn phí, không cần đăng ký.</p></div>
+<div class="shareCard"><b>+30 điểm</b><h3>Chia sẻ Facebook</h3><p>Đăng thẻ hoặc kết quả lên Facebook công khai, gửi link về đây, bạn nhận 30 điểm.</p></div>
+<div class="shareCard"><b>+90 điểm</b><h3>Đăng video TikTok / YouTube</h3><p>Đăng video dọc công khai lên TikTok hoặc YouTube, gửi link về đây, bạn nhận 90 điểm.</p></div>
+<div class="shareCard"><b>+30 điểm</b><h3>Mời bạn bè</h3><p>Bạn bè dùng mã mời của bạn xem thử lần đầu xong, bạn được thêm 30 điểm. Bạn bè xem thử miễn phí, không cần đăng ký.</p></div>
 </div>
-<p class="note">Hiện trang chưa thu tiền nên lượt tặng được ghi nhận trước trên máy của bạn, để dùng khi mở bản trả phí. Mỗi tháng tối đa 9 lượt từ chia sẻ, mỗi lượt dùng trong 90 ngày. Mỗi bài đăng chỉ tính một lần. Bản này chưa có máy chủ xác thực nên lượt bạn bè mời sẽ được đối chiếu khi có tài khoản; bạn cứ giữ mã mời của mình nhé. Nội dung là nhân vật đồng hành AI, giải trí và tham khảo.</p>
+<p class="note">Hiện trang chưa thu tiền nên lượt tặng được ghi nhận trước trên máy của bạn, để dùng khi mở bản trả phí. Mỗi tháng tối đa 270 điểm từ chia sẻ, điểm tặng dùng trong 90 ngày. Mỗi bài đăng chỉ tính một lần. Bản này chưa có máy chủ xác thực nên lượt bạn bè mời sẽ được đối chiếu khi có tài khoản; bạn cứ giữ mã mời của mình nhé. Nội dung là nhân vật đồng hành AI, giải trí và tham khảo.</p>
 <h3>Mã mời riêng của bạn</h3>
 <div class="shareCode" id="shareCode">Đang tạo mã…</div>
 <div class="elRow" style="max-width:none"><input type="text" id="inviteLink" readonly aria-label="Liên kết mời bạn bè"><button class="main" type="button" onclick="copyInvite()" style="width:auto">Sao chép liên kết mời</button></div>
@@ -622,7 +631,8 @@ details>*{display:block}
 <div id="shareList"></div>
 </section>
 
-<section id="gia"><h2>Gói đồng hành sắp mở</h2>
+<section id="gia"><h2>Điểm đồng hành và gói sắp mở</h2>
+<div class="card"><h3>Ví điểm của bạn</h3><p id="pointsBalance" aria-live="polite">Đang mở ví điểm…</p><p class="note">Cách tính dự kiến: phần chính mỗi lượt 30 điểm, hỏi tiếp 10 điểm, mở phần sâu thêm 70 điểm. Chia sẻ Facebook tặng 30 điểm, video TikTok/YouTube tặng 90 điểm, mời bạn bè tặng 30 điểm. Điểm tặng dùng trong 90 ngày, điểm mua dự kiến 12 tháng, không đổi thành tiền mặt và không chuyển nhượng.</p><div class="elRow" style="max-width:none"><button class="btn" type="button" onclick="topupInterest('Nạp 29.000đ được 300 điểm')" style="width:auto">Nạp 29.000đ · 300 điểm (sắp mở)</button><button class="btn" type="button" onclick="topupInterest('Nạp 49.000đ được 600 điểm')" style="width:auto">49.000đ · 600 điểm</button><button class="btn" type="button" onclick="topupInterest('Nạp 99.000đ được 1.400 điểm')" style="width:auto">99.000đ · 1.400 điểm</button></div><p class="note" id="pointsThanks" aria-live="polite"></p></div>
 <p class="sub">Hiện nay bạn dùng miễn phí, chưa thu tiền. Các gói dưới đây là dự kiến để bạn xem trước; khi mở bán, giá và quyền lợi sẽ được báo rõ trước khi bạn quyết định, không tự trừ tiền.</p>
 <div class="priceGrid">
 <div class="priceCard"><span class="soon">Đang dùng</span><h3>Miễn phí</h3><b>0đ</b><ul><li>Buổi sáng cơ bản</li><li>Phần chính của mỗi lượt, khoảng 70% nội dung</li><li>3 lượt nhắn tin mỗi tháng khi mở bản trả phí</li><li>Đọc bài viết</li></ul><button class="btn" type="button" onclick="planInterest('Miễn phí')">Tôi quan tâm</button></div>
@@ -751,7 +761,7 @@ function cast(){syncSharedProfile();
  while(true){cp=(cp+4)%8||8;ct=(ct+6)%8||8;cd=(cd+4)%6||6;step++;
   don+=resultPack()?"\n"+fillTpl(resultPack().stage,{n:step,m:meanText(HEX[cp+","+ct])}):`\n  Chặng ${step}: ${MEAN[HEX[cp+","+ct]]||""}`;
   if(cp===u&&ct===l&&(cd>=4)===(m>=4))break}
- const bang=buildBang(u,l,m,ta,taE);window.__bang=bang;
+ const bang=buildBang(u,l,m,ta,taE);window.__bang=bang;window.__deepText='Diễn biến từng chặng:'+don+'\n\n'+interpretBang(bang);spendPoints(window.__follow?10:30,window.__follow?'Hỏi tiếp':'Phần chính một lượt');
  const L=plainLines(bang);
  const relPlain={"Huynh Đệ":"việc này ngang sức với bạn, quanh bạn có người cùng vai nên đôi lúc dễ va chạm",
   "Phụ Mẫu":"việc này như có bàn tay đỡ bạn, người giúp và giấy tờ đều thuận",
@@ -794,6 +804,13 @@ function showDeepBox(step){
  const d=document.createElement('div');d.className='deepBox';
  d.innerHTML='<h3>Phần sâu hơn — sắp mở</h3><p>Phần trên là phần chính, đủ để bạn hiểu việc và quyết định bước nhỏ tiếp theo. Khi gói sâu mở, bạn có thể xem thêm khoảng 30% chiều sâu: diễn biến từng chặng trong '+step+' chặng, thời điểm thuận nhất để chốt việc, đối chiếu nền tảng và giai đoạn hiện tại của bạn, cùng kế hoạch nhìn lại sau 7 và 30 ngày.</p><p><b>Dự kiến 29.000đ cho một lượt sâu.</b> Hiện chưa thu tiền và chưa khoá phần chính của bạn.</p><button class="btn" type="button" onclick="deepInterest(this)">Tôi muốn xem phần sâu khi mở</button><p class="note" aria-live="polite"></p>';
  th.appendChild(d);
+}
+function unlockDeep(btn){
+ var box=btn.parentElement;
+ if(!spendPoints(70,'Mở phần sâu')){var n=box.querySelector('.note');if(n)n.textContent='Điểm của bạn chưa đủ 70. Bạn chia sẻ Facebook nhận 30 điểm, đăng video nhận 90 điểm, hoặc chờ mở nạp điểm nhé. Phần chính ở trên vẫn đủ để bạn quyết định bước tiếp theo.';return}
+ var pre=document.createElement('div');pre.className='bubbleA';pre.textContent=window.__deepText||'Phần sâu đang được chuẩn bị.';
+ box.appendChild(pre);btn.disabled=true;btn.textContent='Đã mở phần sâu';
+ var n2=box.querySelector('.note');if(n2)n2.textContent='Đã trừ 70 điểm. Cảm ơn bạn đã đồng hành.';
 }
 function deepInterest(btn){
  try{var v=dhtlStats();v.deepInterest=(v.deepInterest||0)+1;v.deepInterestAt=new Date().toISOString();dhtlSaveStats(v);}catch(e){}
@@ -1710,9 +1727,9 @@ function submitShareLink(link,now){now=now||Date.now();
  if(mt>=9)return{ok:false,msg:'Tháng này bạn đã nhận đủ 9 lượt từ chia sẻ rồi. Tháng sau mình lại tặng tiếp nhé.'};
  if(mt+amount>9)amount=9-mt;
  var item={link:nl,platform:pl,amount:amount,at:now,expires:now+90*864e5};
- c.items.push(item);lsSet('dhtl_share_credits',c);
+ c.items.push(item);lsSet('dhtl_share_credits',c);addPoints(amount*30,'Chia sẻ '+pl);
  return{ok:true,amount:amount,platform:pl,total:validTotal(c.items,now),
-  msg:'Cảm ơn bạn đã chia sẻ niềm vui. Bạn nhận '+amount+' lượt xem miễn phí, hiện có '+validTotal(c.items,now)+' lượt còn hạn. Lượt được ghi nhận trước trên máy này, dùng khi mở bản trả phí nhé.'}}
+  msg:'Cảm ơn bạn đã chia sẻ niềm vui. Bạn nhận '+(amount*30)+' điểm vào ví trên máy này. Điểm tặng dùng trong 90 ngày nhé.'}}
 var shareState={topic:'chung'};
 function fmtDate(ts){return new Date(ts).toLocaleDateString('vi-VN')}
 function renderShare(){var codeEl=document.getElementById('shareCode');if(!codeEl)return;
@@ -1720,10 +1737,10 @@ function renderShare(){var codeEl=document.getElementById('shareCode');if(!codeE
  var il=document.getElementById('inviteLink');if(il)il.value=inviteLink();
  var c=loadCredits(),now=Date.now(),list=document.getElementById('shareList');
  if(list){if(!c.items.length)list.innerHTML='<p class="note">Bạn chưa ghi nhận lượt tặng nào. Chia sẻ xong gửi link vào ô trên nhé.</p>';
-  else list.innerHTML='<p class="note"><b>Bạn đang có '+validTotal(c.items,now)+' lượt còn hạn</b> (tháng này đã nhận '+monthTotal(c.items,now)+'/9 lượt).</p>'+
+  else list.innerHTML='<p class="note"><b>Tháng này bạn đã nhận '+(monthTotal(c.items,now)*30)+'/270 điểm từ chia sẻ.</b></p>'+
    c.items.slice().reverse().map(function(x){return '<p class="note">• '+
     ({facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube'}[x.platform]||x.platform)+
-    ': +'+x.amount+' lượt, nhận '+fmtDate(x.at)+', dùng trước '+fmtDate(x.expires)+(x.expires>now?'':' (đã hết hạn)')+'</p>'}).join('')}
+    ': +'+(x.amount*30)+' điểm, nhận '+fmtDate(x.at)+', dùng trước '+fmtDate(x.expires)+(x.expires>now?'':' (đã hết hạn)')+'</p>'}).join('')}
  drawPreview(0)}
 function wrap(ctx,text,x,y,maxW,lh){var words=(text||'').split(/\s+/),line='',yy=y;
  words.forEach(function(w){var t=line?line+' '+w:w;
