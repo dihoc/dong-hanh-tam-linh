@@ -1,8 +1,8 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy bạn. Việc nạp điểm và tài khoản
    vẫn cần mạng, mình không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-v24';
-var CORE = ['/', '/offline.html', '/logo.svg', '/manifest.webmanifest', '/pwa.js?v=20261216f', '/ui.css?v=20261216g', '/ui.js?v=20261216g', '/gon.css?v=20261216e', '/gon.js?v=20261216e', '/chat.css?v=20261216h', '/tuong-tay.js?v=20261216a', '/chat.js?v=20261216i', '/base.js?v=20261216e', '/agent.js?v=20261216e', '/account.js?v=20261216e', 'https://api.lll.vn/icon-192.png'];
+var CACHE = 'dong-hanh-v25';
+var CORE = ['/', '/offline.html', '/logo.svg', '/manifest.webmanifest', '/pwa.js?v=20261216f', '/ui.css?v=20261216h', '/ui.js?v=20261216g', '/gon.css?v=20261216e', '/gon.js?v=20261216e', '/chat.css?v=20261216i', '/tuong-tay.js?v=20261216a', '/chat.js?v=20261216j', '/base.js?v=20261216e', '/agent.js?v=20261216e', '/account.js?v=20261216e', 'https://api.lll.vn/icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

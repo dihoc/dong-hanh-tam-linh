@@ -173,3 +173,23 @@ header.site nav.menu #authBtn{
 header.site nav.menu #fontBtn,header.site nav.menu #langSel{
  display:block;width:100%!important;max-width:none!important;min-height:48px;margin:8px 0 4px;
 }
+
+/* Nền sáng một màu nhấn theo phác thảo thầy gửi 16/12/2026 14:14:
+   đầu/chân trang sáng, chữ lớn tương phản cao, nút to cho điện thoại. */
+body{background:#f4f7f5}
+header.site{background:#fff;border-bottom:1px solid #dfe7e1;box-shadow:none;color:#17211c}
+header.site .brand{color:#17211c!important}
+header.site #menuBtn{background:#fff;border:1.5px solid #cfdcd4;color:#17211c}
+header.site #menuBtn .bars i{background:#17211c}
+header.site nav.menu{border-top-color:#dfe7e1}
+header.site nav.menu a{color:#17211c}
+header.site nav.menu a:active{background:#e7ede9}
+footer.site{background:#eef3f0;color:#3d4a43}
+footer.site .brand{color:#17211c}
+footer.site nav.foot a{color:#3d4a43}
+.dh-bottomnav{background:#fff;border-top:1px solid #dfe7e1;box-shadow:0 -4px 18px rgba(23,33,28,.08)}
+.dh-bottomnav a{color:#5b6a62}
+.dh-bottomnav a.dh-on{background:#e7ede9;color:#14532d}
+.dh-bottomnav a.dh-on svg{color:#14532d}
+section{background:#fff;border-color:#dfe7e1;box-shadow:0 1px 3px rgba(23,33,28,.05)}
+.btn,button.main{background:#1d6f5c;color:#fff;box-shadow:none}

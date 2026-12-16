@@ -140,3 +140,61 @@ body.chatOnly main>details.chatShow{display:block}
   body.chatOnly #chatBox .note{font-size:13.5px!important;line-height:1.45;margin:2px 0 0}
   body.chatOnly footer.site{margin-top:14px;padding:14px 16px 18px}
 }
+
+/* Thiết kế lại theo phác thảo thầy gửi 16/12/2026 14:14:
+   một màn một việc, nền sáng trắng ngà, một màu nhấn xanh,
+   nút chính Nhận gợi ý, chủ đề nhanh, cách xem khác 3 + Xem thêm,
+   kết quả 3 ý, phần sâu khóa ngay dưới, hỏi tiếp/số dư rõ giá. */
+body.chatOnly{background:#f4f7f5;color:#17211c}
+body.chatOnly main{max-width:680px;padding-top:10px}
+#chatBox{max-width:640px;margin:10px auto}
+#chatBox .chatHead{text-align:left;margin:14px 2px 14px}
+#chatBox .chatHead h1{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ font-size:30px;font-weight:800;letter-spacing:-.02em;color:#17211c;margin:0 0 6px}
+#chatBox .chatHead p{display:block!important;font-size:17px;color:#5b6a62;margin:0}
+.chatMsg{background:#fff;border:1px solid #dfe7e1;border-radius:20px;
+ box-shadow:0 1px 3px rgba(23,33,28,.05);color:#17211c}
+.chatMsg.me{background:#1d6f5c;border-color:#1d6f5c;color:#fff}
+.chatChips button{border:1px solid #cfdcd4;background:#eef3f0;color:#17211c;font-weight:650}
+#chatForm{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:stretch;
+ position:static;background:transparent;padding:0;margin-top:14px}
+#chatInput{grid-column:1/-1;min-height:88px;padding:16px;border:1.5px solid #cfdcd4;
+ border-radius:18px;background:#fff;font-size:17px}
+#chatInput:focus{border-color:#1d6f5c;box-shadow:0 0 0 4px rgba(29,111,92,.14)}
+.topicChips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.topicChips button{min-height:48px;padding:10px 18px;border:0;border-radius:999px;
+ background:#e7ede9;color:#17211c;font-size:16px;font-weight:650;cursor:pointer}
+.topicChips button:active{background:#d3e2d9}
+#chatPhotoBtn{min-height:58px;border:1.5px solid #cfdcd4;border-radius:16px;background:#fff;color:#17211c}
+#chatSend{min-height:58px;border-radius:16px;background:#1d6f5c;color:#fff;
+ font-size:19px;font-weight:800;letter-spacing:.01em}
+#chatSend:active{background:#175c4c}
+.chatFree{text-align:center;color:#5b6a62;font-size:15px;margin:12px 0 0}
+.otherWays{margin-top:30px;border-top:1px solid #dfe7e1;padding-top:20px}
+.otherWays h2{font-family:system-ui,sans-serif;font-size:20px;color:#17211c;margin:0 0 12px}
+.otherGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.otherGrid button,.otherGrid a{display:flex;align-items:center;min-height:58px;
+ padding:14px 18px;border:1px solid #dfe7e1;border-radius:16px;background:#fff;
+ color:#17211c;font-size:17px;font-weight:650;text-decoration:none;cursor:pointer;text-align:left}
+.threeSteps{margin:24px 2px 0;padding-top:18px;border-top:1px solid #dfe7e1;
+ color:#5b6a62;font-size:16px}
+.homeLinks{margin:10px 2px 0;color:#5b6a62;font-size:15.5px}
+.homeLinks a{color:#3d4a43}
+.pointsPill{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;
+ border:1.5px solid #cfdcd4;border-radius:999px;background:#fff;color:#17211c!important;
+ font-size:15px;font-weight:750;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.resultTitle{font-family:system-ui,sans-serif;font-size:23px;color:#17211c;margin:0 0 8px}
+.resultThree{margin:0 0 14px;padding-left:22px;font-size:17px;line-height:1.65}
+.deepWrap .deepBox{border:0!important;border-radius:18px;background:#e9f1ec!important;
+ padding:18px!important;margin:0!important}
+.deepWrap .deepBox h3{color:#14532d}
+.deepWrap .deepBox .btn{width:100%;min-height:56px;border-radius:14px;
+ background:#1d6f5c!important;color:#fff!important;font-size:18px}
+.resultFoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ margin:14px 2px 0;color:#5b6a62;font-size:15.5px}
+@media(max-width:640px){
+ #chatBox .chatHead h1{font-size:27px}
+ body.chatOnly .chatMsg{font-size:16.5px}
+ .pointsPill{font-size:14px;padding:7px 11px}
+ header.site .brand{font-size:17px}
+}

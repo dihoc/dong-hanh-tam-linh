@@ -22,22 +22,55 @@ var box=document.createElement("section");
 box.id="chatBox";
 box.setAttribute("aria-label","Trò chuyện cùng Đồng Hành Tâm Linh");
 box.innerHTML=
- '<div class="chatHead"><h1>Có điều gì đang làm bạn băn khoăn?</h1>'+
- '<p>Bạn hãy kể ra những điều trong lòng nhé. Bạn muốn xem lá số, hỏi một việc, '+
- 'rút bài hay xem số điện thoại, bạn cứ gõ ra đây. Bạn muốn xem bàn tay hay khuôn mặt, '+
- 'bạn chạm nút Gửi ảnh bên dưới nhé.</p></div>'+
+ '<div class="chatHead"><h1>Điều gì đang làm bạn băn khoăn?</h1>'+
+ '<p>Kể ngắn gọn, mình gợi ý trong một phút.</p></div>'+
  '<div id="chatLog" aria-live="polite"></div>'+
  '<form id="chatForm"><label class="sr-only" for="chatInput" style="position:absolute;left:-9999px">'+
  'Bạn hãy kể ra những điều trong lòng</label>'+
- '<textarea id="chatInput" rows="1" placeholder="Bạn hãy kể ở đây nhé…"></textarea>'+
- '<button id="chatSend" type="submit">Gửi</button></form>'+
- '<p class="note" style="text-align:center;color:#5a6076">Phần chính miễn phí · '+
- 'Điều bạn kể lưu trên máy của bạn · Lòng rất nặng, bạn gọi '+
- '<a href="tel:115">cấp cứu 115</a> ngay nhé.</p>';
+ '<textarea id="chatInput" rows="2" placeholder="Ví dụ: Mình có nên nhận công việc mới này không?"></textarea>'+
+ '<div class="topicChips" aria-label="Chủ đề gợi ý">'+
+ '<button type="button" data-topic="Mình có nên nhận công việc mới này không?">Công việc</button>'+
+ '<button type="button" data-topic="Chuyện tình cảm của mình sắp tới ra sao?">Tình cảm</button>'+
+ '<button type="button" data-topic="Chuyện tiền bạc của mình sắp tới ra sao?">Tiền bạc</button>'+
+ '<button type="button" data-topic="Số điện thoại của mình có hợp với mình không?">Số điện thoại</button></div>'+
+ '<button id="chatSend" type="submit">Nhận gợi ý</button></form>'+
+ '<p class="note chatFree">Phần chính miễn phí · Điều bạn kể lưu trên máy của bạn · '+
+ 'Lòng rất nặng, bạn gọi <a href="tel:115">cấp cứu 115</a> ngay nhé.</p>'+
+ '<div class="otherWays"><h2>Cách xem khác</h2><div class="otherGrid">'+
+ '<button type="button" data-ask="Mình muốn rút 3 lá Tarot">Tarot</button>'+
+ '<button type="button" data-ask="Mình muốn xem thần số học">Thần số học</button>'+
+ '<button type="button" data-ask="Số điện thoại của mình có hợp với mình không?">Số điện thoại</button>'+
+ '<a href="xem-que.html">Xem thêm</a></div></div>'+
+ '<p class="threeSteps">3 bước: Kể · Đọc gợi ý · Hỏi tiếp</p>'+
+ '<p class="homeLinks"><a href="baiviet/">Bài viết nổi bật</a> · <a href="#hoi-dap">Hỏi đáp</a> · '+
+ '<a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a></p>';
 main.insertBefore(box,main.firstChild);
 document.body.classList.add("chatOnly");
 
 var log=$("chatLog"),input=$("chatInput"),form=$("chatForm");
+/* Phác thảo thầy gửi 16/12/2026 14:14: chủ đề nhanh chạm là điền sẵn,
+   cách xem khác chỉ 3 cách + Xem thêm, số dư luôn thấy ở góc trên. */
+box.querySelectorAll("[data-topic]").forEach(function(b){
+ b.addEventListener("click",function(){input.value=b.dataset.topic;input.focus();});
+});
+box.querySelectorAll("[data-ask]").forEach(function(b){
+ b.addEventListener("click",function(){send(b.dataset.ask);});
+});
+function balanceText(){
+ try{return (typeof pointsTotal==="function")?pointsTotal():null}catch(e){return null}
+}
+(function(){
+ var bar=document.querySelector("header.site .bar");
+ if(!bar||document.getElementById("pointsPill"))return;
+ var a=document.createElement("a");
+ a.id="pointsPill";a.href="#gia";a.className="pointsPill";
+ a.setAttribute("aria-label","Số dư điểm của bạn, chạm để xem điểm");
+ function paint(){var n=balanceText();a.textContent=(n==null?"Điểm":"Số dư: "+n+" điểm");}
+ paint();setInterval(paint,4000);
+ window.addEventListener("storage",paint);
+ var menuBtn=document.getElementById("menuBtn");
+ if(menuBtn)bar.insertBefore(a,menuBtn);else bar.appendChild(a);
+})();
 function scrollChat(el){
  var hdr=document.querySelector("header.site");
  var y=(el||box).getBoundingClientRect().top+window.scrollY-((hdr?hdr.offsetHeight:0)+10);
@@ -82,10 +115,8 @@ var START_CHIPS=[
  "Mình muốn gửi ảnh bàn tay hoặc khuôn mặt"
 ];
 function greet(){
- var g=addMsg("<p>Chào con thân mến, mình ở đây lắng nghe bạn. Bạn hãy kể ra những điều trong lòng nhé.</p>"+
-  "<p>Bạn muốn xem điều gì, bạn cứ gõ ra đây. Mình cần thêm điều gì, mình sẽ hỏi bạn từng bước một.</p>");
+ var g=addMsg("<p>Chào con thân mến, mình ở đây lắng nghe bạn. Bạn hãy kể ra những điều trong lòng nhé.</p>");
  g.classList.add("chatGreet");
- addChips(START_CHIPS).classList.add("startChips");
 }
 /* Bớt rối (thầy phê 16/12/2026 12:30): mục phụ chuyển vào Menu để
    đầu trang và chân trang gọn, khách chỉ thấy một ô chat. */
@@ -295,8 +326,19 @@ function moveDeepBox(th){
  var boxes=th.querySelectorAll(".deepBox");
  var db=boxes.length?boxes[boxes.length-1]:null;
  if(!db)return;
- var wrap=document.createElement("div");wrap.className="chatMsg";
- wrap.appendChild(db);log.appendChild(wrap);scrollChat(wrap);
+ var wrap=document.createElement("div");wrap.className="chatMsg deepWrap";
+ wrap.appendChild(db);
+ var foot=document.createElement("p");foot.className="resultFoot";
+ var n=balanceText();
+ foot.innerHTML="<span>Hỏi tiếp · 10 điểm</span>"+
+  (n==null?"":"<span>Số dư: "+n+" điểm</span>");
+ wrap.appendChild(foot);
+ log.appendChild(wrap);scrollChat(wrap);
+}
+function resultHTML(html){
+ return '<h2 class="resultTitle">Gợi ý cho bạn</h2>'+
+  '<ol class="resultThree"><li>Việc lúc này ra sao</li>'+
+  '<li>Điều còn ẩn bên trong</li><li>Hướng sắp tới</li></ol>'+html;
 }
 function runCore(text){
  setVal("q",text);
@@ -305,10 +347,10 @@ function runCore(text){
  var th=$("thread");
  var turns=th?th.querySelectorAll(".bubbleA"):[];
  var last=turns.length?turns[turns.length-1]:null;
- if(last)addMsg(last.innerHTML);
+ if(last)addMsg(resultHTML(last.innerHTML));
  else addMsg("<p>Mình nghe rồi đây. Bạn kể rõ thêm một chút điều đang băn khoăn nhé, mình xem cùng bạn ngay.</p>");
  moveDeepBox(th);
- addChips([["Mình muốn hỏi tiếp việc này (10 điểm)","follow"],
+ addChips([["Hỏi tiếp · 10 điểm","follow"],
   "Mình muốn xem lá số của mình","Mình muốn hỏi một điều khác"]);
 }
 function runFollow(text){
@@ -317,9 +359,9 @@ function runFollow(text){
  var th=$("thread");
  var turns=th?th.querySelectorAll(".bubbleA"):[];
  var last=turns.length?turns[turns.length-1]:null;
- if(last)addMsg(last.innerHTML);
+ if(last)addMsg(resultHTML(last.innerHTML));
  moveDeepBox(th);
- addChips([["Mình muốn hỏi tiếp việc này (10 điểm)","follow"],
+ addChips([["Hỏi tiếp · 10 điểm","follow"],
   "Mình muốn hỏi một điều khác"]);
 }
 function runTarot(q){
