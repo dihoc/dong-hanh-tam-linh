@@ -106,3 +106,37 @@ body.chatOnly main>details.chatShow{display:block}
   body.chatOnly footer.site p:nth-of-type(1),
   body.chatOnly footer.site p:nth-of-type(2){display:none}
 }
+
+/* Gọn một màn chat điện thoại (thầy chụp 16/12/2026 14:04):
+   đầu trang 3 hàng -> 1 hàng, gợi ý to chiếm màn -> lưới 2 cột,
+   ô nhập cụt chữ -> một dòng ngắn, thanh dưới trùng Menu -> bỏ
+   trên trang chủ. Chọn ngôn ngữ chuyển vào Menu (chat.js). */
+@media(max-width:640px){
+  body.chatOnly{padding-bottom:0}
+  body.chatOnly .dh-bottomnav{display:none}
+  body.chatOnly header.site{padding:6px 10px}
+  body.chatOnly header.site .bar{flex-wrap:nowrap;gap:8px;row-gap:0}
+  body.chatOnly header.site .brand{flex:1 1 auto;min-width:0;font-size:16px;gap:7px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.chatOnly header.site .brand img{width:30px;height:30px;flex:0 0 auto}
+  body.chatOnly .authBtn{order:initial;flex:0 1 auto;max-width:44vw;min-height:44px;
+    font-size:14.5px;padding:8px 12px;overflow:hidden;text-overflow:ellipsis}
+  body.chatOnly #menuBtn{order:initial;flex:0 0 auto;min-width:44px;min-height:44px;
+    padding:8px 11px;font-size:0;gap:0}
+  body.chatOnly header.site nav.menu #langSel{order:initial;flex:none;width:100%;
+    max-width:none;min-height:48px;margin-top:8px;font-size:16px}
+  body.chatOnly #chatBox{margin:6px auto 4px;padding:0 2px}
+  body.chatOnly #chatBox .chatHead{margin:0 0 6px}
+  body.chatOnly #chatBox .chatHead h1{font-size:20px}
+  body.chatOnly #chatLog{gap:8px;margin:0 0 8px}
+  body.chatOnly .chatMsg{font-size:16px;padding:11px 13px;border-radius:16px}
+  body.chatOnly .startChips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  body.chatOnly .startChips button{min-height:52px;padding:9px 12px;font-size:14.5px;
+    line-height:1.35;border-radius:16px;text-align:left}
+  body.chatOnly #chatForm{bottom:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  body.chatOnly #chatInput{min-height:50px;padding:12px 14px;font-size:16px}
+  body.chatOnly #chatPhotoBtn{min-width:50px;min-height:50px}
+  body.chatOnly #chatSend{min-height:50px;padding:0 16px}
+  body.chatOnly #chatBox .note{font-size:13.5px!important;line-height:1.45;margin:2px 0 0}
+  body.chatOnly footer.site{margin-top:14px;padding:14px 16px 18px}
+}

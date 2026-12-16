@@ -29,11 +29,11 @@ box.innerHTML=
  '<div id="chatLog" aria-live="polite"></div>'+
  '<form id="chatForm"><label class="sr-only" for="chatInput" style="position:absolute;left:-9999px">'+
  'Bạn hãy kể ra những điều trong lòng</label>'+
- '<textarea id="chatInput" rows="1" placeholder="Bạn hãy kể ở đây nhé, ví dụ: Mình muốn xem lá số của mình"></textarea>'+
+ '<textarea id="chatInput" rows="1" placeholder="Bạn hãy kể ở đây nhé…"></textarea>'+
  '<button id="chatSend" type="submit">Gửi</button></form>'+
- '<p class="note" style="text-align:center;font-size:15px;color:#5a6076">Phần chính bạn đọc miễn phí, '+
- 'bạn không cần đăng ký đâu. Điều bạn kể lưu trên máy của bạn thôi. '+
- 'Nếu lòng bạn đang rất nặng, bạn hãy gọi <a href="tel:115">cấp cứu 115</a> ngay nhé.</p>';
+ '<p class="note" style="text-align:center;color:#5a6076">Phần chính miễn phí · '+
+ 'Điều bạn kể lưu trên máy của bạn · Lòng rất nặng, bạn gọi '+
+ '<a href="tel:115">cấp cứu 115</a> ngay nhé.</p>';
 main.insertBefore(box,main.firstChild);
 document.body.classList.add("chatOnly");
 
@@ -103,6 +103,24 @@ function greet(){
    e.preventDefault();if(window.toggleFont)toggleFont();});}
   menu.appendChild(a);
  });
+})();
+
+/* Chọn ngôn ngữ vào Menu, đầu trang một hàng (thầy chụp 16/12/2026
+   14:04: đầu trang 3 hàng, "Tiếng Việt" cụt chữ). Bộ dịch gắn
+   #langSel vào đầu trang sau khi tải, nên theo dõi rồi chuyển vào
+   Menu; khách mở Menu là chọn được ngôn ngữ. */
+(function(){
+ var menu=document.getElementById("siteMenu");
+ if(!menu)return;
+ function moveLang(){
+  var sel=document.getElementById("langSel");
+  if(sel&&sel.parentNode!==menu)menu.appendChild(sel);
+ }
+ moveLang();
+ if(window.MutationObserver){
+  var bar=document.querySelector("header.site .bar");
+  if(bar)new MutationObserver(moveLang).observe(bar,{childList:true});
+ }
 })();
 
 /* ---------- mở một mục phía dưới khi khách bấm liên kết ---------- */
