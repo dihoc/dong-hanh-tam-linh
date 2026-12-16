@@ -6,27 +6,27 @@
 (function(){
 "use strict";
 var KB=[
-{id:"core",name:"Xem quẻ",price:"3 lượt đầu miễn phí · bản sâu dự kiến 29.000đ",kw:["quẻ","kinh dịch","mai hoa","lục hào","liên hoa","gieo"],ex:{in:"P=28,T=22",ans:"Lôi Thuỷ Giải, động 2; TA Chấn Mộc, SỰ Khảm Thuỷ Phụ Mẫu sinh TA; Hổ Ký Tế, Biến Dự"}},
+{id:"core",name:"Xem quẻ",price:"3 lượt đầu miễn phí · bản sâu sau này 29.000đ",kw:["quẻ","kinh dịch","mai hoa","lục hào","liên hoa","gieo"],ex:{in:"P=28,T=22",ans:"Lôi Thuỷ Giải, động 2; TA Chấn Mộc, SỰ Khảm Thuỷ Phụ Mẫu sinh TA; Hổ Ký Tế, Biến Dự"}},
 {id:"time",name:"Thời điểm",price:"Miễn phí",kw:["khi nào","bao giờ","thời gian","thời điểm","mấy giờ","ngày nào","chiều nay","sáng mai","tuần này","tháng này","năm nay","ký hợp đồng được không","xuất hành"],ex:{in:"Chỉ câu hỏi, không dữ kiện",ans:"Dùng giờ hiện tại âm lịch Việt Nam gieo quẻ + chuỗi Độn tìm chặng thuận + ngày tốt/giờ đẹp"}},
-{id:"tarot",name:"Tarot",price:"Rút 3 lá, dự kiến 19.000đ",kw:["tarot","rút bài","lá bài"],ex:{in:"Rút 3 lá",ans:"Vị trí: việc lúc này / điều còn ẩn / hướng đi sắp tới"}},
-{id:"numerology",name:"Thần số học",price:"Bản báo cáo dự kiến 49.000đ",kw:["thần số","con số đường đời","số chủ đạo"],ex:{in:"01/01/1990",ans:"Đường đời 3 — sáng tạo, biểu đạt"}},
+{id:"tarot",name:"Tarot",price:"Rút 3 lá, sau này 19.000đ",kw:["tarot","rút bài","lá bài"],ex:{in:"Rút 3 lá",ans:"Ba lá: việc lúc này / điều bạn chưa nhìn rõ / bạn nên đi hướng nào"}},
+{id:"numerology",name:"Thần số học",price:"Bản đầy đủ sau này 49.000đ",kw:["thần số","con số đường đời","số chủ đạo"],ex:{in:"01/01/1990",ans:"Đường đời 3 — sáng tạo, biểu đạt"}},
 {id:"astro",name:"Chiêm tinh mặt trời",price:"Nằm trong gói tháng",kw:["cung hoàng đạo","chiêm tinh","mặt trời","horoscope"],ex:{in:"01/01/1990",ans:"Ma Kết, nhóm Đất"}},
-{id:"cards",name:"Bài Tây",price:"Giá dự kiến 19.000đ",kw:["bài tây","52 lá"],ex:{in:"Rút 3 lá",ans:"Chất Cơ/Rô/Chuồn/Bích đọc nhịp việc"}},
-{id:"lenormand",name:"Lenormand",price:"Giá dự kiến 19.000đ",kw:["lenormand"],ex:{in:"Rút 3 lá",ans:"Đọc cặp lá kề thành một câu chuyện"}},
+{id:"cards",name:"Bài Tây",price:"Sau này 19.000đ",kw:["bài tây","52 lá"],ex:{in:"Rút 3 lá",ans:"Chất Cơ, Rô, Chuồn, Bích nói việc của bạn ra sao"}},
+{id:"lenormand",name:"Lenormand",price:"Sau này 19.000đ",kw:["lenormand"],ex:{in:"Rút 3 lá",ans:"Đọc cặp lá kề thành một câu chuyện"}},
 {id:"rune",name:"Rune",price:"Miễn phí",kw:["rune"],ex:{in:"Bốc 1 rune",ans:"Ý nghĩa ký tự cổ cho hôm nay"}},
-{id:"dream",name:"Giải giấc mơ",price:"Bản sâu dự kiến 19.000đ",kw:["mơ thấy","giấc mơ","ác mộng","nằm mơ"],ex:{in:"Mơ thấy rắn và nước",ans:"Biểu tượng chuyển hoá + cảm xúc, lời nhẹ"}},
+{id:"dream",name:"Giải giấc mơ",price:"Bản sâu sau này 19.000đ",kw:["mơ thấy","giấc mơ","ác mộng","nằm mơ"],ex:{in:"Mơ thấy rắn và nước",ans:"Điều bạn thấy trong mơ và lòng bạn lúc mơ, mình nói bằng lời nhẹ"}},
 {id:"goodday",name:"Chọn ngày tốt",price:"Miễn phí",kw:["ngày tốt","khai trương","động thổ","cưới hỏi","nhập trạch","giờ hoàng đạo"],ex:{in:"20/12/2026",ans:"Lịch âm + trực ngày, gợi ý thuận/cẩn trọng"}},
-{id:"sim",name:"Số điện thoại · biển số",price:"Bản sâu dự kiến 19.000đ",kw:["số điện thoại","biển số","sim","số nhà"],ex:{in:"0900 000 000",ans:"Tách đôi cộng chữ số từng nửa, luận nhịp số"}},
+{id:"sim",name:"Số điện thoại · biển số",price:"Bản sâu sau này 19.000đ",kw:["số điện thoại","biển số","sim","số nhà"],ex:{in:"0900 000 000",ans:"Tách đôi dãy số, cộng chữ số từng nửa, rồi mình nói dãy số hợp với bạn ra sao"}},
 {id:"xam",name:"Xin xăm",price:"Miễn phí",kw:["xin xăm","lắc xăm","quẻ xăm"],ex:{in:"Lắc xăm",ans:"Một quẻ xăm lời thường, không mạo danh đền"}},
-{id:"hop",name:"Hợp tuổi · hợp đôi",price:"Giá dự kiến 49.000đ",kw:["hợp tuổi","hợp đôi","hai tuổi","vợ chồng","người yêu hợp"],ex:{in:"01/01/1990 + 02/02/1992",ans:"Ngũ hành hai năm sinh, nhịp hợp/cần nhường"}},
-{id:"tuvi",name:"Tử Vi",price:"Bản trọn đời dự kiến 129.000đ",kw:["tử vi","lá số","cung mệnh","sao hạn"],ex:{in:"01/01/1990",ans:"Mệnh/cung cơ bản; trọn đời chờ kiểm chứng an sao"}},
-{id:"battu",name:"Bát Tự",price:"Giá dự kiến 99.000đ",kw:["bát tự","tứ trụ","saju"],ex:{in:"01/01/1990",ans:"Hành năm sinh + nhịp năm nay; đầy đủ cần giờ sinh"}},
-{id:"phongthuy",name:"Phong thủy nhà",price:"Giá dự kiến 99.000đ",kw:["phong thủy","hướng nhà","bàn làm việc","phòng ngủ"],ex:{in:"1990 + hướng Đông Nam",ans:"Cung phi đối chiếu hướng nhà"}},
-{id:"birthchart",name:"Bản đồ sao",price:"Giá dự kiến 99.000đ",kw:["bản đồ sao","birth chart","cung mọc"],ex:{in:"01/01/1990",ans:"Mặt trời/mặt trăng gần đúng; đầy đủ cần giờ+nơi sinh"}},
+{id:"hop",name:"Hợp tuổi · hợp đôi",price:"Sau này 49.000đ",kw:["hợp tuổi","hợp đôi","hai tuổi","vợ chồng","người yêu hợp"],ex:{in:"01/01/1990 + 02/02/1992",ans:"Năm sinh của hai bạn hợp nhau ra sao, chỗ nào cần nhường nhau"}},
+{id:"tuvi",name:"Tử Vi",price:"Bản trọn đời sau này 129.000đ",kw:["tử vi","lá số","cung mệnh","sao hạn"],ex:{in:"01/01/1990",ans:"Phần cơ bản về mệnh và cung của bạn; bản trọn đời mình kiểm tra kỹ xong mới mở"}},
+{id:"battu",name:"Bát Tự",price:"Sau này 99.000đ",kw:["bát tự","tứ trụ","saju"],ex:{in:"01/01/1990",ans:"Năm sinh của bạn thuộc nhóm nào, năm nay của bạn ra sao; bản đầy đủ cần giờ sinh"}},
+{id:"phongthuy",name:"Phong thủy nhà",price:"Sau này 99.000đ",kw:["phong thủy","hướng nhà","bàn làm việc","phòng ngủ"],ex:{in:"1990 + hướng Đông Nam",ans:"Hướng nhà có hợp với năm sinh của bạn không"}},
+{id:"birthchart",name:"Bản đồ sao",price:"Sau này 99.000đ",kw:["bản đồ sao","birth chart","cung mọc"],ex:{in:"01/01/1990",ans:"Mặt trời và mặt trăng gần đúng; bản đầy đủ cần giờ sinh và nơi sinh"}},
 {id:"oracle",name:"Thẻ Oracle",price:"Nằm trong gói tháng",kw:["oracle","thẻ chữa lành"],ex:{in:"Rút 1 thẻ",ans:"Lời nhắn chữa lành hôm nay"}},
-{id:"baraja",name:"Baraja",price:"Giá dự kiến 19.000đ",kw:["baraja"],ex:{in:"Rút 3 lá",ans:"Bốn chất baraja Địa Trung Hải"}},
-{id:"palm",name:"Chỉ tay",price:"Bản sâu dự kiến 49.000đ",kw:["chỉ tay","đường đời trên tay","bàn tay"],ex:{in:"Đường đời dài rõ",ans:"Tự quan sát, không chẩn đoán bệnh/tuổi thọ"}},
-{id:"face",name:"Nhân tướng",price:"Giá dự kiến 49.000đ",kw:["nhân tướng","tướng mặt","nốt ruồi"],ex:{in:"Tự mô tả",ans:"Toàn cục, ánh mắt, khí sắc; không xếp hạng ngoại hình"}}
+{id:"baraja",name:"Baraja",price:"Sau này 19.000đ",kw:["baraja"],ex:{in:"Rút 3 lá",ans:"Bốn chất bài Baraja của vùng Địa Trung Hải"}},
+{id:"palm",name:"Chỉ tay",price:"Bản sâu sau này 49.000đ",kw:["chỉ tay","đường đời trên tay","bàn tay"],ex:{in:"Đường đời dài rõ",ans:"Bạn tự nhìn bàn tay mình, mình không nói về bệnh hay tuổi thọ"}},
+{id:"face",name:"Nhân tướng",price:"Sau này 49.000đ",kw:["nhân tướng","tướng mặt","nốt ruồi"],ex:{in:"Tự mô tả",ans:"Khuôn mặt, ánh mắt, sắc mặt của bạn; mình không chấm điểm ngoại hình"}}
 ];
 var TOPICS=[
 {id:"time",label:"thời điểm",kw:["khi nào","bao giờ","mấy giờ","chiều nay","sáng mai","tuần này","tháng này","năm nay","thời gian","thời điểm","ngày nào"]},
@@ -83,7 +83,7 @@ function runEngine(p,text){
     case "hop":setVal("hop1",dobs[0]);setVal("hop2",dobs[1]);doHop();return grab("hopOut");
     case "tuvi":case "battu":{
       var ds=(window.DHTL_BASE)?DHTL_BASE.loadDataset():null;
-      if(ds){var td=aT();if(td)return "<p><b>"+esc(td.trait)+":</b> "+esc(ds.dayMaster.trait)+".</p><p><b>"+esc(td.year)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.yearRelation.text)+". <b>"+esc(td.month)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.monthRelation.text)+".</p><p>"+esc(td.fullPic).replace("{link}",'<a href="#nen-tang">'+esc(td.baseLink)+"</a>")+"</p>";return "<p><b>Con người của bạn:</b> bạn "+esc(ds.dayMaster.trait)+".</p><p><b>Năm nay:</b> nhịp "+esc(ds.current.yearRelation.text)+".</p><p><b>Tháng này:</b> nhịp "+esc(ds.current.monthRelation.text)+".</p><p>Bạn muốn xem đầy đủ hơn không? Bạn ghé mục <a href=\"#nen-tang\">Nền tảng của bạn</a> nhé. Ở đó có bức tranh cả đời và nhịp từng giai đoạn của bạn.</p>"}
+      if(ds){var td=aT();if(td)return "<p><b>"+esc(td.trait)+":</b> "+esc(ds.dayMaster.trait)+".</p><p><b>"+esc(td.year)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.yearRelation.text)+". <b>"+esc(td.month)+":</b> "+esc(td.rhythm)+" "+esc(ds.current.monthRelation.text)+".</p><p>"+esc(td.fullPic).replace("{link}",'<a href="#nen-tang">'+esc(td.baseLink)+"</a>")+"</p>";return "<p><b>Con người của bạn:</b> bạn "+esc(ds.dayMaster.trait)+".</p><p><b>Năm nay:</b> "+esc(ds.current.yearRelation.text)+".</p><p><b>Tháng này:</b> "+esc(ds.current.monthRelation.text)+".</p><p>Bạn muốn xem đầy đủ hơn không? Bạn ghé mục <a href=\"#nen-tang\">Hiểu bạn hơn một chút</a> nhé. Ở đó mình nhớ cả đời bạn và từng khoảng tuổi của bạn.</p>"}
       setVal("tvDob",dobs[0]);setVal("btDob",dobs[0]);
       if(p.id==="tuvi"){doTuVi();return grab("tvOut")}doBatTu();return grab("btOut")}
     case "birthchart":setVal("bcDob",dobs[0]);doBirthChart();return grab("bcOut");
@@ -91,7 +91,7 @@ function runEngine(p,text){
     case "baraja":drawBaraja();return grab("barajaOut");
     case "palm":doPalm();return grab("palmOut");
     case "face":{var tf=aT();return "<p>"+esc(tf?tf.face:"Bạn kể mình nghe điều bạn thấy rõ nhất trên gương mặt mình lúc này nhé. Ánh mắt, sắc mặt hay nếp cười đều được. Mình sẽ gợi ý nhẹ nhàng từ đó. Mình không xếp hạng ngoại hình đâu. Mình cũng không phán số phận từ hình dáng của bạn.")+"</p>"}
-    case "phongthuy":{var tp=aT();return "<p>"+esc(tp?tp.phong:"Bạn cho mình năm sinh và hướng nhà nhé. Bạn điền ở mục Phong thủy nhà ngay phía dưới. Mình đối chiếu giúp bạn ngay.")+"</p>"}
+    case "phongthuy":{var tp=aT();return "<p>"+esc(tp?tp.phong:"Bạn cho mình năm sinh và hướng nhà nhé. Bạn điền ở mục Phong thủy nhà ngay phía dưới. Mình xem giúp bạn ngay.")+"</p>"}
     default:return null; /* core/time: dùng luồng chính */
   }
 }
@@ -108,19 +108,19 @@ window.agentAsk=function(){
   var baseCtx=(window.DHTL_BASE)?DHTL_BASE.contextText(text):"";
   if(baseCtx)head+="<p>"+esc(baseCtx)+"</p>";
   else if(r.program.id==="tuvi"||r.program.id==="battu"||/cả đời|trọn đời|giai đoạn|năm nay|tháng tới/.test(norm(text)))
-    head+="<p>"+(T?esc(T.baseInvite).replace("{link}",'<a href="#nen-tang">'+esc(T.baseLink)+"</a>"):'Việc này xem trên nền riêng của bạn sẽ sát hơn đấy. Bạn kể ngày giờ sinh một lần ở mục <a href="#nen-tang">Nền tảng của bạn</a> nhé. Mình sẽ dựng bức tranh cả đời và nhịp từng giai đoạn cho bạn. Từ đó, mình xem từng việc nhỏ cùng bạn.')+"</p>";
+    head+="<p>"+(T?esc(T.baseInvite).replace("{link}",'<a href="#nen-tang">'+esc(T.baseLink)+"</a>"):'Việc này mình biết thêm về bạn thì gợi ý sát hơn đấy. Bạn kể ngày giờ sinh một lần ở mục <a href="#nen-tang">Hiểu bạn hơn một chút</a> nhé. Mình nhớ cả đời bạn và từng khoảng tuổi của bạn. Rồi mình xem từng việc nhỏ cùng bạn.')+"</p>";
   var body=runEngine(r.program,text);
   if(body===null){
     /* Lõi/thời điểm: giao cho máy chính (giờ âm lịch hiện tại + chuỗi thời điểm bên dưới) */
     setVal("q",text);if(typeof mode==="function")mode("none");
     if(typeof cast==="function")cast();
-    body="<p>"+(T?esc(T.core.replace("{time}",r.program.id==="time"?T.coreTime:"")):"Mình đã xem theo khoảnh khắc bạn kể"+(r.program.id==="time"?" và nhịp thời gian sắp tới":"")+". Lời gợi ý chi tiết đang ở mục Nhắn tin xem nhanh, ngay phía trên. Bạn cuộn lên một chút là thấy nhé. Bước nhỏ cho hôm nay: bạn chọn một việc thật nhỏ và làm cho xong. Làm xong rồi, bạn quay lại kể mình nghe. Bạn muốn hỏi tiếp điều gì nữa không?")+"</p>";
+    body="<p>"+(T?esc(T.core.replace("{time}",r.program.id==="time"?T.coreTime:"")):"Mình đã xem theo lúc bạn kể"+(r.program.id==="time"?" và thời gian sắp tới":"")+". Lời gợi ý đầy đủ đang ở mục Nhắn tin xem nhanh, ngay phía trên. Bạn cuộn lên một chút là thấy nhé. Bước nhỏ cho hôm nay: bạn chọn một việc thật nhỏ và làm cho xong. Làm xong rồi, bạn quay lại kể mình nghe. Bạn muốn hỏi tiếp điều gì nữa không?")+"</p>";
     var th=document.getElementById("thread");if(th)th.scrollIntoView({behavior:"smooth",block:"center"});
   }
   var price=T&&T.price[r.program.id]?T.price[r.program.id]:r.program.price;
   var closing=(!T&&["core","time","face","phongthuy"].indexOf(r.program.id)<0)
     ?"<p>Bước nhỏ tiếp theo: bạn chọn một điều dễ làm nhất trong lời gợi ý trên và thử ngay hôm nay nhé. Bạn muốn hỏi tiếp điều gì nữa không? Cứ kể ngắn gọn, mình xem cùng bạn.</p>":"";
-  out.innerHTML=head+body+closing+"<p class=\"note\">"+(T?esc(T.note.replace("{price}",price)):"Nhân vật đồng hành AI · Đây là gợi ý để bạn tham khảo. Quyết định cuối cùng vẫn là của bạn · "+esc(price)+(/^(Miễn phí|Nằm trong)/.test(price)?".":" (hiện chưa thu tiền)."))+"</p>"
+  out.innerHTML=head+body+closing+"<p class=\"note\">"+(T?esc(T.note.replace("{price}",price)):"Nhân vật đồng hành AI · Bạn đọc để cân nhắc thêm thôi nhé. Quyết định cuối cùng vẫn là của bạn · "+esc(price)+(/^(Miễn phí|Nằm trong)/.test(price)?".":" (hiện chưa thu tiền)."))+"</p>"
     +"<div class=\"tabs\"><button type=\"button\" onclick=\"agentFeedback('Đúng nhiều')\">"+esc(T?T.fb[0]:"Đúng nhiều")+"</button><button type=\"button\" onclick=\"agentFeedback('Đúng một phần')\">"+esc(T?T.fb[1]:"Đúng một phần")+"</button><button type=\"button\" onclick=\"agentFeedback('Chưa đúng')\">"+esc(T?T.fb[2]:"Chưa đúng")+"</button></div><p class=\"note\" id=\"agentThanks\"></p>";
 };
 window.agentFeedback=function(v){
