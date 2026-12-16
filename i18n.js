@@ -75,6 +75,8 @@ function apply(lang){
  translateNode(document.body,dict);
  document.documentElement.lang=(lang==='vi'?'vi':lang);
  if(TITLES[lang]&&/^(\/|\/index\.html)$/.test(location.pathname))document.title=TITLES[lang];
+ var ACCT={vi:'Tài khoản của bạn — Đồng Hành Tâm Linh',en:'Your account — Đồng Hành Tâm Linh',th:'บัญชีของคุณ — Đồng Hành Tâm Linh',ko:'내 계정 — Đồng Hành Tâm Linh',ja:'あなたのアカウント — Đồng Hành Tâm Linh',es:'Tu cuenta — Đồng Hành Tâm Linh'};
+ if(ACCT[lang]&&/tai-khoan\.html$/.test(location.pathname))document.title=ACCT[lang];
  window.__dhtlLang=lang;
  var sel=document.getElementById('langSel');if(sel)sel.value=lang;
   if(window.renderDaily)try{renderDaily()}catch(e){} if(window.renderLocalStats)try{renderLocalStats()}catch(e){}
