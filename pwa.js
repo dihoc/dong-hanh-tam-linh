@@ -283,7 +283,7 @@
     /* iPhone không tự mời cài, nên mình nhẹ nhàng mời sau vài giây.
        Android chờ trình duyệt sẵn sàng (beforeinstallprompt) hoặc mời luôn
        để khách bấm vào là thấy từng bước. */
-    if (!standalone) setTimeout(showBanner, 4000);
+    if (!standalone) setTimeout(showBanner, 25000);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

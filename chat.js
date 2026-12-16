@@ -82,10 +82,28 @@ var START_CHIPS=[
  "Mình muốn gửi ảnh bàn tay hoặc khuôn mặt"
 ];
 function greet(){
- addMsg("<p>Chào con thân mến, mình ở đây lắng nghe bạn. Bạn hãy kể ra những điều trong lòng nhé.</p>"+
+ var g=addMsg("<p>Chào con thân mến, mình ở đây lắng nghe bạn. Bạn hãy kể ra những điều trong lòng nhé.</p>"+
   "<p>Bạn muốn xem điều gì, bạn cứ gõ ra đây. Mình cần thêm điều gì, mình sẽ hỏi bạn từng bước một.</p>");
- addChips(START_CHIPS);
+ g.classList.add("chatGreet");
+ addChips(START_CHIPS).classList.add("startChips");
 }
+/* Bớt rối (thầy phê 16/12/2026 12:30): mục phụ chuyển vào Menu để
+   đầu trang và chân trang gọn, khách chỉ thấy một ô chat. */
+(function(){
+ var menu=document.getElementById("siteMenu");
+ if(!menu||menu.querySelector(".chatMenuExtra"))return;
+ var extra=[["Chữ to hơn",null],["Riêng tư","chinh-sach-rieng-tu.html"],
+  ["Điều khoản","dieu-khoan.html"],["Hoàn tiền","hoan-tien.html"],
+  ["Giới thiệu","gioi-thieu.html"]];
+ extra.forEach(function(it){
+  var a=document.createElement("a");
+  a.className="chatMenuExtra";a.textContent=it[0];
+  if(it[1])a.href=it[1];
+  else{a.href="#";a.addEventListener("click",function(e){
+   e.preventDefault();if(window.toggleFont)toggleFont();});}
+  menu.appendChild(a);
+ });
+})();
 
 /* ---------- mở một mục phía dưới khi khách bấm liên kết ---------- */
 function reveal(hash){

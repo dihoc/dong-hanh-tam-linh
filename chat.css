@@ -78,3 +78,31 @@ body.chatOnly main>details.chatShow{display:block}
   #chatPhotoPending{align-items:flex-start}
   #chatPhotoPending img{width:64px;height:64px}
 }
+
+/* Bớt rối trang chủ điện thoại (thầy phê 16/12/2026 12:30 "nhìn rối quá"):
+   đầu trang từ 3 hàng xuống 2 hàng mỏng, một ô chat là việc duy nhất
+   trước mắt khách. Chữ to hơn chuyển vào Menu, chân trang chỉ giữ
+   miễn trừ + nhãn AI + 115, liên kết pháp lý nằm trong Menu. */
+@media(max-width:640px){
+  body.chatOnly header.site{padding:6px 10px}
+  body.chatOnly header.site .bar{row-gap:6px;gap:6px}
+  body.chatOnly header.site .brand{font-size:17px;gap:7px}
+  body.chatOnly header.site .brand img{width:32px;height:32px}
+  body.chatOnly #fontBtn{display:none}
+  body.chatOnly .authBtn{order:3;flex:1 1 auto;min-height:44px;font-size:15.5px;padding:8px 12px}
+  body.chatOnly #langSel{order:4;flex:0 0 96px;min-height:44px;font-size:14.5px}
+  body.chatOnly #menuBtn{min-height:44px;padding:7px 10px}
+  body.chatOnly #chatBox{margin:8px auto 6px}
+  body.chatOnly #chatBox .chatHead{margin:2px 0 8px}
+  body.chatOnly #chatBox .chatHead h1{font-size:22px;margin:0}
+  body.chatOnly #chatBox .chatHead p{display:none}
+  body.chatOnly .chatGreet p+p{display:none}
+  body.chatOnly .chatMsg{padding:12px 14px}
+  body.chatOnly .startChips button:nth-child(n+5){display:none}
+  body.chatOnly .chatChips button{min-height:46px;padding:9px 14px;font-size:15.5px}
+  body.chatOnly footer.site{padding:16px 16px 20px;margin-top:20px;font-size:14px}
+  body.chatOnly footer.site .brand,
+  body.chatOnly footer.site nav.foot,
+  body.chatOnly footer.site p:nth-of-type(1),
+  body.chatOnly footer.site p:nth-of-type(2){display:none}
+}
