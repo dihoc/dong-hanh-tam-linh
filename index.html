@@ -499,6 +499,14 @@ details>*{display:block}
 
 <section id="cach-xem"><h2>Chọn cách xem bạn thích</h2>
 <p class="sub">Ngoài hai cách ở trên, bạn có thể thử các cách xem nổi tiếng trên thế giới. Hiện nay dùng miễn phí; giá ghi kèm là giá dự kiến khi mở gói, chưa thu tiền.</p>
+<div class="card" id="khu-vuc" style="margin-bottom:18px"><h3>🌍 Cách xem hợp với nơi bạn sống</h3>
+<p id="regionGuess">Mình tự đoán khu vực từ ngôn ngữ và múi giờ trên máy bạn — không xin vị trí, không gửi đi đâu. Chưa đúng thì bạn chọn lại nhé.</p>
+<label for="regionSel">Khu vực của bạn</label>
+<select id="regionSel" onchange="setRegion(this.value)">
+<option value="vn">Việt Nam</option><option value="eastasia">Đông Á</option><option value="sea">Đông Nam Á</option><option value="southasia">Nam Á</option><option value="europe">Châu Âu</option><option value="northamerica">Bắc Mỹ</option><option value="latam">Mỹ Latinh</option><option value="africa">Châu Phi</option><option value="middleeast">Trung Đông</option>
+</select>
+<div id="regionOut" aria-live="polite"></div>
+<p class="note">Dù ở khu vực nào, nền tảng gốc của bạn vẫn là một mạch: bức tranh cả đời, nhịp từng giai đoạn, rồi việc cụ thể trước mắt. Khu vực chỉ giúp mình gợi ý cách xem quen thuộc với bạn trước.</p></div>
 <div class="card" style="margin-bottom:18px"><h3>Kể một điều, mình tự chọn cách xem giúp bạn</h3>
 <p>Bạn chỉ cần kể điều đang băn khoăn. Hỏi về thời gian, tình cảm, công việc, tiền bạc hay giấc mơ — mình tự chọn cách xem phù hợp bên dưới, bạn không cần biết tên phương pháp. Thích cách nào riêng thì chọn ở ô bên cạnh.</p>
 <textarea id="agentQ" rows="2" placeholder="Ví dụ: Khi nào mình nên ký hợp đồng? Hoặc: Mình mơ thấy rắn và nước" aria-label="Điều bạn băn khoăn"></textarea>
@@ -1863,4 +1871,58 @@ function doPalm(){document.getElementById('palmOut').innerHTML='<p>'+PALM[+docum
 </script>
 <script src="base.js" defer></script>
 <script src="agent.js" defer></script>
+
+<script>
+var DHTL_REGIONS={
+ vn:{label:'Việt Nam',lang:'Tiếng Việt',methods:['Xem quẻ hỏi việc','Tử Vi','Bát Tự','Chọn ngày tốt','Xin xăm','Số điện thoại · biển số','Hợp tuổi'],price:'Miễn phí nay · sâu dự kiến 19.000–29.000đ, trọn đời 129.000đ',note:'Cách quen thuộc nhất với bạn được đưa lên đầu.'},
+ eastasia:{label:'Đông Á',lang:'한국어 · 日本語 · 繁體中文 · English',methods:['Xem quẻ hỏi việc','Tử Vi','Bát Tự','Phong thủy nhà','Chỉ tay','Hợp tuổi'],price:'Free now · deep from about US$1–5',note:'Nền tảng gốc và nhịp giai đoạn được nhấn mạnh.'},
+ sea:{label:'Đông Nam Á',lang:'ไทย · Filipino · English · Tiếng Việt',methods:['Tarot','Chiêm tinh mặt trời','Thần số học','Chọn ngày tốt','Giải giấc mơ'],price:'Free now · deep from about US$1–3',note:'Cách xem nhẹ, nhanh, hợp điện thoại được đưa lên đầu.'},
+ southasia:{label:'Nam Á',lang:'हिन्दी · English',methods:['Thần số học','Chỉ tay','Chiêm tinh mặt trời','Giải giấc mơ'],price:'Free now · specialist reports later',note:'Bản chuyên sâu theo truyền thống bản địa chỉ mở khi có chuyên gia kiểm chứng.'},
+ europe:{label:'Châu Âu',lang:'English · Français · Español · Português',methods:['Tarot','Lenormand','Rune','Bản đồ sao','Thần số học','Thẻ Oracle'],price:'Free now · monthly from about US$4.99',note:'Bài và bản đồ sao được đưa lên đầu.'},
+ northamerica:{label:'Bắc Mỹ',lang:'English · Español · Français',methods:['Chiêm tinh mặt trời','Bản đồ sao','Tarot','Thần số học','Hợp tuổi · hợp đôi','Giải giấc mơ'],price:'Free now · monthly from about US$4.99',note:'Nhịp hằng ngày và hợp đôi được đưa lên đầu.'},
+ latam:{label:'Mỹ Latinh',lang:'Español · Português',methods:['Tarot','Baraja','Chiêm tinh mặt trời','Thần số học','Thẻ Oracle'],price:'Free now · deep from about US$1–3',note:'Bài quen thuộc khu vực được đưa lên đầu.'},
+ africa:{label:'Châu Phi',lang:'English · Français · Português',methods:['Tarot','Chiêm tinh mặt trời','Thần số học','Thẻ Oracle','Giải giấc mơ'],price:'Free now · monthly from about US$2.99',note:'Chỉ cách phổ thông, tôn trọng truyền thống bản địa, không mô phỏng nghi lễ thiêng.'},
+ middleeast:{label:'Trung Đông',lang:'English',methods:['Nhật ký chữa lành','Thẻ Oracle','Thần số học nhẹ nhàng'],price:'Free',note:'Nơi bói toán bị hạn chế, mình chỉ gợi ý tự soi chiếu và chữa lành, không xem bói.'}
+};
+function guessRegion(){
+ try{var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');var lang=(navigator.language||'').toLowerCase();
+  if(tz.indexOf('Ho_Chi_Minh')>-1||lang.indexOf('vi')===0)return 'vn';
+  if(/Tokyo|Seoul|Taipei|Hong_Kong|Shanghai/.test(tz)||/^(ja|ko|zh)/.test(lang))return 'eastasia';
+  if(/Bangkok|Manila|Jakarta|Kuala_Lumpur|Singapore/.test(tz)||/^(th|fil|id|ms)/.test(lang))return 'sea';
+  if(/Kolkata|Karachi|Dhaka|Colombo/.test(tz)||/^(hi|ur|bn)/.test(lang))return 'southasia';
+  if(/Europe\//.test(tz)||/^(fr|de|it|nl|pl)/.test(lang))return 'europe';
+  if(/America\/(New_York|Chicago|Denver|Los_Angeles|Toronto|Vancouver)/.test(tz))return 'northamerica';
+  if(/America\/(Mexico|Sao_Paulo|Argentina|Bogota|Lima|Santiago)/.test(tz)||/^(es|pt)/.test(lang))return 'latam';
+  if(/Africa\//.test(tz))return 'africa';
+  if(/Asia\/(Dubai|Riyadh|Qatar|Kuwait|Baghdad|Tehran)/.test(tz)||lang.indexOf('ar')===0)return 'middleeast';
+ }catch(e){}
+ return 'vn';
+}
+function setRegion(v){
+ try{localStorage.setItem('dhtl_region',v)}catch(e){}
+ var r=DHTL_REGIONS[v]||DHTL_REGIONS.vn;
+ var sel=document.getElementById('regionSel'); if(sel)sel.value=v;
+ var out=document.getElementById('regionOut');
+ if(out)out.innerHTML='<p><b>'+r.label+'</b> · '+r.lang+'</p><p>Cách xem gợi ý cho bạn: <b>'+r.methods.join(' · ')+'</b></p><p>'+r.price+'. '+r.note+'</p>';
+ // highlight matching cards
+ var cards=document.querySelectorAll('#cach-xem .grid .card');
+ cards.forEach(function(c){
+   var h=c.querySelector('h3'); if(!h)return;
+   var t=h.textContent.replace(/^[^\wÀ-ỹ]+/,'').trim();
+   var hit=r.methods.some(function(m){return t.indexOf(m.split(' ·')[0])>-1||m.indexOf(t)>-1});
+   c.style.outline=hit?'3px solid #c9a227':'';
+   c.style.order=hit?'-1':'0';
+   var old=c.querySelector('.region-badge'); if(old)old.remove();
+   if(hit){var b=document.createElement('p');b.className='region-badge';b.innerHTML='<b>★ Hợp khu vực của bạn</b>';c.appendChild(b);}
+ });
+ var grid=document.querySelector('#cach-xem .grid'); if(grid)grid.style.display='grid';
+}
+document.addEventListener('DOMContentLoaded',function(){
+ var saved=''; try{saved=localStorage.getItem('dhtl_region')||''}catch(e){}
+ var v=saved||guessRegion();
+ var g=document.getElementById('regionGuess');
+ if(g&&!saved)g.textContent='Mình đoán bạn ở khu vực '+DHTL_REGIONS[v].label+' từ ngôn ngữ và múi giờ trên máy bạn — không xin vị trí, không gửi đi đâu. Chưa đúng thì bạn chọn lại nhé.';
+ setRegion(v);
+});
+</script>
 </body></html>
