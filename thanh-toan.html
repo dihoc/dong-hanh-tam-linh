@@ -6,7 +6,7 @@
 <h1>Nạp điểm đồng hành</h1>
 <p class="note"><b>Đồng Hành Tâm Linh do một cá nhân vận hành</b>, không phải công ty. Điểm là quyền dùng dịch vụ trên trang này, không phải tiền, không đổi thành tiền mặt, không chuyển nhượng. Nội dung là gợi ý tham khảo có hỗ trợ AI, không hứa chắc kết quả. Bạn cần hỗ trợ, bạn gửi thư về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> nhé.</p>
 <div class="card" id="tai-khoan"><h2>Tài khoản của bạn</h2><div id="accountBox"><p>Bạn đăng nhập thì điểm đã mua nằm trong ví của bạn, đổi máy vẫn dùng tiếp được nhé. Bạn chưa có tài khoản, bạn tạo bằng email và mật khẩu ngay tại đây được bạn ạ.</p></div></div>
-<div class="card"><h2>1. Chọn gói điểm</h2><p>Mình tính bằng một đơn vị duy nhất là <b>điểm đồng hành</b>. Bốn cách chính (hỏi việc, Tarot, thần số học, số điện thoại) đều vậy: phần chính miễn phí, mở phần sâu 70 điểm một lần, hỏi tiếp trong cuộc trò chuyện hỏi việc 10 điểm một câu. Bạn chỉ trả tiền khi tự chọn nạp điểm, mình không tự trừ tiền và không tự gia hạn.</p>
+<div class="card"><h2>1. Chọn gói điểm</h2><p>Mình tính bằng một đơn vị duy nhất là <b>điểm đồng hành</b>. Phần đầu bạn đọc miễn phí. Lá số trọn đời là 100 điểm, mở một lần. Hỏi việc sâu là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Mình luôn hỏi bạn trước khi trừ điểm. Bạn chỉ trả tiền khi tự chọn nạp điểm, mình không tự trừ tiền và không tự gia hạn.</p>
 <label>Gói nạp<select id="pack"><option value="19000|200">Gói đầu 19.000đ — 200 điểm (khoảng 95đ một điểm, đủ mở gần 3 phần sâu)</option><option value="49000|600">49.000đ — 600 điểm (khoảng 82đ một điểm)</option><option value="99000|1400">99.000đ — 1.400 điểm (khoảng 71đ một điểm)</option></select></label>
 <label>Email nhận xác nhận<input id="email" type="email" placeholder="Ví dụ: ban@email.com" autocomplete="email"></label>
 <label><input id="agree" type="checkbox" style="width:auto"> Mình đủ 18 tuổi, đã đọc <a href="dieu-khoan.html">Điều khoản</a> và <a href="hoan-tien.html">Hoàn tiền</a>, hiểu điểm mua dùng trong 12 tháng.</label>
@@ -37,7 +37,7 @@ function creditPoints(code,points){
  var claimed=[];try{claimed=JSON.parse(localStorage.getItem('dhtl_claimed_orders')||'[]')}catch(e){}
  if(claimed.indexOf(code)>=0)return false;
  var w=null;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
- if(!w||typeof w.balance!=='number')w={balance:30,welcome:1,ledger:[{d:new Date().toISOString(),n:30,why:'Mình tặng bạn 30 điểm chào mừng'}]};
+ if(!w||typeof w.balance!=='number')w={balance:100,welcome:1,welcome100:1,ledger:[{d:new Date().toISOString(),n:100,why:'Mình tặng bạn 100 điểm chào mừng'}]};
  w.balance+=points;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:points,why:'Bạn nạp điểm, mã đơn '+code});w.ledger=w.ledger.slice(0,100);
  try{localStorage.setItem('dhtl_points',JSON.stringify(w));claimed.push(code);localStorage.setItem('dhtl_claimed_orders',JSON.stringify(claimed))}catch(e){}
  return true}

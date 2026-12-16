@@ -403,13 +403,26 @@ function morningChartLine(ds){
  if(!ds||!ds.fullChart)return "";
  var fc=ds.fullChart;
  return tpl("morning","Trên lá số của bạn, hôm nay rõ nhất là {d}. Giờ này nghiêng về {h}. Cả tháng này, điều chung nhất là {m}. Bạn cứ thong thả đi từng bước nhỏ nhé.",{d:tr(fc.luuNhat.plain),h:tr(fc.luuThoi.plain),m:tr(fc.luuNguyet.plain)})}
+function chartKey(ds){return ds&&ds.profile?ds.profile.dob+"|"+(ds.profile.hourChi||""):""}
+function chartUnlocked(ds){try{return localStorage.getItem("dhtl_chart_unlocked")===chartKey(ds)}catch(e){return false}}
+window.unlockChart=function(){
+ var ds=loadDataset();if(!ds)return;
+ var total=typeof pointsTotal==="function"?pointsTotal():0;
+ var note=document.getElementById("chartUnlockNote");
+ if(total<100){if(note)note.innerHTML="Điểm của bạn chưa đủ 100, bạn còn thiếu "+(100-total)+" điểm. Bạn điểm danh mỗi ngày được 10 điểm, chia sẻ được thêm điểm, hoặc <a href=\"thanh-toan.html\">nạp gói đầu 19.000đ được 200 điểm</a> nhé. Phần đầu ở trên bạn vẫn đọc miễn phí nhé.";return}
+ if(typeof confirmSpend==="function"&&!confirmSpend(100,"Lá số trọn đời"))return;
+ if(typeof spendPoints!=="function"||!spendPoints(100,"Mở lá số trọn đời")){if(note)note.textContent="Mình chưa trừ được điểm bạn ạ. Bạn thử lại giúp mình nhé.";return}
+ try{localStorage.setItem("dhtl_chart_unlocked",chartKey(ds))}catch(e){}
+ render();
+ var box=document.getElementById("baseOut");if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+};
 function render(){
  var box=document.getElementById("baseOut");if(!box)return;
  var ds=loadDataset();
  var form=document.getElementById("baseForm");
  if(!ds){box.innerHTML=tpl("empty","<p>Bạn điền giúp mình một lần ở trên nhé. Mình sẽ dựng nền riêng cho bạn và lưu ngay trên máy này. Từ đó, mỗi câu bạn hỏi, mình đều nhớ lại điều bạn đã kể trước.</p>");return}
  if(form)form.hidden=true;
- var c=ds.current,dm=ds.dayMaster;
+ var c=ds.current,dm=ds.dayMaster,unlocked=chartUnlocked(ds);
  var stage=ds.chart&&ds.chart.daiVan
   ?"<p>"+tpl("stage","<b>Giai đoạn hiện tại của bạn:</b> khoảng tuổi {a}–{b}. Nhịp của giai đoạn này là {rel}. Giai đoạn kế tiếp bắt đầu vào khoảng tuổi {next}.",{a:ds.chart.daiVan.fromAge,b:ds.chart.daiVan.toAge,rel:esc(tr(ds.chart.daiVan.relation.text)),next:ds.chart.daiVan.nextFromAge})+"</p>"
   :"<p>"+tpl("stagePlain","<b>Giai đoạn hiện tại của bạn:</b> {stage}.{add}",{stage:esc(tr(c.lifeStage)),add:ds.profile.hourChi?"":tpl("stageAdd"," Bạn kể thêm khoảng giờ sinh và giới tính nhé, nếu bạn muốn mình tính rõ từng khoảng mười năm cho bạn.")})+"</p>";
@@ -420,10 +433,11 @@ function render(){
   "<p>"+tpl("yearMonth","<b>Năm nay:</b> nhịp {y}. <b>Tháng này:</b> nhịp {m}.",{y:esc(tr(c.yearRelation.text)),m:esc(tr(c.monthRelation.text))})+"</p>"+
   (ds.tree?"<p>"+tpl("todayHour","<b>Hôm nay:</b> nhịp {d}. <b>Giờ này:</b> nhịp {h}.",{d:esc(tr(ds.tree.day.relation.text)),h:esc(tr(ds.tree.hour.relation.text))})+"</p>":"")+
   "<p>"+tpl("fromNow","Từ nay, bạn cứ hỏi mình bất cứ việc gì nhé. Việc trong tháng tới, công việc, tình cảm hay một quyết định cụ thể đều được. Mình nhớ lại điều bạn đã kể trước, rồi mới xem việc nhỏ cùng bạn. Như vậy mình gợi ý sát với bạn hơn. Bạn muốn bắt đầu bằng điều gì?")+"</p>"+
-  (ds.fullChart?"<p>"+tpl("explore","<b>Bạn muốn xem thêm lĩnh vực nào?</b> Bạn bấm một nút dưới đây nhé. Mình đọc ngay từ lá số của bạn cho bạn nghe.")+"</p><div class=\"tabs\">"+
+  (ds.fullChart&&unlocked?"<p>"+tpl("explore","<b>Bạn muốn xem thêm lĩnh vực nào?</b> Bạn bấm một nút dưới đây nhé. Mình đọc ngay từ lá số của bạn cho bạn nghe.")+"</p><div class=\"tabs\">"+
    [["work","Công việc"],["money","Tiền bạc"],["love","Tình cảm"],["family","Gia đình"],["health","Sức khoẻ tinh thần"],["home","Nhà cửa"],["travel","Đi xa"],["friends","Bạn bè · đối tác"],["year","Năm nay"],["month","Tháng này"],["today","Hôm nay · giờ này"]].map(function(x){return "<button type=\"button\" onclick=\"chartTopic(\'"+x[0]+"\')\">"+esc(tr(x[1]))+"</button>"}).join("")+"</div><div id=\"chartTopicOut\" aria-live=\"polite\"></div>":"")+
+  (ds.fullChart&&!unlocked?"<div class=\"deepBox\"><h3>Lá số trọn đời của bạn</h3><p>Phần đầu ở trên bạn đọc miễn phí nhé. Bạn mở lá số trọn đời, bạn xem thêm 12 lĩnh vực trong đời mình: công việc, tiền bạc, tình cảm, gia đình, sức khoẻ tinh thần, nhà cửa, đi xa và bạn bè. Bạn cũng xem từng khoảng mười năm, năm nay, tháng này, hôm nay và giờ này.</p><div class=\"deepPreview\"><p><b>Bạn xem trước một đoạn nhé:</b> năm nay điều nổi bật với bạn là "+esc(tr(ds.fullChart.luuNien.plain))+".</p><p class=\"blur\" aria-hidden=\"true\">Từng khoảng mười năm và 12 lĩnh vực của bạn sẽ nằm ở phần còn lại.</p></div><p><b>Lá số trọn đời là 100 điểm, bạn mở một lần rồi xem lại không trừ thêm.</b> Khách mới mình tặng 100 điểm chào mừng. Mình luôn nói rõ số dư trước và sau, rồi hỏi bạn trước khi trừ điểm.</p><button class=\"btn\" type=\"button\" onclick=\"unlockChart()\">Mình muốn mở lá số trọn đời bằng 100 điểm</button><p class=\"note\" id=\"chartUnlockNote\" aria-live=\"polite\"></p></div>":"")+
   "<p class=\"note\">"+tpl("note","Đây là điều mình nhớ về bạn để dùng lâu dài. Mình không nói chắc về số phận của bạn đâu nhé. Bản sâu hơn mình đang kiểm tra kỹ, xong mới mở cho bạn.")+"</p>"+
-  (ds.fullChart?"<details><summary>"+tpl("mapSummary","Xem 12 phần trong lá số của bạn")+"</summary>"+
+  (ds.fullChart&&unlocked?"<details><summary>"+tpl("mapSummary","Xem 12 phần trong lá số của bạn")+"</summary>"+
    ds.fullChart.palaces.map(function(pl){return "<p><b>"+esc(tr(pl.plain))+"</b>"+(pl.isThan?tpl("than"," (nơi bạn gửi gắm nhiều nhất)"):"")+": "+
     (pl.stars.length?pl.stars.map(function(st){return (st.kind==="main"?"<b>"+esc(st.name)+"</b>":esc(st.name))+(st.plain?" — "+esc(tr(st.plain)):"")+(st.hoa?" ("+esc(tr(st.hoa))+")":"")}).join("; ")
      :tpl("emptyPalace","phần này chưa có sao chính, nên mình xem thêm phần đối diện để gợi ý cho bạn"))+"</p>"}).join("")+
@@ -477,6 +491,7 @@ window.deleteBaseProfile=function(){
 window.chartTopic=function(id){
  var ds=loadDataset(),out=document.getElementById("chartTopicOut");
  if(!ds||!out)return;
+ if(!chartUnlocked(ds)){out.innerHTML="<p>Bạn mở lá số trọn đời bằng 100 điểm ở trên trước nhé. Phần đầu bạn vẫn đọc miễn phí.</p>";return}
  var q={work:"công việc của mình",money:"tiền bạc của mình",love:"tình cảm của mình",
   family:"gia đình của mình",health:"sức khoẻ tinh thần của mình",home:"nhà cửa của mình",
   travel:"đi xa",friends:"bạn bè đối tác",year:"năm nay",month:"tháng này",today:"hôm nay"}[id]||"";
