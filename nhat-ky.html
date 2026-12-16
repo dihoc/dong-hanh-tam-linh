@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhật ký của bạn — Đồng Hành Tâm Linh</title>
+<meta name="description" content="Ghi lại cảm xúc hôm nay và những điều bạn đã kể, xem lòng mình thay đổi ra sao theo từng ngày.">
+<link rel="canonical" href="https://lll.vn/nhat-ky.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
+<meta property="og:title" content="Nhật ký của bạn — Đồng Hành Tâm Linh">
+<meta property="og:description" content="Hôm nay lòng bạn thế nào? Chọn cảm xúc, viết vài dòng nếu bạn muốn, rồi giữ lại cho riêng mình.">
+<meta property="og:url" content="https://lll.vn/nhat-ky.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lll.vn/logo.svg">
+<meta name="theme-color" content="#f4f7f5">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f7f5;color:#17211c;margin:0;line-height:1.6;font-size:18px}
+header.site{background:#fff;border-bottom:1px solid #dfe7e1;padding:14px 20px}
+header.site .bar{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;color:#17211c;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menuBtn{background:#fff;border:1.5px solid #cfdcd4;color:#17211c;border-radius:12px;min-height:48px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;flex:0 0 auto}
+nav.menu{display:none;max-width:640px;margin:12px auto 0}
+nav.menu.open{display:block}
+nav.menu a{display:flex;align-items:center;min-height:52px;padding:8px 14px;color:#17211c;text-decoration:none;border-radius:12px;font-weight:600}
+nav.menu a:active,nav.menu a[aria-current]{background:#e7ede9}
+nav.menu .authBtn{background:#1d6f5c;color:#fff;justify-content:center;margin:4px 0 10px;text-align:center}
+main{max-width:640px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:30px;line-height:1.25;margin:6px 0 18px}
+.card{background:#fff;border:1px solid #dfe7e1;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 1px 3px rgba(23,33,28,.05)}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mood{background:#fff;color:#17211c;border:1.5px solid #cfdcd4;border-radius:14px;min-height:56px;padding:12px 6px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.mood[aria-pressed="true"]{border-color:#1d6f5c;box-shadow:inset 0 0 0 1.5px #1d6f5c;background:#eef5f1;color:#14532d}
+textarea{width:100%;box-sizing:border-box;border:1.5px solid #cfdcd4;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;min-height:96px;background:#fff;color:#17211c;margin-top:14px;resize:vertical}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:#1d6f5c;color:#fff;border:0;border-radius:16px;padding:16px 22px;font:inherit;font-size:19px;font-weight:800;min-height:58px;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn:active{transform:scale(.98)}
+.note{color:#5b6a62;font-size:16px;margin:12px 0 0}
+h2{font-size:22px;margin:26px 0 4px}
+.entry{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:16px 2px;border-bottom:1px solid #e7ede9}
+.entry:last-child{border-bottom:0}
+.entry b{display:block;line-height:1.4;overflow-wrap:anywhere}
+.entry small{color:#5b6a62}
+.pill{flex:0 0 auto;border-radius:999px;padding:5px 12px;font-size:15px;font-weight:800;margin-top:2px}
+.pill.peace{background:#dcefe4;color:#14532d}
+.pill.joy{background:#fdf0d3;color:#7a5410}
+.pill.worry{background:#fde8d7;color:#8a4b12}
+.pill.tired{background:#e8e9f2;color:#3d4468}
+.pill.hope{background:#dcefe4;color:#14532d}
+.pill.sad{background:#e3e9f5;color:#2f4a73}
+.del{background:none;border:0;color:#5b6a62;font:inherit;font-size:15px;font-weight:700;min-height:48px;padding:6px 2px;cursor:pointer}
+.footRow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;color:#5b6a62;font-size:16px;margin-top:14px}
+.footRow button{background:none;border:0;color:#14532d;font:inherit;font-weight:800;min-height:48px;padding:6px 2px;cursor:pointer}
+.crisis{border:1.5px solid #c0392b;background:#fdf1ef;border-radius:16px;padding:18px;margin-top:16px}
+.crisis b{color:#8f2418}
+.crisis a{display:flex;align-items:center;justify-content:center;background:#c0392b;color:#fff;border-radius:14px;min-height:56px;font-weight:800;text-decoration:none;margin-top:12px}
+footer.site{background:#eef3f0;color:#3d4a43;padding:24px 20px;font-size:16px}
+footer.site div{max-width:640px;margin:0 auto}
+footer.site a{color:#3d4a43}
+.skip{position:absolute;left:-9999px;top:0;background:#14532d;color:#fff;padding:14px 20px;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #1d6f5c;outline-offset:2px}
+@media(max-width:430px){.moods{grid-template-columns:repeat(2,1fr)}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="ui.css?v=20261216n"></head><body>
+<a class="skip" href="#noi-dung">Mời bạn tới nội dung chính</a>
+<header class="site"><div class="bar">
+<a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="38" height="38">Đồng Hành Tâm Linh</a>
+<button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button></div>
+<nav class="menu" id="siteMenu" aria-label="Mục chính">
+<a id="authBtn" class="authBtn" href="tai-khoan.html">Đăng nhập / Đăng ký</a>
+<a href="./">Trang chủ</a>
+<a href="baiviet/">Bài viết</a>
+<a href="nhat-ky.html" aria-current="page">Nhật ký</a>
+<a href="diem.html">Điểm</a>
+<a href="./#hoi-dap">Hỏi đáp</a>
+</nav></header>
+<main id="noi-dung" tabindex="-1">
+<h1>Hôm nay lòng bạn thế nào?</h1>
+
+<section class="card" aria-label="Ghi nhật ký hôm nay">
+<div class="moods" id="moods" role="group" aria-label="Chọn cảm xúc của bạn hôm nay">
+<button class="mood" type="button" data-mood="Bình yên" aria-pressed="false">Bình yên</button>
+<button class="mood" type="button" data-mood="Vui" aria-pressed="false">Vui</button>
+<button class="mood" type="button" data-mood="Lo lắng" aria-pressed="false">Lo lắng</button>
+<button class="mood" type="button" data-mood="Mệt mỏi" aria-pressed="false">Mệt mỏi</button>
+<button class="mood" type="button" data-mood="Hy vọng" aria-pressed="false">Hy vọng</button>
+<button class="mood" type="button" data-mood="Buồn" aria-pressed="false">Buồn</button>
+</div>
+<textarea id="jText" rows="3" placeholder="Điều mình đang lo nhất lúc này là…" aria-label="Viết vài dòng cho hôm nay, nếu bạn muốn"></textarea>
+<button class="btn" id="saveBtn" type="button">Lưu nhật ký</button>
+<p class="note" id="saveNote" aria-live="polite">Bạn chỉ cần chọn cảm xúc thôi cũng được, viết thêm là tuỳ bạn. Nhật ký ở trên máy này của bạn, không đi đâu cả.</p>
+<div class="crisis" id="crisisBox" hidden>
+<b>Mình ở đây với bạn. Bạn đừng ở một mình lúc này nhé.</b>
+<p>Điều bạn vừa viết làm mình lo cho bạn. Bạn hãy gọi cấp cứu 115 ngay, hoặc nhờ người thân bên cạnh ở cùng bạn lúc này nhé. Mình không lưu dòng này vào nhật ký.</p>
+<a href="tel:115">Bạn gọi cấp cứu 115 ngay nhé</a>
+</div>
+</section>
+
+<section class="card" aria-label="Những lần trước">
+<h2 style="margin-top:0">Những lần trước</h2>
+<div id="entryList"></div>
+<div class="footRow">
+<span>Nhật ký đang ở trên máy này</span>
+<span><button id="exportBtn" type="button">Tải về</button> · <button id="clearBtn" type="button">Xoá</button></span>
+</div>
+<p class="note" id="footNote" aria-live="polite"></p>
+</section>
+</main>
+<footer class="site"><div>
+<p><a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p>
+<p>Nội dung ở đây được chuẩn bị với sự hỗ trợ của trí tuệ nhân tạo, chỉ để tham khảo và tự soi chiếu. Nếu lòng bạn đang rất nặng, bạn hãy gọi cấp cứu 115 ngay nhé.</p>
+</div></footer>
+<script>
+(function(){
+"use strict";
+var MOOD_CLASS={'Bình yên':'peace','Vui':'joy','Lo lắng':'worry','Mệt mỏi':'tired','Hy vọng':'hope','Buồn':'sad'};
+var selected='';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(key){try{var a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveJournal(a){try{localStorage.setItem('dhtl_journal',JSON.stringify(a.slice(0,100)))}catch(e){}}
+function crisisText(t){t=(t||'').toLowerCase();
+ var nd=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ return /tu tu|tu hai|muon chet|khong muon song|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay/.test(nd)}
+function topicOf(q){q=(q||'').toLowerCase();
+ if(/việc|công việc|hợp đồng|sếp|kinh doanh|làm ăn/.test(q))return'Công việc';
+ if(/tình|yêu|người ấy|duyên|cưới|chia tay/.test(q))return'Tình cảm';
+ if(/tiền|tài|vay|đầu tư/.test(q))return'Tiền bạc';
+ if(/số điện thoại|sim|biển số/.test(q))return'Số điện thoại';
+ if(/lá số|tử vi|ngày sinh/.test(q))return'Lá số';
+ return'Hỏi việc'}
+function fmtDate(v){var d=new Date(v);
+ if(!isNaN(d))return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+ return String(v||'').split(' ')[0]||''}
+function entries(){
+ var j=load('dhtl_journal').map(function(x,i){return{
+  kind:'journal',idx:i,at:x.at||x.d||'',date:x.d||x.date||'',
+  title:(x.t||x.text||'').trim()||('Hôm nay mình thấy '+(x.m||x.mood||'').toLowerCase()),
+  mood:x.m||x.mood||'',topic:'Nhật ký'}});
+ var r=load('dhtl_readings').map(function(x,i){return{
+  kind:'reading',idx:i,at:x.d||'',date:x.d||'',
+  title:x.q||'Điều bạn đã kể',mood:'',topic:topicOf(x.q)}});
+ return j.concat(r).sort(function(a,b){
+  return (new Date(b.at).getTime()||0)-(new Date(a.at).getTime()||0)}).slice(0,30)}
+function render(){
+ var list=entries(),el=$('entryList');
+ if(!list.length){el.innerHTML='<p class="note">Góc nhỏ của bạn còn trống. Hôm nay bạn chọn cảm xúc đầu tiên nhé, vài chữ thôi cũng quý.</p>';return}
+ el.innerHTML=list.map(function(x){
+  var pill=x.mood?'<span class="pill '+(MOOD_CLASS[x.mood]||'peace')+'">'+esc(x.mood)+'</span>':'';
+  var del=x.kind==='journal'
+   ?'<button class="del" type="button" data-del="'+x.idx+'">Xoá dòng này</button>':'';
+  return '<div class="entry"><div><b>'+esc(x.title)+'</b><small>'+
+   esc(fmtDate(x.date))+' · '+esc(x.topic)+'</small>'+del+'</div>'+pill+'</div>'}).join('');
+ el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
+  var a=load('dhtl_journal');a.splice(Number(b.getAttribute('data-del')),1);
+  saveJournal(a);render();$('footNote').textContent='Mình đã xoá dòng đó giúp bạn rồi nhé.'}})}
+
+$('moods').querySelectorAll('.mood').forEach(function(b){b.onclick=function(){
+ selected=b.getAttribute('data-mood');
+ $('moods').querySelectorAll('.mood').forEach(function(x){
+  x.setAttribute('aria-pressed',x===b?'true':'false')});
+ $('saveNote').textContent='Hôm nay bạn thấy '+selected.toLowerCase()+'. Bạn viết thêm vài dòng nếu muốn, rồi bấm Lưu nhật ký nhé.'}});
+
+$('saveBtn').onclick=function(){
+ var t=$('jText').value.trim();
+ if(crisisText(t)){$('crisisBox').hidden=false;
+  $('crisisBox').scrollIntoView({behavior:'smooth',block:'center'});return}
+ $('crisisBox').hidden=true;
+ if(!selected&&!t){$('saveNote').textContent='Bạn chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';return}
+ var a=load('dhtl_journal');
+ a.unshift({d:new Date().toLocaleString('vi-VN'),at:new Date().toISOString(),
+  m:selected||'Bình yên',t:t});
+ saveJournal(a);$('jText').value='';render();
+ $('saveNote').textContent='Mình đã giữ lại dòng này cho bạn rồi nhé. Vài ngày sau bạn quay lại đọc, xem lòng mình đã nhẹ hơn chưa.'};
+
+$('exportBtn').onclick=function(){
+ var data={exported:new Date().toISOString(),
+  journal:load('dhtl_journal'),readings:load('dhtl_readings')};
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='dong-hanh-tam-linh-nhat-ky.json';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+ $('footNote').textContent='Mình đã tải nhật ký về máy của bạn rồi nhé.'};
+$('clearBtn').onclick=function(){
+ if(!confirm('Bạn xoá toàn bộ nhật ký trên máy này nhé? Xoá rồi mình không khôi phục lại được đâu.'))return;
+ try{localStorage.removeItem('dhtl_journal')}catch(e){}
+ render();$('footNote').textContent='Mình đã xoá toàn bộ nhật ký trên máy này giúp bạn rồi nhé.'};
+
+var a=null,tok=null;
+try{a=JSON.parse(localStorage.getItem('dhtl_account')||'null');tok=localStorage.getItem('dhtl_session')}catch(e){}
+if(tok&&a&&a.email)$('authBtn').textContent='Tài khoản của bạn · '+a.email+
+ (typeof a.points==='number'?' · '+a.points+' điểm':'');
+else if(tok)$('authBtn').textContent='Tài khoản của bạn';
+$('menuBtn').onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('open');
+ this.setAttribute('aria-expanded',open?'true':'false')};
+render();
+})();
+</script>
+<script src="ui.js?v=20261216n" data-base="" defer></script>
+<script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216n";document.body.appendChild(sc)}})();</script>
+</body></html>
