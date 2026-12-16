@@ -1,8 +1,8 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy bạn. Việc nạp điểm và tài khoản
    vẫn cần mạng, mình không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-v4';
-var CORE = ['/', '/offline.html', '/logo.svg', '/manifest.webmanifest', '/pwa.js', '/ui.css', '/ui.js', 'https://api.lll.vn/icon-192.png'];
+var CACHE = 'dong-hanh-v5';
+var CORE = ['/', '/offline.html', '/logo.svg', '/manifest.webmanifest', '/pwa.js', '/ui.css', '/ui.js', '/gon.css', '/gon.js', 'https://api.lll.vn/icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
