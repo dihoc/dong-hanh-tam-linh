@@ -1,0 +1,15 @@
+# Rác hệ điều hành
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Nhật ký, tệp tạm
+*.log
+*.tmp
+~$*
+
+# Công cụ cục bộ
+node_modules/
+.venv/
+__pycache__/
+*.pyc
