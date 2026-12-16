@@ -366,3 +366,20 @@ nav.menu .authBtn{background:#fff;color:#111}
 .crisis{border:1.5px solid #7a2a22;background:#2b1714;color:var(--dh-ink)}
 .crisis b{color:#ff9d94}
 .skip{background:#fff;color:#111}
+
+/* Hàng menu chuẩn cấu trúc (thầy phê 16/12/2026 14:39: logo dời phải,
+   tên cụt, số dư/Menu chèn trước logo). Thứ tự CỐ ĐỊNH mọi trang:
+   logo + tên TRÁI, số dư + Menu PHẢI, một hàng không tràn khổ 360px.
+   Hội đồng kiểm cấu trúc trình bày mỗi lượt; cổng logic mục 23 bắt. */
+header.site .bar{flex-wrap:nowrap!important;gap:8px;justify-content:flex-start}
+header.site .brand{order:1!important;flex:0 1 auto;min-width:0;margin-right:auto;
+ white-space:normal;line-height:1.15}
+header.site .pointsPill{order:2!important;flex:0 0 auto}
+header.site #menuBtn{order:3!important;flex:0 0 auto}
+@media(max-width:640px){
+ header.site{padding:6px 10px}
+ header.site .brand{font-size:15px;gap:7px;max-width:132px}
+ header.site .brand img{width:32px;height:32px}
+ header.site .pointsPill{font-size:14px;padding:7px 10px;min-height:44px}
+ header.site #menuBtn{padding:8px 10px;min-height:48px;font-size:15px}
+}

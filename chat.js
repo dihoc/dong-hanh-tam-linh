@@ -65,7 +65,7 @@ function balanceText(){
  var a=document.createElement("a");
  a.id="pointsPill";a.href="#gia";a.className="pointsPill";
  a.setAttribute("aria-label","Số dư điểm của bạn, chạm để xem điểm");
- function paint(){var n=balanceText();a.textContent=(n==null?"Điểm":"Số dư: "+n+" điểm");}
+ function paint(){var n=balanceText();a.textContent=(n==null?"Điểm":n+" điểm");}
  paint();setInterval(paint,4000);
  window.addEventListener("storage",paint);
  var menuBtn=document.getElementById("menuBtn");
