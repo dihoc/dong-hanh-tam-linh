@@ -664,6 +664,7 @@ function tri(n){return n%8||8}
 function luc(e,ta){return e===ta?"Huynh Đệ":SINH[e]===ta?"Phụ Mẫu":SINH[ta]===e?"Tử Tôn":KHAC[ta]===e?"Thê Tài":"Quan Quỷ"}
 function curLang(){try{return localStorage.getItem('dhtl_lang')||'vi'}catch(e){return 'vi'}}
 function resultPack(){const p=window.DHTL_RESULT;return p?p[curLang()]||null:null}
+function learnPack(){const p=window.DHTL_LEARN;return p?p[curLang()]||null:null}
 function meanText(name){const pk=resultPack();if(pk&&pk.mean){const i=Object.keys(MEAN).indexOf(name);if(i>=0&&pk.mean[i])return pk.mean[i]}return MEAN[name]||""}
 function fillTpl(t,o){return String(t).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m)}
 function plainLines(bang){
@@ -928,9 +929,9 @@ function appendTurn(question,answer){
 }
 function chipStart(btn){const q=document.getElementById('q');q.value=btn.textContent.trim();q.focus();q.scrollIntoView({behavior:'smooth',block:'center'})}
 function toggleFont(){const on=document.body.classList.toggle('bigfont');try{localStorage.setItem('dhtl_bigfont',on?'1':'')}catch(e){}
- document.getElementById('fontBtn').textContent=on?'Chữ vừa lại':'Chữ to hơn'}
+ const lp=learnPack();document.getElementById('fontBtn').textContent=lp?(on?lp.fontNormal:lp.fontBig):(on?'Chữ vừa lại':'Chữ to hơn')}
 function copyThread(){const th=document.getElementById('thread');const txt=th?th.innerText:'';
- const done=()=>{document.getElementById('copyThanks').textContent='Mình đã sao chép rồi. Bạn dán vào nơi bạn muốn giữ nhé.'};
+ const done=()=>{const lp=learnPack();document.getElementById('copyThanks').textContent=lp?lp.copied:'Mình đã sao chép rồi. Bạn dán vào nơi bạn muốn giữ nhé.'};
  if(navigator.share){navigator.share({title:'Đồng Hành Tâm Linh',text:txt}).catch(()=>{})}
  else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done).catch(done)}else done()}
 function chipFollow(btn){document.getElementById('fq').value=btn.textContent.trim();askFollow()}
@@ -951,7 +952,7 @@ function askFollow(){
 }
 function newThread(){
  thread=null;lastReading=null;window.__follow=false;
- document.getElementById('thread').innerHTML='<div id="result">Mình sẵn sàng lắng nghe một điều mới của bạn. Cứ kể bằng lời của bạn thôi, nhẹ nhàng nhé.</div>';
+ const lp=learnPack();document.getElementById('thread').innerHTML='<div id="result">'+esc(lp?lp.newThread:'Mình sẵn sàng lắng nghe một điều mới của bạn. Cứ kể bằng lời của bạn thôi, nhẹ nhàng nhé.')+'</div>';
  document.getElementById('followBox').hidden=true;
  document.getElementById('feedbackBox').hidden=true;
  document.getElementById('q').value='';document.getElementById('fq').value='';
@@ -986,24 +987,26 @@ function giveFeedback(v){if(!lastReading)return;
 function setOutcome(i,v){const arr=loadReadings();if(arr[i])arr[i].outcome=v;saveReadings(arr);renderLearning()}
 function renderLearning(){const el=document.getElementById('learnStats');if(!el)return;
  const arr=loadReadings();
- if(!arr.length){el.innerHTML='<p>Chưa có điều băn khoăn nào được ghi lại. Khi nào lòng chưa yên, bạn <a href="#hoi">kể với mình ở mục Nhắn tin xem nhanh</a> nhé, mình sẽ ghi nhớ giúp bạn ở đây.</p>';
+ const lp=learnPack();
+ if(!arr.length){el.innerHTML=lp?lp.empty:'<p>Chưa có điều băn khoăn nào được ghi lại. Khi nào lòng chưa yên, bạn <a href="#hoi">kể với mình ở mục Nhắn tin xem nhanh</a> nhé, mình sẽ ghi nhớ giúp bạn ở đây.</p>';
   document.getElementById('historyList').innerHTML='';return}
  const fb=arr.filter(x=>x.feedback),oc=arr.filter(x=>x.outcome);
  const dung=fb.filter(x=>x.feedback==='Rất đúng với mình'||x.feedback==='Đúng một phần nào đó'||x.feedback==='Đúng nhiều'||x.feedback==='Đúng một phần').length;
  el.innerHTML=`<div class="grid">
-  <div class="card"><h3>${arr.length}</h3><p>điều bạn đã kể và được ghi nhớ</p></div>
-  <div class="card"><h3>${fb.length?Math.round(dung/fb.length*100)+'%':'—'}</h3><p>lời gợi ý chạm đúng lòng bạn (${dung}/${fb.length} lần bạn chia sẻ)</p></div>
-  <div class="card"><h3>${oc.length}</h3><p>điều bạn đã kể lại kết quả sau đó</p></div></div>`;
+  <div class="card"><h3>${arr.length}</h3><p>${lp?lp.told:'điều bạn đã kể và được ghi nhớ'}</p></div>
+  <div class="card"><h3>${fb.length?Math.round(dung/fb.length*100)+'%':'—'}</h3><p>${lp?fillTpl(lp.touched,{a:dung,b:fb.length}):'lời gợi ý chạm đúng lòng bạn ('+dung+'/'+fb.length+' lần bạn chia sẻ)'}</p></div>
+  <div class="card"><h3>${oc.length}</h3><p>${lp?lp.reported:'điều bạn đã kể lại kết quả sau đó'}</p></div></div>`;
  document.getElementById('historyList').innerHTML=arr.slice(0,10).map((x,i)=>{
   const days=Math.floor((Date.now()-new Date(x.d))/86400000);
-  const ask=x.outcome?`<p>Bạn đã kể lại: <b>${esc(x.outcome)}</b></p>`
-   :`<p>${days>=7?'Đã qua một tuần rồi. ':''}Việc của bạn diễn ra thế nào rồi?</p><div class="tabs">
-     <button onclick="setOutcome(${i},'Tốt hơn mình mong đợi')">Tốt hơn mình mong đợi</button>
-     <button onclick="setOutcome(${i},'Đúng như lời gợi ý')">Đúng như lời gợi ý</button>
-     <button onclick="setOutcome(${i},'Khác hẳn lời gợi ý')">Khác hẳn lời gợi ý</button></div>`;
-  return `<div class="jitem"><small>${new Date(x.d).toLocaleString('vi-VN')}</small>
-   <p><b>${esc(x.q)}</b></p>${x.turns&&x.turns.length>1?`<p class="note">Mạch trò chuyện ${x.turns.length} câu hỏi liên tục. Ý chính gần nhất: ${esc(x.turns[x.turns.length-1].summary||'')}</p>`:''}
-   ${x.feedback?`<p>Bạn từng chia sẻ: ${esc(x.feedback)}</p>`:''}${ask}</div>`}).join('')}
+  const ocLabel=v=>lp&&lp.outcomes[v]?lp.outcomes[v]:v;
+  const ask=x.outcome?`<p>${lp?lp.youTold:'Bạn đã kể lại'}: <b>${esc(ocLabel(x.outcome))}</b></p>`
+   :`<p>${days>=7?(lp?lp.week+' ':'Đã qua một tuần rồi. '):''}${lp?lp.howWent:'Việc của bạn diễn ra thế nào rồi?'}</p><div class="tabs">
+     <button onclick="setOutcome(${i},'Tốt hơn mình mong đợi')">${esc(ocLabel('Tốt hơn mình mong đợi'))}</button>
+     <button onclick="setOutcome(${i},'Đúng như lời gợi ý')">${esc(ocLabel('Đúng như lời gợi ý'))}</button>
+     <button onclick="setOutcome(${i},'Khác hẳn lời gợi ý')">${esc(ocLabel('Khác hẳn lời gợi ý'))}</button></div>`;
+  return `<div class="jitem"><small>${new Date(x.d).toLocaleString(lp?lp.locale:'vi-VN')}</small>
+   <p><b>${esc(x.q)}</b></p>${x.turns&&x.turns.length>1?`<p class="note">${lp?fillTpl(lp.thread,{n:x.turns.length,s:esc(x.turns[x.turns.length-1].summary||'')}):'Mạch trò chuyện '+x.turns.length+' câu hỏi liên tục. Ý chính gần nhất: '+esc(x.turns[x.turns.length-1].summary||'')}</p>`:''}
+   ${x.feedback?`<p>${lp?lp.youShared:'Bạn từng chia sẻ'}: ${esc(lp&&lp.feedback[x.feedback]?lp.feedback[x.feedback]:x.feedback)}</p>`:''}${ask}</div>`}).join('')}
 function exportLearning(){const data={exported:new Date().toISOString(),
  readings:loadReadings(),journal:loadJournal()};
  const a=document.createElement('a');
