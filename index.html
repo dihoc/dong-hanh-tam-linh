@@ -359,11 +359,11 @@ function accountAuth(mode){var email=(document.getElementById('acctEmail').value
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){st.textContent='Bạn hãy nhập email đúng giúp mình nhé.';return}
  if(pw.length<8){st.textContent='Bạn hãy đặt mật khẩu từ 8 ký tự giúp mình nhé.';return}
  st.textContent='Bạn chờ mình một chút nhé…';
- fetch('https://api.lll.vn/auth/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw})})
+ fetch('https://api.lll.vn/auth/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw,ref:(function(){try{var x=JSON.parse(localStorage.getItem('dhtl_pending_invite')||'null');return x&&x.code}catch(e){return null}})()})})
  .then(function(r){return r.json()}).then(function(d){
   if(!d||!d.ok){st.textContent=d&&d.error==='email_taken'?'Email này đã có tài khoản rồi bạn ạ. Bạn hãy đăng nhập nhé.':'Mình chưa vào được tài khoản của bạn. Bạn kiểm tra lại email và mật khẩu giúp mình nhé.';return}
   try{localStorage.setItem('dhtl_session',d.token)}catch(e){}
-  saveAccount({email:d.user.email,points:d.user.points});
+  saveAccount({email:d.user.email,points:d.user.points});if(window.DHTLShareSync)DHTLShareSync();
   if(d.recoveryCode)st.textContent='Bạn đã tạo tài khoản rồi nhé. Mã khôi phục của bạn là '+d.recoveryCode+'. Bạn hãy ghi lại mã này ở nơi an toàn, mất mật khẩu bạn sẽ cần tới nó.';
  }).catch(function(){st.textContent='Mình chưa nối được tới máy chủ tài khoản bạn ạ. Bạn thử lại sau ít phút nhé.'})}
 function accountLogout(){var tok=null;try{tok=localStorage.getItem('dhtl_session');localStorage.removeItem('dhtl_session')}catch(e){}
@@ -383,7 +383,7 @@ section,article,.card{box-shadow:none!important;break-inside:avoid-page}
 h1,h2,h3{break-after:avoid}
 details>*{display:block}
 @page{margin:16mm}}</style>
-<script type="application/ld+json" id="seo-faq-schema">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Mình không biết gì về tâm linh, có dùng được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được chứ bạn. Bạn hãy kể ra những điều trong lòng bằng lời của mình nhé. Mình sẽ trả lời bằng lời thường, dễ hiểu thôi."}}, {"@type": "Question", "name": "Hiện tại mình và bạn trao đổi bằng cách nào?", "acceptedAnswer": {"@type": "Answer", "text": "Hiện tại mình và bạn trao đổi bằng tin nhắn nhé. Bạn hãy gõ ra điều đang băn khoăn, mình sẽ gợi ý cho bạn ngay. Rồi bạn hỏi tiếp trong cùng một mạch cũng được, bạn không cần chia sẻ thông tin trước đâu. Sau này mình sẽ mở thêm cách nói chuyện trực tiếp bằng giọng nói. Phần chính bạn đọc miễn phí, bạn không cần đăng ký. Phần sâu bạn dùng điểm đồng hành, mình nói rõ trước khi bạn chọn."}}, {"@type": "Question", "name": "Lời gợi ý có chắc chắn đúng không?", "acceptedAnswer": {"@type": "Answer", "text": "Mình không hứa chắc điều gì đâu bạn ạ. Bạn đọc để cân nhắc thêm trước khi quyết định thôi nhé. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé."}}, {"@type": "Question", "name": "Mình hỏi tiếp những điều liên quan được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp ngay bên dưới, chẳng hạn hỏi hôm nay thế nào rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ điều bạn đang kể và trả lời tiếp ngay trong chuyện đó, bạn không cần kể lại từ đầu. Khi muốn hỏi một điều khác hẳn, bạn chạm \"Bắt đầu một điều mới\" nhé."}}, {"@type": "Question", "name": "Điều mình kể có bị gửi đi đâu không?", "acceptedAnswer": {"@type": "Answer", "text": "Nhật ký và điều bạn kể lưu trên máy của bạn, lời gợi ý tính ngay trên trình duyệt. Chỉ khi bạn tự dùng thời tiết, nạp điểm hoặc gửi email chờ, thông tin cần thiết mới gửi tới dịch vụ tương ứng."}}, {"@type": "Question", "name": "Bạn chia sẻ cùng bạn bè thì nhận điểm thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn hãy chia sẻ thẻ lên Facebook công khai nhé, mình tặng bạn 10 điểm. Bạn đăng video TikTok hoặc YouTube, mình tặng bạn 30 điểm. Bạn bè dùng mã mời của bạn xem thử lần đầu xong, mình tặng bạn thêm 10 điểm. Điểm tặng được ghi trên máy của bạn để bạn dùng cho phần sâu. Mỗi tháng bạn nhận tối đa 90 điểm từ chia sẻ, điểm tặng dùng trong 90 ngày, và mỗi bài đăng chỉ tính một lần. Bạn không cần khen mình hay nói điều không thật đâu, chia sẻ hoàn toàn tự nguyện nhé."}}, {"@type": "Question", "name": "Hiện nay có thu tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Phần chính bạn đọc miễn phí nhé. Bạn chỉ trả tiền khi tự chọn nạp điểm để đọc phần sâu. Mình không tự trừ tiền, không tự gia hạn. Giá nạp, hạn điểm và hoàn tiền mình ghi rõ ở trang Nạp điểm trước khi bạn trả."}}, {"@type": "Question", "name": "Khi mở gói trả phí, thanh toán và hoàn tiền thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nạp điểm bằng VietQR trong nước hoặc PayPal quốc tế nhé. Điểm mua dùng trong 12 tháng. Phần điểm chưa dùng, bạn liên hệ mình để hoàn theo trang Hoàn tiền. Mình không bán gói tháng tự gia hạn. Chuyên gia thật mình đang tuyển, chưa nhận đặt lịch đâu."}}]}</script></head><body><a class="skip-link" href="#noi-dung">Mời bạn tới nội dung chính</a>
+<script type="application/ld+json" id="seo-faq-schema">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Mình không biết gì về tâm linh, có dùng được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được chứ bạn. Bạn hãy kể ra những điều trong lòng bằng lời của mình nhé. Mình sẽ trả lời bằng lời thường, dễ hiểu thôi."}}, {"@type": "Question", "name": "Hiện tại mình và bạn trao đổi bằng cách nào?", "acceptedAnswer": {"@type": "Answer", "text": "Hiện tại mình và bạn trao đổi bằng tin nhắn nhé. Bạn hãy gõ ra điều đang băn khoăn, mình sẽ gợi ý cho bạn ngay. Rồi bạn hỏi tiếp trong cùng một mạch cũng được, bạn không cần chia sẻ thông tin trước đâu. Sau này mình sẽ mở thêm cách nói chuyện trực tiếp bằng giọng nói. Phần chính bạn đọc miễn phí, bạn không cần đăng ký. Phần sâu bạn dùng điểm đồng hành, mình nói rõ trước khi bạn chọn."}}, {"@type": "Question", "name": "Lời gợi ý có chắc chắn đúng không?", "acceptedAnswer": {"@type": "Answer", "text": "Mình không hứa chắc điều gì đâu bạn ạ. Bạn đọc để cân nhắc thêm trước khi quyết định thôi nhé. Việc lớn về sức khoẻ, pháp lý hay tiền bạc, bạn vẫn nên nghe thêm người có chuyên môn nhé."}}, {"@type": "Question", "name": "Mình hỏi tiếp những điều liên quan được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được chứ bạn. Sau mỗi lời gợi ý, bạn cứ hỏi tiếp ngay bên dưới, chẳng hạn hỏi hôm nay thế nào rồi hỏi tiếp chiều nay ký hợp đồng được không. Mình vẫn nhớ điều bạn đang kể và trả lời tiếp ngay trong chuyện đó, bạn không cần kể lại từ đầu. Khi muốn hỏi một điều khác hẳn, bạn chạm \"Bắt đầu một điều mới\" nhé."}}, {"@type": "Question", "name": "Điều mình kể có bị gửi đi đâu không?", "acceptedAnswer": {"@type": "Answer", "text": "Nhật ký và điều bạn kể lưu trên máy của bạn, lời gợi ý tính ngay trên trình duyệt. Chỉ khi bạn tự dùng thời tiết, nạp điểm hoặc gửi email chờ, thông tin cần thiết mới gửi tới dịch vụ tương ứng."}}, {"@type": "Question", "name": "Bạn chia sẻ cùng bạn bè thì nhận điểm thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn hãy chia sẻ thẻ lên Facebook công khai nhé, mình tặng bạn 10 điểm. Bạn đăng video TikTok hoặc YouTube, mình tặng bạn 30 điểm. Bạn bè dùng mã mời của bạn xem thử lần đầu xong, mình tặng bạn thêm 10 điểm. Bạn nhớ kèm link mời riêng của bạn trong bài đăng nhé. Mình kiểm tra trên máy chủ rồi cộng điểm vào tài khoản của bạn. Mỗi tháng bạn nhận tối đa 90 điểm từ chia sẻ và mời bạn bè, và mỗi bài đăng chỉ tính một lần. Bạn không cần khen mình hay nói điều không thật đâu, chia sẻ hoàn toàn tự nguyện nhé."}}, {"@type": "Question", "name": "Hiện nay có thu tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Phần chính bạn đọc miễn phí nhé. Bạn chỉ trả tiền khi tự chọn nạp điểm để đọc phần sâu. Mình không tự trừ tiền, không tự gia hạn. Giá nạp, hạn điểm và hoàn tiền mình ghi rõ ở trang Nạp điểm trước khi bạn trả."}}, {"@type": "Question", "name": "Khi mở gói trả phí, thanh toán và hoàn tiền thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nạp điểm bằng VietQR trong nước hoặc PayPal quốc tế nhé. Điểm mua dùng trong 12 tháng. Phần điểm chưa dùng, bạn liên hệ mình để hoàn theo trang Hoàn tiền. Mình không bán gói tháng tự gia hạn. Chuyên gia thật mình đang tuyển, chưa nhận đặt lịch đâu."}}]}</script></head><body><a class="skip-link" href="#noi-dung">Mời bạn tới nội dung chính</a>
 <header class="site"><div class="bar"><a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a><button id="fontBtn" type="button" onclick="toggleFont()">Chữ to hơn</button><button id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div><nav class="menu" id="siteMenu"><a href="./">Trang chủ</a><a href="./#cach">Mình đồng hành thế nào</a><a href="#hoi">Nhắn cho mình nhé</a><a href="#nen-tang">Hiểu bạn hơn một chút</a><a href="#cach-xem">Bốn cách chính</a><a href="#buoi-sang">Lời chào buổi sáng</a><a href="#nhat-ky">Nhật ký</a><a href="baiviet/">Bài viết</a><a href="#chia-se">Chia sẻ cùng bạn bè</a><a href="#gia">Điểm và nạp điểm</a><a href="#tai-khoan">Tài khoản của bạn</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta-link" href="#hoi">Bạn hãy hỏi mình nhé</a></nav></header>
 <header><span class="badge">Mình ở đây lắng nghe bạn. Bạn hãy kể ra những điều trong lòng nhé.</span>
 <h1>Có điều gì đang làm bạn băn khoăn?</h1>
@@ -624,15 +624,16 @@ details>*{display:block}
 <section id="chia-se"><h2>Bạn hãy chia sẻ niềm vui này cùng bạn bè nhé</h2>
 <p class="sub">Nếu bạn thấy lòng mình nhẹ hơn, bạn có thể chia sẻ video hoặc thẻ này cho bạn bè. Bạn thích thì chia sẻ nhé. Bạn không cần khen mình. Bạn cũng không cần nói điều gì không thật đâu.</p>
 <div class="shareGrid">
-<div class="shareCard"><b>+10 điểm</b><h3>Chia sẻ lên Facebook</h3><p>Bạn hãy đăng thẻ hoặc kết quả lên Facebook công khai nhé. Rồi bạn gửi link về đây, mình sẽ tặng bạn 10 điểm.</p></div>
-<div class="shareCard"><b>+30 điểm</b><h3>Đăng video lên TikTok hoặc YouTube</h3><p>Bạn hãy đăng video dọc công khai lên TikTok hoặc YouTube nhé. Rồi bạn gửi link về đây, mình sẽ tặng bạn 30 điểm.</p></div>
-<div class="shareCard"><b>+10 điểm</b><h3>Mời bạn bè cùng thử</h3><p>Bạn hãy mời bạn bè dùng mã mời của bạn nhé. Khi bạn bè xem thử lần đầu xong, mình sẽ tặng bạn thêm 10 điểm. Bạn bè của bạn xem thử miễn phí, không cần đăng ký đâu.</p></div>
+<div class="shareCard"><b>+10 điểm</b><h3>Chia sẻ lên Facebook</h3><p>Bạn hãy đăng thẻ lên Facebook công khai nhé. Bạn nhớ kèm link mời của bạn trong bài đăng, rồi gửi link bài về đây. Mình kiểm tra trên máy chủ xong sẽ tặng bạn 10 điểm vào tài khoản.</p></div>
+<div class="shareCard"><b>+30 điểm</b><h3>Đăng video lên TikTok hoặc YouTube</h3><p>Bạn hãy đăng video dọc công khai lên TikTok hoặc YouTube nhé. Bạn nhớ để link mời của bạn trong phần mô tả, rồi gửi link video về đây. Mình kiểm tra xong sẽ tặng bạn 30 điểm vào tài khoản.</p></div>
+<div class="shareCard"><b>+10 điểm</b><h3>Mời bạn bè cùng thử</h3><p>Bạn hãy gửi link mời riêng của bạn cho bạn bè nhé. Khi một người bạn mới vào bằng link đó và xem xong lượt đầu tiên, mình tặng bạn 10 điểm vào tài khoản. Bạn bè của bạn xem thử miễn phí, không cần đăng ký đâu.</p></div>
 </div>
-<p class="note">Điểm mình tặng bạn ghi trên máy của bạn, bạn dùng cho phần sâu nhé. Mỗi tháng bạn nhận tối đa 90 điểm từ chia sẻ, và điểm tặng dùng trong 90 ngày. Mỗi bài đăng chỉ tính một lần thôi nhé. Điểm chia sẻ hiện ghi trên máy của bạn và chưa được kiểm tra trên máy chủ, nên bạn hãy giữ link bài đăng và mã mời của mình nhé. Bài bạn chia sẻ nói về nhân vật AI của mình. Bạn chia sẻ cho vui thôi nhé.</p>
-<h3>Đây là mã mời riêng của bạn</h3>
+<p class="note">Điểm chia sẻ và điểm mời bạn bè mình cộng vào tài khoản của bạn trên máy chủ, đổi máy bạn đăng nhập lại là thấy. Bạn hãy đăng nhập trước khi gửi link nhé. Mỗi bài đăng chỉ tính một lần, và mỗi tháng bạn nhận tối đa 90 điểm từ chia sẻ cùng mời bạn bè. Bài đăng cần công khai và có kèm link mời của bạn thì mình mới kiểm tra được. Nếu mình chưa kiểm tra tự động được, mình sẽ kiểm tra tay rồi cộng điểm cho bạn. Bạn chia sẻ hoàn toàn tự nguyện, bạn không cần khen mình hay nói điều không thật đâu.</p>
+<h3>Đây là link mời riêng của bạn</h3><p class="note" id="shareStats" aria-live="polite"></p>
 <div class="shareCode" id="shareCode">Mình đang tạo mã cho bạn…</div>
 <div class="elRow" style="max-width:none"><input type="text" id="inviteLink" readonly aria-label="Liên kết mời bạn bè"><button class="main" type="button" onclick="copyInvite()" style="width:auto">Mình muốn sao chép liên kết mời</button></div>
 <p class="note" id="copyInviteThanks"></p>
+<div class="elRow" style="max-width:none"><button class="main" type="button" onclick="shareToFacebook()" style="width:auto">Mình muốn chia sẻ lên Facebook</button><button class="ghost" type="button" onclick="copyShareCaption('TikTok')" style="width:auto">Mình muốn chép lời đăng TikTok kèm link mời</button><button class="ghost" type="button" onclick="copyShareCaption('YouTube')" style="width:auto">Mình muốn chép lời đăng YouTube kèm link mời</button></div>
 <h3>Video và thẻ của riêng bạn</h3>
 <p class="note">Chữ trên video và thẻ của bạn mặc định không có tên, ngày sinh hay số điện thoại đâu. Bạn hãy xem trước nhé, sửa chữ cho vừa lòng mình, rồi mới tạo.</p>
 <label for="shareHook">Bạn muốn câu mở đầu thế nào để chạm lòng người xem?</label>
@@ -652,7 +653,7 @@ details>*{display:block}
 </section>
 
 <section id="gia"><h2>Điểm đồng hành và cách nạp điểm</h2>
-<div class="card"><h3>Đây là ví điểm của bạn</h3><p id="pointsBalance" aria-live="polite">Mình đang mở ví điểm cho bạn…</p><p class="note">Mình tính bằng một đơn vị duy nhất là điểm đồng hành. Một bảng giá duy nhất cho bạn dễ tính nhé. Phần đầu bạn luôn đọc miễn phí. Lá số trọn đời là 100 điểm, bạn mở một lần rồi xem lại không trừ thêm. Hỏi việc sâu là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Khách mới mình tặng 100 điểm chào mừng, đủ mở lá số trọn đời một lần. Sau đó bạn hỏi việc, phần đầu bạn đọc miễn phí, phần sâu 70 điểm bạn dùng điểm điểm danh, điểm chia sẻ hoặc nạp thêm. Gói đầu 19.000đ được 200 điểm (khoảng 95đ một điểm), 49.000đ được 600 điểm (khoảng 82đ một điểm), 99.000đ được 1.400 điểm (khoảng 71đ một điểm). Mình luôn nói rõ giá, số dư trước và sau, rồi hỏi bạn trước khi trừ điểm. Mỗi ngày bạn điểm danh, mình tặng bạn 10 điểm. Bạn chia sẻ Facebook, mình tặng 10 điểm. Bạn đăng video TikTok hoặc YouTube, mình tặng 30 điểm. Bạn mời bạn bè, mình tặng 10 điểm. Điểm tặng bạn dùng trong 90 ngày. Điểm bạn mua dùng trong 12 tháng. Điểm không đổi thành tiền mặt, cũng không chuyển nhượng được. Bạn đăng nhập tài khoản trước khi nạp nhé, điểm bạn mua sẽ nằm trên máy chủ theo email của bạn, đổi máy hay xoá trình duyệt cũng không mất. Điểm tặng từ điểm danh và chia sẻ nằm trên máy này.</p><div class="elRow" style="max-width:none"><button class="btn" id="checkinBtn" type="button" onclick="dailyCheckin()" style="width:auto">Mình muốn điểm danh hôm nay để nhận 10 điểm</button><button class="btn" type="button" onclick="location.href='thanh-toan.html?pack=19000'" style="width:auto">Mình muốn nạp gói đầu 19.000đ để có 200 điểm</button><button class="btn" type="button" onclick="location.href='thanh-toan.html?pack=49000'" style="width:auto">Mình muốn nạp 49.000đ để có 600 điểm</button><button class="btn" type="button" onclick="location.href='thanh-toan.html?pack=99000'" style="width:auto">Mình muốn nạp 99.000đ để có 1.400 điểm</button></div><p class="note">Điểm mua chưa dùng được hoàn trong 7 ngày kể từ ngày nạp, theo <a href="hoan-tien.html">trang Hoàn tiền</a>. Bạn cần mình giúp, bạn gửi thư về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> kèm mã đơn nhé.</p><p class="note" id="pointsThanks" aria-live="polite"></p>
+<div class="card"><h3>Đây là ví điểm của bạn</h3><p id="pointsBalance" aria-live="polite">Mình đang mở ví điểm cho bạn…</p><p class="note">Mình tính bằng một đơn vị duy nhất là điểm đồng hành. Một bảng giá duy nhất cho bạn dễ tính nhé. Phần đầu bạn luôn đọc miễn phí. Lá số trọn đời là 100 điểm, bạn mở một lần rồi xem lại không trừ thêm. Hỏi việc sâu là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Khách mới mình tặng 100 điểm chào mừng, đủ mở lá số trọn đời một lần. Sau đó bạn hỏi việc, phần đầu bạn đọc miễn phí, phần sâu 70 điểm bạn dùng điểm điểm danh, điểm chia sẻ hoặc nạp thêm. Gói đầu 19.000đ được 200 điểm (khoảng 95đ một điểm), 49.000đ được 600 điểm (khoảng 82đ một điểm), 99.000đ được 1.400 điểm (khoảng 71đ một điểm). Mình luôn nói rõ giá, số dư trước và sau, rồi hỏi bạn trước khi trừ điểm. Mỗi ngày bạn điểm danh, mình tặng bạn 10 điểm. Bạn chia sẻ Facebook, mình tặng 10 điểm. Bạn đăng video TikTok hoặc YouTube, mình tặng 30 điểm. Bạn mời bạn bè, mình tặng 10 điểm. Điểm tặng bạn dùng trong 90 ngày. Điểm bạn mua dùng trong 12 tháng. Điểm không đổi thành tiền mặt, cũng không chuyển nhượng được. Bạn đăng nhập tài khoản trước khi nạp nhé, điểm bạn mua sẽ nằm trên máy chủ theo email của bạn, đổi máy hay xoá trình duyệt cũng không mất. Điểm chia sẻ và mời bạn bè mình cộng vào tài khoản của bạn trên máy chủ. Điểm danh hằng ngày nằm trên máy này.</p><div class="elRow" style="max-width:none"><button class="btn" id="checkinBtn" type="button" onclick="dailyCheckin()" style="width:auto">Mình muốn điểm danh hôm nay để nhận 10 điểm</button><button class="btn" type="button" onclick="location.href='thanh-toan.html?pack=19000'" style="width:auto">Mình muốn nạp gói đầu 19.000đ để có 200 điểm</button><button class="btn" type="button" onclick="location.href='thanh-toan.html?pack=49000'" style="width:auto">Mình muốn nạp 49.000đ để có 600 điểm</button><button class="btn" type="button" onclick="location.href='thanh-toan.html?pack=99000'" style="width:auto">Mình muốn nạp 99.000đ để có 1.400 điểm</button></div><p class="note">Điểm mua chưa dùng được hoàn trong 7 ngày kể từ ngày nạp, theo <a href="hoan-tien.html">trang Hoàn tiền</a>. Bạn cần mình giúp, bạn gửi thư về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> kèm mã đơn nhé.</p><p class="note" id="pointsThanks" aria-live="polite"></p>
 <div id="tai-khoan"><h3>Tài khoản của bạn, để điểm mua không bị mất</h3><div id="accountBox"><p>Bạn tạo tài khoản bằng email và mật khẩu thì điểm đã mua nằm trong ví của bạn, đổi máy vẫn dùng tiếp được nhé. Phần chính bạn đọc miễn phí, bạn không cần tài khoản đâu.</p></div></div></div>
 <p class="sub">Mình tính mọi phần sâu bằng điểm đồng hành thôi, để bạn dễ theo dõi. Bạn chỉ trả tiền khi tự chọn nạp điểm. Mình không tự trừ tiền và không tự gia hạn.</p>
 <div class="priceGrid">
@@ -1231,7 +1232,7 @@ function renderDaily(){const p=loadDailyProfile();const box=document.getElementB
  const small=pk?pk.small[sug.smallIdx]:sug.small;
  const doneLabel=pk?pk.done:'Mình đã làm việc nhỏ hôm nay rồi';
  const chartLine=(!pk&&window.DHTL_BASE)?DHTL_BASE.morningChartLine(DHTL_BASE.loadDataset()):'';
- const btns=pk?pk.buttons:['Đọc lời chúc buổi sáng','Tạo thẻ buổi sáng chia sẻ, nhận lượt xem miễn phí','Hỏi thêm về ngày hôm nay của mình','Sửa thông tin của mình','Xoá thông tin đã lưu trên máy này'];
+ const btns=pk?pk.buttons:['Đọc lời chúc buổi sáng','Tạo thẻ buổi sáng để chia sẻ nhận điểm','Hỏi thêm về ngày hôm nay của mình','Sửa thông tin của mình','Xoá thông tin đã lưu trên máy này'];
  box.innerHTML=`<div class="dailyCard">
  <p style="margin:0">${greet}</p>
  <p style="font-size:19px">${wish}</p>
@@ -1667,14 +1668,14 @@ async function elMakeVideo(){
   if(mime){const stream=canvas.captureStream(30);const rec=new MediaRecorder(stream,{mimeType:mime});
    const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
    rec.onstop=()=>{download(new Blob(chunks,{type:mime}),'dong-hanh-tam-linh.'+(mime.includes('mp4')?'mp4':'webm'));
-    elSay('Video của con xong rồi. Con đăng lên TikTok hoặc YouTube rồi gửi đường link vào ô bên dưới, ông tặng con 3 lượt xem miễn phí nhé.','smile')};
+    elSay('Video của con xong rồi. Con đăng lên TikTok hoặc YouTube rồi gửi đường link vào ô bên dưới, ông tặng con 30 điểm nhé.','smile')};
    rec.start();const t0=performance.now();
    const frame=now=>{elDrawCard(ctx,W,H,now-t0);if(now-t0<8000)requestAnimationFrame(frame);else rec.stop()};
    requestAnimationFrame(frame);return}
  }
  elDrawCard(ctx,W,H,0);
  canvas.toBlob(b=>{download(b,'dong-hanh-tam-linh.png');
-  elSay('Máy của con chưa ghi video được, ông làm cho con một tấm thẻ ảnh dọc để đăng thay nhé. Đăng xong gửi link, ông vẫn tặng con 3 lượt xem miễn phí.','smile')},'image/png');
+  elSay('Máy của con chưa ghi video được, ông làm cho con một tấm thẻ ảnh dọc để đăng thay nhé. Đăng xong gửi link, ông vẫn tặng con điểm nhé.','smile')},'image/png');
 }
 function elSubmitLink(){
  const r=window.DHTLShare?DHTLShare.submitShareLink(elEl('elLink').value)
@@ -1725,8 +1726,8 @@ function topicQuestion(topic){return {'tinh-cam':'Chuyện tình cảm của mì
  'tien-bac':'Việc tiền bạc của mình sắp tới ra sao?',
  'buoi-sang':'Hôm nay của mình sẽ như thế nào?',
  'chung':'Hôm nay của mình sẽ như thế nào?'}[topic]||'Hôm nay của mình sẽ như thế nào?'}
-function inviteLink(topic){var base=location.origin+location.pathname;
- return base+'?moi='+encodeURIComponent(shareCode())+'&chu-de='+encodeURIComponent(topic||shareState.topic||'chung')+'#hoi'}
+function inviteLink(topic){var base='https://lll.vn/';
+ return base+'?moi='+encodeURIComponent(shareState.server?shareState.server.code:shareCode())+'&chu-de='+encodeURIComponent(topic||shareState.topic||'chung')+'#hoi'}
 function normLink(link){return (link||'').trim().toLowerCase().replace(/\/+$/,'').split('?')[0]}
 function platformOf(link){link=(link||'').trim();
  if(/^https?:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.watch)\//i.test(link))return'facebook';
@@ -1747,27 +1748,54 @@ function monthTotal(items,now){var d=new Date(now);
   .reduce(function(a,x){return a+x.amount},0)}
 function validTotal(items,now){return items.filter(function(x){return x.expires>now})
  .reduce(function(a,x){return a+x.amount},0)}
-function submitShareLink(link,now){now=now||Date.now();
+function submitShareLink(link,now){
  var pl=platformOf(link);
  if(!pl)return{ok:false,msg:'Đường link này mình chưa nhận ra là Facebook, TikTok hay YouTube. Bạn kiểm tra lại giúp mình nhé.'};
- var c=loadCredits(),nl=normLink(link);
- if(c.items.some(function(x){return x.link===nl}))
-  return{ok:false,msg:'Bài này bạn đã gửi rồi, mỗi bài đăng chỉ tính một lần thôi bạn nhé.'};
- var amount=rewardOf(pl),mt=monthTotal(c.items,now);
- if(mt>=9)return{ok:false,msg:'Tháng này bạn đã nhận đủ 90 điểm từ chia sẻ rồi. Tháng sau mình lại tặng tiếp nhé.'};
- if(mt+amount>9)amount=9-mt;
- var item={link:nl,platform:pl,amount:amount,at:now,expires:now+90*864e5};
- c.items.push(item);lsSet('dhtl_share_credits',c);addPoints(amount*10,'Chia sẻ '+pl);
- return{ok:true,amount:amount,platform:pl,total:validTotal(c.items,now),
-  msg:'Cảm ơn bạn đã chia sẻ niềm vui. Bạn nhận '+(amount*10)+' điểm vào ví trên máy này. Điểm tặng dùng trong 90 ngày nhé.'}}
-var shareState={topic:'chung'};
+ if(!sessionTok()){var acc=document.getElementById('tai-khoan');
+  if(acc)acc.scrollIntoView({behavior:'smooth'});
+  return{ok:false,msg:'Bạn hãy đăng nhập tài khoản trước nhé, để mình cộng điểm chia sẻ vào tài khoản của bạn trên máy chủ, đổi máy cũng không mất. Đăng nhập xong bạn gửi lại link này cho mình.'}}
+ var setMsg=function(m){var el=document.getElementById('shareCredit');if(el)el.textContent=m;
+  var el2=document.getElementById('elCredit');if(el2)el2.textContent=m.replaceAll('bạn','con').replaceAll('Bạn','Con')};
+ apiCall('/share/claim',{url:link}).then(function(d){
+  if(d&&d.ok&&d.status==='credited'){setMsg('Cảm ơn bạn đã chia sẻ niềm vui. Mình đã kiểm tra bài đăng và cộng '+d.points+' điểm vào tài khoản của bạn rồi nhé. Tháng này bạn đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.');
+   if(window.DHTL_ACCOUNT)DHTL_ACCOUNT.track('share');DHTLShareSync()}
+  else if(d&&d.ok&&d.status==='pending'){setMsg('Mình đã nhận link bài đăng của bạn rồi nhé. Mình chưa kiểm tra tự động được, có thể bài chưa công khai hoặc chưa kèm link mời của bạn. Mình sẽ kiểm tra tay, đạt thì mình cộng '+(pl==='facebook'?10:30)+' điểm vào tài khoản của bạn.');DHTLShareSync()}
+  else if(d&&d.error==='duplicate')setMsg('Bài này đã được gửi rồi bạn ạ, mỗi bài đăng chỉ tính một lần thôi nhé.');
+  else if(d&&d.error==='gone')setMsg('Mình mở link này không thấy bài đăng nữa bạn ạ. Bạn kiểm tra lại bài còn công khai không giúp mình nhé.');
+  else if(d&&d.error==='rate_limit')setMsg('Hôm nay bạn gửi nhiều link rồi, mình tạm dừng nhận thêm để kiểm tra cho kỹ. Mai bạn gửi tiếp giúp mình nhé.');
+  else setMsg('Mình chưa ghi nhận được link này bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.');
+ }).catch(function(){setMsg('Mình chưa nối được tới máy chủ bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.')});
+ return{ok:true,platform:pl,msg:'Mình đang kiểm tra bài đăng của bạn trên máy chủ, bạn chờ mình một chút nhé…'}}
+var shareState={topic:'chung',server:null};
+function sessionTok(){try{return localStorage.getItem('dhtl_session')}catch(e){return null}}
+function deviceId(){var d=null;try{d=localStorage.getItem('dhtl_device_id')}catch(e){}
+ if(!d){d='dev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12);
+  try{localStorage.setItem('dhtl_device_id',d)}catch(e){}}return d}
+function apiCall(path,body){var tok=sessionTok();
+ return fetch('https://api.lll.vn'+path,{method:body?'POST':'GET',
+  headers:Object.assign({'Content-Type':'application/json'},tok?{'Authorization':'Bearer '+tok}:{}),
+  body:body?JSON.stringify(body):undefined}).then(function(r){return r.json()})}
+window.DHTLShareSync=function(){if(!sessionTok()){renderShare();return}
+ apiCall('/referral/me?legacy='+encodeURIComponent(shareCode())).then(function(d){
+  if(d&&d.ok){shareState.server=d;try{localStorage.setItem('dhtl_invite_code',d.code)}catch(e){}
+   if(typeof saveAccount==='function')saveAccount({email:(accountInfo()||{}).email,points:d.balance});
+   renderShare()}}).catch(function(){})};
+window.shareCaption=function(){return 'Mình vừa ghé Đồng Hành Tâm Linh, lòng nhẹ hơn một chút. Bạn cũng muốn nghe một lời gợi ý nhẹ nhàng thì vào đây nhé: '+inviteLink()+' (nhân vật đồng hành AI, bạn xem cho vui thôi nhé)'};
+window.shareToFacebook=function(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(inviteLink())+'&quote='+encodeURIComponent(shareCaption()),'_blank','noopener')};
+window.copyShareCaption=function(pl){var done=function(){var el=document.getElementById('copyInviteThanks');
+  if(el)el.textContent='Mình đã chép lời đăng '+pl+' kèm link mời của bạn rồi nhé. Bạn dán vào phần mô tả video, đăng công khai xong gửi link video về ô bên dưới cho mình.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(shareCaption()).then(done,done);else done()};
 function fmtDate(ts){return new Date(ts).toLocaleDateString('vi-VN')}
 function renderShare(){var codeEl=document.getElementById('shareCode');if(!codeEl)return;
- codeEl.textContent=shareCode();
+ codeEl.textContent=shareState.server?shareState.server.code:shareCode();
  var il=document.getElementById('inviteLink');if(il)il.value=inviteLink();
+ var st=document.getElementById('shareStats');
+ if(st){var sv=shareState.server;
+  st.textContent=sv?('Tháng này bạn đã nhận '+sv.monthEarned+'/'+sv.monthCap+' điểm từ chia sẻ và mời bạn bè. Bạn đã mời '+sv.invitedCredited+' người bạn mới xem xong lượt đầu. Bài chia sẻ của bạn: '+sv.sharesCredited+' bài đã cộng điểm'+(sv.sharesPending?', '+sv.sharesPending+' bài mình đang kiểm tra':'')+'.')
+   :(sessionTok()?'Mình đang mở link mời riêng của bạn trên máy chủ…':'Bạn hãy đăng nhập tài khoản nhé, mình sẽ giữ link mời riêng này cho bạn và cộng điểm vào tài khoản khi bạn bè xem xong lượt đầu.')}
  var c=loadCredits(),now=Date.now(),list=document.getElementById('shareList');
- if(list){if(!c.items.length)list.innerHTML='<p class="note">Bạn chưa ghi nhận lượt tặng nào. Chia sẻ xong gửi link vào ô trên nhé.</p>';
-  else list.innerHTML='<p class="note"><b>Tháng này bạn đã nhận '+(monthTotal(c.items,now)*30)+'/90 điểm từ chia sẻ.</b></p>'+
+ if(list){if(!c.items.length)list.innerHTML='';
+  else list.innerHTML='<p class="note"><b>Điểm chia sẻ cũ ghi trên máy này: tháng này '+(monthTotal(c.items,now)*10)+' điểm.</b> Điểm mới mình cộng vào tài khoản của bạn trên máy chủ nhé.</p>'+
    c.items.slice().reverse().map(function(x){return '<p class="note">• '+
     ({facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube'}[x.platform]||x.platform)+
     ': +'+(x.amount*10)+' điểm, nhận '+fmtDate(x.at)+', dùng trước '+fmtDate(x.expires)+(x.expires>now?'':' (đã hết hạn)')+'</p>'}).join('')}
@@ -1808,7 +1836,7 @@ function download(blob,name){var a=document.createElement('a');
 window.makeShareCard=function(){var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
  drawShare(cv.getContext('2d'),720,1280,4000);
  cv.toBlob(function(b){download(b,'dong-hanh-tam-linh-the-chia-se.png');
-  document.getElementById('shareMakeNote').textContent='Thẻ của bạn xong rồi. Đăng lên Facebook công khai rồi gửi link vào ô bên dưới, bạn nhận 1 lượt xem miễn phí nhé.'},'image/png')};
+  document.getElementById('shareMakeNote').textContent='Thẻ của bạn xong rồi. Đăng lên Facebook công khai rồi gửi link vào ô bên dưới, bạn nhận 10 điểm vào tài khoản nhé.'},'image/png')};
 window.makeShareVideo=function(){var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
  var ctx=cv.getContext('2d'),note=document.getElementById('shareMakeNote');
  if(cv.captureStream&&window.MediaRecorder){
@@ -1818,7 +1846,7 @@ window.makeShareVideo=function(){var cv=document.createElement('canvas');cv.widt
    rec.ondataavailable=function(e){chunks.push(e.data)};
    rec.onstop=function(){download(new Blob(chunks,{type:mime}),
      'dong-hanh-tam-linh-video.'+(mime.indexOf('mp4')>=0?'mp4':'webm'));
-    note.textContent='Video của bạn xong rồi. Đăng lên TikTok hoặc YouTube công khai rồi gửi link vào ô bên dưới, bạn nhận 3 lượt xem miễn phí nhé.'};
+    note.textContent='Video của bạn xong rồi. Đăng lên TikTok hoặc YouTube công khai rồi gửi link vào ô bên dưới, bạn nhận 30 điểm vào tài khoản nhé.'};
    note.textContent='Mình đang làm video cho bạn, chờ vài giây nhé…';
    rec.start();var t0=performance.now();
    var frame=function(now){drawShare(ctx,720,1280,now-t0);
@@ -1826,7 +1854,7 @@ window.makeShareVideo=function(){var cv=document.createElement('canvas');cv.widt
    requestAnimationFrame(frame);return}}
  drawShare(ctx,720,1280,4000);
  cv.toBlob(function(b){download(b,'dong-hanh-tam-linh-the-chia-se.png');
-  note.textContent='Máy của bạn chưa ghi video được, mình làm thẻ ảnh dọc để bạn đăng thay nhé. Đăng xong gửi link, bạn vẫn nhận lượt tặng.'},'image/png')};
+  note.textContent='Máy của bạn chưa ghi video được, mình làm thẻ ảnh dọc để bạn đăng thay nhé. Đăng xong gửi link, bạn vẫn nhận điểm tặng.'},'image/png')};
 window.prepareShare=function(kind){
  if(kind==='morning'){shareState.topic='buoi-sang';
   var sc=document.querySelector('.dailyScore');
@@ -1850,8 +1878,11 @@ window.submitShareFromUI=function(){var r=submitShareLink(document.getElementByI
  document.getElementById('shareCredit').textContent=r.msg;renderShare()};
 window.shareFirstDone=function(){var pend=lsGet('dhtl_pending_invite',null);if(!pend||pend.done)return;
  pend.done=true;pend.doneAt=Date.now();lsSet('dhtl_pending_invite',pend);
- var b=document.getElementById('inviteBanner');
- if(b){b.hidden=false;b.innerHTML='Cảm ơn bạn đã xem thử. Người bạn mời bạn sẽ được ghi thêm 1 lượt khi có tài khoản để mình kiểm tra lại. Nếu lời gợi ý làm lòng bạn nhẹ hơn, bạn cũng có thể <a href="#chia-se">chia sẻ nhận lượt xem miễn phí</a> nhé.'}};
+ apiCall('/referral/complete',{code:pend.code,deviceId:deviceId()}).then(function(d){
+  var b=document.getElementById('inviteBanner');if(!b)return;b.hidden=false;
+  b.innerHTML=(d&&d.ok&&!d.duplicate)
+   ?'Cảm ơn bạn đã xem thử. Mình đã cộng 10 điểm cho người bạn đã mời bạn rồi nhé. Nếu lòng bạn nhẹ hơn, bạn cũng có thể <a href="#chia-se">chia sẻ để nhận điểm</a> và mời bạn bè của mình.'
+   :'Cảm ơn bạn đã xem thử. Nếu lòng bạn nhẹ hơn, bạn cũng có thể <a href="#chia-se">chia sẻ để nhận điểm</a> và mời bạn bè của mình nhé.'}).catch(function(){})};
 function inviteArrival(){var q=new URLSearchParams(location.search);
  var moi=q.get('moi'),topic=q.get('chu-de')||'chung';if(!moi)return;
  if(moi!==shareCode())lsSet('dhtl_pending_invite',{code:moi,topic:topic,at:Date.now(),done:false});
@@ -1863,7 +1894,7 @@ function inviteArrival(){var q=new URLSearchParams(location.search);
 window.DHTLShare={shareCode:shareCode,shareTopic:shareTopic,shareHook:shareHook,
  platformOf:platformOf,rewardOf:rewardOf,normLink:normLink,monthTotal:monthTotal,
  validTotal:validTotal,submitShareLink:submitShareLink,inviteLink:inviteLink,loadCredits:loadCredits,redraw:function(){drawPreview(4000)}};
-document.addEventListener('DOMContentLoaded',function(){inviteArrival();renderShare();
+document.addEventListener('DOMContentLoaded',function(){inviteArrival();renderShare();DHTLShareSync();
  ['shareHook','shareLine'].forEach(function(id){var el=document.getElementById(id);
   if(el)el.addEventListener('input',function(){drawPreview(4000)})})});
 })();
