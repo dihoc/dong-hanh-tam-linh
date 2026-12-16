@@ -105,3 +105,27 @@ Mục `#chia-se` sau Buổi sáng: chia sẻ Facebook nhận 1 lượt, đăng v
 
 ## Logic mạch khách (thầy phê 16/12/2026 05:49)
 Trang chủ kể một câu chuyện duy nhất: giới thiệu đây là gì + chọn Cách 1/Cách 2 → Website hoạt động thế nào (3 bước) → Cách 1 Trò chuyện cùng thầy → Cách 2 Nhắn tin xem nhanh → Buổi sáng → Nhật ký → Bài viết → Chia sẻ nhận lượt (chỉ sau khi xem xong) → Hỏi đáp. Menu/chân trang mọi trang theo đúng thứ tự này, thêm mục Cách hoạt động. Tên mục khớp menu: Nhật ký của bạn, Bài viết cho lòng nhẹ hơn, Hỏi đáp thường gặp. Không dùng chữ "Dạng 1/Dạng 2".
+
+## Logic xuyên suốt: nền tảng gốc -> giai đoạn -> việc nhỏ (16/12/2026 07:29)
+
+Thầy chốt: lấy ngày giờ tháng năm sinh dựng tứ trụ, từ đó xem tử vi trọn
+đời, lập lá số vận hạn từng giai đoạn làm cấu trúc cơ bản; sau đó dùng
+Liên Hoa/Mai Hoa/Lục Hào xem sự việc nhỏ trong tháng tới. Hội đồng bổ sung
+và triển khai `base.js` + mục `#nen-tang` "Nền tảng của bạn":
+
+1. Hồ sơ gốc một lần: tên (không bắt buộc), ngày sinh, khoảng giờ sinh,
+   nơi sinh, giới tính (không bắt buộc) — lưu `dhtl_base_profile`, đồng bộ
+   hồ sơ buổi sáng/trò chuyện/nhắn tin, xoá được, chỉ ở máy khách.
+2. Bộ dữ liệu gốc `dhtl_base_dataset`: tứ trụ năm/tháng/ngày/giờ, hành
+   ngày sinh, đếm ngũ hành, nạp âm năm; lá số cơ bản trung thực
+   (cung mệnh/thân, cục, đại vận 10 năm theo giới tính + can năm âm/dương,
+   tuổi âm lịch, lưu niên/lưu nguyệt quan hệ hành). Chưa an sao đầy đủ,
+   không phán sao hạn; trụ tháng theo tháng âm lịch, bản sâu tiết khí
+   đang kiểm chứng. Thiếu giờ/giới tính thì ghi rõ, không bịa.
+3. Định tuyến theo phạm vi: cả đời/giai đoạn -> nền; năm -> nền + nhịp
+   năm; tháng/tuần -> nền + nhịp tháng + máy việc nhỏ; ngày/giờ -> nền +
+   thời điểm; việc cụ thể -> nền + giai đoạn hiện tại + máy việc nhỏ.
+   Agent (`agent.js`) và luồng nhắn tin/trò chuyện (`cast()`) đều chèn
+   đoạn đối chiếu nền tảng bằng lời thường trước kết quả việc nhỏ.
+4. Mặt khách ẩn thuật ngữ: "bức tranh cả đời", "nhịp từng giai đoạn",
+   "việc cụ thể"; chào duy nhất "Chào con thân mến".

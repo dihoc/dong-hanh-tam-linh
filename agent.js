@@ -66,8 +66,11 @@ function runEngine(p,text){
     case "sim":setVal("simNum",num);doSim();return grab("simOut");
     case "xam":drawXam();return grab("xamOut");
     case "hop":setVal("hop1",dobs[0]);setVal("hop2",dobs[1]);doHop();return grab("hopOut");
-    case "tuvi":setVal("tvDob",dobs[0]);doTuVi();return grab("tvOut");
-    case "battu":setVal("btDob",dobs[0]);doBatTu();return grab("btOut");
+    case "tuvi":case "battu":{
+      var ds=(window.DHTL_BASE)?DHTL_BASE.loadDataset():null;
+      if(ds)return "<p><b>Con người lõi của bạn:</b> "+esc(ds.dayMaster.trait)+".</p><p><b>Năm nay:</b> nhịp "+esc(ds.current.yearRelation.text)+". <b>Tháng này:</b> nhịp "+esc(ds.current.monthRelation.text)+".</p><p>Bức tranh đầy đủ và nhịp từng giai đoạn ở mục <a href=\"#nen-tang\">Nền tảng của bạn</a> nhé.</p>";
+      setVal("tvDob",dobs[0]);setVal("btDob",dobs[0]);
+      if(p.id==="tuvi"){doTuVi();return grab("tvOut")}doBatTu();return grab("btOut")}
     case "birthchart":setVal("bcDob",dobs[0]);doBirthChart();return grab("bcOut");
     case "oracle":drawOracle();return grab("oracleOut");
     case "baraja":drawBaraja();return grab("barajaOut");
@@ -87,6 +90,10 @@ window.agentAsk=function(){
   var r=route(text,chosen);
   lastTurn={at:new Date().toISOString(),q:text,program:r.program.id,topic:r.topic?r.topic.id:null};
   var head="<p>Chào con thân mến, ông nghe rồi. Về điều con kể, ông xem giúp con đây.</p>";
+  var baseCtx=(window.DHTL_BASE)?DHTL_BASE.contextText(text):"";
+  if(baseCtx)head+="<p>"+esc(baseCtx)+"</p>";
+  else if(r.program.id==="tuvi"||r.program.id==="battu"||/cả đời|trọn đời|giai đoạn|năm nay|tháng tới/.test(norm(text)))
+    head+="<p>Điều này xem trên nền tảng riêng của con sẽ sát hơn nhiều. Con kể một lần ngày giờ sinh ở mục <a href=\"#nen-tang\">Nền tảng của bạn</a>, ông dựng bức tranh cả đời và nhịp từng giai đoạn cho con, rồi từ đó xem từng việc nhỏ.</p>";
   var body=runEngine(r.program,text);
   if(body===null){
     /* Lõi/thời điểm: giao cho máy chính (giờ âm lịch hiện tại + chuỗi thời điểm bên dưới) */
