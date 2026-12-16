@@ -1,0 +1,501 @@
+/* Trang chủ một ô chat (thầy lệnh 16/12/2026 11:19).
+   Khách chỉ thấy một ô trò chuyện phía trên. Khách gõ nhu cầu bằng lời của
+   mình, hệ thống tự hiểu, hỏi thêm từng bước điều còn thiếu (ví dụ muốn lá
+   số thì hỏi ngày sinh, khoảng giờ sinh, nam hay nữ), rồi lấy dữ liệu từ
+   các máy luận phía dưới trả kết quả ngay trong cuộc trò chuyện.
+   Các mục phía dưới vẫn nằm trong trang làm máy luận, không xoá tính năng.
+   Bấm liên kết tới một mục (tài khoản, điểm, chia sẻ...) thì mục đó tự mở. */
+(function(){
+"use strict";
+var main=document.getElementById("noi-dung");
+if(!main||document.getElementById("chatBox"))return;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+function setVal(id,v){var e=$(id);if(e&&v!=null)e.value=v}
+function grab(id){var e=$(id);return e?e.innerHTML:""}
+function norm(s){return String(s||"").toLowerCase()}
+
+/* ---------- dựng khung chat ---------- */
+var box=document.createElement("section");
+box.id="chatBox";
+box.setAttribute("aria-label","Trò chuyện cùng Đồng Hành Tâm Linh");
+box.innerHTML=
+ '<div class="chatHead"><h1>Có điều gì đang làm bạn băn khoăn?</h1>'+
+ '<p>Bạn hãy kể ra những điều trong lòng nhé. Bạn muốn xem lá số, hỏi một việc, '+
+ 'rút bài hay xem số điện thoại, bạn cứ gõ ra đây, mình lo phần còn lại.</p></div>'+
+ '<div id="chatLog" aria-live="polite"></div>'+
+ '<form id="chatForm"><label class="sr-only" for="chatInput" style="position:absolute;left:-9999px">'+
+ 'Bạn hãy kể ra những điều trong lòng</label>'+
+ '<textarea id="chatInput" rows="1" placeholder="Bạn hãy kể ở đây nhé, ví dụ: Mình muốn xem lá số của mình"></textarea>'+
+ '<button id="chatSend" type="submit">Gửi</button></form>'+
+ '<p class="note" style="text-align:center;font-size:15px;color:#5a6076">Phần chính bạn đọc miễn phí, '+
+ 'bạn không cần đăng ký đâu. Điều bạn kể lưu trên máy của bạn thôi. '+
+ 'Nếu lòng bạn đang rất nặng, bạn hãy gọi <a href="tel:115">cấp cứu 115</a> ngay nhé.</p>';
+main.insertBefore(box,main.firstChild);
+document.body.classList.add("chatOnly");
+
+var log=$("chatLog"),input=$("chatInput"),form=$("chatForm");
+function scrollChat(el){
+ var hdr=document.querySelector("header.site");
+ var y=(el||box).getBoundingClientRect().top+window.scrollY-((hdr?hdr.offsetHeight:0)+10);
+ window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+}
+function addMsg(html,me,src){
+ var d=document.createElement("div");
+ d.className="chatMsg"+(me?" me":"");
+ if(src)d.dataset.src=src;
+ d.innerHTML=html;
+ log.appendChild(d);
+ scrollChat(d);
+ return d;
+}
+function addText(text,me){return addMsg("<p>"+esc(text)+"</p>",me)}
+function addChips(items){
+ /* items: [nhãn] hoặc [nhãn, giá trị gửi] */
+ var wrap=document.createElement("div");
+ wrap.className="chatChips";
+ items.forEach(function(it){
+  var label=Array.isArray(it)?it[0]:it;
+  var val=Array.isArray(it)?it[1]:it;
+  var b=document.createElement("button");
+  b.type="button";b.textContent=label;b.dataset.val=val;
+  b.addEventListener("click",function(){
+   wrap.remove();
+   send(label,val);
+  });
+  wrap.appendChild(b);
+ });
+ log.appendChild(wrap);
+ scrollChat(wrap);
+ return wrap;
+}
+var START_CHIPS=[
+ "Mình muốn xem lá số của mình",
+ "Hôm nay của mình sẽ như thế nào?",
+ "Mình có nên nhận công việc mới này không?",
+ "Chuyện tình cảm của mình sắp tới ra sao?",
+ "Mình muốn rút 3 lá Tarot",
+ "Số điện thoại của mình có hợp với mình không?"
+];
+function greet(){
+ addMsg("<p>Chào con thân mến, mình ở đây lắng nghe bạn. Bạn hãy kể ra những điều trong lòng nhé.</p>"+
+  "<p>Bạn muốn xem điều gì, bạn cứ gõ ra đây. Mình cần thêm điều gì, mình sẽ hỏi bạn từng bước một.</p>");
+ addChips(START_CHIPS);
+}
+
+/* ---------- mở một mục phía dưới khi khách bấm liên kết ---------- */
+function reveal(hash){
+ if(!hash||hash.length<2)return false;
+ var el;
+ try{el=document.querySelector(hash)}catch(e){return false}
+ if(!el||box.contains(el))return false;
+ /* các neo của ô chat: ở lại trò chuyện */
+ if(hash==="#hoi"){scrollChat(box);input.focus();return true}
+ if(hash==="#nen-tang"){startTuVi("");scrollChat(box);return true}
+ var node=el;
+ while(node&&node.parentNode!==main)node=node.parentNode;
+ if(!node)return false;
+ main.querySelectorAll(".chatShow").forEach(function(x){x.classList.remove("chatShow")});
+ node.classList.add("chatShow");
+ if(node.tagName==="DETAILS")node.open=true;
+ var inner=el.closest?el.closest("details"):null;
+ if(inner)inner.open=true;
+ if(!node.querySelector(".chatBack")){
+  var back=document.createElement("button");
+  back.type="button";back.className="chatBack";
+  back.textContent="← Mình quay lại trò chuyện nhé";
+  back.addEventListener("click",function(){
+   node.classList.remove("chatShow");
+   scrollChat(box);input.focus();
+  });
+  node.insertBefore(back,node.firstChild);
+ }
+ setTimeout(function(){scrollChat(el)},60);
+ return true;
+}
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+ if(!a)return;
+ var hash=a.getAttribute("href");
+ if(hash==="#noi-dung")return;
+ if(reveal(hash)){
+  e.preventDefault();
+  if(location.hash!==hash)history.pushState(null,"",hash);
+ }
+});
+window.addEventListener("hashchange",function(){reveal(location.hash)});
+
+/* nút trong kết quả chép vào chat (mở phần sâu, xem lĩnh vực...) bấm xong
+   thì làm mới bong bóng từ máy luận phía dưới */
+log.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("button"):null;
+ if(!b)return;
+ var msg=b.closest(".chatMsg");
+ if(!msg||!msg.dataset.src)return;
+ setTimeout(function(){
+  var fresh=grab(msg.dataset.src);
+  if(fresh&&msg.dataset.src==="baseOut")fresh=cleanBase(fresh);
+  if(fresh)msg.innerHTML=fresh;
+ },350);
+});
+
+/* ---------- đọc ngày sinh, dãy số trong câu khách gõ ---------- */
+function dobsIn(text){
+ var out=[],re=/\d{4}[\/\-. ]\d{1,2}[\/\-. ]\d{1,2}|\d{1,2}[\/\-. ]\d{1,2}[\/\-. ](?:\d{4}|\d{2})|(?:^|\D)(\d{8})(?!\d)/g,m;
+ while((m=re.exec(String(text||"")))){
+  var cand=m[1]||m[0];
+  var p=(window.DHTL_BASE&&DHTL_BASE.parseDob)?DHTL_BASE.parseDob(cand)
+        :(typeof parseDob==="function"?parseDob(cand):null);
+  if(p)out.push(String(p.d).padStart(2,"0")+"/"+String(p.mo).padStart(2,"0")+"/"+p.y);
+ }
+ return out;
+}
+function parseOneDob(text){
+ var d=dobsIn(text);
+ return d.length?d[0]:null;
+}
+var HOURS=[
+ ["Khoảng 11 giờ đêm – 1 giờ sáng","1"],["Khoảng 1 – 3 giờ sáng","2"],
+ ["Khoảng 3 – 5 giờ sáng","3"],["Khoảng 5 – 7 giờ sáng","4"],
+ ["Khoảng 7 – 9 giờ sáng","5"],["Khoảng 9 – 11 giờ trưa","6"],
+ ["Khoảng 11 giờ trưa – 1 giờ chiều","7"],["Khoảng 1 – 3 giờ chiều","8"],
+ ["Khoảng 3 – 5 giờ chiều","9"],["Khoảng 5 – 7 giờ tối","10"],
+ ["Khoảng 7 – 9 giờ tối","11"],["Khoảng 9 – 11 giờ đêm","12"],
+ ["Mình không nhớ rõ","0"]
+];
+
+/* ---------- trạng thái hỏi từng bước ---------- */
+var flow=null; /* {kind, step, data} */
+function endFlow(){flow=null}
+function askDob(extra){
+ addMsg("<p>"+(extra||"Bạn sinh ngày nào vậy?")+
+  " Bạn ghi ví dụ <b>26/02/1987</b> nhé, hoặc bạn gõ liền <b>26021987</b> cũng được.</p>");
+}
+function cleanBase(html){
+ var t=document.createElement("div");t.innerHTML=html;
+ t.querySelectorAll(".elRow").forEach(function(x){x.remove()});
+ var ps=t.querySelectorAll("p");
+ if(ps.length&&ps[ps.length-1].querySelector('a[href="#hoi"]'))ps[ps.length-1].remove();
+ return t.innerHTML;
+}
+function finishTuVi(){
+ var d=flow.data;endFlow();
+ setVal("baseName",d.name||"");
+ setVal("baseDob",d.dob);
+ setVal("baseHour",d.hour||"");
+ setVal("baseGender",d.gender||"");
+ addMsg("<p>Cảm ơn bạn nhiều nhé. Mình dựng lá số cho bạn ngay đây.</p>");
+ if(typeof saveBaseProfile==="function")saveBaseProfile();
+ var html=cleanBase(grab("baseOut"));
+ if(html)addMsg(html,false,"baseOut");
+ addMsg("<p>Bạn muốn mình xem tiếp điều gì trong lá số của bạn không? "+
+  "Bạn cứ gõ ra đây nhé, ví dụ: <b>Năm nay công việc của mình ra sao?</b></p>");
+ addChips(["Trên lá số, năm nay của mình ra sao?","Trên lá số, công việc của mình sắp tới thế nào?",
+  "Trên lá số, chuyện tình cảm của mình ra sao?","Mình muốn hỏi một điều khác"]);
+}
+function startTuVi(text){
+ var dob=parseOneDob(text);
+ var saved=(window.DHTL_BASE&&DHTL_BASE.loadProfile)?DHTL_BASE.loadProfile():null;
+ flow={kind:"tuvi",step:"dob",data:{}};
+ if(dob){flow.data.dob=dob;flow.step="hour";
+  addMsg("<p>Được rồi bạn ạ. Mình xem lá số cho bạn nhé. Bạn sinh vào khoảng giờ nào vậy? "+
+   "Không nhớ cũng không sao đâu, có giờ thì mình hiểu bạn rõ hơn.</p>");
+  addChips(HOURS);return;
+ }
+ if(saved&&saved.dob){
+  flow.step="savedDob";
+  addMsg("<p>Được rồi bạn ạ. Mình còn nhớ ngày sinh bạn đã kể là <b>"+esc(saved.dob)+
+   "</b>. Mình xem theo ngày này cho bạn nhé?</p>");
+  addChips([["Đúng rồi, bạn xem giúp mình nhé","saved"],["Mình muốn dùng ngày sinh khác","new"]]);
+  return;
+ }
+ addMsg("<p>Được rồi bạn ạ. Mình xem lá số cho bạn nhé. Mình hỏi bạn vài điều nhỏ trước đã.</p>");
+ askDob();
+}
+function tuViStep(text,val){
+ var d=flow.data;
+ if(flow.step==="savedDob"){
+  var saved=DHTL_BASE.loadProfile();
+  if(val==="saved"&&saved){
+   d.dob=saved.dob;d.hour=saved.hourChi||"";d.gender=saved.gender||"";d.name=saved.name||"";
+   finishTuVi();return;
+  }
+  flow.step="dob";askDob();return;
+ }
+ if(flow.step==="dob"){
+  var dob=parseOneDob(text);
+  if(!dob){addMsg("<p>Mình chưa đọc được ngày sinh của bạn. Bạn ghi lại giúp mình nhé, "+
+   "ví dụ <b>26/02/1987</b> hoặc gõ liền <b>26021987</b>.</p>");return}
+  d.dob=dob;flow.step="hour";
+  addMsg("<p>Cảm ơn bạn nhé. Bạn sinh vào khoảng giờ nào vậy? "+
+   "Không nhớ cũng không sao đâu, có giờ thì mình hiểu bạn rõ hơn.</p>");
+  addChips(HOURS);return;
+ }
+ if(flow.step==="hour"){
+  d.hour=(val&&/^\d+$/.test(val)&&val!=="0")?val:"";
+  flow.step="gender";
+  addMsg("<p>Bạn là nam hay nữ vậy? Có thêm điều này, mình xem rõ từng khoảng mười năm của bạn hơn. "+
+   "Bạn chưa muốn chia sẻ cũng không sao đâu.</p>");
+  addChips([["Mình là nam","nam"],["Mình là nữ","nu"],["Mình chưa muốn chia sẻ","skip"]]);
+  return;
+ }
+ if(flow.step==="gender"){
+  d.gender=(val==="nam"||val==="nu")?val:"";
+  finishTuVi();return;
+ }
+}
+
+/* ---------- các cách xem khác ---------- */
+function runCore(text){
+ setVal("q",text);
+ if(typeof mode==="function")mode("none");
+ if(typeof cast==="function")cast();
+ var th=$("thread");
+ var turns=th?th.querySelectorAll(".bubbleA"):[];
+ var last=turns.length?turns[turns.length-1]:null;
+ if(last)addMsg(last.innerHTML);
+ else addMsg("<p>Mình nghe rồi đây. Bạn kể rõ thêm một chút điều đang băn khoăn nhé, mình xem cùng bạn ngay.</p>");
+ addChips([["Mình muốn hỏi tiếp việc này (10 điểm)","follow"],
+  "Mình muốn xem lá số của mình","Mình muốn hỏi một điều khác"]);
+}
+function runFollow(text){
+ setVal("fq",text);
+ if(typeof askFollow==="function")askFollow();
+ var th=$("thread");
+ var turns=th?th.querySelectorAll(".bubbleA"):[];
+ var last=turns.length?turns[turns.length-1]:null;
+ if(last)addMsg(last.innerHTML);
+ addChips([["Mình muốn hỏi tiếp việc này (10 điểm)","follow"],
+  "Mình muốn hỏi một điều khác"]);
+}
+function runTarot(q){
+ setVal("tarotQ",q||"");
+ if(typeof drawTarot==="function")drawTarot();
+ var html=grab("tarotOut");
+ if(html)addMsg(html,false,"tarotOut");
+ addChips(["Mình muốn xem lá số của mình","Mình muốn hỏi một điều khác"]);
+}
+function runNumerology(dob){
+ setVal("numDob",dob);
+ if(typeof doNumerology==="function")doNumerology();
+ var html=grab("numOut");
+ if(html)addMsg(html,false,"numOut");
+ addChips(["Mình muốn xem lá số của mình","Mình muốn hỏi một điều khác"]);
+}
+function runSim(num){
+ setVal("simNum",num);
+ if(typeof doSim==="function")doSim();
+ var html=grab("simOut");
+ if(html)addMsg(html,false,"simOut");
+ addChips(["Mình muốn xem lá số của mình","Mình muốn hỏi một điều khác"]);
+}
+function finishHop(){
+ var d=flow.data;endFlow();
+ var a=DHTL_BASE.compute({dob:d.dob1}),b=DHTL_BASE.compute({dob:d.dob2});
+ var txt=(a&&b)?DHTL_BASE.coupleReading(a,b):"";
+ addMsg("<p>"+esc(txt||"Mình chưa xem được hai ngày sinh này. Bạn kiểm tra lại giúp mình nhé.")+"</p>");
+ addChips(["Mình muốn xem lá số của mình","Mình muốn hỏi một điều khác"]);
+}
+
+/* ---------- hiểu nhu cầu khách gõ ---------- */
+function handle(text,val){
+ var t=norm(text);
+
+ if(typeof crisisText==="function"&&crisisText(text)){
+  endFlow();
+  addMsg("<p>"+esc(crisisReply())+"</p>");
+  return;
+ }
+ if(/^(thôi|hủy|huỷ|dừng lại|mình muốn hỏi một điều khác|hỏi điều khác)/.test(t)){
+  endFlow();
+  addMsg("<p>Được rồi bạn ạ. Bạn hãy kể ra những điều trong lòng nhé, mình nghe đây.</p>");
+  addChips(START_CHIPS);
+  return;
+ }
+ if(flow){
+  if(flow.kind==="tuvi"){tuViStep(text,val);return}
+  if(flow.kind==="num"){
+   var dob=parseOneDob(text);
+   if(!dob){askDob("Mình chưa đọc được ngày sinh của bạn.");return}
+   endFlow();runNumerology(dob);return;
+  }
+  if(flow.kind==="sim"){
+   var digits=text.replace(/\D/g,"");
+   if(digits.length<7){
+    addMsg("<p>Bạn ghi giúp mình dãy số đầy đủ nhé, ví dụ <b>0900 000 000</b>.</p>");return;
+   }
+   endFlow();runSim(digits);return;
+  }
+  if(flow.kind==="tarot"){endFlow();runTarot(text);return}
+  if(flow.kind==="hop"){
+   var d2=parseOneDob(text);
+   if(!d2){askDob("Mình chưa đọc được ngày sinh này.");return}
+   if(flow.step==="dob1"){
+    flow.data.dob1=d2;flow.step="dob2";
+    askDob("Cảm ơn bạn nhé. Còn người kia sinh ngày nào vậy?");
+    return;
+   }
+   flow.data.dob2=d2;finishHop();return;
+  }
+  if(flow.kind==="journal"){
+   endFlow();
+   setVal("jText",text);
+   if(typeof saveJournal==="function")saveJournal();
+   addMsg("<p>Mình giữ lại dòng này cho bạn rồi nhé. Dòng này chỉ nằm trên máy của bạn thôi. "+
+    "Ngày mai bạn quay lại, mình cùng nhìn lại xem lòng bạn đã nhẹ hơn chưa.</p>");
+   addChips(START_CHIPS);
+   return;
+  }
+  if(flow.kind==="follow"){endFlow();runFollow(text);return}
+ }
+ if(val==="follow"){
+  flow={kind:"follow",step:"q",data:{}};
+  addMsg("<p>Được rồi bạn ạ. Bạn hỏi tiếp điều gì trong việc này vậy? "+
+   "Mỗi câu hỏi tiếp là 10 điểm, mình nói rõ trước để bạn yên tâm nhé.</p>");
+  return;
+ }
+
+ /* tài khoản, điểm, nạp điểm, chia sẻ, bài viết: mở đúng mục phía dưới */
+ if(/đăng nhập|đăng ký|tài khoản|mật khẩu/.test(t)){
+  addMsg("<p>Mình mở phần tài khoản cho bạn ngay phía dưới nhé. "+
+   "Bạn tạo tài khoản bằng email thì điểm đã mua không bị mất đâu.</p>");
+  reveal("#tai-khoan");return;
+ }
+ if(/nạp điểm|nạp tiền|thanh toán|mua điểm/.test(t)){
+  addMsg("<p>Bạn nạp điểm ở trang này nhé: <a href=\"thanh-toan.html\">Nạp điểm đồng hành</a>. "+
+   "Gói đầu 19.000đ được 200 điểm. Mình không tự trừ tiền của bạn đâu.</p>");
+  return;
+ }
+ if(/điểm của mình|ví điểm|bao nhiêu điểm|điểm danh/.test(t)){
+  addMsg("<p>Mình mở ví điểm của bạn ngay phía dưới nhé.</p>");
+  reveal("#gia");return;
+ }
+ if(/chia sẻ|mời bạn|link mời|facebook|tiktok|youtube/.test(t)){
+  addMsg("<p>Mình mở phần chia sẻ cho bạn ngay phía dưới nhé. "+
+   "Bạn chia sẻ lên Facebook được tặng 10 điểm, đăng video TikTok hay YouTube được tặng 30 điểm, "+
+   "mời bạn bè xem thử lần đầu được tặng thêm 10 điểm.</p>");
+  reveal("#chia-se");return;
+ }
+ if(/bài viết|đọc bài/.test(t)){
+  addMsg("<p>Mời bạn đọc vài bài viết cho lòng nhẹ hơn nhé: "+
+   "<a href=\"baiviet/\">Bài viết của Đồng Hành Tâm Linh</a>.</p>");
+  return;
+ }
+ if(/nhật ký|ghi lại hôm nay/.test(t)){
+  flow={kind:"journal",step:"text",data:{}};
+  addMsg("<p>Bạn ghi một dòng về hôm nay của mình nhé. Ngắn thôi cũng được, mình giữ lại cho bạn.</p>");
+  return;
+ }
+ if(/buổi sáng|chào buổi sáng|hôm nay của mình/.test(t)&&!/thế nào|ra sao|sẽ/.test(t)){
+  addMsg("<p>Mình mở lời chào buổi sáng cho bạn ngay phía dưới nhé.</p>");
+  reveal("#buoi-sang");return;
+ }
+ if(/cài app|cài ứng dụng|thêm vào màn hình/.test(t)){
+  addMsg("<p>Bạn kéo xuống cuối trang, chạm dòng <b>Cài app về điện thoại</b> nhé. "+
+   "Mình hướng dẫn bạn từng bước một, dễ lắm.</p>");
+  return;
+ }
+
+ /* lá số và các cách xem */
+ if(/lá số|tử vi|bát tự|tứ trụ|bản đồ sao|cung mệnh|vận mệnh|cả đời|trọn đời/.test(t)){
+  /* khách đã có lá số rồi mà hỏi một lĩnh vực cụ thể: đọc ngay từ lá số */
+  var ds=(window.DHTL_BASE&&DHTL_BASE.loadDataset)?DHTL_BASE.loadDataset():null;
+  if(ds&&/công việc|tiền|tình cảm|gia đình|sức kho|nhà cửa|đi xa|bạn bè|năm nay|tháng này|hôm nay/.test(t)
+     &&!/xem lá số|lấy lá số|dựng lá số|lá số của mình$/.test(t)){
+   addMsg("<p>Chào con thân mến, "+esc(DHTL_BASE.chartReading(ds,text))+"</p>");
+   addChips(["Năm nay của mình ra sao?","Mình muốn hỏi một điều khác"]);
+   return;
+  }
+  startTuVi(text);return;
+ }
+ if(/hợp tuổi|hợp đôi|hai tuổi|vợ chồng.*hợp|người yêu.*hợp/.test(t)){
+  var both=dobsIn(text);
+  flow={kind:"hop",step:"dob1",data:{}};
+  if(both.length>=2){flow.data.dob1=both[0];flow.data.dob2=both[1];finishHop();return}
+  if(both.length===1){flow.data.dob1=both[0];flow.step="dob2";
+   askDob("Cảm ơn bạn nhé. Còn người kia sinh ngày nào vậy?");return}
+  addMsg("<p>Được rồi bạn ạ. Mình xem hai bạn hợp nhau ra sao nhé.</p>");
+  askDob("Bạn sinh ngày nào vậy?");
+  return;
+ }
+ if(/tarot|rút bài|lá bài/.test(t)){
+  var q=text.replace(/.*?(tarot|rút bài|lá bài)/i,"").replace(/^[\s:,-]+/,"").trim();
+  if(q.length>=8){runTarot(text);return}
+  flow={kind:"tarot",step:"q",data:{}};
+  addMsg("<p>Được rồi bạn ạ. Mình rút 3 lá cho bạn nhé. "+
+   "Bạn đang băn khoăn điều gì vậy? Bạn kể ngắn gọn thôi cũng được.</p>");
+  return;
+ }
+ if(/thần số|con số đường đời|số chủ đạo/.test(t)){
+  var nd=parseOneDob(text);
+  if(nd){runNumerology(nd);return}
+  var saved2=(window.DHTL_BASE&&DHTL_BASE.loadProfile)?DHTL_BASE.loadProfile():null;
+  if(saved2&&saved2.dob){runNumerology(saved2.dob);return}
+  flow={kind:"num",step:"dob",data:{}};
+  addMsg("<p>Được rồi bạn ạ. Mình xem con số đường đời của bạn nhé.</p>");
+  askDob();
+  return;
+ }
+ if(/số điện thoại|biển số|sim|số nhà/.test(t)){
+  var digits2=text.replace(/\D/g,"");
+  if(digits2.length>=7){runSim(digits2);return}
+  flow={kind:"sim",step:"num",data:{}};
+  addMsg("<p>Được rồi bạn ạ. Bạn ghi dãy số của mình cho mình nhé, ví dụ <b>0900 000 000</b>.</p>");
+  return;
+ }
+ if(/chỉ tay|nhân tướng|tướng mặt|jyotish|vastu/.test(t)){
+  addMsg("<p>Cách xem này mình chưa mở bạn ạ, mình đang kiểm tra kỹ rồi mới mở cho bạn. "+
+   "Hiện mình giúp bạn được bốn cách này nhé: hỏi một việc, xem lá số, rút Tarot, "+
+   "xem con số đường đời và số điện thoại. Bạn muốn bắt đầu bằng điều nào?</p>");
+  addChips(START_CHIPS);
+  return;
+ }
+
+ /* còn lại: hỏi việc theo điều khách kể */
+ runCore(text);
+}
+
+function send(text,val){
+ text=String(text||"").trim();
+ if(!text)return;
+ addText(text,true);
+ input.value="";
+ input.style.height="auto";
+ var typing=addMsg('<p class="chatTyping">Mình đang lắng nghe bạn đây…</p>');
+ setTimeout(function(){
+  typing.remove();
+  try{handle(text,val)}
+  catch(e){
+   endFlow();
+   addMsg("<p>Mình xin lỗi bạn nhé, mình vừa gặp một trục trặc nhỏ. "+
+    "Bạn kể lại điều đang băn khoăn giúp mình nhé, mình xem cùng bạn ngay.</p>");
+   addChips(START_CHIPS);
+  }
+  input.focus();
+ },450);
+}
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ send(input.value);
+});
+input.addEventListener("keydown",function(e){
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  send(input.value);
+ }
+});
+input.addEventListener("input",function(){
+ input.style.height="auto";
+ input.style.height=Math.min(140,input.scrollHeight)+"px";
+});
+
+greet();
+try{
+ var hoi=new URLSearchParams(location.search).get("hoi");
+ if(hoi){history.replaceState(null,"",location.pathname+location.hash);send(hoi);}
+}catch(e){}
+if(location.hash)reveal(location.hash);
+window.DHTL_CHAT={send:send,reveal:reveal};
+})();
