@@ -6,22 +6,22 @@
 <h1>Nạp điểm đồng hành</h1>
 <p class="note"><b>Đồng Hành Tâm Linh do một cá nhân vận hành</b>, không phải công ty. Điểm là quyền dùng dịch vụ trên trang này, không phải tiền, không đổi thành tiền mặt, không chuyển nhượng. Nội dung là gợi ý tham khảo có hỗ trợ AI, không hứa chắc kết quả. Bạn cần hỗ trợ, bạn gửi thư về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> nhé.</p>
 <div class="card" id="tai-khoan"><h2>Tài khoản của bạn</h2><div id="accountBox"><p>Bạn đăng nhập thì điểm đã mua nằm trong ví của bạn, đổi máy vẫn dùng tiếp được nhé. Bạn chưa có tài khoản, bạn tạo bằng email và mật khẩu ngay tại đây được bạn ạ.</p></div></div>
-<div class="card"><h2>1. Chọn gói điểm</h2><p>Mình tính bằng một đơn vị duy nhất là <b>điểm đồng hành</b>. Phần đầu bạn đọc miễn phí. Lá số trọn đời là 100 điểm, mở một lần. Hỏi việc sâu là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Mình luôn hỏi bạn trước khi trừ điểm. Bạn chỉ trả tiền khi tự chọn nạp điểm, mình không tự trừ tiền và không tự gia hạn.</p>
-<label>Gói nạp<select id="pack"><option value="19000|200">Gói đầu 19.000đ — 200 điểm (khoảng 95đ một điểm, đủ mở gần 3 phần sâu)</option><option value="49000|600">49.000đ — 600 điểm (khoảng 82đ một điểm)</option><option value="99000|1400">99.000đ — 1.400 điểm (khoảng 71đ một điểm)</option></select></label>
-<label>Email nhận xác nhận<input id="email" type="email" placeholder="Ví dụ: ban@email.com" autocomplete="email"></label>
+<div class="card"><h2>1. Bạn chọn gói điểm nhé</h2><p>Mình tính bằng một đơn vị duy nhất là <b>điểm đồng hành</b>. Phần đầu bạn đọc miễn phí. Lá số trọn đời là 100 điểm, mở một lần. Hỏi việc sâu là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Mình luôn hỏi bạn trước khi trừ điểm. Bạn chỉ trả tiền khi tự chọn nạp điểm, mình không tự trừ tiền và không tự gia hạn.</p>
+<label>Bạn muốn nạp gói nào vậy?<select id="pack"><option value="19000|200">Gói đầu 19.000đ — 200 điểm (khoảng 95đ một điểm, đủ mở gần 3 phần sâu)</option><option value="49000|600">49.000đ — 600 điểm (khoảng 82đ một điểm)</option><option value="99000|1400">99.000đ — 1.400 điểm (khoảng 71đ một điểm)</option></select></label>
+<label>Email của bạn để mình gửi xác nhận nhé<input id="email" type="email" placeholder="Ví dụ: ban@email.com" autocomplete="email"></label>
 <label><input id="agree" type="checkbox" style="width:auto"> Mình đủ 18 tuổi, đã đọc <a href="dieu-khoan.html">Điều khoản</a> và <a href="hoan-tien.html">Hoàn tiền</a>, hiểu điểm mua dùng trong 12 tháng.</label>
-<p><button id="make" type="button">Tạo mã đơn</button> <span>Điểm mua chưa dùng được hoàn trong 7 ngày kể từ ngày nạp, theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</span></p><p class="note">Khi bạn chạm nút này, email của bạn, số tiền, mã đơn và một mã nhận diện trình duyệt được gửi tới máy chủ đơn hàng api.lll.vn để tạo đơn và cộng điểm cho bạn. Bạn đăng nhập tài khoản ngay ở mục Tài khoản của bạn phía trên trước khi nạp nhé, điểm mua sẽ nằm trong ví tài khoản của bạn, đổi máy cũng không mất. Chưa đăng nhập, điểm sẽ cộng vào ví trên trình duyệt này và bạn giữ mã đơn để sau này chuyển vào ví tài khoản.</p><p id="msg" aria-live="polite"></p></div>
-<div class="card" id="order" hidden><h2>2. Thanh toán</h2>
+<p><button id="make" type="button">Mình muốn tạo mã đơn</button> <span>Điểm mua chưa dùng được hoàn trong 7 ngày kể từ ngày nạp, theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</span></p><p class="note">Khi bạn chạm nút này, email của bạn, số tiền, mã đơn và một mã nhận diện trình duyệt được gửi tới máy chủ đơn hàng api.lll.vn để tạo đơn và cộng điểm cho bạn. Bạn đăng nhập tài khoản ngay ở mục Tài khoản của bạn phía trên trước khi nạp nhé, điểm mua sẽ nằm trong ví tài khoản của bạn, đổi máy cũng không mất. Chưa đăng nhập, điểm sẽ cộng vào ví trên trình duyệt này và bạn giữ mã đơn để sau này chuyển vào ví tài khoản.</p><p id="msg" aria-live="polite"></p></div>
+<div class="card" id="order" hidden><h2>2. Bạn thanh toán nhé</h2>
 <p>Mã đơn của bạn: <span class="code" id="code"></span></p>
 <p id="amount"></p>
-<h3>Trong nước: quét VietQR</h3>
-<p>Mã QR dưới đây đã gắn sẵn số tiền và mã đơn của bạn. Quét bằng ứng dụng ngân hàng rồi kiểm lại tên người nhận trước khi xác nhận.</p>
+<h3>Bạn ở trong nước thì quét VietQR nhé</h3>
+<p>Mã QR dưới đây đã gắn sẵn số tiền và mã đơn của bạn. Bạn quét bằng ứng dụng ngân hàng nhé. Bạn kiểm lại tên người nhận giúp mình trước khi xác nhận.</p>
 <p style="text-align:center"><img id="qr" alt="Mã VietQR ACB nhận tiền nạp điểm Đồng Hành Tâm Linh" width="300" height="340" style="max-width:100%;height:auto;border:1px solid #e5d9b8;border-radius:14px;background:#fff"></p>
-<p><b>Ngân hàng:</b> ACB<br><b>Chủ tài khoản:</b> DUONG VAN SINH<br><b>Số tài khoản:</b> <span id="acct">86600033</span> <button type="button" id="copyacct" style="padding:8px 14px;min-height:40px">Chép số tài khoản</button><br><b>Nội dung chuyển khoản:</b> <span id="memo"></span> <button type="button" id="copymemo" style="padding:8px 14px;min-height:40px">Chép mã đơn</button></p>
-<p class="note">Chỉ chuyển đúng số tiền của gói và ghi đúng mã đơn. Nếu ứng dụng ngân hàng hiện tên người nhận khác DUONG VAN SINH, bạn dừng lại và gửi thư cho mình về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> nhé. Điểm mua chưa dùng được hoàn theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</p>
-<h3>Quốc tế: PayPal</h3>
+<p><b>Ngân hàng:</b> ACB<br><b>Chủ tài khoản:</b> DUONG VAN SINH<br><b>Số tài khoản:</b> <span id="acct">86600033</span> <button type="button" id="copyacct" style="padding:8px 14px;min-height:48px">Mình muốn chép số tài khoản</button><br><b>Nội dung chuyển khoản:</b> <span id="memo"></span> <button type="button" id="copymemo" style="padding:8px 14px;min-height:48px">Mình muốn chép mã đơn</button></p>
+<p class="note">Bạn chuyển đúng số tiền của gói giúp mình nhé. Bạn ghi đúng mã đơn nữa nhé. Nếu ứng dụng ngân hàng hiện tên người nhận khác DUONG VAN SINH, bạn dừng lại và gửi thư cho mình về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> nhé. Điểm mua chưa dùng được hoàn theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</p>
+<h3>Bạn ở nước ngoài thì trả bằng PayPal nhé</h3>
 <p id="paypalinfo"></p>
-<p><a class="btn" id="paypallink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Trả bằng PayPal</a> <span>Điểm mua chưa dùng được hoàn trong 7 ngày kể từ ngày nạp, theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</span></p>
+<p><a class="btn" id="paypallink" target="_blank" rel="noopener" aria-disabled="true" style="display:inline-block;text-decoration:none;opacity:.55">Mình muốn trả bằng PayPal</a> <span>Điểm mua chưa dùng được hoàn trong 7 ngày kể từ ngày nạp, theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</span></p>
 <p>Người nhận PayPal: <b>moitruongxanhachau@gmail.com</b>. Giá USD đã gồm phần bù phí PayPal; PayPal có thể tính thêm phí quy đổi tiền tệ theo tài khoản của bạn.</p>
 <p id="paystatus" aria-live="polite"><b>Bạn hãy giữ trang này mở nhé.</b> Bạn trả bằng PayPal xong, mình sẽ tự cộng điểm vào ví trên trình duyệt này cho bạn. Bạn chuyển khoản VietQR xong, mình cần kiểm tiền vào tài khoản rồi mới cộng điểm cho bạn được, thường trong ít phút khi mình đang trực. Điểm chỉ cộng vào đúng trình duyệt bạn đang dùng để tạo mã đơn thôi bạn nhé.</p>
 <p><button type="button" id="checknow">Bạn đã trả xong chưa? Chạm để mình kiểm tra giúp bạn</button> <button type="button" id="receiptBtn" hidden>Mình muốn xem biên nhận của đơn này</button></p></div>
@@ -85,13 +85,13 @@ document.getElementById('make').onclick=function(){
   document.getElementById('memo').textContent=code;
   document.getElementById('qr').src='https://img.vietqr.io/image/970416-86600033-compact2.png?amount='+p[0]+'&addInfo='+encodeURIComponent(code)+'&accountName=DUONG%20VAN%20SINH';
   document.getElementById('paypalinfo').textContent='Gói này trả quốc tế là '+usd+' USD cho '+Number(p[1]).toLocaleString('vi-VN')+' điểm.';
-  document.getElementById('paypallink').href='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('moitruongxanhachau@gmail.com')+'&amount='+usd+'&currency_code=USD&item_name='+encodeURIComponent('Dong Hanh Tam Linh '+p[1]+' diem '+code)+'&custom='+encodeURIComponent(code)+'&notify_url='+encodeURIComponent(API+'/ipn')+'&return='+encodeURIComponent('https://lll.vn/thanh-toan.html?paid='+code)+'&cancel_return='+encodeURIComponent('https://lll.vn/thanh-toan.html');
+  var _pp=document.getElementById('paypallink');_pp.removeAttribute('aria-disabled');_pp.style.opacity='';_pp.href='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('moitruongxanhachau@gmail.com')+'&amount='+usd+'&currency_code=USD&item_name='+encodeURIComponent('Dong Hanh Tam Linh '+p[1]+' diem '+code)+'&custom='+encodeURIComponent(code)+'&notify_url='+encodeURIComponent(API+'/ipn')+'&return='+encodeURIComponent('https://lll.vn/thanh-toan.html?paid='+code)+'&cancel_return='+encodeURIComponent('https://lll.vn/thanh-toan.html');
   document.getElementById('order').hidden=false;msg.textContent='';if(window.DHTL_ACCOUNT){window.DHTL_ACCOUNT.track('order_created',{pack:p[0]});window.DHTL_ACCOUNT.track('payment_started',{pack:p[0]})}
   document.getElementById('order').scrollIntoView({behavior:'smooth'});
   startPolling(code);
  }).catch(function(){msg.textContent='Mình chưa tạo được mã đơn lúc này bạn ạ. Bạn hãy thử lại sau ít phút nhé. Mình chưa trừ tiền của bạn đâu.'});
 };
-function copyText(t,b){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Đã chép'});}
+function copyText(t,b){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Mình đã chép giúp bạn rồi nhé'});}
 document.getElementById('copyacct').onclick=function(){copyText('86600033',this)};
 document.getElementById('copymemo').onclick=function(){copyText(document.getElementById('memo').textContent,this)};
 document.getElementById('receiptBtn').onclick=function(){if(!currentCode)return;if(window.DHTL_ACCOUNT)window.DHTL_ACCOUNT.openReceipt(currentCode);else window.open(API+'/receipt?code='+encodeURIComponent(currentCode)+'&token='+encodeURIComponent(browserToken()),'_blank')};
@@ -100,5 +100,11 @@ window.addEventListener('load',function(){if(window.DHTL_ACCOUNT)window.DHTL_ACC
 // Returning from PayPal, or reopening with a pending order: resume auto-check.
 (function(){var paid=qs.get('paid');var orders=[];try{orders=JSON.parse(localStorage.getItem('dhtl_orders')||'[]')}catch(e){}
  var last=paid||(orders.length?orders[orders.length-1].code:null);
- if(last){document.getElementById('order').hidden=false;document.getElementById('code').textContent=last;document.getElementById('memo').textContent=last;startPolling(last)}})();
+ if(last){document.getElementById('order').hidden=false;document.getElementById('code').textContent=last;document.getElementById('memo').textContent=last;
+  var ord=null;for(var i=0;i<orders.length;i++){if(orders[i].code===last)ord=orders[i]}
+  if(ord&&ord.amount){document.getElementById('amount').textContent='Số tiền: '+Number(ord.amount).toLocaleString('vi-VN')+'đ cho '+Number(ord.points).toLocaleString('vi-VN')+' điểm.';
+   document.getElementById('qr').src='https://img.vietqr.io/image/970416-86600033-compact2.png?amount='+ord.amount+'&addInfo='+encodeURIComponent(last)+'&accountName=DUONG%20VAN%20SINH'}
+  var pp=document.getElementById('paypallink');pp.removeAttribute('href');pp.setAttribute('aria-disabled','true');pp.style.opacity='.55';pp.textContent='Bạn tạo mã đơn mới giúp mình để trả bằng PayPal nhé';
+  document.getElementById('paypalinfo').textContent='Mã đơn cũ này mình chưa tạo lại được liên kết PayPal bạn ạ. Bạn muốn trả bằng PayPal, bạn tạo mã đơn mới ở mục 1 giúp mình nhé. Bạn chuyển khoản VietQR bằng mã QR phía trên vẫn được nhé.';
+  startPolling(last)}})();
 </script><script src="account.js" defer></script></body></html>
