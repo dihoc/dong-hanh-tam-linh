@@ -167,7 +167,71 @@ function routeLevels(scopeKey){
  if(scopeKey==="month")return["life","decade","year","month"];
  if(scopeKey==="day")return["life","decade","year","month","day","hour"];
  return["life","decade","year","month"]}
-function compute(profile,when){var ds=computeRaw(profile,when);if(ds)ds.tree=buildTree(ds,when);return ds}
+
+/* Máy lá số đầy đủ hơn (học cấu trúc Nam Bắc phái từ tuvi.cohoc.net
+   16/12/2026, tự xây, không sao chép luận giải): 12 cung, 14 chính tinh,
+   phụ tinh cơ bản, tứ hoá theo can năm, đại vận, lưu niên/tiểu vận. */
+var PALACES=["Mệnh","Phụ Mẫu","Phúc Đức","Điền Trạch","Quan Lộc","Nô Bộc",
+ "Thiên Di","Tật Ách","Tài Bạch","Tử Tức","Phu Thê","Huynh Đệ"];
+var PALACE_PLAIN=["con người của bạn","cha mẹ và người nâng đỡ","phúc phần và đời sống tinh thần",
+ "nhà cửa và nền tảng","công việc và sự nghiệp","bạn bè và người đồng hành",
+ "đi xa và môi trường bên ngoài","sức khoẻ và điều cần chăm sóc","tiền bạc và cách giữ của",
+ "con cái và sáng tạo","hôn nhân và đối tác","anh chị em và người ngang hàng"];
+var STAR_PLAIN={"Tử Vi":"dẫn dắt, tự trọng","Thiên Cơ":"mưu trí, linh hoạt",
+ "Thái Dương":"sáng, cho đi","Vũ Khúc":"quyết đoán, tiền bạc","Thiên Đồng":"ôn hoà, hưởng phúc",
+ "Liêm Trinh":"nguyên tắc, đam mê","Thiên Phủ":"giữ nền, ổn định","Thái Âm":"sâu lắng, tích luỹ",
+ "Tham Lang":"ham học, đa tài","Cự Môn":"lời nói, phân tích","Thiên Tướng":"trợ giúp, công bằng",
+ "Thiên Lương":"che chở, phúc thọ","Thất Sát":"mạnh mẽ, độc lập","Phá Quân":"đổi mới, phá cũ"};
+var TU_HOA=[["Liêm Trinh","Phá Quân","Vũ Khúc","Thái Dương"],
+ ["Thiên Cơ","Thiên Lương","Tử Vi","Thái Âm"],["Thiên Đồng","Thiên Cơ","Văn Xương","Liêm Trinh"],
+ ["Thái Âm","Thiên Đồng","Thiên Cơ","Cự Môn"],["Tham Lang","Thái Âm","Hữu Bật","Thiên Cơ"],
+ ["Vũ Khúc","Tham Lang","Thiên Lương","Văn Khúc"],["Thái Dương","Vũ Khúc","Thái Âm","Thiên Đồng"],
+ ["Cự Môn","Thái Dương","Văn Khúc","Văn Xương"],["Thiên Lương","Tử Vi","Tả Phù","Vũ Khúc"],
+ ["Phá Quân","Cự Môn","Thái Âm","Tham Lang"]];
+function ziweiChi(cuc,lunarDay){
+ var k=0;while((lunarDay+k)%cuc!==0)k++;
+ var q=(lunarDay+k)/cuc; /* Dần=2 là cung thứ 1 */
+ var chi=(2+(q-1))%12;
+ chi=(chi+(k%2===0?k:-k))%12;return (chi+12)%12}
+function buildChart(ds,when){
+ if(!ds.chart||!ds.profile.hourChi)return null;
+ when=when||new Date();
+ var menh=ds.chart.menhChi,zw=ziweiChi(ds.chart.cuc,ds.lunarBirth.day);
+ var tf=((10-zw)%12+12)%12;
+ var stars={};
+ function put(name,chi){chi=((chi%12)+12)%12;(stars[chi]=stars[chi]||[]).push(name)}
+ [["Tử Vi",0],["Thiên Cơ",-1],["Thái Dương",-3],["Vũ Khúc",-4],["Thiên Đồng",-5],["Liêm Trinh",-8]]
+  .forEach(function(x){put(x[0],zw+x[1])});
+ [["Thiên Phủ",0],["Thái Âm",1],["Tham Lang",2],["Cự Môn",3],["Thiên Tướng",4],
+  ["Thiên Lương",5],["Thất Sát",6],["Phá Quân",10]].forEach(function(x){put(x[0],tf+x[1])});
+ var mo=ds.lunarBirth.month,h=ds.profile.hourChi;
+ put("Tả Phù",4+(mo-1));put("Hữu Bật",10-(mo-1));
+ put("Văn Khúc",4+(h-1));put("Văn Xương",10-(h-1));
+ var yearCan=ds.pillars.raw.year.can;
+ put("Lộc Tồn",[2,3,5,6,5,6,8,9,11,0][yearCan]);
+ var khoi=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[2,6],[3,5],[3,5]][yearCan];
+ put("Thiên Khôi",khoi[0]);put("Thiên Việt",khoi[1]);
+ var hoaNames=["Hoá Lộc","Hoá Quyền","Hoá Khoa","Hoá Kỵ"],hoa={};
+ TU_HOA[yearCan].forEach(function(star,i){hoa[star]=hoaNames[i]});
+ var palaces=PALACES.map(function(name,i){
+  var chi=(menh+i)%12;
+  return{name:name,plain:PALACE_PLAIN[i],chi:chi,chiName:CHI[chi],
+   isThan:chi===ds.chart.thanChi,
+   stars:(stars[chi]||[]).map(function(st){return{name:st,plain:STAR_PLAIN[st]||"",
+    hoa:hoa[st]||null}})}});
+ var daiVans=[];
+ if(ds.chart.forward!==null){
+  for(var idx=0;idx<8;idx++){
+   var dvChi=((menh+(ds.chart.forward?idx:-idx))%12+12)%12;
+   daiVans.push({fromAge:ds.chart.cuc+idx*10,toAge:ds.chart.cuc+idx*10+9,
+    palace:PALACES[((dvChi-menh)%12+12)%12],chiName:CHI[dvChi]})}}
+ var nowLun=solarToLunar(when.getDate(),when.getMonth()+1,when.getFullYear());
+ var luuChi=((nowLun.year-4)%12+12)%12;
+ return{ziweiChi:zw,ziweiChiName:CHI[zw],palaces:palaces,daiVans:daiVans,
+  luuNien:{lunarYear:nowLun.year,chiName:CHI[luuChi],
+   palace:PALACES[((luuChi-menh)%12+12)%12]},
+  note:"12 cung, 14 chính tinh, phụ tinh cơ bản, tứ hoá; luận giải tự viết lời thường"}}
+function compute(profile,when){var ds=computeRaw(profile,when);if(ds){ds.tree=buildTree(ds,when);ds.fullChart=buildChart(ds,when)}return ds}
 function loadProfile(){
  try{var p=JSON.parse(localStorage.getItem("dhtl_base_profile")||"null");
   if(p&&p.dob)return p}catch(e){}
@@ -221,6 +285,13 @@ function render(){
   (ds.tree?"<p><b>Hôm nay:</b> nhịp "+esc(ds.tree.day.relation.text)+". <b>Giờ này:</b> nhịp "+esc(ds.tree.hour.relation.text)+".</p>":"")+
   "<p>Từ nay, bạn hỏi việc trong tháng tới, công việc, tình cảm hay một quyết định cụ thể, mình đều đối chiếu nền tảng này trước rồi mới xem việc nhỏ, để mọi lời gợi ý nối thành một mạch.</p>"+
   "<p class=\"note\">Đây là bức tranh cơ bản để đồng hành lâu dài, không phán chắc số phận. Bản sâu đầy đủ đang được kiểm chứng thêm trước khi mở.</p>"+
+  (ds.fullChart?"<details><summary>Xem bản đồ 12 lĩnh vực của bạn</summary>"+
+   ds.fullChart.palaces.map(function(pl){return "<p><b>"+esc(pl.plain)+"</b>"+(pl.isThan?" (nơi bạn gửi gắm nhiều nhất)":"")+": "+
+    (pl.stars.length?pl.stars.map(function(st){return esc(st.name)+(st.plain?" — "+esc(st.plain):"")+(st.hoa?" ("+esc(st.hoa)+")":"")}).join("; ")
+     :"trống chính tinh, mình mượn nhịp lĩnh vực đối diện để gợi ý")+"</p>"}).join("")+
+   (ds.fullChart.daiVans.length?"<p><b>Nhịp từng mười năm:</b> "+ds.fullChart.daiVans.map(function(dv){
+     return dv.fromAge+"–"+dv.toAge+" tuổi gắn với "+esc(dv.palace)}).join("; ")+".</p>":"")+
+   "<p><b>Năm nay</b> nhịp năm chạm lĩnh vực "+esc(ds.fullChart.luuNien.palace)+".</p></details>":"")+
   "<div class=\"elRow\" style=\"max-width:none\"><button class=\"ghost\" type=\"button\" style=\"width:auto\" onclick=\"editBaseProfile()\">Sửa nền tảng</button>"+
   "<button class=\"ghost\" type=\"button\" style=\"width:auto\" onclick=\"deleteBaseProfile()\">Xoá nền tảng trên máy này</button></div>"+
   "<p><a href=\"#hoi\">Hỏi một việc cụ thể</a> · <a href=\"#cach-xem\">Chọn cách xem bạn thích</a></p>";
@@ -266,7 +337,7 @@ window.deleteBaseProfile=function(){
  var form=document.getElementById("baseForm");if(form)form.hidden=false;
  render()};
 window.DHTL_BASE={compute:compute,loadDataset:loadDataset,loadProfile:loadProfile,
- contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,render:render,parseDob:parseDob,
+ contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,
  _test:{napAmEl:napAmEl,relation:relation}};
 if(document.readyState==="loading")
  document.addEventListener("DOMContentLoaded",function(){render();
