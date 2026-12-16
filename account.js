@@ -429,7 +429,7 @@
       '<button type="button" class="ghost" id="acctHistory" style="width:auto">Mình muốn xem lịch sử điểm và đơn</button> ' +
       '<button type="button" class="ghost" id="acctLogout" style="width:auto">Mình muốn đăng xuất</button></p>' +
       '<details><summary>Bạn có mã đơn đã trả tiền ở máy khác không?</summary>' +
-      '<p>Bạn ghi mã đơn vào đây, mình chuyển điểm của đơn đó vào ví tài khoản của bạn nhé. Email của đơn cần trùng email tài khoản của bạn bạn ạ.</p>' +
+      '<p>Bạn hãy ghi mã đơn vào đây nhé, mình chuyển điểm của đơn đó vào ví tài khoản của bạn. Email của đơn cần trùng email tài khoản của bạn nhé.</p>' +
       '<label for="recoverOrderCode">Mã đơn của bạn</label>' +
       '<input type="text" id="recoverOrderCode" autocomplete="off" placeholder="Ví dụ: DHAB12CD" style="width:100%;box-sizing:border-box">' +
       '<p><button type="button" class="btn" id="acctRecoverOrder" style="width:auto">Mình muốn chuyển điểm của mã đơn này vào ví</button></p></details>' +
