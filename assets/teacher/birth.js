@@ -17,7 +17,7 @@ let draft={},step=1;
 const dlg=document.createElement("dialog");dlg.id="birthDlg";
 dlg.innerHTML=`<h2>Nền tảng của con</h2>
 <p class="privacy">Ngày giờ sinh là nền để thầy xem cả đời và từng giai đoạn của con.
-Con cho thầy từng ý một, thiếu ý nào thầy hỏi ý đó, thầy không đoán.</p>
+Con cho thầy từng ý một, thiếu ý nào thầy hỏi ý đó, thầy không đoán. Con càng cung cấp nhiều thông tin, ta càng có thể hỗ trợ cho con tốt hơn. Con an tâm, những thông tin của con sẽ được giữ bí mật và không chia sẻ với bất kỳ ai.</p>
 <div id="birthStep"></div><div id="birthMsg" style="color:#f0b49a;min-height:22px;margin-top:8px"></div>
 <div class="row"><button id="birthBack" type="button">Quay lại</button>
 <button class="primary" id="birthNext" type="button">Tiếp tục</button></div>
@@ -162,7 +162,7 @@ async function renderDaily(){
   const token=localStorage.getItem("dhtl_token")||"";
   if(!birth&&!token){
     dailyCard.innerHTML=`<strong style="font-size:19px">Hôm nay của con</strong>
-    <p style="margin:8px 0">Con cho thầy ngày giờ sinh, mỗi ngày thầy sẽ nhắc con: cẩn thận gì, mặc màu gì, làm gì, giờ nào tốt.</p>`;
+    <p style="margin:8px 0">Con cho thầy ngày giờ sinh, mỗi ngày thầy sẽ nhắc con: cẩn thận gì, mặc màu gì, làm gì, giờ nào tốt. Con càng cung cấp nhiều thông tin, ta càng có thể hỗ trợ cho con tốt hơn. Con an tâm, những thông tin của con sẽ được giữ bí mật và không chia sẻ với bất kỳ ai.</p>`;
     const b=document.createElement("button");b.type="button";b.textContent="Cho thầy dữ kiện sinh";
     b.style.cssText="background:#f5efe4;color:#241b12;border:0;border-radius:999px;padding:13px 24px;font-size:17px;font-weight:700;min-height:52px;cursor:pointer";
     b.onclick=openBirth;dailyCard.appendChild(b);return;
