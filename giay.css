@@ -73,14 +73,14 @@ header{flex-wrap:nowrap!important;padding:8px 14px!important;gap:10px}
 .brand{font-size:16px!important;white-space:nowrap}
 .brand small{display:none!important}
 nav{flex-wrap:nowrap!important;overflow-x:auto;gap:2px!important}
-nav a{border:0!important;padding:8px 7px!important;font-size:15px!important;min-height:40px!important;white-space:nowrap}
+nav a{border:0!important;padding:10px 8px!important;font-size:15px!important;min-height:48px!important;white-space:nowrap;display:inline-flex;align-items:center}
 .stage{aspect-ratio:4/3.1!important;max-height:40dvh!important}
 #log{flex:none!important;min-height:0!important;padding:10px 2px!important}
 .chips{padding:2px 0 8px!important}
 .chips button{padding:9px 13px!important;font-size:15px!important;min-height:44px!important}
 .composer{position:sticky;bottom:0;background:var(--giay);padding:8px 0}
 #subLinks{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px;border-top:1px solid var(--ke);margin-top:10px}
-#subLinks button{background:transparent!important;border:0!important;color:var(--son)!important;font-size:15px;padding:8px 6px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#subLinks button{background:transparent!important;border:0!important;color:var(--son)!important;font-size:15px;padding:8px 6px;min-height:48px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .dailyCard{border-top:1px solid var(--ke);padding:14px 0 6px;font-size:17px;line-height:1.55}
 .dailyCard p{margin:5px 0!important}
 .dailySub{color:var(--muc-nhat);font-size:15px}
@@ -93,3 +93,8 @@ nav a{border:0!important;padding:8px 7px!important;font-size:15px!important;min-
 #talkBtn.on{background:var(--muc)!important}
 #talkStatus{margin:9px 0 0;font-size:16px;color:var(--muc);text-align:left}
 #talkLive{margin:4px 0 0;font-size:16px;color:var(--muc-nhat);min-height:24px;text-align:left}
+
+/* trang con 18/12: nút chính son, mục hỏi đáp chạm đủ lớn */
+.btn:not(.ghost):not(.sub){background:var(--son)!important;color:#fff!important;border:0!important}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
+nav.menu a{min-height:52px!important}
