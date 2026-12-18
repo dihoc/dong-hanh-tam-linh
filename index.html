@@ -75,12 +75,12 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 #send:disabled{opacity:.45}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none}}
 </style>
-<link rel="stylesheet" href="giay.css?v=20261219c"></head>
+<link rel="stylesheet" href="giay.css?v=20261219e"></head>
 <body class="homeApp">
 <header>
   <div class="brand">Đồng Hành Tâm Linh<small>Vị thầy lắng nghe con</small></div>
   <nav>
-    <a href="/tai-khoan.html">Tài khoản</a>
+    <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
   </nav>
 </header>
 <main>
@@ -128,20 +128,9 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
   <p class="note" id="voiceNote"></p>
   <div id="subLinks" class="quickRow">
     <button id="todayBtn" type="button" aria-expanded="false">Hôm nay của con</button>
-    <a href="/baiviet/">Bài viết</a>
   </div>
   <div id="todayBox" hidden></div>
-  <details class="moreBox">
-    <summary>Thêm</summary>
-    <div class="moreLinks">
-      <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
-      <button id="soundBtn" type="button" aria-pressed="true">Giọng đọc: Bật</button>
-      <a href="/diem.html">Điểm</a>
-      <a href="/nhat-ky.html">Nhật ký</a>
-      <a href="/chia-se.html">Chia sẻ</a>
-    </div>
-    <p class="note">Chuyện con kể chỉ lưu trong tài khoản của con, xoá được bất cứ lúc nào. Vị thầy là nhân vật đồng hành AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
-  </details>
+  <p class="note">Chuyện con kể chỉ lưu trong tài khoản của con, xoá được bất cứ lúc nào. Vị thầy là nhân vật đồng hành AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
 </main>
 
 <dialog id="authDlg">
@@ -173,7 +162,7 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 const API="https://api.lll.vn";
 const $=id=>document.getElementById(id);
 const log=$("log"),input=$("input");
-let history=[],sound=true,token=localStorage.getItem("dhtl_token")||"",busy=false,turns=0;
+let history=[],sound=localStorage.getItem("dhtl_sound")!=="0",token=localStorage.getItem("dhtl_token")||"",busy=false,turns=0;
 
 const videos={greeting:$("vGreeting"),listening:$("vListening"),thinking:$("vThinking"),casting:$("vCasting"),answer:$("vAnswer"),comfort:$("vComfort"),ending:$("vEnding")};
 function mediaUrl(key){
@@ -481,10 +470,9 @@ function showReplay(){
 }
 $("replayBtn").onclick=()=>{unlockAudio();if(!lastSpoken)return;const wasTalk=talkOn;if(wasTalk){listening=false;releaseMic();}speak(lastSpoken,()=>{if(wasTalk&&talkOn)listen();});};
 if("speechSynthesis" in window)speechSynthesis.getVoices();
-$("soundBtn").onclick=()=>{
+window.toggleSound=()=>{
   sound=!sound;
-  $("soundBtn").textContent=sound?"Giọng đọc: Bật":"Giọng đọc: Tắt";
-  $("soundBtn").setAttribute("aria-pressed",String(sound));
+  localStorage.setItem("dhtl_sound",sound?"1":"0");
   if(!sound){if(talkOn)stopTalk();speakGen++;if(playSettle)playSettle();if(teacherAudio){try{teacherAudio.pause();}catch(e){}}if("speechSynthesis" in window)speechSynthesis.cancel();}
   if(sound)$("voiceNote").textContent="";
 };
@@ -643,7 +631,7 @@ async function startTalk(){
     setTalkStatus("Máy của con chưa hỗ trợ nói trực tiếp. Con gõ chữ ở ô dưới, thầy vẫn nghe con nhé.");
     input.focus();return;
   }
-  if(!sound){sound=true;$("soundBtn").textContent="Giọng đọc: Bật";$("soundBtn").setAttribute("aria-pressed","true");}
+  if(!sound){sound=true;localStorage.setItem("dhtl_sound","1");}
   talkOn=true;emptyRounds=0;failRounds=0;talkGen++;talkUi();prefetchFiller();
   $("chips").style.display="none";
   if(!liveOff&&canRecord&&window.WebSocket&&(window.AudioContext||window.webkitAudioContext))
