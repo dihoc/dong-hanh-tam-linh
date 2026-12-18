@@ -74,16 +74,18 @@ footer.site p{max-width:860px;margin:8px auto}
 (function(){
  var f=document.getElementById("palmFile"),img=document.getElementById("palmPreview"),clr=document.getElementById("palmClear"),url=null;
  f.addEventListener("change",function(){
-  if(url)URL.revokeObjectURL(url);
-  if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;return}
-  url=URL.createObjectURL(f.files[0]);img.src=url;img.hidden=false;clr.hidden=false;
   var note=document.getElementById("palmMeasure");
+  if(url)URL.revokeObjectURL(url);
+  if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;note.textContent="";return}
+  note.textContent="Thầy đang nhìn ảnh tay của con, con chờ thầy một chút nhé…";
+  url=URL.createObjectURL(f.files[0]);img.src=url;img.hidden=false;clr.hidden=false;
+  img.onerror=function(){img.hidden=true;note.textContent="Thầy chưa mở được ảnh này con ạ. Con chọn ảnh khác giúp thầy nhé, ảnh chụp rõ lòng bàn tay là được."};
   img.onload=function(){
    if(window.DHTL_TUONG&&window.DHTL_TUONG.analyze){
     window.DHTL_TUONG.analyze(img,"palm").then(function(res){
      note.textContent=window.DHTL_TUONG.describe(res).join(" ");
-    }).catch(function(){note.textContent=""});
-   }
+    }).catch(function(){note.textContent="Thầy nhìn ảnh chưa rõ nên chưa nói chắc được con ạ. Con nhìn từng bước ở trên, hoặc kể với thầy điều con thấy trên tay mình nhé."});
+   }else{note.textContent="Con nhìn ảnh tay của mình theo từng bước ở trên nhé. Con kể điều con thấy, thầy gợi ý tiếp cho con."}
   };
  });
  clr.addEventListener("click",function(){

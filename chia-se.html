@@ -88,7 +88,7 @@ footer.site a{color:#3d4a43}
 <section class="card" aria-label="Gửi link bài đăng">
 <label for="shareLink" style="margin-top:0">Đăng xong, dán link vào đây</label>
 <div class="linkRow">
-<input id="shareLink" type="url" inputmode="url" placeholder="https://" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false">
+<input id="shareLink" type="url" inputmode="url" placeholder="https://" autocomplete="off" enterkeyhint="send" autocapitalize="off" spellcheck="false">
 <button class="btn main" id="sendLinkBtn" type="button">Gửi</button>
 </div>
 <p class="note">Điểm được cộng sau khi thầy xem link, thường trong 24 giờ. Mỗi bài đăng chỉ tính một lần. Mỗi tháng con nhận tối đa 90 điểm từ chia sẻ và mời bạn bè.</p>
@@ -265,7 +265,8 @@ function platformOf(link){link=(link||'').trim();
  return null}
 $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
  var link=$('shareLink').value.trim(),pl=platformOf(link),msg=$('shareCredit');
- if(!pl){msg.textContent='Đường link này thầy chưa nhận ra là Facebook, TikTok hay YouTube. Con kiểm tra lại giúp thầy nhé.';return}
+ if(!link){msg.textContent='Con dán link bài đăng của con vào ô trên trước nhé, rồi bấm Gửi.';$('shareLink').focus();return}
+ if(!pl){msg.textContent='Đường link này thầy chưa nhận ra là Facebook, TikTok hay YouTube. Con kiểm tra lại giúp thầy nhé.';$('shareLink').focus();return}
  if(!sessionTok()){msg.innerHTML='Con hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để thầy cộng điểm vào tài khoản của con. Đăng nhập xong con gửi lại link này cho thầy nhé.';return}
  sb.disabled=true;msg.textContent='Thầy đang xem bài đăng của con, con chờ thầy một chút nhé…';
  apiCall('/share/claim',{url:link}).then(function(d){
@@ -283,6 +284,7 @@ $('copyInviteBtn').onclick=function(){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inviteLink()).then(done,done);
  else{var ta=document.createElement('textarea');ta.value=inviteLink();document.body.appendChild(ta);
   ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}};
+$('shareLink').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('sendLinkBtn').click()}});
 $('menuBtn').onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false')};
 render();sync();
