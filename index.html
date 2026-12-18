@@ -69,8 +69,8 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
   <section class="stage" aria-label="Vị thầy Đồng Hành">
     <img id="poster" alt="Vị thầy lớn tuổi ngồi trong đình núi">
     <video id="vGreeting" muted loop playsinline preload="auto"></video>
-    <video id="vThinking" muted loop playsinline preload="auto"></video>
-    <video id="vAnswer" muted loop playsinline preload="auto"></video>
+    <video id="vThinking" muted loop playsinline preload="none"></video>
+    <video id="vAnswer" muted loop playsinline preload="none"></video>
     <span class="badge">Nhân vật đồng hành AI</span>
   </section>
 
@@ -123,7 +123,7 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
   <div class="row"><button id="authClose" type="button">Đóng</button></div>
 </dialog>
 
-<script src="assets/teacher/media.js"></script>
+<script src="assets/teacher/media-greeting.js"></script>
 <script>
 "use strict";
 const API="https://api.lll.vn";
@@ -139,7 +139,20 @@ function mediaUrl(key,type){
 }
 const videos={greeting:$("vGreeting"),thinking:$("vThinking"),answer:$("vAnswer")};
 $("poster").src=mediaUrl("greeting.jpg","image/jpeg");$("poster").classList.add("on");
-for(const k of Object.keys(videos)){videos[k].src=mediaUrl(k+".mp4","video/mp4");}
+videos.greeting.src=mediaUrl("greeting.mp4","video/mp4");
+let lazyLoaded=false;
+function loadLazyMedia(){
+  if(lazyLoaded)return;lazyLoaded=true;
+  for(const k of ["thinking","answer"]){
+    const sc=document.createElement("script");
+    sc.src="assets/teacher/media-"+k+".js";
+    sc.onload=()=>{videos[k].src=mediaUrl(k+".mp4","video/mp4");
+      if(state===k)videos[k].play().catch(()=>{});};
+    document.head.appendChild(sc);
+  }
+}
+["focus","pointerdown","keydown"].forEach(ev=>input.addEventListener(ev,loadLazyMedia,{once:true}));
+document.querySelectorAll("#chips button").forEach(b=>b.addEventListener("pointerdown",loadLazyMedia,{once:true}));
 let state="greeting";
 function setState(s){
   state=s;
@@ -180,6 +193,7 @@ const FALLBACK=[
 let fbIdx=0;
 
 async function ask(text){
+  loadLazyMedia();
   if(busy)return;busy=true;turns++;
   addMsg("user",text);history.push({role:"user",text});
   saveGuest();
