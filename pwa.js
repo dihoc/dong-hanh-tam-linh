@@ -11,25 +11,25 @@
 
   var STR = {
     vi: {
-      title: 'Bạn cài Đồng Hành về điện thoại nhé',
-      body: 'Lần sau bạn chạm một cái là vào được ngay. Máy mất mạng, bạn vẫn mở được trang đã xem.',
-      install: 'Mình muốn cài app',
+      title: 'Con cài Đồng Hành về điện thoại nhé',
+      body: 'Lần sau con chạm một cái là vào được ngay. Máy mất mạng, con vẫn mở được trang đã xem.',
+      install: 'Con muốn cài app',
       later: 'Để sau nhé',
       foot: 'Cài app về điện thoại',
-      howTitle: 'Bạn cài app giúp mình theo các bước này nhé',
-      close: 'Mình hiểu rồi',
+      howTitle: 'Con cài theo các bước này nhé',
+      close: 'Con hiểu rồi',
       ios: [
-        'Bạn chạm nút Chia sẻ ở dưới màn hình nhé. Nút đó là hình ô vuông có mũi tên đi lên.',
-        'Bạn kéo xuống một chút, rồi chạm “Thêm vào Màn hình chính”.',
-        'Bạn chạm “Thêm” ở góc trên bên phải nhé. Xong rồi, biểu tượng hoa sen sẽ nằm trên màn hình điện thoại của bạn.'
+        'Con chạm nút Chia sẻ ở dưới màn hình nhé. Nút đó là hình ô vuông có mũi tên đi lên.',
+        'Con kéo xuống một chút, rồi chạm “Thêm vào Màn hình chính”.',
+        'Con chạm “Thêm” ở góc trên bên phải nhé. Xong rồi, biểu tượng hoa sen sẽ nằm trên màn hình điện thoại của con.'
       ],
       android: [
-        'Bạn chạm nút ba chấm ở góc trên bên phải của Chrome nhé.',
-        'Bạn chạm “Cài đặt ứng dụng”. Nếu không thấy dòng đó, bạn chạm “Thêm vào Màn hình chính” nhé.',
-        'Bạn chạm “Cài đặt” để xác nhận nhé. Xong rồi, biểu tượng hoa sen sẽ nằm trên màn hình điện thoại của bạn.'
+        'Con chạm nút ba chấm ở góc trên bên phải của Chrome nhé.',
+        'Con chạm “Cài đặt ứng dụng”. Nếu không thấy dòng đó, con chạm “Thêm vào Màn hình chính” nhé.',
+        'Con chạm “Cài đặt” để xác nhận nhé. Xong rồi, biểu tượng hoa sen sẽ nằm trên màn hình điện thoại của con.'
       ],
-      inApp: 'Bạn đang mở trang trong một ứng dụng khác. Bạn hãy mở lll.vn bằng Safari hoặc Chrome trước nhé, rồi mình chỉ bạn cài tiếp.',
-      done: 'Bạn cài xong rồi nhé. Từ nay bạn chạm biểu tượng hoa sen trên màn hình là gặp mình ngay.'
+      inApp: 'Con đang mở trang trong một ứng dụng khác. Con hãy mở lll.vn bằng Safari hoặc Chrome trước nhé, rồi thầy chỉ con cài tiếp.',
+      done: 'Con cài xong rồi nhé. Từ nay con chạm biểu tượng hoa sen trên màn hình là gặp thầy ngay.'
     },
     en: {
       title: 'Keep Đồng Hành on your phone',

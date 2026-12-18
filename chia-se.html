@@ -266,7 +266,7 @@ function platformOf(link){link=(link||'').trim();
 $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
  var link=$('shareLink').value.trim(),pl=platformOf(link),msg=$('shareCredit');
  if(!pl){msg.textContent='Đường link này thầy chưa nhận ra là Facebook, TikTok hay YouTube. Con kiểm tra lại giúp thầy nhé.';return}
- if(!sessionTok()){msg.innerHTML='Con hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để thầy cộng điểm vào tài khoản của con. Đăng nhập xong con gửi lại link này cho mình.';return}
+ if(!sessionTok()){msg.innerHTML='Con hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để thầy cộng điểm vào tài khoản của con. Đăng nhập xong con gửi lại link này cho thầy nhé.';return}
  sb.disabled=true;msg.textContent='Thầy đang xem bài đăng của con, con chờ thầy một chút nhé…';
  apiCall('/share/claim',{url:link}).then(function(d){
   if(d&&d.ok&&d.status==='credited')msg.textContent='Cảm ơn con đã chia sẻ. Thầy đã cộng '+d.points+' điểm vào tài khoản của con rồi nhé. Tháng này con đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.';
@@ -288,6 +288,6 @@ $('menuBtn').onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('ope
 render();sync();
 })();
 </script>
-<script src="ui.js?v=20261218b" data-base="" defer></script>
+<script src="ui.js?v=20261218c" data-base="" defer></script>
 <script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 </body></html>

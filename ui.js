@@ -28,7 +28,7 @@ if(["en","th","ko","ja","es","fil","fr","pt","hi","zh-tw"].indexOf(seg)>-1)LANG=
 else{try{LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
 if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
 var LBL={
- vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",login:"Đăng nhập",account:"Tài khoản của bạn",nav:"Điều hướng chính",top:"Lên đầu trang"},
+ vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",login:"Đăng nhập",account:"Tài khoản của con",nav:"Điều hướng chính",top:"Lên đầu trang"},
  en:{home:"Home",ask:"Readings",chart:"My chart",book:"Articles",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
  th:{home:"หน้าแรก",ask:"ดูดวง",chart:"ดวงของฉัน",book:"บทความ",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
  ko:{home:"홈",ask:"점보기",chart:"내 차트",book:"글",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
