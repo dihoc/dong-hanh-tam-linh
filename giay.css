@@ -140,3 +140,9 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
  .dh-bottomnav a.dh-on{background:#f3ead9!important;color:var(--son,#8c2f22)!important}
  .dh-bottomnav a.dh-on svg{color:var(--son,#8c2f22)!important}
 }
+
+/* khung vi thay 18/12 15:34: video doc 720x1124, khung ngang cu cat mat dau.
+   Khung dung gan ti le video, neo tren de tron toc bui/mat/rau/than tren. */
+.stage{aspect-ratio:4/4.55!important;width:min(100%,430px,calc(54dvh*0.879))!important;max-height:54dvh!important;margin:0 auto!important}
+.stage video,.stage img{object-fit:cover!important;object-position:50% 6%!important}
+@media (max-width:480px){.stage{width:min(100%,calc(50dvh*0.879))!important;max-height:50dvh!important}}
