@@ -827,16 +827,27 @@ let liveOn=false,liveWs=null,liveStream=null,liveCtx=null,liveSrc=null,liveProc=
     liveNextPlay=0,livePing=null,liveServerHeard=false,liveSpeechAt=0,liveCapTimer=null,liveSwitchAfterTurn=false,liveCrisisDone=false,liveHadTurn=false,
     liveServerAt=0,liveLoudStart=0,liveLoudLast=0,liveAudioAt=0,liveWatch=null,liveGoAwayAt=0,liveProcAt=0,liveMutedSince=0,liveTurnDone=false;
 const liveOff=(()=>{try{return new URLSearchParams(location.search).get("live")==="off";}catch(e){return false;}})();
-function castRelClient(a,b){
+function castDetailClient(a,b){
   const EL=["","Kim","Kim","Hoả","Mộc","Mộc","Thuỷ","Thổ","Thổ"];
   const GEN={Kim:"Thuỷ",Thuỷ:"Mộc",Mộc:"Hoả",Hoả:"Thổ",Thổ:"Kim"};
   const CTL={Kim:"Mộc",Mộc:"Thổ",Thổ:"Thuỷ",Thuỷ:"Hoả",Hoả:"Kim"};
   const up=a%8||8,lo=b%8||8,mv=(a+b)%6||6,ta=mv<=3?up:lo,su=mv<=3?lo:up;
-  return EL[su]===EL[ta]?"ngang sức, có người cùng cảnh hỗ trợ"
-    :GEN[EL[su]]===EL[ta]?"việc đang nuôi dưỡng, thuận cho con"
-    :GEN[EL[ta]]===EL[su]?"con đang hao sức cho việc này"
-    :CTL[EL[ta]]===EL[su]?"con nắm thế chủ động hơn việc"
-    :"việc đang ép con, cần chậm và chắc";
+  const kind=EL[su]===EL[ta]?"ngang":GEN[EL[su]]===EL[ta]?"duoc_nuoi"
+    :GEN[EL[ta]]===EL[su]?"hao_suc":CTL[EL[ta]]===EL[su]?"chu_dong":"bi_ep";
+  const REL={
+    ngang:["ngang sức, có người cùng cảnh hỗ trợ","thế cân bằng, chưa bên nào lấn hẳn bên nào, kết quả nghiêng về phía chuẩn bị kỹ hơn","người cùng cảnh, đồng nghiệp hoặc người từng qua việc giống vậy","đừng tự gánh một mình và đừng so mình với người khác","tiến đều từng bước, chốt khi đã có người cùng xem lại"],
+    duoc_nuoi:["việc đang nuôi dưỡng, thuận cho con","thế thuận, việc này có chỗ đỡ cho con, càng làm đúng nhịp càng nhẹ","người có kinh nghiệm, người lớn tuổi hoặc người đang giữ nguồn lực con cần","đừng ỷ thuận mà bỏ qua giấy tờ, cam kết và lời hứa nhỏ","tiến được, ưu tiên làm sớm phần việc cần người đỡ"],
+    hao_suc:["con đang hao sức cho việc này","con đang bỏ sức nhiều hơn phần nhận lại, làm lâu dễ mệt và nản","người đang nhận phần lợi từ công sức của con, và giới hạn sức của chính con","đừng nhận thêm việc, đừng hứa quá sức, đừng chi tiền để giữ thể diện","chậm lại, cắt bớt phần không cần, chỉ tiến khi có điều kiện rõ ràng"],
+    chu_dong:["con nắm thế chủ động hơn việc","con có tay trên nếu giữ bình tĩnh, việc này nghe theo cách con dẫn dắt","người đang chờ con quyết, và người có thể phản ứng mạnh nếu con nói quá thẳng","đừng ép người khác vào đường cùng, đừng thắng bằng lời nặng","tiến được, con nên là người mở lời và đặt mốc rõ ràng"],
+    bi_ep:["việc đang ép con, cần chậm và chắc","thế đang chèn ép, càng vội càng dễ sai, cần giữ mình trước khi tính chuyện thắng","người có quyền quyết hoặc người đang gây áp lực trực tiếp lên con","đừng đối đầu lúc nóng, đừng ký, đừng chuyển tiền, đừng hứa khi chưa rõ điều kiện","chậm lại, chờ qua nhịp căng rồi mới chốt việc lớn"]
+  }[kind];
+  const chang=mv<=2?"việc còn ở chặng đầu, nền chưa chắc, điều quan trọng là thăm dò và chuẩn bị, chưa nên dồn hết sức"
+    :mv<=4?"việc đang ở chặng giữa, đã có chuyển động thật, một quyết định lúc này làm hướng đi đổi rõ"
+    :"việc đã gần chặng cuối của một vòng, sắp tới lúc phải chốt hoặc buông, kéo dài thêm chỉ hao sức";
+  return {quan_he:REL[0],the:REL[1],nguoi_de_y:REL[2],dieu_can_tranh:REL[3],nhip:REL[4],chang:chang,
+    thoi_diem:(kind==="bi_ep"||kind==="hao_suc")
+      ?"hôm nay chỉ nên làm việc nhỏ, việc chốt lớn để sau vài ngày khi đã rõ thêm thông tin"
+      :"tuần này là lúc tiến từng bước rõ ràng, đừng để việc treo quá lâu"};
 }
 function mergeFrag(acc,frag){
   if(!frag)return acc;
@@ -1056,9 +1067,9 @@ async function startLive(gen){
       setState("casting");
       for(const fc of m.toolCall.functionCalls||[]){
         const a=Number(fc.args&&fc.args.so_mot),b=Number(fc.args&&fc.args.so_hai);
-        const rel=(a>0&&b>0)?castRelClient(a,b):"chưa rõ hai con số, con nhắc lại giúp thầy";
+        const det=(a>0&&b>0)?castDetailClient(a,b):{quan_he:"chưa rõ hai con số, con nhắc lại giúp thầy"};
         try{ws.send(JSON.stringify({toolResponse:{functionResponses:[{
-          name:fc.name,id:fc.id,response:{result:{quan_he:rel}}}]}}));}catch(e){}
+          name:fc.name,id:fc.id,response:{result:det}}]}}));}catch(e){}
       }
       return;
     }
