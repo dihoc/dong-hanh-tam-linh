@@ -52,7 +52,7 @@ footer.site a{color:#3d4a43}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219f"></head><body>
-<a class="skip" href="#noi-dung">Mời bạn tới nội dung chính</a>
+<a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <header class="site"><div class="bar">
 <a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="38" height="38">Đồng Hành Tâm Linh</a>
 <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button></div>
@@ -122,8 +122,8 @@ function apiCall(path,body){var tok=sessionTok();
 function render(){
  $('shareCode').textContent=server?server.code:shareCode();
  var a=accountInfo(),ab=$('authBtn');
- if(sessionTok()&&a&&a.email)ab.textContent='Tài khoản của bạn · '+a.email+(typeof a.points==='number'?' · '+a.points+' điểm':'');
- else if(sessionTok())ab.textContent='Tài khoản của bạn';
+ if(sessionTok()&&a&&a.email)ab.textContent='Tài khoản của con · '+a.email+(typeof a.points==='number'?' · '+a.points+' điểm':'');
+ else if(sessionTok())ab.textContent='Tài khoản của con';
  if(server)$('shareStats').textContent='Tháng này bạn đã nhận '+server.monthEarned+'/'+server.monthCap+' điểm từ chia sẻ và mời bạn bè. Bạn đã mời '+server.invitedCredited+' người bạn mới xem xong lượt đầu.'+(server.sharesPending?' Mình đang xem '+server.sharesPending+' bài của bạn.':'');
  else if(!sessionTok())$('shareStats').textContent='Bạn đăng nhập trước khi gửi link nhé, để mình cộng điểm vào tài khoản của bạn, đổi máy cũng không mất.';
 }

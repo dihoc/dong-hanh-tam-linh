@@ -60,7 +60,7 @@ footer.site a{color:#3d4a43}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219f"></head><body>
-<a class="skip" href="#noi-dung">Mời bạn tới nội dung chính</a>
+<a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <header class="site"><div class="bar">
 <a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="38" height="38">Đồng Hành Tâm Linh</a>
 <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button></div>
@@ -187,9 +187,9 @@ $('clearBtn').onclick=function(){
 
 var a=null,tok=null;
 try{a=JSON.parse(localStorage.getItem('dhtl_account')||'null');tok=localStorage.getItem('dhtl_session')}catch(e){}
-if(tok&&a&&a.email)$('authBtn').textContent='Tài khoản của bạn · '+a.email+
+if(tok&&a&&a.email)$('authBtn').textContent='Tài khoản của con · '+a.email+
  (typeof a.points==='number'?' · '+a.points+' điểm':'');
-else if(tok)$('authBtn').textContent='Tài khoản của bạn';
+else if(tok)$('authBtn').textContent='Tài khoản của con';
 $('menuBtn').onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false')};
 render();
