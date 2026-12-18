@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="vi">
 <head>
+<link rel="preconnect" href="https://api.lll.vn" crossorigin>
+<link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đồng Hành Tâm Linh — Vị thầy lắng nghe con</title>
@@ -29,7 +31,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 nav a,header button{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:0 14px 16px;display:flex;flex-direction:column}
 .stage{position:relative;border-radius:22px;overflow:hidden;background:#241b12;aspect-ratio:4/4.4;max-height:52dvh;width:100%}
-.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.15s ease}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
 .stage .on{opacity:1}
 .badge{position:absolute;left:12px;bottom:12px;background:rgba(20,16,12,.72);padding:6px 12px;border-radius:999px;font-size:13px}
 #log{flex:1;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:10px;min-height:120px}
@@ -245,7 +247,7 @@ function splitChunks(text){
   const parts=String(text).replace(/\s+/g," ").trim()
     .match(/[^.!?…\n]+[.!?…]*/g)||[];
   const chunks=[];let cur="";
-  const limit=()=>chunks.length===0?70:170;
+  const limit=()=>chunks.length===0?45:170;
   for(let part of parts){
     part=part.trim();if(!part)continue;
     while(part.length>limit()){
@@ -365,6 +367,11 @@ const FALLBACK=[
 ];
 let fbIdx=0;
 
+let fillerBlob=null,fillerPromise=null;
+function prefetchFiller(){
+  if(!fillerPromise)fillerPromise=fetchChunk("Ừ, thầy nghe con đây.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
+  return fillerPromise;
+}
 async function ask(text,isRetry,voice){
   loadLazyMedia();
   if(busy)return false;busy=true;if(!isRetry)turns++;
@@ -381,17 +388,24 @@ async function ask(text,isRetry,voice){
   $("send").disabled=true;
   const wait=addMsg("model","");
   wait.innerHTML="Thầy đang lắng nghe, con chờ thầy một chút <span class=\"typing\"><i></i><i></i><i></i></span>";
-  let reply="";
+  let reply="",fillerPlay=null;
+  /* Sesame rhythm: if thinking takes >900ms, a short natural
+     acknowledgement (prefetched, cached) fills the silence while the
+     real reply is still being composed in parallel. */
+  const fillerTimer=(voice&&talkOn)?setTimeout(()=>{
+    if(!reply&&talkOn&&fillerBlob&&sound)fillerPlay=playBlob(fillerBlob,speakGen).catch(()=>{});
+  },900):null;
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),14000);
     const headers={"Content-Type":"application/json"};
     if(token)headers.Authorization="Bearer "+token;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
-      body:JSON.stringify({history:history.slice(voice?-10:-20),voice:!!voice,birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+      body:JSON.stringify({history:history.slice(voice?-8:-20),voice:!!voice,birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
     clearTimeout(timer);
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.ok&&d.text)reply=d.text;
   }catch(e){}
+  if(fillerTimer)clearTimeout(fillerTimer);
   wait.remove();$("send").disabled=false;
   if(!reply){
     setState("greeting");
@@ -407,7 +421,10 @@ async function ask(text,isRetry,voice){
   if(voice&&talkOn)setTalkStatus("Thầy đang trả lời con…");
   busy=false;
   if(voice&&!talkOn){/* khách đã dừng: không phát tiếng nữa */}
-  else speak(reply,()=>{if(voice&&talkOn){const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},400);}});
+  else{
+    const go=()=>speak(reply,()=>{if(voice&&talkOn){const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},120);}});
+    if(fillerPlay)Promise.race([fillerPlay,new Promise(r=>setTimeout(r,1600))]).then(go);else go();
+  }
   if(!token&&turns===3)addMsg("model","Con đăng nhập ở nút phía dưới nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");
   setTimeout(()=>{if(state==="answer")setState("greeting");},9000);
 }
@@ -474,7 +491,7 @@ async function startTalk(){
     input.focus();return;
   }
   if(!sound){sound=true;$("soundBtn").textContent="Giọng đọc: Bật";$("soundBtn").setAttribute("aria-pressed","true");}
-  talkOn=true;emptyRounds=0;failRounds=0;talkGen++;talkUi();
+  talkOn=true;emptyRounds=0;failRounds=0;talkGen++;talkUi();prefetchFiller();
   $("chips").style.display="none";
   if(!liveOff&&canRecord&&window.WebSocket&&(window.AudioContext||window.webkitAudioContext))
     startLive(talkGen);
@@ -485,7 +502,7 @@ $("talkBtn").onclick=()=>{talkOn?stopTalk():startTalk();};
 function listen(){
   if(!talkOn||listening)return;
   const g=talkGen;
-  if(busy||speaking){setTimeout(()=>{if(g===talkGen)listen();},500);return;}
+  if(busy||speaking){setTimeout(()=>{if(g===talkGen)listen();},200);return;}
   setState("greeting");
   $("talkLive").textContent="";
   setTalkStatus("Thầy đang nghe con nói đây…");
@@ -500,7 +517,7 @@ function heard(text){
     emptyRounds++;
     if(emptyRounds>=4){stopTalk("Thầy chưa nghe thấy con nói. Con kiểm tra micro rồi bấm Nói chuyện với thầy lại nhé, hoặc gõ chữ cho thầy.");return;}
     setTalkStatus("Thầy chưa nghe rõ, con nói lại nhé…");
-    const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},600);return;
+    const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},300);return;
   }
   emptyRounds=0;failRounds=0;
   if(busy){const g=talkGen;setTimeout(()=>{if(g===talkGen&&talkOn)heard(text);},700);return;}
@@ -514,7 +531,7 @@ function talkFail(msg){
   failRounds++;
   if(failRounds>=3){stopTalk(msg+" Con bấm Nói chuyện với thầy để thử lại, hoặc gõ chữ cho thầy nhé.");return;}
   setTalkStatus(msg+" Thầy nghe lại nhé…");
-  const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},900);
+  const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},400);
 }
 function listenSR(){
   const gen=talkGen;
@@ -598,9 +615,9 @@ async function listenRecord(){
       if(rms>maxRms)maxRms=rms;
       if(rms>0.02){spoke=true;silenceStart=0;$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
       else if(spoke){if(!silenceStart)silenceStart=now;
-        if(now-silenceStart>1400){try{myRec.stop();}catch(e){}return;}}
+        if(now-silenceStart>1000){try{myRec.stop();}catch(e){}return;}}
       if(now-started>30000||(!spoke&&now-started>10000)){try{myRec.stop();}catch(e){}return;}
-      setTimeout(tick,120);
+      setTimeout(tick,60);
     };
     tick();
   }catch(e){
@@ -678,7 +695,7 @@ function livePlayPcm(b64){
   }
   const src=liveCtx.createBufferSource();src.buffer=buf;
   src.connect(liveCtx.destination);
-  const at=Math.max(liveCtx.currentTime+0.04,liveNextPlay);
+  const at=Math.max(liveCtx.currentTime+0.02,liveNextPlay);
   src.start(at);liveNextPlay=at+buf.duration;
   liveSources.add(src);speaking=true;setState("answer");
   setTalkStatus("Thầy đang trả lời con, con cứ nói chen vào cũng được…");
@@ -713,13 +730,29 @@ function liveCrisis(){
 async function startLive(gen){
   const myGen=++liveGen;
   liveCrisisDone=false;liveSwitchAfterTurn=false;liveIn="";liveOut="";liveHadTurn=false;
-  setTalkStatus("Thầy đang kết nối để nghe con…");
-  /* Micro trước trong cú chạm để iPhone cấp quyền và mở âm thanh. */
-  try{
-    liveStream=await Promise.race([
+  setTalkStatus("Thầy đang nghe con nói đây…");
+  /* Mic + Live token in PARALLEL (was serial: mic wait, then token wait,
+     then socket — the customer felt every step). Mic is still requested
+     inside the tap for iPhone; the token fetch runs alongside it. */
+  const micP=Promise.race([
       navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}),
       new Promise((_,rej)=>setTimeout(()=>rej(new Error("mic timeout")),20000))]);
-  }catch(e){
+  const tokP=(async()=>{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),9000);
+    const headers={"Content-Type":"application/json"};
+    if(token)headers.Authorization="Bearer "+token;
+    try{
+      const r=await fetch(API+"/agent/live/token",{method:"POST",headers,signal:ctrl.signal,
+        body:JSON.stringify({history:history.slice(-8),
+          birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+      const tok=await r.json().catch(()=>null);
+      if(!r.ok||!tok||!tok.ok||!tok.token)throw new Error("live gate");
+      return tok;
+    }finally{clearTimeout(timer);}
+  })();
+  tokP.catch(()=>{});
+  try{liveStream=await micP;}
+  catch(e){
     if(myGen!==liveGen||!talkOn)return;
     stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");
     input.focus();return;
@@ -731,17 +764,7 @@ async function startLive(gen){
     if(liveCtx.state!=="running")throw new Error("ctx suspended");
   }catch(e){liveFallback(myGen);return;}
   let tok=null;
-  try{
-    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),9000);
-    const headers={"Content-Type":"application/json"};
-    if(token)headers.Authorization="Bearer "+token;
-    const r=await fetch(API+"/agent/live/token",{method:"POST",headers,signal:ctrl.signal,
-      body:JSON.stringify({history:history.slice(-10),
-        birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
-    clearTimeout(timer);
-    tok=await r.json().catch(()=>null);
-    if(!r.ok||!tok||!tok.ok||!tok.token)throw new Error("live gate");
-  }catch(e){liveFallback(myGen);return;}
+  try{tok=await tokP;}catch(e){liveFallback(myGen);return;}
   if(myGen!==liveGen||!talkOn){cleanupLive();return;}
   liveLease=tok.lease||"";
   liveOn=true;
@@ -814,7 +837,7 @@ async function startLive(gen){
 function liveStartMic(myGen){
   if(!liveCtx||!liveStream)return;
   liveSrc=liveCtx.createMediaStreamSource(liveStream);
-  liveProc=liveCtx.createScriptProcessor(4096,1,1);
+  liveProc=liveCtx.createScriptProcessor(2048,1,1);
   const inRate=liveCtx.sampleRate,ratio=inRate/16000;
   let pending=[];
   liveProc.onaudioprocess=e=>{
@@ -824,8 +847,8 @@ function liveStartMic(myGen){
       const v=Math.max(-1,Math.min(1,ch[Math.floor(i)]));
       pending.push(v<0?v*32768:v*32767);
     }
-    while(pending.length>=2560){
-      const chunk=pending.splice(0,2560);
+    while(pending.length>=1280){
+      const chunk=pending.splice(0,1280);
       let bin="";
       for(let i=0;i<chunk.length;i+=512){
         const part=chunk.slice(i,i+512);
