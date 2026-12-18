@@ -89,6 +89,7 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
   <div id="talkBar">
     <button id="talkBtn" type="button">🎙 Nói chuyện với thầy</button>
     <p id="talkStatus" aria-live="polite">Bấm nút rồi nói, thầy nghe và trả lời bằng giọng nói.</p>
+    <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button>
     <p id="talkLive" aria-live="polite"></p>
   </div>
 
@@ -191,20 +192,54 @@ function addMsg(role,text,old){
   d.className="msg "+(role==="user"?"user":"teacher")+(old?" old":"");
   d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
 }
-function speak(text,done){
-  const finish=()=>{if(done)done();};
-  if(!sound||!("speechSynthesis" in window)){finish();return;}
-  const voices=speechSynthesis.getVoices();
-  const vi=voices.find(v=>/^vi/i.test(v.lang));
-  if(!vi){$("voiceNote").textContent="Máy của con chưa có giọng đọc tiếng Việt, thầy trả lời bằng chữ nhé.";finish();return;}
+let teacherAudio=null,lastSpoken="",audioUnlocked=false;
+function unlockAudio(){
+  if(audioUnlocked)return;audioUnlocked=true;
+  try{
+    teacherAudio=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=");
+    teacherAudio.play().catch(()=>{});
+  }catch(e){}
+}
+function browserSpeak(text,finish){
+  if(!("speechSynthesis" in window)){finish(false);return;}
+  const vi=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang));
+  if(!vi){finish(false);return;}
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang=vi.lang||"vi-VN";u.rate=.9;u.pitch=.95;
-  let called=false;const once=()=>{if(!called){called=true;finish();}};
-  u.onend=once;u.onerror=once;
+  let called=false;const once=ok=>{if(!called){called=true;finish(ok);}};
+  u.onend=()=>once(true);u.onerror=()=>once(false);
   speechSynthesis.speak(u);
-  // iOS sometimes never fires onend for long text: safety timer
-  setTimeout(once,Math.min(60000,4000+text.length*140));
+  setTimeout(()=>once(true),Math.min(60000,4000+text.length*140));
 }
+async function speak(text,done){
+  const finish=()=>{if(done)done();};
+  lastSpoken=text;
+  if(!sound){finish();return;}
+  $("replayBtn").style.display="none";
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),30000);
+    const r=await fetch(API+"/agent/speak",{method:"POST",signal:ctrl.signal,
+      headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
+    clearTimeout(timer);
+    if(!r.ok)throw new Error("speak "+r.status);
+    const blob=await r.blob();
+    if(!blob.size)throw new Error("empty audio");
+    if(teacherAudio){try{teacherAudio.pause();}catch(e){}}
+    teacherAudio=new Audio(URL.createObjectURL(blob));
+    teacherAudio.onended=finish;
+    teacherAudio.onerror=()=>browserSpeak(text,ok=>{if(!ok)showReplay();finish();});
+    await teacherAudio.play();
+    $("voiceNote").textContent="";
+    return;
+  }catch(e){
+    browserSpeak(text,ok=>{if(!ok)showReplay();finish();});
+  }
+}
+function showReplay(){
+  $("voiceNote").textContent="Thầy chưa phát được tiếng trên máy của con. Con bấm nút Nghe thầy nói nhé.";
+  $("replayBtn").style.display="block";
+}
+$("replayBtn").onclick=()=>{unlockAudio();if(lastSpoken)speak(lastSpoken);};
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 $("soundBtn").onclick=()=>{
   sound=!sound;
@@ -273,7 +308,7 @@ async function ask(text,isRetry,voice){
 }
 function saveGuest(){if(!token)try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}}
 
-$("form").onsubmit=e=>{e.preventDefault();const t=input.value.trim();if(!t)return;input.value="";$("chips").style.display="none";ask(t);};
+$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t)return;input.value="";$("chips").style.display="none";ask(t);};
 document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{$("chips").style.display="none";ask(b.textContent.trim());});
 input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,130)+"px";});
 
@@ -295,11 +330,13 @@ function stopTalk(msg){
   if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null;}
   if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}
   if("speechSynthesis" in window)speechSynthesis.cancel();
+  if(teacherAudio){try{teacherAudio.pause();}catch(e){}}
   $("talkLive").textContent="";
   setTalkStatus(msg||"Đã dừng. Khi nào muốn nói tiếp, con bấm nút Nói chuyện với thầy nhé.");
   setState("greeting");
 }
 async function startTalk(){
+  unlockAudio();
   loadLazyMedia();
   if(!SR&&!(navigator.mediaDevices&&window.MediaRecorder)){
     setTalkStatus("Máy của con chưa hỗ trợ nói trực tiếp. Con gõ chữ ở ô dưới, thầy vẫn nghe con nhé.");
