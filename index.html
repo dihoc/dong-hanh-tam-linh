@@ -597,7 +597,7 @@ input.addEventListener("blur",()=>{if(!talkOn&&!busy&&state==="listening"&&!inpu
    takes a fresh stream + fresh context, and the mic is fully released
    before the teacher speaks. Every state shows words to the customer,
    every failure says what happened and the loop recovers or offers retry. */
-let talkOn=false,rec=null,mediaStream=null,mediaRec=null,audioCtx=null,emptyRounds=0,talkGen=0,failRounds=0,listening=false,micGrantedOnce=false,listenWaitSince=0;
+let talkOn=false,rec=null,mediaStream=null,mediaRec=null,audioCtx=null,emptyRounds=0,talkGen=0,failRounds=0,listening=false,micGrantedOnce=false,listenWaitSince=0,listenSince=0;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 function setTalkStatus(t){$("talkStatus").textContent=t;}
@@ -667,6 +667,11 @@ let idleSince=0;
 setInterval(()=>{
   if(!talkOn){idleSince=0;return;}
   const liveBusy=(typeof liveOn!=="undefined"&&liveOn);
+  /* Nghe ket qua 30 giay (micro treo, onend khong bao): mo lai vong nghe,
+     khong de trang thai listening=true chan mai sau cau dau. */
+  if(listening&&!liveBusy&&listenSince&&Date.now()-listenSince>30000){
+    listening=false;listenSince=0;releaseMic();
+    setTalkStatus("Thầy nghe con tiếp đây…");listen();return;}
   if(listening||busy||speaking||liveBusy){idleSince=0;return;}
   if(!idleSince){idleSince=Date.now();return;}
   if(Date.now()-idleSince>6000){idleSince=0;setTalkStatus("Thầy nghe con tiếp đây…");listen();}
@@ -684,7 +689,7 @@ function listen(){
   setState("listening");
   $("talkLive").textContent="";
   setTalkStatus("Thầy đang nghe con nói đây…");
-  listening=true;
+  listening=true;listenSince=Date.now();
   if(canRecord)listenRecord();else listenSR();
 }
 function heard(text){
@@ -740,8 +745,21 @@ function listenSR(){
 }
 async function listenRecord(){
   const gen=talkGen;
-  const handed=mediaStream&&mediaStream.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted);
-  if(!handed){releaseMic(); /* fresh stream every round: iOS mutes reused tracks */
+  /* Dut sau cau dau 19/12: tha micro truoc khi thay noi roi xin lai ngoai
+     cu cham bi iPhone tu choi/treo -> cau hai khong bao gio duoc nghe.
+     Giu nguyen stream suot cuoc tro chuyen (chi dung ghi am), phat tieng
+     xong track thuong tu bo tat tieng; cho bo tat 1,5 giay, van tat moi
+     xin stream moi. Track chet han thi bo, xin moi. */
+  let handed=mediaStream&&mediaStream.getAudioTracks().some(t=>t.readyState==="live");
+  if(handed&&mediaStream.getAudioTracks().every(t=>t.muted)){
+    await new Promise(res=>{
+      const t=mediaStream.getAudioTracks()[0];let done=false;
+      const fin=()=>{if(!done){done=true;res();}};
+      if(t)t.onunmute=fin;setTimeout(fin,1500);});
+    if(!talkOn||gen!==talkGen)return;
+    handed=mediaStream&&mediaStream.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted);
+  }else handed=handed&&mediaStream.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted);
+  if(!handed){releaseMic();
   try{
     mediaStream=await Promise.race([navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}),
       new Promise((_,rej)=>setTimeout(()=>rej(new Error("mic timeout")),20000))]);
@@ -760,9 +778,9 @@ async function listenRecord(){
   mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
   mediaRec.onstop=async()=>{
     const type=myRec.mimeType||mime||"audio/mp4";
-    releaseMic(); /* free the audio session before transcription + playback */
-    if(!talkOn||gen!==talkGen)return;
-    if(deadMic){talkFail("Micro chưa thu được tiếng, thầy mở lại nhé.");return;}
+    mediaRec=null; /* giu stream micro, chi dung ghi: xem ghi chu tren */
+    if(!talkOn||gen!==talkGen){releaseMic();return;}
+    if(deadMic){releaseMic();talkFail("Micro chưa thu được tiếng, thầy mở lại nhé.");return;}
     const bytes=chunks.reduce((a,c)=>a+c.size,0);
     if(!chunks.length||(!spoke&&maxRms<0.008&&bytes<6000)){heard("");return;}
     setTalkStatus("Thầy đang nghe lại lời con…");
@@ -789,6 +807,7 @@ async function listenRecord(){
     if(audioCtx.state!=="running")throw new Error("ctx suspended");
     const src=audioCtx.createMediaStreamSource(mediaStream);
     const an=audioCtx.createAnalyser();an.fftSize=512;src.connect(an);
+    myRec.addEventListener("stop",()=>{try{src.disconnect();an.disconnect();}catch(e){}},{once:true});
     const buf=new Uint8Array(an.frequencyBinCount);
     const tick=()=>{
       if(!talkOn||gen!==talkGen||mediaRec!==myRec||myRec.state==="inactive")return;
@@ -818,7 +837,7 @@ async function listenRecord(){
 let liveOn=false,liveWs=null,liveStream=null,liveCtx=null,liveSrc=null,liveProc=null,
     liveLease="",liveGen=0,liveReady=false,liveIn="",liveOut="",liveSources=new Set(),
     liveNextPlay=0,livePing=null,liveServerHeard=false,liveSpeechAt=0,liveCapTimer=null,liveSwitchAfterTurn=false,liveCrisisDone=false,liveHadTurn=false,
-    liveServerAt=0,liveLoudStart=0,liveLoudLast=0,liveAudioAt=0,liveWatch=null,liveGoAwayAt=0;
+    liveServerAt=0,liveLoudStart=0,liveLoudLast=0,liveAudioAt=0,liveWatch=null,liveGoAwayAt=0,liveProcAt=0,liveMutedSince=0,liveTurnDone=false;
 const liveOff=(()=>{try{return new URLSearchParams(location.search).get("live")==="off";}catch(e){return false;}})();
 function castRelClient(a,b){
   const EL=["","Kim","Kim","Hoả","Mộc","Mộc","Thuỷ","Thổ","Thổ"];
@@ -864,7 +883,7 @@ function liveFallback(gen){
   let pending=liveIn.trim();
   const partialOut=liveOut.trim();
   if(partialOut){liveFinalizeTurn();pending="";}
-  const hand=(!liveHadTurn&&!partialOut&&liveStream&&liveStream.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted))?liveStream:null;
+  const hand=(!partialOut&&liveStream&&liveStream.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted))?liveStream:null;
   if(hand)liveStream=null;
   cleanupLive(!liveHadTurn);
   liveIn="";liveOut="";
@@ -887,6 +906,22 @@ function liveWatchTick(myGen){
   const now=Date.now();
   if(liveCtx&&liveCtx.state!=="running")liveCtx.resume().catch(()=>{});
   if(liveWs&&liveWs.readyState>1){liveFallback(myGen);return;}
+  /* Dut sau cau dau 19/12: iPhone phat tieng xong tat track micro / treo
+     AudioContext, onaudioprocess dung han ma khong bao loi -> thay noi
+     vao khoang khong, watchdog cu chi canh khi con noi ro nen khong bat.
+     Nhip tim micro: qua 4 giay khong co mau tieng thi thu hoi sinh,
+     qua 7 giay hoac track chet/tat tieng keo dai thi chuyen du phong
+     mang nguyen loi con, khong dut im lang. */
+  const ltrack=liveStream&&liveStream.getAudioTracks()[0];
+  if(liveReady&&ltrack&&ltrack.readyState!=="live"){liveFallback(myGen);return;}
+  if(liveReady&&ltrack&&ltrack.muted&&!speaking){
+    if(!liveMutedSince)liveMutedSince=now;
+    else if(now-liveMutedSince>2500){liveFallback(myGen);return;}
+  }else liveMutedSince=0;
+  if(liveReady&&liveProcAt&&now-liveProcAt>4000){
+    if(liveCtx&&liveCtx.state!=="running")liveCtx.resume().catch(()=>{});
+    if(now-liveProcAt>7000){liveFallback(myGen);return;}
+  }
   /* Tieng da phat het ma onended khong bao (iOS treo context):
      tra trang thai ve nghe, khong ket "dang tra loi" mai. */
   if(speaking&&liveCtx&&liveNextPlay&&liveNextPlay<=liveCtx.currentTime+0.05&&now-liveAudioAt>3500){
@@ -919,7 +954,14 @@ function livePlayPcm(b64){
   setTalkStatus("Thầy đang trả lời con, con cứ nói chen vào cũng được…");
   src.onended=()=>{liveSources.delete(src);
     if(!liveSources.size){speaking=false;
-      if(liveOn&&talkOn){setState("listening");
+      if(liveOn&&talkOn){
+        /* Phat tieng xong kiem micro con song khong: chet thi chuyen
+           du phong ngay, khong de con noi cau hai vao khoang khong. */
+        const t=liveStream&&liveStream.getAudioTracks()[0];
+        if(liveTurnDone&&(!t||t.readyState!=="live"||t.muted||
+           (liveProcAt&&Date.now()-liveProcAt>4000))){liveFallback(liveGen);return;}
+        if(liveCtx&&liveCtx.state!=="running")liveCtx.resume().catch(()=>{});
+        setState("listening");
         setTalkStatus("Thầy đang nghe con nói đây…");}}};
 }
 function liveFinalizeTurn(){
@@ -948,7 +990,7 @@ function liveCrisis(){
 async function startLive(gen){
   const myGen=++liveGen;
   liveCrisisDone=false;liveSwitchAfterTurn=false;liveIn="";liveOut="";liveHadTurn=false;liveServerHeard=false;liveSpeechAt=0;
-  liveServerAt=0;liveLoudStart=0;liveLoudLast=0;liveAudioAt=0;liveGoAwayAt=0;
+  liveServerAt=0;liveLoudStart=0;liveLoudLast=0;liveAudioAt=0;liveGoAwayAt=0;liveProcAt=0;liveMutedSince=0;liveTurnDone=false;
   setTalkStatus("Thầy đang mở đường nghe, con chờ thầy một chút…");
   /* Mic + Live token in PARALLEL (was serial: mic wait, then token wait,
      then socket — the customer felt every step). Mic is still requested
@@ -1035,6 +1077,7 @@ async function startLive(gen){
     if(m.goAway){liveSwitchAfterTurn=true;liveGoAwayAt=Date.now();return;}
     const sc=m.serverContent;if(!sc)return;liveServerHeard=true;
     if(sc.inputTranscription&&sc.inputTranscription.text){
+      liveTurnDone=false;
       liveIn=mergeFrag(liveIn,sc.inputTranscription.text);
       $("talkLive").textContent="Con đang nói: “"+liveIn.trim()+"”";
       if(!speaking)setState(/(xem|gieo|quẻ|hai số)/i.test(liveIn)&&/\d+\D+\d+/.test(liveIn)?"casting":"listening");
@@ -1050,7 +1093,7 @@ async function startLive(gen){
       if(part.inlineData&&part.inlineData.data)livePlayPcm(part.inlineData.data);
     }
     if(sc.turnComplete){
-      liveHadTurn=true;liveLoudStart=0;liveServerAt=Date.now();
+      liveHadTurn=true;liveTurnDone=true;liveLoudStart=0;liveServerAt=Date.now();
       liveFinalizeTurn();
       if(liveSwitchAfterTurn){liveFallback(myGen);return;}
       if(!speaking){setState("listening");
@@ -1064,13 +1107,15 @@ function liveStartMic(myGen){
   liveProc=liveCtx.createScriptProcessor(2048,1,1);
   const inRate=liveCtx.sampleRate,ratio=inRate/16000;
   let pending=[];
+  liveProcAt=Date.now();
   liveProc.onaudioprocess=e=>{
+    liveProcAt=Date.now();
     if(myGen!==liveGen||!liveOn||!liveWs||liveWs.readyState!==1)return;
     const ch=e.inputBuffer.getChannelData(0);
     /* Khach da noi ro ma may chu im lang 7 giay: Live hong ngam, chuyen
        duong du phong ngay thay vi de khach noi vao khoang khong. */
     let sum=0;for(let i=0;i<ch.length;i+=8)sum+=ch[i]*ch[i];
-    if(Math.sqrt(sum/(ch.length/8))>0.03){
+    if(Math.sqrt(sum/(ch.length/8))>0.012){
       const now=Date.now();
       if(!liveLoudStart||now-liveLoudLast>2500)liveLoudStart=now;
       liveLoudLast=now;liveSpeechAt=now;
