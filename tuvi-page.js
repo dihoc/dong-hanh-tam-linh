@@ -108,8 +108,7 @@ function renderAll(ds){
  html+="<section id=\"ls-tong-quan\"><h3>Tổng quan</h3><p>Phần thuận nhất của con là <b>"+
   sorted.slice(0,3).map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
   "</b>. Phần cần chăm hơn là <b>"+sorted.slice(-3).reverse().map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
-  "</b>. Điểm chỉ để con biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời con.</p><ul>"+
-  fc.palaces.map(function(p){return "<li>"+p.name+": <b>"+scored[p.name]+"/10</b> — "+label(scored[p.name])+"</li>"}).join("")+"</ul></section>";
+  "</b>. Điểm chỉ để con biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời con.</p></section>";
  ORDER.forEach(function(name){
   var pl=name==="Thân"?thanPl:fc.palaces.find(function(p){return p.name===name});
   if(!pl)return;
@@ -128,10 +127,10 @@ function renderAll(ds){
    var chi=(dauQuan+i)%12,pl=fc.palaces.find(function(p){return p.chi===chi});
    return "<li>Tháng "+(i+1)+" âm: nổi bật là "+esc(pl?pl.plain:"")+
     (pl&&pl.mainStars.length?", với "+esc(pl.mainStars.map(function(s){return s.name}).join(", ")):"")+".</li>"}).join("")+"</ul></section>";
- html+="<section id=\"ls-phu-luc-thong-ke-cung\"><h3>Phụ lục thống kê cung</h3><ul>"+
+ html+="<details id=\"ls-phu-luc-thong-ke-cung\"><summary>Phụ lục thống kê cung (chạm để mở)</summary><ul>"+
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+" · điểm "+scored[p.name]+"/10</li>"}).join("")+
-  "</ul><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></section>";
+  "</ul><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></details>";
  out.innerHTML=html;
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -166,7 +165,7 @@ var form=document.getElementById("lsForm");
 function fillForm(b){
  if(!b||!form)return;
  form.day.value=b.day||"";form.month.value=b.month||"";form.year.value=b.year||"";
- form.calendar.value=b.calendar||"solar";form.gender.value=b.gender||"";
+ form.calendar.value=b.calendar||"solar";form.gender.value=b.gender||"nam";
  form.hourChi.value=b.hourChi==null?"":String(b.hourChi);}
 function fromBirth(b){if(!b||!b.day)return null;
  return{day:+b.day,month:+b.month,year:+b.year,
