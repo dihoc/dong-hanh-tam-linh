@@ -114,7 +114,7 @@ details>*{display:block}
 <p class="lead">Những điều nhiều người cũng từng băn khoăn như con, thầy kể lại bằng lời dễ nghe. Con cứ thong thả đọc, bài nào chạm tới lòng mình thì ở lại lâu hơn một chút. Muốn kể điều của riêng mình, con <a href="../?hoi=Con%20mu%E1%BB%91n%20k%E1%BB%83%20%C4%91i%E1%BB%81u%20trong%20l%C3%B2ng%20%E1%BA%A1">kể với thầy</a>.</p>
 <div class="tools">
 <label for="bvSearch">Con đang tìm điều gì?</label>
-<input id="bvSearch" type="search" placeholder="Ví dụ: chữa lành, phong thủy nhà ở, đổi việc hay ở lại..." oninput="applyFilter()">
+<input id="bvSearch" type="search" placeholder="Ví dụ: chữa lành, phong thủy nhà ở, đổi việc hay ở lại..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Tìm bài viết" oninput="applyFilter()">
 <div class="filters"><button type="button" class="fbtn on" aria-pressed="true" data-filter="Tất cả" onclick="filterTopic(this)">Tất cả (294)</button><button type="button" class="fbtn" aria-pressed="false" data-filter="Kinh Dịch" onclick="filterTopic(this)">Kinh Dịch (50)</button><button type="button" class="fbtn" aria-pressed="false" data-filter="Tử vi" onclick="filterTopic(this)">Tử vi (87)</button><button type="button" class="fbtn" aria-pressed="false" data-filter="Phong thủy" onclick="filterTopic(this)">Phong thủy (42)</button><button type="button" class="fbtn" aria-pressed="false" data-filter="Chữa lành" onclick="filterTopic(this)">Chữa lành (26)</button><button type="button" class="fbtn" aria-pressed="false" data-filter="Xem bói & tướng số" onclick="filterTopic(this)">Xem bói & tướng số (89)</button></div>
 <p id="bvCount" role="status" aria-live="polite"></p>
 </div>
