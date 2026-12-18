@@ -150,6 +150,7 @@ function render(){
   return '<div class="entry"><div><b>'+esc(x.title)+'</b><small>'+
    esc(fmtDate(x.date))+' · '+esc(x.topic)+'</small>'+del+'</div>'+pill+'</div>'}).join('');
  el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
+  if(!confirm('Con xoá dòng nhật ký này nhé? Xoá rồi thầy không khôi phục lại được đâu.'))return;
   var a=load('dhtl_journal');a.splice(Number(b.getAttribute('data-del')),1);
   saveJournal(a);render();$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi.'}})}
 
@@ -164,7 +165,8 @@ $('saveBtn').onclick=function(){
  if(crisisText(t)){$('crisisBox').hidden=false;
   $('crisisBox').scrollIntoView({behavior:'smooth',block:'center'});return}
  $('crisisBox').hidden=true;
- if(!selected&&!t){$('saveNote').textContent='Con chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';return}
+ if(!selected&&!t){$('saveNote').textContent='Con chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';
+  var fm=$('moods').querySelector('.mood');if(fm)fm.focus();return}
  var a=load('dhtl_journal');
  a.unshift({d:new Date().toLocaleString('vi-VN'),at:new Date().toISOString(),
   m:selected,t:t});
@@ -175,12 +177,16 @@ $('saveBtn').onclick=function(){
 $('exportBtn').onclick=function(){
  var data={exported:new Date().toISOString(),
   journal:load('dhtl_journal'),readings:load('dhtl_readings')};
+ if(!data.journal.length&&!data.readings.length){
+  $('footNote').textContent='Nhật ký của con còn trống, chưa có gì để tải về đâu. Con ghi dòng đầu tiên hôm nay nhé.';return}
  var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  a.download='dong-hanh-tam-linh-nhat-ky.json';a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
  $('footNote').textContent='Thầy đã tải nhật ký về máy của con rồi.'};
 $('clearBtn').onclick=function(){
+ if(!load('dhtl_journal').length){
+  $('footNote').textContent='Nhật ký của con còn trống, chưa có dòng nào để xoá đâu.';return}
  if(!confirm('Con xoá toàn bộ nhật ký trên máy này nhé? Xoá rồi thầy không khôi phục lại được đâu.'))return;
  try{localStorage.removeItem('dhtl_journal')}catch(e){}
  render();$('footNote').textContent='Thầy đã xoá toàn bộ nhật ký trên máy này giúp con rồi.'};
