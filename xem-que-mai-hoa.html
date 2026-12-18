@@ -71,6 +71,28 @@ var note=document.getElementById("queNote"),btn=form.querySelector("button[type=
 var busy=false,lastText="";
 function say(msg,focusEl){if(note)note.textContent=msg;if(focusEl)focusEl.focus();}
 function show(html){box.hidden=false;box.innerHTML=html;box.scrollIntoView({behavior:"smooth",block:"start"});}
+
+function queFigure(q){
+ if(!q||!q.chu)return "";
+ function col(h){
+  var green=h.tone==="thuan";
+  var lines=h.lines.slice().reverse().map(function(v,i){
+   var pos=6-i, mv=(h===q.chu&&pos===q.moving);
+   var bar=v?'<span style="display:block;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></span>'
+     :'<span style="display:flex;gap:8px"><i style="flex:1;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></i><i style="flex:1;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></i></span>';
+   return '<div style="position:relative;margin:5px 0">'+bar+(mv?'<span style="position:absolute;right:-13px;top:-3px;color:#b3261e;font-size:13px">●</span>':"")+'</div>';
+  }).join("");
+  return '<div style="flex:1;min-width:0;background:'+(green?"#eef6ee":"#fdf0ee")+';border:1px solid '+(green?"#9dbf9d":"#dfa49d")+';border-radius:10px;padding:10px 12px">'
+   +'<div style="font-weight:800;font-size:15px">'+h.nhan+'</div>'
+   +'<div style="font-size:13px;color:#5a4a38;margin-bottom:6px">'+h.ten+'</div>'
+   +'<div style="padding-right:12px">'+lines+'</div>'
+   +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"Thuận":"Lưu ý")+'</div></div>';
+ }
+ return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Ba chặng quá khứ hiện tại tương lai">'
+  +col(q.chu)+col(q.ho)+col(q.bien)+'</div>'
+  +'<p class="note">Chấm đỏ là chỗ đang chuyển. Xanh là thuận, đỏ là chỗ cần lưu ý.</p>';
+}
+
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function crisis(t){var s=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
  return /(tu tu|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu)/.test(s);}
@@ -88,7 +110,7 @@ async function ask(text){
   var d=await r.json().catch(function(){return{};});
   if(!r.ok||!d.ok||!d.text)throw new Error("agent");
   var paras=d.text.split(/\n+/).filter(Boolean).map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
-  show("<h2>Thầy xem cho con</h2>"+paras+
+  show("<h2>Thầy xem cho con</h2>"+queFigure(d.que)+paras+
    "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé. Muốn hỏi thêm, con cứ kể tiếp ở ô phía trên rồi bấm xem lại.</p>");
  }catch(e){
   show("<h2>Thầy chưa xem được</h2><p>Mạng đang chập chờn nên thầy chưa trả lời được. Lời con kể vẫn còn nguyên ở ô phía trên.</p>"+

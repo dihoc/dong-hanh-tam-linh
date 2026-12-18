@@ -513,7 +513,7 @@ async function ask(text,isRetry,voice,autoRetried){
   $("send").disabled=true;
   const wait=addMsg("model","");
   wait.innerHTML="Thầy đang lắng nghe, con chờ thầy một chút <span class=\"typing\"><i></i><i></i><i></i></span>";
-  let reply="",fillerPlay=null;
+  let reply="",fillerPlay=null,replyQue=null;
   /* Sesame rhythm: if thinking takes >900ms, a short natural
      acknowledgement (prefetched, cached) fills the silence while the
      real reply is still being composed in parallel. */
@@ -528,7 +528,7 @@ async function ask(text,isRetry,voice,autoRetried){
       body:JSON.stringify({history:history.slice(voice?-8:-20),voice:!!voice,birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
     clearTimeout(timer);
     const d=await r.json().catch(()=>({}));
-    if(r.ok&&d.ok&&d.text)reply=d.text;
+    if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;}
   }catch(e){}
   if(fillerTimer)clearTimeout(fillerTimer);
   wait.remove();$("send").disabled=false;
@@ -549,6 +549,7 @@ async function ask(text,isRetry,voice,autoRetried){
   }
   if(!voice)setState("answer");
   addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
+  if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);}
   if(voice&&talkOn)setTalkStatus("Thầy đang trả lời con…");
   busy=false;
   if(voice&&!talkOn){/* khách đã dừng: không phát tiếng nữa */}
@@ -827,6 +828,28 @@ let liveOn=false,liveWs=null,liveStream=null,liveCtx=null,liveSrc=null,liveProc=
     liveNextPlay=0,livePing=null,liveServerHeard=false,liveSpeechAt=0,liveCapTimer=null,liveSwitchAfterTurn=false,liveCrisisDone=false,liveHadTurn=false,
     liveServerAt=0,liveLoudStart=0,liveLoudLast=0,liveAudioAt=0,liveWatch=null,liveGoAwayAt=0,liveProcAt=0,liveMutedSince=0,liveTurnDone=false;
 const liveOff=(()=>{try{return new URLSearchParams(location.search).get("live")==="off";}catch(e){return false;}})();
+
+function queFigure(q){
+ if(!q||!q.chu)return "";
+ function col(h){
+  var green=h.tone==="thuan";
+  var lines=h.lines.slice().reverse().map(function(v,i){
+   var pos=6-i, mv=(h===q.chu&&pos===q.moving);
+   var bar=v?'<span style="display:block;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></span>'
+     :'<span style="display:flex;gap:8px"><i style="flex:1;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></i><i style="flex:1;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></i></span>';
+   return '<div style="position:relative;margin:5px 0">'+bar+(mv?'<span style="position:absolute;right:-13px;top:-3px;color:#b3261e;font-size:13px">●</span>':"")+'</div>';
+  }).join("");
+  return '<div style="flex:1;min-width:0;background:'+(green?"#eef6ee":"#fdf0ee")+';border:1px solid '+(green?"#9dbf9d":"#dfa49d")+';border-radius:10px;padding:10px 12px">'
+   +'<div style="font-weight:800;font-size:15px">'+h.nhan+'</div>'
+   +'<div style="font-size:13px;color:#5a4a38;margin-bottom:6px">'+h.ten+'</div>'
+   +'<div style="padding-right:12px">'+lines+'</div>'
+   +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"Thuận":"Lưu ý")+'</div></div>';
+ }
+ return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Ba chặng quá khứ hiện tại tương lai">'
+  +col(q.chu)+col(q.ho)+col(q.bien)+'</div>'
+  +'<p class="note">Chấm đỏ là chỗ đang chuyển. Xanh là thuận, đỏ là chỗ cần lưu ý.</p>';
+}
+
 function castDetailClient(a,b){
   const EL=["","Kim","Kim","Hoả","Mộc","Mộc","Thuỷ","Thổ","Thổ"];
   const GEN={Kim:"Thuỷ",Thuỷ:"Mộc",Mộc:"Hoả",Hoả:"Thổ",Thổ:"Kim"};
@@ -844,7 +867,19 @@ function castDetailClient(a,b){
   const chang=mv<=2?"việc còn ở chặng đầu, nền chưa chắc, điều quan trọng là thăm dò và chuẩn bị, chưa nên dồn hết sức"
     :mv<=4?"việc đang ở chặng giữa, đã có chuyển động thật, một quyết định lúc này làm hướng đi đổi rõ"
     :"việc đã gần chặng cuối của một vòng, sắp tới lúc phải chốt hoặc buông, kéo dài thêm chỉ hao sức";
+  const TRI_L=[null,[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
+  const TINH=[null,"cứng rắn, muốn dẫn đầu","vui vẻ, lời nói và trao đổi","sáng rõ, cần được công nhận","chuyển động bất ngờ, khởi đầu mạnh","mềm dẻo, lan tỏa từ từ","sâu, nhiều chỗ chưa rõ","dừng lại, chắc chắn, giữ giới hạn","nhẫn nại, nuôi dưỡng, chậm mà bền"];
+  const triOfL=l=>TRI_L.findIndex(t=>t&&t.join("")===l.join(""));
+  const linesL=[...TRI_L[lo],...TRI_L[up]];
+  const hoLoL=triOfL([linesL[1],linesL[2],linesL[3]]),hoUpL=triOfL([linesL[2],linesL[3],linesL[4]]);
+  const bienL=linesL.slice();bienL[mv-1]=bienL[mv-1]?0:1;
+  const bienSuL=mv<=3?triOfL(bienL.slice(0,3)):triOfL(bienL.slice(3));
+  const hoTheL=mv<=3?hoUpL:hoLoL,hoSuL=mv<=3?hoLoL:hoUpL;
+  const kindOfL=(t,u)=>EL[u]===EL[t]?"ngang sức, có chỗ dựa cùng cảnh":GEN[EL[u]]===EL[t]?"được nâng đỡ, thuận cho con":GEN[EL[t]]===EL[u]?"con hao sức nhiều hơn phần nhận lại":CTL[EL[t]]===EL[u]?"con nắm thế chủ động nếu giữ bình tĩnh":"bị chèn ép, càng vội càng dễ sai";
   return {quan_he:REL[0],the:REL[1],nguoi_de_y:REL[2],dieu_can_tranh:REL[3],nhip:REL[4],chang:chang,
+    qua_khu:"Nền việc đã hình thành tới nay: phía con mang tính "+TINH[ta]+"; phía việc mang tính "+TINH[su]+". Quan hệ gốc là "+kindOfL(ta,su)+".",
+    hien_tai:"Điều đang diễn ra bên trong lúc này: mặt gần con nhất mang tính "+TINH[hoTheL]+" ("+kindOfL(ta,hoTheL)+"); mặt phía việc mang tính "+TINH[hoSuL]+" ("+kindOfL(ta,hoSuL)+"). Mặt gần con nặng hơn.",
+    tuong_lai:"Hướng kết về sau: việc đổi sang tính "+TINH[bienSuL]+", quan hệ với con thành "+kindOfL(ta,bienSuL)+".",
     thoi_diem:(kind==="bi_ep"||kind==="hao_suc")
       ?"hôm nay chỉ nên làm việc nhỏ, việc chốt lớn để sau vài ngày khi đã rõ thêm thông tin"
       :"tuần này là lúc tiến từng bước rõ ràng, đừng để việc treo quá lâu"};
