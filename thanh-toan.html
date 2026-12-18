@@ -123,10 +123,10 @@ else document.getElementById('pack').selectedIndex=1;
 syncPackCards();syncMethodCards();
 document.getElementById('make').onclick=function(){
  var email=document.getElementById('email').value.trim(),agree=document.getElementById('agree').checked,msg=document.getElementById('msg');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Con hãy nhập email đúng giúp thầy.';return}
- if(!agree){msg.textContent='Con hãy chạm xác nhận đủ 18 tuổi và đã đọc điều khoản giúp thầy.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Con hãy nhập email đúng giúp thầy.';document.getElementById('email').focus();return}
+ if(!agree){msg.textContent='Con hãy chạm xác nhận đủ 18 tuổi và đã đọc điều khoản giúp thầy.';var ag=document.getElementById('agree');ag.focus();ag.scrollIntoView({block:'center'});return}
  var p=document.getElementById('pack').value.split('|');
- msg.textContent='Thầy đang tạo mã đơn cho con…';
+ var makeBtn=document.getElementById('make');if(makeBtn.disabled)return;makeBtn.disabled=true;msg.textContent='Thầy đang tạo mã đơn cho con…';
  fetch(API+'/order',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},authHeaders()),body:JSON.stringify({amount:+p[0],email:email,token:browserToken()})})
  .then(function(r){return r.json()}).then(function(d){
   if(!d||!d.ok)throw new Error('order');
@@ -145,12 +145,13 @@ document.getElementById('amount').textContent=amountText(p[0],p[1]);
   document.getElementById('qr').src='https://img.vietqr.io/image/970416-86600033-compact2.png?amount='+p[0]+'&addInfo='+encodeURIComponent(code)+'&accountName=DUONG%20VAN%20SINH';
   document.getElementById('paypalinfo').textContent=paypalText(usd,p[1]);
   var _pp=document.getElementById('paypallink');_pp.removeAttribute('aria-disabled');_pp.style.opacity='';_pp.href='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('moitruongxanhachau@gmail.com')+'&amount='+usd+'&currency_code=USD&item_name='+encodeURIComponent('Dong Hanh Tam Linh '+p[1]+' diem '+code)+'&custom='+encodeURIComponent(code)+'&notify_url='+encodeURIComponent(API+'/ipn')+'&return='+encodeURIComponent('https://lll.vn/thanh-toan.html?paid='+code)+'&cancel_return='+encodeURIComponent('https://lll.vn/thanh-toan.html');
-  document.getElementById('order').hidden=false;msg.textContent='';if(window.DHTL_ACCOUNT){window.DHTL_ACCOUNT.track('order_created',{pack:p[0]});window.DHTL_ACCOUNT.track('payment_started',{pack:p[0]})}
+  document.getElementById('order').hidden=false;msg.textContent='';makeBtn.disabled=false;if(window.DHTL_ACCOUNT){window.DHTL_ACCOUNT.track('order_created',{pack:p[0]});window.DHTL_ACCOUNT.track('payment_started',{pack:p[0]})}
   document.getElementById('order').scrollIntoView({behavior:'smooth'});
   startPolling(code);
- }).catch(function(){msg.textContent='Thầy chưa tạo được mã đơn lúc này con ạ. Con hãy thử lại sau ít phút. Thầy chưa trừ tiền của con đâu.'});
+ }).catch(function(){makeBtn.disabled=false;msg.textContent='Thầy chưa tạo được mã đơn lúc này con ạ. Con hãy thử lại sau ít phút. Thầy chưa trừ tiền của con đâu.'});
 };
-function copyText(t,b){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Thầy đã chép giúp con rồi'});}
+function copyText(t,b){var old=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',old);function done(ok){b.textContent=ok?'Thầy đã chép giúp con rồi':'Con chạm giữ để chép giúp thầy nhé';setTimeout(function(){b.textContent=old},2500)}function fallback(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand('copy');ta.remove();done(!!ok)}catch(e){done(false)}}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},fallback);else fallback();}
+document.getElementById('email').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('make').click()}});
 document.getElementById('copyacct').onclick=function(){copyText('86600033',this)};
 document.getElementById('copymemo').onclick=function(){copyText(document.getElementById('memo').textContent,this)};
 document.getElementById('receiptBtn').onclick=function(){if(!currentCode)return;if(window.DHTL_ACCOUNT)window.DHTL_ACCOUNT.openReceipt(currentCode);else window.open(API+'/receipt?code='+encodeURIComponent(currentCode)+'&token='+encodeURIComponent(browserToken()),'_blank')};
