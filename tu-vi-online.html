@@ -56,9 +56,9 @@ details{margin:16px 0}summary{font-weight:800;color:#101a3a;cursor:pointer;min-h
 <section class="card" id="laSoBox">
 <form id="lsForm">
 <div class="dmy">
-<label>Ngày<input name="day" type="number" inputmode="numeric" min="1" max="31" required placeholder="26"></label>
-<label>Tháng<input name="month" type="number" inputmode="numeric" min="1" max="12" required placeholder="02"></label>
-<label>Năm<input name="year" type="number" inputmode="numeric" min="1900" max="2100" required placeholder="1987"></label>
+<label>Ngày<input name="day" autocomplete="bday-day" type="number" inputmode="numeric" min="1" max="31" required placeholder="26"></label>
+<label>Tháng<input name="month" autocomplete="bday-month" type="number" inputmode="numeric" min="1" max="12" required placeholder="02"></label>
+<label>Năm<input name="year" autocomplete="bday-year" type="number" inputmode="numeric" min="1900" max="2100" required placeholder="1987"></label>
 </div>
 <div class="segRow">
 <div class="seg" role="radiogroup" aria-label="Loại lịch">
@@ -75,7 +75,7 @@ details{margin:16px 0}summary{font-weight:800;color:#101a3a;cursor:pointer;min-h
 <p class="reassure">Ngày giờ sinh của con chỉ dùng để lập lá số này và được giữ bí mật. Con chưa nhớ giờ sinh thì cứ chọn “Con không nhớ giờ”, đừng đoán giờ nhé.</p>
 </form>
 <div id="laSoOut"><p>Con điền ngày, tháng, năm sinh ở trên rồi bấm “Lập lá số cho con” nhé. Lá số hiện ra, con chạm vào từng ô để đọc rõ hơn.</p></div>
-<a class="askBtn" href="./">Hỏi vị thầy về lá số này</a>
+<a class="askBtn" href="./?hoi=Con%20mu%E1%BB%91n%20h%E1%BB%8Fi%20th%E1%BA%A7y%20v%E1%BB%81%20l%C3%A1%20s%E1%BB%91%20c%E1%BB%A7a%20con%20%E1%BA%A1">Hỏi vị thầy về lá số này</a>
 </section>
 </main>
 <footer>Lời luận do nhân vật đồng hành AI soạn, con đọc để tham khảo và tự cân nhắc.</footer>
