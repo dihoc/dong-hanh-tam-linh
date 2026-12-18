@@ -220,13 +220,13 @@ var CHU_MENH=["Tham Lang","Cự Môn","Lộc Tồn","Văn Khúc","Liêm Trinh","
 var CHU_THAN=["Hỏa Tinh","Thiên Tướng","Thiên Lương","Thiên Đồng","Văn Xương","Thiên Cơ","Hỏa Tinh","Thiên Tướng","Thiên Lương","Thiên Đồng","Văn Xương","Thiên Cơ"];
 var MAIN_STARS=["Tử Vi","Thiên Cơ","Thái Dương","Vũ Khúc","Thiên Đồng","Liêm Trinh",
  "Thiên Phủ","Thái Âm","Tham Lang","Cự Môn","Thiên Tướng","Thiên Lương","Thất Sát","Phá Quân"];
-function palaceIndexAtChi(menh,chi){return ((menh-chi)%12+12)%12} /* cung đi nghịch chiều chi từ Mệnh */
+function palaceIndexAtChi(menh,chi){return ((chi-menh)%12+12)%12} /* cung đi thuận chiều chi từ Mệnh (khớp mẫu cohoc 10/02/1984) */
 function tamHopGroup(chi){return chi%4} /* Dần(2) Ngọ(6) Tuất(10)->2; Thân8 Tý0 Thìn4->0; Tỵ5 Dậu9 Sửu1->1; Hợi11 Mão3 Mùi7->3 */
 function buildChart(ds,when){
  if(!ds.chart||!ds.profile.hourChi)return null;
  when=when||new Date();
  var menh=ds.chart.menhChi,zw=ziweiChi(ds.chart.cuc,ds.lunarBirth.day);
- var tf=((10-zw)%12+12)%12;
+ var tf=((4-zw)%12+12)%12; /* Thiên Phủ đối xứng Tử Vi qua trục Dần-Thân */
  var stars={};
  function put(name,chi,kind){chi=((chi%12)+12)%12;(stars[chi]=stars[chi]||[]).push({name:name,kind:kind||"aux"})}
  [["Tử Vi",0],["Thiên Cơ",-1],["Thái Dương",-3],["Vũ Khúc",-4],["Thiên Đồng",-5],["Liêm Trinh",-8]]
@@ -273,10 +273,10 @@ function buildChart(ds,when){
   .forEach(function(nm,i){put(nm,yearChi+i,"vong")});
  var hoaNames=["Hoá Lộc","Hoá Quyền","Hoá Khoa","Hoá Kỵ"],hoa={};
  TU_HOA[yearCan].forEach(function(star,i){hoa[star]=hoaNames[i]});
- /* Cung đi nghịch chiều chi từ Mệnh: Phụ Mẫu là chi trước Mệnh */
+ /* Cung đi thuận chiều chi từ Mệnh */
  var danCan0=[2,4,6,8,0][yearCan%5];
  var palaces=PALACES.map(function(name,i){
-  var chi=((menh-i)%12+12)%12;
+  var chi=(menh+i)%12;
   var list=(stars[chi]||[]).map(function(st){return{name:st.name,kind:st.kind,
    bright:BRIGHT[st.name]?BRIGHT[st.name][chi]:"",
    plain:STAR_PLAIN[st.name]||AUX_PLAIN[st.name]||"",hoa:hoa[st.name]||null}});
@@ -566,7 +566,7 @@ window.chartTopic=function(id){
  out.innerHTML="<p>"+(pack()?tpl("greetShort","Chào con thân mến, "):"Chào con thân mến, ")+esc(chartReading(ds,q))+"</p>"+extra+
   "<p class=\"note\">"+tpl("topicNote","Bạn đọc lời gợi ý từ lá số của mình để cân nhắc thôi nhé. Mình không nói chắc điều gì đâu. Bạn muốn hỏi tiếp điều gì không?")+"</p>"};
 window.DHTL_BASE={compute:compute,loadDataset:loadDataset,loadProfile:loadProfile,
- contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,chartReading:chartReading,chartGridHTML:chartGridHTML,shortAnalysis:shortAnalysis,chartUnlocked:chartUnlocked,coupleReading:coupleReading,morningChartLine:morningChartLine,palaceOf:palaceOf,topicOf:topicOf,MAIN_STARS:MAIN_STARS,
+ contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,chartReading:chartReading,chartGridHTML:chartGridHTML,shortAnalysis:shortAnalysis,chartUnlocked:chartUnlocked,coupleReading:coupleReading,morningChartLine:morningChartLine,palaceOf:palaceOf,topicOf:topicOf,MAIN_STARS:MAIN_STARS,STAR_PLAIN:STAR_PLAIN,AUX_PLAIN:AUX_PLAIN,CAN:CAN,CHI:CHI,CHI_EL:CHI_EL,napAmName:napAmName,CUC_NAME:CUC_NAME,CHU_MENH:CHU_MENH,CHU_THAN:CHU_THAN,
  _test:{napAmEl:napAmEl,relation:relation}};
 if(document.readyState==="loading")
  document.addEventListener("DOMContentLoaded",function(){render();
