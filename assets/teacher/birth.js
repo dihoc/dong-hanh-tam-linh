@@ -1,0 +1,157 @@
+"use strict";
+/* Nền tảng của con — lấy ngày giờ sinh từng bước, thiếu giờ giữ ứng viên, không bịa. */
+(function(){
+const API="https://api.lll.vn";
+const $=id=>document.getElementById(id);
+const BUOI=[["Sáng sớm, trời vừa sáng",["Dần","Mão","Thìn"]],["Buổi sáng",["Thìn","Tỵ"]],
+ ["Buổi trưa",["Ngọ","Mùi"]],["Buổi chiều",["Thân","Dậu"]],["Buổi tối",["Tuất","Hợi"]],
+ ["Đêm khuya",["Tý","Sửu"]]];
+const MOC=[["Gà gáy, trời còn tối",["Dần"]],["Rõ mặt người, chợ sớm",["Mão"]],
+ ["Bản tin sáng, người đi làm",["Thìn"]],["Tan chợ, nắng đã cao",["Tỵ"]],
+ ["Gần bữa cơm trưa",["Ngọ"]],["Xế chiều, nắng dịu",["Thân"]],
+ ["Gần bữa cơm tối",["Dậu","Tuất"]],["Khuya, nhà đã yên",["Hợi","Tý"]],
+ ["Con không nhớ gì cả",[]]];
+let birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){}
+let draft={},step=1;
+
+const dlg=document.createElement("dialog");dlg.id="birthDlg";
+dlg.innerHTML=`<h2>Nền tảng của con</h2>
+<p class="privacy">Ngày giờ sinh là nền để thầy xem cả đời và từng giai đoạn của con.
+Con cho thầy từng ý một, thiếu ý nào thầy hỏi ý đó, thầy không đoán.</p>
+<div id="birthStep"></div><div id="birthMsg" style="color:#f0b49a;min-height:22px;margin-top:8px"></div>
+<div class="row"><button id="birthBack" type="button">Quay lại</button>
+<button class="primary" id="birthNext" type="button">Tiếp tục</button></div>
+<div class="row"><button id="birthClose" type="button">Đóng</button></div>`;
+document.body.appendChild(dlg);
+const box=dlg.querySelector("#birthStep"),msg=dlg.querySelector("#birthMsg");
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function choices(list,name){
+  return list.map((c,i)=>`<label style="display:block;background:#14100c;border:1px solid #4a3a28;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:17px;cursor:pointer">
+  <input type="radio" name="${name}" value="${i}" style="width:auto;margin-right:10px">${esc(c[0])}</label>`).join("");
+}
+function render(){
+  msg.textContent="";dlg.querySelector("#birthBack").style.visibility=step===1?"hidden":"visible";
+  dlg.querySelector("#birthNext").textContent=step===3?"Lưu nền tảng của con":"Tiếp tục";
+  if(step===1){
+    box.innerHTML=`<label>Ngày sinh của con</label>
+    <div style="display:flex;gap:8px"><input id="bDay" type="number" inputmode="numeric" placeholder="Ngày" min="1" max="31" value="${draft.day||""}">
+    <input id="bMonth" type="number" inputmode="numeric" placeholder="Tháng" min="1" max="12" value="${draft.month||""}">
+    <input id="bYear" type="number" inputmode="numeric" placeholder="Năm" min="1900" max="2100" value="${draft.year||""}"></div>
+    <label>Ngày trên là lịch nào?</label>${choices([["Dương lịch, như trên giấy tờ"],["Âm lịch"]],"bCal")}
+    <label>Con là</label>${choices([["Nam"],["Nữ"]],"bGender")}`;
+    const cal=box.querySelectorAll('[name=bCal]'),gen=box.querySelectorAll('[name=bGender]');
+    cal[draft.calendar==="lunar"?1:0].checked=true;
+    if(draft.gender)gen[draft.gender==="nu"?1:0].checked=true;
+  }else if(step===2){
+    box.innerHTML=`<label>Con sinh vào lúc nào?</label>
+    ${choices([["Con biết giờ sinh"],["Con chỉ nhớ buổi"],["Con không nhớ giờ"]],"bConf")}
+    <div id="bHourBox"></div>`;
+    const conf=box.querySelectorAll('[name=bConf]');
+    conf[draft.hour_confidence==="buoi"?1:draft.hour_confidence==="khong_nho"?2:0].checked=true;
+    const show=()=>{
+      const v=[...conf].findIndex(c=>c.checked),hb=$("bHourBox");
+      if(v===0)hb.innerHTML=`<label>Giờ sinh (0–23 giờ) và phút</label>
+        <div style="display:flex;gap:8px"><input id="bHour" type="number" inputmode="numeric" placeholder="Giờ" min="0" max="23" value="${draft.hour??""}">
+        <input id="bMinute" type="number" inputmode="numeric" placeholder="Phút" min="0" max="59" value="${draft.minute??0}"></div>
+        <p class="privacy">Giấy chứng sinh thường có ghi giờ. Sinh từ 23 giờ, ngày âm tính sang hôm sau.</p>`;
+      else if(v===1)hb.innerHTML=`<label>Con sinh vào buổi nào?</label>${choices(BUOI,"bBuoi")}`;
+      else hb.innerHTML=`<p class="privacy">Không sao. Con hỏi người có mặt lúc con sinh, hoặc nhớ lại mốc này:</p>
+        <label>Lúc con sinh, nhà mình đang thế nào?</label>${choices(MOC,"bMoc")}`;
+    };
+    conf.forEach(c=>c.onchange=show);show();
+  }else{
+    box.innerHTML=`<label>Nơi con sinh (tỉnh, thành hoặc nước)</label>
+    <input id="bPlace" type="text" placeholder="Ví dụ: Hà Nội" value="${esc(draft.birthplace)}">
+    <p class="privacy">Sinh ở nước ngoài, con ghi rõ nơi sinh để thầy đổi giờ cho đúng.</p>
+    <label>Hai, ba sự kiện lớn trong đời con, kèm năm (nếu con nhớ)</label>
+    <input id="bEvents" type="text" placeholder="Ví dụ: cưới năm 2015, đổi việc năm 2020" value="${esc(draft.events)}">
+    <p class="privacy">Sự kiện lớn giúp thầy đối chiếu khi giờ sinh chưa rõ. Chưa nhớ thì để trống cũng được.</p>
+    <div id="bSummary"></div>`;
+    preview();
+  }
+}
+async function preview(){
+  try{
+    const r=await fetch(API+"/agent/birth/compute",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(draft)});
+    const d=await r.json();if(!d.ok)return;
+    const s=d.summary;
+    $("bSummary").innerHTML=`<p class="privacy" style="font-size:16px;color:#f5efe4">
+      Nền tảng của con: âm lịch ${s.lunar.day}/${s.lunar.month}/${s.lunar.year}${s.lunar.leap?" nhuận":""},
+      năm ${esc(s.canchiYear)}${s.canh?", canh "+esc(s.canh):""}. ${esc(s.confidenceText)}.${s.note?" "+esc(s.note):""}</p>`;
+  }catch(e){}
+}
+function collect(){
+  if(step===1){
+    draft.day=Number($("bDay").value);draft.month=Number($("bMonth").value);draft.year=Number($("bYear").value);
+    if(!(draft.day>=1&&draft.day<=31&&draft.month>=1&&draft.month<=12&&draft.year>=1900&&draft.year<=2100)){
+      msg.textContent="Con cho thầy đủ ngày, tháng, năm sinh nhé.";return false;}
+    draft.calendar=box.querySelectorAll('[name=bCal]')[1].checked?"lunar":"solar";
+    const g=[...box.querySelectorAll('[name=bGender]')].findIndex(c=>c.checked);
+    if(g<0){msg.textContent="Con cho thầy biết con là nam hay nữ nhé.";return false;}
+    draft.gender=g===1?"nu":"nam";
+  }else if(step===2){
+    const v=[...box.querySelectorAll('[name=bConf]')].findIndex(c=>c.checked);
+    if(v===0){
+      draft.hour_confidence="exact";draft.hour=Number($("bHour").value);draft.minute=Number($("bMinute").value||0);
+      if(!(draft.hour>=0&&draft.hour<=23&&draft.minute>=0&&draft.minute<=59)){
+        msg.textContent="Giờ sinh từ 0 đến 23, con kiểm lại giúp thầy nhé.";return false;}
+      draft.candidates=[];
+    }else{
+      const list=v===1?BUOI:MOC,name=v===1?"bBuoi":"bMoc";
+      const i=[...box.querySelectorAll(`[name=${name}]`)].findIndex(c=>c.checked);
+      if(i<0){msg.textContent="Con chọn một ý gần nhất, hoặc ý con không nhớ nhé.";return false;}
+      draft.hour_confidence=v===1?"buoi":"khong_nho";draft.hour=null;draft.minute=null;
+      draft.candidates=list[i][1];
+    }
+  }else{
+    draft.birthplace=$("bPlace").value.trim();draft.events=$("bEvents").value.trim();
+  }
+  return true;
+}
+async function save(){
+  birth={...draft};
+  try{localStorage.setItem("dhtl_birth",JSON.stringify(birth));}catch(e){}
+  const token=localStorage.getItem("dhtl_token")||"";
+  let summary=null;
+  try{
+    const r=await fetch(API+(token?"/agent/birth":"/agent/birth/compute"),{method:"POST",
+      headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
+      body:JSON.stringify(birth)});
+    const d=await r.json();if(d.ok)summary=d.summary;
+  }catch(e){}
+  dlg.close();updateBtn();
+  const log=$("log"),d=document.createElement("div");d.className="msg teacher";
+  const base=summary?`Thầy đã giữ nền tảng của con: âm lịch ${summary.lunar.day}/${summary.lunar.month}/${summary.lunar.year}, năm ${summary.canchiYear}${summary.canh?", canh "+summary.canh:""}. ${summary.confidenceText}.`:"Thầy đã giữ nền tảng của con.";
+  d.innerHTML="";
+  d.appendChild(document.createTextNode(base+" Từ nay thầy xem giai đoạn đời con dựa trên nền này, không hỏi lại nữa. "));
+  const a=document.createElement("a");a.textContent="Xem lá số đầy đủ";
+  a.style.cssText="color:#f3d98b;font-weight:700";
+  const q=new URLSearchParams({ngay:birth.day,thang:birth.month,nam:birth.year,
+    gio:birth.hour??"",phut:birth.minute??"",gioitinh:birth.gender,lich:birth.calendar});
+  a.href="tu-vi-online.html?"+q.toString();d.appendChild(a);
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
+}
+dlg.querySelector("#birthNext").onclick=()=>{if(!collect())return;if(step<3){step++;render();}else save();};
+dlg.querySelector("#birthBack").onclick=()=>{if(step>1){step--;render();}};
+dlg.querySelector("#birthClose").onclick=()=>dlg.close();
+function openBirth(){draft=birth?{...birth}:{};step=1;render();dlg.showModal();}
+const btn=document.createElement("button");btn.type="button";btn.id="birthBtn";
+function updateBtn(){btn.textContent=birth?"Nền tảng của con ✓":"Nền tảng của con";}
+updateBtn();btn.onclick=openBirth;
+const header=document.querySelector("header");if(header)header.appendChild(btn);
+const chips=$("chips");
+if(chips){const c=document.createElement("button");c.type="button";
+  c.textContent="Thầy xem năm tới cho con";
+  c.onclick=()=>{if(!birth){openBirth();return;}
+    const input=$("input");input.value="Thầy xem năm tới cho con dựa trên nền tảng của con";
+    $("form").requestSubmit();};
+  chips.appendChild(c);}
+/* Đã đăng nhập: lấy hồ sơ từ máy chủ nếu máy này chưa có */
+(async()=>{const token=localStorage.getItem("dhtl_token")||"";if(!token||birth)return;
+  try{const r=await fetch(API+"/agent/birth",{headers:{Authorization:"Bearer "+token}});
+    const d=await r.json();
+    if(d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();}
+  }catch(e){}})();
+window.DHTL_BIRTH={get:()=>birth,open:openBirth};
+})();

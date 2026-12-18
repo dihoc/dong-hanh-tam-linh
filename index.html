@@ -232,7 +232,7 @@ async function ask(text,isRetry){
     const headers={"Content-Type":"application/json"};
     if(token)headers.Authorization="Bearer "+token;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
-      body:JSON.stringify({history:history.slice(-20)})});
+      body:JSON.stringify({history:history.slice(-20),birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
     clearTimeout(timer);
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.ok&&d.text)reply=d.text;
@@ -336,6 +336,7 @@ async function loadHistory(justLoggedIn){
   addMsg("model","Chào con thân mến. Bạn hãy kể ra những điều trong lòng, thầy đang lắng nghe đây.");
 })();
 </script>
+<script src="assets/teacher/birth.js"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var hadController=!!navigator.serviceWorker.controller;var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||!hadController)return;reloaded=true;try{if(sessionStorage.getItem('dhtl_sw_reloaded'))return;sessionStorage.setItem('dhtl_sw_reloaded','1');}catch(e){}location.reload();});}</script>
 </body>
 </html>
