@@ -24,13 +24,13 @@ var NAP_AM_EL=["Kim","Hoả","Mộc","Thổ","Kim","Hoả","Thuỷ","Thổ","Kim
 var CUC_BY_EL={"Thuỷ":2,"Mộc":3,"Kim":4,"Thổ":5,"Hoả":6};
 var EL_TRAIT={
 "Mộc":"thích lớn lên và mở đường mới, hợp học điều mới, làm việc có ích lâu dài",
-"Hoả":"ấm và sáng, làm người khác vui theo, hợp việc cần bạn có mặt và nói cho nhiều người nghe",
+"Hoả":"ấm và sáng, làm người khác vui theo, hợp việc cần con có mặt và nói cho nhiều người nghe",
 "Thổ":"bền và chắc, đáng tin, hợp gây dựng từ đầu, giữ lời và chăm sóc người thân",
 "Kim":"rõ ràng và quyết đoán, hợp việc cần nề nếp và làm cho tốt",
 "Thuỷ":"mềm và sâu, dễ đổi theo hoàn cảnh, hợp lắng nghe và tìm hiểu kỹ"};
 var EL_SUPPORT={
-"Mộc":"nghỉ ngơi đủ, gần cây xanh, và có người đỡ bạn nhẹ nhàng",
-"Hoả":"một thói quen nhỏ mỗi ngày và những người cùng ý với bạn",
+"Mộc":"nghỉ ngơi đủ, gần cây xanh, và có người đỡ con nhẹ nhàng",
+"Hoả":"một thói quen nhỏ mỗi ngày và những người cùng ý với con",
 "Thổ":"ánh sáng, vận động đều đặn và những niềm vui nhỏ",
 "Kim":"chỗ dựa chắc chắn, giấy tờ rõ ràng và người đáng tin",
 "Thuỷ":"lịch rõ ràng, nề nếp vừa đủ và sự gọn gàng"};
@@ -53,14 +53,14 @@ function pillarName(p){return p?CAN[p.can]+" "+CHI[p.chi]:null}
 function sexagenaryIndex(p){for(var i=0;i<60;i++)if(i%10===p.can&&i%12===p.chi)return i;return 0}
 function napAmEl(p){return NAP_AM_EL[Math.floor(sexagenaryIndex(p)/2)]}
 function relation(el,me){
- if(el===me)return{key:"same",text:"hợp với bạn, bạn cứ giữ việc đang làm"};
- if(SINH[el]===me)return{key:"support",text:"đỡ bạn, bạn nhờ người giúp cũng tốt"};
- if(SINH[me]===el)return{key:"output",text:"bạn cho đi nhiều và hay nghĩ ra điều mới, nhớ giữ sức cho mình nhé"};
- if(KHAC[me]===el)return{key:"control",text:"bạn tự quyết được, cứ làm từng bước rõ ràng"};
- return{key:"pressure",text:"có chút áp lực, bạn đi chậm thôi, giấy tờ làm cho rõ, đừng cãi nhau với ai"}};
+ if(el===me)return{key:"same",text:"hợp với con, con cứ giữ việc đang làm"};
+ if(SINH[el]===me)return{key:"support",text:"đỡ con, con nhờ người giúp cũng tốt"};
+ if(SINH[me]===el)return{key:"output",text:"con cho đi nhiều và hay nghĩ ra điều mới, nhớ giữ sức cho con nhé"};
+ if(KHAC[me]===el)return{key:"control",text:"con tự quyết được, cứ làm từng bước rõ ràng"};
+ return{key:"pressure",text:"có chút áp lực, con đi chậm thôi, giấy tờ làm cho rõ, đừng cãi nhau với ai"}};
 function lifeStage(age){
  if(age<13)return"lúc gieo hạt: học, gia đình và thói quen tốt là quý nhất";
- if(age<23)return"lúc mở đường: học nghề, thử sức và chọn người đi cùng bạn";
+ if(age<23)return"lúc mở đường: học nghề, thử sức và chọn người đi cùng con";
  if(age<33)return"lúc gây dựng công việc và tổ ấm: chắc chắn quan trọng hơn nhanh";
  if(age<43)return"lúc gánh nhiều việc: giữ sức cho mình, chọn việc đáng làm thôi";
  if(age<53)return"lúc đã vững: đem điều mình đã học được giúp người khác";
@@ -157,7 +157,7 @@ function buildTree(ds,when){
     "khoảng tuổi "+Math.floor(c.age/10)*10+"–"+(Math.floor(c.age/10)*10+9),null,me,
     {note:c.lifeStage});
  var tree={
-  life:node("life","life","cả đời bạn",me,me,
+  life:node("life","life","cả đời con",me,me,
    {trait:ds.dayMaster.trait,support:ds.dayMaster.support}),
   decade:decade,
   year:node("year","lunar:"+lun.year,"năm nay",c.yearElement,me,{lunarYear:lun.year}),
@@ -182,7 +182,7 @@ function routeLevels(scopeKey){
    phụ tinh cơ bản, tứ hoá theo can năm, đại vận, lưu niên/tiểu vận. */
 var PALACES=["Mệnh","Phụ Mẫu","Phúc Đức","Điền Trạch","Quan Lộc","Nô Bộc",
  "Thiên Di","Tật Ách","Tài Bạch","Tử Tức","Phu Thê","Huynh Đệ"];
-var PALACE_PLAIN=["con người của bạn","cha mẹ và người nâng đỡ","điều may mắn và lòng bạn",
+var PALACE_PLAIN=["con người của con","cha mẹ và người nâng đỡ","điều may mắn và lòng con",
  "nhà cửa và chỗ ở","công việc và sự nghiệp","bạn bè và người đồng hành",
  "đi xa và môi trường bên ngoài","sức khoẻ và điều cần chăm sóc","tiền bạc và cách giữ của",
  "con cái và sáng tạo","hôn nhân và đối tác","anh chị em và người ngang hàng"];
@@ -402,14 +402,14 @@ function saveDataset(ds){
 function scopeOf(text){
  var t=String(text||"").toLowerCase();
  if(/cả đời|trọn đời|số mệnh|vận mệnh|cuộc đời|tương lai xa|10 năm|mười năm|giai đoạn/.test(t))
-  return{key:"life",label:"cả đời bạn và lúc này trong đời bạn",tool:"điều mình đã biết về bạn"};
+  return{key:"life",label:"cả đời con và lúc này trong đời con",tool:"điều thầy đã biết về con"};
  if(/năm nay|năm tới|sang năm|năm sau|cả năm/.test(t))
-  return{key:"year",label:"năm nay của bạn",tool:"mình nhớ điều bạn đã kể, xem năm nay, rồi xem việc bạn hỏi"};
+  return{key:"year",label:"năm nay của con",tool:"thầy nhớ điều con đã kể, xem năm nay, rồi xem việc con hỏi"};
  if(/tháng này|tháng tới|tháng sau|trong tháng|tuần này|tuần tới|tuần sau/.test(t))
-  return{key:"month",label:"việc trong tháng/tuần tới",tool:"mình nhớ điều bạn đã kể, xem tháng này, rồi xem việc bạn hỏi"};
+  return{key:"month",label:"việc trong tháng/tuần tới",tool:"thầy nhớ điều con đã kể, xem tháng này, rồi xem việc con hỏi"};
  if(/hôm nay|chiều nay|sáng mai|ngày mai|mấy giờ|giờ nào|khi nào|bao giờ/.test(t))
-  return{key:"day",label:"thời điểm gần",tool:"mình nhớ điều bạn đã kể, xem tháng này, rồi xem lúc bạn hỏi"};
- return{key:"specific",label:"việc cụ thể trước mắt",tool:"mình nhớ điều bạn đã kể và lúc này của bạn, rồi xem việc bạn hỏi"}}
+  return{key:"day",label:"thời điểm gần",tool:"thầy nhớ điều con đã kể, xem tháng này, rồi xem lúc con hỏi"};
+ return{key:"specific",label:"việc cụ thể trước mắt",tool:"thầy nhớ điều con đã kể và lúc này của con, rồi xem việc con hỏi"}}
 function contextText(text){
  var ds=loadDataset();if(!ds)return "";
  var sc=scopeOf(text),c=ds.current,dm=ds.dayMaster;
