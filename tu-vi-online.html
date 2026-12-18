@@ -56,9 +56,9 @@ details{margin:16px 0}summary{font-weight:800;color:#101a3a;cursor:pointer;min-h
 <section class="card" id="laSoBox">
 <form id="lsForm">
 <div class="dmy">
-<label>Ngày<input name="day" autocomplete="bday-day" type="number" inputmode="numeric" min="1" max="31" required placeholder="26"></label>
-<label>Tháng<input name="month" autocomplete="bday-month" type="number" inputmode="numeric" min="1" max="12" required placeholder="02"></label>
-<label>Năm<input name="year" autocomplete="bday-year" type="number" inputmode="numeric" min="1900" max="2100" required placeholder="1987"></label>
+<label>Ngày<input name="day" autocomplete="bday-day" enterkeyhint="next" type="number" inputmode="numeric" min="1" max="31" required placeholder="26"></label>
+<label>Tháng<input name="month" autocomplete="bday-month" enterkeyhint="next" type="number" inputmode="numeric" min="1" max="12" required placeholder="02"></label>
+<label>Năm<input name="year" autocomplete="bday-year" enterkeyhint="done" type="number" inputmode="numeric" min="1900" max="2100" required placeholder="1987"></label>
 </div>
 <div class="segRow">
 <div class="seg" role="radiogroup" aria-label="Loại lịch">
@@ -66,7 +66,7 @@ details{margin:16px 0}summary{font-weight:800;color:#101a3a;cursor:pointer;min-h
 <label><input type="radio" name="calendar" value="lunar"><span>Âm lịch</span></label>
 </div>
 <div class="seg" role="radiogroup" aria-label="Giới tính">
-<label><input type="radio" name="gender" value="nam" checked><span>Nam</span></label>
+<label><input type="radio" name="gender" value="nam" required><span>Nam</span></label>
 <label><input type="radio" name="gender" value="nu"><span>Nữ</span></label>
 </div>
 </div>
@@ -79,5 +79,5 @@ details{margin:16px 0}summary{font-weight:800;color:#101a3a;cursor:pointer;min-h
 </section>
 </main>
 <footer>Lời luận do nhân vật đồng hành AI soạn, con đọc để tham khảo và tự cân nhắc.</footer>
-<script src="assets/teacher/lunar.js?v=20261218a"></script><script src="base.js?v=20261218a"></script><script src="tuvi-page.js?v=20261218a"></script>
+<script src="assets/teacher/lunar.js?v=20261218a"></script><script src="base.js?v=20261218a"></script><script src="tuvi-page.js?v=20261218b"></script>
 </body></html>

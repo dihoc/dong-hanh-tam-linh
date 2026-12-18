@@ -152,8 +152,12 @@ function computeFrom(b){
   var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"chưa rõ buổi";
   out.innerHTML="<p>Con sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh thầy đang cân nhắc giữa: <b>"+esc(cand)+
    "</b>. Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc con sinh giúp thầy. Hoặc con quay lại trò chuyện, kể thầy nghe lúc con sinh trời sáng hay tối, gần bữa cơm nào, để thầy tìm giờ gần đúng nhất cho con.</p>";return}
+ if(!Number.isInteger(b.day)||!Number.isInteger(b.month)||!Number.isInteger(b.year)||b.day<1||b.day>31||b.month<1||b.month>12||b.year<1900||b.year>new Date().getFullYear()){out.innerHTML="<p>Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.</p>";return}
+ if(b.gender!=="nam"&&b.gender!=="nu"){out.innerHTML="<p>Con chọn giúp thầy Nam hay Nữ ở trên nhé, vì lá số nam và nữ đi khác nhau. Thầy chưa lập lá số khi chưa rõ điều này.</p>";return}
  var sol=b.calendar==="lunar"?lunarToSolar(b.day,b.month,b.year):{d:b.day,mo:b.month,y:b.year};
  if(!sol){out.innerHTML="<p>Ngày âm con cho thầy chưa khớp lịch, con kiểm lại giúp thầy nhé.</p>";return}
+ var chk=new Date(sol.y,sol.mo-1,sol.d);
+ if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date()){out.innerHTML="<p>Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.</p>";return}
  var eff=new Date(sol.y,sol.mo-1,sol.d);
  if(b.hourChi===1&&b.hour!=null&&b.hour>=23)eff=new Date(eff.getTime()+864e5);
  var dob=("0"+eff.getDate()).slice(-2)+"/"+("0"+(eff.getMonth()+1)).slice(-2)+"/"+eff.getFullYear();
@@ -165,7 +169,7 @@ var form=document.getElementById("lsForm");
 function fillForm(b){
  if(!b||!form)return;
  form.day.value=b.day||"";form.month.value=b.month||"";form.year.value=b.year||"";
- form.calendar.value=b.calendar||"solar";form.gender.value=b.gender||"nam";
+ form.calendar.value=b.calendar||"solar";form.gender.value=b.gender||"";
  form.hourChi.value=b.hourChi==null?"":String(b.hourChi);}
 function fromBirth(b){if(!b||!b.day)return null;
  return{day:+b.day,month:+b.month,year:+b.year,
