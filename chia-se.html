@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://lll.vn/chia-se.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
 <meta property="og:title" content="Chia sẻ cùng bạn bè — Đồng Hành Tâm Linh">
-<meta property="og:description" content="Thẻ không ghi tên bạn, ngày sinh hay số điện thoại. Chia sẻ Facebook nhận 10 điểm, đăng video nhận 30 điểm.">
+<meta property="og:description" content="Thẻ không ghi tên con, ngày sinh hay số điện thoại. Chia sẻ Facebook nhận 10 điểm, đăng video nhận 30 điểm.">
 <meta property="og:url" content="https://lll.vn/chia-se.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://lll.vn/logo.svg">
@@ -52,7 +52,7 @@ footer.site a{color:#3d4a43}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261218l"></head><body>
-<a class="skip" href="#noi-dung">Mời bạn tới nội dung chính</a>
+<a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <header class="site"><div class="bar">
 <a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="38" height="38">Đồng Hành Tâm Linh</a>
 <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button></div>
@@ -65,22 +65,22 @@ footer.site a{color:#3d4a43}
 </nav></header>
 <main id="noi-dung" tabindex="-1">
 <h1>Chia sẻ cùng bạn bè</h1>
-<p class="sub">Thẻ không ghi tên bạn, ngày sinh hay số điện thoại.</p>
+<p class="sub">Thẻ không ghi tên con, ngày sinh hay số điện thoại.</p>
 
-<section class="card" aria-label="Thẻ chia sẻ của bạn">
+<section class="card" aria-label="Thẻ chia sẻ của con">
 <div class="preview" aria-label="Xem trước thẻ chia sẻ">
 <b id="previewTitle">Cứ thong thả nhé</b>
 <span id="previewLine">Việc khó thường rõ dần khi mình không vội.</span>
 </div>
 
 <label for="shareText">Đổi chữ trên thẻ (không bắt buộc)</label>
-<input id="shareText" type="text" maxlength="90" placeholder="Câu bạn muốn gửi bạn bè" autocomplete="off" enterkeyhint="done">
+<input id="shareText" type="text" maxlength="90" placeholder="Câu con muốn gửi bạn bè" autocomplete="off" enterkeyhint="done">
 
 <div class="two">
 <button class="btn" id="cardBtn" type="button">Tải thẻ ảnh</button>
 <button class="btn" id="videoBtn" type="button">Tạo video dọc</button>
 </div>
-<p class="note">Đăng thẻ lên Facebook công khai, bạn nhận <span class="reward">+10 điểm</span>. Đăng video dọc lên TikTok hoặc YouTube công khai, bạn nhận <span class="reward">+30 điểm</span>. Bạn nhớ kèm link mời riêng của bạn trong bài đăng nhé.</p>
+<p class="note">Đăng thẻ lên Facebook công khai, con nhận <span class="reward">+10 điểm</span>. Đăng video dọc lên TikTok hoặc YouTube công khai, con nhận <span class="reward">+30 điểm</span>. Con nhớ kèm link mời riêng của con trong bài đăng nhé.</p>
 <p class="note" id="makeNote" aria-live="polite"></p>
 </section>
 
@@ -90,11 +90,11 @@ footer.site a{color:#3d4a43}
 <input id="shareLink" type="url" inputmode="url" placeholder="https://" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false">
 <button class="btn main" id="sendLinkBtn" type="button">Gửi</button>
 </div>
-<p class="note">Điểm được cộng sau khi mình xem link, thường trong 24 giờ. Mỗi bài đăng chỉ tính một lần. Mỗi tháng bạn nhận tối đa 90 điểm từ chia sẻ và mời bạn bè.</p>
+<p class="note">Điểm được cộng sau khi thầy xem link, thường trong 24 giờ. Mỗi bài đăng chỉ tính một lần. Mỗi tháng con nhận tối đa 90 điểm từ chia sẻ và mời bạn bè.</p>
 <p class="note" id="shareCredit" aria-live="polite"></p>
 <p class="note" id="shareStats" aria-live="polite"></p>
 <div class="invite">
-<span>Mã mời của bạn:</span><b id="shareCode">…</b>
+<span>Mã mời của con:</span><b id="shareCode">…</b>
 <button id="copyInviteBtn" type="button">Sao chép link mời</button>
 <span id="copyThanks" aria-live="polite"></span>
 </div>
@@ -102,7 +102,7 @@ footer.site a{color:#3d4a43}
 </main>
 <footer class="site"><div>
 <p><a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p>
-<p>AI viết nội dung này. Bạn chỉ nên tham khảo.</p>
+<p>Lời gợi ý ở đây do AI soạn. Con đọc để tham khảo.</p>
 </div></footer>
 <script>
 (function(){
@@ -122,10 +122,10 @@ function apiCall(path,body){var tok=sessionTok();
 function render(){
  $('shareCode').textContent=server?server.code:shareCode();
  var a=accountInfo(),ab=$('authBtn');
- if(sessionTok()&&a&&a.email)ab.textContent='Tài khoản của bạn · '+a.email+(typeof a.points==='number'?' · '+a.points+' điểm':'');
- else if(sessionTok())ab.textContent='Tài khoản của bạn';
- if(server)$('shareStats').textContent='Tháng này bạn đã nhận '+server.monthEarned+'/'+server.monthCap+' điểm từ chia sẻ và mời bạn bè. Bạn đã mời '+server.invitedCredited+' người bạn mới xem xong lượt đầu.'+(server.sharesPending?' Mình đang xem '+server.sharesPending+' bài của bạn.':'');
- else if(!sessionTok())$('shareStats').textContent='Bạn đăng nhập trước khi gửi link nhé, để mình cộng điểm vào tài khoản của bạn, đổi máy cũng không mất.';
+ if(sessionTok()&&a&&a.email)ab.textContent='Tài khoản của con · '+a.email+(typeof a.points==='number'?' · '+a.points+' điểm':'');
+ else if(sessionTok())ab.textContent='Tài khoản của con';
+ if(server)$('shareStats').textContent='Tháng này con đã nhận '+server.monthEarned+'/'+server.monthCap+' điểm từ chia sẻ và mời bạn bè. Con đã mời '+server.invitedCredited+' người bạn mới xem xong lượt đầu.'+(server.sharesPending?' Thầy đang xem '+server.sharesPending+' bài của con.':'');
+ else if(!sessionTok())$('shareStats').textContent='Con đăng nhập trước khi gửi link nhé, để thầy cộng điểm vào tài khoản của con, đổi máy cũng không mất.';
 }
 function sync(){if(!sessionTok()){render();return}
  apiCall('/referral/me?legacy='+encodeURIComponent(shareCode())).then(function(d){
@@ -133,9 +133,9 @@ function sync(){if(!sessionTok()){render();return}
    var a=accountInfo()||{};a.points=d.balance;localStorage.setItem('dhtl_account',JSON.stringify(a))}catch(e){}render()}
  }).catch(function(){render()})}
 window.dhCardTxt=function(k){var L='vi';try{L=localStorage.getItem('dhtl_lang')||'vi'}catch(e){}
-var T={vi:{tag:'Kể việc của bạn, mình lắng nghe cùng bạn',invite:'Mã mời: ',
-ai:'Nhân vật đồng hành AI · bạn xem cho vui thôi nhé',
-cta:'Bạn cũng muốn nghe một lời gợi ý nhẹ nhàng? Xem thử miễn phí, không cần đăng ký nhé.',
+var T={vi:{tag:'Kể việc của con, thầy lắng nghe cùng con',invite:'Mã mời: ',
+ai:'Nhân vật đồng hành AI · con xem để tham khảo',
+cta:'Con cũng muốn nghe một lời gợi ý nhẹ nhàng? Xem thử miễn phí, không cần đăng ký nhé.',
 calm:'Cứ thong thả nhé. Việc khó thường rõ dần khi mình không vội.',
 calmTitle:'Cứ thong thả nhé',calmLine:'Việc khó thường rõ dần khi mình không vội.',
 concern:'Điều mình đang băn khoăn',
@@ -238,7 +238,7 @@ $('shareText').addEventListener('input',function(){
 $('cardBtn').onclick=function(){var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
  draw(cv.getContext('2d'),720,1280,0);
  cv.toBlob(function(b){download(b,'dong-hanh-tam-linh-the-chia-se.png');
-  $('makeNote').textContent='Thẻ của bạn xong rồi. Bạn đăng lên Facebook công khai, kèm link mời của bạn, rồi dán link bài vào ô bên dưới nhé.'},'image/png')};
+  $('makeNote').textContent='Thẻ của con xong rồi. Con đăng lên Facebook công khai, kèm link mời của con, rồi dán link bài vào ô bên dưới nhé.'},'image/png')};
 $('videoBtn').onclick=function(){var vb=this;if(vb.disabled)return;vb.disabled=true;setTimeout(function(){vb.disabled=false},8500);var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
  var ctx=cv.getContext('2d');
  if(cv.captureStream&&window.MediaRecorder){
@@ -248,15 +248,15 @@ $('videoBtn').onclick=function(){var vb=this;if(vb.disabled)return;vb.disabled=t
    rec.ondataavailable=function(e){chunks.push(e.data)};
    rec.onstop=function(){download(new Blob(chunks,{type:mime}),
      'dong-hanh-tam-linh-video.'+(mime.indexOf('mp4')>=0?'mp4':'webm'));
-    $('makeNote').textContent='Video của bạn xong rồi. Bạn đăng lên TikTok hoặc YouTube công khai, kèm link mời trong phần mô tả, rồi dán link video vào ô bên dưới nhé.'};
-   $('makeNote').textContent='Mình đang làm video cho bạn, chờ vài giây nhé…';
+    $('makeNote').textContent='Video của con xong rồi. Con đăng lên TikTok hoặc YouTube công khai, kèm link mời trong phần mô tả, rồi dán link video vào ô bên dưới nhé.'};
+   $('makeNote').textContent='Thầy đang làm video cho con, chờ vài giây nhé…';
    rec.start();var t0=performance.now();
    var frame=function(now){draw(ctx,720,1280,now-t0);
     if(now-t0<8000)requestAnimationFrame(frame);else rec.stop()};
    requestAnimationFrame(frame);return}}
  draw(ctx,720,1280,0);
  cv.toBlob(function(b){download(b,'dong-hanh-tam-linh-the-chia-se.png');
-  $('makeNote').textContent='Máy của bạn chưa ghi video được, mình làm thẻ ảnh dọc để bạn đăng thay nhé.'},'image/png')};
+  $('makeNote').textContent='Máy của con chưa ghi video được, thầy làm thẻ ảnh dọc để con đăng thay nhé.'},'image/png')};
 function platformOf(link){link=(link||'').trim();
  if(/^https?:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.watch)\//i.test(link))return'facebook';
  if(/^https?:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(link))return'tiktok';
@@ -264,21 +264,21 @@ function platformOf(link){link=(link||'').trim();
  return null}
 $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
  var link=$('shareLink').value.trim(),pl=platformOf(link),msg=$('shareCredit');
- if(!pl){msg.textContent='Đường link này mình chưa nhận ra là Facebook, TikTok hay YouTube. Bạn kiểm tra lại giúp mình nhé.';return}
- if(!sessionTok()){msg.innerHTML='Bạn hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để mình cộng điểm vào tài khoản của bạn. Đăng nhập xong bạn gửi lại link này cho mình.';return}
- sb.disabled=true;msg.textContent='Mình đang xem bài đăng của bạn, bạn chờ mình một chút nhé…';
+ if(!pl){msg.textContent='Đường link này thầy chưa nhận ra là Facebook, TikTok hay YouTube. Con kiểm tra lại giúp thầy nhé.';return}
+ if(!sessionTok()){msg.innerHTML='Con hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để thầy cộng điểm vào tài khoản của con. Đăng nhập xong con gửi lại link này cho mình.';return}
+ sb.disabled=true;msg.textContent='Thầy đang xem bài đăng của con, con chờ thầy một chút nhé…';
  apiCall('/share/claim',{url:link}).then(function(d){
-  if(d&&d.ok&&d.status==='credited')msg.textContent='Cảm ơn bạn đã chia sẻ niềm vui. Mình đã cộng '+d.points+' điểm vào tài khoản của bạn rồi nhé. Tháng này bạn đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.';
-  else if(d&&d.ok&&d.status==='pending')msg.textContent='Mình đã nhận link của bạn rồi nhé. Mình chưa xem tự động được, có thể bài chưa công khai hoặc chưa kèm link mời của bạn. Mình sẽ xem tay, thường trong 24 giờ, đạt thì mình cộng '+(pl==='facebook'?10:30)+' điểm vào tài khoản của bạn.';
-  else if(d&&d.error==='duplicate')msg.textContent='Bài này đã được gửi rồi bạn ạ, mỗi bài đăng chỉ tính một lần thôi nhé.';
-  else if(d&&d.error==='gone')msg.textContent='Mình mở link này không thấy bài đăng nữa bạn ạ. Bạn kiểm tra lại bài còn công khai không giúp mình nhé.';
-  else if(d&&d.error==='rate_limit')msg.textContent='Hôm nay bạn gửi nhiều link rồi, mình tạm dừng nhận thêm để xem cho kỹ. Mai bạn gửi tiếp giúp mình nhé.';
-  else msg.textContent='Mình chưa ghi nhận được link này bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.';
+  if(d&&d.ok&&d.status==='credited')msg.textContent='Cảm ơn con đã chia sẻ. Thầy đã cộng '+d.points+' điểm vào tài khoản của con rồi nhé. Tháng này con đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.';
+  else if(d&&d.ok&&d.status==='pending')msg.textContent='Thầy đã nhận link của con rồi. Thầy chưa xem tự động được, có thể bài chưa công khai hoặc chưa kèm link mời của con. Thầy sẽ xem tay, thường trong 24 giờ, đạt thì thầy cộng '+(pl==='facebook'?10:30)+' điểm vào tài khoản của con.';
+  else if(d&&d.error==='duplicate')msg.textContent='Bài này đã được gửi rồi con ạ, mỗi bài đăng chỉ tính một lần thôi nhé.';
+  else if(d&&d.error==='gone')msg.textContent='Thầy mở link này không thấy bài đăng nữa con ạ. Con kiểm tra lại bài còn công khai không giúp thầy nhé.';
+  else if(d&&d.error==='rate_limit')msg.textContent='Hôm nay con gửi nhiều link rồi, thầy tạm dừng nhận thêm để xem cho kỹ. Mai con gửi tiếp giúp thầy nhé.';
+  else msg.textContent='Thầy chưa ghi nhận được link này con ạ. Con thử lại sau ít phút giúp thầy nhé.';
   sb.disabled=false;sync();
- }).catch(function(){sb.disabled=false;msg.textContent='Mình chưa nối được tới máy chủ bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.'});
+ }).catch(function(){sb.disabled=false;msg.textContent='Thầy chưa nối được tới máy chủ con ạ. Con thử lại sau ít phút giúp thầy nhé.'});
 };
 $('copyInviteBtn').onclick=function(){
- var done=function(){$('copyThanks').textContent='Đã sao chép. Bạn gửi cho bạn bè nhé, bạn ấy xem thử miễn phí, không cần đăng ký.'};
+ var done=function(){$('copyThanks').textContent='Đã sao chép. Con gửi cho bạn bè nhé, bạn ấy xem thử miễn phí, không cần đăng ký.'};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inviteLink()).then(done,done);
  else{var ta=document.createElement('textarea');ta.value=inviteLink();document.body.appendChild(ta);
   ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}};
