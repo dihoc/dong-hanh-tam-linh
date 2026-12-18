@@ -99,7 +99,7 @@ function loadWallet(){var w=null;try{w=JSON.parse(localStorage.getItem('dhtl_poi
  if(!w||typeof w.balance!=='number'){w={balance:100,welcome:1,welcome100:1,ledger:[{d:new Date().toISOString(),n:100,why:'Thầy tặng con 100 điểm chào mừng'}]};saveWallet(w)}
  else if(!w.welcome100){w.welcome100=1;w.balance+=70;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:70,why:'Thầy tặng thêm 70 điểm để con đủ mở lá số trọn đời'});saveWallet(w)}
  return w}
-function saveWallet(w){try{localStorage.setItem('dhtl_points',JSON.stringify(w))}catch(e){}}
+function saveWallet(w){try{localStorage.setItem('dhtl_points',JSON.stringify(w));return true}catch(e){return false}}
 function accountInfo(){try{return JSON.parse(localStorage.getItem('dhtl_account')||'null')}catch(e){return null}}
 function checkinDays(w){var days={};(w.checkins||[]).forEach(function(d){days[d]=1});
  if(w.checkin)days[w.checkin]=1;
@@ -130,9 +130,12 @@ function render(){
 document.getElementById('checkinBtn').onclick=function(){
  var w=loadWallet(),today=localDay(),days=checkinDays(w);
  if(days[today]){render();return}
+ var truoc={balance:w.balance,checkin:w.checkin,checkins:w.checkins,ledger:w.ledger};
  w.checkin=today;w.checkins=Object.keys(days);w.checkins.push(today);
- w.balance+=10;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:10,why:'Điểm danh hằng ngày'});w.ledger=w.ledger.slice(0,100);
- saveWallet(w);render();
+ w.balance+=10;w.ledger=(w.ledger||[]).slice();w.ledger.unshift({d:new Date().toISOString(),n:10,why:'Điểm danh hằng ngày'});w.ledger=w.ledger.slice(0,100);
+ if(!saveWallet(w)){w.balance=truoc.balance;w.checkin=truoc.checkin;w.checkins=truoc.checkins;w.ledger=truoc.ledger;render();
+  document.getElementById('checkinThanks').textContent='Máy này đang chặn thầy lưu điểm danh, nên thầy chưa cộng được 10 điểm. Con mở trang bằng trình duyệt thường rồi điểm danh lại giúp thầy nhé.';return}
+ render();
  document.getElementById('checkinThanks').textContent='Thầy tặng con 10 điểm hôm nay. Bảy ngày điểm danh là đủ mở một phần đọc thêm.';
 };
 document.getElementById('menuBtn').onclick=function(){
