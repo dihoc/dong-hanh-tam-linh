@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — giấy mực cho trang bài viết (18/12/2026)
    Nạp giay.css rồi gỡ khung navy/vàng cũ của bài viết.
    Gộp vào giay.css khi tab Đồng Hành rảnh tay. */
-@import url('giay.css?v=20261218d');
+@import url('giay.css?v=20261218i');
 header.site{background:var(--giay)!important;color:var(--muc)!important;
   border-bottom:1px solid var(--ke);padding:10px 16px}
 header.site .brand{color:var(--muc)!important;font-size:19px}
