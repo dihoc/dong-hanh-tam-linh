@@ -51,24 +51,24 @@ footer.site p{max-width:860px;margin:8px auto}
 </nav></header>
 <main id="noi-dung" tabindex="-1">
 <h1>Xem quẻ Kinh Dịch</h1>
-<p>Bạn kể một việc đang băn khoăn, rồi ghi hai dãy số của riêng bạn, chẳng hạn số điện thoại hay biển số xe. Mình xem kỹ việc đó cho bạn và trả lời bằng lời thường. Bạn đọc phần đầu miễn phí.</p>
-<p>Cách này hợp khi việc của bạn có nhiều phía cần cân nhắc, như chuyện tiền bạc, nhà cửa hay một mối quan hệ.</p>
+<p>Con kể một việc đang băn khoăn, rồi ghi hai dãy số của riêng con, chẳng hạn số điện thoại hay biển số xe. Thầy xem kỹ việc đó cho con, trả lời bằng lời thường. Phần đầu con đọc miễn phí.</p>
+<p>Cách này hợp khi việc của con có nhiều phía cần cân nhắc, như chuyện tiền bạc, nhà cửa hay một mối quan hệ.</p>
 <div class="card">
 <form id="queForm">
-<label for="qText">Bạn đang băn khoăn điều gì vậy?</label>
-<textarea id="qText" required placeholder="Bạn hãy kể ngắn gọn nhé, ví dụ: Mình có nên nhận công việc mới này không?"></textarea>
-<label for="qNum1">Hai dãy số của riêng bạn là gì?</label>
+<label for="qText">Con đang băn khoăn điều gì?</label>
+<textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea>
+<label for="qNum1">Hai dãy số của riêng con là gì?</label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="qNum1" autocomplete="off" enterkeyhint="next" aria-label="Dãy số thứ nhất" placeholder="Ví dụ: 0900 000 000"><input id="qNum2" autocomplete="off" enterkeyhint="done" aria-label="Dãy số thứ hai" placeholder="Ví dụ: 51A 12345"></div>
-<p class="note">Bạn chưa nghĩ ra số cũng không sao, mình xem theo lúc này cho bạn.</p>
-<button class="btn" type="submit">Mình xem giúp bạn nhé</button>
+<p class="note">Con chỉ ghi số khi con muốn, số chỉ dùng để xem việc này. Không ghi cũng không sao, thầy xem theo lúc này cho con.</p>
+<button class="btn" type="submit">Nhờ thầy xem giúp con</button>
 </form></div>
 <script>
 document.getElementById("queForm").addEventListener("submit",function(e){
  e.preventDefault();
  var q=document.getElementById("qText").value.trim();
- var n=[document.getElementById("qNum1").value.trim(),document.getElementById("qNum2").value.trim()].filter(Boolean).join(" và ");
+ var ns=[document.getElementById("qNum1").value.trim(),document.getElementById("qNum2").value.trim()].filter(Boolean);
  if(!q)return;
- var text="Mình muốn xem quẻ Kinh Dịch: "+q+(n?". Hai số của mình là "+n:"");
+ var text="Thầy xem giúp con một việc ạ: "+q+(ns.length===2?". Hai dãy số của con là "+ns.join(" và "):ns.length===1?". Dãy số của con là "+ns[0]:"");
  location.href="./?hoi="+encodeURIComponent(text);
 });
 </script>

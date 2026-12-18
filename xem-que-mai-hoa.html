@@ -51,24 +51,24 @@ footer.site p{max-width:860px;margin:8px auto}
 </nav></header>
 <main id="noi-dung" tabindex="-1">
 <h1>Xem quẻ Mai Hoa</h1>
-<p>Bạn kể một việc đang băn khoăn, rồi nghĩ hai số bất chợt trong đầu, chẳng hạn <b>7</b> và <b>12</b>. Mình xem ngay lúc này cho bạn và trả lời bằng lời thường. Bạn đọc phần đầu miễn phí.</p>
-<p>Cách này hợp khi bạn cần quyết một việc sớm, như nhận việc mới, ký giấy tờ hay đi một chuyến đi.</p>
+<p>Con kể một việc đang băn khoăn, rồi nghĩ hai số bất chợt trong đầu, chẳng hạn <b>7</b> và <b>12</b>. Thầy xem ngay lúc này cho con, trả lời bằng lời thường. Phần đầu con đọc miễn phí.</p>
+<p>Cách này hợp khi con cần quyết một việc sớm, như nhận việc mới, ký giấy tờ hay đi một chuyến đi.</p>
 <div class="card">
 <form id="queForm">
-<label for="qText">Bạn đang băn khoăn điều gì vậy?</label>
-<textarea id="qText" required placeholder="Bạn hãy kể ngắn gọn nhé, ví dụ: Mình có nên nhận công việc mới này không?"></textarea>
-<label for="qNum1">Hai số bạn vừa nghĩ trong đầu là gì?</label>
+<label for="qText">Con đang băn khoăn điều gì?</label>
+<textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea>
+<label for="qNum1">Hai số con vừa nghĩ trong đầu là gì?</label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="qNum1" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="Số thứ nhất" placeholder="Số thứ nhất, ví dụ: 7"><input id="qNum2" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Số thứ hai" placeholder="Số thứ hai, ví dụ: 12"></div>
-<p class="note">Bạn chưa nghĩ ra số cũng không sao, mình xem theo lúc này cho bạn.</p>
-<button class="btn" type="submit">Mình xem giúp bạn nhé</button>
+<p class="note">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p>
+<button class="btn" type="submit">Nhờ thầy xem giúp con</button>
 </form></div>
 <script>
 document.getElementById("queForm").addEventListener("submit",function(e){
  e.preventDefault();
  var q=document.getElementById("qText").value.trim();
- var n=[document.getElementById("qNum1").value.trim(),document.getElementById("qNum2").value.trim()].filter(Boolean).join(" và ");
+ var ns=[document.getElementById("qNum1").value.trim(),document.getElementById("qNum2").value.trim()].filter(Boolean);
  if(!q)return;
- var text="Mình muốn xem quẻ Mai Hoa: "+q+(n?". Hai số của mình là "+n:"");
+ var text="Thầy xem giúp con một việc ạ: "+q+(ns.length===2?". Hai số con nghĩ tới là "+ns.join(" và "):ns.length===1?". Số con nghĩ tới là "+ns[0]:"");
  location.href="./?hoi="+encodeURIComponent(text);
 });
 </script>
