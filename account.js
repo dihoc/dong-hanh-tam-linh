@@ -1,8 +1,8 @@
-/* Đồng Hành Tâm Linh — tài khoản + điểm của bạn server (trang này v2).
-   Giọng bạn/mình. Không lưu mật khẩu, không lưu mã khôi phục:
+/* Đồng Hành Tâm Linh — tài khoản + điểm của con server (trang này v2).
+   Giọng con/thầy. Không lưu mật khẩu, không lưu mã khôi phục:
    mã khôi phục chỉ hiện một lần sau đăng ký/khôi phục.
    Điểm chào mừng/chia sẻ vẫn ở trên máy này; điểm đã mua khi
-   đăng nhập nằm ở ví server và đồng bộ về đây để bạn dùng chung. */
+   đăng nhập nằm ở ví server và đồng bộ về đây để con dùng chung. */
 (function () {
   'use strict';
   var API = 'https://api.lll.vn';
@@ -31,30 +31,30 @@
       Math.floor((rand == null ? Math.random() : rand) * 1e9).toString(36);
   }
   var ERRORS = {
-    email: 'Bạn hãy kiểm tra lại email giúp mình nhé, ví dụ: ban@example.com.',
-    email_taken: 'Email này đã có tài khoản rồi bạn ạ. Bạn đăng nhập giúp mình, hoặc khôi phục bằng mã khôi phục nhé.',
-    password_min_8: 'Mật khẩu cần ít nhất 8 ký tự bạn nhé.',
-    bad_credentials: 'Email hoặc mật khẩu chưa đúng bạn ạ. Bạn kiểm tra lại giúp mình nhé.',
-    bad_recovery_code: 'Mã khôi phục chưa đúng bạn ạ. Bạn kiểm tra lại giúp mình nhé.',
-    too_many_attempts: 'Bạn đã thử nhiều lần rồi. Mình tạm dừng một lúc, bạn chờ khoảng 15 phút rồi thử lại giúp mình nhé.',
-    auth: 'Phiên đăng nhập của bạn đã hết hạn. Bạn đăng nhập lại giúp mình nhé.',
-    insufficient: 'Điểm trong ví server của bạn chưa đủ cho lượt này bạn ạ.',
-    email_mismatch: 'Mã đơn này gắn với email khác với tài khoản của bạn, nên mình chưa chuyển điểm được bạn ạ.',
-    already_claimed: 'Mã đơn này đã được cộng điểm vào một tài khoản khác rồi bạn ạ.',
-    unpaid: 'Mình chưa thấy thanh toán cho mã đơn này bạn ạ. Bạn kiểm tra lại giúp mình nhé.',
-    notfound: 'Mình không tìm thấy mã đơn này bạn ạ. Bạn kiểm tra lại giúp mình nhé.',
-    points_ref: 'Mình chưa trừ điểm được lúc này bạn ạ.',
-    google_not_configured: 'Đăng nhập bằng Gmail mình đang mở bạn ạ. Bạn dùng email và mật khẩu giúp mình trước nhé.',
-    google_invalid: 'Gmail chưa xác nhận được lần đăng nhập này bạn ạ. Bạn thử lại giúp mình nhé.',
-    google_email_unverified: 'Email Gmail của bạn chưa được Google xác minh bạn ạ.',
-    birthdate: 'Ngày sinh bạn ghi chưa đúng bạn ạ. Bạn kiểm tra lại giúp mình nhé, ví dụ 26/02/1987.',
-    confirm: 'Bạn gõ chữ XOA để xác nhận xoá tài khoản giúp mình nhé.'
+    email: 'Con hãy kiểm tra lại email giúp thầy nhé, ví dụ: con@example.com.',
+    email_taken: 'Email này đã có tài khoản rồi con ạ. Con đăng nhập giúp thầy, hoặc khôi phục bằng mã khôi phục nhé.',
+    password_min_8: 'Mật khẩu cần ít nhất 8 ký tự con nhé.',
+    bad_credentials: 'Email hoặc mật khẩu chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé.',
+    bad_recovery_code: 'Mã khôi phục chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé.',
+    too_many_attempts: 'Con đã thử nhiều lần rồi. Thầy tạm dừng một lúc, con chờ khoảng 15 phút rồi thử lại giúp thầy nhé.',
+    auth: 'Phiên đăng nhập của con đã hết hạn. Con đăng nhập lại giúp thầy nhé.',
+    insufficient: 'Điểm trong tài khoản của con chưa đủ cho lượt này con ạ.',
+    email_mismatch: 'Mã đơn này gắn với email khác với tài khoản của con, nên thầy chưa chuyển điểm được con ạ.',
+    already_claimed: 'Mã đơn này đã được cộng điểm vào một tài khoản khác rồi con ạ.',
+    unpaid: 'Thầy chưa thấy thanh toán cho mã đơn này con ạ. Con kiểm tra lại giúp thầy nhé.',
+    notfound: 'Thầy không tìm thấy mã đơn này con ạ. Con kiểm tra lại giúp thầy nhé.',
+    points_ref: 'Thầy chưa trừ điểm được lúc này con ạ.',
+    google_not_configured: 'Đăng nhập bằng Gmail thầy đang mở con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.',
+    google_invalid: 'Gmail chưa xác nhận được lần đăng nhập này con ạ. Con thử lại giúp thầy nhé.',
+    google_email_unverified: 'Email Gmail của con chưa được Google xác minh con ạ.',
+    birthdate: 'Ngày sinh con ghi chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé, ví dụ 26/02/1987.',
+    confirm: 'Con gõ chữ XOA để xác nhận xoá tài khoản giúp thầy nhé.'
   };
   function errMsg(code) {
-    return ERRORS[code] || 'Mình chưa làm được việc này lúc này bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.';
+    return ERRORS[code] || 'Thầy chưa làm được việc này lúc này con ạ. Con thử lại sau ít phút giúp thầy nhé.';
   }
   function reasonLabel(reason) {
-    return { order: 'Bạn nạp điểm', spend: 'Bạn dùng điểm', admin: 'Mình điều chỉnh điểm cho bạn' }[reason] || 'Điểm thay đổi';
+    return { order: 'Con nạp điểm', spend: 'Con dùng điểm', admin: 'Thầy điều chỉnh điểm cho con' }[reason] || 'Điểm thay đổi';
   }
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -100,7 +100,7 @@
   function localWallet() {
     var w = lsGet(POINTS_KEY, null);
     if (!w || typeof w.balance !== 'number') {
-      w = { balance: 100, welcome: 1, welcome100: 1, ledger: [{ d: new Date().toISOString(), n: 100, why: 'Mình tặng bạn 100 điểm chào mừng' }] };
+      w = { balance: 100, welcome: 1, welcome100: 1, ledger: [{ d: new Date().toISOString(), n: 100, why: 'Thầy tặng con 100 điểm chào mừng' }] };
       lsSet(POINTS_KEY, w);
     }
     return w;
@@ -177,10 +177,10 @@
       .then(function (d) { setServerBalance(d.balance); return true; })
       .catch(function (err) {
         if (err && err.code === 'insufficient') {
-          /* Ví server thật sự thiếu (có thể bạn vừa dùng ở máy khác):
-             đồng bộ lại số đúng và báo bạn, không xếp hàng thử lại. */
+          /* Ví server thật sự thiếu (có thể con vừa dùng ở máy khác):
+             đồng bộ lại số đúng và báo con, không xếp hàng thử lại. */
           syncWallet();
-          say('Điểm trong ví server của bạn vừa thay đổi ở nơi khác nên lượt trừ này chưa qua được bạn ạ. Mình đã đồng bộ lại số điểm đúng cho bạn rồi nhé.');
+          say('Điểm trong tài khoản của con vừa thay đổi ở nơi khác nên lượt trừ này chưa qua được con ạ. Thầy đã đồng bộ lại số điểm đúng cho con rồi nhé.');
           return false;
         }
         /* Mất mạng: giữ ref này để gửi lại sau, server không trừ hai lần. */
@@ -222,7 +222,7 @@
       var w = localWallet();
       w.balance = Math.max(0, w.balance - points);
       w.ledger = w.ledger || [];
-      w.ledger.unshift({ d: new Date().toISOString(), n: -points, why: 'Mình đã chuyển điểm của mã đơn ' + code + ' vào tài khoản của bạn' });
+      w.ledger.unshift({ d: new Date().toISOString(), n: -points, why: 'Thầy đã chuyển điểm của mã đơn ' + code + ' vào tài khoản của con' });
       w.ledger = w.ledger.slice(0, 100);
       saveLocalWallet(w);
     }
@@ -268,7 +268,7 @@
           clearSession();
           if (typeof window.renderPoints === 'function') window.renderPoints();
           renderAccount();
-          say('Phiên đăng nhập của bạn đã hết hạn. Bạn đăng nhập lại giúp mình nhé, điểm của bạn vẫn còn nguyên.');
+          say('Phiên đăng nhập của con đã hết hạn. Con đăng nhập lại giúp thầy nhé, điểm của con vẫn còn nguyên.');
           return null;
         }
         renderAccount();
@@ -290,7 +290,7 @@
       if (win) win.location = url; else window.open(url, '_blank');
     }).catch(function () {
       if (win) win.close();
-      say('Mình chưa mở được biên nhận lúc này bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.');
+      say('Thầy chưa mở được biên nhận lúc này con ạ. Con thử lại sau ít phút giúp thầy nhé.');
     });
   }
 
@@ -306,27 +306,27 @@
   function loadHistory() {
     var box = document.getElementById('accountHistory');
     if (!box) return Promise.resolve();
-    box.innerHTML = '<p class="note">Mình đang mở lịch sử của bạn…</p>';
+    box.innerHTML = '<p class="note">Thầy đang mở lịch sử của con…</p>';
     return Promise.all([api('/wallet/history'), api('/orders/mine')]).then(function (res) {
       var hist = res[0].history || [];
       var orders = res[1].orders || [];
       setServerBalance(res[0].points);
-      var html = '<h4>Lịch sử điểm trong tài khoản của bạn</h4>';
+      var html = '<h4>Lịch sử điểm trong tài khoản của con</h4>';
       html += hist.length ? '<ul>' + hist.map(function (h) {
         return '<li>' + esc(fmtDate(h.created)) + ' — ' + esc(reasonLabel(h.reason)) +
           ' <b>' + (h.delta > 0 ? '+' : '') + esc(h.delta) + ' điểm</b>' +
           (h.ref ? ' (mã ' + esc(h.ref) + ')' : '') +
           (typeof h.balanceAfter === 'number' ? ', còn ' + esc(h.balanceAfter) + ' điểm' : '') + '</li>';
-      }).join('') + '</ul>' : '<p class="note">Điểm trong tài khoản của bạn chưa có lượt điểm nào bạn ạ.</p>';
-      html += '<h4>Đơn nạp điểm của bạn</h4>';
+      }).join('') + '</ul>' : '<p class="note">Điểm trong tài khoản của con chưa có lượt điểm nào con ạ.</p>';
+      html += '<h4>Đơn nạp điểm của con</h4>';
       html += orders.length ? '<ul>' + orders.map(function (o) {
         var paid = o.status === 'paid';
         return '<li>Mã đơn <b>' + esc(o.code) + '</b> — ' + esc(Number(o.amount).toLocaleString('vi-VN')) + 'đ, ' +
           esc(o.points) + ' điểm, ' + (paid ? 'đã thanh toán' : 'chưa thanh toán') +
           (o.paidAt ? ' (' + esc(fmtDate(o.paidAt)) + ')' : '') +
-          (paid ? ' <button type="button" class="ghost" data-receipt="' + esc(o.code) + '" style="width:auto">Mình muốn xem biên nhận</button>' : '') +
+          (paid ? ' <button type="button" class="ghost" data-receipt="' + esc(o.code) + '" style="width:auto">Con muốn xem biên nhận</button>' : '') +
           '</li>';
-      }).join('') + '</ul>' : '<p class="note">Bạn chưa có đơn nạp điểm nào gắn với tài khoản này bạn ạ.</p>';
+      }).join('') + '</ul>' : '<p class="note">Con chưa có đơn nạp điểm nào gắn với tài khoản này con ạ.</p>';
       box.innerHTML = html;
       Array.prototype.forEach.call(box.querySelectorAll('[data-receipt]'), function (b) {
         b.onclick = function () { openReceipt(b.getAttribute('data-receipt')); };
@@ -348,14 +348,14 @@
     var box = document.getElementById('recoveryOnce');
     if (!box || !code) return;
     box.hidden = false;
-    box.innerHTML = '<p><b>Mã khôi phục của bạn đây, mình chỉ hiện một lần này thôi bạn nhé:</b></p>' +
+    box.innerHTML = '<p><b>Mã khôi phục của con đây, thầy chỉ hiện một lần này thôi con nhé:</b></p>' +
       '<p class="shareCode" style="font-size:22px;font-weight:800;letter-spacing:1px;background:#101a3a;color:#f3d98b;border-radius:12px;padding:12px;text-align:center;word-break:break-all">' + esc(code) + '</p>' +
-      '<p>Bạn hãy chép mã này ra giấy hoặc lưu vào nơi an toàn giúp mình nhé. Nếu bạn quên mật khẩu, bạn cần mã này để vào lại tài khoản. Mình không lưu mã này trên máy của bạn và không hiện lại được đâu bạn ạ.</p>' +
-      '<p><button type="button" class="btn" id="recoveryCopy" style="width:auto">Mình muốn chép mã này</button> ' +
-      '<button type="button" class="ghost" id="recoveryDone" style="width:auto">Mình đã lưu mã rồi</button></p>';
+      '<p>Con hãy chép mã này ra giấy hoặc lưu vào nơi an toàn giúp thầy nhé. Nếu con quên mật khẩu, con cần mã này để vào lại tài khoản. Thầy không lưu mã này trên máy của con và không hiện lại được đâu con ạ.</p>' +
+      '<p><button type="button" class="btn" id="recoveryCopy" style="width:auto">Con muốn chép mã này</button> ' +
+      '<button type="button" class="ghost" id="recoveryDone" style="width:auto">Con đã lưu mã rồi</button></p>';
     var copy = document.getElementById('recoveryCopy');
     if (copy) copy.onclick = function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copy.textContent = 'Mình đã chép giúp bạn rồi nhé'; });
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copy.textContent = 'Thầy đã chép giúp con rồi nhé'; });
     };
     var done = document.getElementById('recoveryDone');
     if (done) done.onclick = function () { pendingRecoveryCode = null; box.hidden = true; box.innerHTML = ''; };
@@ -369,7 +369,7 @@
     renderAccount();
     return claimLocalOrders().then(syncWallet).then(function () {
       if (d.recoveryCode) showRecoveryOnce(d.recoveryCode);
-      say('Mình đã đồng bộ điểm của bạn rồi nhé. Bạn đang có ' + serverBalance() +
+      say('Thầy đã đồng bộ điểm của con rồi nhé. Con đang có ' + serverBalance() +
         ' điểm trong tài khoản và ' + localWallet().balance + ' điểm trên máy này.');
     });
   }
@@ -378,7 +378,7 @@
     var note = document.getElementById('googleNote');
     api('/auth/config', { auth: false }).then(function (cfg) {
       if (!cfg.googleEnabled || !cfg.googleClientId) {
-        if (note) note.textContent = 'Đăng nhập bằng Gmail mình đang mở bạn ạ. Bạn dùng email và mật khẩu giúp mình trước nhé.';
+        if (note) note.textContent = 'Đăng nhập bằng Gmail thầy đang mở con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.';
         return;
       }
       var start = function () {
@@ -386,7 +386,7 @@
         window.google.accounts.id.initialize({
           client_id: cfg.googleClientId,
           callback: function (resp) {
-            say('Mình đang đăng nhập bằng Gmail cho bạn…');
+            say('Thầy đang đăng nhập bằng Gmail cho con…');
             var ref = null;
             try { ref = new URLSearchParams(location.search).get('moi'); } catch (e) {}
             api('/auth/google', { method: 'POST', auth: false,
@@ -404,11 +404,11 @@
         var sc = document.createElement('script');
         sc.src = 'https://accounts.google.com/gsi/client';
         sc.async = true; sc.onload = start;
-        sc.onerror = function () { if (note) note.textContent = 'Mình chưa tải được nút Gmail bạn ạ. Bạn dùng email và mật khẩu giúp mình nhé.'; };
+        sc.onerror = function () { if (note) note.textContent = 'Thầy chưa tải được nút Gmail con ạ. Con dùng email và mật khẩu giúp thầy nhé.'; };
         document.head.appendChild(sc);
       }
     }).catch(function () {
-      if (note) note.textContent = 'Bạn dùng email và mật khẩu giúp mình nhé.';
+      if (note) note.textContent = 'Con dùng email và mật khẩu giúp thầy nhé.';
     });
   }
 
@@ -418,12 +418,12 @@
     var s = session();
     if (s && s.email) {
       var pts = serverBalance();
-      ab.textContent = 'Tài khoản của bạn · ' + s.email + (pts ? ' · ' + pts + ' điểm' : '');
-      ab.title = 'Bạn đang đăng nhập bằng ' + s.email;
-      ab.setAttribute('aria-label', 'Tài khoản của bạn, bạn đang đăng nhập bằng ' + s.email);
+      ab.textContent = 'Tài khoản của con · ' + s.email + (pts ? ' · ' + pts + ' điểm' : '');
+      ab.title = 'Con đang đăng nhập bằng ' + s.email;
+      ab.setAttribute('aria-label', 'Tài khoản của con, con đang đăng nhập bằng ' + s.email);
     } else if (s) {
-      ab.textContent = 'Tài khoản của bạn';
-      ab.title = 'Bạn đang đăng nhập';
+      ab.textContent = 'Tài khoản của con';
+      ab.title = 'Con đang đăng nhập';
     } else {
       ab.textContent = 'Đăng nhập / Đăng ký';
       ab.removeAttribute('title');
@@ -432,7 +432,7 @@
     /* Menu xổ + chân trang cũng đổi theo trạng thái đăng nhập */
     Array.prototype.forEach.call(document.querySelectorAll('a[href$="#tai-khoan"],a[href*="tai-khoan.html"]'), function (a) {
       if (a.id === 'authBtn') return;
-      a.textContent = s ? 'Tài khoản của bạn' : 'Đăng nhập / Đăng ký';
+      a.textContent = s ? 'Tài khoản của con' : 'Đăng nhập / Đăng ký';
     });
   }
   function renderAccount() {
@@ -443,23 +443,23 @@
     var s = session();
     if (!s) {
       box.innerHTML =
-        '<p>Bạn chưa đăng nhập. Bạn đọc phần đầu miễn phí, bạn không cần tài khoản đâu. ' +
-        'Bạn tạo tài khoản thì điểm đã mua nằm trong tài khoản của bạn, đổi máy bạn đăng nhập lại là dùng tiếp được nhé. ' +
-        'Điểm mình tặng chào mừng và điểm chia sẻ vẫn ở trên máy này bạn ạ.</p>' +
-        '<label for="acctEmail">Email của bạn</label>' +
-        '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: ban@example.com" style="width:100%;box-sizing:border-box">' +
-        '<label for="acctPass">Mật khẩu của bạn (ít nhất 8 ký tự)</label>' +
+        '<p>Con chưa đăng nhập. Con đọc phần đầu miễn phí, con không cần tài khoản đâu. ' +
+        'Con tạo tài khoản thì điểm đã mua nằm trong tài khoản của con, đổi máy con đăng nhập lại là dùng tiếp được nhé. ' +
+        'Điểm thầy tặng chào mừng và điểm chia sẻ vẫn ở trên máy này con ạ.</p>' +
+        '<label for="acctEmail">Email của con</label>' +
+        '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: con@example.com" style="width:100%;box-sizing:border-box">' +
+        '<label for="acctPass">Mật khẩu của con (ít nhất 8 ký tự)</label>' +
         '<input type="password" id="acctPass" autocomplete="current-password" minlength="8" style="width:100%;box-sizing:border-box">' +
-        '<p><button type="button" class="btn" id="acctLogin" style="width:auto">Mình muốn đăng nhập</button> ' +
-        '<button type="button" class="ghost" id="acctRegister" style="width:auto">Mình muốn tạo tài khoản</button></p>' +
-        '<div id="googleBox" style="margin:14px 0"><p class="note">Hoặc bạn đăng nhập nhanh bằng Gmail của mình nhé:</p><div id="googleBtn"></div><p class="note" id="googleNote"></p></div>' +
-        '<p class="note">Mình chưa gửi thư xác minh email được bạn ạ, nên bạn hãy dùng đúng email của mình và giữ kỹ mã khôi phục mình hiện sau khi tạo tài khoản nhé. Mình không lưu mật khẩu của bạn trên máy này đâu.</p>' +
-        '<details><summary>Bạn quên mật khẩu rồi à?</summary>' +
-        '<p>Bạn ghi email, mã khôi phục và mật khẩu mới giúp mình nhé. Mã khôi phục cũ sẽ hết dùng được, mình hiện mã mới cho bạn một lần.</p>' +
-        '<label for="recEmail">Email của bạn</label><input type="email" id="recEmail" autocomplete="email" style="width:100%;box-sizing:border-box">' +
-        '<label for="recCode">Mã khôi phục của bạn</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX" style="width:100%;box-sizing:border-box">' +
-        '<label for="recPass">Mật khẩu mới của bạn (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8" style="width:100%;box-sizing:border-box">' +
-        '<p><button type="button" class="btn" id="acctRecover" style="width:auto">Mình muốn khôi phục tài khoản</button></p></details>' +
+        '<p><button type="button" class="btn" id="acctLogin" style="width:auto">Con muốn đăng nhập</button> ' +
+        '<button type="button" class="ghost" id="acctRegister" style="width:auto">Con muốn tạo tài khoản</button></p>' +
+        '<div id="googleBox" style="margin:14px 0"><p class="note">Hoặc con đăng nhập nhanh bằng Gmail của con nhé:</p><div id="googleBtn"></div><p class="note" id="googleNote"></p></div>' +
+        '<p class="note">Thầy chưa gửi thư xác minh email được con ạ, nên con hãy dùng đúng email của con và giữ kỹ mã khôi phục thầy hiện sau khi tạo tài khoản nhé. Thầy không lưu mật khẩu của con trên máy này đâu.</p>' +
+        '<details><summary>Con quên mật khẩu rồi à?</summary>' +
+        '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' +
+        '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email" style="width:100%;box-sizing:border-box">' +
+        '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX" style="width:100%;box-sizing:border-box">' +
+        '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8" style="width:100%;box-sizing:border-box">' +
+        '<p><button type="button" class="btn" id="acctRecover" style="width:auto">Con muốn khôi phục tài khoản</button></p></details>' +
         '<div id="recoveryOnce" hidden></div><p class="note" id="accountMsg" aria-live="polite"></p>';
       var emailEl = document.getElementById('acctEmail');
       var passEl = document.getElementById('acctPass');
@@ -471,7 +471,7 @@
         var email = emailEl.value.trim(), pass = passEl.value;
         if (!emailOk(email)) return say(errMsg('email'));
         if (!pass || pass.length < 8) return say(errMsg('password_min_8'));
-        say('Mình đang tạo tài khoản cho bạn…');
+        say('Thầy đang tạo tài khoản cho con…');
         api('/auth/register', { method: 'POST', auth: false, body: { email: email, password: pass } })
           .then(function (d) { return afterAuth(d, 'signup'); })
           .catch(function (err) { say(errMsg(err && err.code)); });
@@ -479,8 +479,8 @@
       document.getElementById('acctLogin').onclick = function () {
         var email = emailEl.value.trim(), pass = passEl.value;
         if (!emailOk(email)) return say(errMsg('email'));
-        if (!pass) return say('Bạn ghi mật khẩu giúp mình nhé.');
-        say('Mình đang đăng nhập cho bạn…');
+        if (!pass) return say('Con ghi mật khẩu giúp thầy nhé.');
+        say('Thầy đang đăng nhập cho con…');
         api('/auth/login', { method: 'POST', auth: false, body: { email: email, password: pass } })
           .then(function (d) { return afterAuth(d, 'login'); })
           .catch(function (err) { say(errMsg(err && err.code)); });
@@ -490,9 +490,9 @@
         var code = document.getElementById('recCode').value.trim();
         var pass = document.getElementById('recPass').value;
         if (!emailOk(email)) return say(errMsg('email'));
-        if (!code) return say('Bạn ghi mã khôi phục giúp mình nhé.');
+        if (!code) return say('Con ghi mã khôi phục giúp thầy nhé.');
         if (!pass || pass.length < 8) return say(errMsg('password_min_8'));
-        say('Mình đang khôi phục tài khoản cho bạn…');
+        say('Thầy đang khôi phục tài khoản cho con…');
         api('/auth/recover', { method: 'POST', auth: false, body: { email: email, recoveryCode: code, newPassword: pass } })
           .then(function (d) { return afterAuth(d, 'login'); })
           .catch(function (err) { say(errMsg(err && err.code)); });
@@ -502,40 +502,40 @@
     }
     var w = localWallet();
     box.innerHTML =
-      '<p>Bạn đang đăng nhập bằng <b>' + esc(s.email || '') + '</b> nhé.</p>' +
-      '<p>Điểm trong tài khoản của bạn: <b>' + esc(serverBalance()) + ' điểm</b>. ' +
+      '<p>Con đang đăng nhập bằng <b>' + esc(s.email || '') + '</b> nhé.</p>' +
+      '<p>Điểm trong tài khoản của con: <b>' + esc(serverBalance()) + ' điểm</b>. ' +
       'Ví trên máy này: <b>' + esc(w.balance) + ' điểm</b> (điểm chào mừng và điểm chia sẻ). ' +
-      'Tổng bạn dùng được: <b>' + esc(serverBalance() + w.balance) + ' điểm</b>.</p>' +
-      '<p><button type="button" class="btn" id="acctSync" style="width:auto">Mình muốn đồng bộ điểm của bạn</button> ' +
-      '<button type="button" class="ghost" id="acctHistory" style="width:auto">Mình muốn xem lịch sử điểm và đơn</button> ' +
-      '<button type="button" class="ghost" id="acctLogout" style="width:auto">Mình muốn đăng xuất</button></p>' +
-      '<details><summary>Bạn có mã đơn đã trả tiền ở máy khác không?</summary>' +
-      '<p>Bạn hãy ghi mã đơn vào đây nhé, mình chuyển điểm của đơn đó vào tài khoản của bạn. Email của đơn cần trùng email tài khoản của bạn nhé.</p>' +
-      '<label for="recoverOrderCode">Mã đơn của bạn</label>' +
+      'Tổng con dùng được: <b>' + esc(serverBalance() + w.balance) + ' điểm</b>.</p>' +
+      '<p><button type="button" class="btn" id="acctSync" style="width:auto">Con muốn đồng bộ điểm của con</button> ' +
+      '<button type="button" class="ghost" id="acctHistory" style="width:auto">Con muốn xem lịch sử điểm và đơn</button> ' +
+      '<button type="button" class="ghost" id="acctLogout" style="width:auto">Con muốn đăng xuất</button></p>' +
+      '<details><summary>Con có mã đơn đã trả tiền ở máy khác không?</summary>' +
+      '<p>Con hãy ghi mã đơn vào đây nhé, thầy chuyển điểm của đơn đó vào tài khoản của con. Email của đơn cần trùng email tài khoản của con nhé.</p>' +
+      '<label for="recoverOrderCode">Mã đơn của con</label>' +
       '<input type="text" id="recoverOrderCode" autocomplete="off" placeholder="Ví dụ: DHAB12CD" style="width:100%;box-sizing:border-box">' +
-      '<p><button type="button" class="btn" id="acctRecoverOrder" style="width:auto">Mình muốn chuyển điểm của mã đơn này vào ví</button></p></details>' +
-      '<details open><summary>Hồ sơ của bạn</summary>' +
-      '<p class="note">Bạn ghi tên và ngày sinh thì mình chào bạn thân hơn và gợi ý sát hơn nhé. Ngày sinh bạn gõ liền cũng được, ví dụ 26021987.</p>' +
-      '<label for="profName">Tên của bạn</label><input type="text" id="profName" autocomplete="name" value="' + esc(profile().name || '') + '" style="width:100%;box-sizing:border-box">' +
-      '<label for="profBirth">Ngày sinh của bạn</label><input type="text" id="profBirth" inputmode="numeric" placeholder="Ví dụ: 26/02/1987" value="' + esc(profile().birthdate ? profile().birthdate.split('-').reverse().join('/') : '') + '" style="width:100%;box-sizing:border-box">' +
-      '<p><button type="button" class="btn" id="profSave" style="width:auto">Mình muốn lưu hồ sơ</button></p></details>' +
-      '<details><summary>Đổi mật khẩu của bạn</summary>' +
-      '<label for="oldPass">Mật khẩu hiện tại của bạn</label><input type="password" id="oldPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
-      '<label for="newPass">Mật khẩu mới của bạn (ít nhất 8 ký tự)</label><input type="password" id="newPass" autocomplete="new-password" minlength="8" style="width:100%;box-sizing:border-box">' +
-      '<p><button type="button" class="btn" id="acctChangePass" style="width:auto">Mình muốn đổi mật khẩu</button></p></details>' +
-      '<p><button type="button" class="ghost" id="acctLogoutAll" style="width:auto">Mình muốn đăng xuất khỏi mọi máy</button></p>' +
-      '<details><summary>Xoá tài khoản của bạn</summary>' +
-      '<p>Bạn xoá tài khoản thì điểm của bạn, lịch sử điểm và hồ sơ trên máy chủ sẽ bị xoá hẳn, không khôi phục được bạn nhé. Đơn đã thanh toán mình giữ lại để đối soát, nhưng không còn gắn với tài khoản của bạn.</p>' +
-      '<label for="delPass">Mật khẩu của bạn (tài khoản Gmail thì bạn để trống cũng được)</label><input type="password" id="delPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
-      '<label for="delConfirm">Bạn gõ chữ XOA để xác nhận nhé</label><input type="text" id="delConfirm" autocomplete="off" placeholder="XOA" style="width:100%;box-sizing:border-box">' +
-      '<p><button type="button" class="ghost" id="acctDelete" style="width:auto">Mình muốn xoá tài khoản của mình</button></p></details>' +
+      '<p><button type="button" class="btn" id="acctRecoverOrder" style="width:auto">Con muốn chuyển điểm của mã đơn này vào tài khoản của con</button></p></details>' +
+      '<details open><summary>Hồ sơ của con</summary>' +
+      '<p class="note">Con ghi tên và ngày sinh thì thầy chào con thân hơn và gợi ý sát hơn nhé. Ngày sinh con gõ liền cũng được, ví dụ 26021987.</p>' +
+      '<label for="profName">Tên của con</label><input type="text" id="profName" autocomplete="name" value="' + esc(profile().name || '') + '" style="width:100%;box-sizing:border-box">' +
+      '<label for="profBirth">Ngày sinh của con</label><input type="text" id="profBirth" inputmode="numeric" placeholder="Ví dụ: 26/02/1987" value="' + esc(profile().birthdate ? profile().birthdate.split('-').reverse().join('/') : '') + '" style="width:100%;box-sizing:border-box">' +
+      '<p><button type="button" class="btn" id="profSave" style="width:auto">Con muốn lưu hồ sơ</button></p></details>' +
+      '<details><summary>Đổi mật khẩu của con</summary>' +
+      '<label for="oldPass">Mật khẩu hiện tại của con</label><input type="password" id="oldPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
+      '<label for="newPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="newPass" autocomplete="new-password" minlength="8" style="width:100%;box-sizing:border-box">' +
+      '<p><button type="button" class="btn" id="acctChangePass" style="width:auto">Con muốn đổi mật khẩu</button></p></details>' +
+      '<p><button type="button" class="ghost" id="acctLogoutAll" style="width:auto">Con muốn đăng xuất khỏi mọi máy</button></p>' +
+      '<details><summary>Xoá tài khoản của con</summary>' +
+      '<p>Con xoá tài khoản thì điểm của con, lịch sử điểm và hồ sơ trong tài khoản sẽ bị xoá hẳn, không khôi phục được con nhé. Đơn đã thanh toán thầy giữ lại để đối soát, nhưng không còn gắn với tài khoản của con.</p>' +
+      '<label for="delPass">Mật khẩu của con (tài khoản Gmail thì con để trống cũng được)</label><input type="password" id="delPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
+      '<label for="delConfirm">Con gõ chữ XOA để xác nhận nhé</label><input type="text" id="delConfirm" autocomplete="off" placeholder="XOA" style="width:100%;box-sizing:border-box">' +
+      '<p><button type="button" class="ghost" id="acctDelete" style="width:auto">Con muốn xoá tài khoản của con</button></p></details>' +
       '<div id="recoveryOnce" hidden></div>' +
       '<div id="accountHistory"></div>' +
       '<p class="note" id="accountMsg" aria-live="polite"></p>';
     document.getElementById('acctSync').onclick = function () {
-      say('Mình đang đồng bộ điểm của bạn cho bạn…');
+      say('Thầy đang đồng bộ điểm của con cho con…');
       claimLocalOrders().then(syncWallet).then(function () {
-        say('Mình đã đồng bộ xong rồi nhé. Điểm trong tài khoản của bạn có ' + serverBalance() + ' điểm.');
+        say('Thầy đã đồng bộ xong rồi nhé. Điểm trong tài khoản của con có ' + serverBalance() + ' điểm.');
       });
     };
     document.getElementById('acctHistory').onclick = loadHistory;
@@ -544,7 +544,7 @@
         clearSession();
         if (typeof window.renderPoints === 'function') window.renderPoints();
         renderAccount();
-        say('Bạn đã đăng xuất rồi nhé. Điểm trong tài khoản vẫn còn nguyên, bạn đăng nhập lại là dùng tiếp được.');
+        say('Con đã đăng xuất rồi nhé. Điểm trong tài khoản vẫn còn nguyên, con đăng nhập lại là dùng tiếp được.');
       });
     };
     document.getElementById('profSave').onclick = function () {
@@ -555,12 +555,12 @@
         if (raw.length !== 8) return say(errMsg('birthdate'));
         birthdate = raw.slice(4) + '-' + raw.slice(2, 4) + '-' + raw.slice(0, 2);
       }
-      say('Mình đang lưu hồ sơ cho bạn…');
+      say('Thầy đang lưu hồ sơ cho con…');
       api('/profile', { method: 'POST', body: { name: name, birthdate: birthdate } })
         .then(function (d) {
           var s3 = session();
           if (s3) saveSession(s3.token, d.user.email, d.user.points, d.user);
-          say('Mình đã lưu hồ sơ của bạn rồi nhé' + (name ? ', ' + name : '') + '.');
+          say('Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + '.');
         })
         .catch(function (err) { say(errMsg(err && err.code)); });
     };
@@ -568,9 +568,9 @@
       var oldP = document.getElementById('oldPass').value;
       var newP = document.getElementById('newPass').value;
       if (!newP || newP.length < 8) return say(errMsg('password_min_8'));
-      say('Mình đang đổi mật khẩu cho bạn…');
+      say('Thầy đang đổi mật khẩu cho con…');
       api('/auth/change-password', { method: 'POST', body: { password: oldP, newPassword: newP } })
-        .then(function () { say('Mình đã đổi mật khẩu cho bạn rồi nhé. Lần sau bạn dùng mật khẩu mới để đăng nhập nhé.'); })
+        .then(function () { say('Thầy đã đổi mật khẩu cho con rồi nhé. Lần sau con dùng mật khẩu mới để đăng nhập nhé.'); })
         .catch(function (err) { say(errMsg(err && err.code)); });
     };
     document.getElementById('acctLogoutAll').onclick = function () {
@@ -578,32 +578,32 @@
         clearSession();
         if (typeof window.renderPoints === 'function') window.renderPoints();
         renderAccount();
-        say('Bạn đã đăng xuất khỏi mọi máy rồi nhé. Điểm của bạn vẫn còn nguyên trong tài khoản.');
+        say('Con đã đăng xuất khỏi mọi máy rồi nhé. Điểm của con vẫn còn nguyên trong tài khoản.');
       });
     };
     document.getElementById('acctDelete').onclick = function () {
       var confirmText = document.getElementById('delConfirm').value.trim().toUpperCase();
       if (confirmText !== 'XOA') return say(errMsg('confirm'));
-      say('Mình đang xoá tài khoản cho bạn…');
+      say('Thầy đang xoá tài khoản cho con…');
       api('/auth/delete-account', { method: 'POST',
         body: { confirm: 'XOA', password: document.getElementById('delPass').value } })
         .then(function () {
           clearSession();
           if (typeof window.renderPoints === 'function') window.renderPoints();
           renderAccount();
-          say('Mình đã xoá tài khoản của bạn rồi nhé. Cảm ơn bạn đã đồng hành cùng mình.');
+          say('Thầy đã xoá tài khoản của con rồi nhé. Cảm ơn con đã đồng hành cùng thầy.');
         })
         .catch(function (err) { say(errMsg(err && err.code)); });
     };
     document.getElementById('acctRecoverOrder').onclick = function () {
       var code = document.getElementById('recoverOrderCode').value.trim();
-      if (!code) return say('Bạn ghi mã đơn giúp mình nhé.');
-      say('Mình đang kiểm tra mã đơn cho bạn…');
+      if (!code) return say('Con ghi mã đơn giúp thầy nhé.');
+      say('Thầy đang kiểm tra mã đơn cho con…');
       recoverOrder(code).then(function (d) {
         renderAccount();
         say(d.duplicate
-          ? 'Điểm của mã đơn này đã ở trong tài khoản của bạn rồi nhé. Tài khoản của bạn đang có ' + d.balance + ' điểm.'
-          : 'Mình đã chuyển ' + d.points + ' điểm vào tài khoản của bạn rồi nhé. Tài khoản của bạn đang có ' + d.balance + ' điểm.');
+          ? 'Điểm của mã đơn này đã ở trong tài khoản của con rồi nhé. Tài khoản của con đang có ' + d.balance + ' điểm.'
+          : 'Thầy đã chuyển ' + d.points + ' điểm vào tài khoản của con rồi nhé. Tài khoản của con đang có ' + d.balance + ' điểm.');
       }).catch(function (err) { say(errMsg(err && err.code)); });
     };
     var emailInput = document.getElementById('email');

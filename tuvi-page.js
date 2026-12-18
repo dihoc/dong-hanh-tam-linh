@@ -188,7 +188,9 @@ if(form){
  form.addEventListener("submit",function(e){e.preventDefault();
   computeFrom({day:+form.day.value,month:+form.month.value,year:+form.year.value,
    calendar:form.calendar.value,gender:form.gender.value||null,
-   hourChi:form.hourChi.value?+form.hourChi.value:null,hour:null,candidates:[]});});}
+   hourChi:form.hourChi.value?+form.hourChi.value:null,hour:null,candidates:[]});
+  var giam=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  out.scrollIntoView({behavior:giam?"auto":"smooth",block:"start"});});}
 var b=fromQuery();
 if(!b){try{b=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}}
 if(b){fillForm(b);computeFrom(b)}
