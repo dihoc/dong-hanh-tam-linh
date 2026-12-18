@@ -334,10 +334,13 @@ function unlockAudio(){
 }
 function browserSpeak(text,finish){
   if(!("speechSynthesis" in window)){finish(false);return;}
-  const vi=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang));
+  /* Giong nam 20:50: chi dung giong trinh duyet khi chac chan la nam
+     (Nam/NamMinh). iPhone mac dinh Linh la nu -> khong dung, tha hien nut
+     Nghe thay noi con hon thay doi giong nu. */
+  const vi=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang)&&/nam|minh/i.test(v.name)&&!/hoai|linh|nu/i.test(v.name));
   if(!vi){finish(false);return;}
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang=vi.lang||"vi-VN";u.rate=.9;u.pitch=.95;
+  const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang=vi.lang||"vi-VN";u.rate=.9;u.pitch=.85;
   let called=false;const once=ok=>{if(!called){called=true;finish(ok);}};
   u.onend=()=>once(true);u.onerror=()=>once(false);
   speechSynthesis.speak(u);
@@ -369,9 +372,9 @@ function splitChunks(text){
   if(cur)chunks.push(cur);
   return chunks.length?chunks:[String(text)];
 }
-async function fetchChunk(chunk){
+async function fetchChunk(chunk,retried){
   if(chunkCache.has(chunk))return chunkCache.get(chunk);
-  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),10000);
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
   try{
     const r=await fetch(API+"/agent/speak",{method:"POST",signal:ctrl.signal,
       headers:{"Content-Type":"application/json"},body:JSON.stringify({text:chunk})});
@@ -380,6 +383,11 @@ async function fetchChunk(chunk){
     if(!blob.size)throw new Error("empty audio");
     if(chunkCache.size>40)chunkCache.clear(); chunkCache.set(chunk,blob);
     return blob;
+  }catch(e){
+    /* Dut ket noi 20:50: mang chap chon thi thu lai mot lan, khong de
+       thay im lang giua chung. */
+    if(!retried)return fetchChunk(chunk,true);
+    throw e;
   }finally{clearTimeout(timer);}
 }
 function playBlob(blob,gen){
@@ -515,7 +523,7 @@ async function ask(text,isRetry,voice,autoRetried){
     if(!reply&&talkOn&&fillerBlob&&sound){setState("answer");fillerPlay=playBlob(fillerBlob,speakGen).catch(()=>{});}
   },900):null;
   try{
-    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),14000);
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
     const headers={"Content-Type":"application/json"};
     if(token)headers.Authorization="Bearer "+token;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
@@ -639,6 +647,17 @@ document.addEventListener("visibilitychange",()=>{
   if(liveOn&&liveWs&&liveWs.readyState>1)liveFallback(liveGen);
   else if(!liveOn&&!listening&&!busy&&!speaking)listen();
 });
+/* Canh gac dut ket noi 20:50: dang noi chuyen ma khong nghe/khong nghi/
+   khong noi/khong Live qua 6 giay la trang thai ket -> tu mo lai vong nghe,
+   khong bao gio dut im lang. Chi nut Dung moi dung han. */
+let idleSince=0;
+setInterval(()=>{
+  if(!talkOn){idleSince=0;return;}
+  const liveBusy=(typeof liveOn!=="undefined"&&liveOn);
+  if(listening||busy||speaking||liveBusy){idleSince=0;return;}
+  if(!idleSince){idleSince=Date.now();return;}
+  if(Date.now()-idleSince>6000){idleSince=0;setTalkStatus("Thầy nghe con tiếp đây…");listen();}
+},2000);
 
 function listen(){
   if(!talkOn||listening)return;
