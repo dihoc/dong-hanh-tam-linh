@@ -48,8 +48,8 @@ try{loggedIn=!!localStorage.getItem("dhtl_session")&&!!JSON.parse(localStorage.g
 var q=LANG==="vi"?"":("?lang="+((["en","th","ko","ja","es"].indexOf(LANG)>-1)?LANG:"en"));
 var ITEMS=[
  {key:"home",label:T.home,href:base+"./",icon:ICONS.home},
- {key:"ask",label:T.ask,href:base+"./"+q+"#hoi",icon:ICONS.ask,hash:"#hoi"},
- {key:"chart",label:T.chart,href:base+"./"+q+"#nen-tang",icon:ICONS.chart,hash:"#nen-tang"},
+ {key:"ask",label:T.ask,href:base+"./"+q,icon:ICONS.ask},
+ {key:"chart",label:T.chart,href:base+"tu-vi-online.html"+q,icon:ICONS.chart},
  {key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
  {key:"user",label:loggedIn?T.account:T.login,href:base+"tai-khoan.html"+q,icon:ICONS.user}
 ];
@@ -74,8 +74,7 @@ function markActive(){
  var nav=document.querySelector(".dh-bottomnav");if(!nav)return;
  var path=location.pathname,hash=location.hash,key="home";
  if(path.indexOf("/baiviet/")>-1)key="book";
- else if(hash==="#hoi")key="ask";
- else if(hash==="#nen-tang")key="chart";
+ else if(path.indexOf("tu-vi-online.html")>-1)key="chart";
  else if(path.indexOf("tai-khoan.html")>-1)key="user";
  else if(path!=="/"&&path!=="/index.html"&&base==="")key="";
  nav.querySelectorAll("a").forEach(function(a){
