@@ -98,3 +98,13 @@ nav a{border:0!important;padding:10px 8px!important;font-size:15px!important;min
 .btn:not(.ghost):not(.sub){background:var(--son)!important;color:#fff!important;border:0!important}
 summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
 nav.menu a{min-height:52px!important}
+
+/* QT72ob 390px: brand + 3 nav links must fit without clipping
+   (measured: nav needed 212px, had 201px, "Diem" cut off).
+   Touch height stays 48px; shrink brand/padding, no h-scroll. */
+@media (max-width:480px){
+  header{padding:8px 10px!important;gap:6px!important}
+  .brand{font-size:15px!important;min-width:0}
+  nav{gap:0!important;overflow-x:visible!important;flex:none}
+  nav a{padding:10px 6px!important;font-size:14.5px!important;min-height:48px!important}
+}
