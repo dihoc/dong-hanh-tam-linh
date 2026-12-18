@@ -79,10 +79,14 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 </header>
 <main>
   <section class="stage" aria-label="Vị thầy Đồng Hành">
-    <img id="poster" class="on" src="" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high"><script src="assets/teacher/poster-home.js?v=20261218a"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
+    <img id="poster" class="on" src="" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high"><script src="assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
     <video id="vGreeting" muted loop playsinline preload="none"></video>
+    <video id="vListening" muted loop playsinline preload="none"></video>
     <video id="vThinking" muted loop playsinline preload="none"></video>
+    <video id="vCasting" muted loop playsinline preload="none"></video>
     <video id="vAnswer" muted loop playsinline preload="none"></video>
+    <video id="vComfort" muted loop playsinline preload="none"></video>
+    <video id="vEnding" muted loop playsinline preload="none"></video>
     <span class="badge">Nhân vật đồng hành AI</span>
   </section>
 
@@ -162,7 +166,7 @@ const $=id=>document.getElementById(id);
 const log=$("log"),input=$("input");
 let history=[],sound=true,token=localStorage.getItem("dhtl_token")||"",busy=false,turns=0;
 
-const videos={greeting:$("vGreeting"),thinking:$("vThinking"),answer:$("vAnswer")};
+const videos={greeting:$("vGreeting"),listening:$("vListening"),thinking:$("vThinking"),casting:$("vCasting"),answer:$("vAnswer"),comfort:$("vComfort"),ending:$("vEnding")};
 function mediaUrl(key){
   const b64=(window.TEACHER_MEDIA||{})[key];if(!b64)return "";
   const bin=atob(b64),bytes=new Uint8Array(bin.length);
@@ -172,16 +176,18 @@ function mediaUrl(key){
 /* QT72ob: greeting video (553KB) loads lazily after the page is shown
    (poster image is inline and paints first), on idle or first
    interaction. Weak network / data saver: keep the static poster. */
-let greetingLoaded=false;
 function weakNet(){const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")));}
-function loadGreeting(){
-  if(greetingLoaded||weakNet())return;greetingLoaded=true;
+const mediaLoaded={},mediaLoading={};
+function loadMedia(k){
+  if(mediaLoaded[k]||mediaLoading[k]||weakNet())return;
+  mediaLoading[k]=true;
   const sc=document.createElement("script");
-  sc.src="assets/teacher/media-greeting.js";
-  sc.onload=()=>{videos.greeting.src=mediaUrl("greeting.mp4");if(state==="greeting")setState("greeting");};
-  sc.onerror=()=>{greetingLoaded=false;$("poster").classList.add("on");};
+  sc.src="assets/teacher/media-"+k+".js?v=20261218b";
+  sc.onload=()=>{mediaLoaded[k]=true;videos[k].src=mediaUrl(k+".mp4");if(state===k)setState(k);};
+  sc.onerror=()=>{mediaLoading[k]=false;if(state===k)$("poster").classList.add("on");};
   document.head.appendChild(sc);
 }
+function loadGreeting(){loadMedia("greeting");}
 function scheduleGreeting(){
   if("requestIdleCallback" in window)requestIdleCallback(loadGreeting,{timeout:3000});
   else setTimeout(loadGreeting,1200);
@@ -192,18 +198,13 @@ else window.addEventListener("load",scheduleGreeting,{once:true});
 let lazyLoaded=false;
 function loadLazyMedia(){
   if(lazyLoaded||weakNet())return;lazyLoaded=true;
-  for(const k of ["thinking","answer"]){
-    const sc=document.createElement("script");
-    sc.src="assets/teacher/media-"+k+".js";
-    sc.onload=()=>{videos[k].src=mediaUrl(k+".mp4");if(state===k)setState(k);};
-    document.head.appendChild(sc);
-  }
+  for(const k of ["listening","thinking","answer"])loadMedia(k);
 }
 ["focus","pointerdown","keydown"].forEach(ev=>input.addEventListener(ev,loadLazyMedia,{once:true}));
 document.querySelectorAll("#chips button").forEach(b=>b.addEventListener("pointerdown",loadLazyMedia,{once:true}));
 let state="greeting";
 function setState(s){
-  state=s;
+  state=s;loadMedia(s);
   for(const k of Object.keys(videos)){
     const v=videos[k],on=k===s;
     if(on&&v.readyState>=2){v.classList.add("on");$("poster").classList.remove("on");v.play().catch(()=>{});}
@@ -357,7 +358,7 @@ $("soundBtn").onclick=()=>{
 const CRISIS=["tự tử","tự sát","tự vẫn","giết mình","muốn chết","không muốn sống","nhảy lầu","nhảy cầu","treo cổ","uống thuốc độc","rạch tay","cắt tay","tự hại","muốn biến mất","kết thúc cuộc đời","chán sống"];
 function isCrisis(t){const s=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   return ["tu tu","tu sat","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","tu hai","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(w=>s.includes(w));}
-$("crisisOk").onclick=()=>{$("crisis").style.display="none";setState("greeting");};
+$("crisisOk").onclick=()=>{$("crisis").style.display="none";setState("comfort");setTimeout(()=>{if(state==="comfort")setState("greeting");},8000);};
 
 const FALLBACK=[
  "Thầy nghe con đây. Điều gì đang làm lòng con nặng nhất lúc này?",
@@ -377,14 +378,14 @@ async function ask(text,isRetry,voice){
   if(busy)return false;busy=true;if(!isRetry)turns++;
   if(!isRetry){addMsg("user",text);history.push({role:"user",text});saveGuest();}
   if(isCrisis(text)){
-    $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("thinking");saveGuest();
+    $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");saveGuest();
     const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
     addMsg("model",reply);history.push({role:"model",text:reply});
     if(voice)stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
     speak(reply);
     busy=false;return;
   }
-  setState("thinking");
+  setState(/(xem|gieo|quẻ|hai số)/i.test(text)&&/\d+\D+\d+/.test(text)?"casting":"thinking");
   $("send").disabled=true;
   const wait=addMsg("model","");
   wait.innerHTML="Thầy đang lắng nghe, con chờ thầy một chút <span class=\"typing\"><i></i><i></i><i></i></span>";
@@ -426,7 +427,7 @@ async function ask(text,isRetry,voice){
     if(fillerPlay)Promise.race([fillerPlay,new Promise(r=>setTimeout(r,1600))]).then(go);else go();
   }
   if(!token&&turns===3)addMsg("model","Con đăng nhập ở nút phía dưới nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");
-  setTimeout(()=>{if(state==="answer")setState("greeting");},9000);
+  setTimeout(()=>{if(state==="answer"){setState("comfort");setTimeout(()=>{if(state==="comfort")setState("greeting");},8000);}},9000);
 }
 function saveGuest(){if(!token)try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}}
 
@@ -471,7 +472,7 @@ function stopTalk(msg){
   if(teacherAudio){try{teacherAudio.pause();}catch(e){}}
   $("talkLive").textContent="";
   setTalkStatus(msg||"Đã dừng. Khi nào muốn nói tiếp, con bấm nút Nói chuyện với thầy nhé.");
-  setState("greeting");
+  setState("ending");setTimeout(()=>{if(state==="ending")setState("greeting");},7000);
 }
 let talkCtx=null;
 async function startTalk(){
@@ -503,7 +504,7 @@ function listen(){
   if(!talkOn||listening)return;
   const g=talkGen;
   if(busy||speaking){setTimeout(()=>{if(g===talkGen)listen();},200);return;}
-  setState("greeting");
+  setState("listening");
   $("talkLive").textContent="";
   setTalkStatus("Thầy đang nghe con nói đây…");
   listening=true;
@@ -701,7 +702,7 @@ function livePlayPcm(b64){
   setTalkStatus("Thầy đang trả lời con, con cứ nói chen vào cũng được…");
   src.onended=()=>{liveSources.delete(src);
     if(!liveSources.size){speaking=false;
-      if(liveOn&&talkOn){setState("greeting");
+      if(liveOn&&talkOn){setState("listening");
         setTalkStatus("Thầy đang nghe con nói đây…");}}};
 }
 function liveFinalizeTurn(){
@@ -780,7 +781,7 @@ async function startLive(gen){
         speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Charon"}}}},
       inputAudioTranscription:{},outputAudioTranscription:{}}}));
     clearTimeout(setupTimer);
-    liveReady=true;setState("greeting");
+    liveReady=true;setState("listening");
     setTalkStatus("Thầy đang nghe con nói đây…");
     liveStartMic(myGen);
     livePing=setInterval(()=>{
@@ -820,7 +821,7 @@ async function startLive(gen){
       liveOut=mergeFrag(liveOut,sc.outputTranscription.text);
       $("talkLive").textContent=liveOut.trim();
     }
-    if(sc.interrupted){liveStopPlayback();setState("greeting");
+    if(sc.interrupted){liveStopPlayback();setState("listening");
       setTalkStatus("Thầy đang nghe con nói đây…");}
     for(const part of (sc.modelTurn&&sc.modelTurn.parts)||[]){
       if(part.inlineData&&part.inlineData.data)livePlayPcm(part.inlineData.data);
@@ -829,7 +830,7 @@ async function startLive(gen){
       liveHadTurn=true;
       liveFinalizeTurn();
       if(liveSwitchAfterTurn){liveFallback(myGen);return;}
-      if(!speaking){setState("greeting");
+      if(!speaking){setState("listening");
         setTalkStatus("Thầy đang nghe con nói đây…");}
     }
   };
