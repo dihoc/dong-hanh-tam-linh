@@ -290,5 +290,6 @@ async function loadHistory(justLoggedIn){
   addMsg("model","Chào con thân mến. Bạn hãy kể ra những điều trong lòng, thầy đang lắng nghe đây.");
 })();
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var hadController=!!navigator.serviceWorker.controller;var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||!hadController)return;reloaded=true;try{if(sessionStorage.getItem('dhtl_sw_reloaded'))return;sessionStorage.setItem('dhtl_sw_reloaded','1');}catch(e){}location.reload();});}</script>
 </body>
 </html>
