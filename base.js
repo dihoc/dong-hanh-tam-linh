@@ -220,7 +220,7 @@ var CHU_MENH=["Tham Lang","Cự Môn","Lộc Tồn","Văn Khúc","Liêm Trinh","
 var CHU_THAN=["Hỏa Tinh","Thiên Tướng","Thiên Lương","Thiên Đồng","Văn Xương","Thiên Cơ","Hỏa Tinh","Thiên Tướng","Thiên Lương","Thiên Đồng","Văn Xương","Thiên Cơ"];
 var MAIN_STARS=["Tử Vi","Thiên Cơ","Thái Dương","Vũ Khúc","Thiên Đồng","Liêm Trinh",
  "Thiên Phủ","Thái Âm","Tham Lang","Cự Môn","Thiên Tướng","Thiên Lương","Thất Sát","Phá Quân"];
-function palaceIndexAtChi(menh,chi){return ((chi-menh)%12+12)%12}
+function palaceIndexAtChi(menh,chi){return ((menh-chi)%12+12)%12} /* cung đi nghịch chiều chi từ Mệnh */
 function tamHopGroup(chi){return chi%4} /* Dần(2) Ngọ(6) Tuất(10)->2; Thân8 Tý0 Thìn4->0; Tỵ5 Dậu9 Sửu1->1; Hợi11 Mão3 Mùi7->3 */
 function buildChart(ds,when){
  if(!ds.chart||!ds.profile.hourChi)return null;
@@ -276,7 +276,7 @@ function buildChart(ds,when){
  /* Cung đi nghịch chiều chi từ Mệnh: Phụ Mẫu là chi trước Mệnh */
  var danCan0=[2,4,6,8,0][yearCan%5];
  var palaces=PALACES.map(function(name,i){
-  var chi=((menh+i)%12+12)%12;
+  var chi=((menh-i)%12+12)%12;
   var list=(stars[chi]||[]).map(function(st){return{name:st.name,kind:st.kind,
    bright:BRIGHT[st.name]?BRIGHT[st.name][chi]:"",
    plain:STAR_PLAIN[st.name]||AUX_PLAIN[st.name]||"",hoa:hoa[st.name]||null}});
