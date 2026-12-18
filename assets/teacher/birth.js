@@ -139,7 +139,7 @@ function openBirth(){draft=birth?{...birth}:{};step=1;render();dlg.showModal();}
 const btn=document.createElement("button");btn.type="button";btn.id="birthBtn";
 function updateBtn(){btn.textContent=birth?"Ngày giờ sinh của con ✓":"Ngày giờ sinh của con";}
 updateBtn();btn.onclick=openBirth;
-const sub=document.getElementById("subLinks");if(sub)sub.appendChild(btn);
+const sub=document.getElementById("subLinks");if(sub)sub.insertBefore(btn,sub.firstChild);
 const chips=$("chips");
 if(chips){const c=document.createElement("button");c.type="button";
   c.textContent="Thầy xem năm tới cho con";
@@ -157,7 +157,7 @@ if(chips){const c=document.createElement("button");c.type="button";
 /* Thẻ Hôm nay của con — đề xuất mỗi ngày từ ngày giờ sinh */
 const dailyCard=document.createElement("section");dailyCard.id="dailyCard";
 dailyCard.className="dailyCard";
-const subEl=document.getElementById("subLinks");if(subEl)subEl.parentNode.insertBefore(dailyCard,subEl.nextSibling);
+const todayBox=document.getElementById("todayBox");if(todayBox)todayBox.appendChild(dailyCard);
 async function renderDaily(){
   const token=localStorage.getItem("dhtl_token")||"";
   if(!birth&&!token){

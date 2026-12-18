@@ -113,3 +113,21 @@ nav.menu a{min-height:52px!important}
 
 /* chan trang trang con: link cham du 48px tren dien thoai */
 footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
+
+/* trang chu gon 18/12 11:56: chi vai phan chinh tren mat dau */
+#talkBar{position:static!important;padding:12px 0 2px!important}
+#talkLive:empty,#voiceNote:empty{display:none!important}
+#log{padding:8px 2px!important}
+.chips[hidden]{display:none!important}
+.quickRow{display:flex!important;gap:0!important;flex-wrap:nowrap!important;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin-top:12px;padding:0!important}
+.quickRow>*{flex:1;min-height:52px;display:inline-flex!important;align-items:center;justify-content:center;text-align:center;background:transparent!important;border:0!important;color:var(--muc)!important;font-size:15.5px;font-weight:600;padding:8px 4px!important;cursor:pointer;text-decoration:none!important}
+.quickRow>*+*{border-left:1px solid var(--ke)!important}
+.quickRow #birthBtn{color:var(--son)!important}
+.moreBox{border-bottom:1px solid var(--ke)}
+.moreBox summary{min-height:52px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600;color:var(--muc-nhat);cursor:pointer;list-style:none}
+.moreBox summary::-webkit-details-marker{display:none}
+.moreLinks{display:flex;flex-wrap:wrap;gap:2px 14px;padding:2px 0 6px}
+.moreLinks button,.moreLinks a{background:transparent!important;border:0!important;color:var(--son)!important;font-size:15.5px;min-height:48px;display:inline-flex;align-items:center;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.moreBox .note{padding:2px 0 12px!important;font-size:14px}
+#todayBox .dailyCard{border-top:0;padding:10px 0 4px}
+@media (max-width:480px){.stage{max-height:36dvh!important}.quickRow>*{font-size:14.5px}}
