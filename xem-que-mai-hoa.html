@@ -54,7 +54,7 @@ footer.site p{max-width:860px;margin:8px auto}
 <p>Con kể một việc đang băn khoăn, rồi nghĩ hai số bất chợt trong đầu, chẳng hạn <b>7</b> và <b>12</b>. Thầy xem ngay lúc này cho con, trả lời bằng lời thường. Phần đầu con đọc miễn phí.</p>
 <p>Cách này hợp khi con cần quyết một việc sớm, như nhận việc mới, ký giấy tờ hay đi một chuyến đi.</p>
 <div class="card">
-<form id="queForm">
+<form id="queForm" data-kind="Mai Hoa">
 <label for="qText">Con đang băn khoăn điều gì?</label>
 <textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea>
 <label for="qNum1">Hai số con vừa nghĩ trong đầu là gì?</label>
@@ -62,15 +62,60 @@ footer.site p{max-width:860px;margin:8px auto}
 <p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p>
 <button class="btn" type="submit">Nhờ thầy xem giúp con</button>
 </form></div>
+<div class="card" id="queResult" hidden aria-live="polite"></div>
 <script>
-document.getElementById("queForm").addEventListener("submit",function(e){
+(function(){
+var form=document.getElementById("queForm");
+var qEl=document.getElementById("qText"),n1=document.getElementById("qNum1"),n2=document.getElementById("qNum2");
+var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
+var busy=false,lastText="";
+function say(msg,focusEl){if(note)note.textContent=msg;if(focusEl)focusEl.focus();}
+function show(html){box.hidden=false;box.innerHTML=html;box.scrollIntoView({behavior:"smooth",block:"start"});}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function crisis(t){var s=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+ return /(tu tu|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu)/.test(s);}
+async function ask(text){
+ busy=true;btn.disabled=true;btn.textContent="Thầy đang xem cho con…";
+ show("<h2>Thầy đang xem cho con</h2><p>Con chờ thầy một chút nhé…</p>");
+ try{
+  var headers={"Content-Type":"application/json"};
+  try{var tk=localStorage.getItem("dhtl_session");if(tk)headers.Authorization="Bearer "+tk;}catch(e){}
+  var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){}
+  var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
+  var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
+   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth})});
+  clearTimeout(timer);
+  var d=await r.json().catch(function(){return{};});
+  if(!r.ok||!d.ok||!d.text)throw new Error("agent");
+  var paras=d.text.split(/\n+/).filter(Boolean).map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
+  show("<h2>Thầy xem cho con</h2>"+paras+
+   "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé. Muốn hỏi thêm, con cứ kể tiếp ở ô phía trên rồi bấm xem lại.</p>");
+ }catch(e){
+  show("<h2>Thầy chưa xem được</h2><p>Mạng đang chập chờn nên thầy chưa trả lời được. Lời con kể vẫn còn nguyên ở ô phía trên.</p>"+
+   "<button class=\"btn\" type=\"button\" id=\"queRetry\">Thử lại</button>");
+  var rb=document.getElementById("queRetry");
+  if(rb)rb.addEventListener("click",function(){if(!busy)ask(lastText);});
+ }
+ busy=false;btn.disabled=false;btn.textContent="Nhờ thầy xem giúp con";
+}
+form.addEventListener("submit",function(e){
  e.preventDefault();
- var q=document.getElementById("qText").value.trim();
- var ns=[document.getElementById("qNum1").value.trim(),document.getElementById("qNum2").value.trim()].filter(Boolean);
- if(!q){var n=document.getElementById("queNote");if(n)n.textContent="Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi thầy xem ngay cho con.";document.getElementById("qText").focus();return;}
- var text="Thầy xem giúp con một việc ạ: "+q+(ns.length===2?". Hai số con nghĩ tới là "+ns.join(" và "):ns.length===1?". Số con nghĩ tới là "+ns[0]:"");
- location.href="./?hoi="+encodeURIComponent(text);
+ if(busy)return;
+ var q=qEl.value.trim(),a=n1.value.trim(),b=n2.value.trim();
+ if(!q){say("Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi thầy xem ngay cho con.",qEl);return;}
+ if(crisis(q)){show("<h2>Thầy ở đây với con</h2><p>Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con đừng ở một mình lúc này.</p>");return;}
+ if((a&&!/\d/.test(a))){say("Số thứ nhất con ghi chưa đúng, con ghi lại giúp thầy nhé.",n1);return;}
+ if((b&&!/\d/.test(b))){say("Số thứ hai con ghi chưa đúng, con ghi lại giúp thầy nhé.",n2);return;}
+ if(a&&!b){say("Con ghi thêm số thứ hai giúp thầy nhé, rồi thầy xem ngay cho con.",n2);return;}
+ if(!a&&b){say("Con ghi thêm số thứ nhất giúp thầy nhé, rồi thầy xem ngay cho con.",n1);return;}
+ say("");
+ var kind=form.getAttribute("data-kind")||"xem quẻ";
+ lastText="Thầy xem giúp con một việc ạ: "+q+
+  (a&&b?". Hai số con nghĩ tới là "+a+" và "+b+". Thầy xem theo cách "+kind+" giúp con, trả lời ngay cho con bằng lời thường nhé."
+       :". Con chưa nghĩ ra hai số, thầy xem giúp con theo lúc này, trả lời ngay cho con bằng lời thường nhé.");
+ ask(lastText);
 });
+})();
 </script>
 </main>
 <footer class="site">
