@@ -75,8 +75,8 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 #send:disabled{opacity:.45}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none}}
 </style>
-<link rel="stylesheet" href="giay.css?v=20261218l"></head>
-<body>
+<link rel="stylesheet" href="giay.css?v=20261218m"></head>
+<body class="homeApp">
 <header>
   <div class="brand">Đồng Hành Tâm Linh<small>Vị thầy lắng nghe con</small></div>
   <nav>
@@ -322,11 +322,15 @@ function addMsg(role,text,old){
 }
 let teacherAudio=null,lastSpoken="",audioUnlocked=false,speaking=false,playSettle=null,chunkCache=new Map();
 function unlockAudio(){
-  if(audioUnlocked)return;audioUnlocked=true;
+  /* iPhone: chi mot phan tu tieng duy nhat, mo khoa ngay trong cu bam roi
+     dung lai cho moi doan. Tao Audio moi sau khi cho mang bi iOS chan phat
+     (thay bao 20:17 khong giao tiep duoc) -> thay nghe ma khong noi. */
+  if(!teacherAudio){try{teacherAudio=new Audio();teacherAudio.preload="auto";}catch(e){}}
+  if(audioUnlocked||!teacherAudio)return;audioUnlocked=true;
   try{
-    teacherAudio=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=");
-    teacherAudio.play().catch(()=>{});
-  }catch(e){}
+    teacherAudio.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+    const p=teacherAudio.play();if(p&&p.catch)p.catch(()=>{audioUnlocked=false;});
+  }catch(e){audioUnlocked=false;}
 }
 function browserSpeak(text,finish){
   if(!("speechSynthesis" in window)){finish(false);return;}
@@ -367,7 +371,7 @@ function splitChunks(text){
 }
 async function fetchChunk(chunk){
   if(chunkCache.has(chunk))return chunkCache.get(chunk);
-  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),30000);
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),14000);
   try{
     const r=await fetch(API+"/agent/speak",{method:"POST",signal:ctrl.signal,
       headers:{"Content-Type":"application/json"},body:JSON.stringify({text:chunk})});
@@ -381,9 +385,10 @@ async function fetchChunk(chunk){
 function playBlob(blob,gen){
   return new Promise((resolve,reject)=>{
     if(gen!==speakGen){resolve();return;}
-    if(teacherAudio){try{teacherAudio.pause();}catch(e){}}
+    if(!teacherAudio)teacherAudio=new Audio();
+    try{teacherAudio.pause();}catch(e){}
     const url=URL.createObjectURL(blob);
-    teacherAudio=new Audio(url);
+    teacherAudio.src=url;
     let settled=false;
     const done=fn=>v=>{if(settled)return;settled=true;
       try{URL.revokeObjectURL(url);}catch(e){}fn(v);};
@@ -469,6 +474,8 @@ const FALLBACK=[
 let fbIdx=0;
 
 let fillerBlob=null,fillerPromise=null;
+if("requestIdleCallback" in window)requestIdleCallback(()=>prefetchFiller(),{timeout:5000});
+else setTimeout(()=>prefetchFiller(),2500);
 function prefetchFiller(){
   if(!fillerPromise)fillerPromise=fetchChunk("Ừ, thầy nghe con đây.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
   return fillerPromise;
@@ -540,7 +547,7 @@ async function ask(text,isRetry,voice){
 function saveGuest(){if(!token)try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}}
 
 $("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t)return;
-  if(typeof liveOn!=="undefined"&&liveOn){setTalkStatus("Thầy đang nghe con nói, con cứ nói tiếp nhé. Muốn gõ chữ thì bấm Dừng nói chuyện trước.");return;}
+  if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("Thầy đọc chữ con gõ đây.");}
   if(busy){setTalkStatus("Thầy đang trả lời, con chờ thầy một chút nhé.");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
 document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;$("chips").style.display="none";ask(b.textContent.trim());});
@@ -724,9 +731,9 @@ async function listenRecord(){
       let sum=0;for(const v of buf){const d=(v-128)/128;sum+=d*d;}
       const rms=Math.sqrt(sum/buf.length),now=Date.now();
       if(rms>maxRms)maxRms=rms;
-      if(rms>0.02){spoke=true;silenceStart=0;$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
+      if(rms>0.012){spoke=true;silenceStart=0;$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
       else if(spoke){if(!silenceStart)silenceStart=now;
-        if(now-silenceStart>1000){try{myRec.stop();}catch(e){}return;}}
+        if(now-silenceStart>1100){try{myRec.stop();}catch(e){}return;}}
       if(now-started>30000||(!spoke&&now-started>10000)){try{myRec.stop();}catch(e){}return;}
       setTimeout(tick,60);
     };
@@ -744,7 +751,7 @@ async function listenRecord(){
    khách chỉ thấy thầy vẫn đang nghe. ?live=off tắt để kiểm dự phòng. */
 let liveOn=false,liveWs=null,liveStream=null,liveCtx=null,liveSrc=null,liveProc=null,
     liveLease="",liveGen=0,liveReady=false,liveIn="",liveOut="",liveSources=new Set(),
-    liveNextPlay=0,livePing=null,liveCapTimer=null,liveSwitchAfterTurn=false,liveCrisisDone=false,liveHadTurn=false;
+    liveNextPlay=0,livePing=null,liveServerHeard=false,liveSpeechAt=0,liveCapTimer=null,liveSwitchAfterTurn=false,liveCrisisDone=false,liveHadTurn=false;
 const liveOff=(()=>{try{return new URLSearchParams(location.search).get("live")==="off";}catch(e){return false;}})();
 function castRelClient(a,b){
   const EL=["","Kim","Kim","Hoả","Mộc","Mộc","Thuỷ","Thổ","Thổ"];
@@ -840,7 +847,7 @@ function liveCrisis(){
 }
 async function startLive(gen){
   const myGen=++liveGen;
-  liveCrisisDone=false;liveSwitchAfterTurn=false;liveIn="";liveOut="";liveHadTurn=false;
+  liveCrisisDone=false;liveSwitchAfterTurn=false;liveIn="";liveOut="";liveHadTurn=false;liveServerHeard=false;liveSpeechAt=0;
   setTalkStatus("Thầy đang nghe con nói đây…");
   /* Mic + Live token in PARALLEL (was serial: mic wait, then token wait,
      then socket — the customer felt every step). Mic is still requested
@@ -922,7 +929,7 @@ async function startLive(gen){
       return;
     }
     if(m.goAway){liveSwitchAfterTurn=true;return;}
-    const sc=m.serverContent;if(!sc)return;
+    const sc=m.serverContent;if(!sc)return;liveServerHeard=true;
     if(sc.inputTranscription&&sc.inputTranscription.text){
       liveIn=mergeFrag(liveIn,sc.inputTranscription.text);
       $("talkLive").textContent="Con đang nói: “"+liveIn.trim()+"”";
@@ -956,6 +963,13 @@ function liveStartMic(myGen){
   liveProc.onaudioprocess=e=>{
     if(myGen!==liveGen||!liveOn||!liveWs||liveWs.readyState!==1)return;
     const ch=e.inputBuffer.getChannelData(0);
+    /* Khach da noi ro ma may chu im lang 7 giay: Live hong ngam, chuyen
+       duong du phong ngay thay vi de khach noi vao khoang khong. */
+    let sum=0;for(let i=0;i<ch.length;i+=8)sum+=ch[i]*ch[i];
+    if(Math.sqrt(sum/(ch.length/8))>0.03&&!liveServerHeard){
+      if(!liveSpeechAt)liveSpeechAt=Date.now();
+      else if(Date.now()-liveSpeechAt>7000){liveFallback(myGen);return;}
+    }
     for(let i=0;i<ch.length;i+=ratio){
       const v=Math.max(-1,Math.min(1,ch[Math.floor(i)]));
       pending.push(v<0?v*32768:v*32767);
@@ -1050,6 +1064,16 @@ async function loadHistory(justLoggedIn){
   addMsg("model","Chào con thân mến. Con hãy kể ra những điều trong lòng, thầy đang lắng nghe đây.");
   try{const q=new URLSearchParams(location.search).get("hoi");
     if(q){input.value=q.slice(0,300);input.focus();}}catch(e){}
+})();
+/* Ban phim dien thoai: khung thay thu nho, o ke + nut gui luon thay. */
+(function(){
+  const vv=window.visualViewport;if(!vv)return;
+  const apply=()=>{
+    document.documentElement.style.setProperty("--vvh",vv.height+"px");
+    document.body.classList.toggle("kb",vv.height<window.innerHeight*0.78);
+    if(document.body.classList.contains("kb"))log.scrollTop=log.scrollHeight;
+  };
+  vv.addEventListener("resize",apply);vv.addEventListener("scroll",apply);apply();
 })();
 </script>
 <script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};</script>

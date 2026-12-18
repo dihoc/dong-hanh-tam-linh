@@ -146,3 +146,49 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
 .stage{aspect-ratio:4/4.55!important;width:min(100%,430px,calc(54dvh*0.879))!important;max-height:54dvh!important;margin:0 auto!important}
 .stage video,.stage img{object-fit:cover!important;object-position:50% 6%!important}
 @media (max-width:480px){.stage{width:min(100%,calc(50dvh*0.879))!important;max-height:50dvh!important}}
+
+/* KHAN mobile 20:17 18/12: mot man hinh dien thoai thay du thay + nut noi
+   + loi thoai + o ke, khong cuon tim nut. Lich su dai cuon trong khung loi,
+   khong day o ke xuong cuoi trang. Ban phim mo thi khung thay thu nho. */
+@media (max-width:640px){
+  body.homeApp{height:var(--vvh,100dvh);overflow:hidden}
+  body.homeApp header{flex:none;padding:6px 12px!important}
+  body.homeApp main{flex:1;min-height:0;padding:0 12px calc(6px + env(safe-area-inset-bottom))}
+  body.homeApp .stage{width:min(100%,calc(29dvh*0.879))!important;max-height:29dvh!important;flex:none}
+  body.homeApp #talkBar{flex:none;padding:8px 0 0!important}
+  body.homeApp #talkBtn{min-height:58px;font-size:20px}
+  body.homeApp #talkStatus{font-size:15px;margin-top:6px}
+  body.homeApp #talkLive{font-size:15px;min-height:0}
+  body.homeApp #log{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 2px!important}
+  body.homeApp .msg{font-size:17px}
+  body.homeApp .composer{flex:none;position:static;padding:6px 0 2px}
+  body.homeApp #input{min-height:52px;font-size:17px;padding:12px}
+  body.homeApp .big{width:52px;height:52px}
+  body.homeApp .quickRow{flex:none;margin-top:6px}
+  body.homeApp .quickRow>*{min-height:46px;font-size:14.5px}
+  body.homeApp .moreBox{flex:none}
+  body.homeApp .moreBox summary{min-height:42px}
+  body.homeApp #todayBox{flex:none;max-height:30dvh;overflow-y:auto}
+  body.homeApp #crisis{flex:none;max-height:38dvh;overflow-y:auto;margin:8px 0}
+  body.homeApp.kb .stage{width:min(100%,calc(15dvh*0.879))!important;max-height:15dvh!important}
+  body.homeApp.kb .quickRow,body.homeApp.kb .moreBox,body.homeApp.kb #talkStatus{display:none!important}
+  body.homeApp dialog{max-height:92dvh;overflow-y:auto}
+}
+
+/* KHAN mobile trang con 20:17: rule header/nav trang chu ro sang trang con
+   lam chan trang tai-khoan bi cat, menu ep mot hang, nhan thanh day tran. */
+html{scroll-padding-bottom:96px}
+body:not(.homeApp) header{flex-wrap:wrap!important}
+body:not(.homeApp) nav{flex-wrap:wrap!important;overflow-x:visible!important}
+body:not(.homeApp) nav a{white-space:normal!important}
+body:not(.homeApp) .brand{white-space:normal!important}
+footer.site nav,footer nav{flex-wrap:wrap!important}
+.dh-bottomnav a{padding:5px 2px!important;white-space:normal!important;font-size:12px!important;line-height:1.25}
+dialog .row{position:sticky;bottom:0;background:var(--giay);padding:10px 0 2px}
+#birthDlg input{min-width:0;flex:1}
+@media (max-width:640px){
+  #laSoBox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #laSoBox .lsGrid{min-width:520px}
+  #laSoBox .lsAux{font-size:12px}
+  #laSoBox .lsHead{font-size:12px}
+}
