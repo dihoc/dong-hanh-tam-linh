@@ -58,8 +58,8 @@ footer.site p{max-width:860px;margin:8px auto}
 <label for="qText">Con đang băn khoăn điều gì?</label>
 <textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea>
 <label for="qNum1">Hai dãy số của riêng con là gì?</label>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="qNum1" autocomplete="off" enterkeyhint="next" aria-label="Dãy số thứ nhất" placeholder="Ví dụ: 0900 000 000"><input id="qNum2" autocomplete="off" enterkeyhint="done" aria-label="Dãy số thứ hai" placeholder="Ví dụ: 51A 12345"></div>
-<p class="note">Con chỉ ghi số khi con muốn, số chỉ dùng để xem việc này. Không ghi cũng không sao, thầy xem theo lúc này cho con.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="qNum1" autocomplete="off" enterkeyhint="next" aria-label="Dãy số thứ nhất" placeholder="Ví dụ: 0900 000 000" autocapitalize="off" spellcheck="false"><input id="qNum2" autocomplete="off" enterkeyhint="done" aria-label="Dãy số thứ hai" placeholder="Ví dụ: 51A 12345" autocapitalize="off" spellcheck="false"></div>
+<p class="note" id="queNote" aria-live="polite">Con chỉ ghi số khi con muốn, số chỉ dùng để xem việc này. Không ghi cũng không sao, thầy xem theo lúc này cho con.</p>
 <button class="btn" type="submit">Nhờ thầy xem giúp con</button>
 </form></div>
 <script>
@@ -67,7 +67,7 @@ document.getElementById("queForm").addEventListener("submit",function(e){
  e.preventDefault();
  var q=document.getElementById("qText").value.trim();
  var ns=[document.getElementById("qNum1").value.trim(),document.getElementById("qNum2").value.trim()].filter(Boolean);
- if(!q)return;
+ if(!q){var n=document.getElementById("queNote");if(n)n.textContent="Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi thầy xem ngay cho con.";document.getElementById("qText").focus();return;}
  var text="Thầy xem giúp con một việc ạ: "+q+(ns.length===2?". Hai dãy số của con là "+ns.join(" và "):ns.length===1?". Dãy số của con là "+ns[0]:"");
  location.href="./?hoi="+encodeURIComponent(text);
 });
