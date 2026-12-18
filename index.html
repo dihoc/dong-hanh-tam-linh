@@ -721,10 +721,28 @@ async function startLive(gen){
   liveOn=true;
   const ws=new WebSocket("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token="+tok.token);
   liveWs=ws;
-  const setupTimer=setTimeout(()=>{if(!liveReady)liveFallback(myGen);},10000);
+  const setupTimer=setTimeout(()=>{if(!liveReady)liveFallback(myGen);},15000);
   ws.onopen=()=>{
     if(myGen!==liveGen)return;
-    ws.send(JSON.stringify({setup:{model:"models/"+(tok.model||"gemini-4-live")}}));
+    /* Máy chủ không luôn gửi setupComplete khi setup đã khóa trong
+       token (kiểm thật 18/12): gửi setup rồi nghe ngay, không chờ. */
+    ws.send(JSON.stringify({setup:{model:"models/"+(tok.model||"gemini-4-live"),
+      generationConfig:{responseModalities:["AUDIO"],
+        speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Charon"}}}},
+      inputAudioTranscription:{},outputAudioTranscription:{}}}));
+    clearTimeout(setupTimer);
+    liveReady=true;setState("greeting");
+    setTalkStatus("Thầy đang nghe con nói đây…");
+    liveStartMic(myGen);
+    livePing=setInterval(()=>{
+      if(liveLease)fetch(API+"/agent/live/ping",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({lease:liveLease})}).catch(()=>{});
+    },120000);
+    liveCapTimer=setTimeout(()=>{
+      if(speaking||liveOut)liveSwitchAfterTurn=true;
+      else liveFallback(myGen);
+    },8.5*60000);
   };
   ws.onerror=()=>{clearTimeout(setupTimer);liveFallback(myGen);};
   ws.onclose=()=>{clearTimeout(setupTimer);
@@ -732,23 +750,7 @@ async function startLive(gen){
   ws.onmessage=async ev=>{
     if(myGen!==liveGen||!talkOn)return;
     let m;try{m=JSON.parse(typeof ev.data==="string"?ev.data:await ev.data.text());}catch(e){return;}
-    if(m.setupComplete){
-      clearTimeout(setupTimer);liveReady=true;
-      setState("greeting");
-      setTalkStatus("Thầy đang nghe con nói đây…");
-      liveStartMic(myGen);
-      livePing=setInterval(()=>{
-        if(liveLease)fetch(API+"/agent/live/ping",{method:"POST",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({lease:liveLease})}).catch(()=>{});
-      },120000);
-      /* Phiên Live có hạn: gần hết giờ tự chuyển đường cũ êm thấm. */
-      liveCapTimer=setTimeout(()=>{
-        if(speaking||liveOut)liveSwitchAfterTurn=true;
-        else liveFallback(myGen);
-      },8.5*60000);
-      return;
-    }
+    if(m.setupComplete){liveReady=true;return;}
     if(m.toolCall){
       for(const fc of m.toolCall.functionCalls||[]){
         const a=Number(fc.args&&fc.args.so_mot),b=Number(fc.args&&fc.args.so_hai);
