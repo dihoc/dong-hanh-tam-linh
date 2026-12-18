@@ -6,8 +6,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#faf6ec",
-  "theme_color": "#101a3a",
+  "background_color": "#fbf9f4",
+  "theme_color": "#fbf9f4",
   "icons": [
     {
       "src": "https://api.lll.vn/icon-192.png",
