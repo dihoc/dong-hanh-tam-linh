@@ -1,0 +1,18 @@
+# Nguồn 3D / chuyển động — giấy phép rõ, thương mại được, 0 phí
+
+Kiểm 19/12/2026.
+
+| Repo / nguồn | Sao GitHub | Giấy phép | Dùng tại Đồng Hành |
+|---|---:|---|---|
+| mrdoob/three.js | 121.622 | MIT (LICENSE-three.txt) | Cảnh 3D ống xăm + hero xem quẻ/lá số, tự host `three.module.min.js` + `three.core.min.js` v0.180.0, RoomEnvironment từ three examples (MIT, sửa import về bản tự host) |
+| greensock/GSAP | 32.514 | Giấy phép chuẩn GSAP: miễn phí kể cả thương mại từ 30/04/2025 (Webflow), không phải mã nguồn mở | Chuyển động toàn site, tự host `gsap.min.js` 3.13.0 |
+| Poly Haven — american_walnut_veneer | — | CC0, thương mại + phân phối lại được, không cần ghi công | Vân gỗ ống xăm/bàn thờ, thu nhỏ 512px, nhúng base64 trong `assets/dh3d.js` |
+
+Repo nổi tiếng đã xét nhưng không chọn: BabylonJS/Babylon.js 26.709 sao Apache-2.0
+(nặng hơn Three.js trên điện thoại), pmndrs/react-three-fiber 34.500 sao MIT +
+pmndrs/drei 10.299 sao MIT (site không dùng React), google/model-viewer 8.424 sao
+Apache-2.0 (chỉ xem mô hình sẵn, không dựng cảnh tương tác), airbnb/lottie-web
+33.161 sao MIT (hoạt hình 2D), pixijs/pixijs 49.166 sao MIT (2D),
+playcanvas/engine 17.526 sao MIT (máy game, nặng), theatre-js/theatre 13.338 sao
+(studio AGPL, tránh), Spline (bản miễn phí có watermark, runtime nặng,
+gỡ watermark từ 12 USD/tháng — trái quy tắc có phí là dẹp).
