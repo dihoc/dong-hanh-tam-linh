@@ -67,7 +67,7 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 #send:disabled{opacity:.45}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none}}
 </style>
-<link rel="stylesheet" href="giay.css?v=20261218b"></head>
+<link rel="stylesheet" href="giay.css?v=20261218c"></head>
 <body>
 <header>
   <div class="brand">Đồng Hành Tâm Linh<small>Vị thầy lắng nghe con</small></div>
@@ -86,6 +86,12 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
     <span class="badge">Nhân vật đồng hành AI</span>
   </section>
 
+  <div id="talkBar">
+    <button id="talkBtn" type="button">🎙 Nói chuyện với thầy</button>
+    <p id="talkStatus" aria-live="polite">Bấm nút rồi nói, thầy nghe và trả lời bằng giọng nói.</p>
+    <p id="talkLive" aria-live="polite"></p>
+  </div>
+
   <div id="crisis" role="alert">
     <strong>Thầy ở đây với con.</strong><br>
     Nếu con đang nghĩ tới việc làm hại mình, xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này. Con không phải chịu một mình.
@@ -102,7 +108,6 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
   </div>
 
   <form class="composer" id="form">
-    <button class="big" id="mic" type="button" aria-label="Nói với thầy">🎙</button>
     <textarea id="input" rows="1" placeholder="Bạn hãy kể ra những điều trong lòng…" aria-label="Kể cho thầy nghe"></textarea>
     <button class="big" id="send" type="submit" aria-label="Gửi">➤</button>
   </form>
@@ -186,15 +191,21 @@ function addMsg(role,text,old){
   d.className="msg "+(role==="user"?"user":"teacher")+(old?" old":"");
   d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
 }
-function speak(text){
-  if(!sound||!("speechSynthesis" in window))return;
+function speak(text,done){
+  const finish=()=>{if(done)done();};
+  if(!sound||!("speechSynthesis" in window)){finish();return;}
   const voices=speechSynthesis.getVoices();
   const vi=voices.find(v=>/^vi/i.test(v.lang));
-  if(!vi){$("voiceNote").textContent="Máy của con chưa có giọng đọc tiếng Việt, thầy trả lời bằng chữ nhé.";return;}
+  if(!vi){$("voiceNote").textContent="Máy của con chưa có giọng đọc tiếng Việt, thầy trả lời bằng chữ nhé.";finish();return;}
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang=vi.lang||"vi-VN";u.rate=.9;u.pitch=.95;
+  let called=false;const once=()=>{if(!called){called=true;finish();}};
+  u.onend=once;u.onerror=once;
   speechSynthesis.speak(u);
+  // iOS sometimes never fires onend for long text: safety timer
+  setTimeout(once,Math.min(60000,4000+text.length*140));
 }
+if("speechSynthesis" in window)speechSynthesis.getVoices();
 $("soundBtn").onclick=()=>{
   sound=!sound;
   $("soundBtn").textContent=sound?"Giọng đọc: Bật":"Giọng đọc: Tắt";
@@ -215,14 +226,16 @@ const FALLBACK=[
 ];
 let fbIdx=0;
 
-async function ask(text,isRetry){
+async function ask(text,isRetry,voice){
   loadLazyMedia();
   if(busy)return;busy=true;if(!isRetry)turns++;
   if(!isRetry){addMsg("user",text);history.push({role:"user",text});saveGuest();}
   if(isCrisis(text)){
     $("crisis").style.display="block";setState("thinking");
     const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
-    addMsg("model",reply);history.push({role:"model",text:reply});speak(reply);
+    addMsg("model",reply);history.push({role:"model",text:reply});
+    if(voice)stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
+    speak(reply);
     busy=false;return;
   }
   setState("thinking");
@@ -245,12 +258,16 @@ async function ask(text,isRetry){
     setState("greeting");
     const err=addMsg("model","Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
-    btn.onclick=()=>{err.remove();ask(text,true);};
-    err.appendChild(btn);busy=false;return;
+    btn.onclick=()=>{err.remove();ask(text,true,voice);};
+    err.appendChild(btn);
+    if(voice)stopTalk("Mạng đang chập chờn. Con bấm Thử lại, hoặc bấm Nói chuyện với thầy để nói tiếp.");
+    busy=false;return;
   }
   setState("answer");
-  addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();speak(reply);
-  if(!token&&turns===3)addMsg("model","Con đăng nhập ở góc trên nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");
+  addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
+  if(voice&&talkOn)setTalkStatus("Thầy đang trả lời con…");
+  speak(reply,()=>{if(voice&&talkOn)listen();});
+  if(!token&&turns===3)addMsg("model","Con đăng nhập ở nút phía dưới nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");
   setTimeout(()=>{if(state==="answer")setState("greeting");},9000);
   busy=false;
 }
@@ -260,18 +277,135 @@ $("form").onsubmit=e=>{e.preventDefault();const t=input.value.trim();if(!t)retur
 document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{$("chips").style.display="none";ask(b.textContent.trim());});
 input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,130)+"px";});
 
+/* ---- Nói chuyện trực tiếp: nghe -> thầy nghĩ -> thầy đọc -> nghe tiếp ---- */
+let talkOn=false,rec=null,mediaStream=null,mediaRec=null,audioCtx=null,emptyRounds=0;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){
-  const rec=new SR();rec.lang="vi-VN";rec.interimResults=false;
-  rec.onresult=e=>{const t=e.results[0][0].transcript.trim();if(t){$("chips").style.display="none";ask(t);}};
-  rec.onend=()=>{$("mic").classList.remove("rec");if($("voiceNote").textContent.startsWith("Thầy đang nghe"))$("voiceNote").textContent="";};
-  rec.onerror=e=>{$("mic").classList.remove("rec");
-    $("voiceNote").textContent=(e.error==="not-allowed"||e.error==="service-not-allowed")
-      ?"Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt, hoặc gõ chữ cho thầy nhé."
-      :"Thầy chưa nghe rõ, con nói lại hoặc gõ chữ cho thầy nhé.";};
-  $("mic").onclick=()=>{try{rec.start();$("mic").classList.add("rec");$("voiceNote").textContent="Thầy đang nghe con nói đây…";}catch(e){}};
-}else{
-  $("mic").onclick=()=>{$("voiceNote").textContent="Máy của con chưa hỗ trợ nói trực tiếp, con gõ chữ cho thầy nhé.";input.focus();};
+function setTalkStatus(t){$("talkStatus").textContent=t;}
+function talkUi(){
+  const b=$("talkBtn");
+  b.textContent=talkOn?"⏹ Dừng nói chuyện":"🎙 Nói chuyện với thầy";
+  b.classList.toggle("on",talkOn);
+  b.setAttribute("aria-pressed",String(talkOn));
+}
+function stopTalk(msg){
+  talkOn=false;talkUi();
+  if(rec){try{rec.abort();}catch(e){}rec=null;}
+  if(mediaRec&&mediaRec.state!=="inactive"){try{mediaRec.stop();}catch(e){}}
+  mediaRec=null;
+  if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null;}
+  if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  $("talkLive").textContent="";
+  setTalkStatus(msg||"Đã dừng. Khi nào muốn nói tiếp, con bấm nút Nói chuyện với thầy nhé.");
+  setState("greeting");
+}
+async function startTalk(){
+  loadLazyMedia();
+  if(!SR&&!(navigator.mediaDevices&&window.MediaRecorder)){
+    setTalkStatus("Máy của con chưa hỗ trợ nói trực tiếp. Con gõ chữ ở ô dưới, thầy vẫn nghe con nhé.");
+    input.focus();return;
+  }
+  if(!sound){sound=true;$("soundBtn").textContent="Giọng đọc: Bật";$("soundBtn").setAttribute("aria-pressed","true");}
+  talkOn=true;emptyRounds=0;talkUi();
+  $("chips").style.display="none";
+  listen();
+}
+$("talkBtn").onclick=()=>{talkOn?stopTalk():startTalk();};
+
+function listen(){
+  if(!talkOn||busy)return;
+  setState("greeting");
+  $("talkLive").textContent="";
+  setTalkStatus("Thầy đang nghe con nói đây…");
+  if(SR)listenSR();else listenRecord();
+}
+function heard(text){
+  text=(text||"").trim();
+  if(!talkOn)return;
+  if(!text){
+    emptyRounds++;
+    if(emptyRounds>=4){stopTalk("Thầy chưa nghe thấy con nói. Con kiểm tra micro rồi bấm Nói chuyện với thầy lại nhé, hoặc gõ chữ cho thầy.");return;}
+    setTalkStatus("Thầy chưa nghe rõ, con nói lại nhé…");
+    setTimeout(listen,500);return;
+  }
+  emptyRounds=0;
+  $("talkLive").textContent="Con vừa nói: “"+text+"”";
+  setTalkStatus("Thầy đang nghĩ…");
+  ask(text,false,true);
+}
+function listenSR(){
+  rec=new SR();rec.lang="vi-VN";rec.interimResults=true;rec.continuous=false;
+  let finalText="";
+  rec.onresult=e=>{
+    let interim="";
+    for(const r of e.results){if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript;}
+    $("talkLive").textContent=(finalText+interim)?"Con đang nói: “"+(finalText+interim).trim()+"”":"";
+  };
+  rec.onerror=e=>{
+    if(!talkOn)return;
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+      stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");input.focus();
+    }else if(e.error==="no-speech"||e.error==="aborted"){
+      /* onend will restart or count empty */
+    }else{
+      setTalkStatus("Thầy chưa nghe rõ, con nói lại nhé…");
+    }
+  };
+  rec.onend=()=>{
+    const t=finalText;rec=null;
+    if(!talkOn||busy)return;
+    heard(t);
+  };
+  try{rec.start();}catch(e){setTimeout(listen,600);}
+}
+async function listenRecord(){
+  try{
+    if(!mediaStream)mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  }catch(e){
+    stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");input.focus();return;
+  }
+  if(!talkOn)return;
+  const mime=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})||"";
+  const chunks=[];let spoke=false,silenceStart=0;const started=Date.now();
+  try{mediaRec=mime?new MediaRecorder(mediaStream,{mimeType:mime}):new MediaRecorder(mediaStream);}
+  catch(e){stopTalk("Máy của con chưa ghi âm được. Con gõ chữ cho thầy nhé.");input.focus();return;}
+  mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  mediaRec.onstop=async()=>{
+    const type=(mediaRec&&mediaRec.mimeType)||mime||"audio/mp4";mediaRec=null;
+    if(!talkOn)return;
+    if(!spoke||!chunks.length){heard("");return;}
+    setTalkStatus("Thầy đang nghe lại lời con…");
+    try{
+      const blob=new Blob(chunks,{type});
+      const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.onerror=rej;fr.readAsDataURL(blob);});
+      const r=await fetch(API+"/agent/listen",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({audio:b64,mime:type.split(";")[0]})});
+      const d=await r.json().catch(()=>({}));
+      heard(r.ok&&d.ok?d.text:"");
+    }catch(e){heard("");}
+  };
+  mediaRec.start(250);
+  // Silence detection: stop after speech + 1.4s quiet, or 30s max, or 8s no speech
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const src=audioCtx.createMediaStreamSource(mediaStream);
+    const an=audioCtx.createAnalyser();an.fftSize=512;src.connect(an);
+    const buf=new Uint8Array(an.frequencyBinCount);
+    const tick=()=>{
+      if(!talkOn||!mediaRec||mediaRec.state==="inactive")return;
+      an.getByteTimeDomainData(buf);
+      let sum=0;for(const v of buf){const d=(v-128)/128;sum+=d*d;}
+      const rms=Math.sqrt(sum/buf.length),now=Date.now();
+      if(rms>0.035){spoke=true;silenceStart=0;$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
+      else if(spoke){if(!silenceStart)silenceStart=now;
+        if(now-silenceStart>1400){try{mediaRec.stop();}catch(e){}return;}}
+      if(now-started>30000||(!spoke&&now-started>8000)){try{mediaRec.stop();}catch(e){}return;}
+      setTimeout(tick,120);
+    };
+    tick();
+  }catch(e){
+    setTimeout(()=>{if(mediaRec&&mediaRec.state!=="inactive"){spoke=true;try{mediaRec.stop();}catch(x){}}},10000);
+  }
 }
 
 function authUi(){
@@ -339,7 +473,7 @@ async function loadHistory(justLoggedIn){
   addMsg("model","Chào con thân mến. Bạn hãy kể ra những điều trong lòng, thầy đang lắng nghe đây.");
 })();
 </script>
-<script src="assets/teacher/birth.js?v=20261218b"></script>
+<script src="assets/teacher/birth.js?v=20261218c"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var hadController=!!navigator.serviceWorker.controller;var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||!hadController)return;reloaded=true;try{if(sessionStorage.getItem('dhtl_sw_reloaded'))return;sessionStorage.setItem('dhtl_sw_reloaded','1');}catch(e){}location.reload();});}</script>
 </body>
 </html>

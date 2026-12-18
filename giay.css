@@ -85,3 +85,11 @@ nav a{border:0!important;padding:8px 7px!important;font-size:15px!important;min-
 .dailyCard p{margin:5px 0!important}
 .dailySub{color:var(--muc-nhat);font-size:15px}
 .dailyBtn{background:transparent!important;color:var(--son)!important;border:1px solid var(--son)!important;border-radius:7px;padding:11px 18px;font-size:16px;font-weight:600;min-height:48px;cursor:pointer;margin-top:8px}
+
+/* nút nói chuyện trực tiếp ngay dưới khung thầy */
+#talkBar{padding:12px 0 4px}
+#talkBtn{width:100%;min-height:64px;font-size:21px;font-weight:700;cursor:pointer;
+  background:var(--son)!important;color:#fff!important;border:0!important;border-radius:7px!important}
+#talkBtn.on{background:var(--muc)!important}
+#talkStatus{margin:9px 0 0;font-size:16px;color:var(--muc);text-align:left}
+#talkLive{margin:4px 0 0;font-size:16px;color:var(--muc-nhat);min-height:24px;text-align:left}
