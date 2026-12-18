@@ -31,11 +31,11 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 nav a,header button{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:0 14px 16px;display:flex;flex-direction:column}
 .stage{position:relative;border-radius:22px;overflow:hidden;background:#241b12;aspect-ratio:4/4.4;max-height:52dvh;width:100%}
-.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.05s ease-in-out}
 .stage .on{opacity:1}
-.stage img.still{transition:opacity 1.1s ease}
-.stage img.still.on{animation:kenburns 9s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06) translateY(-1.2%)}}
+.stage img.still{transition:opacity 1.2s ease-in-out}
+.stage img.still.on{animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.035) translateY(-.7%)}}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 38%,transparent 62%,rgba(20,16,12,.28));z-index:2}
 .stage .badge{z-index:3}
 @media (prefers-reduced-motion:reduce){.stage img.still.on{animation:none}}
@@ -238,21 +238,53 @@ function startSlideshow(){
   slideTimer=setInterval(()=>{
     if(state!=="greeting"||videoShowing()||document.hidden)return;
     slideIdx=(slideIdx+1)%slideOrder.length;showStill(slideOrder[slideIdx]);
-  },5200);
+  },7000);
 }
 if("requestIdleCallback" in window)requestIdleCallback(loadStills,{timeout:4000});
 else setTimeout(loadStills,1800);
-let state="greeting";
-function setState(s){
-  state=s;loadMedia(s);
+let state="",stateSince=0,pendingState=null,pendingTimer=null;
+/* Chuyen canh doi that (thay gop y 16:42): crossfade 1,05s chong hai lop,
+   chi doi trang thai o diem yen (ranh gioi nhip ~2,4s) sau khi giu toi thieu
+   2,6s, khong cat giua cu dong, khong nhay lien tuc. Chen loi/khung hoang
+   duoc uu tien hon (giu toi thieu 0,7s) nhung van mem. Video ra tiep tuc
+   chay suot crossfade roi moi dung; toc do phat tu nhien 1x; lap mem o
+   cuoi doan bang giam sang nhe truoc diem noi. */
+const URGENT={listening:700,comfort:700};
+function applyState(s){
+  state=s;stateSince=Date.now();loadMedia(s);
   for(const k of Object.keys(videos)){
     const v=videos[k],on=k===s;
+    v.playbackRate=1;
     if(on&&v.readyState>=2){v.classList.add("on");showStill("__none__");v.play().catch(()=>{});}
     else if(on){showStill(stillFor[s]||"front");
       v.addEventListener("canplay",()=>{if(state===k){v.classList.add("on");showStill("__none__");v.play().catch(()=>{});}},{once:true});
       v.addEventListener("error",()=>{if(state===k)showStill(stillFor[k]||"front");v.classList.remove("on");},{once:true});}
-    else{v.classList.remove("on");v.pause();}
+    else if(v.classList.contains("on")){v.classList.remove("on");
+      setTimeout(()=>{if(state!==k)v.pause();},1150);}
   }
+}
+function setState(s){
+  if(s===state){pendingState=null;if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null;}loadMedia(s);return;}
+  pendingState=s;loadMedia(s);
+  if(pendingTimer)return;
+  const tick=()=>{
+    pendingTimer=null;
+    if(!pendingState||pendingState===state)return;
+    const held=Date.now()-stateSince,minHold=URGENT[pendingState]||2600;
+    const phase=held%2400,calm=phase<450||held>=5200;
+    if(held>=minHold&&(calm||URGENT[pendingState])){
+      const next=pendingState;pendingState=null;applyState(next);return;
+    }
+    pendingTimer=setTimeout(tick,Math.min(450,Math.max(80,minHold-held)));
+  };
+  tick();
+}
+for(const v of Object.values(videos)){
+  v.addEventListener("timeupdate",()=>{
+    if(!v.duration||!v.classList.contains("on"))return;
+    const left=v.duration-v.currentTime;
+    v.style.opacity=left<0.55?"0.72":"";
+  });
 }
 setState("greeting");
 
