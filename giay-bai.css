@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — giấy mực cho trang bài viết (18/12/2026)
    Nạp giay.css rồi gỡ khung navy/vàng cũ của bài viết.
    Gộp vào giay.css khi tab Đồng Hành rảnh tay. */
-@import url('giay.css?v=20261218m');
+@import url('giay.css?v=20261218n');
 header.site{background:var(--giay)!important;color:var(--muc)!important;
   border-bottom:1px solid var(--ke);padding:10px 16px}
 header.site .brand{color:var(--muc)!important;font-size:19px}
@@ -25,3 +25,6 @@ footer.site .brand{color:var(--muc)!important;justify-content:flex-start}
 footer.site nav.foot{justify-content:flex-start}
 footer.site nav.foot a{color:var(--son)!important;min-height:48px}
 footer.site p{margin-left:0}
+
+/* mobile-toi-bai: muc luc/CTA cham du 48 tren dien thoai */
+nav.toc a,.cta a{min-height:48px;display:inline-flex;align-items:center}
