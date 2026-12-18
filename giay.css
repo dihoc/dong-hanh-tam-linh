@@ -265,3 +265,29 @@ body.homeApp .stage img.still.on{animation-name:kenburnsTop}
   body.homeApp.kb .stage{width:min(100%,calc(18dvh*0.879))!important;max-height:18dvh!important}
   body.homeApp header button{min-height:48px}
 }
+
+/* Hoi dong 19/12 06:19: ngon ngu chuyen dong 3D dong nhat toan site.
+   Cung mot nhip: vao trang mo dan len, the noi nhe, nut nhan xuong,
+   menu day kinh mo, chuyen trang muot (View Transitions neu may ho tro).
+   Giam chuyen dong: dung yen het. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:dhOut .28s ease both}
+::view-transition-new(root){animation:dhIn .38s cubic-bezier(.22,.8,.3,1) both}
+@keyframes dhOut{to{opacity:0;transform:translateY(-8px)}}
+@keyframes dhIn{from{opacity:0;transform:translateY(14px)}}
+:root{--dh-ease:cubic-bezier(.22,.8,.3,1);--dh-shadow:0 14px 34px rgba(43,33,24,.16)}
+main section,main article,main .card,main .libcard{animation:dhRise .55s var(--dh-ease) both}
+@keyframes dhRise{from{opacity:0;transform:translateY(16px)}}
+main .card,main .libcard,main .que,main .packCard{transition:transform .25s var(--dh-ease),box-shadow .25s var(--dh-ease);transform-style:preserve-3d}
+@media (hover:hover){main .card:hover,main .libcard:hover,main .que:hover{transform:translateY(-4px) rotateX(2deg);box-shadow:var(--dh-shadow)}}
+main button,main .btn,main a.btn{transition:transform .16s ease,box-shadow .16s ease}
+main button:active,main .btn:active{transform:translateY(2px) scale(.99)}
+.dh-bottomnav{background:rgba(251,249,244,.88)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 -10px 30px rgba(43,33,24,.12)}
+.dh-bottomnav a{transition:transform .2s var(--dh-ease),background .2s ease}
+.dh-bottomnav a:active{transform:scale(.94)}
+.dh-bottomnav a.dh-on svg{transform:translateY(-2px)}
+.dh-bottomnav a svg{transition:transform .25s var(--dh-ease)}
+@media (prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root),main section,main article,main .card,main .libcard{animation:none!important}
+ main .card,main .libcard,main button,.dh-bottomnav a{transition:none!important}
+}
