@@ -110,3 +110,6 @@ nav.menu a{min-height:52px!important}
 }
 
 #talkBar{position:sticky;bottom:0;background:var(--giay,#fbf9f4);z-index:5;padding-bottom:8px}
+
+/* chan trang trang con: link cham du 48px tren dien thoai */
+footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
