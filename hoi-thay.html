@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="preconnect" href="https://api.lll.vn" crossorigin>
+<link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hỏi thầy — Đồng Hành Tâm Linh</title>
+<meta name="description" content="Ngồi xuống cùng vị thầy Đồng Hành, kể điều đang nặng trong lòng. Thầy lắng nghe, hỏi từng câu và đồng hành cùng con.">
+<link rel="canonical" href="https://lll.vn/hoi-thay.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="https://api.lll.vn/icon-180.png">
+<meta name="theme-color" content="#fbf9f4">
+<meta property="og:title" content="Đồng Hành Tâm Linh — Vị thầy lắng nghe con">
+<meta property="og:description" content="Con hãy kể ra những điều trong lòng.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lll.vn/hoi-thay.html">
+<meta property="og:image" content="https://lll.vn/assets/og-teacher.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="https://api.lll.vn/icon-180.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#14100c;color:#f5efe4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+header{display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;margin-right:auto}
+.brand small{display:block;font-weight:400;font-size:12px;color:#cbbfa5}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a,header button{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:0 14px 16px;display:flex;flex-direction:column}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:#241b12;aspect-ratio:4/4.4;max-height:52dvh;width:100%}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.05s ease-in-out}
+.stage .on{opacity:1}
+.stage img.still{transition:opacity 1.2s ease-in-out}
+.stage img.still.on{animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.035) translateY(-.7%)}}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 38%,transparent 62%,rgba(20,16,12,.28));z-index:2}
+.stage .badge{z-index:3}
+@media (prefers-reduced-motion:reduce){.stage img.still.on{animation:none}}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(20,16,12,.72);padding:6px 12px;border-radius:999px;font-size:13px}
+#log{flex:1;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:10px;min-height:120px}
+.msg{max-width:92%;padding:12px 16px;border-radius:18px;font-size:18px;line-height:1.5;white-space:pre-wrap}
+.teacher{background:#2a2118;align-self:flex-start;border-bottom-left-radius:6px}
+.user{background:#f5efe4;color:#241b12;align-self:flex-end;border-bottom-right-radius:6px}
+.old{opacity:.55}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 10px}
+.chips button{background:transparent;color:#e8dcc2;border:1px solid #6b563c;border-radius:999px;padding:10px 16px;font-size:16px;min-height:48px;cursor:pointer}
+.composer{display:flex;gap:8px;align-items:flex-end}
+#input{flex:1;font-size:18px;padding:14px;border-radius:18px;border:1px solid #4a3a28;background:#241b12;color:#f5efe4;resize:none;min-height:56px;max-height:130px;font-family:inherit}
+.big{width:56px;height:56px;border-radius:50%;border:0;font-size:24px;cursor:pointer;flex:none}
+#send{background:#f5efe4;color:#241b12}
+#mic{background:#2a2118;color:#f5efe4;border:1px solid #4a3a28}
+#mic.rec{background:#8c2f22}
+.note{font-size:13px;color:#cbbfa5;text-align:center;padding:10px 6px 0;line-height:1.5}
+#crisis{display:none;background:#3a1710;border:1px solid #b3543f;border-radius:18px;padding:16px;margin:12px 0;font-size:18px;line-height:1.55}
+#crisis a{display:inline-block;background:#f5efe4;color:#7c2415;font-weight:700;border-radius:999px;padding:12px 22px;margin:10px 8px 0 0;text-decoration:none;font-size:19px}
+#crisis button{background:transparent;color:#f5efe4;border:1px solid #b3543f;border-radius:999px;padding:12px 18px;font-size:16px;min-height:48px;cursor:pointer}
+dialog{border:1px solid #4a3a28;background:#241b12;color:#f5efe4;border-radius:22px;padding:22px;width:min(92vw,420px)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{margin:0 0 6px;font-size:22px}
+dialog label{display:block;margin:14px 0 6px;font-size:16px}
+dialog input{width:100%;font-size:18px;padding:14px;border-radius:14px;border:1px solid #4a3a28;background:#14100c;color:#f5efe4}
+dialog .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+dialog button{flex:1;min-height:52px;border-radius:999px;font-size:17px;cursor:pointer;border:1px solid #4a3a28;background:#2a2118;color:#f5efe4;padding:10px}
+dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
+#authMsg{color:#f0b49a;min-height:22px;margin-top:10px;font-size:15px}
+.privacy{font-size:14px;color:#cbbfa5;line-height:1.55}
+.typing{display:inline-flex;gap:5px;align-items:center}
+.typing i{width:8px;height:8px;border-radius:50%;background:#cbbfa5;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.retry{display:block;margin-top:10px;background:#f5efe4;color:#241b12;border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:700;min-height:48px;cursor:pointer}
+#send:disabled{opacity:.45}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none}}
+
+/* Ong xam moi ngay: phan dau tien duoi vi thay, giay muc */
+#xamBox{background:#fbf9f4;color:#2b2118;border:1px solid #ddd2bf;border-radius:14px;padding:16px 14px;margin:12px 0 4px;text-align:center}
+#xamBox h2{font-family:Lora,Georgia,serif;font-size:22px;margin:0 0 4px;color:#2b2118}
+#xamBox .xamSub{font-size:15px;color:#5c4a36;margin:0 0 12px;line-height:1.5}
+#xamTubeWrap{position:relative;height:190px;display:flex;align-items:flex-end;justify-content:center;margin:4px 0 10px}
+#xamTube{position:relative;width:104px;height:150px;background:linear-gradient(90deg,#6d4c2f,#9a6b3f 30%,#7d5636 55%,#5d3f27);border-radius:10px 10px 16px 16px;box-shadow:inset 0 -14px 22px rgba(0,0,0,.35),inset 0 8px 10px rgba(255,235,200,.25)}
+#xamTube::before{content:"";position:absolute;left:6px;right:6px;top:-7px;height:14px;border-radius:50%;background:#3d2a18;box-shadow:inset 0 3px 6px #000}
+#xamTube::after{content:"福";position:absolute;left:50%;top:52px;transform:translateX(-50%);width:44px;height:44px;line-height:44px;border-radius:50%;background:#8c2f22;color:#f7e8c9;font-size:24px;font-family:Lora,Georgia,serif}
+#xamSticks{position:absolute;left:50%;bottom:138px;transform:translateX(-50%);width:84px;height:64px}
+#xamSticks i{position:absolute;bottom:0;width:5px;border-radius:3px 3px 0 0;background:linear-gradient(#e8cf9f,#c9a35f);transform-origin:bottom center}
+#xamTubeWrap.shaking #xamTube,#xamTubeWrap.shaking #xamSticks{animation:xamShake .16s ease-in-out infinite alternate}
+@keyframes xamShake{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(4px) rotate(3deg)}}
+#xamTubeWrap.shaking #xamSticks{transform:translateX(-50%)}
+#xamFall{position:absolute;left:calc(50% + 58px);bottom:120px;width:9px;height:92px;border-radius:4px;background:linear-gradient(#f0dcae,#c9a35f);opacity:0;transform:rotate(24deg)}
+#xamFall.drop{animation:xamDrop 1s ease-in forwards}
+@keyframes xamDrop{0%{opacity:0;transform:translateY(-46px) rotate(10deg)}25%{opacity:1}100%{opacity:1;transform:translateY(58px) rotate(38deg)}}
+@media (prefers-reduced-motion:reduce){#xamTubeWrap.shaking #xamTube,#xamTubeWrap.shaking #xamSticks,#xamFall.drop{animation:none}#xamFall.drop{opacity:1}}
+#xamWish{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin-bottom:10px;text-align:left}
+#xamBtn{display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer}
+#xamBtn:disabled{opacity:.55}
+#xamMsg{font-size:15px;color:#5c4a36;margin-top:8px;line-height:1.5}
+#xamKeo{display:none;gap:18px;justify-content:center;margin:10px 0}
+#xamKeo i{width:44px;height:44px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(#a33b2a,#7c2415);display:block;transition:transform .5s}
+#xamKeo i.flat{background:linear-gradient(#e8cf9f,#c9a35f)}
+#xamResult{text-align:left;margin-top:12px}
+#xamResult .xamCard{background:#fffdf6;border:1px solid #cbbd8f;border-radius:12px;padding:14px;margin-bottom:12px}
+#xamResult .xamNo{font-family:Lora,Georgia,serif;font-size:20px;font-weight:700}
+#xamResult .xamHang{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:700;margin-left:8px;vertical-align:2px}
+#xamResult .hang-thuong{background:#dcebd2;color:#2e5b23}
+#xamResult .hang-trung{background:#f3e5c3;color:#7a5a14}
+#xamResult .hang-ha{background:#f6d9d2;color:#8c2f22}
+#xamResult .xamTho{font-family:Lora,Georgia,serif;font-size:18px;line-height:1.7;margin:10px 0;color:#2b2118}
+#xamResult .xamTich{font-size:15px;color:#5c4a36;line-height:1.55}
+#xamResult .xamRead{font-size:17px;line-height:1.65;white-space:pre-wrap;color:#2b2118}
+#xamFuBtn{display:block;width:100%;min-height:58px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer;margin-top:12px}
+
+/* Trang chu 3D dong xin xam (hoi dong 19/12/2026): ong xam trung tam,
+   vi thay hien dien hai hoa, hoi truc tiep o menu day. CSS 3D nhe,
+   khong tai mo hinh, may yeu/giam chuyen dong thi dung yen. */
+#xamBox{background:radial-gradient(120% 90% at 50% 0%,#fffdf6,#f6ecd8 70%,#efe0c4);overflow:hidden}
+#xamScene{perspective:760px;position:relative}
+#xamTubeWrap{transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
+#xamTube{transform-style:preserve-3d;animation:xamFloat 5.2s ease-in-out infinite}
+@keyframes xamFloat{0%,100%{transform:rotateY(-7deg) translateY(0)}50%{transform:rotateY(7deg) translateY(-5px)}}
+#xamSticks{transform-style:preserve-3d}
+#xamSticks i{box-shadow:1px 0 2px rgba(90,60,20,.35)}
+#xamGlow{position:absolute;left:50%;bottom:6px;width:190px;height:34px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(140,47,34,.28),transparent 70%);border-radius:50%}
+#xamSmoke{position:absolute;left:50%;bottom:150px;width:0;height:0;pointer-events:none}
+#xamSmoke i{position:absolute;bottom:0;width:9px;height:9px;border-radius:50%;background:rgba(180,165,140,.5);filter:blur(3px);animation:xamSmokeUp 4.6s ease-in infinite}
+#xamSmoke i:nth-child(2){left:-16px;animation-delay:1.5s}
+#xamSmoke i:nth-child(3){left:14px;animation-delay:3s}
+@keyframes xamSmokeUp{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.75}100%{transform:translateY(-96px) translateX(12px) scale(2.1);opacity:0}}
+#xamTubeWrap.shaking #xamTube{animation:xamShake3d .15s ease-in-out infinite alternate}
+@keyframes xamShake3d{from{transform:rotateY(-13deg) rotateZ(-4deg) translateX(-5px)}to{transform:rotateY(13deg) rotateZ(4deg) translateX(5px)}}
+#xamFall.drop{animation:xamDrop3d 1.05s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes xamDrop3d{0%{opacity:0;transform:translateY(-52px) rotateX(70deg) rotateZ(8deg)}30%{opacity:1}70%{transform:translateY(40px) rotateX(-24deg) rotateZ(30deg)}100%{opacity:1;transform:translateY(58px) rotateX(0) rotateZ(38deg)}}
+@media (prefers-reduced-motion:reduce){#xamTube,#xamSmoke i{animation:none}#xamSmoke{display:none}}
+.dh-bottomnav a#navAsk{color:#8c2f22!important;font-weight:700}
+.dh-bottomnav a#navAsk svg{width:27px;height:27px;background:#8c2f22;color:#fff;border-radius:50%;padding:5px;box-sizing:border-box}
+#talkBar.pulse #talkBtn{animation:talkPulse 1s ease-in-out 3}
+@keyframes talkPulse{50%{transform:scale(1.035)}}
+/* Hoi dong 19/12 06:19: lam lai that chuan - canh 3D WebGL that,
+   son mai den + vang, dong nhat chuyen dong toan site (giay.css). */
+#xamBox{background:radial-gradient(130% 100% at 50% -10%,#3a2417,#211510 58%,#170f0a);border:1px solid #5a3d22;border-radius:20px;padding:20px 16px 18px;box-shadow:0 18px 44px rgba(23,15,10,.45),inset 0 1px 0 rgba(232,207,159,.22)}
+#xamBox h2{color:#f3dfae;font-size:26px;letter-spacing:.01em}
+#xamBox .xamSub{color:#d8c39a;font-size:16px}
+#xamScene{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(90% 75% at 50% 30%,rgba(217,169,79,.20),transparent 62%),linear-gradient(#2b1a10,#1a110a 72%,#120b07);box-shadow:inset 0 0 0 1px rgba(217,169,79,.28),inset 0 -30px 50px rgba(0,0,0,.5)}
+#xamCanvas{display:block;width:100%;height:340px;touch-action:pan-y}
+body:not(.xam3d-on) #xamCanvas{display:none}
+body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{display:none}
+#xamWish{background:rgba(251,249,244,.96);margin-top:14px;min-height:54px}
+#xamBtn{background:linear-gradient(180deg,#a83a26,#7c2415);box-shadow:0 10px 24px rgba(124,36,21,.45),inset 0 1px 0 rgba(255,220,180,.35);border-radius:14px;transition:transform .18s ease,box-shadow .18s ease}
+#xamBtn:active{transform:translateY(2px) scale(.99)}
+#xamMsg{color:#e6d3ab}
+#xamResult .xamCard{border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+#xamResult .xamRead{color:#f5efe4}
+@media (max-width:640px){#xamCanvas{height:320px}}
+</style>
+<link rel="stylesheet" href="giay.css?v=20261219g"></head>
+<body class="homeApp">
+<header>
+  <div class="brand">Đồng Hành Tâm Linh<small>Vị thầy lắng nghe con</small></div>
+  <nav>
+    <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="Vị thầy Đồng Hành">
+    <img id="poster" class="still on" src="" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high"><script src="assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
+    <img id="stillThreeQuarter" class="still" alt="" aria-hidden="true">
+    <img id="stillSide" class="still" alt="" aria-hidden="true">
+    <img id="stillWide" class="still" alt="" aria-hidden="true">
+    <video id="vGreeting" muted loop playsinline preload="none"></video>
+    <video id="vListening" muted loop playsinline preload="none"></video>
+    <video id="vThinking" muted loop playsinline preload="none"></video>
+    <video id="vCasting" muted loop playsinline preload="none"></video>
+    <video id="vAnswer" muted loop playsinline preload="none"></video>
+    <video id="vComfort" muted loop playsinline preload="none"></video>
+    <video id="vEnding" muted loop playsinline preload="none"></video>
+    <span class="badge">Nhân vật đồng hành AI</span>
+  </section>
+
+
+
+  <div id="talkBar">
+    <button id="talkBtn" type="button">🎙 Nói chuyện với thầy</button>
+    <p id="talkStatus" aria-live="polite">Bấm nút rồi nói, thầy nghe và trả lời bằng giọng nói.</p>
+    <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button>
+    <p id="talkLive" aria-live="polite"></p>
+  </div>
+
+  <div id="crisis" role="alert">
+    <strong>Thầy ở đây với con.</strong><br>
+    Nếu con đang nghĩ tới việc làm hại mình, xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này. Con không phải chịu một mình.
+    <br><a href="tel:115">Gọi 115</a>
+    <button id="crisisOk" type="button">Con đã ổn hơn</button>
+  </div>
+
+  <div id="log" aria-live="polite"></div>
+
+  <div class="chips" id="chips" hidden>
+    <button type="button">Con lo chuyện công việc</button>
+    <button type="button">Con muốn xem một việc</button>
+    <button type="button">Con chỉ muốn kể</button>
+  </div>
+
+  <form class="composer" id="form">
+    <textarea id="input" rows="1" placeholder="Con hãy kể ra những điều trong lòng…" aria-label="Kể cho thầy nghe"></textarea>
+    <button class="big" id="send" type="submit" aria-label="Gửi">➤</button>
+  </form>
+  <p class="note" id="voiceNote"></p>
+  <div id="subLinks" class="quickRow">
+    <button id="todayBtn" type="button" aria-expanded="false">Hôm nay của con</button>
+  </div>
+  <div id="todayBox" hidden></div>
+  <p class="note">Chuyện con kể chỉ lưu trong tài khoản của con, xoá được bất cứ lúc nào. Vị thầy là nhân vật đồng hành AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
+</main>
+
+<dialog id="authDlg">
+  <h2 id="authTitle">Đăng nhập để thầy nhớ con</h2>
+  <p class="privacy">Đăng nhập rồi, thầy nhớ chuyện của con qua từng lần ghé, kể cả khi con đổi điện thoại.</p>
+  <div id="authForm">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email">
+    <label for="password">Mật khẩu</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <div id="authMsg"></div>
+    <div class="row">
+      <button class="primary" id="loginBtn" type="button">Đăng nhập</button>
+      <button id="registerBtn" type="button">Tạo tài khoản</button>
+    </div>
+  </div>
+  <div id="authDone" hidden>
+    <p class="privacy">Thầy đang nhớ con. Chuyện con kể được lưu trong tài khoản của con.</p>
+    <div class="row">
+      <button id="logoutBtn" type="button">Đăng xuất</button>
+      <button id="wipeBtn" type="button">Xoá điều thầy nhớ về con</button>
+    </div>
+  </div>
+  <div class="row"><button id="authClose" type="button">Đóng</button></div>
+</dialog>
+
+<script>
+"use strict";
+const API="https://api.lll.vn";
+const $=id=>document.getElementById(id);
+const log=$("log"),input=$("input");
+let history=[],sound=localStorage.getItem("dhtl_sound")!=="0",token=localStorage.getItem("dhtl_token")||"",busy=false,turns=0;
+
+const videos={greeting:$("vGreeting"),listening:$("vListening"),thinking:$("vThinking"),casting:$("vCasting"),answer:$("vAnswer"),comfort:$("vComfort"),ending:$("vEnding")};
+function mediaUrl(key){
+  const b64=(window.TEACHER_MEDIA||{})[key];if(!b64)return "";
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+}
+/* QT72ob: greeting video (553KB) loads lazily after the page is shown
+   (poster image is inline and paints first), on idle or first
+   interaction. Weak network / data saver: keep the static poster. */
+function weakNet(){const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")));}
+const reduceMotion=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const mediaLoaded={},mediaLoading={},mediaQueue=[];
+let mediaBusy=false;
+/* Tai tuan tu theo uu tien trang thai dang can: 3 video cung luc (~1,7MB)
+   tranh bang thong voi tieng noi; trang thai hien tai nhay len dau hang. */
+function loadMedia(k){
+  if(mediaLoaded[k]||mediaLoading[k]||weakNet()||reduceMotion)return;
+  if(state===k)mediaQueue.unshift(k);else if(!mediaQueue.includes(k))mediaQueue.push(k);
+  pumpMedia();
+}
+function pumpMedia(){
+  if(mediaBusy||!mediaQueue.length)return;
+  const k=mediaQueue.shift();
+  if(mediaLoaded[k]||mediaLoading[k]){pumpMedia();return;}
+  mediaBusy=true;mediaLoading[k]=true;
+  const sc=document.createElement("script");
+  sc.src="assets/teacher/media-"+k+".js?v=20261218b";
+  sc.onload=()=>{mediaBusy=false;mediaLoaded[k]=true;videos[k].src=mediaUrl(k+".mp4");
+    if(state===k)applyState(k);pumpMedia();};
+  sc.onerror=()=>{mediaBusy=false;mediaLoading[k]=false;
+    if(state===k)showStill(stillFor[k]||"front");pumpMedia();};
+  document.head.appendChild(sc);
+}
+function loadGreeting(){loadMedia("greeting");}
+function scheduleGreeting(){
+  if("requestIdleCallback" in window)requestIdleCallback(loadGreeting,{timeout:3000});
+  else setTimeout(loadGreeting,1200);
+}
+if(document.readyState==="complete")scheduleGreeting();
+else window.addEventListener("load",scheduleGreeting,{once:true});
+["pointerdown","keydown","focusin"].forEach(ev=>document.addEventListener(ev,loadGreeting,{once:true,passive:true}));
+let lazyLoaded=false;
+function loadLazyMedia(){
+  if(lazyLoaded||weakNet())return;lazyLoaded=true;
+  for(const k of ["listening","thinking","answer","comfort","ending"])loadMedia(k);
+}
+["focus","pointerdown","keydown"].forEach(ev=>input.addEventListener(ev,loadLazyMedia,{once:true}));
+document.querySelectorAll("#chips button").forEach(b=>b.addEventListener("pointerdown",loadLazyMedia,{once:true}));
+/* Bo anh chuan 4 goc (thay gui 15:46): chinh dien poster + ba phan tu +
+   nghieng + toan canh dinh. Anh goc tai luoi luc ranh; man cho luan phien
+   chuyen canh mem, moi trang thai mot goc anh khop khi video chua san sang
+   hoac mang yeu. Khong chan vong noi. */
+const stillEls={front:$("poster"),threeQuarter:$("stillThreeQuarter"),side:$("stillSide"),wide:$("stillWide")};
+const stillFor={greeting:"front",listening:"threeQuarter",thinking:"side",casting:"side",answer:"front",comfort:"threeQuarter",ending:"wide"};
+let stillsReady=false,stillsLoading=false,slideIdx=0,slideTimer=null;
+const slideOrder=["front","threeQuarter","side","wide"];
+function showStill(key){
+  for(const k of Object.keys(stillEls))stillEls[k].classList.toggle("on",k===key);
+}
+function loadStills(){
+  if(stillsReady||stillsLoading||weakNet())return;stillsLoading=true;
+  const sc=document.createElement("script");
+  sc.src="assets/teacher/stills.js?v=20261218c";
+  sc.onload=()=>{stillsReady=true;const d=window.TEACHER_STILLS||{};
+    stillEls.threeQuarter.src=d.threeQuarter||"";stillEls.side.src=d.side||"";stillEls.wide.src=d.wide||"";
+    startSlideshow();};
+  sc.onerror=()=>{stillsLoading=false;};
+  document.head.appendChild(sc);
+}
+function videoShowing(){return Object.values(videos).some(v=>v.classList.contains("on"));}
+function startSlideshow(){
+  if(slideTimer||!stillsReady)return;
+  slideTimer=setInterval(()=>{
+    if(reduceMotion||state!=="greeting"||videoShowing()||document.hidden)return;
+    slideIdx=(slideIdx+1)%slideOrder.length;showStill(slideOrder[slideIdx]);
+  },7000);
+}
+if("requestIdleCallback" in window)requestIdleCallback(loadStills,{timeout:4000});
+else setTimeout(loadStills,1800);
+let state="",stateSince=0,pendingState=null,pendingTimer=null;
+/* Chuyen canh doi that (thay gop y 16:42): crossfade 1,05s chong hai lop,
+   chi doi trang thai o diem yen (ranh gioi nhip ~2,4s) sau khi giu toi thieu
+   2,6s, khong cat giua cu dong, khong nhay lien tuc. Chen loi/khung hoang
+   duoc uu tien hon (giu toi thieu 0,7s) nhung van mem. Video ra tiep tuc
+   chay suot crossfade roi moi dung; toc do phat tu nhien 1x; lap mem o
+   cuoi doan bang giam sang nhe truoc diem noi. */
+const URGENT={listening:700,thinking:800,casting:800,answer:800,comfort:700,ending:700};
+function applyState(s){
+  state=s;stateSince=Date.now();loadMedia(s);
+  for(const k of Object.keys(videos)){
+    const v=videos[k],on=k===s;
+    v.playbackRate=1;
+    if(on&&reduceMotion){v.classList.remove("on");showStill(stillFor[s]||"front");}
+    else if(on&&v.readyState>=2){v.classList.add("on");showStill("__none__");v.play().catch(()=>{});}
+    else if(on){showStill(stillFor[s]||"front");
+      v.addEventListener("canplay",()=>{if(state===k){v.classList.add("on");showStill("__none__");v.play().catch(()=>{});}},{once:true});
+      v.addEventListener("error",()=>{if(state===k)showStill(stillFor[k]||"front");v.classList.remove("on");},{once:true});}
+    else if(v.classList.contains("on")){v.classList.remove("on");
+      setTimeout(()=>{if(state!==k)v.pause();},1150);}
+  }
+}
+function setState(s){
+  if(s===state){pendingState=null;if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null;}loadMedia(s);return;}
+  pendingState=s;loadMedia(s);
+  if(pendingTimer)return;
+  const tick=()=>{
+    pendingTimer=null;
+    if(!pendingState||pendingState===state)return;
+    const held=Date.now()-stateSince,minHold=URGENT[pendingState]||2600;
+    const phase=held%2400,calm=phase<450||held>=5200;
+    if(held>=minHold&&(calm||URGENT[pendingState])){
+      const next=pendingState;pendingState=null;applyState(next);return;
+    }
+    pendingTimer=setTimeout(tick,Math.min(450,Math.max(80,minHold-held)));
+  };
+  tick();
+}
+for(const v of Object.values(videos)){
+  v.addEventListener("timeupdate",()=>{
+    if(!v.duration||!v.classList.contains("on"))return;
+    const left=v.duration-v.currentTime;
+    v.style.opacity=left<0.55?"0.72":"";
+  });
+}
+setState("greeting");
+/* Khung thay cuon khoi man hinh hoac tab an: dung video tiet kiem pin,
+   quay lai thi chay tiep dung trang thai dang hien. */
+let stageVisible=true;
+function syncVideoPlayback(){
+  const v=videos[state];if(!v)return;
+  if(document.hidden||!stageVisible){if(!v.paused)v.pause();}
+  else if(v.classList.contains("on")&&v.paused)v.play().catch(()=>{});
+}
+document.addEventListener("visibilitychange",syncVideoPlayback);
+if("IntersectionObserver" in window){
+  new IntersectionObserver(es=>{stageVisible=es[0].isIntersecting;syncVideoPlayback();},
+    {threshold:0.15}).observe(document.querySelector(".stage"));
+}
+
+function addMsg(role,text,old){
+  const d=document.createElement("div");
+  d.className="msg "+(role==="user"?"user":"teacher")+(old?" old":"");
+  d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+}
+let teacherAudio=null,lastSpoken="",audioUnlocked=false,speaking=false,playSettle=null,chunkCache=new Map();
+function unlockAudio(){
+  /* iPhone: chi mot phan tu tieng duy nhat, mo khoa ngay trong cu bam roi
+     dung lai cho moi doan. Tao Audio moi sau khi cho mang bi iOS chan phat
+     (thay bao 20:17 khong giao tiep duoc) -> thay nghe ma khong noi. */
+  if(!teacherAudio){try{teacherAudio=new Audio();teacherAudio.preload="auto";}catch(e){}}
+  if(audioUnlocked||!teacherAudio)return;audioUnlocked=true;
+  try{
+    teacherAudio.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+    const p=teacherAudio.play();if(p&&p.catch)p.catch(()=>{audioUnlocked=false;});
+  }catch(e){audioUnlocked=false;}
+}
+function browserSpeak(text,finish){
+  if(!("speechSynthesis" in window)){finish(false);return;}
+  /* Giong nam 20:50: chi dung giong trinh duyet khi chac chan la nam
+     (Nam/NamMinh). iPhone mac dinh Linh la nu -> khong dung, tha hien nut
+     Nghe thay noi con hon thay doi giong nu. */
+  const vi=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang)&&/nam|minh/i.test(v.name)&&!/hoai|linh|nu/i.test(v.name));
+  if(!vi){finish(false);return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang=vi.lang||"vi-VN";u.rate=.9;u.pitch=.85;
+  let called=false;const once=ok=>{if(!called){called=true;finish(ok);}};
+  u.onend=()=>once(true);u.onerror=()=>once(false);
+  speechSynthesis.speak(u);
+  setTimeout(()=>{try{speechSynthesis.cancel();}catch(e){}once(true);},Math.min(60000,8000+text.length*220));
+}
+/* QT72ob: speak in short chunks. First chunk is small so the voice
+   starts fast; later chunks download in parallel (max 3 at a time)
+   while earlier ones play, instead of waiting for the whole reply. */
+let speakGen=0;
+function splitChunks(text){
+  const parts=String(text).replace(/\s+/g," ").trim()
+    .match(/[^.!?…\n]+[.!?…]*/g)||[];
+  const chunks=[];let cur="";
+  const limit=()=>chunks.length===0?45:170;
+  for(let part of parts){
+    part=part.trim();if(!part)continue;
+    while(part.length>limit()){
+      let cut=part.lastIndexOf(",",limit());
+      if(cut<40)cut=part.lastIndexOf(" ",limit());
+      if(cut<40)break;
+      const head=part.slice(0,cut+1).trim();
+      if(cur){chunks.push(cur);cur="";}
+      chunks.push(head);part=part.slice(cut+1).trim();
+    }
+    if(!part)continue;
+    if(cur&&(cur.length+1+part.length)>limit()){chunks.push(cur);cur=part;}
+    else cur=cur?cur+" "+part:part;
+  }
+  if(cur)chunks.push(cur);
+  return chunks.length?chunks:[String(text)];
+}
+async function fetchChunk(chunk,retried){
+  if(chunkCache.has(chunk))return chunkCache.get(chunk);
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+  try{
+    const r=await fetch(API+"/agent/speak",{method:"POST",signal:ctrl.signal,
+      headers:{"Content-Type":"application/json"},body:JSON.stringify({text:chunk})});
+    if(!r.ok)throw new Error("speak "+r.status);
+    const blob=await r.blob();
+    if(!blob.size)throw new Error("empty audio");
+    if(chunkCache.size>40)chunkCache.clear(); chunkCache.set(chunk,blob);
+    return blob;
+  }catch(e){
+    /* Dut ket noi 20:50: mang chap chon thi thu lai mot lan, khong de
+       thay im lang giua chung. */
+    if(!retried)return fetchChunk(chunk,true);
+    throw e;
+  }finally{clearTimeout(timer);}
+}
+function playBlob(blob,gen){
+  return new Promise((resolve,reject)=>{
+    if(gen!==speakGen){resolve();return;}
+    if(!teacherAudio)teacherAudio=new Audio();
+    try{teacherAudio.pause();}catch(e){}
+    const url=URL.createObjectURL(blob);
+    teacherAudio.src=url;
+    let settled=false,lastT=-1,lastProgress=Date.now(),retried=false;
+    const stall=setInterval(()=>{
+      if(settled)return;
+      const t=teacherAudio.currentTime||0;
+      if(t>lastT+0.05){lastT=t;lastProgress=Date.now();return;}
+      /* iOS doi khi dung tieng giua chung ma khong bao loi: thu phat lai
+         mot lan, van ket thi qua doan de vong nghe mo lai, khong im 60s. */
+      if(Date.now()-lastProgress>3500){
+        if(!retried&&!teacherAudio.ended){retried=true;lastProgress=Date.now();
+          const p=teacherAudio.play();if(p&&p.catch)p.catch(()=>done(resolve)());}
+        else done(resolve)();
+      }
+    },500);
+    const done=fn=>v=>{if(settled)return;settled=true;clearInterval(stall);
+      try{URL.revokeObjectURL(url);}catch(e){}fn(v);};
+    playSettle=()=>done(resolve)(); teacherAudio.onended=done(resolve);
+    teacherAudio.onerror=done(()=>reject(new Error("audio error")));
+    setTimeout(done(resolve),45000); /* tran cung, watchdog tien do xu ly truoc */
+    const p=teacherAudio.play();
+    if(p&&p.catch)p.catch(done(reject));
+  });
+}
+async function speak(text,done){
+  let finished=false;
+  let finish=()=>{if(!finished){finished=true;speaking=false;if(done)done();}};
+  lastSpoken=text;
+  const gen=++speakGen; speaking=true;
+  if(!sound){finish();return;}
+  $("replayBtn").style.display="none";
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  const chunks=splitChunks(text);
+  // Start downloads in parallel (concurrency 3), play in order.
+  const jobs=[];let next=0;
+  const launch=()=>{
+    while(next<chunks.length&&jobs.filter(j=>j&&j.pending).length<2){
+      const i=next++;
+      const job={pending:true};
+      job.promise=fetchChunk(chunks[i])
+        .then(b=>{job.pending=false;launch();return b;},
+              e=>{job.pending=false;launch();throw e;});
+      job.promise.catch(()=>{});
+      jobs[i]=job;
+    }
+  };
+  launch();
+  let spokeAny=false;
+  for(let i=0;i<chunks.length;i++){
+    if(gen!==speakGen){finish();return;}
+    try{
+      const blob=await jobs[i].promise;
+      if(gen!==speakGen){finish();return;}
+      if(!spokeAny)setState("answer");
+      await playBlob(blob,gen);
+      spokeAny=true;
+      $("voiceNote").textContent="";
+    }catch(e){
+      if(gen!==speakGen){finish();return;}
+      if(!spokeAny){
+        /* Han muc tieng buoi toi chup tat: cho 2,5s thu lai mot lan nua
+           truoc khi hien nut nghe lai, khong dut giua chung. */
+        try{
+          await new Promise(r=>setTimeout(r,2500));
+          if(gen!==speakGen){finish();return;}
+          const blob2=await fetchChunk(chunks[i]);
+          setState("answer");await playBlob(blob2,gen);spokeAny=true;
+          $("voiceNote").textContent="";continue;
+        }catch(e2){
+          if(gen!==speakGen){finish();return;}
+          browserSpeak(text,ok=>{if(!ok)showReplay();finish();});
+          return;
+        }
+      }
+      const ok=await new Promise(res=>browserSpeak(chunks[i],res));
+      if(!ok){showReplay();finish();return;}
+    }
+  }
+  finish();
+}
+function showReplay(){
+  $("voiceNote").textContent="Thầy chưa phát được tiếng trên máy của con. Con bấm nút Nghe thầy nói nhé.";
+  $("replayBtn").style.display="block";
+}
+$("replayBtn").onclick=()=>{unlockAudio();if(!lastSpoken)return;const wasTalk=talkOn;if(wasTalk){listening=false;releaseMic();}speak(lastSpoken,()=>{if(wasTalk&&talkOn)listen();});};
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+window.toggleSound=()=>{
+  sound=!sound;
+  localStorage.setItem("dhtl_sound",sound?"1":"0");
+  if(!sound){if(talkOn)stopTalk();speakGen++;if(playSettle)playSettle();if(teacherAudio){try{teacherAudio.pause();}catch(e){}}if("speechSynthesis" in window)speechSynthesis.cancel();}
+  if(sound)$("voiceNote").textContent="";
+};
+
+const CRISIS=["tự tử","tự sát","tự vẫn","giết mình","muốn chết","không muốn sống","nhảy lầu","nhảy cầu","treo cổ","uống thuốc độc","rạch tay","cắt tay","tự hại","muốn biến mất","kết thúc cuộc đời","chán sống"];
+function isCrisis(t){const s=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+  return ["tu tu","tu sat","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","tu hai","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(w=>s.includes(w));}
+$("crisisOk").onclick=()=>{$("crisis").style.display="none";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
+
+const FALLBACK=[
+ "Thầy nghe con đây. Điều gì đang làm lòng con nặng nhất lúc này?",
+ "Con kể thêm cho thầy nghe, chuyện này bắt đầu từ khi nào?",
+ "Trong chuyện này, điều con sợ nhất là gì?",
+ "Hôm nay con chỉ cần làm một việc nhỏ thôi: thở chậm, uống một ly nước, rồi kể thầy nghe tiếp nhé."
+];
+let fbIdx=0;
+
+let fillerBlob=null,fillerPromise=null;
+if("requestIdleCallback" in window)requestIdleCallback(()=>prefetchFiller(),{timeout:5000});
+else setTimeout(()=>prefetchFiller(),2500);
+function prefetchFiller(){
+  if(!fillerPromise)fillerPromise=fetchChunk("Ừ, thầy nghe con đây.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
+  return fillerPromise;
+}
+async function ask(text,isRetry,voice,autoRetried,fu){
+  loadLazyMedia();
+  if(busy)return false;busy=true;if(!isRetry)turns++;
+  if(!isRetry){addMsg("user",text);history.push({role:"user",text});saveGuest();}
+  if(isCrisis(text)){
+    $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");saveGuest();
+    const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
+    addMsg("model",reply);history.push({role:"model",text:reply});
+    if(voice)stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
+    speak(reply);
+    busy=false;return;
+  }
+  setState(/(xem|gieo|quẻ|hai số)/i.test(text)&&/\d+\D+\d+/.test(text)?"casting":"thinking");
+  $("send").disabled=true;
+  const wait=addMsg("model","");
+  wait.innerHTML="Thầy đang lắng nghe, con chờ thầy một chút <span class=\"typing\"><i></i><i></i><i></i></span>";
+  let reply="",fillerPlay=null,replyQue=null;
+  /* Sesame rhythm: if thinking takes >900ms, a short natural
+     acknowledgement (prefetched, cached) fills the silence while the
+     real reply is still being composed in parallel. */
+  const fillerTimer=(voice&&talkOn)?setTimeout(()=>{
+    if(!reply&&talkOn&&fillerBlob&&sound){setState("answer");fillerPlay=playBlob(fillerBlob,speakGen).catch(()=>{});}
+  },900):null;
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+    const headers={"Content-Type":"application/json"};
+    const tk=token||localStorage.getItem("dhtl_session")||"";
+    if(tk)headers.Authorization="Bearer "+tk;
+    const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
+      body:JSON.stringify({history:history.slice(voice?-8:-20),voice:!!voice,
+        ...(fu?{followupRef:fu.ref,queNums:fu.queNums}:{}),
+        birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+    clearTimeout(timer);
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;
+      if(fu&&typeof d.balance==="number"){fu.balance=d.balance;fu.charged=d.charged;
+        try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}}
+    else if(fu&&(d.error==="insufficient"||d.error==="auth_required")){
+      wait.remove();$("send").disabled=false;busy=false;
+      if(history.length&&history[history.length-1].role==="user")history.pop();
+      const m=addMsg("model","");
+      m.innerHTML=d.error==="insufficient"
+        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con nạp thêm điểm rồi hỏi thầy tiếp nhé. <a href=\"thanh-toan.html\">Nạp điểm</a>"
+        :"Con đăng nhập giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm, hỏi được 10 lượt. <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>";
+      if(fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;fu.card.scrollIntoView({behavior:"smooth",block:"center"});}
+      return;
+    }
+  }catch(e){}
+  if(fillerTimer)clearTimeout(fillerTimer);
+  wait.remove();$("send").disabled=false;
+  if(!reply){
+    if(voice&&talkOn&&!autoRetried){
+      setTalkStatus("Thầy nghe con rồi, thầy nghĩ lại một chút…");
+      busy=false;
+      setTimeout(()=>{if(talkOn)ask(text,true,voice,true);},600);
+      return;
+    }
+    setState("greeting");
+    const err=addMsg("model","Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
+    const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
+    btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
+    err.appendChild(btn);
+    if(voice)talkFail("Mạng đang chập chờn, thầy chưa trả lời được.");
+    busy=false;return;
+  }
+  if(!voice)setState("answer");
+  addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
+  if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
+    const ns=(text.match(/\d+/g)||[]).slice(0,2);
+    addFollowupCard(ns.length===2?ns:null,null);}
+  else if(fu){addFollowupCard(fu.queNums,fu);}
+  if(voice&&talkOn)setTalkStatus("Thầy đang trả lời con…");
+  busy=false;
+  if(voice&&!talkOn){/* khách đã dừng: không phát tiếng nữa */}
+  else{
+    const go=()=>speak(reply,()=>{if(voice&&talkOn){const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},120);}});
+    if(fillerPlay)Promise.race([fillerPlay,new Promise(r=>setTimeout(r,1600))]).then(go);else go();
+  }
+  if(!token&&turns===3)addMsg("model","Con đăng nhập ở nút phía dưới nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");
+  /* An ui chi den khi thay da noi xong va khach chua noi tiep:
+     cau dai hon 9 giay khong bi cat ngang bang video an ui/chao. */
+  const comfortWhenCalm=()=>{
+    if(state!=="answer")return;
+    if(speaking||busy||talkOn){setTimeout(comfortWhenCalm,2500);return;}
+    setState("comfort");
+    setTimeout(()=>{if(state==="comfort"&&!talkOn&&!busy&&$("crisis").style.display!=="block")setState("greeting");},8000);
+  };
+  setTimeout(comfortWhenCalm,9000);
+}
+let fuPendingRef=null;
+
+/* ---- Xin xam moi ngay: tinh tam, khan mot viec, lac ong, gieo keo ---- */
+(function(){
+  const box=$("xamBox"); if(!box) return;
+  const sticks=$("xamSticks");
+  for(let i=0;i<13;i++){const el=document.createElement("i");
+    el.style.left=(4+i*6)+"px"; el.style.height=(44+((i*17)%22))+"px";
+    el.style.transform="rotate("+(-9+i*1.5)+"deg) translateZ("+((i%5)*7-14)+"px)"; sticks.appendChild(el);}
+  let dev=localStorage.getItem("dhtl_device")||"";
+  if(!dev){dev="dev"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+    try{localStorage.setItem("dhtl_device",dev);}catch(e){}}
+  const btn=$("xamBtn"),msg=$("xamMsg"),res=$("xamResult"),wrap=$("xamTubeWrap");
+  let drawn=null,keoTries=0;
+  const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function show(d,already){
+    drawn=d; const st=d.stick;
+    btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none";
+    res.hidden=false;
+    res.innerHTML='<div class="xamCard"><span class="xamNo">Xăm số '+st.so+'</span>'
+      +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
+      +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
+      +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
+      +'<div class="xamRead">'+escX(d.reading)+'</div>'
+      +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>';
+    msg.textContent=already
+      ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
+      : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
+    $("xamFuBtn").onclick=()=>{
+      history.push({role:"user",text:"Con vừa xin xăm số "+st.so+" hạng "+st.hangTen+" hỏi thời vận hôm nay."});
+      history.push({role:"model",text:d.reading});
+      addFollowupCard(null,null);
+      log.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+  }
+  function keoStep(d){
+    const keo=$("xamKeo"); keo.style.display="flex";
+    btn.hidden=false; btn.disabled=false; btn.textContent="Gieo keo xin xác nhận";
+    msg.textContent="Một thẻ đã rơi ra. Con gieo keo xin xác nhận quẻ này nhé.";
+    btn.onclick=()=>{
+      keoTries++;
+      const a=Math.random()<0.5, b=!a || keoTries>=3 ? !a : Math.random()<0.5;
+      $("keoA").className=a?"":"flat"; $("keoB").className=b?"":"flat";
+      const thanh=a!==b;
+      if(thanh){ msg.textContent="Keo âm dương, quẻ đã được xác nhận.";
+        setTimeout(()=>show(d,false),650); }
+      else if(keoTries>=3){ msg.textContent="Thầy mở lời xăm cho con đây.";
+        setTimeout(()=>show(d,false),650); }
+      else msg.textContent="Keo chưa thuận, con tĩnh tâm khấn lại rồi gieo keo lần nữa nhé.";
+    };
+  }
+  async function call(checkOnly){
+    const r=await fetch(API+"/agent/xam",{method:"POST",
+      headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
+      body:JSON.stringify({deviceId:dev,checkOnly:!!checkOnly,
+        wish:$("xamWish").value.trim()})});
+    const d=await r.json().catch(()=>null);
+    if(!r.ok||!d||!d.ok) throw new Error("xam");
+    return d;
+  }
+  btn.onclick=async()=>{
+    btn.disabled=true; wrap.classList.add("shaking");
+    msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
+    try{
+      const [d]=await Promise.all([call(false),
+        new Promise(r=>setTimeout(r,1500))]);
+      wrap.classList.remove("shaking");
+      if(d.already){ show(d,true); return; }
+      $("xamFall").classList.add("drop");
+      setTimeout(()=>keoStep(d),700);
+    }catch(e){
+      wrap.classList.remove("shaking"); btn.disabled=false;
+      msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
+    }
+  };
+  call(true).then(d=>{ if(d.already) show(d,true); }).catch(()=>{});
+
+  const scene=$("xamScene");
+  if(scene&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let raf=0;
+    box.addEventListener("pointermove",e=>{
+      if(raf)return; raf=requestAnimationFrame(()=>{raf=0;
+        const r=box.getBoundingClientRect();
+        const dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+        wrap.style.transform="rotateY("+(dx*11)+"deg) rotateX("+(-dy*7)+"deg)";});
+    });
+    box.addEventListener("pointerleave",()=>{wrap.style.transform="";});
+  }
+  const navAsk=$("navAsk");
+  if(navAsk)navAsk.addEventListener("click",e=>{
+    e.preventDefault();
+    const tb=$("talkBar"); tb.scrollIntoView({behavior:"smooth",block:"center"});
+    tb.classList.remove("pulse"); void tb.offsetWidth; tb.classList.add("pulse");
+  });
+
+})();
+
+function addFollowupCard(queNums,prevFu){
+  const card=addMsg("model","");
+  let bal=null;try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(a&&typeof a.points==="number")bal=a.points;}catch(e){}
+  const sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
+  card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
+   +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 100 điểm, hỏi được 10 lượt.'
+   +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
+   +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
+   +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
+   +'<textarea class="fuText" rows="2" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
+   +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
+   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+  const send=q=>{
+    if(busy)return;
+    q=(q||"").trim();
+    const msg=card.querySelector(".fuMsg");
+    if(!q){msg.textContent="Con ghi điều muốn hỏi thêm giúp thầy nhé.";card.querySelector(".fuText").focus();return;}
+    if(isCrisis(q)){ask(q);return;}
+    if(!token&&!localStorage.getItem("dhtl_session")){
+      msg.innerHTML='Con <a href="tai-khoan.html">đăng nhập hoặc đăng ký</a> giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm. Câu con vừa ghi vẫn còn nguyên ở đây.';return;}
+    if(!fuPendingRef)fuPendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+    const ref=fuPendingRef;fuPendingRef=null;
+    card.querySelector(".fuBtn").disabled=true;
+    ask(q,false,false,false,{ref,queNums,card});
+  };
+  card.querySelector(".fuBtn").onclick=()=>send(card.querySelector(".fuText").value);
+  card.querySelectorAll(".fuSugg").forEach(b=>b.onclick=()=>send(b.textContent));
+  log.scrollTop=log.scrollHeight;
+  return card;
+}
+function saveGuest(){if(!token)try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}}
+
+$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t)return;
+  if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("Thầy đọc chữ con gõ đây.");}
+  if(busy){setTalkStatus("Thầy đang trả lời, con chờ thầy một chút nhé.");return;}
+  input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;$("chips").style.display="none";ask(b.textContent.trim());});
+input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,130)+"px";
+  if(!talkOn&&!busy&&input.value.trim())setState("listening");});
+input.addEventListener("blur",()=>{if(!talkOn&&!busy&&state==="listening"&&!input.value.trim())setState("greeting");});
+
+/* ---- Nói chuyện trực tiếp: máy trạng thái nghe -> gửi -> nghĩ -> nói -> nghe tiếp ----
+   iPhone lessons (thầy test 10:18: chỉ nhận câu đầu): never reuse the mic
+   stream or AudioContext across a playback; iOS mutes the old track and
+   suspends the old context, so round 2 recorded silence. Every listen
+   takes a fresh stream + fresh context, and the mic is fully released
+   before the teacher speaks. Every state shows words to the customer,
+   every failure says what happened and the loop recovers or offers retry. */
+let talkOn=false,rec=null,mediaStream=null,mediaRec=null,audioCtx=null,emptyRounds=0,talkGen=0,failRounds=0,listening=false,micGrantedOnce=false,listenWaitSince=0,listenSince=0;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+function setTalkStatus(t){$("talkStatus").textContent=t;}
+function talkUi(){
+  const b=$("talkBtn");
+  b.textContent=talkOn?"⏹ Dừng nói chuyện":"🎙 Nói chuyện với thầy";
+  b.classList.toggle("on",talkOn);
+  b.setAttribute("aria-pressed",String(talkOn));
+}
+function releaseMic(){
+  if(mediaRec&&mediaRec.state!=="inactive"){try{mediaRec.stop();}catch(e){}}
+  mediaRec=null;
+  if(mediaStream){mediaStream.getTracks().forEach(t=>{try{t.stop();}catch(e){}});mediaStream=null;}
+  if(audioCtx){const c=audioCtx;audioCtx=null;if(c!==talkCtx)c.close().catch(()=>{});}
+}
+function stopTalk(msg){
+  talkOn=false;talkGen++;listening=false;talkUi();
+  if(typeof stopLive==="function")stopLive();
+  if(playSettle)playSettle();
+  if(rec){try{rec.abort();}catch(e){}rec=null;}
+  releaseMic();
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  speakGen++;
+  if(teacherAudio){try{teacherAudio.pause();}catch(e){}}
+  $("talkLive").textContent="";
+  setTalkStatus(msg||"Đã dừng. Khi nào muốn nói tiếp, con bấm nút Nói chuyện với thầy nhé.");
+  setState("ending");setTimeout(()=>{if(state==="ending")setState("greeting");},7000);
+}
+let talkCtx=null;
+async function startTalk(){
+  unlockAudio(); speakGen++; if(playSettle)playSettle();
+  /* iPhone: AudioContext must be created+resumed inside the tap itself.
+     Created after awaiting the mic it stays suspended: Live then hears
+     nothing and says nothing (thầy test 12:31 18/12). */
+  try{
+    if(!talkCtx)talkCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(talkCtx.state!=="running")talkCtx.resume().catch(()=>{});
+  }catch(e){}
+  if(teacherAudio){try{teacherAudio.pause();}catch(e){}}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  loadLazyMedia();
+  if(!canRecord&&!SR){
+    setTalkStatus("Máy của con chưa hỗ trợ nói trực tiếp. Con gõ chữ ở ô dưới, thầy vẫn nghe con nhé.");
+    input.focus();return;
+  }
+  if(!sound){sound=true;localStorage.setItem("dhtl_sound","1");}
+  talkOn=true;emptyRounds=0;failRounds=0;talkGen++;talkUi();prefetchFiller();
+  $("chips").style.display="none";
+  if(!liveOff&&canRecord&&window.WebSocket&&(window.AudioContext||window.webkitAudioContext))
+    startLive(talkGen);
+  else listen();
+}
+$("talkBtn").onclick=()=>{talkOn?stopTalk():startTalk();};
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden||!talkOn)return;
+  if(talkCtx&&talkCtx.state!=="running")talkCtx.resume().catch(()=>{});
+  if(liveOn&&liveWs&&liveWs.readyState>1)liveFallback(liveGen);
+  else if(!liveOn&&!listening&&!busy&&!speaking)listen();
+});
+/* Canh gac dut ket noi 20:50: dang noi chuyen ma khong nghe/khong nghi/
+   khong noi/khong Live qua 6 giay la trang thai ket -> tu mo lai vong nghe,
+   khong bao gio dut im lang. Chi nut Dung moi dung han. */
+/* mobile-toi-online: mat mang bao loi thuong, co mang nghe tiep */
+window.addEventListener("offline",()=>{if(talkOn)setTalkStatus("Mạng vừa mất, con chờ một chút nhé. Thầy vẫn ở đây.");});
+window.addEventListener("online",()=>{if(talkOn&&!listening&&!busy&&!speaking){setTalkStatus("Mạng có lại rồi, thầy nghe con tiếp đây…");listen();}});
+let idleSince=0;
+setInterval(()=>{
+  if(!talkOn){idleSince=0;return;}
+  const liveBusy=(typeof liveOn!=="undefined"&&liveOn);
+  /* Nghe ket qua 30 giay (micro treo, onend khong bao): mo lai vong nghe,
+     khong de trang thai listening=true chan mai sau cau dau. */
+  if(listening&&!liveBusy&&listenSince&&Date.now()-listenSince>30000){
+    listening=false;listenSince=0;releaseMic();
+    setTalkStatus("Thầy nghe con tiếp đây…");listen();return;}
+  if(listening||busy||speaking||liveBusy){idleSince=0;return;}
+  if(!idleSince){idleSince=Date.now();return;}
+  if(Date.now()-idleSince>6000){idleSince=0;setTalkStatus("Thầy nghe con tiếp đây…");listen();}
+},2000);
+
+function listen(){
+  if(!talkOn||listening)return;
+  const g=talkGen;
+  if(busy||speaking){
+    if(!listenWaitSince)listenWaitSince=Date.now();
+    if(Date.now()-listenWaitSince>25000){speaking=false;busy=false;listenWaitSince=0;}
+    else{setTimeout(()=>{if(g===talkGen)listen();},200);return;}
+  }
+  listenWaitSince=0;
+  setState("listening");
+  $("talkLive").textContent="";
+  setTalkStatus("Thầy đang nghe con nói đây…");
+  listening=true;listenSince=Date.now();
+  if(canRecord)listenRecord();else listenSR();
+}
+function heard(text){
+  listening=false;
+  text=(text||"").trim();
+  if(!talkOn)return;
+  if(!text){
+    emptyRounds++;
+    if(emptyRounds>=4){emptyRounds=0;
+      setTalkStatus("Thầy vẫn đang nghe đây, con nói gần micro hơn một chút nhé, hoặc gõ chữ cho thầy.");}
+    else setTalkStatus("Thầy chưa nghe rõ, con nói lại nhé…");
+    const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},300);return;
+  }
+  emptyRounds=0;failRounds=0;
+  if(busy){const g=talkGen;setTimeout(()=>{if(g===talkGen&&talkOn)heard(text);},700);return;}
+  $("talkLive").textContent="Con vừa nói: “"+text+"”";
+  setTalkStatus("Thầy đang nghĩ…");
+  ask(text,false,true);
+}
+function talkFail(msg){
+  listening=false;
+  if(!talkOn)return;
+  failRounds++;
+  const delay=failRounds>=3?2500:400;
+  if(failRounds>=3)failRounds=0;
+  setTalkStatus(msg+" Thầy nghe lại nhé…");
+  const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},delay);
+}
+function listenSR(){
+  const gen=talkGen;
+  rec=new SR();rec.lang="vi-VN";rec.interimResults=true;rec.continuous=false;
+  let finalText="",ended=false;
+  rec.onresult=e=>{
+    let interim="";
+    for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript;}
+    $("talkLive").textContent=(finalText+interim)?"Con đang nói: “"+(finalText+interim).trim()+"”":"";
+  };
+  rec.onerror=e=>{
+    if(!talkOn||gen!==talkGen)return;
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+      if(canRecord){rec=null;listenRecord();return;}
+      stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");input.focus();
+    }
+  };
+  rec.onend=()=>{
+    if(ended)return;ended=true;
+    const t=finalText;rec=null;
+    if(!talkOn||gen!==talkGen)return;
+    heard(t);
+  };
+  setTimeout(()=>{if(!ended&&gen===talkGen&&talkOn){try{rec&&rec.stop();}catch(e){}}},15000);
+  try{rec.start();}catch(e){rec=null;listening=false;if(canRecord){listening=true;listenRecord();}else{const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},600);}}
+}
+async function listenRecord(){
+  const gen=talkGen;
+  /* Dut sau cau dau 19/12: tha micro truoc khi thay noi roi xin lai ngoai
+     cu cham bi iPhone tu choi/treo -> cau hai khong bao gio duoc nghe.
+     Giu nguyen stream suot cuoc tro chuyen (chi dung ghi am), phat tieng
+     xong track thuong tu bo tat tieng; cho bo tat 1,5 giay, van tat moi
+     xin stream moi. Track chet han thi bo, xin moi. */
+  let handed=mediaStream&&mediaStream.getAudioTracks().some(t=>t.readyState==="live");
+  if(handed&&mediaStream.getAudioTracks().every(t=>t.muted)){
+    await new Promise(res=>{
+      const t=mediaStream.getAudioTracks()[0];let done=false;
+      const fin=()=>{if(!done){done=true;res();}};
+      if(t)t.onunmute=fin;setTimeout(fin,1500);});
+    if(!talkOn||gen!==talkGen)return;
+    handed=mediaStream&&mediaStream.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted);
+  }else handed=handed&&mediaStream.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted);
+  if(!handed){releaseMic();
+  try{
+    mediaStream=await Promise.race([navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}),
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error("mic timeout")),20000))]);
+  }catch(e){
+    if(gen!==talkGen)return;
+    if(micGrantedOnce){talkFail("Micro vừa bị ngắt, thầy mở lại nhé.");return;}
+    stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");input.focus();return;
+  }}
+  micGrantedOnce=true;
+  if(!talkOn||gen!==talkGen){releaseMic();return;}
+  const mime=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})||"";
+  const chunks=[];let spoke=false,silenceStart=0,maxRms=0,deadMic=false;const started=Date.now();
+  try{mediaRec=mime?new MediaRecorder(mediaStream,{mimeType:mime,audioBitsPerSecond:32000}):new MediaRecorder(mediaStream,{audioBitsPerSecond:32000});}
+  catch(e){releaseMic();talkFail("Máy của con chưa ghi âm được.");return;}
+  const myRec=mediaRec;
+  mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  mediaRec.onstop=async()=>{
+    const type=myRec.mimeType||mime||"audio/mp4";
+    mediaRec=null; /* giu stream micro, chi dung ghi: xem ghi chu tren */
+    if(!talkOn||gen!==talkGen){releaseMic();return;}
+    if(deadMic){releaseMic();talkFail("Micro chưa thu được tiếng, thầy mở lại nhé.");return;}
+    const bytes=chunks.reduce((a,c)=>a+c.size,0);
+    if(!chunks.length||(!spoke&&maxRms<0.008&&bytes<6000)){heard("");return;}
+    setTalkStatus("Thầy đang nghe lại lời con…");
+    try{
+      const blob=new Blob(chunks,{type});
+      const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.onerror=rej;fr.readAsDataURL(blob);});
+      const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
+      const r=await fetch(API+"/agent/listen",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({audio:b64,mime:type.split(";")[0]})});
+      clearTimeout(timer);
+      const d=await r.json().catch(()=>({}));
+      if(!talkOn||gen!==talkGen)return;
+      if(r.ok&&d.ok&&d.text)heard(d.text);
+      else if(r.ok&&d.ok)heard("");
+      else talkFail("Thầy chưa nghe rõ lời con.");
+    }catch(e){if(talkOn&&gen===talkGen)talkFail("Mạng đang chập chờn, thầy chưa nghe được lời con.");}
+  };
+  try{mediaRec.start(250);}catch(e){releaseMic();talkFail("Máy của con chưa ghi âm được.");return;}
+  setTimeout(()=>{if(mediaRec===myRec&&myRec.state!=="inactive"){try{myRec.stop();}catch(e){}}},35000); /* hard watchdog outside tick */
+  /* Silence detection on a FRESH AudioContext, resumed explicitly. */
+  try{
+    audioCtx=talkCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state!=="running")await audioCtx.resume().catch(()=>{});
+    if(audioCtx.state!=="running")throw new Error("ctx suspended");
+    const src=audioCtx.createMediaStreamSource(mediaStream);
+    const an=audioCtx.createAnalyser();an.fftSize=512;src.connect(an);
+    myRec.addEventListener("stop",()=>{try{src.disconnect();an.disconnect();}catch(e){}},{once:true});
+    const buf=new Uint8Array(an.frequencyBinCount);
+    const tick=()=>{
+      if(!talkOn||gen!==talkGen||mediaRec!==myRec||myRec.state==="inactive")return;
+      an.getByteTimeDomainData(buf);
+      let sum=0;for(const v of buf){const d=(v-128)/128;sum+=d*d;}
+      const rms=Math.sqrt(sum/buf.length),now=Date.now();
+      if(rms>maxRms)maxRms=rms;
+      if(handed&&now-started>3500&&maxRms<0.0015){deadMic=true;try{myRec.stop();}catch(e){}return;}
+      if(rms>0.012){spoke=true;silenceStart=0;$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
+      else if(spoke){if(!silenceStart)silenceStart=now;
+        if(now-silenceStart>1100){try{myRec.stop();}catch(e){}return;}}
+      if(now-started>30000||(!spoke&&now-started>10000)){try{myRec.stop();}catch(e){}return;}
+      setTimeout(tick,60);
+    };
+    tick();
+  }catch(e){
+    /* No analyser: record a fixed 8s, then send whatever was said. */
+    setTimeout(()=>{if(mediaRec===myRec&&myRec.state!=="inactive"){spoke=true;try{myRec.stop();}catch(x){}}},8000);
+  }
+}
+
+/* ---- Gemini Live: nghe-nói tức thì, ngắt lời được ----
+   Ưu tiên khi bấm Nói chuyện. Máy chủ cấp token tạm đã khóa lời dặn
+   vị thầy (khóa thật không xuống máy khách) và đếm hạn mức phiên mỗi
+   ngày. Hết hạn mức hoặc Live lỗi: tự chuyển đường nghe-gửi-nói cũ,
+   khách chỉ thấy thầy vẫn đang nghe. ?live=off tắt để kiểm dự phòng. */
+let liveOn=false,liveWs=null,liveStream=null,liveCtx=null,liveSrc=null,liveProc=null,
+    liveLease="",liveGen=0,liveReady=false,liveIn="",liveOut="",liveSources=new Set(),
+    liveNextPlay=0,livePing=null,liveServerHeard=false,liveSpeechAt=0,liveCapTimer=null,liveSwitchAfterTurn=false,liveCrisisDone=false,liveHadTurn=false,
+    liveServerAt=0,liveLoudStart=0,liveLoudLast=0,liveAudioAt=0,liveWatch=null,liveGoAwayAt=0,liveProcAt=0,liveMutedSince=0,liveTurnDone=false;
+const liveOff=(()=>{try{return new URLSearchParams(location.search).get("live")==="off";}catch(e){return false;}})();
+
+function queFigure(q){
+ if(!q||!q.chu)return "";
+ function col(h){
+  var green=h.tone==="thuan";
+  var lines=h.lines.slice().reverse().map(function(v,i){
+   var pos=6-i, mv=(h===q.chu&&pos===q.moving);
+   var bar=v?'<span style="display:block;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></span>'
+     :'<span style="display:flex;gap:8px"><i style="flex:1;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></i><i style="flex:1;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></i></span>';
+   return '<div style="position:relative;margin:5px 0">'+bar+(mv?'<span style="position:absolute;right:-13px;top:-3px;color:#b3261e;font-size:13px">●</span>':"")+'</div>';
+  }).join("");
+  return '<div style="flex:1;min-width:0;background:'+(green?"#eef6ee":"#fdf0ee")+';border:1px solid '+(green?"#9dbf9d":"#dfa49d")+';border-radius:10px;padding:10px 12px">'
+   +'<div style="font-weight:800;font-size:15px">'+h.nhan+'</div>'
+   +'<div style="font-size:13px;color:#5a4a38;margin-bottom:6px">'+h.ten+'</div>'
+   +'<div style="padding-right:12px">'+lines+'</div>'
+   +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"Thuận":"Lưu ý")+'</div></div>';
+ }
+ return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Ba chặng quá khứ hiện tại tương lai">'
+  +col(q.chu)+col(q.ho)+col(q.bien)+'</div>'
+  +'<p class="note">Chấm đỏ là chỗ đang chuyển. Xanh là thuận, đỏ là chỗ cần lưu ý.</p>';
+}
+
+function castDetailClient(a,b){
+  const EL=["","Kim","Kim","Hoả","Mộc","Mộc","Thuỷ","Thổ","Thổ"];
+  const GEN={Kim:"Thuỷ",Thuỷ:"Mộc",Mộc:"Hoả",Hoả:"Thổ",Thổ:"Kim"};
+  const CTL={Kim:"Mộc",Mộc:"Thổ",Thổ:"Thuỷ",Thuỷ:"Hoả",Hoả:"Kim"};
+  const up=a%8||8,lo=b%8||8,mv=(a+b)%6||6,ta=mv<=3?up:lo,su=mv<=3?lo:up;
+  const kind=EL[su]===EL[ta]?"ngang":GEN[EL[su]]===EL[ta]?"duoc_nuoi"
+    :GEN[EL[ta]]===EL[su]?"hao_suc":CTL[EL[ta]]===EL[su]?"chu_dong":"bi_ep";
+  const REL={
+    ngang:["ngang sức, có người cùng cảnh hỗ trợ","thế cân bằng, chưa bên nào lấn hẳn bên nào, kết quả nghiêng về phía chuẩn bị kỹ hơn","người cùng cảnh, đồng nghiệp hoặc người từng qua việc giống vậy","đừng tự gánh một mình và đừng so mình với người khác","tiến đều từng bước, chốt khi đã có người cùng xem lại"],
+    duoc_nuoi:["việc đang nuôi dưỡng, thuận cho con","thế thuận, việc này có chỗ đỡ cho con, càng làm đúng nhịp càng nhẹ","người có kinh nghiệm, người lớn tuổi hoặc người đang giữ nguồn lực con cần","đừng ỷ thuận mà bỏ qua giấy tờ, cam kết và lời hứa nhỏ","tiến được, ưu tiên làm sớm phần việc cần người đỡ"],
+    hao_suc:["con đang hao sức cho việc này","con đang bỏ sức nhiều hơn phần nhận lại, làm lâu dễ mệt và nản","người đang nhận phần lợi từ công sức của con, và giới hạn sức của chính con","đừng nhận thêm việc, đừng hứa quá sức, đừng chi tiền để giữ thể diện","chậm lại, cắt bớt phần không cần, chỉ tiến khi có điều kiện rõ ràng"],
+    chu_dong:["con nắm thế chủ động hơn việc","con có tay trên nếu giữ bình tĩnh, việc này nghe theo cách con dẫn dắt","người đang chờ con quyết, và người có thể phản ứng mạnh nếu con nói quá thẳng","đừng ép người khác vào đường cùng, đừng thắng bằng lời nặng","tiến được, con nên là người mở lời và đặt mốc rõ ràng"],
+    bi_ep:["việc đang ép con, cần chậm và chắc","thế đang chèn ép, càng vội càng dễ sai, cần giữ mình trước khi tính chuyện thắng","người có quyền quyết hoặc người đang gây áp lực trực tiếp lên con","đừng đối đầu lúc nóng, đừng ký, đừng chuyển tiền, đừng hứa khi chưa rõ điều kiện","chậm lại, chờ qua nhịp căng rồi mới chốt việc lớn"]
+  }[kind];
+  const chang=mv<=2?"việc còn ở chặng đầu, nền chưa chắc, điều quan trọng là thăm dò và chuẩn bị, chưa nên dồn hết sức"
+    :mv<=4?"việc đang ở chặng giữa, đã có chuyển động thật, một quyết định lúc này làm hướng đi đổi rõ"
+    :"việc đã gần chặng cuối của một vòng, sắp tới lúc phải chốt hoặc buông, kéo dài thêm chỉ hao sức";
+  const TRI_L=[null,[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
+  const TINH=[null,"cứng rắn, muốn dẫn đầu","vui vẻ, lời nói và trao đổi","sáng rõ, cần được công nhận","chuyển động bất ngờ, khởi đầu mạnh","mềm dẻo, lan tỏa từ từ","sâu, nhiều chỗ chưa rõ","dừng lại, chắc chắn, giữ giới hạn","nhẫn nại, nuôi dưỡng, chậm mà bền"];
+  const triOfL=l=>TRI_L.findIndex(t=>t&&t.join("")===l.join(""));
+  const linesL=[...TRI_L[lo],...TRI_L[up]];
+  const hoLoL=triOfL([linesL[1],linesL[2],linesL[3]]),hoUpL=triOfL([linesL[2],linesL[3],linesL[4]]);
+  const bienL=linesL.slice();bienL[mv-1]=bienL[mv-1]?0:1;
+  const bienSuL=mv<=3?triOfL(bienL.slice(0,3)):triOfL(bienL.slice(3));
+  const hoTheL=mv<=3?hoUpL:hoLoL,hoSuL=mv<=3?hoLoL:hoUpL;
+  const kindOfL=(t,u)=>EL[u]===EL[t]?"ngang sức, có chỗ dựa cùng cảnh":GEN[EL[u]]===EL[t]?"được nâng đỡ, thuận cho con":GEN[EL[t]]===EL[u]?"con hao sức nhiều hơn phần nhận lại":CTL[EL[t]]===EL[u]?"con nắm thế chủ động nếu giữ bình tĩnh":"bị chèn ép, càng vội càng dễ sai";
+  return {quan_he:REL[0],the:REL[1],nguoi_de_y:REL[2],dieu_can_tranh:REL[3],nhip:REL[4],chang:chang,
+    qua_khu:"Nền việc đã hình thành tới nay: phía con mang tính "+TINH[ta]+"; phía việc mang tính "+TINH[su]+". Quan hệ gốc là "+kindOfL(ta,su)+".",
+    hien_tai:"Điều đang diễn ra bên trong lúc này: mặt gần con nhất mang tính "+TINH[hoTheL]+" ("+kindOfL(ta,hoTheL)+"); mặt phía việc mang tính "+TINH[hoSuL]+" ("+kindOfL(ta,hoSuL)+"). Mặt gần con nặng hơn.",
+    tuong_lai:"Hướng kết về sau: việc đổi sang tính "+TINH[bienSuL]+", quan hệ với con thành "+kindOfL(ta,bienSuL)+".",
+    thoi_diem:(kind==="bi_ep"||kind==="hao_suc")
+      ?"hôm nay chỉ nên làm việc nhỏ, việc chốt lớn để sau vài ngày khi đã rõ thêm thông tin"
+      :"tuần này là lúc tiến từng bước rõ ràng, đừng để việc treo quá lâu"};
+}
+function mergeFrag(acc,frag){
+  if(!frag)return acc;
+  return acc&&frag.startsWith(acc)?frag:acc+frag;
+}
+function liveStopPlayback(){
+  for(const s of liveSources){try{s.stop();}catch(e){}}
+  liveSources.clear();liveNextPlay=0;speaking=false;
+}
+function cleanupLive(refund){
+  liveOn=false;liveReady=false;
+  if(livePing){clearInterval(livePing);livePing=null;}
+  if(liveWatch){clearInterval(liveWatch);liveWatch=null;}
+  if(liveCapTimer){clearTimeout(liveCapTimer);liveCapTimer=null;}
+  liveStopPlayback();
+  if(liveProc){try{liveProc.disconnect();}catch(e){}liveProc=null;}
+  if(liveSrc){try{liveSrc.disconnect();}catch(e){}liveSrc=null;}
+  if(liveStream){liveStream.getTracks().forEach(t=>{try{t.stop();}catch(e){}});liveStream=null;}
+  if(liveCtx){const c=liveCtx;liveCtx=null;if(c!==talkCtx)c.close().catch(()=>{});}
+  if(liveWs){const w=liveWs;liveWs=null;try{w.close(1000);}catch(e){}}
+  if(liveLease){const lease=liveLease;liveLease="";
+    fetch(API+"/agent/live/end",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({lease,refund:!!refund}),keepalive:true}).catch(()=>{});}
+}
+function stopLive(){liveGen++;cleanupLive();}
+function liveFallback(gen){
+  if(gen!==liveGen||!talkOn)return;
+  /* Dut duong truc tiep giua chung: loi con da noi khong duoc mat.
+     Chua co loi dap thi mang thang loi do sang duong du phong; da dap
+     mot phan thi chot luot roi nghe tiep. Stream micro chi ban giao khi
+     chua phat tieng nao (iOS tat track da qua phat tieng). */
+  let pending=liveIn.trim();
+  const partialOut=liveOut.trim();
+  if(partialOut){liveFinalizeTurn();pending="";}
+  const hand=(!partialOut&&liveStream&&liveStream.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted))?liveStream:null;
+  if(hand)liveStream=null;
+  cleanupLive(!liveHadTurn);
+  liveIn="";liveOut="";
+  if(pending){
+    if(hand)hand.getTracks().forEach(t=>{try{t.stop();}catch(e){}});
+    setTalkStatus("Thầy nghe con rồi, thầy nghĩ một chút…");
+    ask(pending,false,true);
+    return;
+  }
+  if(hand)mediaStream=hand;
+  listening=false;
+  setTalkStatus("Thầy đang nghe con nói đây…");
+  if(fillerBlob&&sound){
+    Promise.race([playBlob(fillerBlob,speakGen).catch(()=>{}),
+      new Promise(r=>setTimeout(r,1600))]).then(()=>{if(talkOn)listen();});
+  }else listen();
+}
+function liveWatchTick(myGen){
+  if(myGen!==liveGen||!liveOn||!talkOn)return;
+  const now=Date.now();
+  if(liveCtx&&liveCtx.state!=="running")liveCtx.resume().catch(()=>{});
+  if(liveWs&&liveWs.readyState>1){liveFallback(myGen);return;}
+  /* Dut sau cau dau 19/12: iPhone phat tieng xong tat track micro / treo
+     AudioContext, onaudioprocess dung han ma khong bao loi -> thay noi
+     vao khoang khong, watchdog cu chi canh khi con noi ro nen khong bat.
+     Nhip tim micro: qua 4 giay khong co mau tieng thi thu hoi sinh,
+     qua 7 giay hoac track chet/tat tieng keo dai thi chuyen du phong
+     mang nguyen loi con, khong dut im lang. */
+  const ltrack=liveStream&&liveStream.getAudioTracks()[0];
+  if(liveReady&&ltrack&&ltrack.readyState!=="live"){liveFallback(myGen);return;}
+  if(liveReady&&ltrack&&ltrack.muted&&!speaking){
+    if(!liveMutedSince)liveMutedSince=now;
+    else if(now-liveMutedSince>2500){liveFallback(myGen);return;}
+  }else liveMutedSince=0;
+  if(liveReady&&liveProcAt&&now-liveProcAt>4000){
+    if(liveCtx&&liveCtx.state!=="running")liveCtx.resume().catch(()=>{});
+    if(now-liveProcAt>7000){liveFallback(myGen);return;}
+  }
+  /* Tieng da phat het ma onended khong bao (iOS treo context):
+     tra trang thai ve nghe, khong ket "dang tra loi" mai. */
+  if(speaking&&liveCtx&&liveNextPlay&&liveNextPlay<=liveCtx.currentTime+0.05&&now-liveAudioAt>3500){
+    speaking=false;liveSources.clear();
+    if(liveSwitchAfterTurn){liveFallback(myGen);return;}
+    setState("listening");setTalkStatus("Thầy đang nghe con nói đây…");
+  }
+  if(liveSwitchAfterTurn&&liveGoAwayAt&&now-liveGoAwayAt>5000&&!speaking){liveFallback(myGen);return;}
+  /* Con da noi ro, da im, may chu khong hoi am tu luc con noi:
+     duong truc tiep hong ngam o bat ky luot nao, chuyen du phong. */
+  if(liveLoudStart&&now-liveLoudLast>3500&&liveServerAt<liveLoudStart&&now-liveLoudStart>7000){liveFallback(myGen);return;}
+  /* Chu con noi da ve, thay im qua lau chua dap. */
+  if(liveIn.trim()&&!liveOut.trim()&&liveServerAt&&now-liveServerAt>10000){liveFallback(myGen);return;}
+}
+function livePlayPcm(b64){
+  if(!liveCtx)return;
+  const bin=atob(b64),n=Math.floor(bin.length/2);
+  if(n<=2)return;
+  const buf=liveCtx.createBuffer(1,n,24000),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++){
+    let v=bin.charCodeAt(i*2)|(bin.charCodeAt(i*2+1)<<8);
+    if(v>=32768)v-=65536;
+    ch[i]=v/32768;
+  }
+  const src=liveCtx.createBufferSource();src.buffer=buf;
+  src.connect(liveCtx.destination);
+  const at=Math.max(liveCtx.currentTime+0.02,liveNextPlay);
+  src.start(at);liveNextPlay=at+buf.duration;
+  liveSources.add(src);speaking=true;liveAudioAt=Date.now();setState("answer");
+  setTalkStatus("Thầy đang trả lời con, con cứ nói chen vào cũng được…");
+  src.onended=()=>{liveSources.delete(src);
+    if(!liveSources.size){speaking=false;
+      if(liveOn&&talkOn){
+        /* Phat tieng xong kiem micro con song khong: chet thi chuyen
+           du phong ngay, khong de con noi cau hai vao khoang khong. */
+        const t=liveStream&&liveStream.getAudioTracks()[0];
+        if(liveTurnDone&&(!t||t.readyState!=="live"||t.muted||
+           (liveProcAt&&Date.now()-liveProcAt>4000))){liveFallback(liveGen);return;}
+        if(liveCtx&&liveCtx.state!=="running")liveCtx.resume().catch(()=>{});
+        setState("listening");
+        setTalkStatus("Thầy đang nghe con nói đây…");}}};
+}
+function liveFinalizeTurn(){
+  const u=liveIn.trim(),m=liveOut.trim();liveIn="";liveOut="";
+  $("talkLive").textContent="";
+  if(!u&&!m)return;
+  if(u){addMsg("user",u);history.push({role:"user",text:u});}
+  if(m){addMsg("model",m);history.push({role:"model",text:m});lastSpoken=m;}
+  turns++;saveGuest();
+  if(token&&m)fetch(API+"/agent/live/turn",{method:"POST",
+    headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+    body:JSON.stringify({userText:u,modelText:m})}).catch(()=>{});
+  if(!token&&turns===3)addMsg("model","Con đăng nhập ở nút phía dưới nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");
+}
+function liveCrisis(){
+  if(liveCrisisDone)return;liveCrisisDone=true;
+  const u=liveIn.trim();
+  stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
+  $("crisis").style.display="block";
+  $("crisis").scrollIntoView({behavior:"smooth",block:"center"});
+  if(u){addMsg("user",u);history.push({role:"user",text:u});}
+  const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
+  addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
+  speak(reply);
+}
+async function startLive(gen){
+  const myGen=++liveGen;
+  liveCrisisDone=false;liveSwitchAfterTurn=false;liveIn="";liveOut="";liveHadTurn=false;liveServerHeard=false;liveSpeechAt=0;
+  liveServerAt=0;liveLoudStart=0;liveLoudLast=0;liveAudioAt=0;liveGoAwayAt=0;liveProcAt=0;liveMutedSince=0;liveTurnDone=false;
+  setTalkStatus("Thầy đang mở đường nghe, con chờ thầy một chút…");
+  /* Mic + Live token in PARALLEL (was serial: mic wait, then token wait,
+     then socket — the customer felt every step). Mic is still requested
+     inside the tap for iPhone; the token fetch runs alongside it. */
+  const micP=Promise.race([
+      navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}),
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error("mic timeout")),20000))]);
+  const tokP=(async()=>{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),6000);
+    const headers={"Content-Type":"application/json"};
+    if(token)headers.Authorization="Bearer "+token;
+    try{
+      const r=await fetch(API+"/agent/live/token",{method:"POST",headers,signal:ctrl.signal,
+        body:JSON.stringify({history:history.slice(-8),
+          birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+      const tok=await r.json().catch(()=>null);
+      if(!r.ok||!tok||!tok.ok||!tok.token)throw new Error("live gate");
+      return tok;
+    }finally{clearTimeout(timer);}
+  })();
+  tokP.catch(()=>{});
+  try{liveStream=await micP;micGrantedOnce=true;}
+  catch(e){
+    if(myGen!==liveGen||!talkOn)return;
+    stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");
+    input.focus();return;
+  }
+  if(myGen!==liveGen||!talkOn){cleanupLive();return;}
+  try{
+    liveCtx=talkCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(liveCtx.state!=="running")await liveCtx.resume().catch(()=>{});
+    if(liveCtx.state!=="running")throw new Error("ctx suspended");
+  }catch(e){liveFallback(myGen);return;}
+  let tok=null;
+  try{tok=await tokP;}catch(e){liveFallback(myGen);return;}
+  if(myGen!==liveGen||!talkOn){cleanupLive();return;}
+  liveLease=tok.lease||"";
+  liveOn=true;
+  const ws=new WebSocket("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token="+tok.token);
+  liveWs=ws;
+  const setupTimer=setTimeout(()=>{if(!liveReady)liveFallback(myGen);},8000);
+  ws.onopen=()=>{
+    if(myGen!==liveGen)return;
+    /* Máy chủ không luôn gửi setupComplete khi setup đã khóa trong
+       token (kiểm thật 18/12): gửi setup rồi nghe ngay, không chờ. */
+    ws.send(JSON.stringify({setup:{model:"models/"+(tok.model||"gemini-4-live"),
+      generationConfig:{responseModalities:["AUDIO"],
+        speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Charon"}}}},
+      inputAudioTranscription:{},outputAudioTranscription:{}}}));
+    clearTimeout(setupTimer);
+    liveReady=true;setState("listening");
+    setTalkStatus("Thầy đang nghe con nói đây…");
+    liveStartMic(myGen);
+    liveServerAt=Date.now();
+    liveWatch=setInterval(()=>liveWatchTick(myGen),1000);
+    livePing=setInterval(()=>{
+      if(liveLease)fetch(API+"/agent/live/ping",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({lease:liveLease})}).catch(()=>{});
+    },120000);
+    liveCapTimer=setTimeout(()=>{
+      if(speaking||liveOut){liveSwitchAfterTurn=true;liveGoAwayAt=Date.now();}
+      else liveFallback(myGen);
+    },8.5*60000);
+  };
+  ws.onerror=()=>{clearTimeout(setupTimer);liveFallback(myGen);};
+  ws.onclose=()=>{clearTimeout(setupTimer);
+    if(myGen===liveGen&&talkOn&&liveOn)liveFallback(myGen);};
+  ws.onmessage=async ev=>{
+    if(myGen!==liveGen||!talkOn)return;
+    let m;try{m=JSON.parse(typeof ev.data==="string"?ev.data:await ev.data.text());}catch(e){return;}
+    liveServerAt=Date.now();
+    if(m.setupComplete){liveReady=true;return;}
+    if(m.toolCall){
+      setState("casting");
+      for(const fc of m.toolCall.functionCalls||[]){
+        const a=Number(fc.args&&fc.args.so_mot),b=Number(fc.args&&fc.args.so_hai);
+        const det=(a>0&&b>0)?castDetailClient(a,b):{quan_he:"chưa rõ hai con số, con nhắc lại giúp thầy"};
+        try{ws.send(JSON.stringify({toolResponse:{functionResponses:[{
+          name:fc.name,id:fc.id,response:{result:det}}]}}));}catch(e){}
+      }
+      return;
+    }
+    if(m.goAway){liveSwitchAfterTurn=true;liveGoAwayAt=Date.now();return;}
+    const sc=m.serverContent;if(!sc)return;liveServerHeard=true;
+    if(sc.inputTranscription&&sc.inputTranscription.text){
+      liveTurnDone=false;
+      liveIn=mergeFrag(liveIn,sc.inputTranscription.text);
+      $("talkLive").textContent="Con đang nói: “"+liveIn.trim()+"”";
+      if(!speaking)setState(/(xem|gieo|quẻ|hai số)/i.test(liveIn)&&/\d+\D+\d+/.test(liveIn)?"casting":"listening");
+      if(isCrisis(liveIn)){liveCrisis();return;}
+    }
+    if(sc.outputTranscription&&sc.outputTranscription.text){
+      liveOut=mergeFrag(liveOut,sc.outputTranscription.text);
+      $("talkLive").textContent=liveOut.trim();
+    }
+    if(sc.interrupted){liveStopPlayback();setState("listening");
+      setTalkStatus("Thầy đang nghe con nói đây…");}
+    for(const part of (sc.modelTurn&&sc.modelTurn.parts)||[]){
+      if(part.inlineData&&part.inlineData.data)livePlayPcm(part.inlineData.data);
+    }
+    if(sc.turnComplete){
+      liveHadTurn=true;liveTurnDone=true;liveLoudStart=0;liveServerAt=Date.now();
+      liveFinalizeTurn();
+      if(liveSwitchAfterTurn){liveFallback(myGen);return;}
+      if(!speaking){setState("listening");
+        setTalkStatus("Thầy đang nghe con nói đây…");}
+    }
+  };
+}
+function liveStartMic(myGen){
+  if(!liveCtx||!liveStream)return;
+  liveSrc=liveCtx.createMediaStreamSource(liveStream);
+  liveProc=liveCtx.createScriptProcessor(2048,1,1);
+  const inRate=liveCtx.sampleRate,ratio=inRate/16000;
+  let pending=[];
+  liveProcAt=Date.now();
+  liveProc.onaudioprocess=e=>{
+    liveProcAt=Date.now();
+    if(myGen!==liveGen||!liveOn||!liveWs||liveWs.readyState!==1)return;
+    const ch=e.inputBuffer.getChannelData(0);
+    /* Khach da noi ro ma may chu im lang 7 giay: Live hong ngam, chuyen
+       duong du phong ngay thay vi de khach noi vao khoang khong. */
+    let sum=0;for(let i=0;i<ch.length;i+=8)sum+=ch[i]*ch[i];
+    if(Math.sqrt(sum/(ch.length/8))>0.012){
+      const now=Date.now();
+      if(!liveLoudStart||now-liveLoudLast>2500)liveLoudStart=now;
+      liveLoudLast=now;liveSpeechAt=now;
+    }
+    for(let i=0;i<ch.length;i+=ratio){
+      const v=Math.max(-1,Math.min(1,ch[Math.floor(i)]));
+      pending.push(v<0?v*32768:v*32767);
+    }
+    while(pending.length>=1280){
+      const chunk=pending.splice(0,1280);
+      let bin="";
+      for(let i=0;i<chunk.length;i+=512){
+        const part=chunk.slice(i,i+512);
+        const bytes=new Uint8Array(part.length*2);
+        part.forEach((v,j)=>{const n=Math.round(v);bytes[j*2]=n&255;bytes[j*2+1]=(n>>8)&255;});
+        bin+=String.fromCharCode.apply(null,bytes);
+      }
+      try{liveWs.send(JSON.stringify({realtimeInput:{audio:{
+        data:btoa(bin),mimeType:"audio/pcm;rate=16000"}}}));}catch(err){}
+    }
+  };
+  liveSrc.connect(liveProc);
+  /* ScriptProcessor cần nối tới đích mới chạy; qua gain 0 để không vọng. */
+  const mute=liveCtx.createGain();mute.gain.value=0;
+  liveProc.connect(mute);mute.connect(liveCtx.destination);
+}
+
+
+function authUi(){
+  $("authBtn").textContent=token?"Thầy đang nhớ con":"Đăng nhập để thầy nhớ con";
+  $("authForm").hidden=!!token;$("authDone").hidden=!token;
+  $("authTitle").textContent=token?"Thầy đang nhớ con":"Đăng nhập để thầy nhớ con";
+}
+$("authBtn").onclick=()=>{authUi();$("authDlg").showModal();};
+$("authClose").onclick=()=>$("authDlg").close();
+async function auth(path){
+  const email=$("email").value.trim(),password=$("password").value;
+  $("authMsg").textContent="";
+  if(!email||password.length<8){$("authMsg").textContent="Con nhập email và mật khẩu từ 8 ký tự nhé.";return;}
+  try{
+    const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email,password})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.token)throw new Error(d.error||"auth");
+    token=d.token;localStorage.setItem("dhtl_token",token);
+    authUi();$("authDlg").close();await loadHistory(true);
+  }catch(e){
+    $("authMsg").textContent=path.includes("register")
+      ?"Email này có thể đã có tài khoản, con thử đăng nhập nhé."
+      :"Email hoặc mật khẩu chưa đúng, con kiểm lại nhé.";
+  }
+}
+$("loginBtn").onclick=()=>auth("/auth/login");
+$("registerBtn").onclick=()=>auth("/auth/register");
+$("logoutBtn").onclick=async()=>{try{await fetch(API+"/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch(e){}
+  token="";history=[];log.innerHTML="";
+  ["dhtl_token","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));
+  authUi();$("authDlg").close();
+  addMsg("model","Chào con thân mến. Thầy đã quên chuyện cũ trên máy này. Hôm nay lòng con thế nào?");};
+$("wipeBtn").onclick=async()=>{
+  if(!confirm("Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được."))return;
+  try{await fetch(API+"/agent/history",{method:"DELETE",headers:{Authorization:"Bearer "+token}});}catch(e){}
+  history=[];log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");
+  $("authDlg").close();
+  addMsg("model","Chào con thân mến. Thầy đã quên hết chuyện cũ như con dặn. Hôm nay lòng con thế nào?");
+};
+async function loadHistory(justLoggedIn){
+  if(!token)return false;
+  try{
+    const r=await fetch(API+"/agent/history",{headers:{Authorization:"Bearer "+token}});
+    if(!r.ok)return false;
+    const d=await r.json();
+    if(d.ok&&Array.isArray(d.messages)&&d.messages.length){
+      const guest=justLoggedIn?history.filter(h=>!d.messages.some(m=>m.text===h.text)):[];
+      log.innerHTML="";history=d.messages.map(m=>({role:m.role,text:m.text})).concat(guest);
+      d.messages.forEach(m=>addMsg(m.role,m.text,true));
+      guest.forEach(m=>addMsg(m.role,m.text));
+      addMsg("model","Chào con thân mến, con quay lại rồi. Thầy vẫn nhớ chuyện của mình. Hôm nay lòng con thế nào?");
+      return true;
+    }
+  }catch(e){}
+  if(justLoggedIn)addMsg("model","Chào con thân mến. Từ nay thầy sẽ nhớ chuyện của con. Hôm nay lòng con thế nào?");
+  return false;
+}
+(async()=>{
+  authUi();
+  if(token&&await loadHistory(false))return;
+  try{
+    const g=JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
+    if(Array.isArray(g)&&g.length){
+      history=g;g.forEach(m=>addMsg(m.role,m.text,true));
+      addMsg("model","Chào con thân mến, con quay lại rồi. Hôm nay lòng con thế nào?");
+      return;
+    }
+  }catch(e){}
+  addMsg("model","Chào con thân mến. Con hãy kể ra những điều trong lòng, thầy đang lắng nghe đây.");
+  try{const q=new URLSearchParams(location.search).get("hoi");
+    if(q){input.value=q.slice(0,300);input.focus();}}catch(e){}
+})();
+/* Ban phim dien thoai: khung thay thu nho, o ke + nut gui luon thay. */
+(function(){
+  const vv=window.visualViewport;if(!vv)return;
+  const apply=()=>{
+    document.documentElement.style.setProperty("--vvh",vv.height+"px");
+    document.body.classList.toggle("kb",vv.height<window.innerHeight*0.78);
+    if(document.body.classList.contains("kb"))log.scrollTop=log.scrollHeight;
+  };
+  vv.addEventListener("resize",apply);vv.addEventListener("scroll",apply);apply();
+})();
+</script>
+<script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};</script>
+<script src="assets/teacher/birth.js?v=20261218d"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var hadController=!!navigator.serviceWorker.controller;var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||!hadController)return;reloaded=true;try{if(sessionStorage.getItem('dhtl_sw_reloaded'))return;sessionStorage.setItem('dhtl_sw_reloaded','1');}catch(e){}location.reload();});}</script>
+<nav class="dh-bottomnav" aria-label="Điều hướng chính">
+  <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Trang chủ</span></a>
+  <a href="xem-que.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg><span>Xem quẻ</span></a>
+  <a href="tu-vi-online.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.8 2.2 2.7 4.4 2.7 6.6 0 3-1.2 5-2.7 6.4-1.5-1.4-2.7-3.4-2.7-6.4C9.3 7.4 10.2 5.2 12 3Z"/><path d="M5.5 10.5c2.6.2 4.6 1.2 6 3-1.8 1-4 1.2-6.2.4-.6-1.2-.5-2.4.2-3.4Z"/><path d="M18.5 10.5c-2.6.2-4.6 1.2-6 3 1.8 1 4 1.2 6.2.4.6-1.2.5-2.4-.2-3.4Z"/><path d="M4 18.5c2.4 1.6 5.1 2.4 8 2.4s5.6-.8 8-2.4"/></svg><span>Lá số</span></a>
+  <a href="hoi-thay.html" id="navAsk" class="dh-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hỏi thầy</span></a>
+  <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
+</nav>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219a" defer></script></body>
+</html>

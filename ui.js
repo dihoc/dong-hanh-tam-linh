@@ -16,6 +16,7 @@ var ICONS={
  ask:icon('<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/>'),
  chart:icon('<path d="M12 3c1.8 2.2 2.7 4.4 2.7 6.6 0 3-1.2 5-2.7 6.4-1.5-1.4-2.7-3.4-2.7-6.4C9.3 7.4 10.2 5.2 12 3Z"/><path d="M5.5 10.5c2.6.2 4.6 1.2 6 3-1.8 1-4 1.2-6.2.4-.6-1.2-.5-2.4.2-3.4Z"/><path d="M18.5 10.5c-2.6.2-4.6 1.2-6 3 1.8 1 4 1.2 6.2.4.6-1.2.5-2.4-.2-3.4Z"/><path d="M4 18.5c2.4 1.6 5.1 2.4 8 2.4s5.6-.8 8-2.4"/>'),
  book:icon('<path d="M5 4h13a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5z"/><path d="M5 4v16"/><path d="M9 8h6M9 12h6"/>'),
+ mic:icon('<path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
  user:icon('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/>')
 };
 /* Nhãn thanh dưới theo đúng tiếng của trang; mục tài khoản ghi rõ
@@ -28,7 +29,7 @@ if(["en","th","ko","ja","es","fil","fr","pt","hi","zh-tw"].indexOf(seg)>-1)LANG=
 else{try{LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
 if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
 var LBL={
- vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",login:"Đăng nhập",account:"Tài khoản của con",nav:"Điều hướng chính",top:"Lên đầu trang"},
+ vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",teacher:"Hỏi thầy",login:"Đăng nhập",account:"Tài khoản của con",nav:"Điều hướng chính",top:"Lên đầu trang"},
  en:{home:"Home",ask:"Readings",chart:"My chart",book:"Articles",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
  th:{home:"หน้าแรก",ask:"ดูดวง",chart:"ดวงของฉัน",book:"บทความ",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
  ko:{home:"홈",ask:"점보기",chart:"내 차트",book:"글",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
@@ -50,7 +51,7 @@ var ITEMS=[
  {key:"home",label:T.home,href:base+"./",icon:ICONS.home},
  {key:"ask",label:T.ask,href:base+"xem-que.html"+q,icon:ICONS.ask},
  {key:"chart",label:T.chart,href:base+"tu-vi-online.html"+q,icon:ICONS.chart},
- {key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
+ LANG==="vi"?{key:"teacher",label:T.teacher,href:base+"hoi-thay.html",icon:ICONS.mic}:{key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
  {key:"user",label:loggedIn?T.account:T.login,href:base+"tai-khoan.html"+q,icon:ICONS.user}
 ];
 
@@ -76,6 +77,7 @@ function markActive(){
  if(path.indexOf("/baiviet/")>-1)key="book";
  else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1)key="ask";
  else if(path.indexOf("tu-vi-online.html")>-1)key="chart";
+ else if(path.indexOf("hoi-thay.html")>-1)key="teacher";
  else if(path.indexOf("tai-khoan.html")>-1)key="user";
  else if(path!=="/"&&path!=="/index.html"&&base==="")key="";
  nav.querySelectorAll("a").forEach(function(a){
