@@ -11,7 +11,14 @@
 <meta name="theme-color" content="#14100c">
 <meta property="og:title" content="Đồng Hành Tâm Linh — Vị thầy lắng nghe con">
 <meta property="og:description" content="Bạn hãy kể ra những điều trong lòng.">
-<meta property="og:image" content="https://lll.vn/assets/og.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lll.vn/">
+<meta property="og:image" content="https://lll.vn/assets/og-teacher.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="https://api.lll.vn/icon-180.png">
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#14100c;color:#f5efe4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
@@ -52,6 +59,13 @@ dialog button{flex:1;min-height:52px;border-radius:999px;font-size:17px;cursor:p
 dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 #authMsg{color:#f0b49a;min-height:22px;margin-top:10px;font-size:15px}
 .privacy{font-size:14px;color:#cbbfa5;line-height:1.55}
+.typing{display:inline-flex;gap:5px;align-items:center}
+.typing i{width:8px;height:8px;border-radius:50%;background:#cbbfa5;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.retry{display:block;margin-top:10px;background:#f5efe4;color:#241b12;border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:700;min-height:48px;cursor:pointer}
+#send:disabled{opacity:.45}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -63,7 +77,7 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
     <a href="/diem.html">Điểm</a>
   </nav>
   <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
-  <button id="soundBtn" type="button" aria-label="Bật tắt giọng đọc">🔊</button>
+  <button id="soundBtn" type="button" aria-pressed="true">Giọng đọc: Bật</button>
 </header>
 <main>
   <section class="stage" aria-label="Vị thầy Đồng Hành">
@@ -84,10 +98,9 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
   <div id="log" aria-live="polite"></div>
 
   <div class="chips" id="chips">
-    <button type="button">Công việc đang rối</button>
-    <button type="button">Chuyện tình cảm làm con mệt</button>
-    <button type="button">Con lo cho gia đình</button>
-    <button type="button">Lòng con không yên</button>
+    <button type="button">Con lo chuyện công việc</button>
+    <button type="button">Con muốn xem một việc</button>
+    <button type="button">Con chỉ muốn kể</button>
   </div>
 
   <form class="composer" id="form">
@@ -96,7 +109,8 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
     <button class="big" id="send" type="submit" aria-label="Gửi">➤</button>
   </form>
   <p class="note" id="voiceNote"></p>
-  <p class="note">Vị thầy là nhân vật đồng hành AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con. Chuyện con kể chỉ lưu trong tài khoản của con và xoá được bất cứ lúc nào.</p>
+  <p class="note">Chuyện con kể chỉ lưu trong tài khoản của con, xoá được bất cứ lúc nào.</p>
+  <p class="note">Vị thầy là nhân vật đồng hành AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
 </main>
 
 <dialog id="authDlg">
@@ -175,10 +189,16 @@ function speak(text){
   const vi=voices.find(v=>/^vi/i.test(v.lang));
   if(!vi){$("voiceNote").textContent="Máy của con chưa có giọng đọc tiếng Việt, thầy trả lời bằng chữ nhé.";return;}
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang="vi-VN";u.rate=.92;
+  const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang=vi.lang||"vi-VN";u.rate=.9;u.pitch=.95;
   speechSynthesis.speak(u);
 }
-$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊":"🔇";if(!sound&&"speechSynthesis" in window)speechSynthesis.cancel();};
+$("soundBtn").onclick=()=>{
+  sound=!sound;
+  $("soundBtn").textContent=sound?"Giọng đọc: Bật":"Giọng đọc: Tắt";
+  $("soundBtn").setAttribute("aria-pressed",String(sound));
+  if(!sound&&"speechSynthesis" in window)speechSynthesis.cancel();
+  if(sound&&!("speechSynthesis" in window))$("voiceNote").textContent="Máy của con chưa hỗ trợ giọng đọc, thầy trả lời bằng chữ nhé.";
+};
 
 const CRISIS=["tự tử","tự sát","tự vẫn","giết mình","muốn chết","không muốn sống","nhảy lầu","nhảy cầu","treo cổ","uống thuốc độc","rạch tay","cắt tay","tự hại","muốn biến mất","kết thúc cuộc đời","chán sống"];
 function isCrisis(t){const s=t.toLowerCase();return CRISIS.some(w=>s.includes(w));}
@@ -192,11 +212,10 @@ const FALLBACK=[
 ];
 let fbIdx=0;
 
-async function ask(text){
+async function ask(text,isRetry){
   loadLazyMedia();
-  if(busy)return;busy=true;turns++;
-  addMsg("user",text);history.push({role:"user",text});
-  saveGuest();
+  if(busy)return;busy=true;if(!isRetry)turns++;
+  if(!isRetry){addMsg("user",text);history.push({role:"user",text});saveGuest();}
   if(isCrisis(text)){
     $("crisis").style.display="block";setState("thinking");
     const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
@@ -204,6 +223,9 @@ async function ask(text){
     busy=false;return;
   }
   setState("thinking");
+  $("send").disabled=true;
+  const wait=addMsg("model","");
+  wait.innerHTML="Thầy đang lắng nghe, con chờ thầy một chút <span class=\"typing\"><i></i><i></i><i></i></span>";
   let reply="";
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),14000);
@@ -215,7 +237,14 @@ async function ask(text){
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.ok&&d.text)reply=d.text;
   }catch(e){}
-  if(!reply)reply=FALLBACK[Math.min(fbIdx++,FALLBACK.length-1)];
+  wait.remove();$("send").disabled=false;
+  if(!reply){
+    setState("greeting");
+    const err=addMsg("model","Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
+    const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
+    btn.onclick=()=>{err.remove();ask(text,true);};
+    err.appendChild(btn);busy=false;return;
+  }
   setState("answer");
   addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();speak(reply);
   if(!token&&turns===3)addMsg("model","Con đăng nhập ở góc trên nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");
@@ -232,9 +261,12 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){
   const rec=new SR();rec.lang="vi-VN";rec.interimResults=false;
   rec.onresult=e=>{const t=e.results[0][0].transcript.trim();if(t){$("chips").style.display="none";ask(t);}};
-  rec.onend=()=>$("mic").classList.remove("rec");
-  rec.onerror=()=>{$("mic").classList.remove("rec");$("voiceNote").textContent="Thầy chưa nghe rõ, con gõ chữ cho thầy nhé.";};
-  $("mic").onclick=()=>{try{rec.start();$("mic").classList.add("rec");}catch(e){}};
+  rec.onend=()=>{$("mic").classList.remove("rec");if($("voiceNote").textContent.startsWith("Thầy đang nghe"))$("voiceNote").textContent="";};
+  rec.onerror=e=>{$("mic").classList.remove("rec");
+    $("voiceNote").textContent=(e.error==="not-allowed"||e.error==="service-not-allowed")
+      ?"Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt, hoặc gõ chữ cho thầy nhé."
+      :"Thầy chưa nghe rõ, con nói lại hoặc gõ chữ cho thầy nhé.";};
+  $("mic").onclick=()=>{try{rec.start();$("mic").classList.add("rec");$("voiceNote").textContent="Thầy đang nghe con nói đây…";}catch(e){}};
 }else{
   $("mic").onclick=()=>{$("voiceNote").textContent="Máy của con chưa hỗ trợ nói trực tiếp, con gõ chữ cho thầy nhé.";input.focus();};
 }
