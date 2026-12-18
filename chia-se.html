@@ -281,9 +281,13 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
 };
 $('copyInviteBtn').onclick=function(){
  var done=function(){$('copyThanks').textContent='Đã sao chép. Con gửi cho bạn bè nhé, bạn ấy xem thử miễn phí, không cần đăng ký.'};
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inviteLink()).then(done,done);
- else{var ta=document.createElement('textarea');ta.value=inviteLink();document.body.appendChild(ta);
-  ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}};
+ var fail=function(){$('copyThanks').textContent='Thầy chưa chép giúp con được. Link mời của con là '+inviteLink()+' — con chạm giữ vào link để chép tay nhé.'};
+ var fallback=function(){var ta=document.createElement('textarea');ta.value=inviteLink();
+  ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+  ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  ta.remove();if(ok)done();else fail()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inviteLink()).then(done,fallback);
+ else fallback()};
 $('shareLink').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('sendLinkBtn').click()}});
 $('menuBtn').onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false')};
