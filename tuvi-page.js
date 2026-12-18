@@ -147,11 +147,11 @@ function lunarToSolar(d,m,y){var base=new Date(y-1,11,1);
   if(l.day===d&&l.month===m&&l.year===y&&!l.leap)return{d:t.getDate(),mo:t.getMonth()+1,y:t.getFullYear()}}
  return null}
 function computeFrom(b){
- if(!b||!b.day){out.innerHTML="<p>Con điền ngày tháng năm sinh ở form trên, thầy lập lá số ngay. Chưa rõ giờ sinh thì chọn “Con không nhớ giờ”, thầy giữ ứng viên chứ không vẽ giả.</p>";return}
+ if(!b||!b.day){out.innerHTML="<p>Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh cũng không sao, thầy sẽ hỏi thêm vài điều con nhớ được để tìm giờ gần đúng nhất cho con.</p>";return}
  if(b.hourChi==null){
   var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"chưa rõ buổi";
-  out.innerHTML="<p>Con sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh thầy đang giữ ứng viên: <b>"+esc(cand)+
-   "</b>. Chưa rõ giờ thì thầy chưa vẽ lá số, vì lệch một canh giờ là sai cả nền. Con hỏi lại người có mặt lúc con sinh, hoặc quay lại trò chuyện kể mốc lúc con sinh để thầy thu hẹp dần.</p>";return}
+  out.innerHTML="<p>Con sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh thầy đang cân nhắc giữa: <b>"+esc(cand)+
+   "</b>. Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc con sinh giúp thầy. Hoặc con quay lại trò chuyện, kể thầy nghe lúc con sinh trời sáng hay tối, gần bữa cơm nào, để thầy tìm giờ gần đúng nhất cho con.</p>";return}
  var sol=b.calendar==="lunar"?lunarToSolar(b.day,b.month,b.year):{d:b.day,mo:b.month,y:b.year};
  if(!sol){out.innerHTML="<p>Ngày âm con cho thầy chưa khớp lịch, con kiểm lại giúp thầy nhé.</p>";return}
  var eff=new Date(sol.y,sol.mo-1,sol.d);

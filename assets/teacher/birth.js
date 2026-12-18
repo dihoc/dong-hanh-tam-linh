@@ -1,5 +1,5 @@
 "use strict";
-/* Nền tảng của con — lấy ngày giờ sinh từng bước, thiếu giờ giữ ứng viên, không bịa. */
+/* Ngày giờ sinh của con — hỏi từng bước, thiếu giờ thì hỏi thêm điều con nhớ. */
 (function(){
 const API="https://api.lll.vn";
 const $=id=>document.getElementById(id);
@@ -15,7 +15,7 @@ let birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");
 let draft={},step=1;
 
 const dlg=document.createElement("dialog");dlg.id="birthDlg";
-dlg.innerHTML=`<h2>Nền tảng của con</h2>
+dlg.innerHTML=`<h2>Ngày giờ sinh của con</h2>
 <p class="privacy">Ngày giờ sinh là nền để thầy xem cả đời và từng giai đoạn của con.
 Con cho thầy từng ý một, thiếu ý nào thầy hỏi ý đó, thầy không đoán. Con càng cung cấp nhiều thông tin, ta càng có thể hỗ trợ cho con tốt hơn. Con an tâm, những thông tin của con sẽ được giữ bí mật và không chia sẻ với bất kỳ ai.</p>
 <div id="birthStep"></div><div id="birthMsg" style="color:#f0b49a;min-height:22px;margin-top:8px"></div>
@@ -31,7 +31,7 @@ function choices(list,name){
 }
 function render(){
   msg.textContent="";dlg.querySelector("#birthBack").style.visibility=step===1?"hidden":"visible";
-  dlg.querySelector("#birthNext").textContent=step===3?"Lưu nền tảng của con":"Tiếp tục";
+  dlg.querySelector("#birthNext").textContent=step===3?"Lưu ngày giờ sinh của con":"Tiếp tục";
   if(step===1){
     box.innerHTML=`<label>Ngày sinh của con</label>
     <div style="display:flex;gap:8px"><input id="bDay" type="number" inputmode="numeric" placeholder="Ngày" min="1" max="31" value="${draft.day||""}">
@@ -77,7 +77,7 @@ async function preview(){
     const d=await r.json();if(!d.ok)return;
     const s=d.summary;
     $("bSummary").innerHTML=`<p class="privacy" style="font-size:16px;color:#f5efe4">
-      Nền tảng của con: âm lịch ${s.lunar.day}/${s.lunar.month}/${s.lunar.year}${s.lunar.leap?" nhuận":""},
+      Ngày giờ sinh của con: âm lịch ${s.lunar.day}/${s.lunar.month}/${s.lunar.year}${s.lunar.leap?" nhuận":""},
       năm ${esc(s.canchiYear)}${s.canh?", canh "+esc(s.canh):""}. ${esc(s.confidenceText)}.${s.note?" "+esc(s.note):""}</p>`;
   }catch(e){}
 }
@@ -122,7 +122,7 @@ async function save(){
   }catch(e){}
   dlg.close();updateBtn();
   const log=$("log"),d=document.createElement("div");d.className="msg teacher";
-  const base=summary?`Thầy đã giữ nền tảng của con: âm lịch ${summary.lunar.day}/${summary.lunar.month}/${summary.lunar.year}, năm ${summary.canchiYear}${summary.canh?", canh "+summary.canh:""}. ${summary.confidenceText}.`:"Thầy đã giữ nền tảng của con.";
+  const base=summary?`Thầy đã nhớ ngày giờ sinh của con: âm lịch ${summary.lunar.day}/${summary.lunar.month}/${summary.lunar.year}, năm ${summary.canchiYear}${summary.canh?", canh "+summary.canh:""}. ${summary.confidenceText}.`:"Thầy đã nhớ ngày giờ sinh của con.";
   d.innerHTML="";
   d.appendChild(document.createTextNode(base+" Từ nay thầy xem giai đoạn đời con dựa trên nền này, không hỏi lại nữa. "));
   const a=document.createElement("a");a.textContent="Xem lá số đầy đủ";
@@ -137,14 +137,14 @@ dlg.querySelector("#birthBack").onclick=()=>{if(step>1){step--;render();}};
 dlg.querySelector("#birthClose").onclick=()=>dlg.close();
 function openBirth(){draft=birth?{...birth}:{};step=1;render();dlg.showModal();}
 const btn=document.createElement("button");btn.type="button";btn.id="birthBtn";
-function updateBtn(){btn.textContent=birth?"Nền tảng của con ✓":"Nền tảng của con";}
+function updateBtn(){btn.textContent=birth?"Ngày giờ sinh của con ✓":"Ngày giờ sinh của con";}
 updateBtn();btn.onclick=openBirth;
 const header=document.querySelector("header");if(header)header.appendChild(btn);
 const chips=$("chips");
 if(chips){const c=document.createElement("button");c.type="button";
   c.textContent="Thầy xem năm tới cho con";
   c.onclick=()=>{if(!birth){openBirth();return;}
-    const input=$("input");input.value="Thầy xem năm tới cho con dựa trên nền tảng của con";
+    const input=$("input");input.value="Thầy xem năm tới cho con dựa trên ngày giờ sinh của con";
     $("form").requestSubmit();};
   chips.appendChild(c);}
 /* Đã đăng nhập: lấy hồ sơ từ máy chủ nếu máy này chưa có */
@@ -154,7 +154,7 @@ if(chips){const c=document.createElement("button");c.type="button";
     if(d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
   }catch(e){}})();
 
-/* Thẻ Hôm nay của con — đề xuất mỗi ngày từ nền tảng */
+/* Thẻ Hôm nay của con — đề xuất mỗi ngày từ ngày giờ sinh */
 const dailyCard=document.createElement("section");dailyCard.id="dailyCard";
 dailyCard.style.cssText="background:#2a2118;border:1px solid #6b563c;border-radius:20px;padding:16px 18px;margin:14px 0 4px;font-size:17px;line-height:1.55";
 const logEl=$("log");if(logEl)logEl.parentNode.insertBefore(dailyCard,logEl);
