@@ -48,7 +48,7 @@ nav.menu a{display:flex;align-items:center;min-height:52px;padding:8px 14px;colo
 <label class="methodCard"><input type="radio" name="payMethod" value="qr" checked><span>QR chuyển khoản</span></label>
 <label class="methodCard"><input type="radio" name="payMethod" value="paypal"><span>PayPal (quốc tế)</span></label>
 </div>
-<label>Email của bạn để mình gửi xác nhận nhé<input id="email" type="email" inputmode="email" enterkeyhint="done" placeholder="Ví dụ: ban@email.com" autocomplete="email"></label>
+<label for="email">Email của bạn để mình gửi xác nhận nhé<input id="email" type="email" inputmode="email" enterkeyhint="done" placeholder="Ví dụ: ban@email.com" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
 <label><input id="agree" type="checkbox" style="width:auto"> Mình đủ 18 tuổi, đã đọc <a href="dieu-khoan.html">Điều khoản</a> và <a href="hoan-tien.html">Hoàn tiền</a>, hiểu điểm mua dùng trong 12 tháng.</label>
 <p><button id="make" type="button">Thanh toán 49.000đ</button></p>
 <ul class="trust">
@@ -61,7 +61,7 @@ nav.menu a{display:flex;align-items:center;min-height:52px;padding:8px 14px;colo
 <p id="amount"></p>
 <h3>Bạn ở trong nước thì quét VietQR nhé</h3>
 <p>Mã QR dưới đây đã gắn sẵn số tiền và mã đơn của bạn. Bạn quét bằng ứng dụng ngân hàng nhé. Bạn kiểm lại tên người nhận giúp mình trước khi xác nhận.</p>
-<p style="text-align:center"><img id="qr" alt="Mã VietQR ACB nhận tiền nạp điểm Đồng Hành Tâm Linh" width="300" height="340" style="max-width:100%;height:auto;border:1px solid #e5d9b8;border-radius:14px;background:#fff"></p>
+<p style="text-align:center"><img id="qr" alt="Mã VietQR ACB nhận tiền nạp điểm Đồng Hành Tâm Linh" width="300" height="340" style="max-width:100%;height:auto;border:1px solid #ddd2bf;border-radius:8px;background:#fff"></p>
 <p><b>Ngân hàng:</b> ACB<br><b>Chủ tài khoản:</b> DUONG VAN SINH<br><b>Số tài khoản:</b> <span id="acct">86600033</span> <button type="button" id="copyacct" style="padding:8px 14px;min-height:48px">Chép số tài khoản</button><br><b>Nội dung chuyển khoản:</b> <span id="memo"></span> <button type="button" id="copymemo" style="padding:8px 14px;min-height:48px">Chép mã đơn</button></p>
 <p class="note">Bạn chuyển đúng số tiền của gói giúp mình nhé. Bạn ghi đúng mã đơn nữa nhé. Nếu ứng dụng ngân hàng hiện tên người nhận khác DUONG VAN SINH, bạn dừng lại và gửi thư cho mình về <a href="mailto:moitruongxanhachau@gmail.com">moitruongxanhachau@gmail.com</a> nhé. Điểm mua chưa dùng được hoàn theo <a href="hoan-tien.html">trang Hoàn tiền</a>.</p>
 <h3>Bạn ở nước ngoài thì trả bằng PayPal nhé</h3>
