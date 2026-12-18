@@ -1,0 +1,69 @@
+/* Đồng Hành Tâm Linh — giao diện giấy mực (18/12/2026)
+   Như cuốn sổ của một vị thầy Việt: giấy trắng ngà, mực nâu đen,
+   son đỏ trầm dùng tiết kiệm, kẻ mảnh phân đoạn, gần như không bóng. */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+:root{
+  --giay:#fbf9f4; --giay-2:#f3eee3; --muc:#2b2118; --muc-nhat:#5d5041;
+  --ke:#ddd2bf; --son:#8c2f22; --son-nhat:#f6e3dd;
+}
+html,body{background:var(--giay)!important;color:var(--muc)!important;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif!important;line-height:1.55}
+h1,h2,h3,.brand{font-family:"Lora",Georgia,serif!important;color:var(--muc)!important;
+  letter-spacing:0!important;text-transform:none!important}
+a{color:var(--son)}
+/* bỏ thẻ nổi, viên thuốc, bóng, gradient */
+*{box-shadow:none!important;text-shadow:none!important}
+button,a.btn,.btn,input,select,textarea,dialog,.card,.msg,.stage,section,article{
+  border-radius:7px!important}
+button{font-family:inherit}
+nav a,header button,.chips button,.authBtn,#fontBtn{
+  background:transparent!important;color:var(--muc)!important;
+  border:1px solid var(--ke)!important;border-radius:7px!important;font-weight:500!important}
+nav a:hover,header button:hover,.chips button:hover{border-color:var(--son)!important;color:var(--son)!important}
+.brand small,.note,.privacy{color:var(--muc-nhat)!important}
+.note{text-align:left!important}
+/* sân khấu vị thầy: ảnh thật, khung mảnh như tranh treo */
+.stage{border:1px solid var(--ke);background:var(--giay-2)!important}
+.badge{background:rgba(251,249,244,.92)!important;color:var(--muc)!important;
+  border:1px solid var(--ke);border-radius:4px!important}
+/* lời thoại như ghi chép, kẻ trái thay bong bóng */
+.msg{background:transparent!important;color:var(--muc)!important;padding:4px 0 4px 14px!important}
+.msg.teacher{border-left:3px solid var(--son)}
+.msg.user{border-left:3px solid var(--ke);color:var(--muc-nhat)!important}
+#input,dialog input,input,select,textarea{background:#fff!important;color:var(--muc)!important;
+  border:1px solid var(--ke)!important}
+#send,.primary,button[type=submit]{background:var(--son)!important;color:#fff!important;border:0!important}
+#mic{background:transparent!important;color:var(--muc)!important;border:1px solid var(--ke)!important}
+#mic.rec{background:var(--son-nhat)!important;color:var(--son)!important}
+dialog{background:var(--giay)!important;color:var(--muc)!important;border:1px solid var(--ke)!important}
+dialog button{background:transparent!important;color:var(--muc)!important;border:1px solid var(--ke)!important}
+dialog button.primary{background:var(--son)!important;color:#fff!important}
+#crisis{background:var(--son-nhat)!important;border:1px solid var(--son)!important;color:var(--muc)!important}
+#crisis a{background:var(--son)!important;color:#fff!important;border-radius:7px!important}
+#crisis button{border:1px solid var(--son)!important;color:var(--son)!important;border-radius:7px!important}
+.retry{background:var(--son)!important;color:#fff!important;border-radius:7px!important}
+header{border-bottom:1px solid var(--ke)}
+footer,footer.site{background:transparent!important;color:var(--muc-nhat)!important;border-top:1px solid var(--ke)}
+.card,section.card,article.card{background:transparent!important;border:0!important;border-top:1px solid var(--ke)!important}
+table{border-collapse:collapse}
+th,td{border:1px solid var(--ke)!important;background:transparent!important;color:var(--muc)!important}
+:focus-visible{outline:2px solid var(--son);outline-offset:2px}
+@media (max-width:480px){body{font-size:17px}main{padding-left:16px;padding-right:16px}}
+/* trang lá số */
+.top a,h1,h3,summary{color:var(--muc)!important}
+.sub,.reassure,footer,.dmy label,.hourRow label{color:var(--muc-nhat)!important}
+.reassure{text-align:left!important}
+.card{background:transparent!important;border:0!important;border-top:1px solid var(--ke)!important;padding-left:0!important;padding-right:0!important}
+.dmy input,.hourRow select{border:1px solid var(--ke)!important;background:#fff!important;color:var(--muc)!important}
+.seg{border:1px solid var(--ke)!important;border-radius:7px!important}
+.seg span{background:#fff!important;color:var(--muc-nhat)!important}
+.seg input:checked+span{background:var(--muc)!important;color:var(--giay)!important}
+.bigBtn{background:var(--son)!important;color:#fff!important;border-radius:7px!important;font-weight:700!important}
+.askBtn{background:transparent!important;color:var(--son)!important;border:1px solid var(--son)!important;border-radius:7px!important;text-align:left!important}
+#laSoBox .lsGrid{border:1.5px solid var(--muc)!important;background:#fff!important;color:var(--muc)!important}
+#laSoBox .lsCell{border:1px solid var(--ke)!important}
+#laSoBox .lsMenh{background:var(--son-nhat)!important}
+#laSoBox .lsCenter{background:var(--giay-2)!important;border:1px solid var(--ke)!important}
+#laSoBox .lsHead{color:var(--muc-nhat)!important;border-bottom:1px dotted var(--ke)!important}
+#laSoBox .lsFoot{border-top:1px dotted var(--ke)!important}
+#laSoBox .lsToc a{color:var(--son)!important}
