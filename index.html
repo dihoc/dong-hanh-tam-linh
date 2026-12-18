@@ -74,6 +74,42 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 .retry{display:block;margin-top:10px;background:#f5efe4;color:#241b12;border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:700;min-height:48px;cursor:pointer}
 #send:disabled{opacity:.45}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none}}
+
+/* Ong xam moi ngay: phan dau tien duoi vi thay, giay muc */
+#xamBox{background:#fbf9f4;color:#2b2118;border:1px solid #ddd2bf;border-radius:14px;padding:16px 14px;margin:12px 0 4px;text-align:center}
+#xamBox h2{font-family:Lora,Georgia,serif;font-size:22px;margin:0 0 4px;color:#2b2118}
+#xamBox .xamSub{font-size:15px;color:#5c4a36;margin:0 0 12px;line-height:1.5}
+#xamTubeWrap{position:relative;height:190px;display:flex;align-items:flex-end;justify-content:center;margin:4px 0 10px}
+#xamTube{position:relative;width:104px;height:150px;background:linear-gradient(90deg,#6d4c2f,#9a6b3f 30%,#7d5636 55%,#5d3f27);border-radius:10px 10px 16px 16px;box-shadow:inset 0 -14px 22px rgba(0,0,0,.35),inset 0 8px 10px rgba(255,235,200,.25)}
+#xamTube::before{content:"";position:absolute;left:6px;right:6px;top:-7px;height:14px;border-radius:50%;background:#3d2a18;box-shadow:inset 0 3px 6px #000}
+#xamTube::after{content:"福";position:absolute;left:50%;top:52px;transform:translateX(-50%);width:44px;height:44px;line-height:44px;border-radius:50%;background:#8c2f22;color:#f7e8c9;font-size:24px;font-family:Lora,Georgia,serif}
+#xamSticks{position:absolute;left:50%;bottom:138px;transform:translateX(-50%);width:84px;height:64px}
+#xamSticks i{position:absolute;bottom:0;width:5px;border-radius:3px 3px 0 0;background:linear-gradient(#e8cf9f,#c9a35f);transform-origin:bottom center}
+#xamTubeWrap.shaking #xamTube,#xamTubeWrap.shaking #xamSticks{animation:xamShake .16s ease-in-out infinite alternate}
+@keyframes xamShake{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(4px) rotate(3deg)}}
+#xamTubeWrap.shaking #xamSticks{transform:translateX(-50%)}
+#xamFall{position:absolute;left:calc(50% + 58px);bottom:120px;width:9px;height:92px;border-radius:4px;background:linear-gradient(#f0dcae,#c9a35f);opacity:0;transform:rotate(24deg)}
+#xamFall.drop{animation:xamDrop 1s ease-in forwards}
+@keyframes xamDrop{0%{opacity:0;transform:translateY(-46px) rotate(10deg)}25%{opacity:1}100%{opacity:1;transform:translateY(58px) rotate(38deg)}}
+@media (prefers-reduced-motion:reduce){#xamTubeWrap.shaking #xamTube,#xamTubeWrap.shaking #xamSticks,#xamFall.drop{animation:none}#xamFall.drop{opacity:1}}
+#xamWish{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin-bottom:10px;text-align:left}
+#xamBtn{display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer}
+#xamBtn:disabled{opacity:.55}
+#xamMsg{font-size:15px;color:#5c4a36;margin-top:8px;line-height:1.5}
+#xamKeo{display:none;gap:18px;justify-content:center;margin:10px 0}
+#xamKeo i{width:44px;height:44px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(#a33b2a,#7c2415);display:block;transition:transform .5s}
+#xamKeo i.flat{background:linear-gradient(#e8cf9f,#c9a35f)}
+#xamResult{text-align:left;margin-top:12px}
+#xamResult .xamCard{background:#fffdf6;border:1px solid #cbbd8f;border-radius:12px;padding:14px;margin-bottom:12px}
+#xamResult .xamNo{font-family:Lora,Georgia,serif;font-size:20px;font-weight:700}
+#xamResult .xamHang{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:700;margin-left:8px;vertical-align:2px}
+#xamResult .hang-thuong{background:#dcebd2;color:#2e5b23}
+#xamResult .hang-trung{background:#f3e5c3;color:#7a5a14}
+#xamResult .hang-ha{background:#f6d9d2;color:#8c2f22}
+#xamResult .xamTho{font-family:Lora,Georgia,serif;font-size:18px;line-height:1.7;margin:10px 0;color:#2b2118}
+#xamResult .xamTich{font-size:15px;color:#5c4a36;line-height:1.55}
+#xamResult .xamRead{font-size:17px;line-height:1.65;white-space:pre-wrap;color:#2b2118}
+#xamFuBtn{display:block;width:100%;min-height:58px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer;margin-top:12px}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219e"></head>
 <body class="homeApp">
@@ -97,6 +133,22 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
     <video id="vComfort" muted loop playsinline preload="none"></video>
     <video id="vEnding" muted loop playsinline preload="none"></video>
     <span class="badge">Nhân vật đồng hành AI</span>
+  </section>
+
+
+  <section id="xamBox" aria-label="Xin xăm mỗi ngày">
+    <h2>Xin xăm hôm nay</h2>
+    <p class="xamSub">Con tĩnh tâm một nhịp, nghĩ tới một việc đang băn khoăn, rồi lắc ống xăm. Mỗi ngày thầy tặng con một quẻ xăm miễn phí để xem thời vận.</p>
+    <div id="xamTubeWrap" aria-hidden="true">
+      <div id="xamSticks"></div>
+      <div id="xamTube"></div>
+      <div id="xamFall"></div>
+    </div>
+    <input id="xamWish" type="text" maxlength="300" placeholder="Việc con muốn khấn hỏi (không bắt buộc)…" aria-label="Việc con muốn hỏi">
+    <button id="xamBtn" type="button">Lắc ống xăm · Miễn phí hôm nay</button>
+    <div id="xamKeo" aria-hidden="true"><i id="keoA"></i><i id="keoB"></i></div>
+    <p id="xamMsg" aria-live="polite"></p>
+    <div id="xamResult" hidden></div>
   </section>
 
   <div id="talkBar">
@@ -587,6 +639,83 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   setTimeout(comfortWhenCalm,9000);
 }
 let fuPendingRef=null;
+
+/* ---- Xin xam moi ngay: tinh tam, khan mot viec, lac ong, gieo keo ---- */
+(function(){
+  const box=$("xamBox"); if(!box) return;
+  const sticks=$("xamSticks");
+  for(let i=0;i<13;i++){const el=document.createElement("i");
+    el.style.left=(4+i*6)+"px"; el.style.height=(44+((i*17)%22))+"px";
+    el.style.transform="rotate("+(-9+i*1.5)+"deg)"; sticks.appendChild(el);}
+  let dev=localStorage.getItem("dhtl_device")||"";
+  if(!dev){dev="dev"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+    try{localStorage.setItem("dhtl_device",dev);}catch(e){}}
+  const btn=$("xamBtn"),msg=$("xamMsg"),res=$("xamResult"),wrap=$("xamTubeWrap");
+  let drawn=null,keoTries=0;
+  const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function show(d,already){
+    drawn=d; const st=d.stick;
+    btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none";
+    res.hidden=false;
+    res.innerHTML='<div class="xamCard"><span class="xamNo">Xăm số '+st.so+'</span>'
+      +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
+      +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
+      +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
+      +'<div class="xamRead">'+escX(d.reading)+'</div>'
+      +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>';
+    msg.textContent=already
+      ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
+      : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
+    $("xamFuBtn").onclick=()=>{
+      history.push({role:"user",text:"Con vừa xin xăm số "+st.so+" hạng "+st.hangTen+" hỏi thời vận hôm nay."});
+      history.push({role:"model",text:d.reading});
+      addFollowupCard(null,null);
+      log.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+  }
+  function keoStep(d){
+    const keo=$("xamKeo"); keo.style.display="flex";
+    btn.hidden=false; btn.disabled=false; btn.textContent="Gieo keo xin xác nhận";
+    msg.textContent="Một thẻ đã rơi ra. Con gieo keo xin xác nhận quẻ này nhé.";
+    btn.onclick=()=>{
+      keoTries++;
+      const a=Math.random()<0.5, b=!a || keoTries>=3 ? !a : Math.random()<0.5;
+      $("keoA").className=a?"":"flat"; $("keoB").className=b?"":"flat";
+      const thanh=a!==b;
+      if(thanh){ msg.textContent="Keo âm dương, quẻ đã được xác nhận.";
+        setTimeout(()=>show(d,false),650); }
+      else if(keoTries>=3){ msg.textContent="Thầy mở lời xăm cho con đây.";
+        setTimeout(()=>show(d,false),650); }
+      else msg.textContent="Keo chưa thuận, con tĩnh tâm khấn lại rồi gieo keo lần nữa nhé.";
+    };
+  }
+  async function call(checkOnly){
+    const r=await fetch(API+"/agent/xam",{method:"POST",
+      headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
+      body:JSON.stringify({deviceId:dev,checkOnly:!!checkOnly,
+        wish:$("xamWish").value.trim()})});
+    const d=await r.json().catch(()=>null);
+    if(!r.ok||!d||!d.ok) throw new Error("xam");
+    return d;
+  }
+  btn.onclick=async()=>{
+    btn.disabled=true; wrap.classList.add("shaking");
+    msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
+    try{
+      const [d]=await Promise.all([call(false),
+        new Promise(r=>setTimeout(r,1500))]);
+      wrap.classList.remove("shaking");
+      if(d.already){ show(d,true); return; }
+      $("xamFall").classList.add("drop");
+      setTimeout(()=>keoStep(d),700);
+    }catch(e){
+      wrap.classList.remove("shaking"); btn.disabled=false;
+      msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
+    }
+  };
+  call(true).then(d=>{ if(d.already) show(d,true); }).catch(()=>{});
+})();
+
 function addFollowupCard(queNums,prevFu){
   const card=addMsg("model","");
   let bal=null;try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(a&&typeof a.points==="number")bal=a.points;}catch(e){}
