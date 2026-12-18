@@ -192,3 +192,17 @@ dialog .row{position:sticky;bottom:0;background:var(--giay);padding:10px 0 2px}
   #laSoBox .lsAux{font-size:12px}
   #laSoBox .lsHead{font-size:12px}
 }
+
+/* mobile-toi-2152 18/12: viewport-fit=cover + vung an toan iPhone, nut cham >=48 */
+@media (max-width:820px){
+ body:not(.homeApp){padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ .dh-bottomnav{padding-left:calc(4px + env(safe-area-inset-left))!important;padding-right:calc(4px + env(safe-area-inset-right))!important}
+ .dh-bottomnav a{min-height:52px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center}
+}
+@media (max-width:640px){
+ body.homeApp main{padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}
+ body.homeApp .quickRow>*{min-height:48px}
+ body.homeApp .moreBox summary{min-height:48px}
+ body.homeApp #talkStatus,body.homeApp #talkLive{font-size:16px}
+ body.homeApp #replayBtn{min-height:52px;font-size:17px;width:100%}
+}

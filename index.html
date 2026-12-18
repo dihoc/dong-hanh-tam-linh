@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://api.lll.vn" crossorigin>
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Đồng Hành Tâm Linh — Vị thầy lắng nghe con</title>
 <meta name="description" content="Ngồi xuống cùng vị thầy Đồng Hành, kể điều đang nặng trong lòng. Thầy lắng nghe, hỏi từng câu và đồng hành cùng con.">
 <link rel="canonical" href="https://lll.vn/">
@@ -75,7 +75,7 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 #send:disabled{opacity:.45}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none}}
 </style>
-<link rel="stylesheet" href="giay.css?v=20261218m"></head>
+<link rel="stylesheet" href="giay.css?v=20261218n"></head>
 <body class="homeApp">
 <header>
   <div class="brand">Đồng Hành Tâm Linh<small>Vị thầy lắng nghe con</small></div>
@@ -431,7 +431,7 @@ async function speak(text,done){
   // Start downloads in parallel (concurrency 3), play in order.
   const jobs=[];let next=0;
   const launch=()=>{
-    while(next<chunks.length&&jobs.filter(j=>j&&j.pending).length<3){
+    while(next<chunks.length&&jobs.filter(j=>j&&j.pending).length<2){
       const i=next++;
       const job={pending:true};
       job.promise=fetchChunk(chunks[i])
@@ -455,9 +455,19 @@ async function speak(text,done){
     }catch(e){
       if(gen!==speakGen){finish();return;}
       if(!spokeAny){
-        // Autoplay blocked or TTS down: browser voice, else replay button.
-        browserSpeak(text,ok=>{if(!ok)showReplay();finish();});
-        return;
+        /* Han muc tieng buoi toi chup tat: cho 2,5s thu lai mot lan nua
+           truoc khi hien nut nghe lai, khong dut giua chung. */
+        try{
+          await new Promise(r=>setTimeout(r,2500));
+          if(gen!==speakGen){finish();return;}
+          const blob2=await fetchChunk(chunks[i]);
+          setState("answer");await playBlob(blob2,gen);spokeAny=true;
+          $("voiceNote").textContent="";continue;
+        }catch(e2){
+          if(gen!==speakGen){finish();return;}
+          browserSpeak(text,ok=>{if(!ok)showReplay();finish();});
+          return;
+        }
       }
       const ok=await new Promise(res=>browserSpeak(chunks[i],res));
       if(!ok){showReplay();finish();return;}
@@ -469,7 +479,7 @@ function showReplay(){
   $("voiceNote").textContent="Thầy chưa phát được tiếng trên máy của con. Con bấm nút Nghe thầy nói nhé.";
   $("replayBtn").style.display="block";
 }
-$("replayBtn").onclick=()=>{unlockAudio();if(talkOn)stopTalk();if(lastSpoken)speak(lastSpoken);};
+$("replayBtn").onclick=()=>{unlockAudio();if(!lastSpoken)return;const wasTalk=talkOn;if(wasTalk){listening=false;releaseMic();}speak(lastSpoken,()=>{if(wasTalk&&talkOn)listen();});};
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 $("soundBtn").onclick=()=>{
   sound=!sound;
@@ -650,6 +660,9 @@ document.addEventListener("visibilitychange",()=>{
 /* Canh gac dut ket noi 20:50: dang noi chuyen ma khong nghe/khong nghi/
    khong noi/khong Live qua 6 giay la trang thai ket -> tu mo lai vong nghe,
    khong bao gio dut im lang. Chi nut Dung moi dung han. */
+/* mobile-toi-online: mat mang bao loi thuong, co mang nghe tiep */
+window.addEventListener("offline",()=>{if(talkOn)setTalkStatus("Mạng vừa mất, con chờ một chút nhé. Thầy vẫn ở đây.");});
+window.addEventListener("online",()=>{if(talkOn&&!listening&&!busy&&!speaking){setTalkStatus("Mạng có lại rồi, thầy nghe con tiếp đây…");listen();}});
 let idleSince=0;
 setInterval(()=>{
   if(!talkOn){idleSince=0;return;}
