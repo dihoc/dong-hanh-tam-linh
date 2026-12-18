@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — giấy mực cho trang bài viết (18/12/2026)
    Nạp giay.css rồi gỡ khung navy/vàng cũ của bài viết.
    Gộp vào giay.css khi tab Đồng Hành rảnh tay. */
-@import url('giay.css?v=20261219b');
+@import url('giay.css?v=20261219c');
 header.site{background:var(--giay)!important;color:var(--muc)!important;
   border-bottom:1px solid var(--ke);padding:10px 16px}
 header.site .brand{color:var(--muc)!important;font-size:19px}
@@ -33,3 +33,7 @@ nav.toc a,.cta a{min-height:48px;display:inline-flex;align-items:center}
    khong de lop toi ui.css lam chu gan trang. */
 main p,main li,article p,article li,section p,section li{color:var(--muc,#2b2118)!important}
 .meta,.note{color:var(--muc-nhat,#5d5041)!important}
+
+/* QT72qg 19/12: chu phu/trich dan bai viet tuong phan ro tren giay kem. */
+article blockquote,article figcaption,article summary,article details,main blockquote{color:var(--muc,#2b2118)!important}
+article .meta,article .note,article small{color:var(--muc-nhat,#5d5041)!important}

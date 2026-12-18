@@ -248,3 +248,10 @@ main a{color:var(--son)}
   body.homeApp.kb{padding-bottom:0}
   body.homeApp.kb .composer{bottom:0!important}
 }
+
+/* QT72qg 19/12: tuong phan ho loi trang con/bai viet + ban phim an menu day moi trang. */
+main .sub,main .desc,main .muted,main .hint,main label,main summary,main blockquote,main figcaption,main details,.libcard p,.jitem small,.que small,.trust,.trust li,.invite,.packCard .per{color:var(--muc-nhat,#5d5041)!important}
+main blockquote,main details,main summary,main label{color:var(--muc,#2b2118)!important}
+input::placeholder,textarea::placeholder{color:#6b5d4f!important;opacity:1}
+.dh-top{background:var(--giay,#fbf9f4)!important;color:var(--muc,#2b2118)!important;border:1px solid var(--ke,#ddd2bf)!important}
+@media (max-width:820px){body.kb .dh-bottomnav{display:none!important}body.kb{padding-bottom:0!important}}

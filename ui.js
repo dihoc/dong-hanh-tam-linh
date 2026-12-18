@@ -178,3 +178,10 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();
 })();
+
+/* QT72qg 19/12: ban phim mo thi an menu day moi trang, tranh che o nhap/nut gui. */
+(function(){"use strict";function kb(on){document.body.classList.toggle("kb",!!on)}
+document.addEventListener("focusin",function(e){if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))kb(true)});
+document.addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))kb(false)},80)});
+if(window.visualViewport){var vv=window.visualViewport;var chk=function(){if(vv.height<window.innerHeight*0.75)kb(true);else if(!document.activeElement||!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))kb(false)};vv.addEventListener("resize",chk)}
+})();
