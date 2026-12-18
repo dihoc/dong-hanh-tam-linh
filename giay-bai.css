@@ -1,0 +1,27 @@
+/* Đồng Hành Tâm Linh — giấy mực cho trang bài viết (18/12/2026)
+   Nạp giay.css rồi gỡ khung navy/vàng cũ của bài viết.
+   Gộp vào giay.css khi tab Đồng Hành rảnh tay. */
+@import url('giay.css?v=20261218d');
+header.site{background:var(--giay)!important;color:var(--muc)!important;
+  border-bottom:1px solid var(--ke);padding:10px 16px}
+header.site .brand{color:var(--muc)!important;font-size:19px}
+header.site nav.menu a{color:var(--muc)!important;min-height:48px}
+header.site nav.menu a:hover{color:var(--son)!important}
+header.site #fontBtn,header.site #menuBtn{background:transparent!important;
+  color:var(--muc)!important;border:1px solid var(--ke)!important;
+  border-radius:7px!important;min-height:48px}
+header.site .authBtn{background:transparent!important;color:var(--son)!important;
+  border:1px solid var(--son);border-radius:7px!important;min-height:48px}
+nav.toc{background:transparent;border:0;border-top:1px solid var(--ke);
+  border-bottom:1px solid var(--ke);border-radius:0;padding:14px 2px}
+nav.toc b{color:var(--muc)}
+nav.toc a{color:var(--son);display:inline-block;padding:7px 0}
+.cta{background:var(--giay-2)!important;color:var(--muc)!important;
+  border-top:2px solid var(--son);border-radius:7px!important;padding:20px 18px}
+.cta a{color:var(--son);font-weight:700;display:inline-block;padding:8px 2px}
+footer.site{background:transparent!important;color:var(--muc-nhat)!important;
+  border-top:1px solid var(--ke);text-align:left;padding:28px 18px 36px}
+footer.site .brand{color:var(--muc)!important;justify-content:flex-start}
+footer.site nav.foot{justify-content:flex-start}
+footer.site nav.foot a{color:var(--son)!important;min-height:48px}
+footer.site p{margin-left:0}
