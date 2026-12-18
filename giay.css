@@ -186,11 +186,10 @@ footer.site nav,footer nav{flex-wrap:wrap!important}
 .dh-bottomnav a{padding:5px 2px!important;white-space:normal!important;font-size:12px!important;line-height:1.25}
 dialog .row{position:sticky;bottom:0;background:var(--giay);padding:10px 0 2px}
 #birthDlg input{min-width:0;flex:1}
+/* 19/12 thay lenh: la so vua man hinh dien thoai, khong cuon ngang */
 @media (max-width:640px){
-  #laSoBox{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  #laSoBox .lsGrid{min-width:520px}
-  #laSoBox .lsAux{font-size:12px}
-  #laSoBox .lsHead{font-size:12px}
+  #laSoBox{overflow-x:visible}
+  #laSoBox .lsGrid{min-width:0;width:100%}
 }
 
 /* mobile-toi-2152 18/12: viewport-fit=cover + vung an toan iPhone, nut cham >=48 */

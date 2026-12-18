@@ -7,6 +7,9 @@ var CHI=B.CHI,CAN=B.CAN;
 var HOUR_RANGES=["23:00–00:59","01:00–02:59","03:00–04:59","05:00–06:59","07:00–08:59","09:00–10:59","11:00–12:59","13:00–14:59","15:00–16:59","17:00–18:59","19:00–20:59","21:00–22:59"];
 var BRIGHT_WORD={M:"rất sáng",V:"sáng",Đ:"khá sáng",B:"bình hoà",H:"mờ"};
 var EL_COLOR={"Kim":"#8a6d1f","Mộc":"#2e7d32","Thuỷ":"#1565c0","Hoả":"#c62828","Thổ":"#6d4c41"};
+/* Con giáp theo địa chi Tý..Hợi (thầy lệnh 19/12/2026) */
+var CON_GIAP=["🐀","🐃","🐅","🐈","🐉","🐍","🐎","🐐","🐒","🐓","🐕","🐖"];
+var GOOD_STARS=["Lộc Tồn","Tả Phù","Hữu Bật","Thiên Khôi","Thiên Việt","Thiên Mã","Văn Xương","Văn Khúc","Long Trì","Phượng Các","Đào Hoa","Hồng Loan","Thiên Hỷ","Thiên Đức","Nguyệt Đức","Thiên Phúc","Thiên Quan","Ân Quang","Thiên Quý","Tam Thai","Bát Toạ","Thai Phụ","Phong Cáo","Thiên Tài","Thiên Thọ","Giải Thần","Thiên Giải","Địa Giải"];
 var STAR_EL={"Tử Vi":"Thổ","Thiên Cơ":"Mộc","Thái Dương":"Hoả","Vũ Khúc":"Kim","Thiên Đồng":"Thuỷ","Liêm Trinh":"Hoả","Thiên Phủ":"Thổ","Thái Âm":"Thuỷ","Tham Lang":"Thuỷ","Cự Môn":"Thuỷ","Thiên Tướng":"Thuỷ","Thiên Lương":"Mộc","Thất Sát":"Kim","Phá Quân":"Thuỷ"};
 var ORDER=["Mệnh","Thân","Quan Lộc","Tài Bạch","Thiên Di","Phúc Đức","Phu Thê","Tử Tức","Điền Trạch","Tật Ách","Phụ Mẫu","Huynh Đệ","Nô Bộc"];
 var ADVICE={
@@ -61,12 +64,13 @@ function tieuHanAges(chi,gender){
   var c=gender==="nam"?((2+age-1)%12):(((2-(age-1))%12)+12)%12;
   if(c===chi)ages.push(age);}
  return ages.slice(0,4).join(", ");}
+function toneClass(sc){return sc>=7.5?"lsGood":sc>=6?"lsFair":sc>=4.8?"lsMid":"lsBad"}
 function gridHTML(ds){
  var fc=ds.fullChart,byChi={};fc.palaces.forEach(function(p){byChi[p.chi]=p});
  var dvAge={};fc.daiVans.forEach(function(d){dvAge[d.chi]=d.fromAge});
  var thanPl=fc.palaces.find(function(p){return p.isThan});
  var yy=(ds.pillars.raw.year.can%2===0?"Dương":"Âm")+(ds.profile.gender==="nam"?" Nam":ds.profile.gender==="nu"?" Nữ":"");
- var center="<div class=\"lsCenter\"><b>LÁ SỐ CỦA CON</b>"+
+ var center="<div class=\"lsCenter\"><span class=\"lsZodiacBig\" aria-hidden=\"true\">"+CON_GIAP[ds.pillars.raw.year.chi]+"</span><b>LÁ SỐ CỦA CON</b>"+
   "<div>Sinh dương lịch "+esc(ds.profile.dob)+" · âm lịch "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+"</div>"+
   "<div>Giờ "+CHI[ds.profile.hourChi-1]+" · "+yy+" · năm "+esc(ds.pillars.year)+"</div>"+
   "<div>Bản mệnh: <b>"+esc(B.napAmName(ds.pillars.raw.year))+"</b></div>"+
@@ -75,23 +79,35 @@ function gridHTML(ds){
   "<div>Năm xem "+fc.luuNien.lunarYear+" · tuổi âm "+ds.chart.lunarAge+"</div></div>";
  function cell(chi){
   var pl=byChi[chi];if(!pl)return "<div class=\"lsCell\"></div>";
+  var sc=score(pl,fc,ds.chart.menhChi),tone=toneClass(sc);
   var aux=pl.stars.filter(function(s){return s.kind!=="main"});
   var thuan=aux.filter(function(s){return s.kind!=="hung"&&s.kind!=="khong"});
   var nghich=aux.filter(function(s){return s.kind==="hung"||s.kind==="khong"});
   var ts=aux.find(function(s){return s.kind==="vong"&&["Trường Sinh","Mộc Dục","Quan Đới","Lâm Quan","Đế Vượng","Suy","Bệnh","Tử","Mộ","Tuyệt","Thai","Dưỡng"].indexOf(s.name)>=0});
-  return "<button type=\"button\" class=\"lsCell"+(pl.name==="Mệnh"?" lsMenh":"")+(pl.isThan?" lsThan":"")+"\" data-palace=\""+esc(pl.name)+"\" aria-label=\"Xem cung "+esc(pl.name)+" cỡ lớn\">"+
-   "<span class=\"lsHead\"><span>"+CAN[pl.can]+"."+pl.chiName+"</span><b>"+esc(pl.name.toUpperCase())+(pl.isThan?" <i>THÂN</i>":"")+"</b><span>"+(dvAge[chi]!=null?dvAge[chi]:"")+"</span></span>"+
+  function auxLine(s){
+   var cls="lsAux";
+   if(GOOD_STARS.indexOf(s.name)>=0)cls+=" lsGoodStar";
+   if(s.hoa==="Hoá Kỵ")cls+=" lsHung";
+   else if(s.hoa)cls+=" lsGoodStar";
+   return "<span class=\""+cls+"\">"+esc(s.name)+(s.hoa?" ("+esc(s.hoa)+")":"")+"</span>";}
+  return "<button type=\"button\" class=\"lsCell "+tone+(pl.name==="Mệnh"?" lsMenh":"")+(pl.isThan?" lsThan":"")+"\" style=\"--el:"+(EL_COLOR[B.CHI_EL[chi]]||"#8a6d1f")+"\" data-palace=\""+esc(pl.name)+"\" aria-label=\"Xem cung "+esc(pl.name)+", "+label(sc)+", chạm để đọc luận chi tiết\">"+
+   "<span class=\"lsHead\"><span class=\"lsZodiac\" aria-hidden=\"true\">"+CON_GIAP[chi]+"</span><span class=\"lsCanChi\">"+CAN[pl.can]+" "+pl.chiName+"</span>"+
+   (dvAge[chi]!=null?"<span class=\"lsDv\" title=\"Tuổi bắt đầu giai đoạn mười năm\">"+dvAge[chi]+"</span>":"")+"</span>"+
+   "<span class=\"lsPalace\">"+esc(pl.name.toUpperCase())+(pl.isThan?" <i>THÂN</i>":"")+
+   "<span class=\"lsTone\">"+(sc>=6?"Thuận":sc>=4.8?"Bình hoà":"Lưu ý")+"</span></span>"+
    (pl.mainStars.length?pl.mainStars.map(function(s){
-     return "<span class=\"lsMain\" style=\"color:"+(EL_COLOR[STAR_EL[s.name]]||"#7a1f1f")+"\">"+starLine(s)+"</span>"}).join("")
+     var cls="lsMain "+(s.bright==="H"?"lsMainDim":(s.bright==="M"||s.bright==="V")?"lsMainBright":"lsMainMid");
+     return "<span class=\""+cls+"\">"+starLine(s)+"</span>"}).join("")
     :"<span class=\"lsMain lsNone\">Vô chính diệu</span>")+
-   "<span class=\"lsAuxCols\"><span>"+thuan.map(function(s){return "<span class=\"lsAux\">"+esc(s.name)+(s.hoa?" ("+esc(s.hoa)+")":"")+"</span>"}).join("")+"</span>"+
+   "<span class=\"lsAuxCols\"><span>"+thuan.map(auxLine).join("")+"</span>"+
    "<span>"+nghich.map(function(s){return "<span class=\"lsAux lsHung\">"+esc(s.name)+"</span>"}).join("")+"</span></span>"+
    "<span class=\"lsFoot\">"+(tieuHanAges(chi,ds.profile.gender)?"Tiểu hạn "+tieuHanAges(chi,ds.profile.gender)+" · ":"")+(ts?esc(ts.name)+" · ":"")+esc(B.CHI_EL[chi])+"</span></button>";}
  var order=[5,6,7,8,4,-1,-2,9,3,-3,-4,10,2,1,0,11],html="<div class=\"lsGrid\">",done=false;
  order.forEach(function(chi){if(chi<0){if(!done){html+=center;done=true}return}html+=cell(chi)});
- html+="</div><p class=\"lsLegend\">Chữ màu theo hành của sao: "+
-  Object.keys(EL_COLOR).map(function(e){return "<b style=\"color:"+EL_COLOR[e]+"\">"+e+"</b>"}).join(" · ")+
-  ". Độ sáng: M rất sáng · V sáng · Đ khá sáng · B bình hoà · H mờ. Số góc phải là tuổi bắt đầu giai đoạn mười năm ở cung đó. Chạm một cung để xem cỡ lớn.</p>"+
+ html+="</div><p class=\"lsLegend\"><span class=\"lsKey lsKeyGood\"></span> <b class=\"lsGoodStar\">Xanh là chỗ thuận, sao đỡ</b> · "+
+  "<span class=\"lsKey lsKeyBad\"></span> <b class=\"lsHung\">Đỏ là chỗ cần lưu ý, sao xấu</b>. "+
+  "Hình con vật là con giáp của cung. Độ sáng sao: M rất sáng · V sáng · Đ khá sáng · B bình hoà · H mờ. "+
+  "Số nhỏ góc phải là tuổi bắt đầu giai đoạn mười năm ở cung đó. <b>Chạm một cung để đọc luận chi tiết.</b></p>"+
   "<div id=\"lsZoom\" class=\"card\" hidden></div>";
  return html;}
 function renderAll(ds){
@@ -137,7 +153,7 @@ function renderAll(ds){
    var pl=fc.palaces.find(function(p){return p.name===btn.getAttribute("data-palace")});
    var z=document.getElementById("lsZoom");if(!pl||!z)return;
    z.hidden=false;
-   z.innerHTML="<h3>"+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+") — "+scored[pl.name]+"/10</h3><p>"+
+   z.innerHTML="<h3>"+CON_GIAP[pl.chi]+" "+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+") — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+
     esc(palaceText(pl,fc,ds))+"</p><p><b>Sao trong cung:</b> "+
     pl.stars.map(function(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}).join(", ")+"</p>";
    z.scrollIntoView({behavior:"smooth",block:"nearest"});});});}
