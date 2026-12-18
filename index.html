@@ -237,7 +237,7 @@ function splitChunks(text){
   const parts=String(text).replace(/\s+/g," ").trim()
     .match(/[^.!?…\n]+[.!?…]*/g)||[];
   const chunks=[];let cur="";
-  const limit=()=>chunks.length===0?100:190;
+  const limit=()=>chunks.length===0?70:170;
   for(let part of parts){
     part=part.trim();if(!part)continue;
     while(part.length>limit()){
@@ -375,7 +375,7 @@ async function ask(text,isRetry,voice){
     const headers={"Content-Type":"application/json"};
     if(token)headers.Authorization="Bearer "+token;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
-      body:JSON.stringify({history:history.slice(-20),voice:!!voice,birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+      body:JSON.stringify({history:history.slice(voice?-10:-20),voice:!!voice,birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
     clearTimeout(timer);
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.ok&&d.text)reply=d.text;
@@ -517,7 +517,7 @@ async function listenRecord(){
   if(!talkOn||gen!==talkGen){releaseMic();return;}
   const mime=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})||"";
   const chunks=[];let spoke=false,silenceStart=0,maxRms=0;const started=Date.now();
-  try{mediaRec=mime?new MediaRecorder(mediaStream,{mimeType:mime}):new MediaRecorder(mediaStream);}
+  try{mediaRec=mime?new MediaRecorder(mediaStream,{mimeType:mime,audioBitsPerSecond:32000}):new MediaRecorder(mediaStream,{audioBitsPerSecond:32000});}
   catch(e){releaseMic();talkFail("Máy của con chưa ghi âm được.");return;}
   const myRec=mediaRec;
   mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
@@ -558,7 +558,7 @@ async function listenRecord(){
       if(rms>maxRms)maxRms=rms;
       if(rms>0.02){spoke=true;silenceStart=0;$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
       else if(spoke){if(!silenceStart)silenceStart=now;
-        if(now-silenceStart>1400){try{myRec.stop();}catch(e){}return;}}
+        if(now-silenceStart>900){try{myRec.stop();}catch(e){}return;}}
       if(now-started>30000||(!spoke&&now-started>10000)){try{myRec.stop();}catch(e){}return;}
       setTimeout(tick,120);
     };
