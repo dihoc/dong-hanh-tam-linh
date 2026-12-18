@@ -131,3 +131,12 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
 .moreBox .note{padding:2px 0 12px!important;font-size:14px}
 #todayBox .dailyCard{border-top:0;padding:10px 0 4px}
 @media (max-width:480px){.stage{max-height:36dvh!important}.quickRow>*{font-size:14.5px}}
+
+
+/* thanh duoi dien thoai giay muc 18/12: bo nen den lech trang con */
+@media (max-width:820px){
+ .dh-bottomnav{background:var(--giay,#fbf9f4)!important;border-top:1px solid var(--ke,#ddd2bf)!important;box-shadow:none!important}
+ .dh-bottomnav a{color:var(--muc-nhat,#6b5d4f)!important;border-radius:8px!important;font-size:13px!important}
+ .dh-bottomnav a.dh-on{background:#f3ead9!important;color:var(--son,#8c2f22)!important}
+ .dh-bottomnav a.dh-on svg{color:var(--son,#8c2f22)!important}
+}

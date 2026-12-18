@@ -28,17 +28,17 @@ if(["en","th","ko","ja","es","fil","fr","pt","hi","zh-tw"].indexOf(seg)>-1)LANG=
 else{try{LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
 if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
 var LBL={
- vi:{home:"Trang chủ",ask:"Hỏi việc",chart:"Lá số",book:"Bài viết",login:"Đăng nhập",account:"Tài khoản của bạn",nav:"Điều hướng chính",top:"Lên đầu trang"},
- en:{home:"Home",ask:"Ask",chart:"My chart",book:"Articles",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
- th:{home:"หน้าแรก",ask:"ถามเรื่อง",chart:"ดวงของฉัน",book:"บทความ",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
- ko:{home:"홈",ask:"질문하기",chart:"내 차트",book:"글",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
- ja:{home:"ホーム",ask:"相談する",chart:"私の星図",book:"記事",login:"ログイン",account:"あなたのアカウント",nav:"メインメニュー",top:"トップへ戻る"},
- es:{home:"Inicio",ask:"Preguntar",chart:"Mi carta",book:"Artículos",login:"Iniciar sesión",account:"Tu cuenta",nav:"Navegación principal",top:"Volver arriba"},
- fil:{home:"Home",ask:"Magtanong",chart:"Aking chart",book:"Mga artikulo",login:"Mag-log in",account:"Iyong account",nav:"Pangunahing nabigasyon",top:"Bumalik sa itaas"},
- fr:{home:"Accueil",ask:"Poser une question",chart:"Mon thème",book:"Articles",login:"Se connecter",account:"Votre compte",nav:"Navigation principale",top:"Retour en haut"},
- pt:{home:"Início",ask:"Perguntar",chart:"Meu mapa",book:"Artigos",login:"Entrar",account:"Sua conta",nav:"Navegação principal",top:"Voltar ao topo"},
- hi:{home:"होम",ask:"पूछें",chart:"मेरी कुंडली",book:"लेख",login:"लॉग इन",account:"आपका खाता",nav:"मुख्य नेविगेशन",top:"ऊपर जाएं"},
- "zh-tw":{home:"首頁",ask:"提問",chart:"我的星盤",book:"文章",login:"登入",account:"您的帳戶",nav:"主要導覽",top:"回到頂部"}
+ vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",login:"Đăng nhập",account:"Tài khoản của bạn",nav:"Điều hướng chính",top:"Lên đầu trang"},
+ en:{home:"Home",ask:"Readings",chart:"My chart",book:"Articles",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
+ th:{home:"หน้าแรก",ask:"ดูดวง",chart:"ดวงของฉัน",book:"บทความ",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
+ ko:{home:"홈",ask:"점보기",chart:"내 차트",book:"글",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
+ ja:{home:"ホーム",ask:"占い",chart:"私の星図",book:"記事",login:"ログイン",account:"あなたのアカウント",nav:"メインメニュー",top:"トップへ戻る"},
+ es:{home:"Inicio",ask:"Lecturas",chart:"Mi carta",book:"Artículos",login:"Iniciar sesión",account:"Tu cuenta",nav:"Navegación principal",top:"Volver arriba"},
+ fil:{home:"Home",ask:"Pagbasa",chart:"Aking chart",book:"Mga artikulo",login:"Mag-log in",account:"Iyong account",nav:"Pangunahing nabigasyon",top:"Bumalik sa itaas"},
+ fr:{home:"Accueil",ask:"Tirages",chart:"Mon thème",book:"Articles",login:"Se connecter",account:"Votre compte",nav:"Navigation principale",top:"Retour en haut"},
+ pt:{home:"Início",ask:"Leituras",chart:"Meu mapa",book:"Artigos",login:"Entrar",account:"Sua conta",nav:"Navegação principal",top:"Voltar ao topo"},
+ hi:{home:"होम",ask:"पठन",chart:"मेरी कुंडली",book:"लेख",login:"लॉग इन",account:"आपका खाता",nav:"मुख्य नेविगेशन",top:"ऊपर जाएं"},
+ "zh-tw":{home:"首頁",ask:"占卜",chart:"我的星盤",book:"文章",login:"登入",account:"您的帳戶",nav:"主要導覽",top:"回到頂部"}
 };
 var T=LBL[LANG]||LBL.vi;
 var loggedIn=false;
@@ -48,7 +48,7 @@ try{loggedIn=!!localStorage.getItem("dhtl_session")&&!!JSON.parse(localStorage.g
 var q=LANG==="vi"?"":("?lang="+((["en","th","ko","ja","es"].indexOf(LANG)>-1)?LANG:"en"));
 var ITEMS=[
  {key:"home",label:T.home,href:base+"./",icon:ICONS.home},
- {key:"ask",label:T.ask,href:base+"./"+q,icon:ICONS.ask},
+ {key:"ask",label:T.ask,href:base+"xem-que.html"+q,icon:ICONS.ask},
  {key:"chart",label:T.chart,href:base+"tu-vi-online.html"+q,icon:ICONS.chart},
  {key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
  {key:"user",label:loggedIn?T.account:T.login,href:base+"tai-khoan.html"+q,icon:ICONS.user}
@@ -74,6 +74,7 @@ function markActive(){
  var nav=document.querySelector(".dh-bottomnav");if(!nav)return;
  var path=location.pathname,hash=location.hash,key="home";
  if(path.indexOf("/baiviet/")>-1)key="book";
+ else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1)key="ask";
  else if(path.indexOf("tu-vi-online.html")>-1)key="chart";
  else if(path.indexOf("tai-khoan.html")>-1)key="user";
  else if(path!=="/"&&path!=="/index.html"&&base==="")key="";
