@@ -239,7 +239,7 @@ $('cardBtn').onclick=function(){var cv=document.createElement('canvas');cv.width
  draw(cv.getContext('2d'),720,1280,0);
  cv.toBlob(function(b){download(b,'dong-hanh-tam-linh-the-chia-se.png');
   $('makeNote').textContent='Thẻ của bạn xong rồi. Bạn đăng lên Facebook công khai, kèm link mời của bạn, rồi dán link bài vào ô bên dưới nhé.'},'image/png')};
-$('videoBtn').onclick=function(){var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
+$('videoBtn').onclick=function(){var vb=this;if(vb.disabled)return;vb.disabled=true;setTimeout(function(){vb.disabled=false},8500);var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
  var ctx=cv.getContext('2d');
  if(cv.captureStream&&window.MediaRecorder){
   var mime=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(m){
@@ -262,11 +262,11 @@ function platformOf(link){link=(link||'').trim();
  if(/^https?:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(link))return'tiktok';
  if(/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(link))return'youtube';
  return null}
-$('sendLinkBtn').onclick=function(){
+$('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
  var link=$('shareLink').value.trim(),pl=platformOf(link),msg=$('shareCredit');
  if(!pl){msg.textContent='Đường link này mình chưa nhận ra là Facebook, TikTok hay YouTube. Bạn kiểm tra lại giúp mình nhé.';return}
  if(!sessionTok()){msg.innerHTML='Bạn hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để mình cộng điểm vào tài khoản của bạn. Đăng nhập xong bạn gửi lại link này cho mình.';return}
- msg.textContent='Mình đang xem bài đăng của bạn, bạn chờ mình một chút nhé…';
+ sb.disabled=true;msg.textContent='Mình đang xem bài đăng của bạn, bạn chờ mình một chút nhé…';
  apiCall('/share/claim',{url:link}).then(function(d){
   if(d&&d.ok&&d.status==='credited')msg.textContent='Cảm ơn bạn đã chia sẻ niềm vui. Mình đã cộng '+d.points+' điểm vào tài khoản của bạn rồi nhé. Tháng này bạn đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.';
   else if(d&&d.ok&&d.status==='pending')msg.textContent='Mình đã nhận link của bạn rồi nhé. Mình chưa xem tự động được, có thể bài chưa công khai hoặc chưa kèm link mời của bạn. Mình sẽ xem tay, thường trong 24 giờ, đạt thì mình cộng '+(pl==='facebook'?10:30)+' điểm vào tài khoản của bạn.';
@@ -274,8 +274,8 @@ $('sendLinkBtn').onclick=function(){
   else if(d&&d.error==='gone')msg.textContent='Mình mở link này không thấy bài đăng nữa bạn ạ. Bạn kiểm tra lại bài còn công khai không giúp mình nhé.';
   else if(d&&d.error==='rate_limit')msg.textContent='Hôm nay bạn gửi nhiều link rồi, mình tạm dừng nhận thêm để xem cho kỹ. Mai bạn gửi tiếp giúp mình nhé.';
   else msg.textContent='Mình chưa ghi nhận được link này bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.';
-  sync();
- }).catch(function(){msg.textContent='Mình chưa nối được tới máy chủ bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.'});
+  sb.disabled=false;sync();
+ }).catch(function(){sb.disabled=false;msg.textContent='Mình chưa nối được tới máy chủ bạn ạ. Bạn thử lại sau ít phút giúp mình nhé.'});
 };
 $('copyInviteBtn').onclick=function(){
  var done=function(){$('copyThanks').textContent='Đã sao chép. Bạn gửi cho bạn bè nhé, bạn ấy xem thử miễn phí, không cần đăng ký.'};

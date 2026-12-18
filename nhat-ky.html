@@ -167,8 +167,9 @@ $('saveBtn').onclick=function(){
  if(!selected&&!t){$('saveNote').textContent='Bạn chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';return}
  var a=load('dhtl_journal');
  a.unshift({d:new Date().toLocaleString('vi-VN'),at:new Date().toISOString(),
-  m:selected||'Bình yên',t:t});
- saveJournal(a);$('jText').value='';render();
+  m:selected,t:t});
+ saveJournal(a);$('jText').value='';selected='';
+ $('moods').querySelectorAll('.mood').forEach(function(x){x.setAttribute('aria-pressed','false')});render();
  $('saveNote').textContent='Mình đã giữ lại dòng này cho bạn rồi nhé. Vài ngày sau bạn quay lại đọc, xem lòng mình đã nhẹ hơn chưa.'};
 
 $('exportBtn').onclick=function(){
