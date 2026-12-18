@@ -497,7 +497,7 @@ function prefetchFiller(){
   if(!fillerPromise)fillerPromise=fetchChunk("Ừ, thầy nghe con đây.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
   return fillerPromise;
 }
-async function ask(text,isRetry,voice,autoRetried){
+async function ask(text,isRetry,voice,autoRetried,fu){
   loadLazyMedia();
   if(busy)return false;busy=true;if(!isRetry)turns++;
   if(!isRetry){addMsg("user",text);history.push({role:"user",text});saveGuest();}
@@ -523,12 +523,27 @@ async function ask(text,isRetry,voice,autoRetried){
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
     const headers={"Content-Type":"application/json"};
-    if(token)headers.Authorization="Bearer "+token;
+    const tk=token||localStorage.getItem("dhtl_session")||"";
+    if(tk)headers.Authorization="Bearer "+tk;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
-      body:JSON.stringify({history:history.slice(voice?-8:-20),voice:!!voice,birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+      body:JSON.stringify({history:history.slice(voice?-8:-20),voice:!!voice,
+        ...(fu?{followupRef:fu.ref,queNums:fu.queNums}:{}),
+        birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
     clearTimeout(timer);
     const d=await r.json().catch(()=>({}));
-    if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;}
+    if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;
+      if(fu&&typeof d.balance==="number"){fu.balance=d.balance;fu.charged=d.charged;
+        try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}}
+    else if(fu&&(d.error==="insufficient"||d.error==="auth_required")){
+      wait.remove();$("send").disabled=false;busy=false;
+      if(history.length&&history[history.length-1].role==="user")history.pop();
+      const m=addMsg("model","");
+      m.innerHTML=d.error==="insufficient"
+        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con nạp thêm điểm rồi hỏi thầy tiếp nhé. <a href=\"thanh-toan.html\">Nạp điểm</a>"
+        :"Con đăng nhập giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm, hỏi được 10 lượt. <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>";
+      if(fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;fu.card.scrollIntoView({behavior:"smooth",block:"center"});}
+      return;
+    }
   }catch(e){}
   if(fillerTimer)clearTimeout(fillerTimer);
   wait.remove();$("send").disabled=false;
@@ -542,14 +557,17 @@ async function ask(text,isRetry,voice,autoRetried){
     setState("greeting");
     const err=addMsg("model","Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
-    btn.onclick=()=>{err.remove();ask(text,true,voice);};
+    btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
     err.appendChild(btn);
     if(voice)talkFail("Mạng đang chập chờn, thầy chưa trả lời được.");
     busy=false;return;
   }
   if(!voice)setState("answer");
   addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
-  if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);}
+  if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
+    const ns=(text.match(/\d+/g)||[]).slice(0,2);
+    addFollowupCard(ns.length===2?ns:null,null);}
+  else if(fu){addFollowupCard(fu.queNums,fu);}
   if(voice&&talkOn)setTalkStatus("Thầy đang trả lời con…");
   busy=false;
   if(voice&&!talkOn){/* khách đã dừng: không phát tiếng nữa */}
@@ -567,6 +585,37 @@ async function ask(text,isRetry,voice,autoRetried){
     setTimeout(()=>{if(state==="comfort"&&!talkOn&&!busy&&$("crisis").style.display!=="block")setState("greeting");},8000);
   };
   setTimeout(comfortWhenCalm,9000);
+}
+let fuPendingRef=null;
+function addFollowupCard(queNums,prevFu){
+  const card=addMsg("model","");
+  let bal=null;try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(a&&typeof a.points==="number")bal=a.points;}catch(e){}
+  const sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
+  card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
+   +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 100 điểm, hỏi được 10 lượt.'
+   +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
+   +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
+   +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
+   +'<textarea class="fuText" rows="2" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
+   +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
+   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+  const send=q=>{
+    if(busy)return;
+    q=(q||"").trim();
+    const msg=card.querySelector(".fuMsg");
+    if(!q){msg.textContent="Con ghi điều muốn hỏi thêm giúp thầy nhé.";card.querySelector(".fuText").focus();return;}
+    if(isCrisis(q)){ask(q);return;}
+    if(!token&&!localStorage.getItem("dhtl_session")){
+      msg.innerHTML='Con <a href="tai-khoan.html">đăng nhập hoặc đăng ký</a> giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm. Câu con vừa ghi vẫn còn nguyên ở đây.';return;}
+    if(!fuPendingRef)fuPendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+    const ref=fuPendingRef;fuPendingRef=null;
+    card.querySelector(".fuBtn").disabled=true;
+    ask(q,false,false,false,{ref,queNums,card});
+  };
+  card.querySelector(".fuBtn").onclick=()=>send(card.querySelector(".fuText").value);
+  card.querySelectorAll(".fuSugg").forEach(b=>b.onclick=()=>send(b.textContent));
+  log.scrollTop=log.scrollHeight;
+  return card;
 }
 function saveGuest(){if(!token)try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}}
 
