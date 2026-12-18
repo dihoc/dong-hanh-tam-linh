@@ -151,7 +151,47 @@ if(chips){const c=document.createElement("button");c.type="button";
 (async()=>{const token=localStorage.getItem("dhtl_token")||"";if(!token||birth)return;
   try{const r=await fetch(API+"/agent/birth",{headers:{Authorization:"Bearer "+token}});
     const d=await r.json();
-    if(d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();}
+    if(d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
   }catch(e){}})();
-window.DHTL_BIRTH={get:()=>birth,open:openBirth};
+
+/* Thẻ Hôm nay của con — đề xuất mỗi ngày từ nền tảng */
+const dailyCard=document.createElement("section");dailyCard.id="dailyCard";
+dailyCard.style.cssText="background:#2a2118;border:1px solid #6b563c;border-radius:20px;padding:16px 18px;margin:14px 0 4px;font-size:17px;line-height:1.55";
+const logEl=$("log");if(logEl)logEl.parentNode.insertBefore(dailyCard,logEl);
+async function renderDaily(){
+  const token=localStorage.getItem("dhtl_token")||"";
+  if(!birth&&!token){
+    dailyCard.innerHTML=`<strong style="font-size:19px">Hôm nay của con</strong>
+    <p style="margin:8px 0">Con cho thầy ngày giờ sinh, mỗi ngày thầy sẽ nhắc con: cẩn thận gì, mặc màu gì, làm gì, giờ nào tốt.</p>`;
+    const b=document.createElement("button");b.type="button";b.textContent="Cho thầy dữ kiện sinh";
+    b.style.cssText="background:#f5efe4;color:#241b12;border:0;border-radius:999px;padding:13px 24px;font-size:17px;font-weight:700;min-height:52px;cursor:pointer";
+    b.onclick=openBirth;dailyCard.appendChild(b);return;
+  }
+  try{
+    const r=await fetch(API+"/agent/daily",{method:"POST",
+      headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
+      body:JSON.stringify({birth})});
+    const d=await r.json();if(!d.ok||!d.daily)throw 0;
+    const t=d.daily;
+    if(t.needsBirth){birth=null;renderDaily();return;}
+    dailyCard.innerHTML=`<strong style="font-size:19px">Hôm nay của con</strong>
+    <div style="color:#cbbfa5;font-size:15px">${esc(t.date)} · ${esc(t.lunarText)} · ngày ${esc(t.dayCanChi)}</div>
+    <p style="margin:10px 0 4px">🕐 Giờ tốt nhất: <strong>${esc(t.bestHour.canh)} ${esc(t.bestHour.gio)}</strong>
+    <span style="color:#cbbfa5">(giờ tốt: ${t.goodHours.map(g=>esc(g.gio)).join(", ")})</span></p>
+    <p style="margin:4px 0">👕 Mặc: ${esc(t.colors)}</p>
+    <p style="margin:4px 0">🌿 ${esc(t.shouldDo)}</p>
+    <p style="margin:4px 0">🐢 ${esc(t.shouldSlow)}</p>
+    <p style="margin:4px 0">⚠️ Cẩn thận: ${esc(t.care)}.</p>`;
+    const b=document.createElement("button");b.type="button";b.textContent="Thầy nói thêm về hôm nay";
+    b.style.cssText="background:#f5efe4;color:#241b12;border:0;border-radius:999px;padding:13px 24px;font-size:17px;font-weight:700;min-height:52px;cursor:pointer;margin-top:10px";
+    b.onclick=()=>{const input=$("input");
+      input.value="Thầy nói thêm về hôm nay cho con: con mặc màu gì, giờ nào tốt, nên làm gì và cẩn thận gì?";
+      $("form").requestSubmit();};
+    dailyCard.appendChild(b);
+  }catch(e){dailyCard.style.display="none";}
+}
+renderDaily();
+const _save=save;save=async function(){await _save();renderDaily();};
+
+window.DHTL_BIRTH={get:()=>birth,open:openBirth,daily:renderDaily};
 })();
