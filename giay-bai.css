@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — giấy mực cho trang bài viết (18/12/2026)
    Nạp giay.css rồi gỡ khung navy/vàng cũ của bài viết.
    Gộp vào giay.css khi tab Đồng Hành rảnh tay. */
-@import url('giay.css?v=20261219c');
+@import url('giay.css?v=20261219b');
 header.site{background:var(--giay)!important;color:var(--muc)!important;
   border-bottom:1px solid var(--ke);padding:10px 16px}
 header.site .brand{color:var(--muc)!important;font-size:19px}
@@ -34,6 +34,18 @@ nav.toc a,.cta a{min-height:48px;display:inline-flex;align-items:center}
 main p,main li,article p,article li,section p,section li{color:var(--muc,#2b2118)!important}
 .meta,.note{color:var(--muc-nhat,#5d5041)!important}
 
-/* QT72qg 19/12: chu phu/trich dan bai viet tuong phan ro tren giay kem. */
-article blockquote,article figcaption,article summary,article details,main blockquote{color:var(--muc,#2b2118)!important}
-article .meta,article .note,article small{color:var(--muc-nhat,#5d5041)!important}
+/* 19/12 06:26: bai viet dong nhat son mai/vang, chu muc doc ro */
+:root{--vang:#c99b4a;--son-mai:#211510}
+header.site{background:linear-gradient(180deg,#2e1d12,#211510)!important;
+  border-bottom:1px solid rgba(201,155,74,.45)!important;box-shadow:0 10px 28px rgba(23,15,10,.28)}
+header.site .brand,header.site nav.menu a{color:#f3dfae!important}
+header.site #fontBtn,header.site #menuBtn{color:#f3dfae!important;border-color:rgba(232,207,159,.4)!important}
+h1::after{content:"";display:block;width:64px;height:3px;margin-top:12px;border-radius:2px;
+  background:linear-gradient(90deg,var(--son,#8c2f22),var(--vang))}
+.cta{background:linear-gradient(180deg,#fffdf6,#faf3e2)!important;border:1px solid #e3d3ae!important;
+  border-radius:18px!important;box-shadow:0 16px 38px rgba(43,26,12,.16)}
+footer.site{background:linear-gradient(180deg,#2e1d12,#211510)!important;color:#d8c39a!important;
+  border-top:1px solid rgba(201,155,74,.45)!important}
+footer.site .brand,footer.site nav.foot a{color:#f3dfae!important}
+footer.site p{color:#cbb58d!important}
+main p,main li{color:var(--muc,#2b2118)!important}
