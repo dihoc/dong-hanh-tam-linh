@@ -18,7 +18,7 @@ const dlg=document.createElement("dialog");dlg.id="birthDlg";
 dlg.innerHTML=`<h2>Ngày giờ sinh của con</h2>
 <p class="privacy">Ngày giờ sinh là nền để thầy xem cả đời và từng giai đoạn của con.
 Con cho thầy từng ý một, thiếu ý nào thầy hỏi ý đó, thầy không đoán. Con càng cung cấp nhiều thông tin, ta càng có thể hỗ trợ cho con tốt hơn. Con an tâm, những thông tin của con sẽ được giữ bí mật và không chia sẻ với bất kỳ ai.</p>
-<div id="birthStep"></div><div id="birthMsg" style="color:#f0b49a;min-height:22px;margin-top:8px"></div>
+<div id="birthStep"></div><div id="birthMsg" style="color:#8c2f22;min-height:22px;margin-top:8px"></div>
 <div class="row"><button id="birthBack" type="button">Quay lại</button>
 <button class="primary" id="birthNext" type="button">Tiếp tục</button></div>
 <div class="row"><button id="birthClose" type="button">Đóng</button></div>`;
@@ -26,7 +26,7 @@ document.body.appendChild(dlg);
 const box=dlg.querySelector("#birthStep"),msg=dlg.querySelector("#birthMsg");
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function choices(list,name){
-  return list.map((c,i)=>`<label style="display:block;background:#14100c;border:1px solid #4a3a28;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:17px;cursor:pointer">
+  return list.map((c,i)=>`<label style="display:block;background:#fff;border:1px solid #ddd2bf;border-radius:7px;padding:13px 15px;margin:9px 0;font-size:17px;cursor:pointer">
   <input type="radio" name="${name}" value="${i}" style="width:auto;margin-right:10px">${esc(c[0])}</label>`).join("");
 }
 function render(){
@@ -76,7 +76,7 @@ async function preview(){
       headers:{"Content-Type":"application/json"},body:JSON.stringify(draft)});
     const d=await r.json();if(!d.ok)return;
     const s=d.summary;
-    $("bSummary").innerHTML=`<p class="privacy" style="font-size:16px;color:#f5efe4">
+    $("bSummary").innerHTML=`<p class="privacy" style="font-size:16px;color:#2b2118">
       Ngày giờ sinh của con: âm lịch ${s.lunar.day}/${s.lunar.month}/${s.lunar.year}${s.lunar.leap?" nhuận":""},
       năm ${esc(s.canchiYear)}${s.canh?", canh "+esc(s.canh):""}. ${esc(s.confidenceText)}.${s.note?" "+esc(s.note):""}</p>`;
   }catch(e){}
@@ -126,7 +126,7 @@ async function save(){
   d.innerHTML="";
   d.appendChild(document.createTextNode(base+" Từ nay thầy xem giai đoạn đời con dựa trên nền này, không hỏi lại nữa. "));
   const a=document.createElement("a");a.textContent="Xem lá số đầy đủ";
-  a.style.cssText="color:#f3d98b;font-weight:700";
+  a.style.cssText="color:#8c2f22;font-weight:700";
   const q=new URLSearchParams({ngay:birth.day,thang:birth.month,nam:birth.year,
     gio:birth.hour??"",phut:birth.minute??"",gioitinh:birth.gender,lich:birth.calendar});
   a.href="tu-vi-online.html?"+q.toString();d.appendChild(a);
@@ -139,7 +139,7 @@ function openBirth(){draft=birth?{...birth}:{};step=1;render();dlg.showModal();}
 const btn=document.createElement("button");btn.type="button";btn.id="birthBtn";
 function updateBtn(){btn.textContent=birth?"Ngày giờ sinh của con ✓":"Ngày giờ sinh của con";}
 updateBtn();btn.onclick=openBirth;
-const header=document.querySelector("header");if(header)header.appendChild(btn);
+const sub=document.getElementById("subLinks");if(sub)sub.appendChild(btn);
 const chips=$("chips");
 if(chips){const c=document.createElement("button");c.type="button";
   c.textContent="Thầy xem năm tới cho con";
@@ -156,15 +156,15 @@ if(chips){const c=document.createElement("button");c.type="button";
 
 /* Thẻ Hôm nay của con — đề xuất mỗi ngày từ ngày giờ sinh */
 const dailyCard=document.createElement("section");dailyCard.id="dailyCard";
-dailyCard.style.cssText="background:#2a2118;border:1px solid #6b563c;border-radius:20px;padding:16px 18px;margin:14px 0 4px;font-size:17px;line-height:1.55";
-const logEl=$("log");if(logEl)logEl.parentNode.insertBefore(dailyCard,logEl);
+dailyCard.className="dailyCard";
+const subEl=document.getElementById("subLinks");if(subEl)subEl.parentNode.insertBefore(dailyCard,subEl.nextSibling);
 async function renderDaily(){
   const token=localStorage.getItem("dhtl_token")||"";
   if(!birth&&!token){
     dailyCard.innerHTML=`<strong style="font-size:19px">Hôm nay của con</strong>
     <p style="margin:8px 0">Con cho thầy ngày giờ sinh, mỗi ngày thầy sẽ nhắc con: cẩn thận gì, mặc màu gì, làm gì, giờ nào tốt. Con càng cung cấp nhiều thông tin, ta càng có thể hỗ trợ cho con tốt hơn. Con an tâm, những thông tin của con sẽ được giữ bí mật và không chia sẻ với bất kỳ ai.</p>`;
     const b=document.createElement("button");b.type="button";b.textContent="Cho thầy dữ kiện sinh";
-    b.style.cssText="background:#f5efe4;color:#241b12;border:0;border-radius:999px;padding:13px 24px;font-size:17px;font-weight:700;min-height:52px;cursor:pointer";
+    b.className="dailyBtn";
     b.onclick=openBirth;dailyCard.appendChild(b);return;
   }
   try{
@@ -175,15 +175,15 @@ async function renderDaily(){
     const t=d.daily;
     if(t.needsBirth){birth=null;renderDaily();return;}
     dailyCard.innerHTML=`<strong style="font-size:19px">Hôm nay của con</strong>
-    <div style="color:#cbbfa5;font-size:15px">${esc(t.date)} · ${esc(t.lunarText)} · ngày ${esc(t.dayCanChi)}</div>
+    <div class="dailySub">${esc(t.date)} · ${esc(t.lunarText)} · ngày ${esc(t.dayCanChi)}</div>
     <p style="margin:10px 0 4px">🕐 Giờ tốt nhất: <strong>${esc(t.bestHour.canh)} ${esc(t.bestHour.gio)}</strong>
-    <span style="color:#cbbfa5">(giờ tốt: ${t.goodHours.map(g=>esc(g.gio)).join(", ")})</span></p>
+    <span class="dailySub">(giờ tốt: ${t.goodHours.map(g=>esc(g.gio)).join(", ")})</span></p>
     <p style="margin:4px 0">👕 Mặc: ${esc(t.colors)}</p>
     <p style="margin:4px 0">🌿 ${esc(t.shouldDo)}</p>
     <p style="margin:4px 0">🐢 ${esc(t.shouldSlow)}</p>
     <p style="margin:4px 0">⚠️ Cẩn thận: ${esc(t.care)}.</p>`;
     const b=document.createElement("button");b.type="button";b.textContent="Thầy nói thêm về hôm nay";
-    b.style.cssText="background:#f5efe4;color:#241b12;border:0;border-radius:999px;padding:13px 24px;font-size:17px;font-weight:700;min-height:52px;cursor:pointer;margin-top:10px";
+    b.className="dailyBtn";
     b.onclick=()=>{const input=$("input");
       input.value="Thầy nói thêm về hôm nay cho con: con mặc màu gì, giờ nào tốt, nên làm gì và cẩn thận gì?";
       $("form").requestSubmit();};

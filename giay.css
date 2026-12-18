@@ -67,3 +67,21 @@ th,td{border:1px solid var(--ke)!important;background:transparent!important;colo
 #laSoBox .lsHead{color:var(--muc-nhat)!important;border-bottom:1px dotted var(--ke)!important}
 #laSoBox .lsFoot{border-top:1px dotted var(--ke)!important}
 #laSoBox .lsToc a{color:var(--son)!important}
+
+/* trang chủ gọn 18/12: một hàng đầu, thầy hiện ngay, ô kể thấy ngay */
+header{flex-wrap:nowrap!important;padding:8px 14px!important;gap:10px}
+.brand{font-size:16px!important;white-space:nowrap}
+.brand small{display:none!important}
+nav{flex-wrap:nowrap!important;overflow-x:auto;gap:2px!important}
+nav a{border:0!important;padding:8px 7px!important;font-size:15px!important;min-height:40px!important;white-space:nowrap}
+.stage{aspect-ratio:4/3.1!important;max-height:40dvh!important}
+#log{flex:none!important;min-height:0!important;padding:10px 2px!important}
+.chips{padding:2px 0 8px!important}
+.chips button{padding:9px 13px!important;font-size:15px!important;min-height:44px!important}
+.composer{position:sticky;bottom:0;background:var(--giay);padding:8px 0}
+#subLinks{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px;border-top:1px solid var(--ke);margin-top:10px}
+#subLinks button{background:transparent!important;border:0!important;color:var(--son)!important;font-size:15px;padding:8px 6px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dailyCard{border-top:1px solid var(--ke);padding:14px 0 6px;font-size:17px;line-height:1.55}
+.dailyCard p{margin:5px 0!important}
+.dailySub{color:var(--muc-nhat);font-size:15px}
+.dailyBtn{background:transparent!important;color:var(--son)!important;border:1px solid var(--son)!important;border-radius:7px;padding:11px 18px;font-size:16px;font-weight:600;min-height:48px;cursor:pointer;margin-top:8px}
