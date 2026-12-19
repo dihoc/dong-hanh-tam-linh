@@ -240,6 +240,20 @@ body.homeApp #crisis,body.homeApp #log{margin-left:16px;margin-right:16px}
 body.homeApp #xamScene{flex:1 1 auto;min-height:min(430px,52dvh)}
 #luHint{bottom:10px;font-size:13.5px;padding:6px 12px;background:rgba(26,17,10,.62);border-color:rgba(217,169,79,.45)}
 @media (max-height:680px){body.homeApp #xamScene{min-height:min(340px,46dvh)}}
+
+/* Hoi them son mai chu ro (thay phe 12:38 19/12/2026): goi y trang xanh
+   chu mo tren nen toi, loi moi dang nhap nam duoi man hinh tuong khong chay. */
+#log .msg{color:#f5efe4!important}
+#log .msg.user{color:#e6d3ab!important}
+#xamResult>.xamTich{color:#e6d3ab!important;font-size:15.5px}
+.fuSugg{background:linear-gradient(180deg,#33200f,#241610)!important;color:#f3dfae!important;border:1.5px solid rgba(217,169,79,.65)!important;font-weight:600}
+.fuSugg:active{background:#4a2c14!important}
+.fuSugg:disabled{opacity:.55}
+.fuText{background:rgba(20,12,7,.85)!important;color:#f5efe4!important;border:1.5px solid rgba(217,169,79,.55)!important}
+.fuText::placeholder{color:#c8ab7d}
+.fuMsg{color:#f0dcb2!important;font-weight:600}
+.fuMsg:not(:empty){background:rgba(217,169,79,.14);border:1px solid rgba(217,169,79,.55);border-radius:10px;padding:10px 12px}
+.fuMsg a{color:#ffd98a;font-weight:800}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219i"></head>
 <body class="homeApp">
@@ -715,12 +729,13 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   }
   if(!voice)setState("answer");
   const replyEl=addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
-  if(fu){replyEl.scrollIntoView({behavior:"smooth",block:"start"});
-    if(fu.card)fu.card.remove();}
+  if(fu&&fu.card)fu.card.remove();
   if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
     const ns=(text.match(/\d+/g)||[]).slice(0,2);
     addFollowupCard(ns.length===2?ns:null,null);}
-  else if(fu){addFollowupCard(fu.queNums,fu);}
+  else if(fu){addFollowupCard(fu.queNums,fu);
+    requestAnimationFrame(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}));
+    setTimeout(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}),450);}
   if(voice&&talkOn)setTalkStatus("Thầy đang trả lời con…");
   busy=false;
   if(voice&&!talkOn){/* khách đã dừng: không phát tiếng nữa */}
@@ -1093,7 +1108,9 @@ function addFollowupCard(queNums,prevFu){
   const card=addMsg("model","");
   let bal=null;try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(a&&typeof a.points==="number")bal=a.points;}catch(e){}
   const sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
+  const needLogin=!token&&!localStorage.getItem("dhtl_session");
   card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
+   +(needLogin?'<div style="background:rgba(217,169,79,.16);border:1.5px solid rgba(217,169,79,.7);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:16px;line-height:1.55">Con <a href="tai-khoan.html" style="color:#ffd98a;font-weight:800">đăng nhập hoặc đăng ký</a> trước nhé. Khách mới được tặng <b>100 điểm</b>, hỏi thêm được 10 lượt.</div>':"")
    +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 100 điểm, hỏi được 10 lượt.'
    +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
    +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
@@ -1104,18 +1121,20 @@ function addFollowupCard(queNums,prevFu){
   let cardRef=null;
   const send=q=>{
     const msg0=card.querySelector(".fuMsg");
-    if(busy){msg0.textContent="Thầy đang trả lời lượt trước, con chờ thầy một chút nhé.";return;}
+    if(busy){msg0.textContent="Thầy đang trả lời lượt trước, con chờ thầy một chút nhé.";msg0.scrollIntoView({behavior:"smooth",block:"center"});return;}
     q=(q||"").trim();
     const msg=card.querySelector(".fuMsg");
     if(!q){msg.textContent="Con ghi điều muốn hỏi thêm giúp thầy nhé.";card.querySelector(".fuText").focus();return;}
     if(isCrisis(q)){ask(q);return;}
     if(!token&&!localStorage.getItem("dhtl_session")){
-      msg.innerHTML='Con <a href="tai-khoan.html">đăng nhập hoặc đăng ký</a> giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm. Câu con vừa ghi vẫn còn nguyên ở đây.';return;}
+      msg.innerHTML='Con <a href="tai-khoan.html">đăng nhập hoặc đăng ký</a> giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm. Câu con vừa ghi vẫn còn nguyên ở đây.';
+      msg.scrollIntoView({behavior:"smooth",block:"center"});return;}
     if(!cardRef)cardRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
     const ref=cardRef;
     card.querySelector(".fuBtn").disabled=true;
     card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=true);
     msg.textContent="Thầy đang trả lời, con chờ thầy một chút nhé.";
+    card.scrollIntoView({behavior:"smooth",block:"center"});
     ask(q,false,false,false,{ref,queNums,card});
   };
   card.querySelector(".fuBtn").onclick=()=>send(card.querySelector(".fuText").value);
