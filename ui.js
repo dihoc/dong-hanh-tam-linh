@@ -295,8 +295,9 @@ ready(function(){
     +"article.card p a{display:inline-flex;align-items:center;min-height:48px}";
    document.head.appendChild(st);}
   var foot=document.querySelector("footer");if(!foot)return;
-  if(/^\/baiviet\/(index\.html)?$/.test(path)){
-   var nf=foot.querySelector("nav.foot");if(nf)nf.style.display="none";}
+  if(/^\/baiviet\//.test(path)){/*kiemKhach0417b bai viet: an thanh tren + nav chan cu*/
+   var nf=foot.querySelector("nav.foot");if(nf)nf.style.display="none";
+   var hs=document.querySelector("header.site");if(hs)hs.style.display="none";}
   var base=/\/baiviet\//.test(path)?"../":"";
   var lang="";try{var q=new URLSearchParams(location.search).get("lang");
    if(q&&q!=="vi")lang="?lang="+q;}catch(e){}
