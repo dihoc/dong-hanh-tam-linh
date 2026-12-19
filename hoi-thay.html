@@ -267,7 +267,7 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
 const API="https://api.lll.vn";
 const $=id=>document.getElementById(id);
 const log=$("log"),input=$("input");
-let history=[],sound=localStorage.getItem("dhtl_sound")!=="0",token=localStorage.getItem("dhtl_token")||"",busy=false,turns=0;
+let history=[],sound=localStorage.getItem("dhtl_sound")!=="0",token=localStorage.getItem("dhtl_session")||"",busy=false,turns=0;
 
 const videos={greeting:$("vGreeting"),listening:$("vListening"),thinking:$("vThinking"),casting:$("vCasting"),answer:$("vAnswer"),comfort:$("vComfort"),ending:$("vEnding")};
 function mediaUrl(key){
@@ -1479,7 +1479,7 @@ async function auth(path){
       body:JSON.stringify({email,password})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.token)throw new Error(d.error||"auth");
-    token=d.token;localStorage.setItem("dhtl_token",token);
+    token=d.token;localStorage.setItem("dhtl_session",token);
     authUi();$("authDlg").close();await loadHistory(true);
   }catch(e){
     $("authMsg").textContent=path.includes("register")
@@ -1491,7 +1491,7 @@ $("loginBtn").onclick=()=>auth("/auth/login");
 $("registerBtn").onclick=()=>auth("/auth/register");
 $("logoutBtn").onclick=async()=>{try{await fetch(API+"/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch(e){}
   token="";history=[];log.innerHTML="";
-  ["dhtl_token","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));
+  ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));
   authUi();$("authDlg").close();
   addMsg("model","Chào con thân mến. Thầy đã quên chuyện cũ trên máy này. Hôm nay lòng con thế nào?");};
 $("wipeBtn").onclick=async()=>{

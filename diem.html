@@ -8,7 +8,7 @@
 <meta property="og:description" content="Điểm danh mỗi ngày, chia sẻ cùng bạn bè và nạp thêm điểm khi con muốn đọc phần đọc thêm.">
 <meta property="og:url" content="https://lll.vn/diem.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://lll.vn/logo.svg">
+<meta property="og:image" content="https://api.lll.vn/og.png">
 <meta name="theme-color" content="#fbf9f4">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -86,64 +86,69 @@ footer.site a{color:#3d4a43}
 </section>
 
 <a class="btn ghost" href="thanh-toan.html">Thầy chưa mở nạp điểm</a>
-<p class="note">Con đọc phần đầu miễn phí. Lá số trọn đời là 100 điểm, mở một lần. Hỏi một việc kỹ hơn là 70 điểm. Tarot, thần số học và số điện thoại sâu là 50 điểm. Hỏi tiếp là 10 điểm một câu. Thầy luôn nói rõ giá và hỏi con trước khi trừ điểm nhé.</p>
+<p class="note">Con đọc phần đầu miễn phí. Mở một thẻ trong kho thẻ của con là 10 điểm, đọc lại không trừ thêm. Hỏi thầy thêm một câu là 10 điểm. Xin một quẻ khác trong ngày là 10 điểm. Thầy luôn nói rõ giá trước khi trừ điểm nhé.</p>
 </main>
 <footer class="site"><div>
 <p><a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p>
 <p>AI viết nội dung này. Con chỉ nên tham khảo.</p>
 </div></footer>
 <script>
+/* Mot vi duy nhat o may chu: diem chao mung, diem danh, chia se, mo the
+   deu nam trong tai khoan. May nay khong tu sinh diem nua. */
+var serverDays={},serverBalance=null;
 function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function loadWallet(){var w=null;try{w=JSON.parse(localStorage.getItem('dhtl_points')||'null')}catch(e){}
- if(!w||typeof w.balance!=='number'){w={balance:100,welcome:1,welcome100:1,ledger:[{d:new Date().toISOString(),n:100,why:'Thầy tặng con 100 điểm chào mừng'}]};saveWallet(w)}
- else if(!w.welcome100){w.welcome100=1;w.balance+=70;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:70,why:'Thầy tặng thêm 70 điểm để con đủ mở lá số trọn đời'});saveWallet(w)}
- return w}
-function saveWallet(w){try{localStorage.setItem('dhtl_points',JSON.stringify(w))}catch(e){}}
 function accountInfo(){try{return JSON.parse(localStorage.getItem('dhtl_account')||'null')}catch(e){return null}}
-function checkinDays(w){var days={};(w.checkins||[]).forEach(function(d){days[d]=1});
- if(w.checkin)days[w.checkin]=1;
- (w.ledger||[]).forEach(function(x){if(x&&x.why==='Điểm danh hằng ngày'&&x.d)days[localDay(new Date(x.d))]=1});
- return days}
+function tok(){try{return localStorage.getItem('dhtl_session')||localStorage.getItem('dhtl_token')}catch(e){return null}}
 function streakOf(days){var n=0,d=new Date();if(!days[localDay(d)])d.setDate(d.getDate()-1);
  while(days[localDay(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function render(){
- var w=loadWallet(),a=accountInfo(),server=a&&typeof a.points==='number'?a.points:0;
- document.getElementById('balanceNum').textContent=(w.balance+server).toLocaleString('vi-VN');
- document.getElementById('balanceNote').textContent=server>0
-  ?('Trong đó '+server+' điểm nằm trong tài khoản của con, đổi máy con đăng nhập lại là thấy. '+w.balance+' điểm tặng nằm trên máy này.')
-  :(a&&a.email?'Điểm tặng đang nằm trên máy này. Con nạp điểm thì điểm mua nằm trong tài khoản của con, đổi máy cũng không mất nhé.'
-             :'Khách mới thầy tặng 100 điểm chào mừng. Con đăng nhập thì điểm con mua nằm trong tài khoản, đổi máy cũng không mất nhé.');
- var ab=document.getElementById('authBtn'),tok=null;try{tok=localStorage.getItem('dhtl_session')}catch(e){}
- if(tok&&a&&a.email)ab.textContent='Tài khoản của con · '+a.email+(server?' · '+server+' điểm':'');
- else if(tok)ab.textContent='Tài khoản của con';
- var days=checkinDays(w),today=localDay(),streak=streakOf(days);
+ var a=accountInfo(),t=tok(),logged=!!t;
+ var bal=serverBalance!==null?serverBalance:(a&&typeof a.points==='number'?a.points:0);
+ document.getElementById('balanceNum').textContent=logged?bal.toLocaleString('vi-VN'):'0';
+ document.getElementById('balanceNote').textContent=logged
+  ?'Điểm nằm trong tài khoản của con, đổi máy con đăng nhập lại là thấy nguyên nhé.'
+  :'Con chưa đăng nhập. Con tạo tài khoản thì thầy tặng con 100 điểm chào mừng vào tài khoản nhé.';
+ var ab=document.getElementById('authBtn');
+ if(t&&a&&a.email)ab.textContent='Tài khoản của con · '+a.email+(bal?' · '+bal+' điểm':'');
+ else if(t)ab.textContent='Tài khoản của con';
+ var today=localDay(),streak=streakOf(serverDays);
  document.getElementById('streakText').textContent=streak>0?('· chuỗi '+streak+' ngày'):'';
  var labels=['T2','T3','T4','T5','T6','T7','CN'],now=new Date(),dow=(now.getDay()+6)%7,html='';
  for(var i=0;i<7;i++){var d=new Date(now);d.setDate(now.getDate()-dow+i);var key=localDay(d);
-  html+='<span class="'+(days[key]?'done':'')+(key===today?' today':'')+'"'+(key===today?' aria-label="Hôm nay"':'')+'>'+labels[i]+'</span>'}
+  html+='<span class="'+(serverDays[key]?'done':'')+(key===today?' today':'')+'"'+(key===today?' aria-label="Hôm nay"':'')+'>'+labels[i]+'</span>'}
  document.getElementById('weekRow').innerHTML=html;
- var btn=document.getElementById('checkinBtn'),done=!!days[today];
+ var btn=document.getElementById('checkinBtn'),done=!!serverDays[today];
  btn.disabled=done;
- btn.textContent=done?'Hôm nay con đã điểm danh rồi':'Nhận 10 điểm hôm nay';
+ btn.textContent=done?'Hôm nay con đã điểm danh rồi':(logged?'Nhận 10 điểm hôm nay':'Đăng nhập để nhận 10 điểm hôm nay');
+}
+function syncCheckin(){
+ var t=tok();if(!t){render();return}
+ fetch('https://api.lll.vn/wallet/checkin',{headers:{'Authorization':'Bearer '+t}})
+ .then(function(r){return r.json()}).then(function(d){
+  if(d&&d.ok){serverBalance=d.balance;serverDays={};(d.days||[]).forEach(function(x){serverDays[x]=1});
+   try{var a=accountInfo()||{};a.points=d.balance;localStorage.setItem('dhtl_account',JSON.stringify(a))}catch(e){}}
+  render();
+ }).catch(function(){render()});
 }
 document.getElementById('checkinBtn').onclick=function(){
- var w=loadWallet(),today=localDay(),days=checkinDays(w);
- if(days[today]){render();return}
- w.checkin=today;w.checkins=Object.keys(days);w.checkins.push(today);
- w.balance+=10;w.ledger=w.ledger||[];w.ledger.unshift({d:new Date().toISOString(),n:10,why:'Điểm danh hằng ngày'});w.ledger=w.ledger.slice(0,100);
- saveWallet(w);render();
- document.getElementById('checkinThanks').textContent='Thầy tặng con 10 điểm hôm nay nhé. Bảy ngày điểm danh là đủ mở một phần đọc thêm.';
+ var t=tok(),btn=this,msg=document.getElementById('checkinThanks');
+ if(!t){location.href='tai-khoan.html?dang=nhap';return}
+ btn.disabled=true;msg.textContent='Thầy đang cộng điểm danh cho con…';
+ fetch('https://api.lll.vn/wallet/checkin',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:'{}'})
+ .then(function(r){return r.json()}).then(function(d){
+  if(d&&d.ok){serverBalance=d.balance;serverDays={};(d.days||[]).forEach(function(x){serverDays[x]=1});
+   try{var a=accountInfo()||{};a.points=d.balance;localStorage.setItem('dhtl_account',JSON.stringify(a))}catch(e){}
+   msg.textContent=d.credited?'Thầy tặng con 10 điểm hôm nay nhé. Điểm của con bây giờ là '+d.balance+' điểm.':'Hôm nay con đã điểm danh rồi, thầy không cộng trùng đâu nhé.';
+  }else{msg.textContent='Thầy chưa cộng được điểm danh lúc này con ạ. Con thử lại sau ít phút nhé.'}
+  render();
+ }).catch(function(){msg.textContent='Thầy chưa nối được tới máy chủ con ạ. Con thử lại sau ít phút nhé.';render()});
 };
 document.getElementById('menuBtn').onclick=function(){
  var m=document.getElementById('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false');
 };
-render();
-(function(){var tok=null;try{tok=localStorage.getItem('dhtl_session')}catch(e){}if(!tok)return;
- fetch('https://api.lll.vn/me',{headers:{'Authorization':'Bearer '+tok}}).then(function(r){return r.json()}).then(function(d){
-  if(d&&d.ok){try{localStorage.setItem('dhtl_account',JSON.stringify({email:d.user.email,points:d.user.points}))}catch(e){}render()}
- }).catch(function(){})})();
+render();syncCheckin();
 </script>
-<script src="ui.js?v=20261218b" data-base="" defer></script>
+<script src="ui.js?v=20261219p0" data-base="" defer></script>
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219b" defer></script></body></html>

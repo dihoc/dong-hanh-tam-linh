@@ -133,7 +133,7 @@ function collect(){
 async function save(){
   birth={...draft};
   try{localStorage.setItem("dhtl_birth",JSON.stringify(birth));}catch(e){}
-  const token=localStorage.getItem("dhtl_token")||"";
+  const token=localStorage.getItem("dhtl_session")||"";
   let summary=null;
   try{
     const r=await fetch(API+(token?"/agent/birth":"/agent/birth/compute"),{method:"POST",
@@ -170,7 +170,7 @@ if(chips){const c=document.createElement("button");c.type="button";
     $("form").requestSubmit();};
   chips.appendChild(c);}
 /* Đã đăng nhập: lấy hồ sơ từ máy chủ nếu máy này chưa có */
-(async()=>{const token=localStorage.getItem("dhtl_token")||"";if(!token||birth)return;
+(async()=>{const token=localStorage.getItem("dhtl_session")||"";if(!token||birth)return;
   try{const r=await fetch(API+"/agent/birth",{headers:{Authorization:"Bearer "+token}});
     const d=await r.json();
     if(d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
@@ -181,7 +181,7 @@ const dailyCard=document.createElement("section");dailyCard.id="dailyCard";
 dailyCard.className="dailyCard";
 const todayBox=document.getElementById("todayBox");if(todayBox)todayBox.appendChild(dailyCard);
 async function renderDaily(){
-  const token=localStorage.getItem("dhtl_token")||"";
+  const token=localStorage.getItem("dhtl_session")||"";
   dailyCard.style.display=""; /* needsBirthFix */
   if(!birth){
     dailyCard.innerHTML=`<strong style="font-size:19px">Hôm nay của con</strong>

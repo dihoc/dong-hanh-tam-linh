@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var API = 'https://api.lll.vn';
-  var SESSION_KEY = 'dhtl_session'; /* token thô, khớp index/thanh-toan */
+  var SESSION_KEY = 'dhtl_session'; /* khoa token duy nhat toan site */
   var ACCOUNT_KEY = 'dhtl_account'; /* {email, points} khớp index */
   var ANON_KEY = 'dhtl_anon_id';
   var POINTS_KEY = 'dhtl_points';
@@ -39,7 +39,9 @@
     too_many_attempts: 'Con đã thử nhiều lần rồi. Thầy tạm dừng một lúc, con chờ khoảng 15 phút rồi thử lại giúp thầy nhé.',
     auth: 'Phiên đăng nhập của con đã hết hạn. Con đăng nhập lại giúp thầy nhé.',
     insufficient: 'Điểm trong tài khoản của con chưa đủ cho lượt này con ạ.',
-    email_mismatch: 'Mã đơn này gắn với email khác với tài khoản của con, nên thầy chưa chuyển điểm được con ạ.',
+    email_mismatch: 'Mã đơn này thầy chưa chuyển vào tài khoản của con được con ạ. Con mở lại đúng máy đã tạo đơn, đăng nhập rồi nhập mã giúp thầy nhé.',
+    order_not_yours: 'Mã đơn này thầy chưa chuyển vào tài khoản của con được, vì đơn được tạo ở máy khác. Con mở lại đúng máy đã tạo đơn, đăng nhập rồi nhập mã giúp thầy nhé.',
+    payments_closed: 'Thầy chưa mở nạp điểm con ạ. Con dùng điểm tặng và điểm nhận miễn phí trước nhé.',
     already_claimed: 'Mã đơn này đã được cộng điểm vào một tài khoản khác rồi con ạ.',
     unpaid: 'Thầy chưa thấy thanh toán cho mã đơn này con ạ. Con kiểm tra lại giúp thầy nhé.',
     notfound: 'Thầy không tìm thấy mã đơn này con ạ. Con kiểm tra lại giúp thầy nhé.',
@@ -70,13 +72,17 @@
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function session() {
     var token = null;
-    try { token = localStorage.getItem(SESSION_KEY); } catch (e) {}
+    try { token = localStorage.getItem(SESSION_KEY);
+      if (!token) { token = localStorage.getItem('dhtl_token');
+        if (token) localStorage.setItem(SESSION_KEY, token); }
+      if (token) localStorage.removeItem('dhtl_token');
+    } catch (e) {}
     if (!token) return null;
     var a = lsGet(ACCOUNT_KEY, null) || {};
     return { token: token, email: a.email || null };
   }
   function saveSession(token, email, points, profile) {
-    try { localStorage.setItem(SESSION_KEY, token); } catch (e) {}
+    try { localStorage.setItem(SESSION_KEY, token); localStorage.removeItem('dhtl_token'); } catch (e) {}
     var a = lsGet(ACCOUNT_KEY, {}) || {};
     a.email = email; a.points = points;
     if (profile) { a.name = profile.name || ''; a.birthdate = profile.birthdate || '';
@@ -85,7 +91,7 @@
   }
   function profile() { return lsGet(ACCOUNT_KEY, {}) || {}; }
   function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); } catch (e) {}
+    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem('dhtl_token'); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); } catch (e) {}
   }
   function isLoggedIn() { return !!session(); }
   function anonId() {
@@ -368,7 +374,16 @@
     setServerBalance(d.user.points, d.user.email);
     track(eventName);
     renderAccount();
-    return claimLocalOrders().then(syncWallet).then(function () {
+    return claimLocalOrders().then(function () {
+      var refDone = null;
+      try { refDone = localStorage.getItem('dhtl_ref'); } catch (e) {}
+      if (!refDone) return null;
+      var dev = null;
+      try { dev = localStorage.getItem('dhtl_device') || anonId(); } catch (e) { dev = anonId(); }
+      return api('/referral/complete', { method: 'POST', body: { code: refDone, deviceId: dev } })
+        .then(function () { try { localStorage.removeItem('dhtl_ref'); } catch (e) {} })
+        .catch(function () {});
+    }).then(syncWallet).then(function () {
       try {
         var pd = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
         if (pd && (pd.page === 'index.html' || pd.page === 'hoi-thay.html')) {
@@ -386,7 +401,7 @@
       } catch (e) {}
       if (d.recoveryCode) showRecoveryOnce(d.recoveryCode);
       say('Thầy đã đồng bộ điểm của con rồi nhé. Con đang có ' + serverBalance() +
-        ' điểm trong tài khoản và ' + localWallet().balance + ' điểm trên máy này.');
+        ' điểm trong tài khoản của con.');
     });
   }
 
@@ -404,7 +419,7 @@
           callback: function (resp) {
             say('Thầy đang đăng nhập bằng Gmail cho con…');
             var ref = null;
-            try { ref = new URLSearchParams(location.search).get('moi'); } catch (e) {}
+            try { ref = new URLSearchParams(location.search).get('moi') || localStorage.getItem('dhtl_ref'); } catch (e) {}
             api('/auth/google', { method: 'POST', auth: false,
               body: { credential: resp.credential, ref: ref } })
               .then(function (d) { return afterAuth(d, d.isNew ? 'signup' : 'login'); })
@@ -460,8 +475,7 @@
     if (!s) {
       box.innerHTML =
         '<p>Con chưa đăng nhập. Con đọc phần đầu miễn phí, con không cần tài khoản đâu. ' +
-        'Con tạo tài khoản thì điểm đã mua nằm trong tài khoản của con, đổi máy con đăng nhập lại là dùng tiếp được nhé. ' +
-        'Điểm thầy tặng chào mừng và điểm chia sẻ vẫn ở trên máy này con ạ.</p>' +
+        'Con tạo tài khoản thì thầy tặng con 100 điểm chào mừng vào tài khoản, đổi máy con đăng nhập lại là dùng tiếp được nhé.</p>' +
         '<label for="acctEmail">Email của con</label>' +
         '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: con@example.com" style="width:100%;box-sizing:border-box">' +
         '<label for="acctPass">Mật khẩu của con (ít nhất 8 ký tự)</label>' +
@@ -488,7 +502,9 @@
         if (!emailOk(email)) return say(errMsg('email'));
         if (!pass || pass.length < 8) return say(errMsg('password_min_8'));
         say('Thầy đang tạo tài khoản cho con…');
-        api('/auth/register', { method: 'POST', auth: false, body: { email: email, password: pass } })
+        var refReg = null;
+        try { refReg = new URLSearchParams(location.search).get('moi') || localStorage.getItem('dhtl_ref'); } catch (e) {}
+        api('/auth/register', { method: 'POST', auth: false, body: { email: email, password: pass, ref: refReg } })
           .then(function (d) { return afterAuth(d, 'signup'); })
           .catch(function (err) { say(errMsg(err && err.code)); });
       };
@@ -526,17 +542,15 @@
       initGoogle();
       return;
     }
-    var w = localWallet();
     box.innerHTML =
       '<p>Con đang đăng nhập bằng <b>' + esc(s.email || '') + '</b> nhé.</p>' +
-      '<p>Điểm trong tài khoản của con: <b>' + esc(serverBalance()) + ' điểm</b>. ' +
-      'Điểm chia sẻ trên máy này: <b>' + esc(w.balance) + ' điểm</b> (điểm chào mừng và điểm chia sẻ). ' +
-      'Tổng con dùng được: <b>' + esc(serverBalance() + w.balance) + ' điểm</b>.</p>' +
+      '<p>Điểm của con: <b>' + esc(serverBalance()) + ' điểm</b> trong tài khoản của con. ' +
+      'Đổi máy con đăng nhập lại là thấy nguyên số điểm này nhé.</p>' +
       '<p><button type="button" class="btn" id="acctSync" style="width:auto">Con muốn đồng bộ điểm của con</button> ' +
       '<button type="button" class="ghost" id="acctHistory" style="width:auto">Con muốn xem lịch sử điểm và đơn</button> ' +
       '<button type="button" class="ghost" id="acctLogout" style="width:auto">Con muốn đăng xuất</button></p>' +
       '<details><summary>Con có mã đơn đã trả tiền ở máy khác không?</summary>' +
-      '<p>Con hãy ghi mã đơn vào đây nhé, thầy chuyển điểm của đơn đó vào tài khoản của con. Email của đơn cần trùng email tài khoản của con nhé.</p>' +
+      '<p>Con hãy ghi mã đơn vào đây nhé, thầy chuyển điểm của đơn đó vào tài khoản của con. Con nhập mã ở đúng máy đã tạo đơn giúp thầy nhé.</p>' +
       '<label for="recoverOrderCode">Mã đơn của con</label>' +
       '<input type="text" id="recoverOrderCode" autocomplete="off" placeholder="Ví dụ: DHAB12CD" style="width:100%;box-sizing:border-box">' +
       '<p><button type="button" class="btn" id="acctRecoverOrder" style="width:auto">Con muốn chuyển điểm của mã đơn này vào tài khoản của con</button></p></details>' +
@@ -653,7 +667,7 @@
           if (b.gender) { var r = document.querySelector('input[name=profGender][value="' + b.gender + '"]'); if (r) r.checked = true; }
         }
         try { fill(JSON.parse(localStorage.getItem('dhtl_birth') || 'null')); } catch (e) {}
-        var tk = ''; try { tk = localStorage.getItem('dhtl_token') || ''; } catch (e) {}
+        var tk = ''; try { tk = localStorage.getItem(SESSION_KEY) || ''; } catch (e) {}
         if (tk) fetch(API + '/agent/birth', { headers: { Authorization: 'Bearer ' + tk } })
           .then(function (r) { return r.json(); }).then(function (d) { if (d && d.birth) fill(d.birth); }).catch(function () {});
         var unk = document.getElementById('profHourUnknown');
@@ -687,7 +701,7 @@
               gender: genderEl ? genderEl.value : '', birthplace: place, calendar: 'solar',
               hour_confidence: unknown ? 'khong_nho' : 'exact', candidates: [], events: '' };
             try { localStorage.setItem('dhtl_birth', JSON.stringify(birth)); } catch (e) {}
-            var tk2 = ''; try { tk2 = localStorage.getItem('dhtl_token') || ''; } catch (e) {}
+            var tk2 = ''; try { tk2 = localStorage.getItem(SESSION_KEY) || ''; } catch (e) {}
             return fetch(API + '/agent/birth', { method: 'POST',
               headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk2 },
               body: JSON.stringify(birth) }).then(function () { return d; });

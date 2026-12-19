@@ -212,7 +212,7 @@ if(form){
 var b=fromQuery();
 if(!b){try{b=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}}
 if(b){fillForm(b);computeFrom(b)}
-else{var token="";try{token=localStorage.getItem("dhtl_token")||""}catch(e){}
+else{var token="";try{token=localStorage.getItem("dhtl_session")||""}catch(e){}
  if(token)fetch("https://api.lll.vn/agent/birth",{headers:{Authorization:"Bearer "+token}})
   .then(function(r){return r.json()}).then(function(d){var bb=fromBirth(d.birth);fillForm(bb);computeFrom(bb)})
   .catch(function(){computeFrom(null)});

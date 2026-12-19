@@ -3,6 +3,16 @@
    Thầy phê 16/12/2026 11:07: giao diện chưa mượt, chưa chuẩn. */
 (function(){
 "use strict";
+/* Mot khoa token duy nhat dhtl_session: ban cu tung luu dhtl_token o
+   trang chu, trang khac doc dhtl_session nen dang nhap lech trang thai.
+   Chuyen token cu sang khoa chuan, xoa khoa cu. Ma moi ?moi= giu lai de
+   dang ky xong may chu ghi nguoi gioi thieu. */
+try{var _oldTok=localStorage.getItem("dhtl_token");
+ if(_oldTok&&!localStorage.getItem("dhtl_session"))localStorage.setItem("dhtl_session",_oldTok);
+ if(_oldTok)localStorage.removeItem("dhtl_token");
+ var _moi=new URLSearchParams(location.search).get("moi");
+ if(_moi&&/^DONGHANH-[A-Z0-9]{6}$/i.test(_moi))localStorage.setItem("dhtl_ref",_moi.toUpperCase());
+}catch(e){}
 var script=document.currentScript;
 var base=(script&&script.getAttribute("data-base"))||"";
 var reduced=false;
