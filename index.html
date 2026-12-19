@@ -377,6 +377,15 @@ body.homeApp #luHint{z-index:4}
 #xamResult .xamRead b.xamReadHead{display:block;font-family:Lora,Georgia,serif;font-size:21px;color:#8c2f22;margin-bottom:8px}
 .xamReadWait{font-size:17.5px!important}
 html body.homeApp.xamKeo #xamResult{display:block!important}
+
+/* xamMobile1632 thay bao mobile khong ra que man hinh giat: chieu cao
+   svh on dinh (chrome trinh duyet trong app an/hien khong lam canh
+   co gian), dong bao giu chieu cao co dinh khong day canh, canvas
+   tach lop rieng. */
+html body.homeApp:not(.xamShowResult){height:100svh!important}
+html body.homeApp:not(.xamShowResult) #xamMsg{min-height:44px!important;display:flex;align-items:center;justify-content:center}
+html body.homeApp #xamScene{contain:layout paint}
+html body.homeApp #xamCanvas{transform:translateZ(0);backface-visibility:hidden}
 /* menuDay1606 thay bao mat menu day: 5 muc co dinh moi kho man hinh */
 html body.homeApp .dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr)!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:95!important;background:rgba(33,21,16,.96)!important;border-top:1px solid rgba(217,169,79,.55)!important;padding:6px calc(4px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left))!important;box-shadow:0 -14px 34px rgba(0,0,0,.35)!important}
 html body.homeApp .dh-bottomnav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:56px!important;padding:5px 2px!important;color:#e6d3ab!important;text-decoration:none!important;font-size:13px!important;font-weight:700!important;line-height:1.2!important;text-align:center!important}
@@ -911,26 +920,45 @@ let fuPendingRef=null;
      Rut xam mien phi idempotent theo thiet bi/ngay, gieo keo theo ma ref,
      xin que khac theo ma ref: thu lai khong dot luot, khong tru trung. */
   async function xamFetch(path,payload,opt){
-    opt=opt||{}; const needAuth=!!opt.needAuth, timeout=opt.timeout||9000;
-    const tries=needAuth
-      ? [{ct:"application/json",auth:true},{ct:"application/json",auth:true,ns:true},{ct:"text/plain;charset=UTF-8",auth:true},{ct:"application/json",auth:true,ns:true}]
-      : [{ct:"application/json",auth:!!token},{ct:"text/plain;charset=UTF-8",auth:false},{ct:"text/plain;charset=UTF-8",auth:false,ns:true},{ct:"application/json",auth:false,ns:true},{ct:"application/json",auth:!!token,ns:true}];
-    let lastErr=null;
-    for(let i=0;i<tries.length;i++){
-      if(i>0){ if(opt.onRetry)opt.onRetry(i);
-        await new Promise(r=>setTimeout(r,[0,700,1500,2800,4000][i]||4000)); }
-      const t=tries[i],ctrl=new AbortController();
+    /* xamMobile1632: goi song song hai duong, duong nao ve truoc lay
+       duong do (rut xam idempotent theo thiet bi/ngay, gieo keo va xin
+       que khac theo ma ref nen song song khong dot luot/tru trung).
+       Dot hai co duong GET don gian khong kiem tra truoc CORS cho
+       trinh duyet trong app chan POST. Tuan tu 5 duong x 12 giay la
+       khach cho hon phut roi bao mang chap chon (thay 16:32). */
+    opt=opt||{}; const needAuth=!!opt.needAuth, timeout=opt.timeout||12000;
+    const one=t=>new Promise((resolve,reject)=>{
+      const ctrl=new AbortController();
       const timer=setTimeout(()=>ctrl.abort(),timeout);
-      try{
-        const r=await fetch(API+path,{method:"POST",signal:ctrl.signal,
-          cache:t.ns?"no-store":"default",credentials:"omit",
-          headers:{"Content-Type":t.ct,...(t.auth&&token?{Authorization:"Bearer "+token}:{})},
-          body:JSON.stringify(payload)});
+      const done=(fn,v)=>{clearTimeout(timer);fn(v);};
+      let url=API+path, init={signal:ctrl.signal,cache:t.ns?"no-store":"default",credentials:"omit"};
+      if(t.get){
+        const q=new URLSearchParams();
+        if(payload.deviceId)q.set("deviceId",payload.deviceId);
+        if(payload.ref)q.set("ref",payload.ref);
+        if(payload.checkOnly)q.set("checkOnly","1");
+        url+="?"+q.toString(); init.method="GET";
+      }else{
+        init.method="POST";
+        init.headers={"Content-Type":t.ct,...(t.auth&&token?{Authorization:"Bearer "+token}:{})};
+        init.body=JSON.stringify(payload);
+      }
+      fetch(url,init).then(async r=>{
         const d=await r.json().catch(()=>null);
-        if(d&&(d.ok||d.error==="insufficient"))return d;
-        lastErr=new Error(d&&d.error||("http"+r.status));
-        if(d&&d.error==="insufficient")return d;
-      }catch(e){ lastErr=e; }finally{ clearTimeout(timer); }
+        if(d&&(d.ok||d.error==="insufficient"||d.error==="auth_required"))done(resolve,d);
+        else done(reject,new Error(d&&d.error||("http"+r.status)));
+      }).catch(e=>done(reject,e));
+    });
+    const waves=needAuth
+      ? [[{ct:"application/json",auth:true},{ct:"text/plain;charset=UTF-8",auth:true}],
+         [{ct:"application/json",auth:true,ns:true},{ct:"text/plain;charset=UTF-8",auth:true,ns:true}]]
+      : [[{ct:"application/json",auth:!!token},{ct:"text/plain;charset=UTF-8",auth:false}],
+         [{get:true,ns:true},{ct:"application/json",auth:false,ns:true}]];
+    let lastErr=null;
+    for(let w=0;w<waves.length;w++){
+      if(w>0&&opt.onRetry)opt.onRetry(w);
+      try{ return await Promise.any(waves[w].map(one)); }
+      catch(e){ lastErr=(e&&e.errors&&e.errors[0])||e; }
     }
     throw lastErr||new Error("xam");
   }
@@ -1907,8 +1935,8 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<link rel="modulepreload" href="assets/dh3d.js?v=20261219bj">
-<script type="module" src="assets/dh3d.js?v=20261219bj"></script>
+<link rel="modulepreload" href="assets/dh3d.js?v=20261219bk">
+<script type="module" src="assets/dh3d.js?v=20261219bk"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/vendor/confetti.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219b" defer></script>
 <script>/* kiemkhach1618: ?lang= duoc ghi nho, man xin xam chinh theo tieng khach (en/th/ko/ja/es). Loi luan may chu van tieng Viet, ghi ro tren man hinh. */
 (function(){var L=new URLSearchParams(location.search).get("lang");var OK=["en","th","ko","ja","es"];

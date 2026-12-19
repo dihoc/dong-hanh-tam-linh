@@ -575,12 +575,13 @@ function init(cv, mini) {
     const dz=v=>Math.abs(v)<0.05?0:v;
     tx=dz(Math.max(-1,Math.min(1,ev.gamma/28)));ty=dz(Math.max(-1,Math.min(1,(ev.beta-45)/35)));}},{passive:true});
 
-  const quality={dpr:Math.min(devicePixelRatio||1,mini?1.5:isBurner?1.75:2),frames:0,slow:0,fast:0,level:0};
+  /* xamMobile1632: dien thoai cam ung man nho cap DPR 1.5 ngay tu dau, giam giat + nhe may */
+  const quality={dpr:Math.min(devicePixelRatio||1,mini?1.5:isBurner?1.75:((window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<640)?1.5:2)),frames:0,slow:0,fast:0,level:0};
   let lastRW = 0, lastRH = 0, lastRD = 0;
   function resize() {
     const w = cv.clientWidth || 360, h = cv.clientHeight || 340;
     const dpr = Math.min(devicePixelRatio || 1, quality.dpr);
-    if (w === lastRW && h === lastRH && dpr === lastRD) return;
+    if (w === lastRW && dpr === lastRD && Math.abs(h - lastRH) < 14) return; /* xamMobile1632: chrome an/hien lech vai px khong ve lai canh */
     lastRW = w; lastRH = h; lastRD = dpr;
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
@@ -595,7 +596,7 @@ function init(cv, mini) {
     camera.updateProjectionMatrix();
     if (reduced) renderer.render(scene, camera);
   }
-  resize(); addEventListener("resize", resize);
+  resize(); let rzT=0; addEventListener("resize", () => { clearTimeout(rzT); rzT=setTimeout(resize,150); });
   if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
   setTimeout(resize, 350);
   const applyQuality=()=>{quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
@@ -619,12 +620,12 @@ function init(cv, mini) {
     const idleScene = !shakeTarget && shake <= 0.02 && !dragging &&
       !(heroT >= 0 && heroT <= 1) && !(fallT >= 0 && fallT <= 1) &&
       !incenseBusy();
-    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2 || idleScene) ? 32 : 15)) { rafOn = true; requestAnimationFrame(frame); return; }
+    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2 || idleScene) ? 42 : 15)) { rafOn = true; requestAnimationFrame(frame); return; }
     lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2||idleScene)?0.05:0.027)){quality.slow++;quality.fast=Math.max(0,quality.fast-120);} else {quality.slow=Math.max(0,quality.slow-2);quality.fast++;}
-      if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;quality.fast=0;applyQuality();}
+      if(quality.frames>140&&quality.slow>55&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;quality.fast=0;applyQuality();}
       else if(quality.level>0&&quality.fast>1500){quality.level--;quality.frames=0;quality.slow=0;quality.fast=0;applyQuality();}}
     { const shT = reduced?shakeTarget*0.12:shakeTarget; if (Math.abs(shT-shake)>0.0001) shake += (shT-shake)*(1-Math.exp(-dt*7)); else shake = shT; }
     if(reduced){px=0;py=0;} else if (Math.abs(tx-px)>0.0001||Math.abs(ty-py)>0.0001){ const pk=1-Math.exp(-dt*3); px += (tx-px)*pk; py += (ty-py)*pk; } else { px=tx; py=ty; }
