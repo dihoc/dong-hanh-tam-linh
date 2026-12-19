@@ -229,7 +229,7 @@ ready(function(){
    ko:{"hoan-tien":"사용하지 않은 포인트 환불","dieu-khoan":"이용 약관","chinh-sach-rieng-tu":"개인정보","baiviet":"글","article":"글 (베트남어)"},
    ja:{"hoan-tien":"未使用ポイントの返金","dieu-khoan":"利用規約","chinh-sach-rieng-tu":"プライバシー","baiviet":"記事","article":"記事（ベトナム語）"},
    es:{"hoan-tien":"Reembolso de puntos sin usar","dieu-khoan":"Términos","chinh-sach-rieng-tu":"Privacidad","baiviet":"Artículos","article":"Artículo (en vietnamita)"}}[lang];
-  if(T){var key=/^\/baiviet\/[^/]+\.html$/.test(path)?"article":path.replace(/^\//,"").replace(/\.html$/,"").replace(/\/$/,"");
+  if(T){var key=(/^\/baiviet\/[^/]+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title))?"article":path.replace(/^\//,"").replace(/\.html$/,"").replace(/\/$/,"");
    if(T[key])document.title=T[key]+" — Đồng Hành Tâm Linh";}
  }
  if(lang!=="vi"){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href")||"";if(/^(https?:|mailto:|tel:|#)/.test(h)||h.indexOf("lang=")>-1)return;if(/(\.html|\/|^\.\/$|^\.\.\/$)/.test(h))a.setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"lang="+lang);});}/*kiemKhach0113c*/
@@ -247,7 +247,7 @@ ready(function(){
   foot.appendChild(row);
  }
  /* Bai viet: chia se + hoi san + phap ly chan bai */
- if(/^\/baiviet\/[^/]+\.html$/.test(path)){
+ if(/^\/baiviet\/[^/]+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*kiemKhach0543b: 404 khong chen chia se bai viet*/
   var h1=document.querySelector("h1");
   var topic=h1?h1.textContent.trim().replace(/\?+$/,""):"";
   if(topic.length>70)topic=topic.slice(0,70).trim()+"…";
