@@ -386,6 +386,30 @@ html body.homeApp:not(.xamShowResult) .xamTicks span{margin-left:6px;letter-spac
 html body.homeApp:not(.xamShowResult) #xamWish{background:rgba(26,17,10,.72)!important;border:1.5px solid rgba(217,169,79,.65)!important;color:#f5efe4!important;text-align:center}
 html body.homeApp:not(.xamShowResult) #xamWish::placeholder{color:#c8ab7d}
 html body.homeApp:not(.xamShowResult) #xamBtn{background:linear-gradient(180deg,#c24a24,#9c3418)!important;border-radius:999px!important;min-height:60px!important}
+
+/* xamLuanA1918 19/12 19:18 thay: sao chua lam giong mau phuong an A da duyet.
+   The tom tat, chip muc luc dinh, 8 muc mo dan, thanh tien do doc. */
+#xaBar{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.12);z-index:96;display:none}
+body.xamShowResult #xaBar{display:block}
+#xaBar i{display:block;height:100%;width:0;background:#c9a24b}
+#xamResult .xaY{font-size:15px;line-height:1.6;color:#5b4a35;margin-top:8px;text-align:center}
+#xamResult .xaSum{margin:12px 0;background:#2e2015;border:1px solid #c9a24b;border-radius:14px;color:#f3e7cb;padding:16px;text-align:left}
+#xamResult .xaSum h3{font-size:16px;color:#c9a24b;margin:0 0 8px}
+#xamResult .xaSum p{font-size:17px;line-height:1.65;margin:0;color:#f3e7cb!important}
+#xamResult .xaChips{position:sticky;top:4px;z-index:60;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;background:rgba(33,23,18,.96);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#xamResult .xaChips::-webkit-scrollbar{display:none}
+#xamResult .xaChip{flex:0 0 auto;color:#e8d9b8;background:transparent;border:1px solid #6b5636;border-radius:999px;padding:10px 14px;font-size:14px;min-height:44px;cursor:pointer;font:inherit}
+#xamResult .xaSec{margin:0 0 10px;background:#fbf9f4;border:1px solid #ddd2bf;border-radius:12px;overflow:hidden;scroll-margin-top:64px;text-align:left}
+#xamResult .xaSec.xaThuan{border-left:6px solid #2e7d4f}
+#xamResult .xaSec.xaLuuy{border-left:6px solid #b03a2a}
+#xamResult .xaSecH{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;padding:14px 16px;font-size:17px;font-weight:700;color:#2b2118;text-align:left;min-height:52px;cursor:pointer;font:inherit}
+#xamResult .xaChev{transition:transform .25s;flex:0 0 auto}
+#xamResult .xaSec.open .xaChev{transform:rotate(180deg)}
+#xamResult .xaSecB{display:none;padding:0 16px 16px}
+#xamResult .xaSec.open .xaSecB{display:block}
+#xamResult .xaSecB p{font-size:18px;line-height:1.75;color:#2b2118!important;margin:0 0 10px}
+#xamResult .xaAi{color:#b8a888;font-size:13px;text-align:center;padding:4px 12px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){#xamResult .xaChev{transition:none}}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219m"><link rel="stylesheet" href="dai-tu.css?v=20261219xamCu1850"><!--daiTu1840 xamCu1850--></head>
 <body class="homeApp">
@@ -997,6 +1021,45 @@ let fuPendingRef=null;
     try{ document.getElementById("xamScene").scrollIntoView({behavior:"auto",block:"center"}); }catch(e){}
     try{ lockScroll(); }catch(e){}
     try{ dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick})); }catch(e){} }
+
+  /* xamLuanA1918: tach luan 8 phan hien thi phuong an A */
+  const XA_TITLES=[["Lời xăm nói gì","Lời xăm",""],["Thời vận hôm nay","Thời vận",""],["Công việc và tiền bạc","Công việc",""],["Gia đạo và tình cảm","Gia đạo",""],["Sức khoẻ và đi lại","Sức khoẻ",""],["Việc nên làm hôm nay","Nên làm","xaThuan"],["Điều cần tránh","Cần tránh","xaLuuy"],["Thầy hỏi con","Thầy hỏi",""]];
+  function xamSplitReading(text){
+    const t=String(text||"").trim(); if(!t)return[];
+    const hits=[];
+    XA_TITLES.forEach((x,i)=>{
+      const re=new RegExp("(^|\\n)\\s*(?:\\d+\\s*[.)]\\s*)?"+x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*:?\\s*(?=\\n|$)","g");
+      let m; while((m=re.exec(t))){ hits.push({i:i,at:m.index+m[1].length,end:m.index+m[0].length}); }
+    });
+    hits.sort((a,b)=>a.at-b.at);
+    const seen=new Set(),uniq=hits.filter(h=>{if(seen.has(h.i))return false;seen.add(h.i);return true;});
+    if(uniq.length<3)return[{i:-1,title:"Lời luận của thầy",short:"Lời luận",cls:"",body:t}];
+    const parts=[];
+    uniq.forEach((h,k)=>{
+      const body=t.slice(h.end,k+1<uniq.length?uniq[k+1].at:t.length).trim();
+      if(body)parts.push({i:h.i,title:XA_TITLES[h.i][0],short:XA_TITLES[h.i][1],cls:XA_TITLES[h.i][2],body:body});
+    });
+    return parts.length?parts:[{i:-1,title:"Lời luận của thầy",short:"Lời luận",cls:"",body:t}];
+  }
+  function xamLuanA(st,reading){
+    const parts=xamSplitReading(reading||"Thầy đang mở lời luận cho con, con chờ một chút rồi bấm hỏi thầy thêm ở dưới nhé.");
+    const nen=parts.find(p=>p.i===5);
+    const cauNen=nen?nen.body.split(/(?<=[.!?])\s+/)[0]:"";
+    const sum=[st.y||"",st.chuDe?("Chủ đề lá xăm: "+st.chuDe+"."):"",cauNen].filter(Boolean).join(" ");
+    let h='<div id="xaBar" aria-hidden="true"><i></i></div>';
+    h+='<div class="xaSum"><h3>Thầy tóm tắt cho con</h3><p>'+escX(sum)+'</p></div>';
+    h+='<nav class="xaChips" aria-label="Mục lục lời luận">'+parts.map((p,k)=>'<button type="button" class="xaChip" data-xa="'+k+'">'+escX(p.short)+'</button>').join("")+'</nav>';
+    h+=parts.map((p,k)=>'<section class="xaSec '+p.cls+(k<2?" open":"")+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="'+(k<2)+'"><span>'+(p.i>=0?(p.i+1)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">▾</span></button><div class="xaSecB">'
+      +p.body.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>'<p>'+escX(x.trim())+'</p>').join("")+'</div></section>').join("");
+    h+='<p class="xaAi">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. Lời xăm không thay lời khuyên của bác sĩ, luật sư hay người làm tài chính.</p>';
+    return h;
+  }
+  function xamLuanABind(){
+    res.querySelectorAll(".xaSecH").forEach(b=>b.onclick=()=>{const sec=b.parentElement;sec.classList.toggle("open");b.setAttribute("aria-expanded",sec.classList.contains("open"));});
+    res.querySelectorAll(".xaChip").forEach(c=>c.onclick=()=>{const sec=$("xaSec"+c.dataset.xa);if(!sec)return;sec.classList.add("open");const h=sec.querySelector(".xaSecH");if(h)h.setAttribute("aria-expanded","true");sec.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});});
+    if(!window.__xaBarBound){window.__xaBarBound=true;let tick=false;
+      addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const bar=document.querySelector("#xaBar i");if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?Math.min(100,d.scrollTop/max*100):0)+"%";});},{passive:true});}
+  }
   function show(d,already){ xamPhase="show"; hideStick(); unlockScroll(); document.body.classList.remove("xamOpen"); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="static";xc.style.display="none";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
@@ -1004,13 +1067,15 @@ let fuPendingRef=null;
     res.innerHTML='<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+'</span>'
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
-      +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
-      +'<div class="xamRead" id="xamReadBox"><b class="xamReadHead">Lời luận của thầy</b>'+escX(d.reading||"Thầy đang mở lời luận cho con, con chờ một chút rồi bấm hỏi thầy thêm ở dưới nhé.")+'</div>'
+      +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div>'
+      +(st.y?'<div class="xaY"><b>Ý chung của lá xăm:</b> '+escX(st.y)+'</div>':'')+'</div>'
+      +'<div id="xamReadBox">'+xamLuanA(st,d.reading)+'</div>'
       +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>'
       +'<button type="button" id="xamNewBtn" style="display:block;width:100%;min-height:54px;font:inherit;font-size:17px;font-weight:700;background:transparent;color:#f3dfae;border:1.5px solid #d9a94f;border-radius:10px;cursor:pointer;margin-top:10px">Xin quẻ khác · 10 điểm</button>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Mỗi ngày thầy tặng một quẻ miễn phí, xin lại trong ngày vẫn là quẻ hôm nay. Muốn xin quẻ khác ngay, con dùng 10 điểm, quẻ mới ngẫu nhiên và khác quẻ này.</div>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Con trả lời câu thầy hỏi ở cuối bài, hoặc bấm nút trên để hỏi sâu thêm về quẻ này nhé.</div>'
       +(window.dhShareBar?window.dhShareBar("Con vừa xin được xăm số "+st.so+" "+st.ten+" hạng "+st.hangTen+" ở Đồng Hành Tâm Linh. Mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:"):"");
+    xamLuanABind();
     if(window.dhShareBind)window.dhShareBind(res);
     requestAnimationFrame(()=>res.scrollIntoView({behavior:"smooth",block:"start"}));
     setTimeout(()=>{const rb=$("xamReadBox"); if(rb)rb.scrollIntoView({behavior:"smooth",block:"start"});},650);
