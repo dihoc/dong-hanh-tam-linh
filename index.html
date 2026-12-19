@@ -328,6 +328,15 @@ html body.homeApp:not(.xamShowResult) #xamWish{min-height:48px!important;padding
 html body.homeApp:not(.xamShowResult) #xamBtn{min-height:56px!important}
 html body.homeApp:not(.xamShowResult) #xamMsg{min-height:0!important;margin-top:5px!important;font-size:14.5px!important}
 html body.homeApp.xamShowResult #xamScene{height:min(38svh,340px)!important;min-height:230px!important}
+/* qt72ua khung dien thoai: ban phim mo thi an dau trang, nut khong bi che. */
+html body.homeApp:not(.xamShowResult):focus-within .xamHead{display:none!important}
+/* xamLuan1544 thay phe que 97 hien khong khung luan duoi: the que vao
+   dong trang, khung luan ngay duoi the, canh thu nho, khung cuon trong. */
+html body.homeApp.xamKeo #xamBox{overflow-y:auto!important}
+html body.homeApp.xamKeo #xamScene{flex:none!important;height:min(30svh,260px)!important;min-height:200px!important}
+html body.homeApp.xamKeo .xamControls{position:sticky!important;top:0!important;z-index:56!important}
+html body.homeApp #xamResult{padding:0 14px calc(96px + env(safe-area-inset-bottom))!important}
+.xamReadWait{background:#fff8e6;color:#2b2118;border:1.5px solid #d9a94f;border-radius:12px;padding:16px 18px;font-size:17px;line-height:1.65;margin-top:10px}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219k"></head>
 <body class="homeApp">
@@ -847,7 +856,7 @@ let fuPendingRef=null;
   let drawn=null,keoTries=0;
   /* An ket qua hoan toan toi khi xong xin xam (thay phe 10:29):
      thap nhang khan lac que gieo keo ung moi hien luan + hoi them. */
-  function hideResult(){ document.body.classList.remove("xamShowResult"); res.hidden=true; res.innerHTML=""; const xc=document.querySelector(".xamControls"); if(xc)xc.style.position=""; const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=false; }
+  function hideResult(){ document.body.classList.remove("xamShowResult"); document.body.classList.remove("xamKeo"); res.hidden=true; res.innerHTML=""; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="";xc.style.display="";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=false; }
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   /* xamRetry1444 19/12 14:44 thay: lac khong ra que, mang chap chon.
      Tu thu lai nhieu duong truoc khi bao loi: JSON+phien, roi text/plain
@@ -910,24 +919,26 @@ let fuPendingRef=null;
     document.getElementById("xamScene").scrollIntoView({behavior:"auto",block:"center"});
     lockScroll();
     dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
+    btn.disabled=true; btn.textContent="Quẻ đã rơi ra, con xem tên quẻ nhé";
     msg.textContent="Quẻ xăm của con đây: số "+d.stick.so+", "+d.stick.ten+", hạng "+d.stick.hangTen+".";
     setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:(ms||4600)); }
-  function show(d,already){ hideStick(); unlockScroll(); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
+  function show(d,already){ hideStick(); unlockScroll(); document.body.classList.remove("xamKeo"); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
-    btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none"; const xc=document.querySelector(".xamControls"); if(xc)xc.style.position="static"; const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
+    btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none"; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="static";xc.style.display="none";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
     res.hidden=false;
     res.innerHTML='<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+'</span>'
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
-      +'<div class="xamRead">'+escX(d.reading)+'</div>'
+      +'<div class="xamRead" id="xamReadBox">'+escX(d.reading||"Thầy đang mở lời luận cho con, con chờ một chút rồi bấm hỏi thầy thêm ở dưới nhé.")+'</div>'
       +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>'
       +'<button type="button" id="xamNewBtn" style="display:block;width:100%;min-height:54px;font:inherit;font-size:17px;font-weight:700;background:transparent;color:#f3dfae;border:1.5px solid #d9a94f;border-radius:10px;cursor:pointer;margin-top:10px">Xin quẻ khác · 10 điểm</button>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Mỗi ngày thầy tặng một quẻ miễn phí, xin lại trong ngày vẫn là quẻ hôm nay. Muốn xin quẻ khác ngay, con dùng 10 điểm, quẻ mới ngẫu nhiên và khác quẻ này.</div>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Con trả lời câu thầy hỏi ở cuối bài, hoặc bấm nút trên để hỏi sâu thêm về quẻ này nhé.</div>'
       +(window.dhShareBar?window.dhShareBar("Con vừa xin được xăm số "+st.so+" "+st.ten+" hạng "+st.hangTen+" ở Đồng Hành Tâm Linh. Mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:"):"");
     if(window.dhShareBind)window.dhShareBind(res);
-    res.scrollIntoView({behavior:"smooth",block:"start"});
+    requestAnimationFrame(()=>res.scrollIntoView({behavior:"smooth",block:"start"}));
+    setTimeout(()=>{const rb=$("xamReadBox"); if(rb)rb.scrollIntoView({behavior:"smooth",block:"start"});},650);
     msg.textContent=already
       ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
       : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
@@ -940,7 +951,7 @@ let fuPendingRef=null;
       card.scrollIntoView({behavior:"smooth",block:"center"});
     };
     $("xamNewBtn").onclick=async()=>{
-      if(!token){ msg.innerHTML='Con <a href="tai-khoan.html" style="color:#ffe9a8;font-weight:800">đăng nhập hoặc đăng ký mới, tặng 100 điểm</a> rồi xin quẻ khác nhé.'; msg.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!token){ document.querySelector(".xamControls").style.display="block"; msg.innerHTML='Con <a href="tai-khoan.html" style="color:#ffe9a8;font-weight:800">đăng nhập hoặc đăng ký mới, tặng 100 điểm</a> rồi xin quẻ khác nhé.'; msg.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       const nb=$("xamNewBtn"); nb.disabled=true; nb.textContent="Thầy đang lắc ống xin quẻ khác cho con…";
       if(!window.xamNewRef)window.xamNewRef="xamnew"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
       const ref=window.xamNewRef;
@@ -952,7 +963,7 @@ let fuPendingRef=null;
         if(typeof d.balance==="number")msg.textContent="Đã trừ 10 điểm, con còn "+d.balance+" điểm.";
         heroShow(d,()=>keoStep(d));
       }catch(e){ nb.disabled=false; nb.textContent="Xin quẻ khác · 10 điểm";
-        msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư và nhận điểm miễn phí nhé.":"Mạng đang chập chờn, con bấm xin quẻ khác lại giúp thầy nhé, thầy giữ nguyên mã lượt này nên không trừ trùng đâu.";
+        document.querySelector(".xamControls").style.display="block"; msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư và nhận điểm miễn phí nhé.":"Mạng đang chập chờn, con bấm xin quẻ khác lại giúp thầy nhé, thầy giữ nguyên mã lượt này nên không trừ trùng đâu.";
         msg.scrollIntoView({behavior:"smooth",block:"center"}); }
     };
   }
@@ -965,7 +976,10 @@ let fuPendingRef=null;
   }
   function keoStep(d){
     // Gieo keo ngau nhien that phia may chu: mot sap mot ngua la que ung.
-    unlockScroll(); stickOverlay(d.stick);
+    unlockScroll(); hideStick(); document.body.classList.add("xamKeo");
+    showStickCard(d.stick);
+    res.insertAdjacentHTML("beforeend",'<div class="xamReadWait" id="xamReadWait"><b>Lời luận của thầy</b><br>Quẻ đã rơi ra rồi. Con gieo keo xin xác nhận ở nút trên, keo ứng là thầy mở trọn lời luận ngay tại khung này, ngay dưới thẻ quẻ của con.</div>');
+    setTimeout(()=>res.scrollIntoView({behavior:"smooth",block:"start"}),80);
     const keo=$("xamKeo"); keo.style.display="flex";
     btn.hidden=false; btn.disabled=false; btn.textContent="Gieo keo xin xác nhận";
     msg.textContent="Quẻ số "+d.stick.so+" "+d.stick.ten+" đã rơi ra. Con tĩnh tâm khấn lại một lần, rồi bấm nút gieo keo xin xác nhận nhé.";
@@ -1044,7 +1058,7 @@ let fuPendingRef=null;
   btn.onclick=ritual;
   hideResult(); /* mo trang khong hien ket qua, ke ca que hom nay cu */
   setTimeout(()=>{ if(!document.body.classList.contains("xam3d-on"))
-    document.body.classList.add("xam3d-fail"); },6000);
+    document.body.classList.add("xam3d-fail"); },1200); /* qt72ua may yeu: du phong sau 1,2s */
 
   const scene=$("xamScene");
   if(scene&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
