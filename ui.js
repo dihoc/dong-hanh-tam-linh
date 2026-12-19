@@ -308,12 +308,12 @@ ready(function(){
    return !foot.querySelector('a[href*="'+L[0].replace("../","")+'"]');});
   if(missing.length&&!foot.querySelector(".dh-legal0417")){
    var nav=document.createElement("nav");nav.className="dh-legal0417";
-   nav.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0";
+   nav.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:8px auto;max-width:640px";/*kiemKhach0509*/
    missing.forEach(function(L){var a=document.createElement("a");
     a.href=L[0]+lang;a.textContent=L[1];
-    a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#A33E22;font-size:17px;font-weight:700";
+    a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:"+(foot.classList.contains("site")?"#f3dfae":"#A33E22")+";font-size:17px;font-weight:700";
     nav.appendChild(a);});
-   foot.insertBefore(nav,foot.firstChild);}
+   (foot.querySelector("div")||foot).appendChild(nav);}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
 })();
@@ -328,8 +328,8 @@ ready(function(){
   if(document.getElementById("dh0434"))return;
   var st=document.createElement("style");st.id="dh0434";
   st.textContent="body .dh-bottomnav{max-width:760px;margin-left:auto;margin-right:auto}"
-   +"footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 10px}"
-   +"footer .dh-lang-row a,footer .dh-lang-row{font-family:'Noto Sans Thai','Leelawadee UI',system-ui,sans-serif}";
+   +"footer a{display:inline-flex!important;align-items:center;min-height:48px!important;padding:6px 10px}"
+   +"footer .dh-lang-row a,footer .dh-lang-row{font-family:'Noto Sans Thai','Leelawadee UI',Thonburi,Tahoma,system-ui,sans-serif}";
   document.head.appendChild(st);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
 })();
