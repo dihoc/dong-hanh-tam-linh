@@ -33,15 +33,15 @@
     var u = shareUrl();
     var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
     var ue = encodeURIComponent(u);
-    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:16px 0 6px">'
-      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#2b2118">Chia sẻ cho bạn bè cùng xem</div>'
+    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:16px 0 6px;background:#FFFBF3;border:1px solid #E4D9C4;border-radius:14px;padding:18px;color:#173831">' /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
+      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831">Chia sẻ cho bạn bè cùng xem</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">Chia sẻ Facebook</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</button>'
       + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#173831">Chia sẻ TikTok</button>'
       + '<button type="button" data-dh-copy style="' + BTN + ';background:#8c2f22">Sao chép link</button>'
       + '</div>'
-      + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:15px;margin-top:8px;min-height:20px"></div>'
+      + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:#43564d"></div>'
       + '</div>';
   };
   window.dhShareBind = function (root) {
@@ -92,6 +92,9 @@
   function auto() {
     var slots = document.querySelectorAll("[data-dh-share]");
     Array.prototype.forEach.call(slots, function (el) {
+      /* tuongPhan2227: bo tieu de trung khi trang da co h2 cung chu */
+      var sib = el.previousElementSibling;
+      if (sib && /^H[12]$/.test(sib.tagName) && sib.textContent.trim() === "Chia sẻ cho bạn bè cùng xem") sib.remove();
       if (!el.innerHTML) el.innerHTML = window.dhShareBar(el.getAttribute("data-dh-share") || "");
     });
     window.dhShareBind(document);
