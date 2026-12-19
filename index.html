@@ -356,6 +356,19 @@ html body.homeApp .dh-bottomnav a{display:flex!important;flex-direction:column!i
 html body.homeApp .dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto!important}
 html body.homeApp .dh-bottomnav a.dh-on{background:rgba(201,155,74,.22)!important;color:#ffe9a8!important;border-radius:12px!important}
 html body.homeApp.kb .dh-bottomnav{display:grid!important}
+
+/* xamGon1913 19/12 19:13 thay: canh nho, nua duoi trong den, nut vo
+   hai dong, goi y cham lu trung nut. Dau gon, canh to chiem phan lon
+   man hinh, o khan+nut dinh gon tren menu day, nut mot dong. */
+html body.homeApp:not(.xamShowResult) .xamHead{padding:calc(env(safe-area-inset-top) + 4px) 16px 2px!important}
+html body.homeApp:not(.xamShowResult) .xamHead h2{font-size:22px!important;margin:0 0 1px!important}
+html body.homeApp:not(.xamShowResult) .xamHead .xamSub{font-size:14px!important;line-height:1.35!important;max-width:46ch!important}
+html body.homeApp:not(.xamShowResult) #luHint{display:none!important}
+html body.homeApp:not(.xamShowResult) #xamScene{flex:1 1 auto!important;min-height:44svh!important}
+html body.homeApp:not(.xamShowResult) .xamControls{margin-top:auto!important;padding:6px 14px 8px!important}
+html body.homeApp:not(.xamShowResult) #xamWish{min-height:48px!important;font-size:16px!important;margin-bottom:8px!important}
+html body.homeApp:not(.xamShowResult) #xamBtn{white-space:nowrap!important;font-size:clamp(15.5px,4.6vw,19px)!important;min-height:56px!important;padding:0 10px!important}
+html body.homeApp:not(.xamShowResult) #xamMsg{min-height:20px!important;margin-top:4px!important;font-size:14px!important}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219m"><link rel="stylesheet" href="dai-tu.css?v=20261219xamCu1850"><!--daiTu1840 xamCu1850--></head>
 <body class="homeApp">
