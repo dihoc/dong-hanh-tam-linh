@@ -110,7 +110,7 @@ main .ghost{color:#2b2118!important;background:#fffdf6!important}
 #recoveryOnce .btn{background:#d9a94f!important;color:#241b12!important;border-color:#d9a94f!important}
 #recoveryOnce .ghost{background:transparent!important;color:#f5efe4!important;border:2px solid #f5efe4!important}
 footer.site p{color:#e6d3ab!important}
-</style><style>/*kiemKhach2218: bieu tuong menu day co dinh 23px moi kho man hinh, khong phong to che noi dung (4 trang thieu dai-tu.css)*/.dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}.dh-bottomnav a{min-height:56px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}</style></head><body>
+</style><style>/*kiemKhach2218: bieu tuong menu day co dinh 23px moi kho man hinh, khong phong to che noi dung (4 trang thieu dai-tu.css)*/.dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}.dh-bottomnav a{min-height:56px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}</style><style>/*kiemKhach2253: tieu de the muc tren nen kem (chot tk1831 sot the b), the cuoi trai het hang khong o trong den*/.tk-card b{color:#173831!important}.tk-cards .tk-card:last-child{grid-column:1/-1}@media(max-width:420px){.tk-cards .tk-card:last-child{grid-column:auto}}</style><style>/*kiemKhach2253: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article,main .tk-card{opacity:1!important}</style></head><body>
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Tài khoản của con</h1>
@@ -222,7 +222,7 @@ if (cat) {
     var c = CARDS[id];
     return '<div class="tk-card" data-catalogue-card="' + id + '"><b>' + esc(c.title) + "</b>" +
       '<div class="note">' + esc(c.desc) + '</div><p class="tk-price">' + c.price + " điểm</p>" +
-      '<a class="btn" href="tai-khoan.html?dang=ky">Đăng ký · nhận 30 điểm</a></div>';
+      '<a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · thầy tặng 30 điểm</a></div>';
   }).join("");
   cat.querySelectorAll("[data-catalogue-card]").forEach(function (el) {
     addSample(el, el.getAttribute("data-catalogue-card"), "cat");
