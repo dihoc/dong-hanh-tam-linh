@@ -87,15 +87,15 @@ function init(cv, mini) {
   });
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 6.2),
     new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0, depthWrite: false }));
-  glow.position.set(0, 1.95, -2.45); root.add(glow);
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.045, 28, 160), goldSoft));
+  glow.position.set(0, 1.95, -2.45); glow.visible = false; root.add(glow);
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.045, mini ? 16 : 28, mini ? 80 : 160), goldSoft));
   gate.position.set(0, 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(2.24, 0.016, 12, 110),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(2.24, 0.016, mini ? 8 : 12, mini ? 64 : 110),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
-  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, 96), woodTable));
+  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 56 : 96), woodTable));
   table.position.y = -0.1; root.add(table);
   const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 14, 90), goldSoft));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
@@ -114,7 +114,7 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, 110), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 64 : 110), woodDark));
   tubeG.add(tube);
   const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, 48),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
@@ -141,7 +141,7 @@ function init(cv, mini) {
     x.fillStyle = "#f7e8c9"; x.font = "250px Georgia,'Times New Roman',serif";
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 256, 268);
   });
-  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, 80),
+  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 48 : 80),
     new THREE.MeshPhysicalMaterial({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
   const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, 12, 64), gold));
@@ -272,7 +272,7 @@ function init(cv, mini) {
     const string = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6),
       new THREE.MeshBasicMaterial({ color: 0x3a2818 }));
     string.position.y = -0.75; g.add(string);
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.46, 56, 40),
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.46, mini ? 32 : 56, mini ? 22 : 40),
       new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
         emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 }));
     body.scale.y = 0.84; body.position.y = -1.85; g.add(body);
@@ -469,16 +469,18 @@ function init(cv, mini) {
       L.pl.intensity = reduced?9:9 + Math.sin(t * 3.1 + L.ph * 3) * 1.1 + Math.sin(t * 5.3 + L.ph) * 0.5;
     });
     smokeAmt += ((litCount / 3) - smokeAmt) * (1 - Math.exp(-dt * 1.6));
+    const smokeOn = smokeAmt > 0.01;
     emberMats.forEach((m, ii) => { const on = ii < litCount;
       m.emissiveIntensity = on ? (reduced ? 1.7 : 1.7 + Math.sin(t * 3.4 + ii * 2.1) * 0.35) : 0.04;
       m.color.setHex(on ? 0xff6a2a : 0x8a5a3a); });
-    smokes.forEach(sp => {
+    smokes.forEach(sp => { sp.visible = smokeOn; if (!smokeOn) return;
       const u = reduced ? 0.4 : (t * 0.11 + sp.userData.ph) % 1;
       sp.position.set(-1.42 + Math.sin(u * 11 + sp.userData.ph * 7) * 0.2 * u,
         1.0 + u * 1.9, 0.92 + Math.cos(u * 7) * 0.06 * u);
       const sc = 0.22 + u * 0.85; sp.scale.set(sc, sc, 1);
       sp.material.opacity = Math.sin(u * Math.PI) * 0.42 * smokeAmt; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.12*(sp.userData.ph>0.5?1:-1));
     });
+    dust.visible = quality.level < 2;
     dust.rotation.y = reduced ? 0 : t * 0.016;
     if(!reduced){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
     dust.position.y = reduced ? 0 : Math.sin(t * 0.4) * 0.05;
