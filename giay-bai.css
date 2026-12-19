@@ -87,3 +87,9 @@ body:not(.homeApp) main{padding-top:14px!important;padding-bottom:84px!important
 body:not(.homeApp) main section:empty,body:not(.homeApp) main div:empty,body:not(.homeApp) main p:empty{display:none!important;margin:0!important;padding:0!important}
 body:not(.homeApp) footer,body:not(.homeApp) footer.site{margin-top:12px!important;padding:12px 16px 14px!important}
 @media (max-width:480px){body:not(.homeApp) main{padding-bottom:78px!important}}
+
+/*kiemKhach0006: chan bai viet chu muc/son tren giay, thang rule vang nhat cu*/
+body:not(.homeApp) footer.site{background:#FFFBF3!important;color:#173831!important}
+body:not(.homeApp) footer.site .brand{color:#173831!important}
+body:not(.homeApp) footer.site p{color:#3d4a43!important}
+body:not(.homeApp) footer.site nav.foot a{color:#A33E22!important;opacity:1!important}
