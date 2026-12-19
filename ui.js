@@ -223,6 +223,7 @@ ready(function(){
   n.style.cssText="background:#FFF6E3;color:#173831;border:1px solid #E4D9C4;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.55;margin:12px auto;max-width:760px";
   main.insertBefore(n,main.firstChild);
  }
+ if(lang!=="vi"){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href")||"";if(/^(https?:|mailto:|tel:|#)/.test(h)||h.indexOf("lang=")>-1)return;if(/(\.html|\/|^\.\/$|^\.\.\/$)/.test(h))a.setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"lang="+lang);});}/*kiemKhach0113c*/
  var foot=document.querySelector("footer");
  if(foot&&!document.querySelector(".dh-lang-row")){
   var row=document.createElement("nav");row.className="dh-lang-row";row.setAttribute("aria-label","Language");
