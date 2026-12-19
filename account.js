@@ -1,8 +1,8 @@
-/* Đồng Hành Tâm Linh — tài khoản + điểm của con server (trang này v2).
-   Giọng con/thầy. Không lưu mật khẩu, không lưu mã khôi phục:
-   mã khôi phục chỉ hiện một lần sau đăng ký/khôi phục.
-   Điểm chào mừng/chia sẻ vẫn ở trên máy này; điểm đã mua khi
-   đăng nhập nằm ở ví server và đồng bộ về đây để con dùng chung. */
+/* Đồng Hành Tâm Linh — tài khoản + điểm của con (tk1831, thầy lệnh
+   19/12/2026 18:31 làm lại trang tài khoản hết). Giọng con/thầy.
+   Không lưu mật khẩu, không lưu mã khôi phục: mã khôi phục chỉ hiện
+   một lần sau đăng ký/khôi phục. Một ví điểm duy nhất trong tài
+   khoản; chưa mở nạp nên không còn mã đơn/lịch sử đơn trên mặt khách. */
 (function () {
   'use strict';
   var API = 'https://api.lll.vn';
@@ -39,12 +39,7 @@
     too_many_attempts: 'Con đã thử nhiều lần rồi. Thầy tạm dừng một lúc, con chờ khoảng 15 phút rồi thử lại giúp thầy nhé.',
     auth: 'Phiên đăng nhập của con đã hết hạn. Con đăng nhập lại giúp thầy nhé.',
     insufficient: 'Điểm trong tài khoản của con chưa đủ cho lượt này con ạ.',
-    email_mismatch: 'Mã đơn này thầy chưa chuyển vào tài khoản của con được con ạ. Con mở lại đúng máy đã tạo đơn, đăng nhập rồi nhập mã giúp thầy nhé.',
-    order_not_yours: 'Mã đơn này thầy chưa chuyển vào tài khoản của con được, vì đơn được tạo ở máy khác. Con mở lại đúng máy đã tạo đơn, đăng nhập rồi nhập mã giúp thầy nhé.',
     payments_closed: 'Thầy chưa mở nạp điểm con ạ. Con dùng điểm tặng và điểm nhận miễn phí trước nhé.',
-    already_claimed: 'Mã đơn này đã được cộng điểm vào một tài khoản khác rồi con ạ.',
-    unpaid: 'Thầy chưa thấy thanh toán cho mã đơn này con ạ. Con kiểm tra lại giúp thầy nhé.',
-    notfound: 'Thầy không tìm thấy mã đơn này con ạ. Con kiểm tra lại giúp thầy nhé.',
     points_ref: 'Thầy chưa trừ điểm được lúc này con ạ.',
     google_not_configured: 'Đăng nhập bằng Gmail thầy đang mở con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.',
     google_invalid: 'Gmail chưa xác nhận được lần đăng nhập này con ạ. Con thử lại giúp thầy nhé.',
@@ -56,7 +51,10 @@
     return ERRORS[code] || 'Thầy chưa làm được việc này lúc này con ạ. Con thử lại sau ít phút giúp thầy nhé.';
   }
   function reasonLabel(reason) {
-    return { order: 'Con nạp điểm', spend: 'Con dùng điểm', admin: 'Thầy điều chỉnh điểm cho con' }[reason] || 'Điểm thay đổi';
+    return { order: 'Con nạp điểm', spend: 'Con dùng điểm', admin: 'Thầy điều chỉnh điểm cho con',
+      welcome: 'Thầy tặng điểm chào mừng', checkin: 'Con điểm danh', referral: 'Bạn bè con mời đã xem',
+      share: 'Con chia sẻ cho bạn bè', card: 'Con mở thẻ', followup: 'Con hỏi thầy thêm',
+      xam: 'Con xin quẻ khác', phone: 'Con xem số điện thoại kết hợp' }[reason] || 'Điểm thay đổi';
   }
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -186,7 +184,7 @@
           /* Ví server thật sự thiếu (có thể con vừa dùng ở máy khác):
              đồng bộ lại số đúng và báo con, không xếp hàng thử lại. */
           syncWallet();
-          say('Điểm trong tài khoản của con vừa thay đổi ở nơi khác nên lượt trừ này chưa qua được con ạ. Thầy đã đồng bộ lại số điểm đúng cho con rồi nhé.');
+          say('Điểm của con vừa thay đổi ở nơi khác nên lượt này chưa qua được con ạ. Thầy đã lấy lại số điểm đúng cho con rồi nhé.');
           return false;
         }
         /* Mất mạng: giữ ref này để gửi lại sau, server không trừ hai lần. */
@@ -211,48 +209,6 @@
             }
           });
       });
-    });
-    return chain;
-  }
-
-  /* ---------- chuyển đơn đã trả tiền vào ví server ---------- */
-  function markMoved(code, points) {
-    var moved = lsGet(MOVED_KEY, []);
-    if (moved.indexOf(code) >= 0) return;
-    moved.push(code);
-    lsSet(MOVED_KEY, moved);
-    /* Đơn này trước đây đã cộng vào ví trên máy: trừ lại ở máy để
-       tổng điểm không bị tính hai lần khi điểm đã sang ví server. */
-    var claimed = lsGet(CLAIMED_KEY, []);
-    if (claimed.indexOf(code) >= 0 && points) {
-      var w = localWallet();
-      w.balance = Math.max(0, w.balance - points);
-      w.ledger = w.ledger || [];
-      w.ledger.unshift({ d: new Date().toISOString(), n: -points, why: 'Thầy đã chuyển điểm của mã đơn ' + code + ' vào tài khoản của con' });
-      w.ledger = w.ledger.slice(0, 100);
-      saveLocalWallet(w);
-    }
-  }
-  function recoverOrder(code) {
-    var token = null;
-    try { token = localStorage.getItem(BROWSER_TOKEN_KEY); } catch (e) {}
-    var body = { code: String(code || '').trim().toUpperCase() };
-    if (token) body.token = token;
-    return api('/wallet/recover-order', { method: 'POST', body: body }).then(function (d) {
-      markMoved(body.code, d.points);
-      setServerBalance(d.balance);
-      return d;
-    });
-  }
-  function claimLocalOrders() {
-    if (!isLoggedIn()) return Promise.resolve();
-    var orders = lsGet(ORDERS_KEY, []);
-    var moved = lsGet(MOVED_KEY, []);
-    var codes = orders.map(function (o) { return o && o.code; })
-      .filter(function (c) { return c && moved.indexOf(c) < 0; }).slice(-20);
-    var chain = Promise.resolve();
-    codes.forEach(function (code) {
-      chain = chain.then(function () { return recoverOrder(code).catch(function () {}); });
     });
     return chain;
   }
@@ -282,25 +238,7 @@
       });
   }
 
-  /* ---------- biên nhận ---------- */
-  function openReceipt(code) {
-    track('receipt_view', { code: code });
-    var win = window.open('', '_blank');
-    return fetch(API + '/receipt?code=' + encodeURIComponent(code), {
-      headers: session() ? { Authorization: 'Bearer ' + session().token } : {}
-    }).then(function (r) {
-      if (!r.ok) throw new Error('receipt');
-      return r.blob();
-    }).then(function (blob) {
-      var url = URL.createObjectURL(blob);
-      if (win) win.location = url; else window.open(url, '_blank');
-    }).catch(function () {
-      if (win) win.close();
-      say('Thầy chưa mở được biên nhận lúc này con ạ. Con thử lại sau ít phút giúp thầy nhé.');
-    });
-  }
-
-  /* ---------- lịch sử điểm + đơn ---------- */
+  /* ---------- lịch sử điểm ---------- */
   function esc(x) {
     return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -312,31 +250,18 @@
   function loadHistory() {
     var box = document.getElementById('accountHistory');
     if (!box) return Promise.resolve();
-    box.innerHTML = '<p class="note">Thầy đang mở lịch sử của con…</p>';
-    return Promise.all([api('/wallet/history'), api('/orders/mine')]).then(function (res) {
-      var hist = res[0].history || [];
-      var orders = res[1].orders || [];
-      setServerBalance(res[0].points);
-      var html = '<h4>Lịch sử điểm trong tài khoản của con</h4>';
-      html += hist.length ? '<ul>' + hist.map(function (h) {
-        return '<li>' + esc(fmtDate(h.created)) + ' — ' + esc(reasonLabel(h.reason)) +
-          ' <b>' + (h.delta > 0 ? '+' : '') + esc(h.delta) + ' điểm</b>' +
-          (h.ref ? ' (mã ' + esc(h.ref) + ')' : '') +
+    box.innerHTML = '<p class="note">Thầy đang mở lịch sử điểm của con…</p>';
+    return api('/wallet/history').then(function (d) {
+      var hist = d.history || [];
+      setServerBalance(d.points);
+      var pts = document.getElementById('acctPoints');
+      if (pts) pts.textContent = serverBalance() + ' điểm';
+      box.innerHTML = hist.length ? '<ul class="tk-hist">' + hist.map(function (h) {
+        return '<li>' + esc(fmtDate(h.created)) + '<br>' + esc(reasonLabel(h.reason)) +
+          ' <span class="' + (h.delta > 0 ? 'tk-plus' : 'tk-minus') + '">' +
+          (h.delta > 0 ? '+' : '') + esc(h.delta) + ' điểm</span>' +
           (typeof h.balanceAfter === 'number' ? ', còn ' + esc(h.balanceAfter) + ' điểm' : '') + '</li>';
-      }).join('') + '</ul>' : '<p class="note">Điểm trong tài khoản của con chưa có lượt điểm nào con ạ.</p>';
-      html += '<h4>Đơn nạp điểm của con</h4>';
-      html += orders.length ? '<ul>' + orders.map(function (o) {
-        var paid = o.status === 'paid';
-        return '<li>Mã đơn <b>' + esc(o.code) + '</b> — ' + esc(Number(o.amount).toLocaleString('vi-VN')) + 'đ, ' +
-          esc(o.points) + ' điểm, ' + (paid ? 'đã thanh toán' : 'chưa thanh toán') +
-          (o.paidAt ? ' (' + esc(fmtDate(o.paidAt)) + ')' : '') +
-          (paid ? ' <button type="button" class="ghost" data-receipt="' + esc(o.code) + '" style="width:auto">Con muốn xem biên nhận</button>' : '') +
-          '</li>';
-      }).join('') + '</ul>' : '<p class="note">Con chưa có đơn nạp điểm nào gắn với tài khoản này con ạ.</p>';
-      box.innerHTML = html;
-      Array.prototype.forEach.call(box.querySelectorAll('[data-receipt]'), function (b) {
-        b.onclick = function () { openReceipt(b.getAttribute('data-receipt')); };
-      });
+      }).join('') + '</ul>' : '<p class="note">Con chưa có lượt điểm nào.</p>';
     }).catch(function (err) {
       box.innerHTML = '<p class="note">' + esc(errMsg(err && err.code)) + '</p>';
     });
@@ -358,8 +283,8 @@
       '<p style="color:#f5efe4!important;font-size:18px;margin:0 0 10px"><b style="color:#f5efe4!important">Mã khôi phục của con đây, thầy chỉ hiện một lần này thôi con nhé:</b></p>' +
       '<p class="shareCode" style="font-size:24px;font-weight:800;letter-spacing:1px;background:#101a3a;color:#ffe9a8!important;border:1px solid #d9a94f;border-radius:12px;padding:14px;text-align:center;word-break:break-all;margin:0">' + esc(code) + '</p>' +
       '<p style="color:#f5efe4!important">Con hãy chép mã này ra giấy hoặc lưu vào nơi an toàn giúp thầy nhé. Nếu con quên mật khẩu, con cần mã này để vào lại tài khoản. Thầy không lưu mã này trên máy của con và không hiện lại được đâu con ạ.</p>' +
-      '<p><button type="button" class="btn" id="recoveryCopy" style="width:auto">Con muốn chép mã này</button> ' +
-      '<button type="button" class="ghost" id="recoveryDone" style="width:auto;color:#ffe9a8;border-color:#d9a94f">Con đã lưu mã rồi</button></p></div>';
+      '<p><button type="button" class="btn" id="recoveryCopy">Chép mã này</button> ' +
+      '<button type="button" class="ghost" id="recoveryDone">Con đã lưu mã rồi</button></p></div>';
     var copy = document.getElementById('recoveryCopy');
     if (copy) copy.onclick = function () {
       if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copy.textContent = 'Thầy đã chép giúp con rồi nhé'; });
@@ -374,34 +299,19 @@
     setServerBalance(d.user.points, d.user.email);
     track(eventName);
     renderAccount();
-    return claimLocalOrders().then(function () {
-      var refDone = null;
-      try { refDone = localStorage.getItem('dhtl_ref'); } catch (e) {}
-      if (!refDone) return null;
+    var refDone = null;
+    try { refDone = localStorage.getItem('dhtl_ref'); } catch (e) {}
+    var chain = Promise.resolve();
+    if (refDone) {
       var dev = null;
       try { dev = localStorage.getItem('dhtl_device') || anonId(); } catch (e) { dev = anonId(); }
-      return api('/referral/complete', { method: 'POST', body: { code: refDone, deviceId: dev } })
+      chain = api('/referral/complete', { method: 'POST', body: { code: refDone, deviceId: dev } })
         .then(function () { try { localStorage.removeItem('dhtl_ref'); } catch (e) {} })
         .catch(function () {});
-    }).then(syncWallet).then(function () {
-      try {
-        var pd = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
-        if (pd && (pd.page === 'index.html' || pd.page === 'hoi-thay.html')) {
-          var box2 = document.getElementById('accountBox');
-          if (box2) {
-            var back = document.createElement('div');
-            back.style.cssText = 'background:rgba(217,169,79,.18);border:2.5px solid #d9a94f;border-radius:14px;padding:18px 16px;margin:14px 0;text-align:center';
-            back.innerHTML = '<div style="font-size:22px;font-weight:900;margin-bottom:8px">Con đăng nhập xong rồi</div>' +
-              '<div style="font-size:17px;line-height:1.55;margin-bottom:14px">Câu hỏi thêm của con thầy vẫn giữ nguyên. Con quay lại là hỏi tiếp ngay nhé.</div>' +
-              '<a href="' + pd.page + '" style="display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none">Quay lại hỏi thầy tiếp</a>';
-            box2.insertBefore(back, box2.firstChild);
-            back.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        }
-      } catch (e) {}
+    }
+    return chain.then(syncWallet).then(function () {
       if (d.recoveryCode) showRecoveryOnce(d.recoveryCode);
-      say('Thầy đã đồng bộ điểm của con rồi nhé. Con đang có ' + serverBalance() +
-        ' điểm trong tài khoản của con.');
+      say('Con đăng nhập xong rồi nhé. Con đang có ' + serverBalance() + ' điểm.');
     });
   }
 
@@ -474,48 +384,64 @@
     var s = session();
     if (!s) {
       box.innerHTML =
-        '<p>Con chưa đăng nhập. Con đọc phần đầu miễn phí, con không cần tài khoản đâu. ' +
-        'Con tạo tài khoản thì thầy tặng con 100 điểm chào mừng vào tài khoản, đổi máy con đăng nhập lại là dùng tiếp được nhé.</p>' +
+        '<div class="tk-mode" role="group" aria-label="Con chọn đăng nhập hay đăng ký">' +
+        '<button type="button" id="modeLogin" aria-pressed="true">Đăng nhập</button>' +
+        '<button type="button" id="modeRegister" aria-pressed="false">Đăng ký mới · tặng 100 điểm</button></div>' +
+        '<p class="note" id="acctPendingNote" hidden>Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập xong, thầy đưa con quay lại hỏi tiếp ngay nhé.</p>' +
         '<label for="acctEmail">Email của con</label>' +
-        '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: con@example.com" style="width:100%;box-sizing:border-box">' +
+        '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: con@example.com">' +
         '<label for="acctPass">Mật khẩu của con (ít nhất 8 ký tự)</label>' +
-        '<input type="password" id="acctPass" autocomplete="current-password" minlength="8" style="width:100%;box-sizing:border-box">' +
-        '<p><button type="button" class="btn" id="acctLogin" style="width:auto">Con muốn đăng nhập</button> ' +
-        '<button type="button" class="ghost" id="acctRegister" style="width:auto">Con muốn tạo tài khoản</button></p>' +
-        '<div id="googleBox" style="margin:14px 0"><p class="note">Hoặc con đăng nhập nhanh bằng Gmail của con nhé:</p><div id="googleBtn"></div><p class="note" id="googleNote"></p></div>' +
-        '<p class="note">Thầy chưa gửi thư xác minh email được con ạ, nên con hãy dùng đúng email của con và giữ kỹ mã khôi phục thầy hiện sau khi tạo tài khoản nhé. Thầy không lưu mật khẩu của con trên máy này đâu.</p>' +
-        '<details><summary>Con quên mật khẩu rồi à?</summary>' +
+        '<input type="password" id="acctPass" autocomplete="current-password" minlength="8">' +
+        '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
+        '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote"></p></div>' +
+        '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
+        '<details><summary>Con quên mật khẩu?</summary>' +
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' +
-        '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email" style="width:100%;box-sizing:border-box">' +
-        '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX" style="width:100%;box-sizing:border-box">' +
-        '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8" style="width:100%;box-sizing:border-box">' +
-        '<p><button type="button" class="btn" id="acctRecover" style="width:auto">Con muốn khôi phục tài khoản</button></p></details>' +
-        '<div id="recoveryOnce" hidden></div><p class="note" id="accountMsg" aria-live="polite"></p>';
+        '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email">' +
+        '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX">' +
+        '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8">' +
+        '<button type="button" class="btn" id="acctRecover">Khôi phục tài khoản</button></details>' +
+        '<div id="recoveryOnce" hidden></div><p class="tk-msg" id="accountMsg" aria-live="polite"></p>';
       var emailEl = document.getElementById('acctEmail');
       var passEl = document.getElementById('acctPass');
+      var mode = 'login';
+      function setMode(m) {
+        mode = m;
+        document.getElementById('modeLogin').setAttribute('aria-pressed', String(m === 'login'));
+        document.getElementById('modeRegister').setAttribute('aria-pressed', String(m === 'register'));
+        document.getElementById('acctSubmit').textContent =
+          m === 'login' ? 'Đăng nhập' : 'Đăng ký mới · nhận 100 điểm';
+        passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
+      }
+      document.getElementById('modeLogin').onclick = function () { setMode('login'); };
+      document.getElementById('modeRegister').onclick = function () { setMode('register'); };
       try {
         var wait = localStorage.getItem('dhtl_waitlist_email');
         if (wait) emailEl.value = wait;
+        if (localStorage.getItem('dhtl_fu_pending'))
+          document.getElementById('acctPendingNote').hidden = false;
+        var dang = new URLSearchParams(location.search).get('dang');
+        if (dang === 'ky') setMode('register');
       } catch (e) {}
-      document.getElementById('acctRegister').onclick = function () {
+      document.getElementById('acctSubmit').onclick = function () {
+        var btn = this;
         var email = emailEl.value.trim(), pass = passEl.value;
-        if (!emailOk(email)) return say(errMsg('email'));
-        if (!pass || pass.length < 8) return say(errMsg('password_min_8'));
-        say('Thầy đang tạo tài khoản cho con…');
+        if (!emailOk(email)) { say(errMsg('email')); emailEl.focus(); return; }
+        if (!pass || pass.length < 8) { say(errMsg('password_min_8')); passEl.focus(); return; }
+        btn.disabled = true;
+        say(mode === 'login' ? 'Thầy đang đăng nhập cho con…' : 'Thầy đang tạo tài khoản cho con…');
         var refReg = null;
         try { refReg = new URLSearchParams(location.search).get('moi') || localStorage.getItem('dhtl_ref'); } catch (e) {}
-        api('/auth/register', { method: 'POST', auth: false, body: { email: email, password: pass, ref: refReg } })
-          .then(function (d) { return afterAuth(d, 'signup'); })
-          .catch(function (err) { say(errMsg(err && err.code)); });
-      };
-      document.getElementById('acctLogin').onclick = function () {
-        var email = emailEl.value.trim(), pass = passEl.value;
-        if (!emailOk(email)) return say(errMsg('email'));
-        if (!pass) return say('Con ghi mật khẩu giúp thầy nhé.');
-        say('Thầy đang đăng nhập cho con…');
-        api('/auth/login', { method: 'POST', auth: false, body: { email: email, password: pass } })
-          .then(function (d) { return afterAuth(d, 'login'); })
-          .catch(function (err) { say(errMsg(err && err.code)); });
+        var body = { email: email, password: pass };
+        if (mode === 'register') body.ref = refReg;
+        api(mode === 'login' ? '/auth/login' : '/auth/register',
+            { method: 'POST', auth: false, body: body })
+          .then(function (d) { return afterAuth(d, mode === 'login' ? 'login' : 'signup'); })
+          .catch(function (err) {
+            btn.disabled = false;
+            say(errMsg(err && err.code));
+            if (err && err.code === 'email_taken') setMode('login');
+          });
       };
       document.getElementById('acctRecover').onclick = function () {
         var email = document.getElementById('recEmail').value.trim();
@@ -529,33 +455,22 @@
           .then(function (d) { return afterAuth(d, 'login'); })
           .catch(function (err) { say(errMsg(err && err.code)); });
       };
-      try {
-        var dang = new URLSearchParams(location.search).get('dang');
-        var pd0 = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
-        if (pd0 && pd0.q) say('Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập hoặc đăng ký xong, thầy đưa con quay lại hỏi tiếp ngay nhé.');
-        if (dang === 'ky' || dang === 'nhap') {
-          var bb = document.getElementById(dang === 'ky' ? 'acctRegister' : 'acctLogin');
-          if (bb) { bb.style.cssText += ';min-height:56px;font-size:18px;font-weight:900;outline:3px solid #d9a94f'; }
-          if (emailEl) emailEl.focus();
-        }
-      } catch (e) {}
       initGoogle();
       return;
     }
     box.innerHTML =
-      '<p>Con đang đăng nhập bằng <b>' + esc(s.email || '') + '</b> nhé.</p>' +
-      '<p>Điểm của con: <b>' + esc(serverBalance()) + ' điểm</b> trong tài khoản của con. ' +
-      'Đổi máy con đăng nhập lại là thấy nguyên số điểm này nhé.</p>' +
-      '<p><button type="button" class="btn" id="acctSync" style="width:auto">Con muốn đồng bộ điểm của con</button> ' +
-      '<button type="button" class="ghost" id="acctHistory" style="width:auto">Con muốn xem lịch sử điểm và đơn</button> ' +
-      '<button type="button" class="ghost" id="acctLogout" style="width:auto">Con muốn đăng xuất</button></p>' +
-      '<details><summary>Con có mã đơn đã trả tiền ở máy khác không?</summary>' +
-      '<p>Con hãy ghi mã đơn vào đây nhé, thầy chuyển điểm của đơn đó vào tài khoản của con. Con nhập mã ở đúng máy đã tạo đơn giúp thầy nhé.</p>' +
-      '<label for="recoverOrderCode">Mã đơn của con</label>' +
-      '<input type="text" id="recoverOrderCode" autocomplete="off" placeholder="Ví dụ: DHAB12CD" style="width:100%;box-sizing:border-box">' +
-      '<p><button type="button" class="btn" id="acctRecoverOrder" style="width:auto">Con muốn chuyển điểm của mã đơn này vào tài khoản của con</button></p></details>' +
-      '<details open><summary>Hồ sơ của con</summary>' +
-      '<p class="note">Con ghi tên và ngày sinh thì thầy chào con thân hơn và gợi ý sát hơn nhé. Con gõ liền 8 số, thầy tự chèn dấu giúp con, ví dụ gõ 26021987 thành 26/02/1987. Con cũng có thể bấm nút chọn trên lịch.</p>' +
+      '<section class="tk-points" aria-label="Điểm của con">' +
+      '<p class="tk-plabel">Điểm của con</p>' +
+      '<p class="tk-pnum" id="acctPoints">' + esc(serverBalance()) + ' điểm</p>' +
+      '<p class="tk-pemail">' + esc(s.email || '') + '</p>' +
+      '<button type="button" class="btn" id="acctCheckin">Nhận 10 điểm hôm nay</button></section>' +
+      '<div id="acctBack"></div>' +
+      '<h2>Kho thẻ của con</h2>' +
+      '<p class="note">Mỗi thẻ mở một lần dùng 10 điểm, thẻ đã mở đọc lại không trừ thêm. Con ghi hồ sơ ngày giờ sinh ở dưới trước nhé.</p>' +
+      '<div id="khoThe" class="tk-cards"></div>' +
+      '<p id="khoTheMsg" class="tk-msg" aria-live="polite"></p>' +
+      '<details id="profDetails"><summary>Hồ sơ ngày giờ sinh của con</summary>' +
+      '<p class="note">Thầy cần ngày giờ sinh để lập lá số cho con. Con gõ liền 8 số cũng được, ví dụ 26021987.</p>' +
       '<label for="profName">Tên của con</label><input type="text" id="profName" autocomplete="name" value="' + esc(profile().name || '') + '" style="width:100%;box-sizing:border-box">' +
       '<label for="profBirth">Ngày sinh của con</label>' +
       '<div style="display:flex;gap:8px;align-items:stretch"><input type="text" id="profBirth" inputmode="numeric" autocomplete="bday" enterkeyhint="done" maxlength="10" placeholder="26/02/1987" aria-describedby="profBirthHint profBirthMsg" value="' + esc(profile().birthdate ? profile().birthdate.split('-').reverse().join('/') : '') + '" style="flex:1;min-width:0;box-sizing:border-box">' +
@@ -566,42 +481,131 @@
       '<div style="display:flex;gap:8px;align-items:center"><input type="text" id="profHour" inputmode="numeric" enterkeyhint="next" maxlength="2" placeholder="Giờ (0–23)" style="flex:1;min-width:0;box-sizing:border-box">' +
       '<input type="text" id="profMinute" inputmode="numeric" enterkeyhint="done" maxlength="2" placeholder="Phút" style="flex:1;min-width:0;box-sizing:border-box"></div>' +
       '<label style="display:block;margin:10px 0;font-size:17px"><input type="checkbox" id="profHourUnknown" style="width:auto;margin-right:10px">Con chưa biết giờ sinh</label>' +
-      '<p class="note" style="background:#fff7e0;border:1px solid #d9a94f;border-radius:7px;padding:12px 14px;color:#2b2118">Chưa biết giờ sinh thì thầy <b>chưa lập lá số và chưa xem Tứ Trụ</b> cho con được, vì thiếu giờ là thiếu một trụ, lập ra sẽ sai. Con tìm giúp thầy nhé: xem <b>giấy chứng sinh</b> (thường ghi giờ), hỏi <b>mẹ hoặc người có mặt lúc con sinh</b>, hoặc nhớ lại lúc đó <b>sáng hay tối, gần bữa cơm nào</b> rồi sang trang Hỏi thầy, bấm “Ngày giờ sinh của con” kể thầy nghe, thầy thu hẹp dần giúp con. Con đừng đoán giờ nhé.</p>' +
+      '<p class="note" style="background:#fff7e0;border:1px solid #d9a94f;border-radius:7px;padding:12px 14px;color:#2b2118">Chưa biết giờ sinh thì thầy <b>chưa lập lá số</b> cho con được, vì thiếu giờ lập ra sẽ sai. Con tìm giúp thầy nhé: xem <b>giấy chứng sinh</b> (thường ghi giờ), hỏi <b>mẹ hoặc người có mặt lúc con sinh</b>, hoặc nhớ lại lúc đó <b>sáng hay tối, gần bữa cơm nào</b> rồi sang trang Hỏi thầy, bấm “Ngày giờ sinh của con” kể thầy nghe, thầy thu hẹp dần giúp con. Con đừng đoán giờ nhé.</p>' +
       '<label for="profPlace">Nơi con sinh (tỉnh, thành hoặc nước)</label><input type="text" id="profPlace" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box">' +
       '<label>Con là</label><div style="display:flex;gap:18px;margin:6px 0 4px;font-size:17px">' +
       '<label><input type="radio" name="profGender" value="nam" style="width:auto;margin-right:8px">Nam</label>' +
       '<label><input type="radio" name="profGender" value="nu" style="width:auto;margin-right:8px">Nữ</label></div>' +
       '<p id="profBirthMsg" aria-live="polite" style="min-height:24px;margin:6px 0 0;font-weight:700"></p>' +
-      '<p><button type="button" class="btn" id="profSave" style="width:auto">Con muốn lưu hồ sơ</button></p></details>' +
-      '<details open><summary>Kho thẻ của con</summary>' +
-      '<p class="note">Mọi điều liên quan tới lá số, thời vận, năm và màu sắc của con đều ở đây. Mỗi thẻ con mở một lần dùng <b>10 điểm</b>, mở lại thẻ đã mở không trừ thêm. Thẻ lá số và đại vận cần đủ giờ sinh, nơi sinh, giới tính; chưa biết giờ thì thầy chưa lập, chưa trừ điểm.</p>' +
-      '<div id="khoThe"></div><p id="khoTheMsg" aria-live="polite" style="min-height:24px;font-weight:700"></p></details>' +
-      '<details><summary>Đổi mật khẩu của con</summary>' +
+      '<button type="button" class="btn" id="profSave">Lưu hồ sơ</button></details>' +
+      '<details><summary>Mã mời bạn bè của con</summary>' +
+      '<p class="note">Con gửi mã này cho bạn bè. Bạn đăng ký và xem xong lượt đầu, thầy tặng con 10 điểm.</p>' +
+      '<p class="tk-code" id="inviteCode">Thầy đang lấy mã mời của con…</p>' +
+      '<button type="button" class="btn" id="inviteCopy">Chép link mời bạn bè</button>' +
+      '<p class="note" id="inviteStats"></p></details>' +
+      '<details id="histDetails"><summary>Lịch sử điểm của con</summary>' +
+      '<div id="accountHistory"><p class="note">Con mở mục này, thầy hiện lịch sử điểm cho con nhé.</p></div></details>' +
+      '<details><summary>Bảo mật tài khoản</summary>' +
+      '<h3>Đổi mật khẩu</h3>' +
       '<label for="oldPass">Mật khẩu hiện tại của con</label><input type="password" id="oldPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
       '<label for="newPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="newPass" autocomplete="new-password" minlength="8" style="width:100%;box-sizing:border-box">' +
-      '<p><button type="button" class="btn" id="acctChangePass" style="width:auto">Con muốn đổi mật khẩu</button></p></details>' +
-      '<p><button type="button" class="ghost" id="acctLogoutAll" style="width:auto">Con muốn đăng xuất khỏi mọi máy</button></p>' +
-      '<details><summary>Xoá tài khoản của con</summary>' +
-      '<p>Con xoá tài khoản thì điểm của con, lịch sử điểm và hồ sơ trong tài khoản sẽ bị xoá hẳn, không khôi phục được con nhé. Đơn đã thanh toán thầy giữ lại để đối soát, nhưng không còn gắn với tài khoản của con.</p>' +
+      '<button type="button" class="btn" id="acctChangePass">Đổi mật khẩu</button>' +
+      '<p class="note">Mã khôi phục thầy chỉ hiện một lần khi con đăng ký hoặc khôi phục tài khoản. Con giữ kỹ mã đó nhé. Quên mật khẩu, con đăng xuất rồi dùng mã khôi phục ở màn đăng nhập.</p>' +
+      '<button type="button" class="ghost" id="acctWipeMemory">Xoá điều thầy nhớ về con</button>' +
+      '<button type="button" class="ghost" id="acctLogout">Đăng xuất</button>' +
+      '<button type="button" class="ghost" id="acctLogoutAll">Đăng xuất khỏi mọi máy</button>' +
+      '<h3>Xoá tài khoản</h3>' +
+      '<p>Con xoá tài khoản thì điểm, lịch sử điểm và hồ sơ của con bị xoá hẳn, không khôi phục được.</p>' +
       '<label for="delPass">Mật khẩu của con (tài khoản Gmail thì con để trống cũng được)</label><input type="password" id="delPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
       '<label for="delConfirm">Con gõ chữ XOA để xác nhận nhé</label><input type="text" id="delConfirm" autocomplete="off" placeholder="XOA" style="width:100%;box-sizing:border-box">' +
-      '<p><button type="button" class="ghost" id="acctDelete" style="width:auto">Con muốn xoá tài khoản của con</button></p></details>' +
+      '<button type="button" class="ghost" id="acctDelete">Xoá tài khoản của con</button></details>' +
       '<div id="recoveryOnce" hidden></div>' +
-      '<div id="accountHistory"></div>' +
-      '<p class="note" id="accountMsg" aria-live="polite"></p>';
-    document.getElementById('acctSync').onclick = function () {
-      say('Thầy đang đồng bộ điểm của con cho con…');
-      claimLocalOrders().then(syncWallet).then(function () {
-        say('Thầy đã đồng bộ xong rồi nhé. Điểm trong tài khoản của con có ' + serverBalance() + ' điểm.');
+      '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>';
+    /* Câu hỏi chờ: nút quay lại hỏi thầy tiếp */
+    (function () {
+      var back = document.getElementById('acctBack');
+      try {
+        var pd = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
+        if (pd && (pd.q || pd.page)) {
+          var page = (pd.page === 'index.html' || pd.page === 'hoi-thay.html') ? pd.page : 'hoi-thay.html';
+          back.innerHTML = '<div class="tk-back"><b>Câu hỏi của con thầy vẫn giữ nguyên</b>' +
+            '<p>Con quay lại là hỏi tiếp ngay nhé.</p>' +
+            '<a class="btn" href="' + page + '">Quay lại hỏi thầy tiếp</a></div>';
+        }
+      } catch (e) {}
+    })();
+    /* Điểm danh hôm nay */
+    (function () {
+      var btn = document.getElementById('acctCheckin');
+      function done() { btn.disabled = true; btn.textContent = 'Hôm nay con đã nhận 10 điểm rồi'; }
+      api('/wallet/checkin').then(function (d) {
+        if (typeof d.balance === 'number') {
+          setServerBalance(d.balance);
+          document.getElementById('acctPoints').textContent = d.balance + ' điểm';
+        }
+        var today = new Date();
+        var key = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) +
+          '-' + ('0' + today.getDate()).slice(-2);
+        if ((d.days || []).indexOf(key) >= 0) done();
+      }).catch(function () {});
+      btn.onclick = function () {
+        btn.disabled = true; btn.textContent = 'Thầy đang tặng điểm cho con…';
+        api('/wallet/checkin', { method: 'POST', body: {} }).then(function (d) {
+          setServerBalance(d.balance);
+          document.getElementById('acctPoints').textContent = d.balance + ' điểm';
+          done();
+          say(d.credited ? 'Thầy tặng con 10 điểm hôm nay nhé. Con đang có ' + d.balance + ' điểm.'
+                         : 'Hôm nay con đã điểm danh rồi, thầy không cộng trùng đâu nhé.');
+        }).catch(function (err) {
+          btn.disabled = false; btn.textContent = 'Nhận 10 điểm hôm nay';
+          say(errMsg(err && err.code));
+        });
+      };
+    })();
+    /* Mã mời của con (mã thầy cấp, không tự chế) */
+    (function () {
+      var codeEl = document.getElementById('inviteCode');
+      var statsEl = document.getElementById('inviteStats');
+      var copyBtn = document.getElementById('inviteCopy');
+      var code = null;
+      copyBtn.disabled = true;
+      api('/referral/me').then(function (d) {
+        code = d.code;
+        codeEl.textContent = code;
+        copyBtn.disabled = false;
+        if (typeof d.balance === 'number') {
+          setServerBalance(d.balance);
+          document.getElementById('acctPoints').textContent = d.balance + ' điểm';
+        }
+        statsEl.textContent = 'Tháng này con đã nhận ' + d.monthEarned + '/' + d.monthCap +
+          ' điểm từ chia sẻ và mời bạn bè. Con đã mời ' + d.invitedCredited + ' người bạn mới.';
+      }).catch(function () {
+        codeEl.textContent = 'Thầy chưa lấy được mã mời lúc này';
+        statsEl.textContent = 'Con tải lại trang sau ít phút giúp thầy nhé.';
       });
+      copyBtn.onclick = function () {
+        if (!code) return;
+        var link = 'https://lll.vn/?moi=' + encodeURIComponent(code);
+        function ok() { copyBtn.textContent = 'Thầy đã chép link giúp con rồi'; }
+        if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok).catch(function () { say(link); });
+        else say(link);
+      };
+    })();
+    /* Lịch sử điểm: mở mục là tải */
+    (function () {
+      var det = document.getElementById('histDetails'), loaded = false;
+      det.addEventListener('toggle', function () {
+        if (det.open && !loaded) { loaded = true; loadHistory(); }
+      });
+    })();
+    document.getElementById('acctWipeMemory').onclick = function () {
+      if (!window.confirm('Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được.')) return;
+      say('Thầy đang xoá điều thầy nhớ về con…');
+      api('/agent/history', { method: 'DELETE' }).then(function () {
+        try {
+          localStorage.removeItem('dhtl_guest_history');
+          localStorage.removeItem('dhtl_birth');
+        } catch (e) {}
+        say('Thầy đã quên hết chuyện cũ như con dặn rồi nhé.');
+      }).catch(function (err) { say(errMsg(err && err.code)); });
     };
-    document.getElementById('acctHistory').onclick = loadHistory;
     document.getElementById('acctLogout').onclick = function () {
       api('/auth/logout', { method: 'POST', body: {} }).catch(function () {}).then(function () {
         clearSession();
+        try { localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {}
         if (typeof window.renderPoints === 'function') window.renderPoints();
         renderAccount();
-        say('Con đã đăng xuất rồi nhé. Điểm trong tài khoản vẫn còn nguyên, con đăng nhập lại là dùng tiếp được.');
+        say('Con đã đăng xuất rồi nhé. Điểm của con vẫn còn nguyên, con đăng nhập lại là dùng tiếp được.');
       });
     };
     (function () {
@@ -709,14 +713,14 @@
           .then(function (d) {
             var s3 = session();
             if (s3) saveSession(s3.token, d.user.email, d.user.points, d.user);
-            btn.disabled = false; btn.textContent = 'Con muốn lưu hồ sơ';
+            btn.disabled = false; btn.textContent = 'Lưu hồ sơ';
             msgEl.style.color = '#2e5b23';
-            msgEl.textContent = 'Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + (birthdate ? '. Ngày sinh: ' + inp.value + (unknown ? '. Con chưa biết giờ sinh nên thầy chưa lập lá số, chưa xem Tứ Trụ được; con tìm giờ theo hướng dẫn ở trên rồi ghi vào đây giúp thầy nhé.' : ', giờ ' + hour + ' giờ ' + ('0' + minute).slice(-2) + '. Thầy lập lá số cho con được rồi.') : '.');
+            msgEl.textContent = 'Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + (birthdate ? '. Ngày sinh: ' + inp.value + (unknown ? '. Con chưa biết giờ sinh nên thầy chưa lập lá số được; con tìm giờ theo hướng dẫn ở trên rồi ghi vào đây giúp thầy nhé.' : ', giờ ' + hour + ' giờ ' + ('0' + minute).slice(-2) + '. Thầy lập lá số cho con được rồi.') : '.');
             say(msgEl.textContent);
             msgEl.scrollIntoView({ block: 'center' });
           })
           .catch(function (err) {
-            btn.disabled = false; btn.textContent = 'Con muốn lưu hồ sơ';
+            btn.disabled = false; btn.textContent = 'Lưu hồ sơ';
             msgEl.style.color = '#8c2f22';
             msgEl.textContent = errMsg(err && err.code) + ' Con bấm lưu lại giúp thầy nhé.';
             say(msgEl.textContent);
@@ -739,10 +743,10 @@
       function render() {
         box.innerHTML = CARDS.map(function (c) {
           var u = unlocked[c[0]];
-          return '<div style="border:1px solid #d9a94f;border-radius:10px;padding:14px;margin:10px 0;background:#fffdf6">' +
-            '<b style="font-size:18px">' + esc(c[1]) + '</b><div class="note">' + esc(c[2]) + '</div>' +
-            (u ? '<p style="font-size:17px;line-height:1.65">' + esc(u.content) + '</p><p class="note">Thẻ đã mở, con đọc lại không trừ thêm điểm.</p>'
-               : '<p><button type="button" class="btn" data-card="' + c[0] + '" style="width:auto;min-height:52px">Mở thẻ này · 10 điểm</button></p>') +
+          return '<div class="tk-card' + (u ? ' wide' : '') + '">' +
+            '<b>' + esc(c[1]) + '</b><div class="note">' + esc(c[2]) + '</div>' +
+            (u ? '<p class="tk-open">' + esc(u.content) + '</p><p class="note">Thẻ đã mở, con đọc lại không trừ thêm điểm.</p>'
+               : '<button type="button" class="btn" data-card="' + c[0] + '">Mở thẻ · 10 điểm</button>') +
             '</div>';
         }).join('');
         box.querySelectorAll('[data-card]').forEach(function (btn) {
@@ -752,16 +756,21 @@
             api('/cards/unlock', { method: 'POST', body: { card: btn.getAttribute('data-card') } })
               .then(function (d) {
                 unlocked[d.card] = d;
-                var a = lsGet(ACCOUNT_KEY, {}) || {}; a.points = d.balance; lsSet(ACCOUNT_KEY, a);
+                setServerBalance(d.balance);
+                var ptsEl = document.getElementById('acctPoints');
+                if (ptsEl) ptsEl.textContent = d.balance + ' điểm';
                 msg.style.color = '#2e5b23';
                 msg.textContent = d.charged ? 'Thầy đã mở thẻ cho con, trừ 10 điểm. Điểm còn lại: ' + d.balance + ' điểm.' : 'Thẻ này con đã mở rồi, thầy không trừ thêm điểm.';
                 render(); msg.scrollIntoView({ block: 'center' });
               })
               .catch(function (err) {
-                btn.disabled = false; btn.textContent = 'Mở thẻ này · 10 điểm';
+                btn.disabled = false; btn.textContent = 'Mở thẻ · 10 điểm';
                 msg.style.color = '#8c2f22';
                 msg.textContent = (err && err.data && err.data.message) || errMsg(err && err.code);
-                msg.scrollIntoView({ block: 'center' });
+                if (err && err.code === 'needs_birth') {
+                  var pd2 = document.getElementById('profDetails');
+                  if (pd2) { pd2.open = true; pd2.scrollIntoView({ block: 'start' }); }
+                } else msg.scrollIntoView({ block: 'center' });
               });
           };
         });
@@ -784,6 +793,7 @@
     document.getElementById('acctLogoutAll').onclick = function () {
       api('/auth/logout-all', { method: 'POST', body: {} }).catch(function () {}).then(function () {
         clearSession();
+        try { localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {}
         if (typeof window.renderPoints === 'function') window.renderPoints();
         renderAccount();
         say('Con đã đăng xuất khỏi mọi máy rồi nhé. Điểm của con vẫn còn nguyên trong tài khoản.');
@@ -797,22 +807,12 @@
         body: { confirm: 'XOA', password: document.getElementById('delPass').value } })
         .then(function () {
           clearSession();
+          try { localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {}
           if (typeof window.renderPoints === 'function') window.renderPoints();
           renderAccount();
           say('Thầy đã xoá tài khoản của con rồi nhé. Cảm ơn con đã đồng hành cùng thầy.');
         })
         .catch(function (err) { say(errMsg(err && err.code)); });
-    };
-    document.getElementById('acctRecoverOrder').onclick = function () {
-      var code = document.getElementById('recoverOrderCode').value.trim();
-      if (!code) return say('Con ghi mã đơn giúp thầy nhé.');
-      say('Thầy đang kiểm tra mã đơn cho con…');
-      recoverOrder(code).then(function (d) {
-        renderAccount();
-        say(d.duplicate
-          ? 'Điểm của mã đơn này đã ở trong tài khoản của con rồi nhé. Tài khoản của con đang có ' + d.balance + ' điểm.'
-          : 'Thầy đã chuyển ' + d.points + ' điểm vào tài khoản của con rồi nhé. Tài khoản của con đang có ' + d.balance + ' điểm.');
-      }).catch(function (err) { say(errMsg(err && err.code)); });
     };
     var emailInput = document.getElementById('email');
     if (emailInput && !emailInput.value && s.email) emailInput.value = s.email;
@@ -828,9 +828,6 @@
     spendServer: spendServer,
     queueSpend: queueSpend,
     syncWallet: syncWallet,
-    claimLocalOrders: claimLocalOrders,
-    recoverOrder: recoverOrder,
-    openReceipt: openReceipt,
     loadHistory: loadHistory,
     renderAccount: renderAccount,
     updateAuthBtn: updateAuthBtn,
@@ -845,7 +842,7 @@
   });
   function init() {
     renderAccount();
-    if (isLoggedIn()) claimLocalOrders().then(syncWallet);
+    if (isLoggedIn()) syncWallet();
     track('page_view');
     var gia = document.getElementById('gia');
     if (gia && 'IntersectionObserver' in window) {
