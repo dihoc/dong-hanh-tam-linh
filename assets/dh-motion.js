@@ -29,7 +29,8 @@
       items.forEach(function (el) { if (el.style.opacity === "0") el.style.opacity = ""; });
     }, 2500);
   }
-  var tiltEls = document.querySelectorAll("main .card, main .libcard, main .que, main .packCard, .dh-hero");
+  var canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var tiltEls = canHover ? document.querySelectorAll("main .card, main .libcard, main .que, main .packCard, .dh-hero") : [];
   tiltEls.forEach(function (el) {
     el.style.transformStyle = "preserve-3d";
     var rx = gsap.quickTo(el, "rotationX", { duration: 0.45, ease: "power3.out" });

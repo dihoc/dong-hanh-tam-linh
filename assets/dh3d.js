@@ -146,7 +146,7 @@ function init(cv, mini) {
     new THREE.MeshStandardMaterial({ color: 0xa83a26, roughness: 0.5 }), N);
   sticks.castShadow = true;
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
-    v = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color();
+    v = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color(), topV = new THREE.Vector3();
   const stickBase = [];
   for (let i = 0; i < N; i++) {
     const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.4;
@@ -165,7 +165,7 @@ function init(cv, mini) {
       e.set(b.tx + wob, b.ry, b.tz + wob * 0.7); q.setFromEuler(e);
       v.set(b.px, 1.28 + shake * Math.abs(Math.sin(t * 30 + b.ph)) * 0.14, b.pz);
       s.set(1, b.len, 1); m4.compose(v, q, s); sticks.setMatrixAt(i, m4);
-      const top = new THREE.Vector3(0, b.len - 0.16, 0).applyQuaternion(q).add(v);
+      const top = topV.set(0, b.len - 0.16, 0).applyQuaternion(q).add(v);
       s.set(1, 1, 1); m4.compose(top, q, s); tips.setMatrixAt(i, m4);
     }
     sticks.instanceMatrix.needsUpdate = true; tips.instanceMatrix.needsUpdate = true;
@@ -327,7 +327,7 @@ function init(cv, mini) {
   root.add(dust);
 
   /* ---- tuong tac / trang thai ---- */
-  let shake = 0, shakeTarget = 0, px = 0, py = 0, tx = 0, ty = 0;
+  let shake = 0, shakeTarget = 0, px = 0, py = 0, tx = 0, ty = 0, dragVel = 0, dragging = false, dragX = 0, dragMoved = 0;
   const wrap = document.getElementById("xamTubeWrap");
   const fallEl = document.getElementById("xamFall");
   if (wrap) new MutationObserver(() => {
@@ -340,8 +340,14 @@ function init(cv, mini) {
     const r = cv.getBoundingClientRect();
     tx = ((ev.clientX - r.left) / r.width - 0.5) * 2;
     ty = ((ev.clientY - r.top) / r.height - 0.5) * 2;
-  });
-  ["pointerleave","pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>{tx=0;ty=0;}));
+    if (dragging && !reduced) { const dx = ev.clientX - dragX; dragX = ev.clientX;
+      dragMoved += Math.abs(dx); dragVel = Math.max(-6, Math.min(6, dx * 0.045)); }
+  }, { passive: true });
+  cv.addEventListener("pointerdown", ev => { dragging = true; dragX = ev.clientX; dragMoved = 0; }, { passive: true });
+  ["pointerleave","pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,ev=>{
+    if (t === "pointerup" && dragging && dragMoved < 6 && !reduced) dragVel += 1.6;
+    dragging = false; tx=0; ty=0;
+  }, { passive: true }));
   if(!reduced) addEventListener("deviceorientation",ev=>{if(ev.gamma!=null&&!document.hidden){tx=Math.max(-1,Math.min(1,ev.gamma/28));ty=Math.max(-1,Math.min(1,(ev.beta-45)/35));}},{passive:true});
 
   const quality={dpr:Math.min(devicePixelRatio||1,mini?1.5:2.25),frames:0,slow:0,level:0};
@@ -355,13 +361,16 @@ function init(cv, mini) {
   }
   resize(); addEventListener("resize", resize);
 
-  let visible = true;
-  new IntersectionObserver(en => { visible = en[0].isIntersecting; }).observe(cv);
-
+  let visible = true, rafOn = false;
   const clock = new THREE.Clock();
+  function kick() { if (!rafOn && visible && !document.hidden) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
+  new IntersectionObserver(en => { visible = en[0].isIntersecting; kick(); }).observe(cv);
+  document.addEventListener("visibilitychange", kick);
+
   function frame() {
-    requestAnimationFrame(frame);
+    rafOn = false;
     if (!visible || document.hidden) return;
+    rafOn = true; requestAnimationFrame(frame);
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>0.034)quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
@@ -372,7 +381,7 @@ function init(cv, mini) {
     const sway = reduced ? 0 : Math.sin(t * 0.55) * 0.035;
     root.rotation.y = sway + px * 0.14;
     root.rotation.x = py * 0.045;
-    if (!reduced) tubeG.rotation.y += dt * (0.42 + shake * 2.6) * (quality.level ? 0.65 : 1);
+    if (!reduced) { tubeG.rotation.y += dt * ((0.42 + shake * 2.6) * (quality.level ? 0.65 : 1) + dragVel); if (!dragging) dragVel *= Math.exp(-dt * 1.8); }
     tubeG.rotation.z = shake * Math.sin(t * 42) * 0.085;
     tubeG.rotation.x = shake * Math.cos(t * 37) * 0.05;
     tubeG.position.y = 0.045 + shake * Math.abs(Math.sin(t * 26)) * 0.09 + (reduced?0:Math.sin(t*1.15)*0.012);
@@ -434,7 +443,7 @@ function init(cv, mini) {
     camera.lookAt(0, 1.32, 0);
     renderer.render(scene, camera);
   }
-  frame();
+  kick();
   if (reduced) { renderer.render(scene, camera); }
 }
 
