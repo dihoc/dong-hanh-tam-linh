@@ -62,3 +62,13 @@ button,a.btn,.btn{min-height:52px;border-radius:12px!important}
 /* kiemKhach2118: link hop moi cuoi bai son dam tren kem, khong de vang nhat ui.css thang .cta a */
 .cta a{color:#A33E22!important}
 .cta p{color:#173831!important}
+
+/* tuongPhan2227: bài viết/pháp lý chữ mực trên giấy, chân trang son mài chữ vàng kem */
+main,article{background:transparent;color:#173831!important}
+main p,main li,article p,article li,section p,section li{color:#173831!important;opacity:1!important}
+main h1,main h2,main h3,article h1,article h2,article h3{color:#173831!important;opacity:1!important}
+.cta{background:#FFF6E3!important;color:#173831!important}
+.cta p{color:#173831!important}
+footer,footer.site{background:#211510!important;color:#f3dfae!important}
+footer p,footer li,footer span{color:#e8d5ae!important;opacity:1!important}
+footer a,footer .brand{color:#f3dfae!important;opacity:1!important}
