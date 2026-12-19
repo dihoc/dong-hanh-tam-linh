@@ -36,7 +36,7 @@ var ICONS={
 var LANG=(document.documentElement.lang||"vi").toLowerCase();
 var seg=location.pathname.split("/")[1];
 if(["en","th","ko","ja","es","fil","fr","pt","hi","zh-tw"].indexOf(seg)>-1)LANG=seg;
-else{try{LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
+else{try{var _ql=new URLSearchParams(location.search).get("lang");if(_ql&&["en","th","ko","ja","es"].indexOf(_ql)>-1){LANG=_ql;localStorage.setItem("dhtl_lang",_ql)}else LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
 if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
 var LBL={
  vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",teacher:"Hỏi thầy",login:"Đăng nhập",account:"Tài khoản của con",nav:"Điều hướng chính",top:"Lên đầu trang"},
