@@ -20,6 +20,7 @@ function init(cv, mini) {
   const mode = cv.dataset.dh3d || (mini ? "mini" : "tube");
   const isAltar = mode === "altar";
   const isBurner = mode === "burner", isTube = mode === "tube" || isAltar;
+  const bowlHidden = isTube && !isAltar;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer;
   try {
@@ -145,7 +146,7 @@ function init(cv, mini) {
     new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 40 : 72, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
-  const medTex = canvasTex(mini ? 512 : 1024, mini ? 512 : 1024, (x) => { x.scale(mini ? 1 : 2, mini ? 1 : 2);
+  const medTex = canvasTex(isBurner ? 64 : mini ? 512 : 1024, isBurner ? 64 : mini ? 512 : 1024, (x) => { if (isBurner) return; x.scale(mini ? 1 : 2, mini ? 1 : 2);
     x.clearRect(0, 0, 512, 512);
     x.beginPath(); x.arc(256, 256, 238, 0, 7); x.fillStyle = "#8c2f22"; x.fill();
     x.lineWidth = 13; x.strokeStyle = "#d9a94f"; x.stroke();
@@ -310,7 +311,7 @@ function init(cv, mini) {
      Lu dong chan/quai/hoa van/tro vom; nhang chan do than huong dau chay,
      nhap la mot cay bay vao cam xuong tro nay nhe, khoi theo tung cay. ---- */
   const bowlG = new THREE.Group(); bowlG.position.set(0, 0, isAltar ? 1.28 : 1.55); bowlG.scale.setScalar(isAltar ? 1.08 : 1.25); root.add(bowlG);
-  const bronzeTex = canvasTex(512, 256, (x, w, h) => {
+  const bronzeTex = canvasTex(bowlHidden ? 64 : 512, bowlHidden ? 64 : 256, (x, w, h) => { if (bowlHidden) return;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#9a743f"); g.addColorStop(0.45, "#7d5a2e");
     g.addColorStop(0.75, "#8f6a38"); g.addColorStop(1, "#5e421f");
@@ -373,7 +374,7 @@ function init(cv, mini) {
     const stud = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 8), gold);
     stud.position.set(Math.cos(a) * 0.412, 0.25, Math.sin(a) * 0.412); bowlG.add(stud);
   }
-  const luMedTex = canvasTex(256, 256, (x) => {
+  const luMedTex = canvasTex(bowlHidden ? 64 : 256, bowlHidden ? 64 : 256, (x) => { if (bowlHidden) return;
     x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fillStyle = "#6e2418"; x.fill();
     x.lineWidth = 8; x.strokeStyle = "#d9a94f"; x.stroke();
     x.fillStyle = "#f7e8c9"; x.font = "128px Georgia,serif";
@@ -382,7 +383,7 @@ function init(cv, mini) {
   const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, 40),
     new THREE.MeshStandardMaterial({ map: luMedTex, transparent: true, roughness: 0.5, metalness: 0.25 }));
   luMed.position.set(0, 0.25, 0.416); bowlG.add(luMed);
-  const ashTex = canvasTex(256, 256, (x, w, h) => {
+  const ashTex = canvasTex(bowlHidden ? 64 : 256, bowlHidden ? 64 : 256, (x, w, h) => { if (bowlHidden) return;
     x.fillStyle = "#b3a58c"; x.fillRect(0, 0, w, h);
     for (let i = 0; i < 2400; i++) {
       x.fillStyle = rnd() > 0.55 ? "rgba(240,232,214,.5)" : "rgba(90,78,58,.4)";
@@ -397,16 +398,16 @@ function init(cv, mini) {
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
   const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 10, 64),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
-  tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); root.add(tapRing);
-  const emberLight = new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
-  emberLight.position.set(0, 1.35, bowlG.position.z); root.add(emberLight);
+  tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); if (!bowlHidden) root.add(tapRing);
+  const emberLight = bowlHidden ? { intensity: 0 } : new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
+  if (!bowlHidden) { emberLight.position.set(0, 1.35, bowlG.position.z); root.add(emberLight); }
   const emberMats = [];
   let litCount = mini ? 3 : 0, smokeAmt = mini ? 1 : 0;
   addEventListener("dhtl-incense", ev => { if ((isBurner || isAltar || mini) && ev.detail) {
     litCount = Math.max(0, Math.min(3, ev.detail.count | 0)); kick(); } });
   /* cay nhang that: chan tre son do, dai vang, than huong nau den phu bot,
      dau tro xam, than hong phat sang; pivot o diem cam vao tro */
-  const powderTex = canvasTex(128, 256, (x, w, h) => {
+  const powderTex = canvasTex(bowlHidden ? 64 : 128, bowlHidden ? 64 : 256, (x, w, h) => { if (bowlHidden) return;
     x.fillStyle = "#3b2517"; x.fillRect(0, 0, w, h);
     for (let i = 0; i < 1600; i++) {
       x.fillStyle = rnd() > 0.5 ? "rgba(122,84,48,.55)" : "rgba(16,8,3,.6)";
@@ -414,7 +415,7 @@ function init(cv, mini) {
     }
   });
   powderTex.wrapS = powderTex.wrapT = THREE.RepeatWrapping; powderTex.repeat.set(2, 3);
-  const glowTex2 = canvasTex(128, 128, (x) => {
+  const glowTex2 = canvasTex(bowlHidden ? 64 : 128, bowlHidden ? 64 : 128, (x) => { if (bowlHidden) return;
     const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
     g.addColorStop(0, "rgba(255,150,60,.95)"); g.addColorStop(0.35, "rgba(255,90,25,.45)");
     g.addColorStop(1, "rgba(255,90,25,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
@@ -453,7 +454,7 @@ function init(cv, mini) {
       tip: new THREE.Vector3(spot.x * bowlG.scale.x, (0.47 + spot.len) * bowlG.scale.x, bowlG.position.z + spot.z * bowlG.scale.x) };
   });
   /* bui tro bay + vong tro khi cay nhang cam xuong */
-  const smokeTex = canvasTex(128, 128, (x) => {
+  const smokeTex = canvasTex(bowlHidden ? 64 : 128, bowlHidden ? 64 : 128, (x) => { if (bowlHidden) return;
     const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
     g.addColorStop(0, "rgba(240,230,215,.55)"); g.addColorStop(1, "rgba(240,230,215,0)");
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
@@ -462,12 +463,12 @@ function init(cv, mini) {
   for (let i = 0; i < 12; i++) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex,
       transparent: true, opacity: 0, depthWrite: false }));
-    sp.visible = false; root.add(sp);
+    sp.visible = false; if (!bowlHidden) root.add(sp);
     ashPuffs.push({ sp, t: 9, vx: 0, vy: 0, vz: 0 });
   }
   const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, 8, 40),
     new THREE.MeshBasicMaterial({ color: 0xe8dcc2, transparent: true, opacity: 0, depthWrite: false }));
-  ashRipple.rotation.x = Math.PI / 2; ashRipple.visible = false; root.add(ashRipple);
+  ashRipple.rotation.x = Math.PI / 2; ashRipple.visible = false; if (!bowlHidden) root.add(ashRipple);
   let rippleT = 9;
   function puffAsh(spot) {
     let n = 0;
@@ -483,7 +484,7 @@ function init(cv, mini) {
   for (let i = 0; i < 22; i++) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({
       map: smokeTex, transparent: true, opacity: 0, depthWrite: false }));
-    sp.userData.ph = i / 22; sp.userData.stick = i % 3; root.add(sp); smokes.push(sp);
+    sp.userData.ph = i / 22; sp.userData.stick = i % 3; if (!bowlHidden) root.add(sp); smokes.push(sp);
   }
 
   /* mot ban tho lien mach (thay phe 10:46): ong tren lu duoi cung mot canh */
@@ -548,9 +549,9 @@ function init(cv, mini) {
     if (shakeTarget) { fallT = -1; fallG.visible = false; }
     new MutationObserver(syncShake).observe(wrap, { attributes: true, attributeFilter: ["class"] }); }
   const syncFall = () => {
-    if (fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; kick(); }
+    if (!isBurner && fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; kick(); }
   };
-  if (fallEl) { if (fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; }
+  if (fallEl) { if (!isBurner && fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; }
     new MutationObserver(syncFall).observe(fallEl, { attributes: true, attributeFilter: ["class"] }); }
   let cvRect = null;
   const refreshRect = () => { cvRect = cv.getBoundingClientRect(); };
@@ -642,7 +643,7 @@ function init(cv, mini) {
       vaseG.rotation.z=Math.sin(t*0.8+1.3)*0.012;}
     frameNo++;
     if (!isBurner && (shake > 0.02 || shakeTarget)) layoutSticks(t, shake);
-    else if (!isBurner && !reduced && frameNo % 4 === 0) layoutSticks(t*0.06, 0.5);
+    else if (!isBurner && !reduced && frameNo % 8 === 0) layoutSticks(t*0.06, 0.5);
     lanterns.forEach(L => {
       L.g.rotation.z = reduced ? 0 : Math.sin(t * 0.8 + L.ph) * 0.045;
       L.g.rotation.x = reduced ? 0 : Math.cos(t * 0.63 + L.ph) * 0.03;
@@ -748,7 +749,9 @@ function init(cv, mini) {
       }
       heroG.position.set(hx, hy, hz); heroG.scale.setScalar(hs);
       heroG.rotation.set(0, hry, hrz);
-      if (heroT > 1) heroG.visible = false;
+      if (heroT > 1 && heroG.visible) { heroG.visible = false;
+        if (heroFaceMat) { if (heroFaceMat.map) heroFaceMat.map.dispose();
+          heroFaceMat.dispose(); heroFaceMat = null; } }
     }
     camera.position.x = px * 0.35;
     camera.position.y = (isBurner ? 1.62 : isAltar ? 2.55 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
