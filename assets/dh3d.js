@@ -138,7 +138,7 @@ function init(cv, mini) {
     new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 32 : 72, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
-  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 1024, isBurner ? 64 : mini ? 256 : 1024, (x) => { if (isBurner) return; x.scale(mini ? .5 : 2, mini ? .5 : 2);
+  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 512, isBurner ? 64 : mini ? 256 : 512, (x) => { if (isBurner) return; x.scale(mini ? .5 : 1, mini ? .5 : 1);
     x.clearRect(0, 0, 512, 512);
     x.beginPath(); x.arc(256, 256, 238, 0, 7); x.fillStyle = "#8c2f22"; x.fill();
     x.lineWidth = 13; x.strokeStyle = "#d9a94f"; x.stroke();
@@ -268,7 +268,7 @@ function init(cv, mini) {
   addEventListener("dhtl-xam-hero", ev => { if (isTube && ev.detail) buildHero(ev.detail); });
 
   /* ---- den long ---- */
-  const lanternTex = canvasTex(mini ? 256 : 1024, mini ? 192 : 768, (x, w, h) => { x.scale(mini ? .5 : 2, mini ? .5 : 2); w = 512; h = 384;
+  const lanternTex = canvasTex(mini ? 256 : 512, mini ? 192 : 384, (x, w, h) => { x.scale(mini ? .5 : 1, mini ? .5 : 1); w = 512; h = 384;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#c0442c"); g.addColorStop(0.5, "#e0583a"); g.addColorStop(1, "#a83a26");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -341,9 +341,9 @@ function init(cv, mini) {
     [0.33, 0.42], [0.385, 0.455], [0.40, 0.475], [0.375, 0.49], [0.34, 0.475],
     [0.325, 0.44], [0.32, 0.41]].map(p => new THREE.Vector2(p[0], p[1]));
   bowlG.add(shadowed(new THREE.Mesh(
-    new THREE.LatheGeometry(bowlProfile, mini ? 48 : 80), bronzeMat)));
+    new THREE.LatheGeometry(bowlProfile, mini ? 48 : 64), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, mini ? 6 : 10, mini ? 32 : 72), bronzeDark));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, mini ? 6 : 8, mini ? 32 : 60), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
   });
   const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, mini ? 6 : 10, mini ? 32 : 56), bronzeDark));
@@ -396,7 +396,7 @@ function init(cv, mini) {
     g.addColorStop(0, "rgba(70,58,40,.55)"); g.addColorStop(1, "rgba(70,58,40,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 24 : 48, mini ? 12 : 24),
+  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 24 : 36, mini ? 12 : 18),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
   const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, mini ? 6 : 10, mini ? 28 : 64),
@@ -643,7 +643,7 @@ function init(cv, mini) {
       vaseG.rotation.z=Math.sin(t*0.8+1.3)*0.012;}
     frameNo++;
     if (!isBurner && (shake > 0.02 || shakeTarget)) layoutSticks(t, shake);
-    else if (!isBurner && !reduced && frameNo % (mini ? 16 : 8) === 0) layoutSticks(t*0.06, 0.5);
+    else if (!isBurner && !reduced && frameNo % (mini ? 16 : 12) === 0) layoutSticks(t*0.06, 0.5);
     const decoTick = !mini || reduced || frameNo % 2 === 0;
     for (let li = 0; li < lanterns.length; li++) { const L = lanterns[li];
       if (!decoTick) break;
