@@ -1,3 +1,4 @@
+/* chanTrang2246: khoi chia se du 4 nut Facebook/Zalo/TikTok/Sao chep, hai hang deu cao, khong trong o */
 /* banB2005: nut TikTok muc xanh tiep he mau giay, khong den lac tong; khoi chia se nen kem o CSS tung trang.
    Nut chia se lon o moi ket qua (thay phe 13:51 19/12/2026 khong thay nut
    chia se): Facebook, Zalo, TikTok, sao chep link. TikTok khong co duong
@@ -35,7 +36,7 @@
     var ue = encodeURIComponent(u);
     return '<div class="dhShare" data-dh-text="' + q + '" style="margin:16px 0 6px;background:#FFFBF3;border:1px solid #E4D9C4;border-radius:14px;padding:18px;color:#173831">' /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
       + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831">Chia sẻ cho bạn bè cùng xem</div>'
-      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">Chia sẻ Facebook</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</button>'
       + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#173831">Chia sẻ TikTok</button>'

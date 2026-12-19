@@ -62,7 +62,7 @@ var ITEMS=[
  {key:"ask",label:T.ask,href:base+"xem-que.html"+q,icon:ICONS.ask},
  {key:"chart",label:T.chart,href:base+"tu-vi-online.html"+q,icon:ICONS.chart},
  LANG==="vi"?{key:"teacher",label:T.teacher,href:base+"hoi-thay.html",icon:ICONS.mic}:{key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
- {key:"user",label:loggedIn?T.account:T.login,href:base+"tai-khoan.html"+q,icon:ICONS.user}
+ {key:"user",label:T.account/*chanTrang2246*/,href:base+"tai-khoan.html"+q,icon:ICONS.user}
 ];
 
 function buildBottomNav(){
@@ -79,7 +79,7 @@ function buildBottomNav(){
  document.body.appendChild(nav);
  markActive();
 }
-window.dhtlRefreshAuthNav=function(){try{loggedIn=!!localStorage.getItem("dhtl_session")&&!!JSON.parse(localStorage.getItem("dhtl_account")||"null")}catch(e){loggedIn=false}var a=document.querySelector('.dh-bottomnav a[data-key="user"] span');if(a)a.textContent=loggedIn?T.account:T.login};
+window.dhtlRefreshAuthNav=function(){try{loggedIn=!!localStorage.getItem("dhtl_session")&&!!JSON.parse(localStorage.getItem("dhtl_account")||"null")}catch(e){loggedIn=false}var a=document.querySelector('.dh-bottomnav a[data-key="user"] span');if(a)a.textContent=T.account/*chanTrang2246*/};
 window.addEventListener("storage",function(e){if(e.key==="dhtl_session"||e.key==="dhtl_account")window.dhtlRefreshAuthNav()});
 function markActive(){
  var nav=document.querySelector(".dh-bottomnav");if(!nav)return;

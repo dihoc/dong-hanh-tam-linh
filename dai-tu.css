@@ -145,3 +145,12 @@ body:not(.homeApp) main .tk-points .btn{background:#d9a94f!important;color:#241b
 body:not(.homeApp) main .tk-points .btn:disabled{background:transparent!important;color:#e6d3ab!important}
 #recoveryOnce .btn{background:#d9a94f!important;color:#241b12!important}
 #recoveryOnce .ghost{background:transparent!important;color:#f5efe4!important}
+
+/* chanTrang2246 (thầy chụp 19/12 22:46): chân trang tiệp nền kem, dòng
+   nền tảng trí tuệ nhỏ mờ, gọn khoảng trống cuối trang. Trang chủ chốt
+   không chạm (scope body:not(.homeApp)). */
+body:not(.homeApp) footer,body:not(.homeApp) footer.site{background:#FFFBF3!important;color:#5b6b62!important;border-top:1px solid #E4D9C4!important;padding:14px 16px 18px!important;margin-top:18px!important}
+body:not(.homeApp) footer p,body:not(.homeApp) footer li,body:not(.homeApp) footer span{color:#5b6b62!important;opacity:1!important}
+body:not(.homeApp) footer a,body:not(.homeApp) footer .brand{color:#8c2f22!important;opacity:1!important}
+body:not(.homeApp) footer .ai-note1903{font-size:12px!important;line-height:1.5!important;color:#7a8a80!important;opacity:1!important;margin:6px 0 0!important}
+@media (max-width:480px){body:not(.homeApp) main{padding-bottom:92px!important}}
