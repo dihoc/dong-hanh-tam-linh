@@ -172,8 +172,8 @@ function init(cv, mini) {
   stickGeo.translate(0, 0.5, 0);
   const sticks = new THREE.InstancedMesh(stickGeo, bamboo, N);
   const tipGeo = new THREE.BoxGeometry(0.064, 0.17, 0.022); tipGeo.translate(0, 0.08, 0);
-  const tips = new THREE.InstancedMesh(tipGeo,
-    new THREE.MeshStandardMaterial({ color: 0x93331f, roughness: 0.78 }), N);
+  const tipMat = new THREE.MeshStandardMaterial({ color: 0x93331f, roughness: 0.78 });
+  const tips = new THREE.InstancedMesh(tipGeo, tipMat, N);
   sticks.castShadow = true;
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
     v = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color(), topV = new THREE.Vector3();
@@ -205,8 +205,7 @@ function init(cv, mini) {
   /* que roi ra */
   const fallG = new THREE.Group();
   const fallStick = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.5, 0.018), bamboo));
-  const fallTip = new THREE.Mesh(new THREE.BoxGeometry(0.057, 0.2, 0.02),
-    new THREE.MeshStandardMaterial({ color: 0xa83a26, roughness: 0.5 }));
+  const fallTip = new THREE.Mesh(new THREE.BoxGeometry(0.057, 0.2, 0.02), tipMat);
   fallTip.position.y = 0.65; fallG.add(fallStick, fallTip);
   fallG.visible = false; root.add(fallG);
   let fallT = -1;
@@ -286,21 +285,25 @@ function init(cv, mini) {
     x.fillText("福", w / 4, h / 2); x.fillText("祿", w * 3 / 4, h / 2);
   });
   const lanterns = [];
+  const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
+  const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 32 : 56, mini ? 22 : 40);
+  const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
+    emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
+  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 24);
+  const lanTasselGeo = new THREE.CylinderGeometry(0.02, 0.075, 0.42, mini ? 8 : 12);
+  const lanTasselMat = new THREE.MeshStandardMaterial({ color: 0xc0442c, roughness: 0.9 });
   [-2.15, 2.15].forEach((lx, li) => {
     const g = new THREE.Group(); g.position.set(lx, 4.35, -0.75); root.add(g);
-    const string = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6),
-      new THREE.MeshBasicMaterial({ color: 0x3a2818 }));
+    const string = new THREE.Mesh(lanStringGeo, lanStringMat);
     string.position.y = -0.75; g.add(string);
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.46, mini ? 32 : 56, mini ? 22 : 40),
-      new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
-        emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 }));
+    const body = new THREE.Mesh(lanBodyGeo, lanBodyMat);
     body.scale.y = 0.84; body.position.y = -1.85; g.add(body);
     [-1.48, -2.22].forEach(y => {
-      const cap = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 24), gold));
+      const cap = shadowed(new THREE.Mesh(lanCapGeo, gold));
       cap.position.y = y; g.add(cap);
     });
-    const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.075, 0.42, mini ? 8 : 12),
-      new THREE.MeshStandardMaterial({ color: 0xc0442c, roughness: 0.9 }));
+    const tassel = new THREE.Mesh(lanTasselGeo, lanTasselMat);
     tassel.position.y = -2.48; g.add(tassel);
     const pl = mini ? { intensity: 9 } : new THREE.PointLight(0xff7a3c, 9, 9, 1.9);
     if (!mini) { pl.position.y = -1.85; g.add(pl); }
@@ -430,27 +433,33 @@ function init(cv, mini) {
     { x: -0.078, z: 0.022, tz: 0.075, tx: -0.045, len: 0.70 },
     { x: 0, z: -0.038, tz: -0.018, tx: 0.035, len: 0.77 },
     { x: 0.078, z: 0.022, tz: -0.075, tx: -0.045, len: 0.70 }];
+  const incFootGeo = new THREE.CylinderGeometry(0.0095, 0.0105, 0.30, mini ? 8 : 10);
+  const incFootMat = new THREE.MeshStandardMaterial({ color: 0xb03a24, roughness: 0.5 });
+  const incCollarGeo = new THREE.CylinderGeometry(0.0135, 0.0135, 0.02, mini ? 8 : 12);
+  const incBodyMat = new THREE.MeshStandardMaterial({ map: powderTex, roughness: 0.96 });
+  const incBodyGeo = {};
+  const incAshGeo = new THREE.CylinderGeometry(0.0125, 0.0135, 0.05, mini ? 8 : 12);
+  const incAshMat = new THREE.MeshStandardMaterial({ color: 0x9a8f7d, roughness: 1 });
+  const incEmberGeo = new THREE.SphereGeometry(0.0165, mini ? 8 : 12, mini ? 6 : 10);
   const incenseSticks = stickSpots.map((spot, ii) => {
     const g = new THREE.Group();
     g.position.set(spot.x, 0.47, spot.z);
     g.rotation.set(spot.tx, 0, spot.tz);
-    const foot = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0105, 0.30, mini ? 8 : 10),
-      new THREE.MeshStandardMaterial({ color: 0xb03a24, roughness: 0.5 })));
+    const foot = shadowed(new THREE.Mesh(incFootGeo, incFootMat));
     foot.position.y = 0.05; g.add(foot);
-    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.0135, 0.02, mini ? 8 : 12), gold);
+    const collar = new THREE.Mesh(incCollarGeo, gold);
     collar.position.y = 0.205; g.add(collar);
     const bodyH = spot.len - 0.30;
-    const body = shadowed(new THREE.Mesh(
-      new THREE.CylinderGeometry(0.0135, 0.0175, bodyH, mini ? 8 : 12),
-      new THREE.MeshStandardMaterial({ map: powderTex, roughness: 0.96 })));
+    if (!incBodyGeo[bodyH]) incBodyGeo[bodyH] =
+      new THREE.CylinderGeometry(0.0135, 0.0175, bodyH, mini ? 8 : 12);
+    const body = shadowed(new THREE.Mesh(incBodyGeo[bodyH], incBodyMat));
     body.position.y = 0.20 + bodyH / 2; g.add(body);
-    const ashTip = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0135, 0.05, mini ? 8 : 12),
-      new THREE.MeshStandardMaterial({ color: 0x9a8f7d, roughness: 1 }));
+    const ashTip = new THREE.Mesh(incAshGeo, incAshMat);
     ashTip.position.y = spot.len - 0.04; g.add(ashTip);
     const emberMat = new THREE.MeshStandardMaterial({ color: 0x8a5a3a,
       emissive: 0xff4a12, emissiveIntensity: 0.04 });
     emberMats.push(emberMat);
-    const ember = new THREE.Mesh(new THREE.SphereGeometry(0.0165, mini ? 8 : 12, mini ? 6 : 10), emberMat);
+    const ember = new THREE.Mesh(incEmberGeo, emberMat);
     ember.scale.y = 0.78; ember.position.y = spot.len - 0.008; g.add(ember);
     const glowSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex2,
       transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
