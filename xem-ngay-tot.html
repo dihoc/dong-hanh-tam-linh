@@ -82,7 +82,7 @@ function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+
 function vn(v){if(!v)return "";var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 if($("ngayTu")&&!$("ngayTu").value)$("ngayTu").value=iso(new Date());
 if($("ngayDen")&&!$("ngayDen").value)$("ngayDen").value=iso(new Date(Date.now()+7*864e5));
-function loi(msg,el){var m=$("ngayMsg");if(m)m.textContent=msg;if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"});}return null}
+function loi(msg,el){var m=$("ngayMsg");if(m)m.textContent=msg;/*kiemKhach2118: loi hien ngay canh o sai, khach thay ly do tai cho*/var e=document.getElementById("ngayLoiTaiCho");if(!e){e=document.createElement("p");e.id="ngayLoiTaiCho";e.setAttribute("role","alert");e.style.cssText="color:#A33E22!important;font-weight:700;font-size:17px;line-height:1.55;margin:8px 0 0"}if(el&&el.parentNode){el.parentNode.insertBefore(e,el.nextSibling);e.textContent=msg;try{el.focus({preventScroll:true})}catch(_){el.focus()}e.scrollIntoView({behavior:"smooth",block:"center"});}return null}
 function compose(){
  var viec=$("ngayViec").value,khac=viec==="Việc khác"?$("ngayViecKhac").value.trim():"",noi=$("ngayNoi").value.trim();
  var tu=$("ngayTu").value,den=$("ngayDen").value,am="",nhuan=false;
@@ -117,7 +117,7 @@ function compose(){
 }
 $("ngayGo").onclick=function(){
  var r=compose();if(!r){$("ngayPreview").hidden=true;return}
- $("ngayMsg").textContent="";
+ $("ngayMsg").textContent="";var _e=document.getElementById("ngayLoiTaiCho");if(_e)_e.textContent="";
  $("ngayBasis").textContent=r.basis;
  $("ngayText").textContent=r.q;
  $("ngaySend").href="hoi-thay.html?hoi="+encodeURIComponent(r.q);
