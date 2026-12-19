@@ -1520,18 +1520,19 @@ async function loadHistory(justLoggedIn){
 }
 (async()=>{
   authUi();
-  if(token&&await loadHistory(false))return;
+  const fillHoi=()=>{try{const q=new URLSearchParams(location.search).get("hoi");
+    if(q&&!input.value){input.value=q.slice(0,300);input.scrollIntoView({block:"center"});}}catch(e){}};
+  if(token&&await loadHistory(false)){fillHoi();return;}
   try{
     const g=JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
     if(Array.isArray(g)&&g.length){
       history=g;g.forEach(m=>addMsg(m.role,m.text,true));
       addMsg("model","Chào con thân mến, con quay lại rồi. Hôm nay lòng con thế nào?");
-      return;
+      fillHoi();return;
     }
   }catch(e){}
   addMsg("model","Chào con thân mến. Con hãy kể ra những điều trong lòng, thầy đang lắng nghe đây.");
-  try{const q=new URLSearchParams(location.search).get("hoi");
-    if(q){input.value=q.slice(0,300);input.focus();}}catch(e){}
+  fillHoi();
 })();
 /* Ban phim dien thoai: khung thay thu nho, o ke + nut gui luon thay. */
 (function(){
@@ -1545,7 +1546,7 @@ async function loadHistory(justLoggedIn){
 })();
 </script>
 <script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};</script>
-<script src="assets/teacher/birth.js?v=20261219a"></script>
+<script src="assets/teacher/birth.js?v=20261219b"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var hadController=!!navigator.serviceWorker.controller;var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||!hadController)return;reloaded=true;try{if(sessionStorage.getItem('dhtl_sw_reloaded'))return;sessionStorage.setItem('dhtl_sw_reloaded','1');}catch(e){}location.reload();});}</script>
 <nav class="dh-bottomnav" aria-label="Điều hướng chính">
   <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Trang chủ</span></a>

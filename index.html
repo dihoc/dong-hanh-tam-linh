@@ -976,19 +976,24 @@ let fuPendingRef=null;
       card.scrollIntoView({behavior:"smooth",block:"center"});
     };
     $("xamNewBtn").onclick=async()=>{
-      if(!token){ msg.textContent="Con đăng nhập ở mục Tài khoản của con rồi xin quẻ khác nhé, tài khoản mới được tặng 100 điểm."; return; }
+      if(!token){ msg.innerHTML='Con <a href="tai-khoan.html" style="color:#ffe9a8;font-weight:800">đăng nhập hoặc đăng ký mới, tặng 100 điểm</a> rồi xin quẻ khác nhé.'; msg.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       const nb=$("xamNewBtn"); nb.disabled=true; nb.textContent="Thầy đang lắc ống xin quẻ khác cho con…";
-      const ref="xamnew"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+      if(!window.xamNewRef)window.xamNewRef="xamnew"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+      const ref=window.xamNewRef;
       try{
-        const r=await fetch(API+"/agent/xam",{method:"POST",
+        const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),35000);
+        const r=await fetch(API+"/agent/xam",{method:"POST",signal:ctrl.signal,
           headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
           body:JSON.stringify({deviceId:dev,newStick:true,ref:ref,wish:$("xamWish").value.trim()})});
+        clearTimeout(timer);
         const d=await r.json().catch(()=>null);
         if(!r.ok||!d||!d.ok) throw new Error(d&&d.error||"xamnew");
-        drawn=d;
+        drawn=d;window.xamNewRef=null;
+        if(typeof d.balance==="number")msg.textContent="Đã trừ 10 điểm, con còn "+d.balance+" điểm.";
         heroShow(d,()=>keoStep(d));
       }catch(e){ nb.disabled=false; nb.textContent="Xin quẻ khác · 10 điểm";
-        msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư nhé.":"Mạng đang chập chờn, con bấm xin quẻ khác lại giúp thầy nhé, chưa trừ điểm đâu."; }
+        msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư và nhận điểm miễn phí nhé.":"Mạng đang chập chờn, con bấm xin quẻ khác lại giúp thầy nhé, thầy giữ nguyên mã lượt này nên không trừ trùng đâu.";
+        msg.scrollIntoView({behavior:"smooth",block:"center"}); }
     };
   }
   function showStickCard(st){
@@ -1102,7 +1107,7 @@ let fuPendingRef=null;
         if(dx*dx+dy*dy>81)return;
         if(!btn.hidden&&!btn.disabled&&pat.test(btn.textContent))btn.click();
       }); };
-    tapScene(scene,/^(Thắp|Lắc ống)/); /* mot ban tho: cham thap nhang roi lac ong theo nhip nghi thuc */
+    tapScene(scene,/^(Thắp|Lắc ống|Gieo keo)/); /* mot ban tho: cham thap nhang roi lac ong theo nhip nghi thuc */
   }
   const navAsk=$("navAsk");
   if(navAsk&&document.querySelector(".stage"))navAsk.addEventListener("click",e=>{

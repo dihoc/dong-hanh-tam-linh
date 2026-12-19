@@ -8,7 +8,7 @@
 <meta property="og:description" content="Xem quẻ Kinh Dịch: con kể một việc, ghi hai dãy số con nghĩ tới, thầy gợi ý bằng lời thường. Phần đầu con đọc miễn phí.">
 <meta property="og:url" content="https://lll.vn/xem-que-kinh-dich.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://api.lll.vn/icon-512.png">
+<meta property="og:image" content="https://api.lll.vn/og.png">
 <meta property="og:site_name" content="Đồng Hành Tâm Linh">
 <meta property="og:locale" content="vi_VN">
 <meta name="theme-color" content="#fbf9f4">
@@ -134,7 +134,7 @@ function followupHtml(note){
   +(bal!==null?' Con đang còn <b>'+bal+' điểm</b>.':'')+'</p>'
   +(note?'<p class="note" style="margin:0 0 10px">'+note+'</p>':"")
   +'<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">'
-  +sugg.map(function(q){return '<button type="button" class="fuSugg" data-q="'+esc(q)+'" style="text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;cursor:pointer">'+esc(q)+'</button>';}).join("")
+  +sugg.map(function(q){return '<button type="button" class="fuSugg" data-q="'+esc(q)+'" style="text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;cursor:pointer">'+esc(q)+' · 10 điểm</button>';}).join("")
   +'</div>'
   +'<label for="fuText" style="margin-top:0">Hoặc con tự hỏi điều đang băn khoăn nhất</label>'
   +'<textarea id="fuText" placeholder="Ví dụ: Nếu con chờ thêm một tháng thì sao ạ?" style="min-height:72px"></textarea>'
@@ -147,20 +147,21 @@ function bindFollowup(){
  Array.prototype.forEach.call(document.querySelectorAll(".fuSugg"),function(b){
   b.addEventListener("click",function(){sendFu(b.getAttribute("data-q"));});});
 }
-function fuSay(html){var m=document.getElementById("fuMsg");if(m)m.innerHTML=html;}
+function fuSay(html){var m=document.getElementById("fuMsg");if(m){m.innerHTML=html;if(html)m.scrollIntoView({behavior:"smooth",block:"center"});}}
 async function sendFu(q){
  if(fuBusy)return;
  if(!q){fuSay("Con ghi điều muốn hỏi thêm giúp thầy nhé.");var t=document.getElementById("fuText");if(t)t.focus();return;}
  if(crisis(q)){fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
- if(!tk){fuSay('Con <a href="tai-khoan.html">đăng nhập hoặc đăng ký</a> giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm. Câu con vừa ghi vẫn còn nguyên ở đây.');return;}
+ if(!tk){try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}
+   fuSay('<span style="display:block;background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:16px;color:#2b2118"><b style="font-size:20px">Đăng nhập để xem tiếp</b><br>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.<br><a href="tai-khoan.html" style="display:inline-block;margin:10px 8px 0 0;background:#8c2f22;color:#fff;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng nhập</a><a href="tai-khoan.html" style="display:inline-block;margin-top:10px;background:#d9a94f;color:#2b2118;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng ký mới · tặng 100 điểm</a></span>');return;}
  if(!pendingRef)pendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
  fuBusy=true;
  var btn=document.getElementById("fuBtn");if(btn){btn.disabled=true;btn.textContent="Thầy đang trả lời con…";}
  fuSay("");
  try{
   var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){}
-  var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},30000);
+  var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
    body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,queNums:queNums})});
@@ -202,7 +203,7 @@ form.addEventListener("submit",function(e){
  var q=qEl.value.trim(),a=n1.value.trim(),b=n2.value.trim();
  if(!q){say("Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi thầy xem ngay cho con.",qEl);return;}
  if(crisis(q)){show("<h2>Thầy ở đây với con</h2><p>Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con đừng ở một mình lúc này.</p>");return;}
- if((a&&!/\d/.test(a))){say("Số thứ nhất con ghi chưa đúng, con ghi lại giúp thầy nhé.",n1);return;}
+ a=a.replace(/\D/g,"").slice(0,12);b=b.replace(/\D/g,"").slice(0,12);a=a.replace(/\D/g,"").slice(0,12);b=b.replace(/\D/g,"").slice(0,12);if((a&&!/\d/.test(a))){say("Số thứ nhất con ghi chưa đúng, con ghi lại giúp thầy nhé.",n1);return;}
  if((b&&!/\d/.test(b))){say("Số thứ hai con ghi chưa đúng, con ghi lại giúp thầy nhé.",n2);return;}
  if(a&&!b){say("Con ghi thêm số thứ hai giúp thầy nhé, rồi thầy xem ngay cho con.",n2);return;}
  if(!a&&b){say("Con ghi thêm số thứ nhất giúp thầy nhé, rồi thầy xem ngay cho con.",n1);return;}

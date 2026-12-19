@@ -100,7 +100,7 @@
   function localWallet() {
     var w = lsGet(POINTS_KEY, null);
     if (!w || typeof w.balance !== 'number') {
-      w = { balance: 100, welcome: 1, welcome100: 1, ledger: [{ d: new Date().toISOString(), n: 100, why: 'Thầy tặng con 100 điểm chào mừng' }] };
+      w = { balance: 0, welcome: 1, welcome100: 1, ledger: [] }; /* 100 diem chao mung chi tang mot lan o may chu khi dang ky */
       lsSet(POINTS_KEY, w);
     }
     return w;
@@ -339,7 +339,7 @@
   /* ---------- giao diện tài khoản ---------- */
   function say(text) {
     var el = document.getElementById('accountMsg');
-    if (el) el.textContent = text;
+    if (el) { el.textContent = text; el.style.fontWeight = '700'; el.scrollIntoView({ block: 'center' }); }
   }
   var pendingRecoveryCode = null;
   function showRecoveryOnce(code) {
@@ -350,10 +350,10 @@
     box.hidden = false;
     box.innerHTML = '<div style="background:#241b12;border:2px solid #d9a94f;border-radius:12px;padding:16px;margin:12px 0">' +
       '<p style="color:#f5efe4!important;font-size:18px;margin:0 0 10px"><b style="color:#f5efe4!important">Mã khôi phục của con đây, thầy chỉ hiện một lần này thôi con nhé:</b></p>' +
-      '<p class="shareCode" style="font-size:24px;font-weight:800;letter-spacing:1px;background:#101a3a;color:#ffe9a8!important;border:1px solid #d9a94f;border-radius:12px;padding:14px;text-align:center;word-break:break-all;margin:0">' + esc(code) + '</p></div>' +
-      '<p>Con hãy chép mã này ra giấy hoặc lưu vào nơi an toàn giúp thầy nhé. Nếu con quên mật khẩu, con cần mã này để vào lại tài khoản. Thầy không lưu mã này trên máy của con và không hiện lại được đâu con ạ.</p>' +
+      '<p class="shareCode" style="font-size:24px;font-weight:800;letter-spacing:1px;background:#101a3a;color:#ffe9a8!important;border:1px solid #d9a94f;border-radius:12px;padding:14px;text-align:center;word-break:break-all;margin:0">' + esc(code) + '</p>' +
+      '<p style="color:#f5efe4!important">Con hãy chép mã này ra giấy hoặc lưu vào nơi an toàn giúp thầy nhé. Nếu con quên mật khẩu, con cần mã này để vào lại tài khoản. Thầy không lưu mã này trên máy của con và không hiện lại được đâu con ạ.</p>' +
       '<p><button type="button" class="btn" id="recoveryCopy" style="width:auto">Con muốn chép mã này</button> ' +
-      '<button type="button" class="ghost" id="recoveryDone" style="width:auto">Con đã lưu mã rồi</button></p>';
+      '<button type="button" class="ghost" id="recoveryDone" style="width:auto;color:#ffe9a8;border-color:#d9a94f">Con đã lưu mã rồi</button></p></div>';
     var copy = document.getElementById('recoveryCopy');
     if (copy) copy.onclick = function () {
       if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copy.textContent = 'Thầy đã chép giúp con rồi nhé'; });
@@ -530,7 +530,7 @@
     box.innerHTML =
       '<p>Con đang đăng nhập bằng <b>' + esc(s.email || '') + '</b> nhé.</p>' +
       '<p>Điểm trong tài khoản của con: <b>' + esc(serverBalance()) + ' điểm</b>. ' +
-      'Ví trên máy này: <b>' + esc(w.balance) + ' điểm</b> (điểm chào mừng và điểm chia sẻ). ' +
+      'Điểm chia sẻ trên máy này: <b>' + esc(w.balance) + ' điểm</b> (điểm chào mừng và điểm chia sẻ). ' +
       'Tổng con dùng được: <b>' + esc(serverBalance() + w.balance) + ' điểm</b>.</p>' +
       '<p><button type="button" class="btn" id="acctSync" style="width:auto">Con muốn đồng bộ điểm của con</button> ' +
       '<button type="button" class="ghost" id="acctHistory" style="width:auto">Con muốn xem lịch sử điểm và đơn</button> ' +
@@ -548,8 +548,20 @@
       '<button type="button" class="ghost" id="profBirthPick" style="width:auto;flex:0 0 auto;margin:0">Chọn trên lịch</button></div>' +
       '<input type="date" id="profBirthCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">' +
       '<p class="note" id="profBirthHint" style="margin:6px 0 0">Con gõ liền 8 số cũng được, thầy tự thêm dấu / giúp con.</p>' +
+      '<label>Giờ sinh của con</label>' +
+      '<div style="display:flex;gap:8px;align-items:center"><input type="text" id="profHour" inputmode="numeric" enterkeyhint="next" maxlength="2" placeholder="Giờ (0–23)" style="flex:1;min-width:0;box-sizing:border-box">' +
+      '<input type="text" id="profMinute" inputmode="numeric" enterkeyhint="done" maxlength="2" placeholder="Phút" style="flex:1;min-width:0;box-sizing:border-box"></div>' +
+      '<label style="display:block;margin:10px 0;font-size:17px"><input type="checkbox" id="profHourUnknown" style="width:auto;margin-right:10px">Con chưa biết giờ sinh</label>' +
+      '<p class="note" style="background:#fff7e0;border:1px solid #d9a94f;border-radius:7px;padding:12px 14px;color:#2b2118">Chưa biết giờ sinh thì thầy <b>chưa lập lá số và chưa xem Tứ Trụ</b> cho con được, vì thiếu giờ là thiếu một trụ, lập ra sẽ sai. Con tìm giúp thầy nhé: xem <b>giấy chứng sinh</b> (thường ghi giờ), hỏi <b>mẹ hoặc người có mặt lúc con sinh</b>, hoặc nhớ lại lúc đó <b>sáng hay tối, gần bữa cơm nào</b> rồi sang trang Hỏi thầy, bấm “Ngày giờ sinh của con” kể thầy nghe, thầy thu hẹp dần giúp con. Con đừng đoán giờ nhé.</p>' +
+      '<label for="profPlace">Nơi con sinh (tỉnh, thành hoặc nước)</label><input type="text" id="profPlace" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box">' +
+      '<label>Con là</label><div style="display:flex;gap:18px;margin:6px 0 4px;font-size:17px">' +
+      '<label><input type="radio" name="profGender" value="nam" style="width:auto;margin-right:8px">Nam</label>' +
+      '<label><input type="radio" name="profGender" value="nu" style="width:auto;margin-right:8px">Nữ</label></div>' +
       '<p id="profBirthMsg" aria-live="polite" style="min-height:24px;margin:6px 0 0;font-weight:700"></p>' +
       '<p><button type="button" class="btn" id="profSave" style="width:auto">Con muốn lưu hồ sơ</button></p></details>' +
+      '<details open><summary>Kho thẻ của con</summary>' +
+      '<p class="note">Mọi điều liên quan tới lá số, thời vận, năm và màu sắc của con đều ở đây. Mỗi thẻ con mở một lần dùng <b>10 điểm</b>, mở lại thẻ đã mở không trừ thêm. Thẻ lá số và đại vận cần đủ giờ sinh, nơi sinh, giới tính; chưa biết giờ thì thầy chưa lập, chưa trừ điểm.</p>' +
+      '<div id="khoThe"></div><p id="khoTheMsg" aria-live="polite" style="min-height:24px;font-weight:700"></p></details>' +
       '<details><summary>Đổi mật khẩu của con</summary>' +
       '<label for="oldPass">Mật khẩu hiện tại của con</label><input type="password" id="oldPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
       '<label for="newPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="newPass" autocomplete="new-password" minlength="8" style="width:100%;box-sizing:border-box">' +
@@ -631,20 +643,61 @@
         inp.value = p[2] + '/' + p[1] + '/' + p[0];
         checkDate(true); inp.focus();
       });
+      /* Nạp sẵn giờ/nơi/giới tính đã lưu để con không phải ghi lại */
+      (function () {
+        function fill(b) {
+          if (!b) return;
+          if (b.hour != null) { document.getElementById('profHour').value = b.hour; document.getElementById('profMinute').value = b.minute || 0; }
+          else if (b.day) document.getElementById('profHourUnknown').checked = true;
+          if (b.birthplace) document.getElementById('profPlace').value = b.birthplace;
+          if (b.gender) { var r = document.querySelector('input[name=profGender][value="' + b.gender + '"]'); if (r) r.checked = true; }
+        }
+        try { fill(JSON.parse(localStorage.getItem('dhtl_birth') || 'null')); } catch (e) {}
+        var tk = ''; try { tk = localStorage.getItem('dhtl_token') || ''; } catch (e) {}
+        if (tk) fetch(API + '/agent/birth', { headers: { Authorization: 'Bearer ' + tk } })
+          .then(function (r) { return r.json(); }).then(function (d) { if (d && d.birth) fill(d.birth); }).catch(function () {});
+        var unk = document.getElementById('profHourUnknown');
+        unk.addEventListener('change', function () {
+          document.getElementById('profHour').disabled = unk.checked;
+          document.getElementById('profMinute').disabled = unk.checked;
+        });
+      })();
       document.getElementById('profSave').onclick = function () {
         var btn = this;
         var name = document.getElementById('profName').value.trim();
         var birthdate = checkDate(false);
         if (birthdate === null) { inp.focus(); inp.scrollIntoView({ block: 'center' }); return; }
+        var unknown = document.getElementById('profHourUnknown').checked;
+        var hourRaw = document.getElementById('profHour').value.trim();
+        var minRaw = document.getElementById('profMinute').value.trim();
+        var genderEl = document.querySelector('input[name=profGender]:checked');
+        var place = document.getElementById('profPlace').value.trim();
+        function fail(t, el) { msgEl.style.color = '#8c2f22'; msgEl.textContent = t; say(t); if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); } }
+        if (birthdate && !genderEl) { fail('Con cho thầy biết con là nam hay nữ nhé, vì lá số nam và nữ đi khác nhau.', null); return; }
+        if (birthdate && !unknown && hourRaw === '') { fail('Con ghi giờ sinh giúp thầy nhé. Chưa biết giờ thì con đánh dấu “Con chưa biết giờ sinh”, thầy sẽ hướng dẫn con tìm, thầy không đoán giờ đâu.', document.getElementById('profHour')); return; }
+        var hour = unknown ? null : +hourRaw, minute = unknown ? null : +(minRaw || 0);
+        if (birthdate && !unknown && (!(hour >= 0 && hour <= 23) || !(minute >= 0 && minute <= 59))) { fail('Giờ sinh từ 0 đến 23, phút từ 0 đến 59, con kiểm lại giúp thầy nhé.', document.getElementById('profHour')); return; }
         btn.disabled = true; btn.textContent = 'Thầy đang lưu cho con…';
         say('Thầy đang lưu hồ sơ cho con…');
         api('/profile', { method: 'POST', body: { name: name, birthdate: birthdate } })
+          .then(function (d) {
+            if (!birthdate) return d;
+            var p = birthdate.split('-');
+            var birth = { day: +p[2], month: +p[1], year: +p[0], hour: hour, minute: minute,
+              gender: genderEl ? genderEl.value : '', birthplace: place, calendar: 'solar',
+              hour_confidence: unknown ? 'khong_nho' : 'exact', candidates: [], events: '' };
+            try { localStorage.setItem('dhtl_birth', JSON.stringify(birth)); } catch (e) {}
+            var tk2 = ''; try { tk2 = localStorage.getItem('dhtl_token') || ''; } catch (e) {}
+            return fetch(API + '/agent/birth', { method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk2 },
+              body: JSON.stringify(birth) }).then(function () { return d; });
+          })
           .then(function (d) {
             var s3 = session();
             if (s3) saveSession(s3.token, d.user.email, d.user.points, d.user);
             btn.disabled = false; btn.textContent = 'Con muốn lưu hồ sơ';
             msgEl.style.color = '#2e5b23';
-            msgEl.textContent = 'Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + (birthdate ? '. Ngày sinh: ' + inp.value + '.' : '.');
+            msgEl.textContent = 'Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + (birthdate ? '. Ngày sinh: ' + inp.value + (unknown ? '. Con chưa biết giờ sinh nên thầy chưa lập lá số, chưa xem Tứ Trụ được; con tìm giờ theo hướng dẫn ở trên rồi ghi vào đây giúp thầy nhé.' : ', giờ ' + hour + ' giờ ' + ('0' + minute).slice(-2) + '. Thầy lập lá số cho con được rồi.') : '.');
             say(msgEl.textContent);
             msgEl.scrollIntoView({ block: 'center' });
           })
@@ -655,6 +708,55 @@
             say(msgEl.textContent);
           });
       };
+    })();
+    (function () {
+      var CARDS = [
+        ['laso', 'Lá số trọn đời của con', 'Cần đủ giờ sinh, nơi sinh, giới tính'],
+        ['daivan', 'Đại vận mười năm của con', 'Cần đủ giờ sinh, nơi sinh, giới tính'],
+        ['nam', 'Thời vận năm nay của con', 'Theo tuổi và mệnh của con'],
+        ['thang', 'Thời vận tháng này của con', 'Nhịp việc trong tháng này'],
+        ['homnay', 'Hôm nay: màu sắc và giờ tốt', 'Màu hợp mệnh, giờ tốt hôm nay'],
+        ['congviec', 'Công việc năm nay của con', 'Hướng việc làm năm nay'],
+        ['tinhduyen', 'Tình duyên năm nay của con', 'Duyên và người hợp với con'],
+        ['tienbac', 'Tiền bạc năm nay của con', 'Giữ tiền và mở rộng năm nay'],
+        ['nguoihop', 'Người hợp tuổi với con', 'Tuổi hợp làm ăn, đồng hành']];
+      var box = document.getElementById('khoThe'), msg = document.getElementById('khoTheMsg');
+      var unlocked = {};
+      function render() {
+        box.innerHTML = CARDS.map(function (c) {
+          var u = unlocked[c[0]];
+          return '<div style="border:1px solid #d9a94f;border-radius:10px;padding:14px;margin:10px 0;background:#fffdf6">' +
+            '<b style="font-size:18px">' + esc(c[1]) + '</b><div class="note">' + esc(c[2]) + '</div>' +
+            (u ? '<p style="font-size:17px;line-height:1.65">' + esc(u.content) + '</p><p class="note">Thẻ đã mở, con đọc lại không trừ thêm điểm.</p>'
+               : '<p><button type="button" class="btn" data-card="' + c[0] + '" style="width:auto;min-height:52px">Mở thẻ này · 10 điểm</button></p>') +
+            '</div>';
+        }).join('');
+        box.querySelectorAll('[data-card]').forEach(function (btn) {
+          btn.onclick = function () {
+            btn.disabled = true; btn.textContent = 'Thầy đang mở thẻ cho con…';
+            msg.textContent = '';
+            api('/cards/unlock', { method: 'POST', body: { card: btn.getAttribute('data-card') } })
+              .then(function (d) {
+                unlocked[d.card] = d;
+                var a = lsGet(ACCOUNT_KEY, {}) || {}; a.points = d.balance; lsSet(ACCOUNT_KEY, a);
+                msg.style.color = '#2e5b23';
+                msg.textContent = d.charged ? 'Thầy đã mở thẻ cho con, trừ 10 điểm. Điểm còn lại: ' + d.balance + ' điểm.' : 'Thẻ này con đã mở rồi, thầy không trừ thêm điểm.';
+                render(); msg.scrollIntoView({ block: 'center' });
+              })
+              .catch(function (err) {
+                btn.disabled = false; btn.textContent = 'Mở thẻ này · 10 điểm';
+                msg.style.color = '#8c2f22';
+                msg.textContent = (err && err.data && err.data.message) || errMsg(err && err.code);
+                msg.scrollIntoView({ block: 'center' });
+              });
+          };
+        });
+      }
+      render();
+      api('/cards').then(function (d) {
+        (d.unlocked || []).forEach(function (u) { if (!unlocked[u.card]) unlocked[u.card] = u; });
+        render();
+      }).catch(function () {});
     })();
     document.getElementById('acctChangePass').onclick = function () {
       var oldP = document.getElementById('oldPass').value;

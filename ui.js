@@ -187,3 +187,6 @@ document.addEventListener("focusin",function(e){if(e.target&&/^(INPUT|TEXTAREA|S
 document.addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))kb(false)},80)});
 if(window.visualViewport){var vv=window.visualViewport;var chk=function(){if(vv.height<window.innerHeight*0.75)kb(true);else if(!document.activeElement||!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))kb(false)};vv.addEventListener("resize",chk)}
 })();
+
+/* Dang ky SW moi trang co ui.js (bai viet tu Google vao cung co offline) */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function(){});}

@@ -1,16 +1,16 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nhật ký của bạn — Đồng Hành Tâm Linh</title>
-<meta name="description" content="Ghi lại cảm xúc hôm nay và những điều bạn đã kể, xem lòng mình thay đổi ra sao theo từng ngày.">
+<title>Nhật ký của con — Đồng Hành Tâm Linh</title>
+<meta name="description" content="Ghi lại cảm xúc hôm nay và những điều con đã kể, xem lòng thầy thay đổi ra sao theo từng ngày.">
 <link rel="canonical" href="https://lll.vn/nhat-ky.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
-<meta property="og:title" content="Nhật ký của bạn — Đồng Hành Tâm Linh">
-<meta property="og:description" content="Hôm nay lòng bạn thế nào? Chọn cảm xúc, viết vài dòng nếu bạn muốn, rồi giữ lại cho riêng mình.">
+<meta property="og:title" content="Nhật ký của con — Đồng Hành Tâm Linh">
+<meta property="og:description" content="Hôm nay lòng con thế nào? Chọn cảm xúc, viết vài dòng nếu con muốn, rồi giữ lại cho riêng thầy.">
 <meta property="og:url" content="https://lll.vn/nhat-ky.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://api.lll.vn/icon-512.png"><meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://lll.vn/logo.svg">
 <meta name="theme-color" content="#fbf9f4">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="https://api.lll.vn/icon-180.png"><meta name="apple-mobile-web-app-title" content="Đồng Hành">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f7f5;color:#17211c;margin:0;line-height:1.6;font-size:18px}
 header.site{background:#fff;border-bottom:1px solid #dfe7e1;padding:14px 20px}
@@ -60,7 +60,7 @@ footer.site a{color:#3d4a43}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219i"></head><body>
-<a class="skip" href="#noi-dung">Tới nội dung chính</a>
+<a class="skip" href="#noi-dung">Mời con tới nội dung chính</a>
 <header class="site"><div class="bar">
 <a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="38" height="38">Đồng Hành Tâm Linh</a>
 <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button></div>
@@ -72,10 +72,10 @@ footer.site a{color:#3d4a43}
 <a href="diem.html">Điểm</a>
 </nav></header>
 <main id="noi-dung" tabindex="-1">
-<h1>Hôm nay lòng bạn thế nào?</h1>
+<h1>Hôm nay lòng con thế nào?</h1>
 
 <section class="card" aria-label="Ghi nhật ký hôm nay">
-<div class="moods" id="moods" role="group" aria-label="Chọn cảm xúc của bạn hôm nay">
+<div class="moods" id="moods" role="group" aria-label="Chọn cảm xúc của con hôm nay">
 <button class="mood" type="button" data-mood="Bình yên" aria-pressed="false">Bình yên</button>
 <button class="mood" type="button" data-mood="Vui" aria-pressed="false">Vui</button>
 <button class="mood" type="button" data-mood="Lo lắng" aria-pressed="false">Lo lắng</button>
@@ -83,13 +83,13 @@ footer.site a{color:#3d4a43}
 <button class="mood" type="button" data-mood="Hy vọng" aria-pressed="false">Hy vọng</button>
 <button class="mood" type="button" data-mood="Buồn" aria-pressed="false">Buồn</button>
 </div>
-<textarea id="jText" rows="3" placeholder="Điều mình đang lo nhất lúc này là…" aria-label="Viết vài dòng cho hôm nay, nếu bạn muốn"></textarea>
+<textarea id="jText" rows="3" placeholder="Điều thầy đang lo nhất lúc này là…" aria-label="Viết vài dòng cho hôm nay, nếu con muốn"></textarea>
 <button class="btn" id="saveBtn" type="button">Lưu nhật ký</button>
-<p class="note" id="saveNote" aria-live="polite">Bạn chỉ cần chọn cảm xúc thôi cũng được, viết thêm là tuỳ bạn. Nhật ký chỉ lưu trên máy này. Đổi máy là không thấy nhật ký cũ.</p>
+<p class="note" id="saveNote" aria-live="polite">Con chỉ cần chọn cảm xúc thôi cũng được, viết thêm là tuỳ con. Nhật ký chỉ lưu trên máy này. Đổi máy là không thấy nhật ký cũ.</p>
 <div class="crisis" id="crisisBox" hidden>
-<b>Mình ở đây với bạn. Bạn đừng ở một mình lúc này nhé.</b>
-<p>Điều bạn vừa viết làm mình lo cho bạn. Bạn hãy gọi cấp cứu 115 ngay, hoặc nhờ người thân bên cạnh ở cùng bạn lúc này nhé. Mình không lưu dòng này vào nhật ký.</p>
-<a href="tel:115">Bạn gọi cấp cứu 115 ngay nhé</a>
+<b>Thầy ở đây với con. Con đừng ở một thầy lúc này nhé.</b>
+<p>Điều con vừa viết làm thầy lo cho con. Con hãy gọi cấp cứu 115 ngay, hoặc nhờ người thân bên cạnh ở cùng con lúc này nhé. Thầy không lưu dòng này vào nhật ký.</p>
+<a href="tel:115">Con gọi cấp cứu 115 ngay nhé</a>
 </div>
 </section>
 
@@ -105,7 +105,7 @@ footer.site a{color:#3d4a43}
 </main>
 <footer class="site"><div>
 <p><a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p>
-<p>AI viết nội dung này. Bạn chỉ nên tham khảo.</p>
+<p>AI viết nội dung này. Con chỉ nên tham khảo.</p>
 </div></footer>
 <script>
 (function(){
@@ -133,16 +133,16 @@ function fmtDate(v){var d=new Date(v);
 function entries(){
  var j=load('dhtl_journal').map(function(x,i){return{
   kind:'journal',idx:i,at:x.at||x.d||'',date:x.d||x.date||'',
-  title:(x.t||x.text||'').trim()||('Hôm nay mình thấy '+(x.m||x.mood||'').toLowerCase()),
+  title:(x.t||x.text||'').trim()||('Hôm nay thầy thấy '+(x.m||x.mood||'').toLowerCase()),
   mood:x.m||x.mood||'',topic:'Nhật ký'}});
  var r=load('dhtl_readings').map(function(x,i){return{
   kind:'reading',idx:i,at:x.d||'',date:x.d||'',
-  title:x.q||'Điều bạn đã kể',mood:'',topic:topicOf(x.q)}});
+  title:x.q||'Điều con đã kể',mood:'',topic:topicOf(x.q)}});
  return j.concat(r).sort(function(a,b){
   return (new Date(b.at).getTime()||0)-(new Date(a.at).getTime()||0)}).slice(0,30)}
 function render(){
  var list=entries(),el=$('entryList');
- if(!list.length){el.innerHTML='<p class="note">Góc nhỏ của bạn còn trống. Hôm nay bạn chọn cảm xúc đầu tiên nhé, vài chữ thôi cũng quý.</p>';return}
+ if(!list.length){el.innerHTML='<p class="note">Góc nhỏ của con còn trống. Hôm nay con chọn cảm xúc đầu tiên nhé, vài chữ thôi cũng quý.</p>';return}
  el.innerHTML=list.map(function(x){
   var pill=x.mood?'<span class="pill '+(MOOD_CLASS[x.mood]||'peace')+'">'+esc(x.mood)+'</span>':'';
   var del=x.kind==='journal'
@@ -151,26 +151,26 @@ function render(){
    esc(fmtDate(x.date))+' · '+esc(x.topic)+'</small>'+del+'</div>'+pill+'</div>'}).join('');
  el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
   var a=load('dhtl_journal');a.splice(Number(b.getAttribute('data-del')),1);
-  saveJournal(a);render();$('footNote').textContent='Mình đã xoá dòng đó giúp bạn rồi nhé.'}})}
+  saveJournal(a);render();$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi nhé.'}})}
 
 $('moods').querySelectorAll('.mood').forEach(function(b){b.onclick=function(){
  selected=b.getAttribute('data-mood');
  $('moods').querySelectorAll('.mood').forEach(function(x){
   x.setAttribute('aria-pressed',x===b?'true':'false')});
- $('saveNote').textContent='Hôm nay bạn thấy '+selected.toLowerCase()+'. Bạn viết thêm vài dòng nếu muốn, rồi bấm Lưu nhật ký nhé.'}});
+ $('saveNote').textContent='Hôm nay con thấy '+selected.toLowerCase()+'. Con viết thêm vài dòng nếu muốn, rồi bấm Lưu nhật ký nhé.'}});
 
 $('saveBtn').onclick=function(){
  var t=$('jText').value.trim();
  if(crisisText(t)){$('crisisBox').hidden=false;
   $('crisisBox').scrollIntoView({behavior:'smooth',block:'center'});return}
  $('crisisBox').hidden=true;
- if(!selected&&!t){$('saveNote').textContent='Bạn chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';return}
+ if(!selected&&!t){$('saveNote').textContent='Con chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';return}
  var a=load('dhtl_journal');
  a.unshift({d:new Date().toLocaleString('vi-VN'),at:new Date().toISOString(),
   m:selected,t:t});
  saveJournal(a);$('jText').value='';selected='';
  $('moods').querySelectorAll('.mood').forEach(function(x){x.setAttribute('aria-pressed','false')});render();
- $('saveNote').textContent='Mình đã giữ lại dòng này cho bạn rồi nhé. Vài ngày sau bạn quay lại đọc, xem lòng mình đã nhẹ hơn chưa.'};
+ $('saveNote').textContent='Thầy đã giữ lại dòng này cho con rồi nhé. Vài ngày sau con quay lại đọc, xem lòng thầy đã nhẹ hơn chưa.'};
 
 $('exportBtn').onclick=function(){
  var data={exported:new Date().toISOString(),
@@ -179,11 +179,11 @@ $('exportBtn').onclick=function(){
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  a.download='dong-hanh-tam-linh-nhat-ky.json';a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
- $('footNote').textContent='Mình đã tải nhật ký về máy của bạn rồi nhé.'};
+ $('footNote').textContent='Thầy đã tải nhật ký về máy của con rồi nhé.'};
 $('clearBtn').onclick=function(){
- if(!confirm('Bạn xoá toàn bộ nhật ký trên máy này nhé? Xoá rồi mình không khôi phục lại được đâu.'))return;
+ if(!confirm('Con xoá toàn bộ nhật ký trên máy này nhé? Xoá rồi thầy không khôi phục lại được đâu.'))return;
  try{localStorage.removeItem('dhtl_journal')}catch(e){}
- render();$('footNote').textContent='Mình đã xoá toàn bộ nhật ký trên máy này giúp bạn rồi nhé.'};
+ render();$('footNote').textContent='Thầy đã xoá toàn bộ nhật ký trên máy này giúp con rồi nhé.'};
 
 var a=null,tok=null;
 try{a=JSON.parse(localStorage.getItem('dhtl_account')||'null');tok=localStorage.getItem('dhtl_session')}catch(e){}
@@ -195,6 +195,6 @@ $('menuBtn').onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('ope
 render();
 })();
 </script>
-<script src="ui.js?v=20261218c" data-base="" defer></script>
+<script src="ui.js?v=20261218b" data-base="" defer></script>
 <script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219b" defer></script></body></html>
