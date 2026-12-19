@@ -12,20 +12,8 @@ var pages=[["index.html","Trang chủ"],["xem-que.html","Xem quẻ"],["tu-vi-onl
 var top=el('<header class="dt-topbar"><a class="dt-brand" href="'+root+'index.html">Đồng Hành Tâm Linh</a><nav>'+
   pages.map(function(p){var cur=path.endsWith("/"+p[0])||(p[0]==="index.html"&&/\/(index\.html)?$/.test(path)&&!inSub);
     return '<a href="'+root+p[0]+'"'+(cur?' aria-current="page"':'')+'>'+p[1]+"</a>";}).join("")+"</nav></header>");
-document.body.insertBefore(top,document.body.firstChild);
-/* trang chủ: bốn lối tắt dưới nghi thức */
-if(!inSub&&/\/(index\.html)?$/.test(path)){
-  var main=document.querySelector("main")||document.body;
-  var sc=el('<section class="dt-card" aria-label="Con muốn xem gì"><h2>Con muốn xem gì?</h2>'+
-    '<p>Mỗi ngày một quẻ miễn phí. Chưa đăng nhập con vẫn bắt đầu được.</p>'+
-    '<div class="dt-shortcuts">'+
-    '<a href="hoi-thay.html"><b>Hỏi thầy</b><span>Kể việc của con, thầy nghe và gợi ý</span></a>'+
-    '<a href="tu-vi-online.html"><b>Lập lá số</b><span>Xem nền tảng cả đời từ ngày giờ sinh</span></a>'+
-    '<a href="xem-que.html"><b>Nhà ở và việc cần quyết</b><span>Đi thẳng đến việc con đang cần</span></a>'+
-    '<a href="baiviet/"><b>Bài viết</b><span>Đọc đến đâu, hỏi tiếp đến đó</span></a>'+
-    "</div></section>");
-  main.appendChild(sc);
-}
+if(!(!inSub&&/\/(index\.html)?$/.test(path)))document.body.insertBefore(top,document.body.firstChild);
+/* xamCu1850: trang chủ chỉ nghi thức xin xăm, không khối lối tắt che/đẩy cảnh */
 /* xem quẻ: tìm kiếm + nhóm theo việc */
 if(/xem-que\.html$/.test(path)){
   var h=document.querySelector("h1");

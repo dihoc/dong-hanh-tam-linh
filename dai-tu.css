@@ -103,3 +103,13 @@ body.dt-ritual{background:#14100C!important}
 .dh-bottomnav a{color:var(--dt-muc-nhat)!important;font-size:13px!important;font-weight:600!important;min-height:56px!important}
 .dh-bottomnav a[aria-current="page"],.dh-bottomnav a.on,.dh-bottomnav a.active{color:var(--dt-son)!important;background:#F9E9E2!important;border-radius:10px}
 @media (min-width:1024px){.dh-bottomnav{display:none!important}}
+
+/* xamCu1850 19/12 18:50 thầy: chưa có quẻ xăm — khôi phục ống xăm cũ.
+   Đại tu không chạm cảnh nghi thức trang chủ: nền sơn mài, main tràn
+   trọn, tiêu đề vàng, cảnh chiếm màn hình đầu. Khối lối tắt cấm ở đây. */
+html:has(body.homeApp),body.homeApp{background:#170f0a!important;color:#f5efe4!important}
+body.homeApp main{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+body.homeApp .xamHead h2{color:#f3dfae!important}
+body.homeApp .xamHead .xamSub{color:#d8c39a!important}
+body.homeApp .dt-topbar{display:none!important}
+body.homeApp .dt-card{display:none!important}
