@@ -86,7 +86,7 @@ function init(cv, mini) {
   /* ---- cong tron (moon gate) + hao quang sau ---- */
   const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 8, mini ? 44 : 56), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 36 : 36),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 28 : 36),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
@@ -95,13 +95,13 @@ function init(cv, mini) {
   table.position.y = -0.1; root.add(table);
   const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 8, mini ? 32 : 36), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
-  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 28 : 28), velvet));
+  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 20 : 28), velvet));
   cloth.position.y = 0.022; root.add(cloth);
   const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, 6, mini ? 28 : 32), gold);
   clothRing.rotation.x = Math.PI / 2; clothRing.position.y = 0.046; root.add(clothRing);
-  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 28 : 28), woodTable));
+  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 20 : 28), woodTable));
   pedestal.position.y = -0.36; root.add(pedestal);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 24 : 24),
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 16 : 24),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; floor.receiveShadow = true; floor.visible = !mini; root.add(floor);
   /* Bong tiep xuc mem duoi ban tho (ky thuat ContactShadows cua drei, tu dung 0KB) */
@@ -148,7 +148,7 @@ function init(cv, mini) {
     x.fillStyle = "#f7e8c9"; x.font = "250px Georgia,'Times New Roman',serif";
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 256, 268);
   });
-  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 24 : 24),
+  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 16 : 24),
     physMat({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
   const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 6, mini ? 24 : 32), gold));
@@ -337,12 +337,12 @@ function init(cv, mini) {
     [0.33, 0.42], [0.385, 0.455], [0.40, 0.475], [0.375, 0.49], [0.34, 0.475],
     [0.325, 0.44], [0.32, 0.41]].map(p => new THREE.Vector2(p[0], p[1]));
   bowlG.add(shadowed(new THREE.Mesh(
-    new THREE.LatheGeometry(bowlProfile, mini ? 36 : 36), bronzeMat)));
+    new THREE.LatheGeometry(bowlProfile, mini ? 24 : 36), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
     const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 6, mini ? 28 : 40), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
   });
-  const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, 6, mini ? 28 : 28), bronzeDark));
+  const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, 6, mini ? 20 : 28), bronzeDark));
   footRing.rotation.x = Math.PI / 2; footRing.position.y = 0.06; bowlG.add(footRing);
   for (let i = 0; i < 3; i++) { /* ba chan lu */
     const a = Math.PI / 2 + i * Math.PI * 2 / 3;
@@ -392,10 +392,10 @@ function init(cv, mini) {
     g.addColorStop(0, "rgba(70,58,40,.55)"); g.addColorStop(1, "rgba(70,58,40,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 20 : 20, mini ? 10 : 10),
+  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 14 : 20, mini ? 8 : 10),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
-  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 6, mini ? 28 : 28),
+  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 6, mini ? 20 : 28),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
   tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); if (!bowlHidden) root.add(tapRing);
   const emberLight = bowlHidden ? { intensity: 0 } : new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
@@ -479,7 +479,7 @@ function init(cv, mini) {
   const vaseG = new THREE.Group(); vaseG.position.set(isAltar ? 1.62 : 1.5, 0, isAltar ? -0.15 : 0.8); if (isAltar) vaseG.scale.setScalar(0.92); root.add(vaseG);
   const vaseProfile = [[0.001, 0], [0.19, 0], [0.26, 0.1], [0.27, 0.34], [0.15, 0.58], [0.13, 0.72], [0.17, 0.78]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 24 : 24),
+  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 16 : 24),
     physMat({ color: 0x9db8a4, roughness: 0.18, clearcoat: 0.9, clearcoatRoughness: 0.15 }))));
   const branchMat = new THREE.MeshStandardMaterial({ color: 0x4a2f1c, roughness: 0.95 });
   const blossomMat = new THREE.MeshStandardMaterial({ color: 0xf2b8c6, roughness: 0.7,
@@ -599,7 +599,7 @@ function init(cv, mini) {
   resize(); let rzT=0; addEventListener("resize", () => { clearTimeout(rzT); rzT=setTimeout(resize,150); });
   if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
   setTimeout(resize, 350);
-  const applyQuality=()=>{quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
+  const dprCap=mini?1.5:isBurner?1.75:((window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<640)?1.5:2);const applyQuality=()=>{quality.dpr=Math.min(dprCap,(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level]);const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
 
   let visible = true, rafOn = false, frameNo = 0;
   const clock = new THREE.Clock();
