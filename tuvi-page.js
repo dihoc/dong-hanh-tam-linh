@@ -267,19 +267,18 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
    var chi=(dauQuan+i)%12,pl=fc.palaces.find(function(p){return p.chi===chi});
    return "<li>Tháng "+(i+1)+" âm: nổi bật là "+esc(pl?pl.plain:"")+
     (pl&&pl.mainStars.length?", với "+esc(pl.mainStars.map(function(s){return s.name}).join(", ")):"")+".</li>"}).join("")+"</ul></section>";
- html+="<details id=\"ls-phu-luc-thong-ke-cung\"><summary>Phụ lục thống kê cung <span class=\"lsPhuLucState\">(chạm để mở)</span></summary><ul>"+
+ html+="<div id=\"ls-phu-luc-thong-ke-cung\"><button type=\"button\" class=\"lsPhuLucBtn\" aria-expanded=\"false\">Phụ lục thống kê cung <span class=\"lsPhuLucState\">(chạm để mở)</span></button><div class=\"lsPhuLucBody\" hidden><ul>"+
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+" · điểm "+scored[p.name]+"/10</li>"}).join("")+
-  "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></details>";
+  "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></div></div>";
  out.innerHTML=html;
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
- var phuLuc=out.querySelector("#ls-phu-luc-thong-ke-cung");
- if(phuLuc){var phuSum=phuLuc.querySelector("summary");
-  phuLuc.addEventListener("click",function(ev){/*kiemKhach0434b: bam chu nhan cung mo/thu*/
-   if(!ev.target.closest||!ev.target.closest("summary"))return;
-   ev.preventDefault();phuLuc.open=!phuLuc.open;
+ var phuLuc=out.querySelector("#ls-phu-luc-thong-ke-cung");/*kiemKhach0434c: nut tron kho, bam dau cung an*/
+ if(phuLuc){var phuBtn=phuLuc.querySelector(".lsPhuLucBtn"),phuBody=phuLuc.querySelector(".lsPhuLucBody");
+  phuBtn.addEventListener("click",function(){var open=phuBody.hidden;phuBody.hidden=!open;
+   phuBtn.setAttribute("aria-expanded",String(open));
    var st=phuLuc.querySelector(".lsPhuLucState");
-   if(st)st.textContent=phuLuc.open?"(chạm để thu lại)":"(chạm để mở)";});}
+   if(st)st.textContent=open?"(chạm để thu lại)":"(chạm để mở)";});}
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
   btn.addEventListener("click",function(){
    var pl=fc.palaces.find(function(p){return p.name===btn.getAttribute("data-palace")});
