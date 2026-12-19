@@ -400,7 +400,7 @@
         '<input type="password" id="acctPass" autocomplete="current-password" minlength="8">' +
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
         '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' + /*kiemKhach0017: loi bao ngay duoi nut gui, khong nam duoi muc quen mat khau*/
-        '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote"></p></div>' +
+        '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Đăng nhập bằng Gmail thầy đang mở con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
         '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
         '<details><summary>Con quên mật khẩu?</summary>' +
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
@@ -433,14 +433,18 @@
         document.getElementById('acctSubmit').textContent =
           m === 'login' ? 'Đăng nhập' : 'Đăng ký mới · nhận 30 điểm';
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
-        var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; /*kiemKhach0017: doi che do xoa loi cu*/
+        var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509: doi che do xoa loi + vien do cu*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
       document.getElementById('modeRegister').onclick = function () { setMode('register'); };
       try {
         var wait = localStorage.getItem('dhtl_waitlist_email');
         if (wait) emailEl.value = wait;
-        if (localStorage.getItem('dhtl_fu_pending'))
+        var _pd = localStorage.getItem('dhtl_fu_pending');
+        var _coCauHoi = false;
+        try { var _pj = JSON.parse(_pd || 'null'); _coCauHoi = !!(_pj && _pj.q && String(_pj.q).trim()); }
+        catch (e) { _coCauHoi = !!(_pd && _pd.trim()); }
+        if (_coCauHoi) /*kiemKhach0509: chi bao giu cau hoi khi that co cau hoi*/
           document.getElementById('acctPendingNote').hidden = false;
         var dang = new URLSearchParams(location.search).get('dang');
         if (dang === 'ky') setMode('register');
