@@ -860,12 +860,12 @@ let fuPendingRef=null;
     scene.addEventListener("pointerdown",e=>{downAt=[e.clientX,e.clientY];});
     scene.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();
       if(drawn&&drawn.stick){dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:drawn.stick}));return;}
-      if(!btn.hidden&&!btn.disabled&&(/^(Thắp nhang|Lắc ống)/.test(btn.textContent)))btn.click();});
+      if(!btn.hidden&&!btn.disabled&&(/^(Thắp|Lắc ống)/.test(btn.textContent)))btn.click();});
     scene.addEventListener("pointerup",e=>{
       if(!downAt)return;const dx=e.clientX-downAt[0],dy=e.clientY-downAt[1];downAt=null;
       if(dx*dx+dy*dy>81)return;
       if(drawn&&drawn.stick){dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:drawn.stick}));return;}
-      if(!btn.hidden&&!btn.disabled&&(/^(Thắp nhang|Lắc ống)/.test(btn.textContent)))btn.click();
+      if(!btn.hidden&&!btn.disabled&&(/^(Thắp|Lắc ống)/.test(btn.textContent)))btn.click();
     });}
   const navAsk=$("navAsk");
   if(navAsk&&document.querySelector(".stage"))navAsk.addEventListener("click",e=>{
