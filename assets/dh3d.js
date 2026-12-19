@@ -280,7 +280,7 @@ function init(cv, mini) {
   const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 18 : 20, mini ? 12 : 16);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
-  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, 14);
+  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 10 : 14);
   const lanTasselGeo = new THREE.CylinderGeometry(0.02, 0.075, 0.42, mini ? 8 : 10);
   const lanTasselMat = new THREE.MeshStandardMaterial({ color: 0xc0442c, roughness: 0.9 });
   [-2.15, 2.15].forEach((lx, li) => {
@@ -364,7 +364,7 @@ function init(cv, mini) {
   });
   { /* dinh dong quanh bung: 18 dinh gop 1 InstancedMesh (18 -> 1 draw call) */
     const studs = new THREE.InstancedMesh(
-      new THREE.SphereGeometry(0.016, mini ? 8 : 8, mini ? 6 : 6), gold, 18);
+      new THREE.SphereGeometry(0.016, mini ? 6 : 8, mini ? 5 : 6), gold, 18);
     const sm = new THREE.Matrix4();
     for (let i = 0; i < 18; i++) {
       const a = i / 18 * Math.PI * 2;
@@ -424,14 +424,14 @@ function init(cv, mini) {
     { x: -0.078, z: 0.022, tz: 0.075, tx: -0.045, len: 0.70 },
     { x: 0, z: -0.038, tz: -0.018, tx: 0.035, len: 0.77 },
     { x: 0.078, z: 0.022, tz: -0.075, tx: -0.045, len: 0.70 }];
-  const incFootGeo = new THREE.CylinderGeometry(0.0095, 0.0105, 0.30, mini ? 8 : 8);
+  const incFootGeo = new THREE.CylinderGeometry(0.0095, 0.0105, 0.30, mini ? 6 : 8);
   const incFootMat = new THREE.MeshStandardMaterial({ color: 0xb03a24, roughness: 0.5 });
-  const incCollarGeo = new THREE.CylinderGeometry(0.0135, 0.0135, 0.02, mini ? 8 : 9);
+  const incCollarGeo = new THREE.CylinderGeometry(0.0135, 0.0135, 0.02, mini ? 6 : 9);
   const incBodyMat = new THREE.MeshStandardMaterial({ map: powderTex, roughness: 0.96 });
   const incBodyGeo = {};
-  const incAshGeo = new THREE.CylinderGeometry(0.0125, 0.0135, 0.05, mini ? 8 : 9);
+  const incAshGeo = new THREE.CylinderGeometry(0.0125, 0.0135, 0.05, mini ? 6 : 9);
   const incAshMat = new THREE.MeshStandardMaterial({ color: 0x9a8f7d, roughness: 1 });
-  const incEmberGeo = new THREE.SphereGeometry(0.0165, mini ? 8 : 10, mini ? 6 : 8);
+  const incEmberGeo = new THREE.SphereGeometry(0.0165, mini ? 6 : 10, mini ? 5 : 8);
   const incenseSticks = stickSpots.map((spot, ii) => {
     const g = new THREE.Group();
     g.position.set(spot.x, 0.47, spot.z);
@@ -442,7 +442,7 @@ function init(cv, mini) {
     collar.position.y = 0.205; g.add(collar);
     const bodyH = spot.len - 0.30;
     if (!incBodyGeo[bodyH]) incBodyGeo[bodyH] =
-      new THREE.CylinderGeometry(0.0135, 0.0175, bodyH, mini ? 8 : 9);
+      new THREE.CylinderGeometry(0.0135, 0.0175, bodyH, mini ? 6 : 9);
     const body = shadowed(new THREE.Mesh(incBodyGeo[bodyH], incBodyMat));
     body.position.y = 0.20 + bodyH / 2; g.add(body);
     const ashTip = new THREE.Mesh(incAshGeo, incAshMat);
@@ -575,7 +575,7 @@ function init(cv, mini) {
     const dz=v=>Math.abs(v)<0.05?0:v;
     tx=dz(Math.max(-1,Math.min(1,ev.gamma/28)));ty=dz(Math.max(-1,Math.min(1,(ev.beta-45)/35)));}},{passive:true});
 
-  const quality={dpr:Math.min(devicePixelRatio||1,mini?1.5:isBurner?1.75:2),frames:0,slow:0,level:0};
+  const quality={dpr:Math.min(devicePixelRatio||1,mini?1.5:isBurner?1.75:2),frames:0,slow:0,fast:0,level:0};
   let lastRW = 0, lastRH = 0, lastRD = 0;
   function resize() {
     const w = cv.clientWidth || 360, h = cv.clientHeight || 340;
@@ -598,6 +598,7 @@ function init(cv, mini) {
   resize(); addEventListener("resize", resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
   setTimeout(resize, 350);
+  const applyQuality=()=>{quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
 
   let visible = true, rafOn = false, frameNo = 0;
   const clock = new THREE.Clock();
@@ -622,10 +623,9 @@ function init(cv, mini) {
     lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
-    if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2||idleScene)?0.05:0.027))quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
-      if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
-        quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);
-        if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;} resize();}}
+    if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2||idleScene)?0.05:0.027)){quality.slow++;quality.fast=Math.max(0,quality.fast-120);} else {quality.slow=Math.max(0,quality.slow-2);quality.fast++;}
+      if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;quality.fast=0;applyQuality();}
+      else if(quality.level>0&&quality.fast>1500){quality.level--;quality.frames=0;quality.slow=0;quality.fast=0;applyQuality();}}
     { const shT = reduced?shakeTarget*0.12:shakeTarget; if (Math.abs(shT-shake)>0.0001) shake += (shT-shake)*(1-Math.exp(-dt*7)); else shake = shT; }
     if(reduced){px=0;py=0;} else if (Math.abs(tx-px)>0.0001||Math.abs(ty-py)>0.0001){ const pk=1-Math.exp(-dt*3); px += (tx-px)*pk; py += (ty-py)*pk; } else { px=tx; py=ty; }
     const sway = reduced ? 0 : Math.sin(t * 0.55) * 0.035;
@@ -639,7 +639,7 @@ function init(cv, mini) {
       vaseG.rotation.z=Math.sin(t*0.8+1.3)*0.012;}
     frameNo++;
     if (!isBurner && (shake > 0.02 || shakeTarget)) layoutSticks(t, shake);
-    else if (!isBurner && !reduced && frameNo % 24 === 0) layoutSticks(t*0.06, 0.5);
+    else if (!isBurner && !reduced && frameNo % 24 === 0) layoutSticks(t*0.02, 0.15);
     const decoTick = reduced || frameNo % 2 === 0 || !(mini || idleScene);
     for (let li = 0; li < lanterns.length; li++) { const L = lanterns[li];
       if (!decoTick) break;

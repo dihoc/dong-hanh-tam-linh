@@ -377,12 +377,6 @@ body.homeApp #luHint{z-index:4}
 #xamResult .xamRead b.xamReadHead{display:block;font-family:Lora,Georgia,serif;font-size:21px;color:#8c2f22;margin-bottom:8px}
 .xamReadWait{font-size:17.5px!important}
 html body.homeApp.xamKeo #xamResult{display:block!important}
-/* menuDay1606 thay bao mat menu day: 5 muc co dinh moi kho man hinh */
-html body.homeApp .dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr)!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:95!important;background:rgba(33,21,16,.96)!important;border-top:1px solid rgba(217,169,79,.55)!important;padding:6px calc(4px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left))!important;box-shadow:0 -14px 34px rgba(0,0,0,.35)!important}
-html body.homeApp .dh-bottomnav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:56px!important;padding:5px 2px!important;color:#e6d3ab!important;text-decoration:none!important;font-size:13px!important;font-weight:700!important;line-height:1.2!important;text-align:center!important}
-html body.homeApp .dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto!important}
-html body.homeApp .dh-bottomnav a.dh-on{background:rgba(201,155,74,.22)!important;color:#ffe9a8!important;border-radius:12px!important}
-html body.homeApp.kb .dh-bottomnav{display:grid!important}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219m"></head>
 <body class="homeApp">
@@ -1007,7 +1001,7 @@ let fuPendingRef=null;
         if(!d||!d.ok) throw new Error(d&&d.error||"xamnew");
         drawn=d;window.xamNewRef=null;
         if(typeof d.balance==="number")msg.textContent="Đã trừ 10 điểm, con còn "+d.balance+" điểm.";
-        heroShow(d,()=>keoStep(d),2600);
+        heroShow(d,()=>keoStep(d));
       }catch(e){ nb.disabled=false; nb.textContent="Xin quẻ khác · 10 điểm";
         document.querySelector(".xamControls").style.display="block"; msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư và nhận điểm miễn phí nhé.":"Mạng đang chập chờn, con bấm xin quẻ khác lại giúp thầy nhé, thầy giữ nguyên mã lượt này nên không trừ trùng đâu.";
         msg.scrollIntoView({behavior:"smooth",block:"center"}); }
@@ -1037,7 +1031,7 @@ let fuPendingRef=null;
       const keoRef="keo"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
       try{
         const k=await xamFetch("/agent/xam/keo",{deviceId:dev,ref:keoRef},
-          {timeout:12000,onRetry:()=>{msg.textContent="Mạng chậm, thầy đang gieo keo lại cho con…";}});
+          {timeout:25000,onRetry:()=>{msg.textContent="Mạng chậm, thầy đang gieo keo lại cho con…";}});
         clearTimeout(keoWait);
         if(!k||!k.ok) throw new Error("keo");
         if(k.keo){ $("keoA").className=k.keo[0]?"":"flat"; $("keoB").className=k.keo[1]?"":"flat"; }
@@ -1059,7 +1053,7 @@ let fuPendingRef=null;
   async function call(checkOnly){
     const d=await xamFetch("/agent/xam",{deviceId:dev,checkOnly:!!checkOnly,
         wish:$("xamWish").value.trim()},
-      {timeout:12000,onRetry:i=>{msg.textContent="Mạng đang chậm, thầy vẫn lắc ống và thử lại cho con (lần "+(i+1)+")…";}});
+      {timeout:25000,onRetry:i=>{msg.textContent="Mạng đang chậm, thầy vẫn lắc ống và thử lại cho con (lần "+(i+1)+")…";}});
     if(!d||!d.ok) throw new Error("xam");
     return d;
   }
@@ -1079,7 +1073,7 @@ let fuPendingRef=null;
       drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
-      heroShow(d,()=>keoStep(d),2600);
+      heroShow(d,()=>keoStep(d));
     }catch(e){
       drawing=false; xamPhase="ritual"; hideStick(); unlockScroll();
       wrap.classList.remove("shaking"); btn.hidden=false; btn.disabled=false;
@@ -1907,8 +1901,8 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<link rel="modulepreload" href="assets/dh3d.js?v=20261219bh">
-<script type="module" src="assets/dh3d.js?v=20261219bh"></script>
+<link rel="modulepreload" href="assets/dh3d.js?v=20261219bi">
+<script type="module" src="assets/dh3d.js?v=20261219bi"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/vendor/confetti.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219b" defer></script>
 <script>/* kiemkhach1618: ?lang= duoc ghi nho, man xin xam chinh theo tieng khach (en/th/ko/ja/es). Loi luan may chu van tieng Viet, ghi ro tren man hinh. */
 (function(){var L=new URLSearchParams(location.search).get("lang");var OK=["en","th","ko","ja","es"];
