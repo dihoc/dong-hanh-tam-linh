@@ -391,3 +391,9 @@ nav.menu #fontBtn,nav.menu #langSel{color:#f3dfae!important;background:rgba(255,
 #recoveryOnce .ghost{background:transparent!important;color:#f5efe4!important;border:2px solid #f5efe4!important}
 main .dh-dark,main .dh-dark p,main .dh-dark li,main .dh-dark b,main .dh-dark span{color:#f5efe4!important}
 button:disabled{opacity:.75}
+
+/* 19/12 13:00 thay: khung xem them kho xem, luan cuon trong khung hep.
+   Bo khung cuon long: loi thoai/luan chay toan trang, chu ro lon. */
+body.homeApp #log,#log{max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important}
+body.homeApp #todayBox,body.homeApp #crisis{max-height:none!important;overflow:visible!important}
+#log .msg,#xamResult .xamRead,.fuAnswer{font-size:18px!important;line-height:1.75!important}

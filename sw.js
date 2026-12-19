@@ -1,8 +1,8 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy con. Việc nạp điểm và tài khoản
    vẫn cần mạng, thầy không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-v106';
-var CORE = ['/offline.html', '/hoi-thay.html', '/chia-se.html', '/nhat-ky.html', '/diem.html', '/logo.svg', '/manifest.webmanifest', '/giay.css?v=20261219j', '/i18n.js?v=20261218a', '/pwa.js?v=20261218b', '/ui.css?v=20261218a', '/ui.js?v=20261219a', '/gon.css?v=20261216p', '/gon.js?v=20261216e', '/chat.css?v=20261216p', '/tuong-tay.js?v=20261218a', '/base.js?v=20261218c', '/account.js?v=20261218a', 'https://api.lll.vn/icon-192.png'];
+var CACHE = 'dong-hanh-v107';
+var CORE = ['/offline.html', '/hoi-thay.html', '/chia-se.html', '/nhat-ky.html', '/diem.html', '/logo.svg', '/manifest.webmanifest', '/giay.css?v=20261219k', '/i18n.js?v=20261218a', '/pwa.js?v=20261218b', '/ui.css?v=20261218a', '/ui.js?v=20261219a', '/gon.css?v=20261216p', '/gon.js?v=20261216e', '/chat.css?v=20261216p', '/tuong-tay.js?v=20261218a', '/base.js?v=20261218c', '/account.js?v=20261218a', 'https://api.lll.vn/icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
