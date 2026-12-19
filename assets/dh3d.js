@@ -91,7 +91,7 @@ function init(cv, mini) {
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
-  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 32 : 36), woodTable));
+  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 28 : 32), woodTable));
   table.position.y = -0.1; root.add(table);
   const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 6, mini ? 28 : 32), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
@@ -121,7 +121,7 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 40 : 44), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 36 : 40), woodDark));
   tubeG.add(tube);
   const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 20 : 24),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
@@ -277,7 +277,7 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 14 : 18, mini ? 10 : 14);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 12 : 16, mini ? 9 : 12);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
   const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 10 : 14);
@@ -337,7 +337,7 @@ function init(cv, mini) {
     [0.33, 0.42], [0.385, 0.455], [0.40, 0.475], [0.375, 0.49], [0.34, 0.475],
     [0.325, 0.44], [0.32, 0.41]].map(p => new THREE.Vector2(p[0], p[1]));
   bowlG.add(shadowed(new THREE.Mesh(
-    new THREE.LatheGeometry(bowlProfile, mini ? 20 : 32), bronzeMat)));
+    new THREE.LatheGeometry(bowlProfile, mini ? 18 : 28), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
     const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 6, mini ? 20 : 32), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
@@ -392,7 +392,7 @@ function init(cv, mini) {
     g.addColorStop(0, "rgba(70,58,40,.55)"); g.addColorStop(1, "rgba(70,58,40,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 14 : 20, mini ? 8 : 10),
+  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 12 : 18, mini ? 7 : 9),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
   const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 6, mini ? 16 : 24),
@@ -479,7 +479,7 @@ function init(cv, mini) {
   const vaseG = new THREE.Group(); vaseG.position.set(isAltar ? 1.62 : 1.5, 0, isAltar ? -0.15 : 0.8); if (isAltar) vaseG.scale.setScalar(0.92); root.add(vaseG);
   const vaseProfile = [[0.001, 0], [0.19, 0], [0.26, 0.1], [0.27, 0.34], [0.15, 0.58], [0.13, 0.72], [0.17, 0.78]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 16 : 24),
+  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 14 : 20),
     physMat({ color: 0x9db8a4, roughness: 0.18, clearcoat: 0.9, clearcoatRoughness: 0.15 }))));
   const branchMat = new THREE.MeshStandardMaterial({ color: 0x4a2f1c, roughness: 0.95 });
   const blossomMat = new THREE.MeshStandardMaterial({ color: 0xf2b8c6, roughness: 0.7,
@@ -601,7 +601,7 @@ function init(cv, mini) {
   setTimeout(resize, 350);
   const dprCap=mini?1.5:isBurner?1.75:((window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<640)?1.5:2);const applyQuality=()=>{quality.dpr=Math.min(dprCap,(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level]);const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
 
-  let visible = true, rafOn = false, frameNo = 0;
+  let visible = true, rafOn = false, frameNo = 0, swayVal = 0, bobVal = 0, tiltVal = 0;
   const clock = new THREE.Clock();
   function kick() { if (!rafOn && visible && !document.hidden && !ctxLost) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
   new IntersectionObserver(en => { visible = en[0].isIntersecting && en[0].intersectionRatio >= 0.02; kick(); }, { threshold: [0, 0.02] }).observe(cv);
@@ -629,14 +629,18 @@ function init(cv, mini) {
       else if(quality.level>0&&quality.fast>1500){quality.level--;quality.frames=0;quality.slow=0;quality.fast=0;applyQuality();}}
     { const shT = reduced?shakeTarget*0.12:shakeTarget; if (Math.abs(shT-shake)>0.0001) shake += (shT-shake)*(1-Math.exp(-dt*7)); else shake = shT; }
     if(reduced){px=0;py=0;} else if (Math.abs(tx-px)>0.0001||Math.abs(ty-py)>0.0001){ const pk=1-Math.exp(-dt*3); px += (tx-px)*pk; py += (ty-py)*pk; } else { px=tx; py=ty; }
-    const sway = reduced ? 0 : Math.sin(t * 0.55) * 0.035;
-    root.rotation.y = sway + px * 0.14;
+    if (reduced) swayVal = 0;
+    else if (!(mini || idleScene) || frameNo % 2 === 0) swayVal = Math.sin(t * 0.55) * 0.035;
+    root.rotation.y = swayVal + px * 0.14;
     root.rotation.x = py * 0.045;
     if (!reduced) { tubeG.rotation.y += dt * ((0.42 + shake * 2.6) * (quality.level ? 0.65 : 1) + dragVel); if (!dragging && dragVel) { dragVel *= Math.exp(-dt * 1.8); if (Math.abs(dragVel)<0.0001) dragVel=0; } }
     if (shake > 0.001) { tubeG.rotation.z = shake * Math.sin(t * 42) * 0.085;
       tubeG.rotation.x = shake * Math.cos(t * 37) * 0.05; } else { tubeG.rotation.z = 0; tubeG.rotation.x = 0; }
-    tubeG.position.y = 0.045 + (shake > 0.001 ? shake * Math.abs(Math.sin(t * 26)) * 0.09 : 0) + (reduced?0:Math.sin(t*1.15)*0.012);
-    if(!reduced){tubeG.rotation.z+=Math.sin(t*0.9)*0.008;
+    if (reduced) bobVal = 0;
+    else if (!(mini || idleScene) || frameNo % 2 === 0) bobVal = Math.sin(t * 1.15) * 0.012;
+    tubeG.position.y = 0.045 + (shake > 0.001 ? shake * Math.abs(Math.sin(t * 26)) * 0.09 : 0) + bobVal;
+    if(!reduced){if(!(mini||idleScene)||frameNo%2===0) tiltVal=Math.sin(t*0.9)*0.008;
+      tubeG.rotation.z+=tiltVal;
       if(!(mini||idleScene)||frameNo%2===0){gate.rotation.z=Math.sin(t*0.22)*0.02;
       vaseG.rotation.z=Math.sin(t*0.8+1.3)*0.012;}}
     frameNo++;
