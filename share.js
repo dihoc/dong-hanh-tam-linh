@@ -1,7 +1,12 @@
 /* Nut chia se lon o moi ket qua (thay phe 13:51 19/12/2026 khong thay nut
    chia se): Facebook, Zalo, TikTok, sao chep link. TikTok khong co duong
    chia se web truc tiep nen nut TikTok sao chep link roi mo trang dang
-   video de con dan kem. */
+   video de con dan kem.
+   zalo1826: CAM dung zalo.me/share?url= (duong khong ton tai, Zalo day
+   sang App Store/Google Play ke ca khi da cai Zalo, thay bao 18:26
+   19/12/2026). Dien thoai dung navigator.share (bang chia se cua may,
+   chon Zalo trong do); may khong co bang chia se thi sao chep link +
+   mo duong chia se chinh thuc button-share.zalo.me/share_external. */
 (function () {
   function shareUrl() {
     try {
@@ -27,11 +32,11 @@
     var u = shareUrl();
     var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
     var ue = encodeURIComponent(u);
-    return '<div class="dhShare" style="margin:16px 0 6px">'
+    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:16px 0 6px">'
       + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#2b2118">Chia sẻ cho bạn bè cùng xem</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">Chia sẻ Facebook</a>'
-      + '<a href="https://zalo.me/share?url=' + ue + '" target="_blank" rel="noopener" style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</a>'
+      + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</button>'
       + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#161823">Chia sẻ TikTok</button>'
       + '<button type="button" data-dh-copy style="' + BTN + ';background:#8c2f22">Sao chép link</button>'
       + '</div>'
@@ -50,6 +55,29 @@
         copyText(shareUrl(), function () {
           if (msg) msg.textContent = "Đã sao chép link. Con dán gửi bạn bè nhé.";
         });
+      };
+      var zl = bar.querySelector("[data-dh-zalo]");
+      if (zl) zl.onclick = function () {
+        var url = shareUrl();
+        var text = "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí";
+        try { text = decodeURIComponent(bar.getAttribute("data-dh-text") || "") || text; } catch (e) {}
+        function fallback() {
+          var d = "";
+          try { d = btoa(JSON.stringify({ url: url })); } catch (e) {}
+          if (d) window.open("https://button-share.zalo.me/share_external?d=" + encodeURIComponent(d), "_blank", "noopener");
+          copyText(url, function () {
+            if (msg) msg.textContent = "Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé.";
+          });
+        }
+        if (navigator.share) {
+          if (msg) msg.textContent = "Con chọn Zalo trong bảng chia sẻ nhé.";
+          navigator.share({ title: "Đồng Hành Tâm Linh", text: text, url: url }).then(function () {
+            if (msg) msg.textContent = "";
+          }, function (err) {
+            if (err && err.name === "AbortError") { if (msg) msg.textContent = ""; return; }
+            fallback();
+          });
+        } else fallback();
       };
       var tt = bar.querySelector("[data-dh-tiktok]");
       if (tt) tt.onclick = function () {
