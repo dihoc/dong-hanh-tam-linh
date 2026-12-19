@@ -281,11 +281,11 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 20 : 40, mini ? 14 : 28);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 20 : 32, mini ? 14 : 22);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
-  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 20);
-  const lanTasselGeo = new THREE.CylinderGeometry(0.02, 0.075, 0.42, mini ? 8 : 12);
+  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 16);
+  const lanTasselGeo = new THREE.CylinderGeometry(0.02, 0.075, 0.42, mini ? 8 : 10);
   const lanTasselMat = new THREE.MeshStandardMaterial({ color: 0xc0442c, roughness: 0.9 });
   [-2.15, 2.15].forEach((lx, li) => {
     const g = new THREE.Group(); g.position.set(lx, 4.35, -0.75); root.add(g);
@@ -341,34 +341,34 @@ function init(cv, mini) {
     [0.33, 0.42], [0.385, 0.455], [0.40, 0.475], [0.375, 0.49], [0.34, 0.475],
     [0.325, 0.44], [0.32, 0.41]].map(p => new THREE.Vector2(p[0], p[1]));
   bowlG.add(shadowed(new THREE.Mesh(
-    new THREE.LatheGeometry(bowlProfile, mini ? 48 : 64), bronzeMat)));
+    new THREE.LatheGeometry(bowlProfile, mini ? 48 : 56), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, mini ? 6 : 8, mini ? 32 : 60), bronzeDark));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, mini ? 6 : 8, mini ? 32 : 48), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
   });
-  const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, mini ? 6 : 10, mini ? 32 : 56), bronzeDark));
+  const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, mini ? 6 : 8, mini ? 32 : 44), bronzeDark));
   footRing.rotation.x = Math.PI / 2; footRing.position.y = 0.06; bowlG.add(footRing);
   for (let i = 0; i < 3; i++) { /* ba chan lu */
     const a = Math.PI / 2 + i * Math.PI * 2 / 3;
-    const foot = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.058, mini ? 10 : 16, mini ? 8 : 12), bronzeDark));
+    const foot = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.058, mini ? 10 : 12, mini ? 8 : 9), bronzeDark));
     foot.scale.set(1, 0.72, 1.25);
     foot.position.set(Math.cos(a) * 0.21, 0.032, Math.sin(a) * 0.21);
     foot.rotation.y = -a; bowlG.add(foot);
   }
   [-1, 1].forEach(side => { /* hai quai lu */
     const handle = shadowed(new THREE.Mesh(
-      new THREE.TorusGeometry(0.115, 0.021, mini ? 6 : 10, mini ? 20 : 32, Math.PI), bronzeMat));
+      new THREE.TorusGeometry(0.115, 0.021, mini ? 6 : 8, mini ? 20 : 24, Math.PI), bronzeMat));
     handle.position.set(side * 0.40, 0.39, 0);
     handle.rotation.z = side > 0 ? -Math.PI / 2 : Math.PI / 2;
     handle.rotation.y = side * 0.18; bowlG.add(handle);
     [-0.115, 0.115].forEach(dy => {
-      const lug = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.03, mini ? 8 : 12, mini ? 6 : 10), bronzeDark));
+      const lug = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.03, mini ? 8 : 10, mini ? 6 : 8), bronzeDark));
       lug.position.set(side * 0.40, 0.39 + dy, 0); bowlG.add(lug);
     });
   });
   { /* dinh dong quanh bung: 18 dinh gop 1 InstancedMesh (18 -> 1 draw call) */
     const studs = new THREE.InstancedMesh(
-      new THREE.SphereGeometry(0.016, mini ? 8 : 10, mini ? 6 : 8), gold, 18);
+      new THREE.SphereGeometry(0.016, mini ? 8 : 8, mini ? 6 : 6), gold, 18);
     const sm = new THREE.Matrix4();
     for (let i = 0; i < 18; i++) {
       const a = i / 18 * Math.PI * 2;
@@ -383,7 +383,7 @@ function init(cv, mini) {
     x.fillStyle = "#f7e8c9"; x.font = "128px Georgia,serif";
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 128, 136);
   });
-  const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, mini ? 24 : 40),
+  const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, mini ? 24 : 32),
     new THREE.MeshStandardMaterial({ map: luMedTex, transparent: true, roughness: 0.5, metalness: 0.25 }));
   luMed.position.set(0, 0.25, 0.416); bowlG.add(luMed);
   const ashTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 256, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return; if (mini) { x.scale(.5, .5); w = 256; h = 256; }
@@ -396,10 +396,10 @@ function init(cv, mini) {
     g.addColorStop(0, "rgba(70,58,40,.55)"); g.addColorStop(1, "rgba(70,58,40,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 24 : 36, mini ? 12 : 18),
+  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 24 : 30, mini ? 12 : 15),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
-  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, mini ? 6 : 10, mini ? 28 : 64),
+  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, mini ? 6 : 8, mini ? 28 : 48),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
   tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); if (!bowlHidden) root.add(tapRing);
   const emberLight = bowlHidden ? { intensity: 0 } : new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
@@ -428,14 +428,14 @@ function init(cv, mini) {
     { x: -0.078, z: 0.022, tz: 0.075, tx: -0.045, len: 0.70 },
     { x: 0, z: -0.038, tz: -0.018, tx: 0.035, len: 0.77 },
     { x: 0.078, z: 0.022, tz: -0.075, tx: -0.045, len: 0.70 }];
-  const incFootGeo = new THREE.CylinderGeometry(0.0095, 0.0105, 0.30, mini ? 8 : 10);
+  const incFootGeo = new THREE.CylinderGeometry(0.0095, 0.0105, 0.30, mini ? 8 : 8);
   const incFootMat = new THREE.MeshStandardMaterial({ color: 0xb03a24, roughness: 0.5 });
-  const incCollarGeo = new THREE.CylinderGeometry(0.0135, 0.0135, 0.02, mini ? 8 : 12);
+  const incCollarGeo = new THREE.CylinderGeometry(0.0135, 0.0135, 0.02, mini ? 8 : 9);
   const incBodyMat = new THREE.MeshStandardMaterial({ map: powderTex, roughness: 0.96 });
   const incBodyGeo = {};
-  const incAshGeo = new THREE.CylinderGeometry(0.0125, 0.0135, 0.05, mini ? 8 : 12);
+  const incAshGeo = new THREE.CylinderGeometry(0.0125, 0.0135, 0.05, mini ? 8 : 9);
   const incAshMat = new THREE.MeshStandardMaterial({ color: 0x9a8f7d, roughness: 1 });
-  const incEmberGeo = new THREE.SphereGeometry(0.0165, mini ? 8 : 12, mini ? 6 : 10);
+  const incEmberGeo = new THREE.SphereGeometry(0.0165, mini ? 8 : 10, mini ? 6 : 8);
   const incenseSticks = stickSpots.map((spot, ii) => {
     const g = new THREE.Group();
     g.position.set(spot.x, 0.47, spot.z);
@@ -446,7 +446,7 @@ function init(cv, mini) {
     collar.position.y = 0.205; g.add(collar);
     const bodyH = spot.len - 0.30;
     if (!incBodyGeo[bodyH]) incBodyGeo[bodyH] =
-      new THREE.CylinderGeometry(0.0135, 0.0175, bodyH, mini ? 8 : 12);
+      new THREE.CylinderGeometry(0.0135, 0.0175, bodyH, mini ? 8 : 9);
     const body = shadowed(new THREE.Mesh(incBodyGeo[bodyH], incBodyMat));
     body.position.y = 0.20 + bodyH / 2; g.add(body);
     const ashTip = new THREE.Mesh(incAshGeo, incAshMat);
@@ -628,7 +628,7 @@ function init(cv, mini) {
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2||idleScene)?0.05:0.027))quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
-        quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];key.shadow.mapSize.set(quality.level===2?512:quality.level?1024:2048,quality.level===2?512:quality.level?1024:2048);
+        quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1536,1024,512][quality.level];key.shadow.mapSize.set(shSz,shSz);
         if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;} resize();}}
     shake += ((reduced?shakeTarget*0.12:shakeTarget) - shake) * (1-Math.exp(-dt*7));
     const pk=reduced?0:(1-Math.exp(-dt*3)); px += (tx - px) * pk; py += (ty - py) * pk; if(reduced){px=0;py=0;}
