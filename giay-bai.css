@@ -58,3 +58,7 @@ a{color:#A33E22}
 article,main{max-width:720px;margin:0 auto}
 button,a.btn,.btn{min-height:52px;border-radius:12px!important}
 @media(min-width:1024px){main{max-width:1120px}article{max-width:720px}}
+
+/* kiemKhach2118: link hop moi cuoi bai son dam tren kem, khong de vang nhat ui.css thang .cta a */
+.cta a{color:#A33E22!important}
+.cta p{color:#173831!important}
