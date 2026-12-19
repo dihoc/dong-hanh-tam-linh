@@ -300,7 +300,7 @@ function init(cv, mini) {
   });
 
   /* ---- bat huong + khoi ---- */
-  const bowlG = new THREE.Group(); bowlG.position.set(-1.45, 0, 1.0); bowlG.scale.setScalar(1.32); root.add(bowlG);
+  const bowlG = new THREE.Group(); bowlG.position.set(0, 0, 1.55); bowlG.scale.setScalar(1.32); root.add(bowlG);
   const bowlProfile = [[0.001, 0.02], [0.2, 0.02], [0.3, 0.08], [0.36, 0.2], [0.37, 0.27], [0.33, 0.29]]
     .map(p => new THREE.Vector2(p[0], p[1]));
   bowlG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(bowlProfile, 48), bronze)));
@@ -309,9 +309,9 @@ function init(cv, mini) {
   ash.rotation.x = -Math.PI / 2; ash.position.y = 0.27; bowlG.add(ash);
   const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.018, 10, 64),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
-  tapRing.rotation.x = Math.PI / 2; tapRing.position.set(-1.45, 0.04, 1.0); root.add(tapRing);
+  tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, 1.55); root.add(tapRing);
   const emberLight = new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
-  emberLight.position.set(-1.45, 1.35, 1.0); root.add(emberLight);
+  emberLight.position.set(0, 1.35, 1.55); root.add(emberLight);
   const emberMats = [];
   let litCount = mini ? 3 : 0, smokeAmt = mini ? 1 : 0;
   addEventListener("dhtl-incense", ev => { if (!mini && ev.detail) litCount = Math.max(0, Math.min(3, ev.detail.count | 0)); });
@@ -494,8 +494,8 @@ function init(cv, mini) {
       m.color.setHex(on ? 0xff6a2a : 0x8a5a3a); });
     smokes.forEach(sp => { sp.visible = smokeOn; if (!smokeOn) return;
       const u = reduced ? 0.4 : (t * 0.11 + sp.userData.ph) % 1;
-      sp.position.set(-1.45 + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
-        1.3 + u * 2.1, 1.0 + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
+      sp.position.set(0 + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
+        1.3 + u * 2.1, 1.55 + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
       const sc = 0.2 + u * 0.8; sp.scale.set(sc, sc * 1.55, 1);
       sp.material.opacity = Math.sin(u * Math.PI) * 0.5 * smokeAmt; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.3*(sp.userData.ph>0.5?1:-1));
     });
