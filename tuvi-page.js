@@ -100,7 +100,7 @@ function gridHTML(ds){
  var thanPl=fc.palaces.find(function(p){return p.isThan});
  var yy=(ds.pillars.raw.year.can%2===0?"Dương":"Âm")+(ds.profile.gender==="nam"?" Nam":ds.profile.gender==="nu"?" Nữ":"");
  var center="<div class=\"lsCenter\"><span class=\"lsZodiacBig\" aria-hidden=\"true\">"+CON_GIAP[ds.pillars.raw.year.chi]+"</span><b>LÁ SỐ ĐÃ LẬP</b>"+
-  "<div>Ngày lập dương lịch "+esc(ds.profile.dob)+" · âm lịch "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+"</div>"+
+  "<div>Ngày sinh dương lịch "+esc(ds.profile.dob)/*kiemKhach0211: ngay sinh khong phai ngay lap la so*/+" · âm lịch "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+"</div>"+
   "<div>Giờ "+CHI[ds.profile.hourChi-1]+" · "+yy+" · năm "+esc(ds.pillars.year)+"</div>"+
   "<div>Bản mệnh: <b>"+esc(B.napAmName(ds.pillars.raw.year))+"</b></div>"+
   "<div>Cục: <b>"+esc(B.CUC_NAME[ds.chart.cucEl])+"</b> · Thân cư "+esc(thanPl?thanPl.name:"")+"</div>"+
@@ -361,7 +361,7 @@ function computeFrom(b){
  else if(tz!==7)basis+=" Giờ ở nơi sinh theo UTC"+(tz>=0?"+":"")+tz+", thầy đã quy đổi về giờ Việt Nam là "+pad2(vnHour)+":"+pad2(vnMinute)+" ngày "+fmtDate(vnDate)+".";
  else basis+=" Giờ sinh theo giờ Việt Nam.";
  if(vnHour>=23)basis+=" Sinh vào 23 giờ nên ngày lập lá số tính sang hôm sau: "+fmtDate(eff)+".";
- else basis+=" Ngày lập lá số: "+fmtDate(eff)+".";
+ else basis+=" Ngày sinh thầy dùng để lập lá số: "+fmtDate(eff)+".";/*kiemKhach0211*/
  basis+=" Âm lịch của ngày lập: "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+", giờ "+CHI[hourChi-1]+".";
  if(young)basis+=" "+(subject==="self"?"Con":"Bé")+" năm nay khoảng "+age+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.";
  var ctx={subject:subject,label:label,age:age,young:young,basis:basis};
