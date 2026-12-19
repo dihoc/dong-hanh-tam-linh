@@ -84,7 +84,7 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 6, mini ? 32 : 40), gold));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 6, mini ? 32 : 36), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
   const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 18 : 24),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
@@ -96,11 +96,11 @@ function init(cv, mini) {
   const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 6, mini ? 24 : 28), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
   const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 18 : 24), velvet));
-  cloth.position.y = 0.022; root.add(cloth);
+  cloth.position.y = 0.022; cloth.castShadow = false; root.add(cloth);
   const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, 6, mini ? 18 : 24), gold);
   clothRing.rotation.x = Math.PI / 2; clothRing.position.y = 0.046; root.add(clothRing);
   const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 18 : 24), woodTable));
-  pedestal.position.y = -0.36; root.add(pedestal);
+  pedestal.position.y = -0.36; pedestal.castShadow = false; root.add(pedestal);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 16 : 24),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; floor.receiveShadow = true; floor.visible = !mini; root.add(floor);
@@ -121,7 +121,7 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 32 : 36), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 28 : 32), woodDark));
   tubeG.add(tube);
   const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 20 : 24),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
@@ -134,7 +134,7 @@ function init(cv, mini) {
     new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 18 : 24, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
-  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 384, isBurner ? 64 : mini ? 256 : 384, (x) => { if (isBurner) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
+  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 320, isBurner ? 64 : mini ? 256 : 320, (x) => { if (isBurner) return; x.scale(mini ? .5 : .625, mini ? .5 : .625);
     x.clearRect(0, 0, 512, 512);
     x.beginPath(); x.arc(256, 256, 238, 0, 7); x.fillStyle = "#8c2f22"; x.fill();
     x.lineWidth = 13; x.strokeStyle = "#d9a94f"; x.stroke();
@@ -162,7 +162,7 @@ function init(cv, mini) {
   const tipGeo = new THREE.BoxGeometry(0.064, 0.17, 0.022); tipGeo.translate(0, 0.08, 0);
   const tipMat = new THREE.MeshStandardMaterial({ color: 0x93331f, roughness: 0.78 });
   const tips = new THREE.InstancedMesh(tipGeo, tipMat, N);
-  sticks.castShadow = true;
+  sticks.castShadow = false; /* que trong ong bong mo khong thay: bo khoi luot bong do */
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
     v = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color(), topV = new THREE.Vector3();
   const stickBase = [];
@@ -264,7 +264,7 @@ function init(cv, mini) {
   addEventListener("dhtl-xam-hero", ev => { if (isTube && ev.detail) buildHero(ev.detail); });
 
   /* ---- den long ---- */
-  const lanternTex = canvasTex(mini ? 256 : 512, mini ? 192 : 384, (x, w, h) => { x.scale(mini ? .5 : 1, mini ? .5 : 1); w = 512; h = 384;
+  const lanternTex = canvasTex(mini ? 256 : 448, mini ? 192 : 336, (x, w, h) => { x.scale(mini ? .5 : .875, mini ? .5 : .875); w = 512; h = 384;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#c0442c"); g.addColorStop(0.5, "#e0583a"); g.addColorStop(1, "#a83a26");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -277,7 +277,7 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 12 : 16, mini ? 9 : 12);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 12 : 14, mini ? 9 : 11);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
   const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 10 : 14);
@@ -337,7 +337,7 @@ function init(cv, mini) {
     [0.33, 0.42], [0.385, 0.455], [0.40, 0.475], [0.375, 0.49], [0.34, 0.475],
     [0.325, 0.44], [0.32, 0.41]].map(p => new THREE.Vector2(p[0], p[1]));
   bowlG.add(shadowed(new THREE.Mesh(
-    new THREE.LatheGeometry(bowlProfile, mini ? 18 : 28), bronzeMat)));
+    new THREE.LatheGeometry(bowlProfile, mini ? 18 : 24), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
     const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 6, mini ? 16 : 24), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
@@ -394,7 +394,7 @@ function init(cv, mini) {
   });
   const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 12 : 16, mini ? 7 : 8),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
-  ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
+  ash.castShadow = false; ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
   const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 6, mini ? 16 : 20),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
   tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); if (!bowlHidden) root.add(tapRing);
