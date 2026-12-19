@@ -88,14 +88,14 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 16 : 28, mini ? 80 : 160), goldSoft));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 28, mini ? 56 : 160), goldSoft));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 8 : 12, mini ? 64 : 110),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 12, mini ? 48 : 110),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
-  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 56 : 96), woodTable));
+  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 40 : 96), woodTable));
   table.position.y = -0.1; root.add(table);
   const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 14, mini ? 48 : 90), goldSoft));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
@@ -107,7 +107,7 @@ function init(cv, mini) {
   pedestal.position.y = -0.36; root.add(pedestal);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 24 : 48),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; floor.receiveShadow = true; root.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; floor.receiveShadow = true; floor.visible = !mini; root.add(floor);
   /* Bong tiep xuc mem duoi ban tho (ky thuat ContactShadows cua drei, tu dung 0KB) */
   if (!mini) {
     const csC = document.createElement('canvas'); csC.width = csC.height = 256;
@@ -125,7 +125,7 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 64 : 110), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 48 : 110), woodDark));
   tubeG.add(tube);
   const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 28 : 48),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
@@ -279,7 +279,7 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 32 : 56, mini ? 22 : 40);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 24 : 56, mini ? 16 : 40);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
   const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 24);
@@ -520,7 +520,7 @@ function init(cv, mini) {
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
     color: 0xe8c47e, size: 0.026, sizeAttenuation: true, transparent: true, opacity: 0.38,
     blending: THREE.AdditiveBlending, depthWrite: false }));
-  if (mini) dustGeo.setDrawRange(0, 90);
+  if (mini) dustGeo.setDrawRange(0, 60);
   root.add(dust);
 
   /* ---- tuong tac / trang thai ---- */
@@ -690,7 +690,7 @@ function init(cv, mini) {
       tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + Math.sin(t * 2.6) * 0.3; }
     emberLight.intensity = (isTube && !isAltar) ? 0 : smokeAmt * (reduced ? 2.2 : 2.2 + Math.sin(t * 3.4) * 0.5);
     dust.visible = quality.level < 2;
-    if (!mini) { const dn = quality.level ? 90 : 190;
+    { const dn = mini ? (quality.level ? 40 : 60) : (quality.level ? 90 : 190);
       if (dustGeo.drawRange.count !== dn) dustGeo.setDrawRange(0, dn); }
     if (dust.visible) { dust.rotation.y = reduced ? 0 : t * 0.016;
       if(!reduced){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
