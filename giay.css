@@ -414,3 +414,14 @@ footer:not(.site) a{color:var(--son,#8c2f22)!important}
 .fbtn{background:#eee3c8!important;color:#2b2118!important;border:1px solid #d8c49a!important}
 .fbtn.on{background:#8c2f22!important;color:#fff7e6!important}
 [data-dh-share] div{color:#2b2118!important}
+
+/* kiemkhach1548b KiemKhach 19/12 15:58 ho tuong phan tai pham: loi chao Hoi thay
+   chu kem #f5efe4 inline (#log .msg) tren nen giay trong suot = tang hinh;
+   brand/nut header muc tren header son mai vua chot 15:48. Chot goc cuoi
+   giay.css thang inline: loi thoai tren giay chu muc, header thuong
+   brand+nut chu vang kem. The hoi them nen toi (.fuAnswer) giu chu kem. */
+body #log .msg{color:#2b2118!important;background:transparent!important}
+body #log .msg.user{color:#5d5041!important}
+header:not(.site):not(.dh-top) .brand{color:#f3dfae!important}
+header:not(.site):not(.dh-top) .brand small{color:#e6d3ab!important}
+header:not(.site):not(.dh-top) button{color:#f3dfae!important;border-color:rgba(232,207,159,.35)!important;background:rgba(255,240,210,.06)!important}
