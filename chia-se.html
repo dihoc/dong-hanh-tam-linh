@@ -113,7 +113,7 @@ function $(id){return document.getElementById(id)}
 function shareCode(){var c=null;try{c=localStorage.getItem('dhtl_invite_code')}catch(e){}
  if(!c){var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',x='';for(var i=0;i<6;i++)x+=a[Math.floor(Math.random()*a.length)];
   c='DONGHANH-'+x;try{localStorage.setItem('dhtl_invite_code',c)}catch(e){}}return c}
-function inviteLink(){return 'https://lll.vn/?moi='+encodeURIComponent(server?server.code:shareCode())+'&chu-de=chung#hoi'}
+function inviteLink(){return server?'https://lll.vn/?moi='+encodeURIComponent(server.code)+'&chu-de=chung#hoi':'https://lll.vn/'}
 function sessionTok(){try{return localStorage.getItem('dhtl_session')}catch(e){return null}}
 function accountInfo(){try{return JSON.parse(localStorage.getItem('dhtl_account')||'null')}catch(e){return null}}
 function apiCall(path,body){var tok=sessionTok();
@@ -121,7 +121,7 @@ function apiCall(path,body){var tok=sessionTok();
   headers:Object.assign({'Content-Type':'application/json'},tok?{'Authorization':'Bearer '+tok}:{}),
   body:body?JSON.stringify(body):undefined}).then(function(r){return r.json()})}
 function render(){
- $('shareCode').textContent=server?server.code:shareCode();
+ $('shareCode').textContent=server?server.code:(sessionTok()?'Thầy đang lấy mã mời của con…':'Đăng nhập để thầy cấp mã mời');/*kiemkhach1648*/
  var a=accountInfo(),ab=$('authBtn');
  if(sessionTok()&&a&&a.email)ab.textContent='Tài khoản của con · '+a.email+(typeof a.points==='number'?' · '+a.points+' điểm':'');
  else if(sessionTok())ab.textContent='Tài khoản của con';
@@ -223,7 +223,7 @@ function draw(ctx,W,H,t){
  ctx.fillStyle='#5b6a62';ctx.font='500 '+Math.round(W*0.04)+'px system-ui';
  wrap(ctx,dhCardTxt('tagDot'),W/2,y+H*0.09,W*0.72,H*0.052);
  ctx.fillStyle='#17211c';ctx.font='700 '+Math.round(W*0.042)+'px system-ui';
- ctx.fillText(dhCardTxt('invite')+(server?server.code:shareCode()),W/2,H*0.82);
+ ctx.fillText(server?dhCardTxt('invite')+server.code:'lll.vn',W/2,H*0.82);
  ctx.fillStyle='#5b6a62';ctx.font='500 '+Math.round(W*0.034)+'px system-ui';
  ctx.fillText(dhCardTxt('ai'),W/2,H*0.875);
  ctx.fillText('lll.vn',W/2,H*0.93);
@@ -278,7 +278,7 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
   sb.disabled=false;sync();
  }).catch(function(){sb.disabled=false;msg.textContent='Thầy chưa nối được tới máy chủ con ạ. Con thử lại sau ít phút giúp thầy nhé.'});
 };
-$('copyInviteBtn').onclick=function(){
+$('copyInviteBtn').onclick=function(){if(!server){$('copyThanks').innerHTML='Con <a href="tai-khoan.html">đăng nhập</a> trước nhé, thầy cấp mã mời riêng rồi con sao chép gửi bạn bè mới được cộng điểm.';$('copyThanks').scrollIntoView({behavior:'smooth',block:'center'});return}
  var done=function(){$('copyThanks').textContent='Đã sao chép. Con gửi cho bạn bè nhé, người ấy xem thử miễn phí, không cần đăng ký.'};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inviteLink()).then(done,done);
  else{var ta=document.createElement('textarea');ta.value=inviteLink();document.body.appendChild(ta);
