@@ -78,9 +78,7 @@ function init(cv, mini) {
     map: walnut, color: 0x6e4526, roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.4 });
   if (!mini) { woodTable.map = walnut.clone(); woodTable.map.repeat.set(3, 3); woodTable.map.needsUpdate = true; }
   const gold = new THREE.MeshStandardMaterial({ color: 0xc99b4a, metalness: 0.92, roughness: 0.4 });
-  const goldSoft = new THREE.MeshStandardMaterial({ color: 0xc99b4a, metalness: 0.9, roughness: 0.42 });
   const lacquer = physMat({ color: 0x7e2a1e, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.4 });
-  const bronze = new THREE.MeshStandardMaterial({ color: 0x8a6a3b, metalness: 0.95, roughness: 0.38 });
   const bamboo = new THREE.MeshStandardMaterial({ color: 0xb98f52, roughness: 0.92 });
   const velvet = new THREE.MeshStandardMaterial({ color: 0x6e1f14, roughness: 1 });
 
@@ -88,7 +86,7 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 16, mini ? 56 : 112), goldSoft));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 14, mini ? 56 : 96), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
   const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 8, mini ? 48 : 72),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
@@ -97,7 +95,7 @@ function init(cv, mini) {
   /* ---- ban tho ---- */
   const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 40 : 60), woodTable));
   table.position.y = -0.1; root.add(table);
-  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 8, mini ? 36 : 52), goldSoft));
+  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 8, mini ? 36 : 52), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
   const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 32 : 40), velvet));
   cloth.position.y = 0.022; root.add(cloth);
@@ -281,7 +279,7 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 20 : 32, mini ? 14 : 22);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 20 : 28, mini ? 14 : 20);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
   const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 16);
@@ -483,7 +481,7 @@ function init(cv, mini) {
   const vaseG = new THREE.Group(); vaseG.position.set(isAltar ? 1.62 : 1.5, 0, isAltar ? -0.15 : 0.8); if (isAltar) vaseG.scale.setScalar(0.92); root.add(vaseG);
   const vaseProfile = [[0.001, 0], [0.19, 0], [0.26, 0.1], [0.27, 0.34], [0.15, 0.58], [0.13, 0.72], [0.17, 0.78]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 28 : 40),
+  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 28 : 32),
     physMat({ color: 0x9db8a4, roughness: 0.18, clearcoat: 0.9, clearcoatRoughness: 0.15 }))));
   const branchMat = new THREE.MeshStandardMaterial({ color: 0x4a2f1c, roughness: 0.95 });
   const blossomMat = new THREE.MeshStandardMaterial({ color: 0xf2b8c6, roughness: 0.7,
@@ -512,7 +510,7 @@ function init(cv, mini) {
   vaseG.add(blossoms);
 
   /* ---- bui vang ---- */
-  const dustN = 190, dustPos = new Float32Array(dustN * 3);
+  const dustN = mini ? 60 : 190, dustPos = new Float32Array(dustN * 3);
   for (let i = 0; i < dustN; i++) {
     dustPos[i * 3] = (rnd() - .5) * 6.4; dustPos[i * 3 + 1] = rnd() * 3.6;
     dustPos[i * 3 + 2] = (rnd() - .5) * 3.4;
