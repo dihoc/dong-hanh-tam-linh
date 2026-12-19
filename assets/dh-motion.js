@@ -1,28 +1,87 @@
 /* Chuyen dong toan site bang GSAP 3.13 (greensock/GSAP, giay phep
    chuan mien phi ke ca thuong mai tu 30/04/2025, tu host).
-   The/phan hien dan khi cuon toi, tieu de troi len. Giam chuyen dong: dung yen. */
+   The noi nghieng theo tay/chuot, vao trang troi len, chuyen trang
+   mo dan, menu day nay khi cham. Giam chuyen dong: dung yen dep. */
 (function () {
   "use strict";
-  if (!window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) { document.documentElement.classList.add("dh-reduced"); return; }
+  if (!window.gsap) return;
   var gsap = window.gsap;
   gsap.defaults({ ease: "power3.out" });
   var hero = document.querySelectorAll("main h1, .dh-hero, #xamBox, .stage");
-  if (hero.length) gsap.from(hero, { y: 26, opacity: 0, duration: 0.85, stagger: 0.12, clearProps: "transform,opacity" });
-  var items = document.querySelectorAll("main .card, main .libcard, main .que, main section, main article");
-  if (!("IntersectionObserver" in window) || !items.length) return;
-  items.forEach(function (el) { el.style.opacity = "0"; });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en, i) {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      gsap.fromTo(en.target, { y: 30, opacity: 0, rotateX: 4 },
-        { y: 0, opacity: 1, rotateX: 0, duration: 0.75, delay: (i % 4) * 0.07,
-          clearProps: "transform,opacity" });
+  if (hero.length) gsap.from(hero, { y: 28, opacity: 0, rotateX: 5, transformPerspective: 900,
+    duration: 0.9, stagger: 0.12, clearProps: "transform,opacity" });
+  var items = document.querySelectorAll("main .card, main .libcard, main .que, main section, main article, main .packCard");
+  if ("IntersectionObserver" in window && items.length) {
+    items.forEach(function (el) { el.style.opacity = "0"; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en, i) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        gsap.fromTo(en.target, { y: 34, opacity: 0, rotateX: 6, transformPerspective: 900 },
+          { y: 0, opacity: 1, rotateX: 0, duration: 0.8, delay: (i % 4) * 0.07,
+            clearProps: "transform,opacity" });
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+    items.forEach(function (el) { io.observe(el); });
+    setTimeout(function () {
+      items.forEach(function (el) { if (el.style.opacity === "0") el.style.opacity = ""; });
+    }, 2500);
+  }
+  var tiltEls = document.querySelectorAll("main .card, main .libcard, main .que, main .packCard, .dh-hero");
+  tiltEls.forEach(function (el) {
+    el.style.transformStyle = "preserve-3d";
+    var rx = gsap.quickTo(el, "rotationX", { duration: 0.45, ease: "power3.out" });
+    var ry = gsap.quickTo(el, "rotationY", { duration: 0.45, ease: "power3.out" });
+    var lift = gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" });
+    gsap.set(el, { transformPerspective: 900 });
+    el.addEventListener("pointermove", function (ev) {
+      var r = el.getBoundingClientRect(); if (!r.width) return;
+      var dx = (ev.clientX - r.left) / r.width - 0.5;
+      var dy = (ev.clientY - r.top) / r.height - 0.5;
+      ry(dx * 7); rx(-dy * 6); lift(-4);
+    }, { passive: true });
+    ["pointerleave", "pointerup", "pointercancel"].forEach(function (t) {
+      el.addEventListener(t, function () { rx(0); ry(0); lift(0); }, { passive: true });
     });
-  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
-  items.forEach(function (el) { io.observe(el); });
-  /* an toan: 2,5 giay chua hien thi hien het, khong de trang trong */
-  setTimeout(function () {
-    items.forEach(function (el) { if (el.style.opacity === "0") el.style.opacity = ""; });
-  }, 2500);
+  });
+  document.addEventListener("pointerdown", function (ev) {
+    var b = ev.target.closest && ev.target.closest("button, .btn, .dh-bottomnav a");
+    if (b) gsap.to(b, { scale: 0.96, duration: 0.12, ease: "power2.out", overwrite: "auto" });
+  }, { passive: true });
+  document.addEventListener("pointerup", function (ev) {
+    var b = ev.target.closest && ev.target.closest("button, .btn, .dh-bottomnav a");
+    if (b) gsap.to(b, { scale: 1, duration: 0.55, ease: "elastic.out(1,0.45)", overwrite: "auto" });
+  }, { passive: true });
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href]");
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || a.target === "_blank") return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (e) { return; }
+    if (url.origin !== location.origin || url.pathname === location.pathname) return;
+    if (/\.(png|jpg|jpeg|webp|svg|pdf|mp4|mp3)$/i.test(url.pathname)) return;
+    ev.preventDefault();
+    gsap.to("main", { opacity: 0, y: -14, duration: 0.22, ease: "power2.in",
+      onComplete: function () { location.href = url.href; } });
+    setTimeout(function () { location.href = url.href; }, 450);
+  });
+  /* que xam roi: bui vang bung nhe (canvas-confetti MIT, tu host) */
+  var fall = document.getElementById("xamFall");
+  if (fall && window.confetti) {
+    var fired = false;
+    new MutationObserver(function () {
+      if (fall.classList.contains("drop") && !fired) {
+        fired = true;
+        setTimeout(function () {
+          window.confetti({ particleCount: 55, spread: 62, startVelocity: 26,
+            origin: { y: 0.42 }, colors: ["#d9a94f", "#f3dfae", "#a83a26", "#fff3d6"],
+            scalar: 0.85, ticks: 150, disableForReducedMotion: true });
+        }, 620);
+        setTimeout(function () { fired = false; }, 4000);
+      }
+    }).observe(fall, { attributes: true, attributeFilter: ["class"] });
+  }
+  var on = document.querySelector(".dh-bottomnav a.dh-on, .dh-bottomnav a[aria-current]");
+  if (on) gsap.from(on, { y: 8, scale: 0.92, duration: 0.7, ease: "back.out(2.2)", clearProps: "transform" });
 })();

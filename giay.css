@@ -346,3 +346,26 @@ table{border-radius:14px;overflow:hidden;box-shadow:var(--dh-shadow)}
 .dh-bottomnav a.dh-on{background:rgba(201,155,74,.20)!important;color:#f7e8c9!important;border-radius:14px}
 footer.site a,footer a{color:#e8cf9f!important}
 header.site a{color:#f3dfae!important}
+
+/* 19/12 07:04 hoi dong 3D: son mai dong nhat, the noi 3D, canh song */
+main{perspective:1200px}
+main .card,main .libcard,main .que,main .packCard,.dh-hero,.stage{
+  transform-style:preserve-3d;will-change:transform;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%)}
+.dh-hero{position:relative}
+.dh-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(10,5,2,.45));
+  border-radius:inherit}
+#xamScene{position:relative}
+#xamScene::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(115% 85% at 50% 12%,transparent 58%,rgba(10,5,2,.38))}
+.dh-bottomnav a{transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s}
+.dh-bottomnav a:active{transform:translateY(2px) scale(.96)}
+.dh-bottomnav a.dh-on{box-shadow:inset 0 1px 0 rgba(255,232,190,.35),0 8px 20px rgba(0,0,0,.28)}
+button,.btn,a.btn{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .25s,filter .25s}
+@media (hover:hover){button:hover,.btn:hover{filter:brightness(1.06)}}
+html.dh-reduced main .card,html.dh-reduced .dh-hero{transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  main .card,main .libcard,main .que,.dh-hero,.stage{transform:none!important;will-change:auto}
+  .dh-bottomnav a,button,.btn{transition:none!important}
+}
