@@ -190,20 +190,33 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 let curTopic='Tất cả';
 let bvLimit=24;
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
-function applyFilter(keepLimit){
+function applyFilter(keepLimit){/*kiemKhach0543: tu co dau khop dung dau, cum dung len dau*/
  if(!keepLimit)bvLimit=24;
- const q=norm(document.getElementById('bvSearch').value.trim());
+ const raw=document.getElementById('bvSearch').value.trim().toLowerCase();
+ const q=norm(raw);
+ const cards=[...document.querySelectorAll('article.card')];
+ cards.forEach((c,i)=>{if(c.dataset.bvIdx===undefined)c.dataset.bvIdx=i});
  let found=0,shown=0;
- document.querySelectorAll('article.card').forEach(c=>{
+ const scored=cards.map(c=>{
   const okTopic=curTopic==='Tất cả'||c.dataset.topic===curTopic;
-  const okQ=!q||q.split(/\s+/).every(w=>norm(c.textContent).includes(w));/*kiemKhach0417 tim tung chu*/
-  const match=okTopic&&okQ;
+  const txt=c.textContent.toLowerCase(),ntxt=norm(txt);
+  const title=(c.querySelector('h2')?c.querySelector('h2').textContent:'').toLowerCase(),ntitle=norm(title);
+  const okQ=!raw||raw.split(/\s+/).every(w=>w!==norm(w)?txt.includes(w):ntxt.includes(w));
+  let score=0;
+  if(raw){if(title.includes(raw))score+=100;else if(ntitle.includes(q))score+=60;
+   raw.split(/\s+/).forEach(w=>{if(title.includes(w))score+=10;else if(ntitle.includes(norm(w)))score+=4});}
+  return {c,match:okTopic&&okQ,score};
+ });
+ scored.sort((a,b)=>(b.score-a.score)||(a.c.dataset.bvIdx-b.c.dataset.bvIdx));
+ const anchor=document.getElementById('bvEmpty');
+ scored.forEach(({c,match})=>{
   if(match)found++;
   const show=match&&shown<bvLimit;
   c.style.display=show?'':'none';if(show)shown++;
+  if(anchor&&anchor.parentNode)c.parentNode.insertBefore(c,anchor);
  });
  document.getElementById('bvCount').textContent='Thầy tìm thấy '+found+' bài'+(curTopic!=='Tất cả'?' về '+curTopic:'')+' cho con.'+(found>shown?' Đang hiện '+shown+' bài đầu.':'');
- document.getElementById('bvEmpty').style.display=found?'none':'block';
+ var _e=document.getElementById('bvEmpty');_e.style.display=found?'none':'block';if(!found)_e.querySelector('p').textContent=curTopic==='Tất cả'?'Thầy chưa tìm thấy bài nào khớp với điều con gõ trong mọi bài. Con thử một từ khác nhé.':'Thầy chưa tìm thấy bài nào khớp với điều con gõ trong chủ đề '+curTopic+'. Con thử một từ khác, hoặc bấm Tất cả để tìm trong mọi bài nhé.';/*kiemKhach0543*/
  const more=document.getElementById('bvMore');
  if(more){more.style.display=found>shown?'block':'none';more.textContent='Xem thêm bài (còn '+(found-shown)+' bài)';}
 }
@@ -222,7 +235,7 @@ document.addEventListener('click',function(e){if(!m.contains(e.target))close();}
 m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
-</script><script>function toggleFont(){document.body.classList.toggle("bigfont");try{localStorage.setItem("dhtl_bigfont",document.body.classList.contains("bigfont")?"1":"")}catch(e){}}try{if(localStorage.getItem("dhtl_bigfont"))document.body.classList.add("bigfont")}catch(e){}</script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email):"Tài khoản của con";}}catch(e){}</script><script src="../ui.js?v=20261220kiemKhach0417" data-base="../" defer></script><script src="../assets/vendor/gsap.min.js" defer></script><script src="../assets/dh-motion.js?v=20261219c" defer></script><script src="../share.js?v=20261219chanTrang2246" defer></script><script>/*nhaO1912*/
+</script><script>function toggleFont(){document.body.classList.toggle("bigfont");try{localStorage.setItem("dhtl_bigfont",document.body.classList.contains("bigfont")?"1":"")}catch(e){}}try{if(localStorage.getItem("dhtl_bigfont"))document.body.classList.add("bigfont")}catch(e){}</script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email):"Tài khoản của con";}}catch(e){}</script><script src="../ui.js?v=20261220kiemKhach0543" data-base="../" defer></script><script src="../assets/vendor/gsap.min.js" defer></script><script src="../assets/dh-motion.js?v=20261219c" defer></script><script src="../share.js?v=20261219chanTrang2246" defer></script><script>/*nhaO1912*/
 function filterNha(btn){/*kiemKhach2243: Tat ca nha o chi hien bai nha o that, khong phai ca chu de Phong thuy*/document.querySelectorAll('.fbtn[data-nha]').forEach(function(b){var on=b===btn;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});if(!btn.dataset.nha){curTopic='Tất cả';document.querySelectorAll('.fbtn[data-filter]').forEach(function(b){b.classList.remove('on');b.removeAttribute('aria-pressed')});document.getElementById('bvSearch').value='';applyFilter();var home=/phong-thuy-(nha-o|phong-|cua-chinh|ban-tho|nha-bep|nha-ve-sinh|cau-thang|ban-cong)|huong-nha|guong-dat-trong-nha|so-nha|be-ca-phong-thuy|tuong-phong-thuy|chon-ngay-dong-tho/;var found=0,shown=0;document.querySelectorAll('article.card').forEach(function(c){var a=c.querySelector('h2 a');var ok=a&&home.test(a.getAttribute('href')||'');if(ok)found++;var show=ok&&shown<24;c.style.display=show?'':'none';if(show)shown++});document.getElementById('bvCount').textContent='Thầy tìm thấy '+found+' bài về nhà ở cho con.'+(found>shown?' Đang hiện '+shown+' bài đầu.':'');var more=document.getElementById('bvMore');if(more)more.style.display='none';document.getElementById('bvEmpty').style.display=found?'none':'block';return}curTopic='Tất cả';document.querySelectorAll('.fbtn[data-filter]').forEach(function(b){b.classList.remove('on');b.removeAttribute('aria-pressed')});document.getElementById('bvSearch').value='';applyFilter();var sub={'cửa chính':/cua-chinh/,'bếp':/nha-bep|-bep-/,'phòng ngủ':/phong-ngu/,'bàn thờ':/ban-tho/}[btn.dataset.nha];var found=0,shown=0;document.querySelectorAll('article.card').forEach(function(c){var a=c.querySelector('h2 a');var ok=a&&sub&&sub.test(a.getAttribute('href')||'');if(ok)found++;var show=ok&&shown<24;c.style.display=show?'':'none';if(show)shown++});document.getElementById('bvCount').textContent='Thầy tìm thấy '+found+' bài về '+btn.dataset.nha+' cho con.';var more=document.getElementById('bvMore');if(more)more.style.display='none';document.getElementById('bvEmpty').style.display=found?'none':'block';/*kiemKhach0113*/}
 (function(){try{var q=new URLSearchParams(location.search);var loc=q.get('loc');if(loc===null)return;var map={'nha-o':'','cua':'cửa chính','bep':'bếp','phong-ngu':'phòng ngủ','ban-tho':'bàn thờ'};if(!(loc in map))return;var btn=document.querySelector('.fbtn[data-nha="'+map[loc]+'"]');if(btn)filterNha(btn);/*kiemKhach0113b*/}catch(e){}})();
 </script>
