@@ -203,7 +203,7 @@ body.homeApp main{max-width:760px!important;width:100%!important;margin:0 auto!i
 #log .msg.user{background:#F7F0E1!important;color:#173831!important;border-left:3px solid #B8860B;align-self:stretch}
 .chips button{background:#fff!important;color:#173831!important;border:1.5px solid #E4D9C4!important}
 .note,#talkStatus,#talkLive{color:#4E6259!important}
-</style><style>/*kiemKhach2148: nhan Tro ly AI chu kem dam tren nen toi, doc ro tren anh thay*/.stage .badge{color:#FFF6E3!important;background:rgba(20,16,12,.85)!important;font-size:14px!important;font-weight:700;padding:7px 14px}</style><style>/*kiemKhach2313: may tinh van co menu 5 muc quay lai, nhan Tro ly AI tuong phan manh*/@media(min-width:821px){.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60}main{padding-bottom:88px}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:12.5px;text-decoration:none}.dh-bottomnav a svg{width:23px;height:23px;flex:0 0 auto}}/*kiemKhach2313b*/.stage .badge{color:#FFF6E3!important;background:rgba(20,16,12,.92)!important;font-size:14px!important;font-weight:700}main .stage,main section{opacity:1!important;animation:none!important}</style></head>
+</style><style>/*kiemKhach2148: nhan Tro ly AI chu kem dam tren nen toi, doc ro tren anh thay*/.stage .badge{color:#FFF6E3!important;background:rgba(20,16,12,.85)!important;font-size:14px!important;font-weight:700;padding:7px 14px}</style><style>/*kiemKhach2313: may tinh van co menu 5 muc quay lai, nhan Tro ly AI tuong phan manh*/@media(min-width:821px){.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60}main{padding-bottom:88px}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:12.5px;text-decoration:none}.dh-bottomnav a svg{width:23px;height:23px;flex:0 0 auto}}/*kiemKhach2313b*/.stage .badge{color:#FFF6E3!important;background:rgba(20,16,12,.92)!important;font-size:14px!important;font-weight:700}main .stage,main section{opacity:1!important;animation:none!important}</style><style>/*kiemKhach0101: loi bao gui trong canh o ke, chip co nhan gia, nut phu ro*/#composerMsg{margin:8px 2px 0;font-size:17px;font-weight:700;color:#A33E22!important}#chips .chipsNote{flex:1 1 100%;font-size:16px;font-weight:700;color:#173831!important}#authBtn,#todayBtn{font-size:17px!important;min-height:52px!important}</style></head>
 <body class="homeApp">
 <main><h1 style="position:absolute;left:-9999px">Hỏi thầy</h1><!--kiemKhach2313-->
   <section class="stage" aria-label="Vị thầy Đồng Hành">
@@ -242,7 +242,7 @@ body.homeApp main{max-width:760px!important;width:100%!important;margin:0 auto!i
 
   <div id="log" aria-live="polite"></div>
 
-  <div class="chips" id="chips" hidden>
+  <div class="chips" id="chips"><span class="chipsNote">Con chọn một ý để bắt đầu nhé, lượt đầu miễn phí:</span>
     <button type="button">Con lo chuyện công việc</button>
     <button type="button">Con muốn xem một việc</button>
     <button type="button">Con chỉ muốn kể</button>
@@ -252,6 +252,7 @@ body.homeApp main{max-width:760px!important;width:100%!important;margin:0 auto!i
     <textarea id="input" rows="1" placeholder="Con hãy kể ra những điều trong lòng…" aria-label="Kể cho thầy nghe"></textarea>
     <button class="big" id="send" type="submit" aria-label="Gửi" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Gửi</button>
   </form>
+  <p id="composerMsg" aria-live="polite"></p>
   <p class="note" id="voiceNote"></p>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
@@ -1047,12 +1048,12 @@ function addFollowupCard(queNums,prevFu){
 }
 function saveGuest(){if(token)return;if(guestNoSave()){try{localStorage.removeItem("dhtl_guest_history");}catch(e){}return;}try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}renderGuestBox();}
 
-$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t)return;
+$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t){var m=$("composerMsg");if(m){m.textContent="Con kể thầy nghe một điều đang vướng trong lòng nhé, rồi bấm Gửi.";m.scrollIntoView({behavior:"smooth",block:"center"});}input.focus();return;}/*kiemKhach0101*/
   if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("Thầy đọc chữ con gõ đây.");}
   if(busy){setTalkStatus("Thầy đang trả lời, con chờ thầy một chút nhé.");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
 document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;$("chips").style.display="none";ask(b.textContent.trim());});
-input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,130)+"px";
+input.addEventListener("input",()=>{var m=$("composerMsg");if(m&&input.value.trim())m.textContent="";input.style.height="auto";input.style.height=Math.min(input.scrollHeight,130)+"px";
   if(!talkOn&&!busy&&input.value.trim())setState("listening");});
 input.addEventListener("blur",()=>{if(!talkOn&&!busy&&state==="listening"&&!input.value.trim())setState("greeting");});
 
