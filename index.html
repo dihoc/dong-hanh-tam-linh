@@ -152,6 +152,26 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
 #xamResult .xamCard{border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
 #xamResult .xamRead{color:#f5efe4}
 @media (max-width:640px){#xamCanvas{height:320px}}
+/* Hoi dong design 19/12 07:22: chi tiet tung chut, son mai vang son */
+#xamBox{padding:24px 18px 20px;border-radius:22px}
+#xamBox h2{font-size:29px;line-height:1.2;margin-bottom:6px}
+#xamBox h2::after{content:"";display:block;width:64px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#d9a94f,transparent)}
+#xamBox .xamSub{max-width:36ch;margin:0 auto 16px;line-height:1.65}
+#xamScene{border-radius:18px;cursor:pointer;transition:transform .25s ease}
+#xamScene:active{transform:scale(.994)}
+#xamScene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 90% at 50% 42%,transparent 58%,rgba(10,5,2,.42));border-radius:18px}
+#xamCanvas{height:356px}
+.xamHint{margin:10px 0 0;font-size:14px;color:#c8ab7d;letter-spacing:.02em}
+#xamWish{margin-top:12px;border-radius:13px;padding:14px 15px;transition:border-color .2s,box-shadow .2s}
+#xamWish:focus{outline:none;border-color:#d9a94f;box-shadow:0 0 0 3px rgba(217,169,79,.35)}
+#xamBtn{min-height:62px;font-size:20px;letter-spacing:.01em;border-radius:15px}
+#xamMsg{min-height:24px;margin-top:10px}
+#xamKeo i{box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,240,210,.5)}
+#xamResult .xamCard{padding:18px}
+#xamResult .xamNo{font-size:23px}
+#xamResult .xamTho{font-size:19px;line-height:1.85}
+#xamResult .xamRead{font-size:17.5px;line-height:1.72}
+@media (max-width:640px){#xamCanvas{height:348px}#xamBox{padding:22px 14px 18px}}
 #log{margin-top:14px;text-align:left}#log .msg{margin:0 0 10px;line-height:1.65;font-size:17px;color:#f5efe4}#log .msg.user{color:#e6d3ab;text-align:right}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219i"></head>
@@ -173,6 +193,7 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
       <div id="xamTube"></div>
       <div id="xamFall"></div>
     </div></div>
+    <p class="xamHint">Chạm vào ống xăm hoặc bấm nút dưới để lắc ống</p>
     <input id="xamWish" type="text" maxlength="300" placeholder="Việc con muốn khấn hỏi (không bắt buộc)…" aria-label="Việc con muốn hỏi">
     <button id="xamBtn" type="button">Lắc ống xăm · Miễn phí hôm nay</button>
     <div id="xamKeo" aria-hidden="true"><i id="keoA"></i><i id="keoB"></i></div>
