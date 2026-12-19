@@ -276,3 +276,43 @@ ready(function(){
    if(seen[k])a.remove();else seen[k]=1;});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 })();
+
+/*kiemKhach0417: bai viet/danh muc/hoan tien mat menu day o kho may tinh
+  (dai-tu.css >=1024 an .dh-bottomnav), thanh tren trung menu chan trang,
+  link Hoi thay thanh tren mat ?lang=. Menu day 5 muc la duy nhat moi kho;
+  chan trang du bo ba phap ly con thieu; vung cham link chan/doc bai 48px.
+  Khong cham trang chu dang chot.*/
+(function(){var path=location.pathname;
+ if(path==="/"||path==="/index.html")return;
+ function fix(){
+  if(!document.getElementById("dh0417")){
+   var st=document.createElement("style");st.id="dh0417";
+   st.textContent="body .dt-topbar{display:none!important}"
+    +"body .dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}"
+    +"body .dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}"
+    +"body .dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}"
+    +"footer nav a,footer .dh-lang-row a{display:inline-flex;align-items:center;min-height:48px;padding:6px 10px}"
+    +"article.card p a{display:inline-flex;align-items:center;min-height:48px}";
+   document.head.appendChild(st);}
+  var foot=document.querySelector("footer");if(!foot)return;
+  if(/^\/baiviet\/(index\.html)?$/.test(path)){
+   var nf=foot.querySelector("nav.foot");if(nf)nf.style.display="none";}
+  var base=/\/baiviet\//.test(path)?"../":"";
+  var lang="";try{var q=new URLSearchParams(location.search).get("lang");
+   if(q&&q!=="vi")lang="?lang="+q;}catch(e){}
+  var trio=[[base+"chinh-sach-rieng-tu.html","Riêng tư"],
+            [base+"dieu-khoan.html","Điều khoản"],
+            [base+"hoan-tien.html","Hoàn tiền"]];
+  var missing=trio.filter(function(L){
+   return !foot.querySelector('a[href*="'+L[0].replace("../","")+'"]');});
+  if(missing.length&&!foot.querySelector(".dh-legal0417")){
+   var nav=document.createElement("nav");nav.className="dh-legal0417";
+   nav.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0";
+   missing.forEach(function(L){var a=document.createElement("a");
+    a.href=L[0]+lang;a.textContent=L[1];
+    a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#A33E22;font-size:17px;font-weight:700";
+    nav.appendChild(a);});
+   foot.insertBefore(nav,foot.firstChild);}
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
+})();
