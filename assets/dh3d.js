@@ -201,7 +201,7 @@ function init(cv, mini) {
       x.fillText("XĂM SỐ " + d.so, w / 2, 78);
       const words = String(d.ten || "").trim().split(/\s+/).filter(Boolean);
       const maxLen = Math.max.apply(null, words.map(wd => wd.length).concat([1]));
-      let fs = Math.min(168, Math.floor(308 / (maxLen * 0.56)));
+      let fs = Math.min(184, Math.floor(320 / (maxLen * 0.54)));
       fs = Math.min(fs, Math.floor(840 / Math.max(words.length, 1) / 1.22));
       x.fillStyle = "#4a2a12"; x.font = "700 " + fs + "px Georgia,'Times New Roman',serif";
       const step = fs * 1.24, top = 640 - step * words.length / 2;
@@ -405,7 +405,7 @@ function init(cv, mini) {
       if (u >= 1) fallT = 2;
     }
     if (heroT >= 0) {
-      if (heroT <= 1) heroT = Math.min(1.0001, heroT + dt / (reduced ? 1.6 : 2.9));
+      if (heroT <= 1) heroT = Math.min(1.0001, heroT + dt / (reduced ? 1.6 : 3.6));
       const u = Math.min(heroT, 1);
       const lerp = (a, b, k) => a + (b - a) * k;
       const ease = k => 1 - Math.pow(1 - k, 3);
@@ -417,13 +417,13 @@ function init(cv, mini) {
         hz = lerp(lerp(0.3, 4.0, k1), 1.0, k2); hs = lerp(lerp(0.5, 1.0, k1), 0.5, k2);
         hry = lerp(0, -0.3, k2); hrz = lerp(0, -0.45, k2);
       } else {
-        const k1 = seg(0, 0.3), k2 = seg(0.3, 0.62), k3 = seg(0.84, 1);
+        const k1 = seg(0, 0.26), k2 = seg(0.26, 0.52), k3 = seg(0.86, 1);
         hx = lerp(lerp(lerp(0, 0.15, k1), 0, k2), 1.35, k3);
-        hy = lerp(lerp(lerp(2.25, 3.05, k1), 1.52, k2), 1.02, k3) + (u > 0.62 && u < 0.84 ? Math.sin(t * 2.2) * 0.035 : 0);
-        hz = lerp(lerp(lerp(0.25, 1.15, k1), 4.0, k2), 1.0, k3);
-        hs = lerp(lerp(lerp(0.42, 0.7, k1), 1.0, k2), 0.5, k3);
+        hy = lerp(lerp(lerp(2.25, 3.05, k1), 1.52, k2), 1.02, k3) + (u > 0.52 && u < 0.86 ? Math.sin(t * 1.9) * 0.045 : 0);
+        hz = lerp(lerp(lerp(0.25, 1.15, k1), 4.35, k2), 1.0, k3);
+        hs = lerp(lerp(lerp(0.42, 0.72, k1), 1.07, k2), 0.5, k3);
         hry = (1 - k2) * u * 14 + lerp(0, -0.3, k3);
-        hrz = lerp(lerp(0.35, 0, k2), -0.45, k3) + (u < 0.3 ? Math.sin(u * 22) * 0.16 : 0);
+        hrz = lerp(lerp(0.35, 0, k2), -0.45, k3) + (u < 0.26 ? Math.sin(u * 22) * 0.16 : 0) + (u > 0.52 && u < 0.86 ? Math.sin(t * 1.4) * 0.022 : 0);
       }
       heroG.position.set(hx, hy, hz); heroG.scale.setScalar(hs);
       heroG.rotation.set(0, hry, hrz);
