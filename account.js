@@ -272,6 +272,12 @@
     var el = document.getElementById('accountMsg');
     if (el) { el.textContent = text; el.style.fontWeight = '700'; el.scrollIntoView({ block: 'center' }); }
   }
+  /*kiemKhach0148: loi khoi phuc hien ngay duoi nut khoi phuc, khong nhay ve dau trang*/
+  function sayRec(text) {
+    var el = document.getElementById('recoverMsg');
+    if (el) { el.textContent = text; el.style.fontWeight = '700'; el.scrollIntoView({ block: 'center' }); }
+    else say(text);
+  }
   var pendingRecoveryCode = null;
   function showRecoveryOnce(code) {
     if (code) pendingRecoveryCode = code;
@@ -401,11 +407,24 @@
         '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email">' +
         '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX">' +
         '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8">' +
-        '<button type="button" class="btn" id="acctRecover">Khôi phục tài khoản</button></details>' +
+        '<button type="button" class="btn" id="acctRecover">Khôi phục tài khoản</button>' +
+        '<p class="tk-msg" id="recoverMsg" aria-live="polite"></p></details>' +
         '<div id="recoveryOnce" hidden></div>';
       var emailEl = document.getElementById('acctEmail');
       var passEl = document.getElementById('acctPass');
       var mode = 'login';
+      /*kiemKhach0148: go tiep thi xoa loi cu ngay, khong de loi cu dung tren man hinh*/
+      [emailEl, passEl].forEach(function (el) {
+        el.addEventListener('input', function () {
+          var m = document.getElementById('accountMsg'); if (m) m.textContent = '';
+        });
+      });
+      ['recEmail', 'recCode', 'recPass'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', function () {
+          var m = document.getElementById('recoverMsg'); if (m) m.textContent = '';
+        });
+      });
       function setMode(m) {
         mode = m;
         document.getElementById('modeLogin').setAttribute('aria-pressed', String(m === 'login'));
@@ -449,13 +468,13 @@
         var email = document.getElementById('recEmail').value.trim();
         var code = document.getElementById('recCode').value.trim();
         var pass = document.getElementById('recPass').value;
-        if (!emailOk(email)) return say(errMsg('email'));
-        if (!code) return say('Con ghi mã khôi phục giúp thầy nhé.');
-        if (!pass || pass.length < 8) return say(errMsg('password_min_8'));
-        say('Thầy đang khôi phục tài khoản cho con…');
+        if (!emailOk(email)) { sayRec(errMsg('email')); document.getElementById('recEmail').focus(); return; }
+        if (!code) { sayRec('Con ghi mã khôi phục giúp thầy nhé.'); document.getElementById('recCode').focus(); return; }
+        if (!pass || pass.length < 8) { sayRec(errMsg('password_min_8')); document.getElementById('recPass').focus(); return; }
+        sayRec('Thầy đang khôi phục tài khoản cho con…');
         api('/auth/recover', { method: 'POST', auth: false, body: { email: email, recoveryCode: code, newPassword: pass } })
           .then(function (d) { return afterAuth(d, 'login'); })
-          .catch(function (err) { say(errMsg(err && err.code)); });
+          .catch(function (err) { sayRec(errMsg(err && err.code)); });
       };
       initGoogle();
       return;
