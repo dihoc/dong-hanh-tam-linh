@@ -117,6 +117,8 @@ function renderAll(ds){
  var sorted=fc.palaces.slice().sort(function(a,b){return scored[b.name]-scored[a.name]});
  var html="<p>Âm lịch của con: <b>"+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+
   (ds.lunarBirth.leap?" nhuận":"")+"</b>, giờ "+CHI[ds.profile.hourChi-1]+". Thầy lập lá số dựa đúng nền này, luận bằng lời thường.</p>";
+ if(ds.lunarBirth.leap){var effM=ds.lunarBirth.month+(ds.lunarBirth.day>15?1:0);if(effM>12)effM-=12;
+  html+="<p>Con sinh tháng "+ds.lunarBirth.month+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng "+ds.lunarBirth.month+", từ ngày 16 an theo tháng kế tiếp. Con sinh ngày "+ds.lunarBirth.day+" nên lá số này an theo tháng "+effM+".</p>";}
  html+=gridHTML(ds);
  html+="<nav class=\"lsToc\" aria-label=\"Mục lục lá số\"><b>Mục lục:</b> "+
   ["Tổng quan"].concat(ORDER).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"])
@@ -157,10 +159,10 @@ function renderAll(ds){
     esc(palaceText(pl,fc,ds))+"</p><p><b>Sao trong cung:</b> "+
     pl.stars.map(function(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}).join(", ")+"</p>";
    z.scrollIntoView({behavior:"smooth",block:"nearest"});});});}
-function lunarToSolar(d,m,y){var base=new Date(y-1,11,1);
+function lunarToSolar(d,m,y,leap){var base=new Date(y-1,11,1);
  for(var i=0;i<500;i++){var t=new Date(base.getTime()+i*864e5);
   var l=solarToLunar(t.getDate(),t.getMonth()+1,t.getFullYear());
-  if(l.day===d&&l.month===m&&l.year===y&&!l.leap)return{d:t.getDate(),mo:t.getMonth()+1,y:t.getFullYear()}}
+  if(l.day===d&&l.month===m&&l.year===y&&!!l.leap===!!leap)return{d:t.getDate(),mo:t.getMonth()+1,y:t.getFullYear()}}
  return null}
 function computeFrom(b){
  if(!b||!b.day){out.innerHTML="<p>Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh cũng không sao, thầy sẽ hỏi thêm vài điều con nhớ được để tìm giờ gần đúng nhất cho con.</p>";return}
@@ -170,8 +172,8 @@ function computeFrom(b){
    "</b>. Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc con sinh giúp thầy. Hoặc con quay lại trò chuyện, kể thầy nghe lúc con sinh trời sáng hay tối, gần bữa cơm nào, để thầy tìm giờ gần đúng nhất cho con.</p>";return}
  if(!Number.isInteger(b.day)||!Number.isInteger(b.month)||!Number.isInteger(b.year)||b.day<1||b.day>31||b.month<1||b.month>12||b.year<1900||b.year>new Date().getFullYear()){out.innerHTML="<p>Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.</p>";return}
  if(b.gender!=="nam"&&b.gender!=="nu"){out.innerHTML="<p>Con chọn giúp thầy Nam hay Nữ ở trên nhé, vì lá số nam và nữ đi khác nhau. Thầy chưa lập lá số khi chưa rõ điều này.</p>";return}
- var sol=b.calendar==="lunar"?lunarToSolar(b.day,b.month,b.year):{d:b.day,mo:b.month,y:b.year};
- if(!sol){out.innerHTML="<p>Ngày âm con cho thầy chưa khớp lịch, con kiểm lại giúp thầy nhé.</p>";return}
+ var sol=b.calendar==="lunar"?lunarToSolar(b.day,b.month,b.year,b.leap):{d:b.day,mo:b.month,y:b.year};
+ if(!sol){out.innerHTML="<p>Ngày âm con cho thầy chưa khớp lịch"+(b.leap?", năm "+b.year+" không có tháng "+b.month+" nhuận":"")+", con kiểm lại giúp thầy nhé.</p>";return}
  var chk=new Date(sol.y,sol.mo-1,sol.d);
  if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date()){out.innerHTML="<p>Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.</p>";return}
  var eff=new Date(sol.y,sol.mo-1,sol.d);
@@ -185,18 +187,18 @@ var form=document.getElementById("lsForm");
 function fillForm(b){
  if(!b||!form)return;
  form.day.value=b.day||"";form.month.value=b.month||"";form.year.value=b.year||"";
- form.calendar.value=b.calendar||"solar";form.gender.value=b.gender||"";
+ form.calendar.value=b.calendar||"solar";if(form.leap){form.leap.checked=!!b.leap;form.calendar.dispatchEvent(new Event("change"));}form.gender.value=b.gender||"";
  form.hourChi.value=b.hourChi==null?"":String(b.hourChi);}
 function fromBirth(b){if(!b||!b.day)return null;
  return{day:+b.day,month:+b.month,year:+b.year,
   hour:(b.hour==null||b.hour==="")?null:+b.hour,
   hourChi:(b.hour==null||b.hour==="")?null:Math.floor(((+b.hour+1)%24)/2)+1,
-  gender:b.gender||null,calendar:b.calendar||"solar",candidates:b.candidates||[]}}
+  gender:b.gender||null,calendar:b.calendar||"solar",leap:!!b.leap,candidates:b.candidates||[]}}
 function fromQuery(){if(!q.get("ngay"))return null;
  var hour=q.get("gio")===""||q.get("gio")==null?null:+q.get("gio");
  return{day:+q.get("ngay"),month:+q.get("thang"),year:+q.get("nam"),hour:hour,
   hourChi:hour==null?null:Math.floor(((hour+1)%24)/2)+1,
-  gender:q.get("gioitinh")||null,calendar:q.get("lich")||"solar",candidates:[]}}
+  gender:q.get("gioitinh")||null,calendar:q.get("lich")||"solar",leap:q.get("nhuan")==="1",candidates:[]}}
 if(form){
  var sel=form.hourChi;
  sel.innerHTML="<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){
@@ -204,7 +206,7 @@ if(form){
  form.addEventListener("submit",function(e){e.preventDefault();
   computeFrom({day:+form.day.value,month:+form.month.value,year:+form.year.value,
    calendar:form.calendar.value,gender:form.gender.value||null,
-   hourChi:form.hourChi.value?+form.hourChi.value:null,hour:null,candidates:[]});
+   hourChi:form.hourChi.value?+form.hourChi.value:null,hour:null,leap:!!(form.leap&&form.leap.checked),candidates:[]});
   var giam=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   out.scrollIntoView({behavior:giam?"auto":"smooth",block:"start"});});}
 var b=fromQuery();

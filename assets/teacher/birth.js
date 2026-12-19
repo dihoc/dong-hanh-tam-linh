@@ -41,6 +41,7 @@ function render(){
     <button type="button" id="bPick" style="min-height:48px;margin:4px 0 8px">Chọn ngày trên lịch</button>
     <input type="date" id="bCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
     <label>Ngày trên là lịch nào?</label>${choices([["Dương lịch, như trên giấy tờ"],["Âm lịch"]],"bCal")}
+    <label id="bLeapRow" style="display:none;align-items:center;gap:10px;min-height:52px;font-size:17px"><input type="checkbox" id="bLeap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>
     <label>Con là</label>${choices([["Nam"],["Nữ"]],"bGender")}`;
     const adv=(id,next,len)=>{const el=$(id);el.oninput=()=>{el.value=el.value.replace(/\D/g,"").slice(0,len);if(el.value.length===len&&next)$(next).focus();};};
     adv("bDay","bMonth",2);adv("bMonth","bYear",2);adv("bYear",null,4);
@@ -52,6 +53,9 @@ function render(){
       box.querySelectorAll('[name=bCal]')[0].checked=true;msg.textContent="Ngày sinh của con: "+p[2]+"/"+p[1]+"/"+p[0]+".";};
     const cal=box.querySelectorAll('[name=bCal]'),gen=box.querySelectorAll('[name=bGender]');
     cal[draft.calendar==="lunar"?1:0].checked=true;
+    const leapRow=$("bLeapRow"),leapBox=$("bLeap");leapBox.checked=!!draft.leap;
+    const syncLeap=()=>{leapRow.style.display=cal[1].checked?"flex":"none";if(!cal[1].checked)leapBox.checked=false;};
+    cal.forEach(c=>c.onchange=syncLeap);syncLeap();
     if(draft.gender)gen[draft.gender==="nu"?1:0].checked=true;
   }else if(step===2){
     box.innerHTML=`<label>Con sinh vào lúc nào?</label>
@@ -103,7 +107,7 @@ function collect(){
       const dt=new Date(draft.year,draft.month-1,draft.day);
       if(dt.getFullYear()!==draft.year||dt.getMonth()!==draft.month-1||dt.getDate()!==draft.day||dt>new Date()){
         msg.textContent="Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.";$("bDay").focus();return false;}}
-    draft.calendar=box.querySelectorAll('[name=bCal]')[1].checked?"lunar":"solar";
+    draft.calendar=box.querySelectorAll('[name=bCal]')[1].checked?"lunar":"solar";draft.leap=draft.calendar==="lunar"&&$("bLeap").checked?1:0;
     const g=[...box.querySelectorAll('[name=bGender]')].findIndex(c=>c.checked);
     if(g<0){msg.textContent="Con cho thầy biết con là nam hay nữ nhé.";return false;}
     draft.gender=g===1?"nu":"nam";
@@ -146,7 +150,7 @@ async function save(){
   if(birth.hour==null)d.appendChild(document.createTextNode("Con chưa biết giờ sinh nên thầy chưa lập lá số và chưa xem Tứ Trụ được, vì thiếu giờ là thiếu một trụ. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại sáng hay tối, gần bữa cơm nào rồi kể thầy nghe nhé. "));
   a.style.cssText="color:#8c2f22;font-weight:700";
   const q=new URLSearchParams({ngay:birth.day,thang:birth.month,nam:birth.year,
-    gio:birth.hour??"",phut:birth.minute??"",gioitinh:birth.gender,lich:birth.calendar});
+    gio:birth.hour??"",phut:birth.minute??"",gioitinh:birth.gender,lich:birth.calendar,nhuan:birth.leap?1:0});
   a.href="tu-vi-online.html?"+q.toString();d.appendChild(a);
   log.appendChild(d);log.scrollTop=log.scrollHeight;
 }

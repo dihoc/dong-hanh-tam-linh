@@ -15,24 +15,26 @@ function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;
  const deltat=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3
   :-0.000278+0.000265*T+0.000262*T2;
  return Jd1+C1-deltat}
-function sunLongitude(jdn){const T=(jdn-2451545.5)/36525,T2=T*T,dr=Math.PI/180;
+function sunLong(jd){const T=(jd-2451545.0)/36525,T2=T*T,dr=Math.PI/180;
  const M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
  const L0=280.46645+36000.76983*T+0.0003032*T2;
  let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(M*dr)
   +(0.019993-0.000101*T)*Math.sin(2*M*dr)+0.000290*Math.sin(3*M*dr);
- let L=(L0+DL)*dr;L=L-Math.PI*2*Math.floor(L/(Math.PI*2));return L}
+ let L=(L0+DL)*dr;L=L-Math.PI*2*Math.floor(L/(Math.PI*2));
+ return Math.floor(L/Math.PI*6)}
+function newMoonDay(k){return Math.floor(newMoon(k)+0.5+7/24)}
+function sunLongDay(jd){return sunLong(jd-0.5-7/24)}
 function lunarMonth11(yy){const off=jdFromDate(31,12,yy)-2415021;
- const k=Math.floor(off/29.530588853);let nm=newMoon(k);
- if(sunLongitude(nm)>=Math.PI*1.5)nm=newMoon(k-1);
- return Math.floor(nm+0.5+7/24)}
+ const k=Math.floor(off/29.530588853);let nm=newMoonDay(k);
+ if(sunLongDay(nm)>=9)nm=newMoonDay(k-1);return nm}
 function leapMonthOffset(a11){const k=Math.floor((a11-2415021.076998695)/29.530588853+0.5);
- let last=0,i=1,arc=sunLongitude(newMoon(k+i));
- do{last=arc;i++;arc=sunLongitude(newMoon(k+i))}while(arc!==last&&i<14);
+ let last=0,i=1,arc=sunLongDay(newMoonDay(k+i));
+ do{last=arc;i++;arc=sunLongDay(newMoonDay(k+i))}while(arc!==last&&i<14);
  return i-1}
 function solarToLunar(dd,mm,yy){const dayNumber=jdFromDate(dd,mm,yy);
  const k=Math.floor((dayNumber-2415021.076998695)/29.530588853);
- let monthStart=Math.floor(newMoon(k)+0.5+7/24);
- if(monthStart>dayNumber)monthStart=Math.floor(newMoon(k-1)+0.5+7/24);
+ let monthStart=newMoonDay(k+1);
+ if(monthStart>dayNumber)monthStart=newMoonDay(k);
  let a11=lunarMonth11(yy),b11=a11,lunarYear;
  if(a11>=monthStart){lunarYear=yy;a11=lunarMonth11(yy-1)}
  else{lunarYear=yy+1;b11=lunarMonth11(yy+1)}

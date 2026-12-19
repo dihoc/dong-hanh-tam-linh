@@ -126,6 +126,9 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <label><input type="radio" name="gender" value="nu"><span>Nữ</span></label>
 </div>
 </div>
+<label id="leapRow" style="display:none;align-items:center;gap:10px;min-height:52px;margin-top:10px;font-size:17px;font-weight:700"><input type="checkbox" name="leap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>
+<p class="reassure" id="leapNote" style="display:none;text-align:left">Năm có tháng nhuận thì có hai tháng cùng số, ví dụ tháng 6 rồi tháng 6 nhuận. Con sinh tháng nhuận thì đánh dấu ô trên giúp thầy. Thầy tính rõ: sinh ngày 1 đến 15 tháng nhuận an sao theo tháng đó, từ ngày 16 an theo tháng kế tiếp.</p>
+<script>(function(){var f=document.getElementById('lsForm');function sync(){var lunar=f.calendar[1].checked;document.getElementById('leapRow').style.display=lunar?'flex':'none';document.getElementById('leapNote').style.display=lunar?'block':'none';if(!lunar)f.leap.checked=false;}f.calendar.forEach(function(r){r.addEventListener('change',sync)});sync();})();</script>
 <div class="hourRow"><label>Giờ sinh<select name="hourChi"></select></label></div>
 <label style="display:block;margin:10px 0">Nơi con sinh (tỉnh, thành hoặc nước)<input name="birthplace" type="text" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box;min-height:48px"></label>
 <p class="reassure">Chưa biết giờ sinh thì thầy chưa lập lá số và chưa xem Tứ Trụ được, vì thiếu giờ là thiếu một trụ, lập ra sẽ sai. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại lúc đó sáng hay tối, gần bữa cơm nào rồi sang trang Hỏi thầy kể thầy nghe, thầy thu hẹp dần giúp con. Sinh ở nước ngoài, con ghi rõ nơi sinh để thầy đổi giờ cho đúng.</p>
@@ -137,5 +140,5 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 </section>
 </main>
 <footer>Lời luận do nhân vật đồng hành AI soạn, con đọc để tham khảo và tự cân nhắc.</footer>
-<script src="ui.js?v=20261219a" defer></script><script src="assets/teacher/lunar.js?v=20261218a"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261219a"></script>
+<script src="ui.js?v=20261219a" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261219b"></script>
 <script type="module" src="assets/dh3d.js?v=20261219as"></script><script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script></body></html>
