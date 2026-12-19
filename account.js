@@ -403,7 +403,8 @@
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote"></p></div>' +
         '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
         '<details><summary>Con quên mật khẩu?</summary>' +
-        '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' +
+        '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
+        '<p class="note">Nếu con đã mất mã khôi phục, con viết thư cho thầy ở <a href="mailto:hotro@lll.vn" style="display:inline-flex;align-items:center;min-height:48px">hotro@lll.vn</a> nhé.</p>' +
         '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email">' +
         '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX">' +
         '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8">' +
