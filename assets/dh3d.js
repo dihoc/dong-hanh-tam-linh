@@ -57,7 +57,7 @@ function init(cv, mini) {
   scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.48));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
-  key.shadow.mapSize.set(mini ? 512 : 2048, mini ? 512 : 2048); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
+  key.shadow.mapSize.set(mini ? 512 : 1536, mini ? 512 : 1536); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
   key.shadow.radius = 6; scene.add(key);
   const rim = new THREE.DirectionalLight(0xffb36b, 1.5);
@@ -88,9 +88,9 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 20, mini ? 56 : 128), goldSoft));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 16, mini ? 56 : 112), goldSoft));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 10, mini ? 48 : 96),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 8, mini ? 48 : 80),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
@@ -483,7 +483,7 @@ function init(cv, mini) {
   const vaseG = new THREE.Group(); vaseG.position.set(isAltar ? 1.62 : 1.5, 0, isAltar ? -0.15 : 0.8); if (isAltar) vaseG.scale.setScalar(0.92); root.add(vaseG);
   const vaseProfile = [[0.001, 0], [0.19, 0], [0.26, 0.1], [0.27, 0.34], [0.15, 0.58], [0.13, 0.72], [0.17, 0.78]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 28 : 48),
+  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 28 : 40),
     physMat({ color: 0x9db8a4, roughness: 0.18, clearcoat: 0.9, clearcoatRoughness: 0.15 }))));
   const branchMat = new THREE.MeshStandardMaterial({ color: 0x4a2f1c, roughness: 0.95 });
   const blossomMat = new THREE.MeshStandardMaterial({ color: 0xf2b8c6, roughness: 0.7,
@@ -494,7 +494,7 @@ function init(cv, mini) {
     const dir = (b - 1) * 0.55;
     for (let k = 0; k < 5; k++) { pts.push(new THREE.Vector3(px, py, pz)); px += dir * 0.16 + (rnd() - .5) * .08; py += 0.24; pz += (rnd() - .5) * .1; }
     const curve = new THREE.CatmullRomCurve3(pts);
-    vaseG.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, mini ? 8 : 20, 0.02, mini ? 5 : 7), branchMat)));
+    vaseG.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, mini ? 8 : 16, 0.02, mini ? 5 : 6), branchMat)));
     for (let k = 0, nb = mini ? 5 : 9; k < nb; k++) {
       const p = curve.getPoint(0.35 + rnd() * 0.65);
       const br = 0.045 + rnd() * 0.03;
@@ -503,7 +503,7 @@ function init(cv, mini) {
     }
   }
   const blossoms = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(1, mini ? 8 : 12, mini ? 6 : 10), blossomMat, blossomXf.length);
+    new THREE.SphereGeometry(1, mini ? 8 : 9, mini ? 6 : 7), blossomMat, blossomXf.length);
   { const bm = new THREE.Matrix4(), bq = new THREE.Quaternion(),
       bv = new THREE.Vector3(), bs = new THREE.Vector3();
     blossomXf.forEach(([bx, by, bz, br], i) => {
