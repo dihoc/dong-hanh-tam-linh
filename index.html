@@ -357,7 +357,7 @@ html body.homeApp .dh-bottomnav a svg{width:23px!important;height:23px!important
 html body.homeApp .dh-bottomnav a.dh-on{background:rgba(201,155,74,.22)!important;color:#ffe9a8!important;border-radius:12px!important}
 html body.homeApp.kb .dh-bottomnav{display:grid!important}
 </style>
-<link rel="stylesheet" href="giay.css?v=20261219m"></head>
+<link rel="stylesheet" href="giay.css?v=20261219m"><link rel="stylesheet" href="dai-tu.css?v=20261219daiTu1840"><!--daiTu1840--></head>
 <body class="homeApp">
 <main>
 
@@ -1956,5 +1956,5 @@ function walk(n){if(n.nodeType===3){var v=tr(n.nodeValue);if(v!==n.nodeValue)n.n
 function run(){walk(document.body);if(!document.getElementById("langNote")){var p=document.createElement("p");p.id="langNote";p.textContent=NOTE;p.style.cssText="text-align:center;font-size:15px;line-height:1.55;padding:10px 18px 84px;margin:0";document.body.appendChild(p)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(walk);if(m.type==="characterData")walk(m.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-})();</script></body>
+})();</script><script src="dai-tu.js?v=20261219daiTu1840" defer></script></body>
 </html>

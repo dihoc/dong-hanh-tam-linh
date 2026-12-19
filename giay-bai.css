@@ -49,3 +49,12 @@ footer.site{background:linear-gradient(180deg,#2e1d12,#211510)!important;color:#
 footer.site .brand,footer.site nav.foot a{color:#f3dfae!important}
 footer.site p{color:#cbb58d!important}
 main p,main li{color:var(--muc,#2b2118)!important}
+
+/* daiTu1840 — bài viết theo chương trình đại tu: giấy #FFFBF3, mực #173831, son #A33E22 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+body{background:#FFFBF3!important;color:#173831!important;font-family:"Inter","Be Vietnam Pro",system-ui,sans-serif!important;font-size:17.5px;line-height:1.7}
+h1,h2,h3{font-family:"Lora",Georgia,serif!important;color:#173831!important}
+a{color:#A33E22}
+article,main{max-width:720px;margin:0 auto}
+button,a.btn,.btn{min-height:52px;border-radius:12px!important}
+@media(min-width:1024px){main{max-width:1120px}article{max-width:720px}}
