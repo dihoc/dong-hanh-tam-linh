@@ -368,6 +368,21 @@
     track(eventName);
     renderAccount();
     return claimLocalOrders().then(syncWallet).then(function () {
+      try {
+        var pd = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
+        if (pd && (pd.page === 'index.html' || pd.page === 'hoi-thay.html')) {
+          var box2 = document.getElementById('accountBox');
+          if (box2) {
+            var back = document.createElement('div');
+            back.style.cssText = 'background:rgba(217,169,79,.18);border:2.5px solid #d9a94f;border-radius:14px;padding:18px 16px;margin:14px 0;text-align:center';
+            back.innerHTML = '<div style="font-size:22px;font-weight:900;margin-bottom:8px">Con đăng nhập xong rồi</div>' +
+              '<div style="font-size:17px;line-height:1.55;margin-bottom:14px">Câu hỏi thêm của con thầy vẫn giữ nguyên. Con quay lại là hỏi tiếp ngay nhé.</div>' +
+              '<a href="' + pd.page + '" style="display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none">Quay lại hỏi thầy tiếp</a>';
+            box2.insertBefore(back, box2.firstChild);
+            back.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      } catch (e) {}
       if (d.recoveryCode) showRecoveryOnce(d.recoveryCode);
       say('Thầy đã đồng bộ điểm của con rồi nhé. Con đang có ' + serverBalance() +
         ' điểm trong tài khoản và ' + localWallet().balance + ' điểm trên máy này.');
@@ -497,6 +512,16 @@
           .then(function (d) { return afterAuth(d, 'login'); })
           .catch(function (err) { say(errMsg(err && err.code)); });
       };
+      try {
+        var dang = new URLSearchParams(location.search).get('dang');
+        var pd0 = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
+        if (pd0 && pd0.q) say('Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập hoặc đăng ký xong, thầy đưa con quay lại hỏi tiếp ngay nhé.');
+        if (dang === 'ky' || dang === 'nhap') {
+          var bb = document.getElementById(dang === 'ky' ? 'acctRegister' : 'acctLogin');
+          if (bb) { bb.style.cssText += ';min-height:56px;font-size:18px;font-weight:900;outline:3px solid #d9a94f'; }
+          if (emailEl) emailEl.focus();
+        }
+      } catch (e) {}
       initGoogle();
       return;
     }

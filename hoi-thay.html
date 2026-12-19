@@ -797,7 +797,13 @@ function addFollowupCard(queNums,prevFu){
   const sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
   const needLogin=!token&&!localStorage.getItem("dhtl_session");
   card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
-   +(needLogin?'<div style="background:rgba(217,169,79,.16);border:1.5px solid rgba(217,169,79,.7);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:16px;line-height:1.55">Con <a href="tai-khoan.html" style="color:#ffd98a;font-weight:800">đăng nhập hoặc đăng ký</a> trước nhé. Khách mới được tặng <b>100 điểm</b>, hỏi thêm được 10 lượt.</div>':"")
+   +(needLogin?'<div class="fuLoginBox" style="background:linear-gradient(180deg,rgba(217,169,79,.30),rgba(217,169,79,.16));border:2.5px solid #d9a94f;border-radius:14px;padding:18px 16px;margin:4px 0 14px;text-align:center;box-shadow:0 0 0 4px rgba(217,169,79,.14)">'
+   +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#ffe9b0;margin-bottom:8px">Đăng nhập để xem tiếp</div>'
+   +'<div style="font-size:17px;line-height:1.55;color:#fff3d6;margin-bottom:14px">Con đăng nhập hoặc đăng ký giúp thầy nhé. Khách mới được thầy tặng <b style="color:#ffd98a">100 điểm</b>, hỏi thêm được 10 lượt. Câu con đang hỏi thầy giữ nguyên, đăng nhập xong con quay lại hỏi tiếp ngay.</div>'
+   +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+   +'<a class="fuLoginBtn" href="tai-khoan.html?ve=hoi-thay.html&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Đăng nhập</a>'
+   +'<a class="fuLoginBtn" href="tai-khoan.html?ve=hoi-thay.html&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Đăng ký mới · tặng 100 điểm</a>'
+   +'</div></div>':"")
    +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 100 điểm, hỏi được 10 lượt.'
    +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
    +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
@@ -805,6 +811,11 @@ function addFollowupCard(queNums,prevFu){
    +'<textarea class="fuText" rows="2" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+  const savePending=q=>{try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"hoi-thay.html",ts:Date.now()}));}catch(e){}};
+  card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
+  if(!needLogin){try{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
+    if(pd&&pd.page==="hoi-thay.html"&&pd.q&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;
+      card.querySelector(".fuMsg").textContent="Câu con hỏi lúc nãy thầy giữ nguyên đây. Con bấm Hỏi thầy thêm là thầy trả lời tiếp nhé.";}}catch(e){}}
   let cardRef=null;
   const send=q=>{
     const msg0=card.querySelector(".fuMsg");
@@ -814,8 +825,11 @@ function addFollowupCard(queNums,prevFu){
     if(!q){msg.textContent="Con ghi điều muốn hỏi thêm giúp thầy nhé.";card.querySelector(".fuText").focus();return;}
     if(isCrisis(q)){ask(q);return;}
     if(!token&&!localStorage.getItem("dhtl_session")){
-      msg.innerHTML='Con <a href="tai-khoan.html">đăng nhập hoặc đăng ký</a> giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm. Câu con vừa ghi vẫn còn nguyên ở đây.';
-      msg.scrollIntoView({behavior:"smooth",block:"center"});return;}
+      savePending(q);
+      const lb=card.querySelector(".fuLoginBox");
+      msg.textContent="Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập hoặc đăng ký ở hộp vàng phía trên nhé, khách mới được tặng 100 điểm.";
+      (lb||msg).scrollIntoView({behavior:"smooth",block:"center"});return;}
+    try{localStorage.removeItem("dhtl_fu_pending");}catch(e){}
     if(!cardRef)cardRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
     const ref=cardRef;
     card.querySelector(".fuBtn").disabled=true;
