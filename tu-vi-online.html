@@ -146,10 +146,10 @@ main>.reassure,#laSoBox .reassure{font-size:17px;line-height:1.6;color:#4a3f30!i
 #lsForm input[type=checkbox]{width:28px;height:28px;flex:0 0 auto;padding:0!important;accent-color:#a33e22}
 #lsForm input[type=radio]{width:24px;height:24px;flex:0 0 auto;padding:0!important;margin:0;accent-color:#a33e22}/*kiemKhach2313*/
 @media(max-width:480px){section.card{padding:16px 14px!important}}
-</style><style>/*kiemKhach2200: chu ro ngay khi tai, khong mo dan*/main h1,main .card,main p{opacity:1!important;animation:none!important;transition:none!important}input::placeholder,textarea::placeholder{color:#5A4A3A!important;opacity:1!important}</style><style>/*kiemKhach2313: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article{opacity:1!important;animation:none!important}</style></head><body><a class="skip" href="#main">Tới nội dung chính</a>
+</style><style>/*kiemKhach2200: chu ro ngay khi tai, khong mo dan*/main h1,main .card,main p{opacity:1!important;animation:none!important;transition:none!important}input::placeholder,textarea::placeholder{color:#5A4A3A!important;opacity:1!important}</style><style>/*kiemKhach2313: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article{opacity:1!important;animation:none!important}</style><style>/*kiemKhach0101: cham radio an han trong pill (dai-tu ep opacity), nhan nhom ro*/#lsForm .seg input{opacity:0!important;width:100%!important;height:100%!important;position:absolute!important;inset:0!important}#lsForm .segGroup>p{margin:0 0 6px;font-size:17px;font-weight:700;color:#173831!important}</style></head><body><a class="skip" href="#main">Tới nội dung chính</a>
 <main id="main" tabindex="-1">
 <h1>Lá số của con</h1>
-<p class="sub">Con cho thầy ngày giờ sinh, thầy lập lá số và luận bằng lời thường.</p><p class="reassure" style="text-align:left">Lập lá số và đọc phần đầu miễn phí. Hỏi thầy thêm về lá số mỗi lượt 10 điểm, giá ghi rõ trên nút hỏi.</p>
+<p class="sub">Con cho thầy ngày giờ sinh, thầy lập lá số và luận bằng lời thường.</p><p class="reassure" style="text-align:left">Lập lá số và đọc phần đầu miễn phí. Hỏi thầy thêm về lá số mỗi lượt 10 điểm, giá ghi rõ trên nút hỏi. Thẻ luận sâu trong Tài khoản của con từ 10 đến 80 điểm theo mức sâu, giá ghi rõ trên từng thẻ.</p>
 <p class="reassure" style="text-align:left">Trước hết con cho thầy biết lá số này xem cho ai, để thầy không lẫn người này với người khác.</p>
 <button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'Ẩn báo cáo mẫu':'Xem báo cáo mẫu'" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">Xem báo cáo mẫu</button>
 <section id="samplePanel" hidden aria-label="Báo cáo mẫu rút gọn" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">Báo cáo mẫu rút gọn — Lá số của con</h2><p><i>Đây là mẫu minh họa để con xem trước cách thầy viết, không phải kết quả của con. Xem mẫu không trừ điểm. Bản thật dựa trên dữ kiện của chính con và dài, kỹ hơn bản mẫu này.</i></p><p><b>Tổng quan mẫu:</b> Người trong mẫu bền bỉ, càng về sau càng vững khi chọn đúng người đồng hành.</p><p><b>Công việc:</b> Hợp việc có chuyên môn sâu, đi đường dài hơn là đổi hướng liên tục.</p><p><b>Tiền bạc:</b> Tiền đến chậm mà chắc nếu giữ kỷ luật chi tiêu; tránh cho vay chỉ vì nể nang.</p><p><b>Gia đình:</b> Nhà là nơi nạp lại sức, cũng là nơi cần học cách nói ra nhu cầu của mình.</p><p>Bản thật lập từ ngày, giờ và nơi sinh của con, luận kỹ từng lĩnh vực và từng chặng vận, dài hơn nhiều so với mẫu rút gọn này.</p></section>
@@ -180,14 +180,14 @@ f.addEventListener('submit',function(e){var dd=+d.value,mm=+m.value,yy=+y.value;
 if(f.calendar[0].checked){var dt=new Date(yy,mm-1,dd);
 if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||dt>new Date()){e.preventDefault();e.stopImmediatePropagation();msg.style.color='#8c2f22';msg.textContent='Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.';d.focus();msg.scrollIntoView({block:'center'});}}},true);})();</script>
 <div class="segRow">
-<div class="seg" role="radiogroup" aria-label="Loại lịch">
+<div class="segGroup"><p>Con sinh theo lịch nào?</p><div class="seg" role="radiogroup" aria-label="Loại lịch">
 <label><input type="radio" name="calendar" value="solar" checked><span>Dương lịch</span></label>
 <label><input type="radio" name="calendar" value="lunar"><span>Âm lịch</span></label>
-</div>
-<div class="seg" role="radiogroup" aria-label="Giới tính">
+</div></div>
+<div class="segGroup"><p>Giới tính của người xem lá số</p><div class="seg" role="radiogroup" aria-label="Giới tính">
 <label><input type="radio" name="gender" value="nam" required><span>Nam</span></label>
 <label><input type="radio" name="gender" value="nu"><span>Nữ</span></label>
-</div>
+</div></div>
 </div>
 <label id="leapRow" style="display:none;align-items:center;gap:10px;min-height:52px;margin-top:10px;font-size:17px;font-weight:700"><input type="checkbox" name="leap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>
 <p class="reassure" id="leapNote" style="display:none;text-align:left">Năm có tháng nhuận thì có hai tháng cùng số, ví dụ tháng 6 rồi tháng 6 nhuận. Con sinh tháng nhuận thì đánh dấu ô trên giúp thầy. Thầy tính rõ: sinh ngày 1 đến 15 tháng nhuận, thầy tính theo tháng đó; từ ngày 16, thầy tính theo tháng kế tiếp.</p>
@@ -226,7 +226,7 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 <footer><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
-<script src="ui.js?v=20261219chanTrang2246" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261219kiemKhach2200"></script>
+<script src="ui.js?v=20261219chanTrang2246" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261220kiemKhach0101"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219chanTrang2246" defer></script>
 <!-- laSo1832 --><script src="dai-tu.js?v=20261219daiTu1840" defer></script><script>/*kiemKhach2018: loi bao thieu du kien bang tieng Viet tai cho, khong de trinh duyet bao tieng Anh*/
 (function(){var f=document.getElementById('lsForm');if(!f)return;
