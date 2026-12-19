@@ -138,7 +138,7 @@ function init(cv, mini) {
     new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 32 : 48, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
-  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 512, isBurner ? 64 : mini ? 256 : 512, (x) => { if (isBurner) return; x.scale(mini ? .5 : 1, mini ? .5 : 1);
+  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 384, isBurner ? 64 : mini ? 256 : 384, (x) => { if (isBurner) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
     x.clearRect(0, 0, 512, 512);
     x.beginPath(); x.arc(256, 256, 238, 0, 7); x.fillStyle = "#8c2f22"; x.fill();
     x.lineWidth = 13; x.strokeStyle = "#d9a94f"; x.stroke();
@@ -208,7 +208,7 @@ function init(cv, mini) {
   const heroG = new THREE.Group(); heroG.visible = false; root.add(heroG);
   let heroT = -1, heroFaceMat = null, heroCoreGeo = null, heroFaceGeo = null, heroCoreMat = null;
   function heroTexture(d) {
-    return canvasTex(576, 2100, (x, w, h) => { x.scale(1.5, 1.5); w = 384; h = 1400;
+    return canvasTex(480, 1750, (x, w, h) => { x.scale(1.25, 1.25); w = 384; h = 1400;
       const g = x.createLinearGradient(0, 0, w, 0);
       g.addColorStop(0, "#b98d4a"); g.addColorStop(0.18, "#e0c48c");
       g.addColorStop(0.82, "#e0c48c"); g.addColorStop(1, "#a87c3e");
@@ -308,16 +308,16 @@ function init(cv, mini) {
      Lu dong chan/quai/hoa van/tro vom; nhang chan do than huong dau chay,
      nhap la mot cay bay vao cam xuong tro nay nhe, khoi theo tung cay. ---- */
   const bowlG = new THREE.Group(); bowlG.position.set(0, 0, isAltar ? 1.54 : 1.55); bowlG.scale.setScalar(isAltar ? 0.99 : 1.25); root.add(bowlG);
-  const bronzeTex = canvasTex(bowlHidden ? 64 : mini ? 256 : 512, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return; if (mini) { x.scale(.5, .5); w = 512; h = 256; }
+  const bronzeTex = canvasTex(bowlHidden ? 64 : mini ? 256 : 384, bowlHidden ? 64 : mini ? 128 : 192, (x, w, h) => { if (bowlHidden) return; x.scale(mini ? .5 : .75, mini ? .5 : .75); w = 512; h = 256;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#9a743f"); g.addColorStop(0.45, "#7d5a2e");
     g.addColorStop(0.75, "#8f6a38"); g.addColorStop(1, "#5e421f");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 260; i++) { /* patina + vet oxy hoa */
+    for (let i = 0; i < (mini ? 260 : 150); i++) { /* patina + vet oxy hoa */
       x.fillStyle = "rgba(" + (40 + rnd() * 60 | 0) + "," + (52 + rnd() * 40 | 0) + ",30," + (0.05 + rnd() * 0.16) + ")";
       x.beginPath(); x.ellipse(rnd() * w, rnd() * h, 4 + rnd() * 26, 2 + rnd() * 9, rnd() * 3, 0, 7); x.fill();
     }
-    for (let i = 0; i < 900; i++) { x.fillStyle = rnd() > 0.5 ? "rgba(255,220,150,.13)" : "rgba(30,18,6,.16)";
+    for (let i = 0; i < (mini ? 900 : 500); i++) { x.fillStyle = rnd() > 0.5 ? "rgba(255,220,150,.13)" : "rgba(30,18,6,.16)";
       x.fillRect(rnd() * w, rnd() * h, 1.6, 1.6); }
     x.strokeStyle = "rgba(46,30,10,.55)"; x.lineWidth = 3;
     [52, 92, 164, 204].forEach(y => { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); });
@@ -377,7 +377,7 @@ function init(cv, mini) {
     }
     bowlG.add(studs);
   }
-  const luMedTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 256, bowlHidden ? 64 : mini ? 128 : 256, (x) => { if (bowlHidden) return; if (mini) x.scale(.5, .5);
+  const luMedTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 192, bowlHidden ? 64 : mini ? 128 : 192, (x) => { if (bowlHidden) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
     x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fillStyle = "#6e2418"; x.fill();
     x.lineWidth = 8; x.strokeStyle = "#d9a94f"; x.stroke();
     x.fillStyle = "#f7e8c9"; x.font = "128px Georgia,serif";
@@ -386,9 +386,9 @@ function init(cv, mini) {
   const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, mini ? 24 : 32),
     new THREE.MeshStandardMaterial({ map: luMedTex, transparent: true, roughness: 0.5, metalness: 0.25 }));
   luMed.position.set(0, 0.25, 0.416); bowlG.add(luMed);
-  const ashTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 256, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return; if (mini) { x.scale(.5, .5); w = 256; h = 256; }
+  const ashTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 192, bowlHidden ? 64 : mini ? 128 : 192, (x, w, h) => { if (bowlHidden) return; x.scale(mini ? .5 : .75, mini ? .5 : .75); w = 256; h = 256;
     x.fillStyle = "#b3a58c"; x.fillRect(0, 0, w, h);
-    for (let i = 0, n = mini ? 600 : 2400; i < n; i++) {
+    for (let i = 0, n = mini ? 600 : 1350; i < n; i++) {
       x.fillStyle = rnd() > 0.55 ? "rgba(240,232,214,.5)" : "rgba(90,78,58,.4)";
       x.fillRect(rnd() * w, rnd() * h, 2, 2);
     }
@@ -410,15 +410,15 @@ function init(cv, mini) {
     litCount = Math.max(0, Math.min(3, ev.detail.count | 0)); kick(); } });
   /* cay nhang that: chan tre son do, dai vang, than huong nau den phu bot,
      dau tro xam, than hong phat sang; pivot o diem cam vao tro */
-  const powderTex = canvasTex(bowlHidden ? 64 : mini ? 64 : 128, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return;
+  const powderTex = canvasTex(bowlHidden ? 64 : mini ? 64 : 96, bowlHidden ? 64 : mini ? 128 : 192, (x, w, h) => { if (bowlHidden) return;
     x.fillStyle = "#3b2517"; x.fillRect(0, 0, w, h);
-    for (let i = 0, n = mini ? 400 : 1600; i < n; i++) {
+    for (let i = 0, n = mini ? 400 : 900; i < n; i++) {
       x.fillStyle = rnd() > 0.5 ? "rgba(122,84,48,.55)" : "rgba(16,8,3,.6)";
       x.fillRect(rnd() * w, rnd() * h, 1.8, 3.2);
     }
   });
   powderTex.wrapS = powderTex.wrapT = THREE.RepeatWrapping; powderTex.repeat.set(2, 3);
-  const glowTex2 = canvasTex(bowlHidden ? 64 : mini ? 64 : 128, bowlHidden ? 64 : mini ? 64 : 128, (x) => { if (bowlHidden) return; if (mini) x.scale(.5, .5);
+  const glowTex2 = canvasTex(bowlHidden ? 64 : mini ? 64 : 96, bowlHidden ? 64 : mini ? 64 : 96, (x) => { if (bowlHidden) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
     const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
     g.addColorStop(0, "rgba(255,150,60,.95)"); g.addColorStop(0.35, "rgba(255,90,25,.45)");
     g.addColorStop(1, "rgba(255,90,25,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
