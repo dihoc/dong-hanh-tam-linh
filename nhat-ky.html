@@ -265,9 +265,9 @@ function topicOf(q){q=(q||'').toLowerCase();
  if(/số điện thoại|sim|biển số/.test(q))return'Số điện thoại';
  if(/lá số|tử vi|ngày sinh/.test(q))return'Lá số';
  return'Hỏi việc'}
-function fmtDate(v){var d=new Date(v);
- if(!isNaN(d))return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
- return String(v||'').split(' ')[0]||''}
+function fmtDate(v){var d=new Date(v);/*kiemKhach0343: ngay + gio, khong chi gio*/
+ if(!isNaN(d))return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+ var m=String(v||'').match(/(\d{1,2}\/\d{1,2}\/\d{4})/);return m?m[1]:''}
 function entries(){
  var j=load('dhtl_journal').map(function(x,i){return{
   kind:'journal',idx:i,at:x.at||x.d||'',date:x.d||x.date||'',
@@ -285,7 +285,7 @@ function render(){
   var pill=x.mood?'<span class="pill '+(MOOD_CLASS[x.mood]||'peace')+'">'+esc(x.mood)+'</span>':'';
   var del='<button class="del" type="button" data-del="'+x.kind+':'+x.idx+'">Xoá dòng này</button>';
   return '<div class="entry"><div><b>'+esc(x.title)+'</b><small>'+
-   esc(fmtDate(x.date))+' · '+esc(x.topic)+'</small>'+del+'</div>'+pill+'</div>'}).join('');
+   esc(fmtDate(x.at||x.date))+' · '+esc(x.topic)+'</small>'+del+'</div>'+pill+'</div>'}).join('');
  el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){/*kiemKhach0231: xoa hai buoc, cham dau chi hoi lai, cham hai moi xoa han*/if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Con chắc chưa? Bấm lại để xoá hẳn';b.style.setProperty('background','#A33E22','important');b.style.setProperty('color','#fff','important');/*kiemKhach0231b: chu xac nhan kem tren nen son, CSS .del color!important de inline thuong*/setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent='Xoá dòng này';b.style.setProperty('background','transparent','important');b.style.setProperty('color','#A33E22','important')}},6000);return}
   var p=b.getAttribute('data-del').split(':'),khoa=p[0]==='journal'?'dhtl_journal':'dhtl_readings';
   var a=load(khoa);a.splice(Number(p[1]),1);
