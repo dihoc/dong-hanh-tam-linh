@@ -19,13 +19,19 @@ if(/xem-que\.html$/.test(path)){
   var h=document.querySelector("h1");
   if(h){var s=el('<div><input class="dt-search" type="search" placeholder="Tìm việc con muốn xem…" aria-label="Tìm việc con muốn xem"></div>');
     h.parentNode.insertBefore(s,h.nextSibling);
+    /*kiemKhach2200: tim theo chu trong the viec, co loi bao khi khong thay*/
+    var msg=el('<p class="dt-search-msg" aria-live="polite" style="display:none;font-weight:700"></p>');
+    s.appendChild(msg);
     s.querySelector("input").addEventListener("input",function(e){
-      var q=e.target.value.toLowerCase();
-      document.querySelectorAll("a,button").forEach(function(a){
-        if(a.closest(".dh-bottomnav,.dt-topbar"))return;
-        var t=(a.textContent||"").toLowerCase();
-        if(q&&t.indexOf(q)<0&&a.getAttribute("href"))a.style.display="none";else a.style.display="";
-      });});}
+      var q=e.target.value.trim().toLowerCase(),shown=0;
+      document.querySelectorAll("main .card").forEach(function(c){
+        var t=(c.textContent||"").toLowerCase();
+        var ok=!q||t.indexOf(q)>=0;
+        c.style.display=ok?"":"none";if(ok)shown++;
+      });
+      msg.style.display=q&&!shown?"block":"none";
+      msg.textContent=q&&!shown?"Thầy chưa thấy việc nào khớp chữ con gõ. Con gõ ngắn lại, hoặc chọn một việc ở dưới nhé.":"";
+    });}
 }
 /* hỏi thầy: chip riêng tư + chi phí rõ ngay đầu */
 if(/hoi-thay\.html$/.test(path)){
