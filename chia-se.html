@@ -97,8 +97,8 @@ footer:not(.site) a{color:#8c2f22!important;min-height:48px;display:inline-flex;
 <input id="shareLink" type="url" inputmode="url" placeholder="https://" autocomplete="off">
 <button class="btn main" id="sendLinkBtn" type="button">Gửi</button>
 </div>
+<p class="note" id="shareCredit" aria-live="polite"></p><!--kiemKhach0017: loi bao ngay duoi o dan link-->
 <p class="note">Điểm được cộng sau khi thầy xem link, thường trong 24 giờ. Mỗi bài đăng chỉ tính một lần. Mỗi tháng con nhận tối đa 90 điểm từ chia sẻ và mời bạn bè.</p>
-<p class="note" id="shareCredit" aria-live="polite"></p>
 <p class="note" id="shareStats" aria-live="polite"></p>
 <div class="invite">
 <span>Mã mời của con:</span><b id="shareCode" style="color:#173831"><!--kiemKhach2218b: chu ma moi muc tren nen kem, lop giao dien toi de trang-->…</b>
@@ -126,7 +126,7 @@ function apiCall(path,body){var tok=sessionTok();
   headers:Object.assign({'Content-Type':'application/json'},tok?{'Authorization':'Bearer '+tok}:{}),
   body:body?JSON.stringify(body):undefined}).then(function(r){return r.json()})}
 function render(){
- $('copyInviteBtn').style.display=server?'':'none';$('shareCode').textContent=server?server.code:(sessionTok()?'Thầy đang lấy mã mời của con…':'Đăng nhập để thầy cấp mã mời');/*kiemkhach1648*/
+ $('copyInviteBtn').style.display=server?'':'none';$('shareCode').textContent=server?server.code:(sessionTok()?'Thầy đang lấy mã mời của con…':'Đăng nhập để thầy cấp mã mời');/*kiemkhach1648*/var _sc=$('shareCode');if(!server&&!sessionTok()){_sc.style.cssText='color:#A33E22;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;min-height:48px';_sc.title='Con bấm để đăng nhập nhé';_sc.onclick=function(){location.href='tai-khoan.html'}}else{_sc.style.cssText='color:#173831';_sc.onclick=null}/*kiemKhach0017: chu dang nhap cap ma moi bam duoc*/
  var a=accountInfo(),ab=$('authBtn');
  if(sessionTok()&&a&&a.email)ab.textContent='Tài khoản của con · '+a.email+(typeof a.points==='number'?' · '+a.points+' điểm':'');
  else if(sessionTok())ab.textContent='Tài khoản của con';
