@@ -7,11 +7,11 @@ import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
 
 
 let MAX_ANISO = 8;
-function canvasTex(w, h, draw) {
+function canvasTex(w, h, draw, aniso) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   draw(c.getContext("2d"), w, h);
   const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAX_ANISO;
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso || MAX_ANISO;
   return t;
 }
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -42,19 +42,19 @@ function init(cv, mini) {
 
   MAX_ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const roomEnv = new RoomEnvironment();
-  scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-  pmrem.dispose();
-  roomEnv.traverse(o => { if (o.geometry) o.geometry.dispose();
-    if (o.material) o.material.dispose(); });
-  scene.environmentIntensity = 0.26;
+  const pmrem = mini ? null : new THREE.PMREMGenerator(renderer);
+  const roomEnv = mini ? null : new RoomEnvironment();
+  if (!mini) { scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+    pmrem.dispose();
+    roomEnv.traverse(o => { if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose(); });
+    scene.environmentIntensity = 0.26; }
 
   const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 60);
   camera.position.set(0, 2.35, 8.1);
 
   /* ---- anh sang ---- */
-  scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, 0.48));
+  scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.62 : 0.48));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
   key.shadow.mapSize.set(mini ? 512 : 2048, mini ? 512 : 2048); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
@@ -420,7 +420,7 @@ function init(cv, mini) {
     const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
     g.addColorStop(0, "rgba(255,150,60,.95)"); g.addColorStop(0.35, "rgba(255,90,25,.45)");
     g.addColorStop(1, "rgba(255,90,25,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-  });
+  }, 1);
   const stickSpots = [
     { x: -0.078, z: 0.022, tz: 0.075, tx: -0.045, len: 0.70 },
     { x: 0, z: -0.038, tz: -0.018, tx: 0.035, len: 0.77 },
@@ -465,7 +465,7 @@ function init(cv, mini) {
     const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
     g.addColorStop(0, "rgba(242,233,218,.85)"); g.addColorStop(0.55, "rgba(232,220,200,.38)"); g.addColorStop(1, "rgba(240,230,215,0)");
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-  });
+  }, 1);
   const ashPuffs = []; let puffActive = false;
   for (let i = 0; i < 12; i++) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex,
@@ -693,11 +693,13 @@ function init(cv, mini) {
       }
       const on = st.state === 2;
       const flare = on && st.plantT < 0.5 ? (0.5 - st.plantT) * 2.4 : 0;
-      st.emberMat.emissiveIntensity = on
-        ? (reduced ? 1.9 : 1.9 + Math.sin(t * 3.4 + ii * 2.1) * 0.4 + flare) : 0.04;
+      if (on) { st.emberMat.emissiveIntensity = reduced ? 1.9
+          : 1.9 + Math.sin(t * 3.4 + ii * 2.1) * 0.4 + flare;
+        st.glowSp.material.opacity = reduced ? 0.55
+          : 0.5 + Math.sin(t * 4.2 + ii * 1.7) * 0.14 + flare * 0.3; }
       if (st.emberOn !== on) { st.emberOn = on;
-        st.emberMat.color.setHex(on ? 0xff6a2a : 0x8a5a3a); }
-      st.glowSp.material.opacity = on ? (reduced ? 0.55 : 0.5 + Math.sin(t * 4.2 + ii * 1.7) * 0.14 + flare * 0.3) : 0;
+        st.emberMat.color.setHex(on ? 0xff6a2a : 0x8a5a3a);
+        if (!on) { st.emberMat.emissiveIntensity = 0.04; st.glowSp.material.opacity = 0; } }
     }
     if (puffActive) { let puffAny = false;
       for (let pi = 0; pi < ashPuffs.length; pi++) { const pf = ashPuffs[pi];
@@ -731,9 +733,9 @@ function init(cv, mini) {
     dust.visible = quality.level < 2;
     if (!mini) { const dn = quality.level ? 90 : 190;
       if (dustGeo.drawRange.count !== dn) dustGeo.setDrawRange(0, dn); }
-    dust.rotation.y = reduced ? 0 : t * 0.016;
-    if(!reduced){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
-    dust.position.y = reduced ? 0 : Math.sin(t * 0.4) * 0.05;
+    if (dust.visible) { dust.rotation.y = reduced ? 0 : t * 0.016;
+      if(!reduced){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
+      dust.position.y = reduced ? 0 : Math.sin(t * 0.4) * 0.05; }
     if (fallT >= 0 && fallT <= 1) {
       fallT = Math.min(1, fallT + dt/1.05);
       const u = fallT, ease = 1 - Math.pow(1 - u, 3);
