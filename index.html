@@ -268,6 +268,29 @@ body.homeApp .xamHint{font-size:14.5px;line-height:1.45;margin-bottom:8px}
 .fuMsg{color:#f0dcb2!important;font-weight:600}
 .fuMsg:not(:empty){background:rgba(217,169,79,.14);border:1px solid rgba(217,169,79,.55);border-radius:10px;padding:10px 12px}
 .fuMsg a{color:#ffd98a;font-weight:800}
+
+/* Sua khan 14:40 19/12/2026 (thay: loi giao dien van khong ra que):
+   khung cao co dinh 100dvh trong trinh duyet trong app day nut lac
+   xuong duoi menu day, ket qua nam trong khung overflow hidden bi cat.
+   Chuan: khung chay theo noi dung (svh), canh co chieu cao rieng,
+   o khan+nut lac/gieo keo dinh tren menu day luon thay luon bam duoc,
+   ket qua chay toan trang. */
+body.homeApp #xamBox{height:auto!important;overflow:visible!important;
+ min-height:calc(100svh - 76px - env(safe-area-inset-bottom))}
+body.homeApp #xamScene{flex:none;height:min(42svh,400px);min-height:250px}
+body.homeApp .xamControls{position:sticky;z-index:55;
+ bottom:calc(72px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,rgba(23,15,10,.88),#170f0a 26%);
+ border-top:1px solid rgba(217,169,79,.35);padding-top:10px}
+body.homeApp #xamResult{flex:none;width:100%;box-sizing:border-box}
+@media (max-height:700px){
+ body.homeApp .xamHead{padding-top:calc(env(safe-area-inset-top) + 6px);padding-bottom:8px}
+ body.homeApp .xamHead h2{font-size:23px;margin-bottom:4px}
+ body.homeApp .xamHead .xamSub{font-size:14.5px;line-height:1.45}
+ body.homeApp .xamHead::after{margin-top:8px}
+ body.homeApp #xamScene{height:min(34svh,300px);min-height:215px}
+ body.homeApp .xamHint{display:none}
+}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219k"></head>
 <body class="homeApp">
@@ -784,7 +807,7 @@ let fuPendingRef=null;
   let drawn=null,keoTries=0;
   /* An ket qua hoan toan toi khi xong xin xam (thay phe 10:29):
      thap nhang khan lac que gieo keo ung moi hien luan + hoi them. */
-  function hideResult(){ res.hidden=true; res.innerHTML=""; }
+  function hideResult(){ res.hidden=true; res.innerHTML=""; const xc=document.querySelector(".xamControls"); if(xc)xc.style.position=""; const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=false; }
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   function xamArt(st){
@@ -812,7 +835,7 @@ let fuPendingRef=null;
     setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:4600); }
   function show(d,already){ unlockScroll(); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
-    btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none";
+    btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none"; const xc=document.querySelector(".xamControls"); if(xc)xc.style.position="static"; const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
     res.hidden=false;
     res.innerHTML='<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+'</span>'
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
@@ -969,9 +992,14 @@ let fuPendingRef=null;
     const tapScene=(el,pat)=>{ if(!el)return;
       el.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();
         if(!btn.hidden&&!btn.disabled&&pat.test(btn.textContent))btn.click();});
+      let handledAt=0;
+      el.addEventListener("click",e=>{ if(Date.now()-handledAt<600)return;
+        if(lit>=3&&btn.disabled&&/khấn/.test(btn.textContent)){wantShake=true;msg.textContent="Con cúi đầu khấn một việc, thầy lắc ống ngay cho con đây.";return;}
+        if(!btn.hidden&&!btn.disabled&&pat.test(btn.textContent))btn.click();
+        else if(lit>=3&&!drawing)drawXam(); });
       el.addEventListener("pointerup",e=>{
         if(!downAt)return;const dx=e.clientX-downAt[0],dy=e.clientY-downAt[1];downAt=null;
-        if(dx*dx+dy*dy>196)return;
+        if(dx*dx+dy*dy>196)return; handledAt=Date.now();
         if(lit>=3&&btn.disabled&&/khấn/.test(btn.textContent)){wantShake=true;msg.textContent="Con cúi đầu khấn một việc, thầy lắc ống ngay cho con đây.";return;}
         if(!btn.hidden&&!btn.disabled&&pat.test(btn.textContent))btn.click();
         else if(lit>=3&&!drawing)drawXam();
