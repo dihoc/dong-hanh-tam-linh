@@ -20,7 +20,7 @@ header.site .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-wid
 .brand{display:flex;align-items:center;gap:10px;color:#f3d98b;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
 .authBtn{background:#c9a227;color:#101a3a;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:48px;display:inline-flex;align-items:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav.menu{display:flex;gap:8px;flex-wrap:wrap;max-width:860px;margin:12px auto 0}
-nav.menu a{color:#f3d98b;text-decoration:none;padding:10px 14px;border:1px solid #8a6d1f;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.menu a{color:#f3d98b;text-decoration:none;padding:10px 14px;border:1px solid #8a6d1f;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
 nav.menu a[aria-current]{background:#c9a227;color:#101a3a;font-weight:800}
 main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
 h1{font-size:32px;line-height:1.25;color:#101a3a;margin:8px 0}
@@ -74,11 +74,20 @@ footer.site p{max-width:860px;margin:8px auto}
 (function(){
  var f=document.getElementById("palmFile"),img=document.getElementById("palmPreview"),clr=document.getElementById("palmClear"),url=null;
  f.addEventListener("change",function(){
+  var note=document.getElementById("palmMeasure");
   if(url)URL.revokeObjectURL(url);
   if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;return}
-  url=URL.createObjectURL(f.files[0]);img.src=url;img.hidden=false;clr.hidden=false;
-  var note=document.getElementById("palmMeasure");
+  var file=f.files[0];
+  if(file.type&&file.type.indexOf("image/")!==0){img.hidden=true;clr.hidden=true;
+   note.textContent="File này không phải ảnh con ạ. Con chọn một ảnh bàn tay (jpg hoặc png) giúp thầy nhé.";
+   note.scrollIntoView({behavior:"smooth",block:"center"});return}
+  url=URL.createObjectURL(file);
+  img.onerror=function(){img.hidden=true;clr.hidden=true;
+   note.textContent="Thầy chưa mở được ảnh này con ạ. Con chọn một ảnh bàn tay khác (jpg hoặc png) giúp thầy nhé.";
+   note.scrollIntoView({behavior:"smooth",block:"center"});};
+  img.src=url;img.hidden=false;clr.hidden=false;
   img.onload=function(){
+   img.scrollIntoView({behavior:"smooth",block:"center"});
    if(window.DHTL_TUONG&&window.DHTL_TUONG.analyze){
     window.DHTL_TUONG.analyze(img,"palm").then(function(res){
      note.textContent=window.DHTL_TUONG.describe(res).join(" ");

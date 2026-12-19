@@ -37,7 +37,7 @@ header{display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;margin-right:auto}
 .brand small{display:block;font-weight:400;font-size:12px;color:#cbbfa5}
 nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a,header button{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+nav a,header button{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;text-decoration:none;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}
 main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:0 14px 16px;display:flex;flex-direction:column}
 .stage{position:relative;border-radius:22px;overflow:hidden;background:#241b12;aspect-ratio:4/4.4;max-height:52dvh;width:100%}
 .stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.05s ease-in-out}
@@ -583,8 +583,11 @@ window.toggleSound=()=>{
 };
 
 const CRISIS=["tự tử","tự sát","tự vẫn","giết mình","muốn chết","không muốn sống","nhảy lầu","nhảy cầu","treo cổ","uống thuốc độc","rạch tay","cắt tay","tự hại","muốn biến mất","kết thúc cuộc đời","chán sống"];
-function isCrisis(t){const s=t.replace(/từ từ/gi,"dan dan").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
-  return ["tu tu","tu sat","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","tu hai","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(w=>s.includes(w));}
+function isCrisis(t){const raw=t.toLowerCase();
+  if(["tự tử","tự sát","làm hại mình","tự hại mình"].some(w=>raw.includes(w)))return true;
+  const s=raw.replace(/từ từ/gi,"dan dan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+  if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;
+  return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","tu hai","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(w=>s.includes(w));}
 $("crisisOk").onclick=()=>{$("crisis").style.display="none";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
 
 const FALLBACK=[
@@ -644,7 +647,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       if(history.length&&history[history.length-1].role==="user")history.pop();
       const m=addMsg("model","");
       m.innerHTML=d.error==="insufficient"
-        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con nạp thêm điểm rồi hỏi thầy tiếp nhé. <a href=\"thanh-toan.html\">Nạp điểm</a>"
+        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"diem.html\">Vào mục Điểm</a>"
         :"Con đăng nhập giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm, hỏi được 10 lượt. <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>";
       if(fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;fu.card.scrollIntoView({behavior:"smooth",block:"center"});}
       return;
@@ -1512,7 +1515,7 @@ async function loadHistory(justLoggedIn){
       log.innerHTML="";history=d.messages.map(m=>({role:m.role,text:m.text})).concat(guest);
       d.messages.forEach(m=>addMsg(m.role,m.text,true));
       guest.forEach(m=>addMsg(m.role,m.text));
-      addMsg("model","Chào con thân mến, con quay lại rồi. Thầy vẫn nhớ chuyện của mình. Hôm nay lòng con thế nào?");
+      addMsg("model","Chào con thân mến, con quay lại rồi. Thầy vẫn nhớ chuyện của con. Hôm nay lòng con thế nào?");
       return true;
     }
   }catch(e){}

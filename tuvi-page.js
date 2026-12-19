@@ -58,10 +58,14 @@ function palaceText(pl,fc,ds){
   ", đối diện là "+pl.oppositePalace.toLowerCase()+". Ba phần cùng nhóm thuận thì phần này được nâng theo, và ngược lại.");
  parts.push(ADVICE[pl.name]||"");
  return parts.join(" ");}
-function tieuHanAges(chi,gender){
- if(!gender)return "";
+function tieuHanAges(chi,gender,yearChi){
+ if(!gender||yearChi==null)return "";
+ /* Tiểu hạn khởi theo tam hợp chi năm sinh: Dần/Ngọ/Tuất khởi Dần,
+    Thân/Tý/Thìn khởi Thân, Tỵ/Dậu/Sửu khởi Tỵ, Hợi/Mão/Mùi khởi Hợi.
+    Tuổi 1 ở cung khởi, nam thuận nữ nghịch. */
+ var start=[8,5,2,11,8,5,2,11,8,5,2,11][((yearChi%12)+12)%12];
  var ages=[];for(var age=1;age<=99;age++){
-  var c=gender==="nam"?((2+age-1)%12):(((2-(age-1))%12)+12)%12;
+  var c=gender==="nam"?((start+age-1)%12):(((start-(age-1))%12)+12)%12;
   if(c===chi)ages.push(age);}
  return ages.slice(0,4).join(", ");}
 function toneClass(sc){return sc>=7.5?"lsGood":sc>=6?"lsFair":sc>=4.8?"lsMid":"lsBad"}
@@ -101,7 +105,7 @@ function gridHTML(ds){
     :"<span class=\"lsMain lsNone\">Vô chính diệu</span>")+
    "<span class=\"lsAuxCols\"><span>"+thuan.map(auxLine).join("")+"</span>"+
    "<span>"+nghich.map(function(s){return "<span class=\"lsAux lsHung\">"+esc(s.name)+"</span>"}).join("")+"</span></span>"+
-   "<span class=\"lsFoot\">"+(tieuHanAges(chi,ds.profile.gender)?"Tiểu hạn "+tieuHanAges(chi,ds.profile.gender)+" · ":"")+(ts?esc(ts.name)+" · ":"")+esc(B.CHI_EL[chi])+"</span></button>";}
+   "<span class=\"lsFoot\">"+(tieuHanAges(chi,ds.profile.gender,ds.pillars.raw.year.chi)?"Tiểu hạn "+tieuHanAges(chi,ds.profile.gender,ds.pillars.raw.year.chi)+" · ":"")+(ts?esc(ts.name)+" · ":"")+esc(B.CHI_EL[chi])+"</span></button>";}
  var order=[5,6,7,8,4,-1,-2,9,3,-3,-4,10,2,1,0,11],html="<div class=\"lsGrid\">",done=false;
  order.forEach(function(chi){if(chi<0){if(!done){html+=center;done=true}return}html+=cell(chi)});
  html+="</div><p class=\"lsLegend\"><span class=\"lsKey lsKeyGood\"></span> <b class=\"lsGoodStar\">Xanh là chỗ thuận, sao đỡ</b> · "+
