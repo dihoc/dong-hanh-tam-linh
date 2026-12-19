@@ -68,7 +68,7 @@ function render(){
       if(v===0)hb.innerHTML=`<label>Giờ sinh (0–23 giờ) và phút</label>
         <div style="display:flex;gap:8px"><input id="bHour" type="text" inputmode="numeric" enterkeyhint="next" maxlength="2" placeholder="Giờ" value="${draft.hour??""}">
         <input id="bMinute" type="text" inputmode="numeric" enterkeyhint="done" maxlength="2" placeholder="Phút" value="${draft.minute??0}"></div>
-        <p class="privacy">Con gõ giờ đủ 2 số, thầy tự chuyển sang phút giúp con. Giấy chứng sinh thường có ghi giờ. Sinh từ 23 giờ, ngày âm tính sang hôm sau.</p>`;
+        <p class="privacy">Con gõ giờ đủ 2 số, thầy tự chuyển sang phút giúp con. Giấy chứng sinh thường có ghi giờ. Sinh từ 23:00 đến 23:59, ngày lập lá số tính sang hôm sau. Sinh từ 00:00 đến 00:59, thầy tính đúng ngày con ghi.</p>`;
       else if(v===1)hb.innerHTML=`<label>Con sinh vào buổi nào?</label>${choices(BUOI,"bBuoi")}`;
       else hb.innerHTML=`<p class="privacy">Không sao. Con hỏi người có mặt lúc con sinh, hoặc nhớ lại mốc này:</p>
         <label>Lúc con sinh, nhà mình đang thế nào?</label>${choices(MOC,"bMoc")}`;
@@ -79,11 +79,27 @@ function render(){
   }else{
     box.innerHTML=`<label>Nơi con sinh (tỉnh, thành hoặc nước)</label>
     <input id="bPlace" type="text" placeholder="Ví dụ: Hà Nội" value="${esc(draft.birthplace)}">
-    <p class="privacy">Sinh ở nước ngoài, con ghi rõ nơi sinh để thầy đổi giờ cho đúng.</p>
+    <label>Giờ sinh ở nơi đó theo múi giờ nào?</label>
+    <select id="bTz" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin:4px 0 8px">
+      <option value="7">Việt Nam, Thái Lan (UTC+7)</option>
+      <option value="8">Trung Quốc, Singapore, Malaysia (UTC+8)</option>
+      <option value="9">Nhật Bản, Hàn Quốc (UTC+9)</option>
+      <option value="10">Úc, phía đông (UTC+10)</option>
+      <option value="5.5">Ấn Độ (UTC+5:30)</option>
+      <option value="1">Đức, Pháp, Ba Lan (UTC+1)</option>
+      <option value="0">Anh, giờ mùa đông (UTC+0)</option>
+      <option value="-5">Mỹ, phía đông (UTC-5)</option>
+      <option value="-6">Mỹ, miền giữa (UTC-6)</option>
+      <option value="-7">Mỹ, miền núi (UTC-7)</option>
+      <option value="-8">Mỹ, phía tây (UTC-8)</option>
+      <option value="">Con chưa rõ múi giờ nơi sinh</option>
+    </select>
+    <p class="privacy">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số. Con chưa rõ múi giờ thì chọn ý cuối, thầy lập theo đúng giờ con ghi, chưa quy đổi, và ghi rõ điều đó trong kết quả.</p>
     <label>Hai, ba sự kiện lớn trong đời con, kèm năm (nếu con nhớ)</label>
     <input id="bEvents" type="text" placeholder="Ví dụ: cưới năm 2015, đổi việc năm 2020" value="${esc(draft.events)}">
     <p class="privacy">Sự kiện lớn giúp thầy đối chiếu khi giờ sinh chưa rõ. Chưa nhớ thì để trống cũng được.</p>
     <div id="bSummary"></div>`;
+    $("bTz").value=(draft.tzOffset==null?"7":String(draft.tzOffset));
     preview();
   }
 }
@@ -91,7 +107,7 @@ async function preview(){
   try{
     const r=await fetch(API+"/agent/birth/compute",{method:"POST",
       headers:{"Content-Type":"application/json"},body:JSON.stringify(draft)});
-    const d=await r.json();if(!d.ok)return;
+    const d=await r.json().catch(()=>null);if(!r.ok||!d||!d.ok)return;
     const s=d.summary;
     $("bSummary").innerHTML=`<p class="privacy" style="font-size:16px;color:#2b2118">
       Ngày giờ sinh của con: âm lịch ${s.lunar.day}/${s.lunar.month}/${s.lunar.year}${s.lunar.leap?" nhuận":""},
@@ -126,32 +142,49 @@ function collect(){
       draft.candidates=list[i][1];
     }
   }else{
-    draft.birthplace=$("bPlace").value.trim();draft.events=$("bEvents").value.trim();
+    draft.birthplace=$("bPlace").value.trim();draft.events=$("bEvents").value.trim();draft.tzOffset=$("bTz").value===""?null:+$("bTz").value;
   }
   return true;
 }
 async function save(){
+  /* birth1832: kiem trang thai HTTP that, khong bao da luu khi chua luu duoc */
   birth={...draft};
   try{localStorage.setItem("dhtl_birth",JSON.stringify(birth));}catch(e){}
   const token=localStorage.getItem("dhtl_session")||"";
-  let summary=null;
+  const nextBtn=dlg.querySelector("#birthNext");
+  nextBtn.disabled=true;msg.textContent="Thầy đang lưu ngày giờ sinh của con…";
+  let summary=null,serverOk=false,serverErr="";
   try{
     const r=await fetch(API+(token?"/agent/birth":"/agent/birth/compute"),{method:"POST",
       headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
       body:JSON.stringify(birth)});
-    const d=await r.json();if(d.ok)summary=d.summary;
-  }catch(e){}
+    const d=await r.json().catch(()=>null);
+    if(r.ok&&d&&d.ok){serverOk=true;summary=d.summary||null;}
+    else serverErr=(d&&(d.message||d.error))||("mã "+r.status);
+  }catch(e){serverErr="mạng đang chập chờn";}
+  nextBtn.disabled=false;
+  if(token&&!serverOk){
+    msg.textContent="Thầy giữ tạm ngày giờ sinh trên máy này, nhưng chưa lưu vào tài khoản của con được ("+serverErr+"). Con kiểm mạng rồi bấm Lưu lại giúp thầy nhé, thầy chưa báo là đã lưu đâu.";
+    nextBtn.textContent="Lưu lại ngày giờ sinh của con";
+    updateBtn();
+    if(window.DHTL_SUBJECT_REFRESH)DHTL_SUBJECT_REFRESH();
+    return;
+  }
+  msg.textContent="";
   dlg.close();updateBtn();
+  if(window.DHTL_SUBJECT_REFRESH)DHTL_SUBJECT_REFRESH();
   const log=$("log"),d=document.createElement("div");d.className="msg teacher";
-  const base=summary?`Thầy đã nhớ ngày giờ sinh của con: âm lịch ${summary.lunar.day}/${summary.lunar.month}/${summary.lunar.year}, năm ${summary.canchiYear}${summary.canh?", canh "+summary.canh:""}. ${summary.confidenceText}.`:"Thầy đã nhớ ngày giờ sinh của con.";
+  const where=token?"Thầy đã lưu ngày giờ sinh của con vào tài khoản.":"Thầy đang giữ ngày giờ sinh của con trên máy này. Con đăng nhập thì thầy lưu vào tài khoản để đổi máy vẫn nhớ.";
+  const base=summary?where+" Âm lịch "+summary.lunar.day+"/"+summary.lunar.month+"/"+summary.lunar.year+", năm "+summary.canchiYear+(summary.canh?", canh "+summary.canh:"")+". "+summary.confidenceText+".":where;
   d.innerHTML="";
   d.appendChild(document.createTextNode(base+" Từ nay thầy xem giai đoạn đời con dựa trên nền này, không hỏi lại nữa. "));
   const a=document.createElement("a");a.textContent=birth.hour==null?"Tìm giờ sinh cùng thầy":"Xem lá số đầy đủ";
-  if(birth.hour==null)d.appendChild(document.createTextNode("Con chưa biết giờ sinh nên thầy chưa lập lá số và chưa xem Tứ Trụ được, vì thiếu giờ là thiếu một trụ. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại sáng hay tối, gần bữa cơm nào rồi kể thầy nghe nhé. "));
+  if(birth.hour==null)d.appendChild(document.createTextNode("Con chưa biết giờ sinh nên thầy chưa lập lá số được, vì thiếu giờ là thiếu một trụ. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại sáng hay tối, gần bữa cơm nào rồi kể thầy nghe nhé. "));
   a.style.cssText="color:#8c2f22;font-weight:700";
-  const q=new URLSearchParams({ngay:birth.day,thang:birth.month,nam:birth.year,
-    gio:birth.hour??"",phut:birth.minute??"",gioitinh:birth.gender,lich:birth.calendar,nhuan:birth.leap?1:0});
-  a.href="tu-vi-online.html?"+q.toString();d.appendChild(a);
+  /* Khong dua ngay gio sinh vao duong link: giu trong bo nho phien cua trinh duyet */
+  a.href="tu-vi-online.html";
+  a.onclick=()=>{try{sessionStorage.setItem("dhtl_laso_prefill",JSON.stringify({birth:birth,ts:Date.now()}));}catch(e){}};
+  d.appendChild(a);
   log.appendChild(d);log.scrollTop=log.scrollHeight;
 }
 dlg.querySelector("#birthNext").onclick=()=>{if(!collect())return;if(step<3){step++;render();}else save();};
@@ -172,8 +205,8 @@ if(chips){const c=document.createElement("button");c.type="button";
 /* Đã đăng nhập: lấy hồ sơ từ máy chủ nếu máy này chưa có */
 (async()=>{const token=localStorage.getItem("dhtl_session")||"";if(!token||birth)return;
   try{const r=await fetch(API+"/agent/birth",{headers:{Authorization:"Bearer "+token}});
-    const d=await r.json();
-    if(d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
+    const d=await r.json().catch(()=>null);
+    if(r.ok&&d&&d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
   }catch(e){}})();
 
 /* Thẻ Hôm nay của con — đề xuất mỗi ngày từ ngày giờ sinh */
@@ -194,7 +227,7 @@ async function renderDaily(){
     const r=await fetch(API+"/agent/daily",{method:"POST",
       headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
       body:JSON.stringify({birth})});
-    const d=await r.json();if(!d.ok||!d.daily)throw 0;
+    const d=await r.json().catch(()=>null);if(!r.ok||!d||!d.ok||!d.daily)throw 0;
     const t=d.daily;
     if(t.needsBirth){birth=null;dailyCard.innerHTML='<strong style="font-size:19px">Hôm nay của con</strong><p style="margin:8px 0">Con cho thầy ngày giờ sinh, mỗi ngày thầy nhắc con màu mặc, giờ tốt và điều cẩn thận nhé.</p>';const b2=document.createElement("button");b2.type="button";b2.textContent="Cho thầy dữ kiện sinh";b2.className="dailyBtn";b2.onclick=openBirth;dailyCard.appendChild(b2);return;}
     dailyCard.innerHTML=`<strong style="font-size:19px">Hôm nay của con</strong>

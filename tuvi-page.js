@@ -16,7 +16,7 @@ var ADVICE={
 "Mệnh":"Con giữ một việc chính làm cho chắc, đừng đổi hướng vì lời người khác.",
 "Thân":"Phần đời sau này con tự tay gây dựng nhiều hơn, cứ đi từng bước vững.",
 "Quan Lộc":"Công việc hợp khi con rõ vai trò, giấy tờ minh bạch, không ôm hết một mình.",
-"Tài Bạch":"Tiền đến từ việc đều đặn hơn là may rủi; con giữ quỹ dự phòng riêng.",
+"Tài Bạch":"Tiền đến từ việc đều đặn hơn là may rủi. Giữ một quỹ dự phòng riêng sẽ giúp lòng yên hơn khi việc bất ngờ tới.",
 "Thiên Di":"Ra ngoài con gặp người và cơ hội mới, nhưng chọn lọc người đi cùng.",
 "Phúc Đức":"Lòng yên thì việc sáng; con dành thời gian nghỉ và gần người thân.",
 "Phu Thê":"Hôn nhân bền khi hai người nói rõ nhu cầu, nhường nhau lúc nóng.",
@@ -24,8 +24,32 @@ var ADVICE={
 "Điền Trạch":"Nhà cửa hợp gây dựng dần, kiểm giấy tờ kỹ trước khi quyết.",
 "Tật Ách":"Con chăm giấc ngủ và sức khoẻ đều đặn, mệt kéo dài thì gặp bác sĩ.",
 "Phụ Mẫu":"Cha mẹ và người nâng đỡ là chỗ dựa; con hỏi han đều, đừng để xa cách.",
-"Huynh Đệ":"Anh chị em, bạn ngang hàng giúp nhau khi rõ ràng tiền bạc từ đầu.",
+"Huynh Đệ":"Anh chị em và bạn ngang hàng giúp nhau bền hơn khi tiền bạc rõ ràng ngay từ đầu.",
 "Nô Bộc":"Bạn bè, đồng nghiệp đông nhưng con chọn người đáng tin để gửi việc lớn."};
+var CHILD_ADVICE={
+"Mệnh":"Bé cần một nề nếp đều đặn mỗi ngày: giờ ngủ, giờ ăn và giờ chơi rõ ràng.",
+"Thân":"Bé lớn lên bằng thói quen nhỏ lặp lại đều, người lớn làm mẫu trước rồi bé theo sau.",
+"Quan Lộc":"Với bé, việc chính lúc này là học và chơi. Cho bé thử nhiều trò, xem bé thích trò nào nhất.",
+"Tài Bạch":"Bé chưa cần lo chuyện tiền. Dạy bé giữ đồ của mình và biết chờ tới lượt là đủ.",
+"Thiên Di":"Bé ra ngoài chơi, gặp bạn mới sẽ dạn dĩ hơn. Người lớn đi cùng và để ý chỗ đông người.",
+"Phúc Đức":"Bé yên lòng khi nhà êm ấm, người lớn nói nhỏ nhẹ và giữ lời hứa với bé.",
+"Phu Thê":"Bé còn nhỏ, phần này thầy chưa luận. Điều bé cần lúc này là được yêu thương và an toàn trong nhà.",
+"Tử Tức":"Bé thích vẽ, hát, xếp hình hay kể chuyện đều là dấu hiệu tốt. Cho bé chơi tự do mỗi ngày.",
+"Điền Trạch":"Chỗ ngủ và góc học gọn gàng, yên tĩnh giúp bé ngủ sâu và tập trung hơn.",
+"Tật Ách":"Giữ giấc ngủ đủ, ăn đúng bữa và vận động ngoài trời mỗi ngày cho bé.",
+"Phụ Mẫu":"Bé dựa nhiều vào cha mẹ và người chăm sóc. Hỏi han, ôm bé và nghe bé nói mỗi ngày.",
+"Huynh Đệ":"Chơi cùng anh chị em và bạn ngang tuổi giúp bé học chia sẻ và chờ lượt.",
+"Nô Bộc":"Bạn chơi cùng lứa quan trọng với bé. Chọn bạn hiền, chơi an toàn và có người lớn trông chừng."};
+var HIDDEN_FOR_CHILD=["Phu Thê","Tài Bạch","Quan Lộc"];
+function whoOf(ctx){return ctx&&ctx.subject!=="self"?ctx.label:"con"}
+function adviceFor(name,ctx){
+ if(ctx&&ctx.young)return CHILD_ADVICE[name]||"";
+ var t=ADVICE[name]||"";
+ if(ctx&&ctx.subject!=="self"){
+  var lab=ctx.label,cap=lab.charAt(0).toUpperCase()+lab.slice(1);
+  t=t.replace(/^Con /,cap+" ").replace(/ của con/g," của "+lab).replace(/ con /g," "+lab+" ").replace(/, con /g,", "+lab+" ");
+ }
+ return t;}
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/\s+/g,"-")}
 function score(pl,fc,menhChi){
@@ -40,15 +64,15 @@ function score(pl,fc,menhChi){
   if(s.kind==="hung")base-=0.25;
   if(s.name==="Lộc Tồn"||s.name==="Tả Phù"||s.name==="Hữu Bật"||s.name==="Thiên Khôi"||s.name==="Thiên Việt")base+=0.4;
   if(s.name==="Tuần Không"||s.name==="Triệt Không")base-=0.5;});
- return Math.max(3,Math.min(10,Math.round(base*10)/10));}
-function label(sc){return sc>=7.5?"Thuận":sc>=6?"Khá thuận":sc>=4.8?"Bình hoà, cần chăm":"Cần lưu ý nhiều"}
+ return Math.max(3,Math.min(10,Math.round(base)));}
+function label(sc){return sc>=8?"Thuận":sc>=6?"Khá thuận":sc>=5?"Bình hoà, cần chăm":"Cần lưu ý nhiều"}
 function starLine(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}
-function palaceText(pl,fc,ds){
+function palaceText(pl,fc,ds,ctx){ var who=whoOf(ctx);
  var parts=[];
- if(pl.mainStars.length)parts.push("Phần "+pl.plain+" của con có "+pl.mainStars.map(function(s){
+ if(pl.mainStars.length)parts.push("Phần "+pl.plain+" của "+who+" có "+pl.mainStars.map(function(s){
   return s.name+" ("+(BRIGHT_WORD[s.bright]||"bình hoà")+(s.plain?", "+s.plain:"")+(s.hoa?", "+s.hoa:"")+")"}).join(" và ")+".");
- else parts.push("Phần "+pl.plain+" của con không có sao chính đứng riêng, nên thầy xem thêm phía đối diện là "+pl.oppositePalace.toLowerCase()+
-  (pl.oppositeMain.length?" có "+pl.oppositeMain.join(", "):"")+". Điều này thường nghĩa là phần này chịu ảnh hưởng nhiều từ bên ngoài, con chủ động tạo nề nếp cho mình thì tốt hơn.");
+ else parts.push("Phần "+pl.plain+" của "+who+" không có sao chính đứng riêng, nên thầy xem thêm phía đối diện là "+pl.oppositePalace.toLowerCase()+
+  (pl.oppositeMain.length?" có "+pl.oppositeMain.join(", "):"")+". Điều này thường nghĩa là phần này chịu ảnh hưởng nhiều từ bên ngoài, chủ động tạo nề nếp riêng thì tốt hơn.");
  var good=pl.stars.filter(function(s){return["Lộc Tồn","Tả Phù","Hữu Bật","Thiên Khôi","Thiên Việt","Thiên Mã","Văn Xương","Văn Khúc","Long Trì","Phượng Các"].indexOf(s.name)>=0});
  var hard=pl.stars.filter(function(s){return s.kind==="hung"||s.kind==="khong"});
  if(good.length)parts.push("Điểm đỡ: "+good.map(function(s){return s.name+(s.plain?" ("+s.plain+")":"")}).join(", ")+".");
@@ -56,7 +80,7 @@ function palaceText(pl,fc,ds){
  var tamHop=fc.palaces.filter(function(p){return p.chi%4===pl.chi%4&&p.name!==pl.name});
  parts.push("Phần này gắn chặt với "+tamHop.map(function(p){return p.name.toLowerCase()}).join(" và ")+
   ", đối diện là "+pl.oppositePalace.toLowerCase()+". Ba phần cùng nhóm thuận thì phần này được nâng theo, và ngược lại.");
- parts.push(ADVICE[pl.name]||"");
+ parts.push(adviceFor(pl.name,ctx));
  return parts.join(" ");}
 function tieuHanAges(chi,gender,yearChi){
  if(!gender||yearChi==null)return "";
@@ -68,14 +92,14 @@ function tieuHanAges(chi,gender,yearChi){
   var c=gender==="nam"?((start+age-1)%12):(((start-(age-1))%12)+12)%12;
   if(c===chi)ages.push(age);}
  return ages.slice(0,4).join(", ");}
-function toneClass(sc){return sc>=7.5?"lsGood":sc>=6?"lsFair":sc>=4.8?"lsMid":"lsBad"}
+function toneClass(sc){return sc>=8?"lsGood":sc>=6?"lsFair":sc>=5?"lsMid":"lsBad"}
 function gridHTML(ds){
  var fc=ds.fullChart,byChi={};fc.palaces.forEach(function(p){byChi[p.chi]=p});
  var dvAge={};fc.daiVans.forEach(function(d){dvAge[d.chi]=d.fromAge});
  var thanPl=fc.palaces.find(function(p){return p.isThan});
  var yy=(ds.pillars.raw.year.can%2===0?"Dương":"Âm")+(ds.profile.gender==="nam"?" Nam":ds.profile.gender==="nu"?" Nữ":"");
- var center="<div class=\"lsCenter\"><span class=\"lsZodiacBig\" aria-hidden=\"true\">"+CON_GIAP[ds.pillars.raw.year.chi]+"</span><b>LÁ SỐ CỦA CON</b>"+
-  "<div>Sinh dương lịch "+esc(ds.profile.dob)+" · âm lịch "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+"</div>"+
+ var center="<div class=\"lsCenter\"><span class=\"lsZodiacBig\" aria-hidden=\"true\">"+CON_GIAP[ds.pillars.raw.year.chi]+"</span><b>LÁ SỐ ĐÃ LẬP</b>"+
+  "<div>Ngày lập dương lịch "+esc(ds.profile.dob)+" · âm lịch "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+"</div>"+
   "<div>Giờ "+CHI[ds.profile.hourChi-1]+" · "+yy+" · năm "+esc(ds.pillars.year)+"</div>"+
   "<div>Bản mệnh: <b>"+esc(B.napAmName(ds.pillars.raw.year))+"</b></div>"+
   "<div>Cục: <b>"+esc(B.CUC_NAME[ds.chart.cucEl])+"</b> · Thân cư "+esc(thanPl?thanPl.name:"")+"</div>"+
@@ -98,7 +122,7 @@ function gridHTML(ds){
    "<span class=\"lsHead\"><span class=\"lsZodiac\" aria-hidden=\"true\">"+CON_GIAP[chi]+"</span><span class=\"lsCanChi\">"+CAN[pl.can]+" "+pl.chiName+"</span>"+
    (dvAge[chi]!=null?"<span class=\"lsDv\" title=\"Tuổi bắt đầu giai đoạn mười năm\">"+dvAge[chi]+"</span>":"")+"</span>"+
    "<span class=\"lsPalace\">"+esc(pl.name.toUpperCase())+(pl.isThan?" <i>THÂN</i>":"")+
-   "<span class=\"lsTone\">"+(sc>=6?"Thuận":sc>=4.8?"Bình hoà":"Lưu ý")+"</span></span>"+
+   "<span class=\"lsTone\">"+(sc>=6?"Thuận":sc>=5?"Bình hoà":"Lưu ý")+"</span></span>"+
    (pl.mainStars.length?pl.mainStars.map(function(s){
      var cls="lsMain "+(s.bright==="H"?"lsMainDim":(s.bright==="M"||s.bright==="V")?"lsMainBright":"lsMainMid");
      return "<span class=\""+cls+"\">"+starLine(s)+"</span>"}).join("")
@@ -114,29 +138,43 @@ function gridHTML(ds){
   "Số nhỏ góc phải là tuổi bắt đầu giai đoạn mười năm ở cung đó. <b>Chạm một cung để đọc luận chi tiết.</b></p>"+
   "<div id=\"lsZoom\" class=\"card\" hidden></div>";
  return html;}
-function renderAll(ds){
+function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf(ctx);
  var fc=ds.fullChart,menhChi=ds.chart.menhChi;
  var scored={};fc.palaces.forEach(function(p){scored[p.name]=score(p,fc,menhChi)});
  var thanPl=fc.palaces.find(function(p){return p.isThan});
  var sorted=fc.palaces.slice().sort(function(a,b){return scored[b.name]-scored[a.name]});
- var html="<p>Âm lịch của con: <b>"+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+
+ var html="";
+ if(ctx.basis)html+="<section id=\"ls-can-cu\"><h3>Thầy đã dựa vào những điều này</h3><p>"+esc(ctx.basis)+"</p></section>";
+ html+="<p>Âm lịch của "+esc(who)+": <b>"+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+
   (ds.lunarBirth.leap?" nhuận":"")+"</b>, giờ "+CHI[ds.profile.hourChi-1]+". Thầy lập lá số dựa đúng nền này, luận bằng lời thường.</p>";
  if(ds.lunarBirth.leap){var effM=ds.lunarBirth.month+(ds.lunarBirth.day>15?1:0);if(effM>12)effM-=12;
-  html+="<p>Con sinh tháng "+ds.lunarBirth.month+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng "+ds.lunarBirth.month+", từ ngày 16 an theo tháng kế tiếp. Con sinh ngày "+ds.lunarBirth.day+" nên lá số này an theo tháng "+effM+".</p>";}
+  html+="<p>Sinh tháng "+ds.lunarBirth.month+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng "+ds.lunarBirth.month+", từ ngày 16 an theo tháng kế tiếp. Sinh ngày "+ds.lunarBirth.day+" nên lá số này an theo tháng "+effM+".</p>";}
  html+=gridHTML(ds);
+ var tocNames=["Tổng quan"].concat(ctx.young?["Sinh hoạt và sở thích của bé"]:[]).concat(ORDER.filter(function(n){return !(ctx.young&&HIDDEN_FOR_CHILD.indexOf(n)>=0)})).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"]);
  html+="<nav class=\"lsToc\" aria-label=\"Mục lục lá số\"><b>Mục lục:</b> "+
-  ["Tổng quan"].concat(ORDER).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"])
-  .map(function(t){return "<a href=\"#ls-"+slug(t)+"\">"+t+"</a>"}).join(" · ")+"</nav>";
- html+="<section id=\"ls-tong-quan\"><h3>Tổng quan</h3><p>Phần thuận nhất của con là <b>"+
-  sorted.slice(0,3).map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
-  "</b>. Phần cần chăm hơn là <b>"+sorted.slice(-3).reverse().map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
-  "</b>. Điểm chỉ để con biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời con.</p></section>";
+  tocNames.map(function(t){return "<a href=\"#ls-"+slug(t)+"\">"+t+"</a>"}).join(" · ")+"</nav>";
+ var rankPool=ctx.young?sorted.filter(function(p){return HIDDEN_FOR_CHILD.indexOf(p.name)<0}):sorted;
+ html+="<section id=\"ls-tong-quan\"><h3>Tổng quan</h3><p>Phần thuận nhất của "+esc(who)+" là <b>"+
+  rankPool.slice(0,3).map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
+  "</b>. Phần cần chăm hơn là <b>"+rankPool.slice(-3).reverse().map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
+  "</b>. Điểm chỉ để biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời người. Thầy làm tròn điểm thành số nguyên, vì đây chỉ là mức tham khảo, không phải số đo chính xác."+
+  (ctx.young?" Bé còn nhỏ nên thầy không xếp hạng chuyện hôn nhân, tiền bạc và nghề nghiệp cho bé. Thầy xem sinh hoạt, sở thích và cách bé giao tiếp trước.":"")+"</p></section>";
+ if(ctx.young){
+  html+="<section id=\"ls-sinh-hoat-va-so-thich-cua-be\"><h3>Sinh hoạt và sở thích của bé</h3>"+
+  "<p><b>Sinh hoạt:</b> giữ giờ ngủ, giờ ăn và giờ chơi đều đặn mỗi ngày. Bé ngủ đủ thì ban ngày tỉnh táo, ít cáu và học nhanh hơn.</p>"+
+  "<p><b>Sở thích:</b> cho bé thử vẽ, hát, xếp hình, vận động ngoài trời và kể chuyện. Bé tự quay lại trò nào nhiều lần, đó là chỗ người lớn nên nuôi dưỡng trước.</p>"+
+  "<p><b>Giao tiếp:</b> nghe bé nói hết câu, hỏi lại điều bé vừa kể và cho bé chơi với bạn cùng lứa. Bé được nghe đủ sẽ dạn nói và biết chờ lượt.</p>"+
+  "<p><b>Việc người lớn nên làm ngay:</b> cố định giờ đi ngủ trong tuần này, dành mỗi ngày một khoảng chơi không điện thoại cùng bé, và khen đúng việc bé vừa làm tốt.</p></section>";
+ }
  ORDER.forEach(function(name){
   var pl=name==="Thân"?thanPl:fc.palaces.find(function(p){return p.name===name});
   if(!pl)return;
-  var txt=(name==="Thân"&&pl.name==="Mệnh")?("Thân của con cư ngay cung Mệnh, nên sao trong cung đã luận ở phần Mệnh phía trên, thầy không lặp lại. Phần Thân nói về cách con tự tay gây dựng về sau: con dựa vào chính nền Mệnh của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+(ADVICE["Thân"]||"")):palaceText(pl,fc,ds);html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+    " — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+esc(txt)+"</p></section>";});
- html+="<section id=\"ls-loi-khuyen\"><h3>Lời khuyên của thầy</h3><p>Con dựa vào phần thuận để đi, chăm phần yếu bằng thói quen nhỏ đều đặn. Lá số là nền để cân nhắc, không thay con quyết định. Việc cụ thể trước mắt, con quay lại trò chuyện, thầy đối chiếu nền này rồi xem việc nhỏ cho con.</p></section>";
- html+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><p>Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ của con đâu nhé.</p><ul>"+
+  var txt=(name==="Thân"&&pl.name==="Mệnh")?("Thân cư ngay cung Mệnh, nên sao trong cung đã luận ở phần Mệnh phía trên, thầy không lặp lại. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào chính nền Mệnh của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+adviceFor("Thân",ctx)):palaceText(pl,fc,ds,ctx);
+  if(ctx.young&&HIDDEN_FOR_CHILD.indexOf(name)>=0){
+   html+="<details id=\"ls-"+slug(name)+"\"><summary>"+name+" — thầy để ẩn khi bé còn nhỏ, chạm để mở nếu con thật cần</summary><p>Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.</p></details>";return;}
+  html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+" — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+esc(txt)+"</p></section>";});
+ html+="<section id=\"ls-loi-khuyen\"><h3>Lời khuyên của thầy</h3><p>"+(ctx.young?"Người lớn dựa vào phần thuận của bé để nuôi dưỡng, chăm phần yếu bằng thói quen nhỏ đều đặn mỗi ngày.":(ctx.subject==="self"?"Con dựa vào phần thuận để đi, chăm phần yếu bằng thói quen nhỏ đều đặn.":"Dựa vào phần thuận của "+esc(who)+" để đi, chăm phần yếu bằng thói quen nhỏ đều đặn."))+" Lá số là nền để cân nhắc, không thay ai quyết định. Việc cụ thể trước mắt, con quay lại trò chuyện, thầy đối chiếu đúng nền này rồi xem việc nhỏ cùng con.</p></section>";
+ html+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><p>Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ đâu nhé.</p><ul>"+
   fc.daiVans.map(function(d){return "<li><b>Tuổi "+d.fromAge+"–"+d.toAge+"</b>: nổi bật là "+esc(d.plain)+
    (d.mainStars.length?", với "+esc(d.mainStars.join(", ")):"")+".</li>"}).join("")+"</ul></section>";
  var mo=ds.lunarBirth.month+(ds.lunarBirth.leap&&ds.lunarBirth.day>15?1:0);if(mo>12)mo-=12;
@@ -151,7 +189,7 @@ function renderAll(ds){
  html+="<details id=\"ls-phu-luc-thong-ke-cung\"><summary>Phụ lục thống kê cung (chạm để mở)</summary><ul>"+
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+" · điểm "+scored[p.name]+"/10</li>"}).join("")+
-  "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là điểm tham khảo thầy tự đặt trọng số: sao chính rất sáng (M) 9, sáng (V) 8, khá sáng (Đ) 6,5, bình hoà (B) 5,5, mờ (H) 3,5; Hoá Lộc, Hoá Quyền, Hoá Khoa cộng 0,7, Hoá Kỵ trừ 1,2, vài sao đỡ cộng 0,4, Tuần Không và Triệt Không trừ 0,5, sao xấu trừ 0,25; cung không có sao chính lấy cung đối diện trừ 1,2. Điểm giới hạn từ 3 đến 10, không phải xác suất và không phải phán quyết về đời con.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></details>";
+  "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></details>";
  out.innerHTML=html;
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -159,7 +197,7 @@ function renderAll(ds){
    var z=document.getElementById("lsZoom");if(!pl||!z)return;
    z.hidden=false;
    z.innerHTML="<h3>"+CON_GIAP[pl.chi]+" "+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+") — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+
-    esc(palaceText(pl,fc,ds))+"</p><p><b>Sao trong cung:</b> "+
+    esc(palaceText(pl,fc,ds,ctx))+"</p><p><b>Sao trong cung:</b> "+
     pl.stars.map(function(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}).join(", ")+"</p>";
    z.scrollIntoView({behavior:"smooth",block:"nearest"});});});}
 function lunarToSolar(d,m,y,leap){var base=new Date(y-1,11,1);
@@ -167,57 +205,216 @@ function lunarToSolar(d,m,y,leap){var base=new Date(y-1,11,1);
   var l=solarToLunar(t.getDate(),t.getMonth()+1,t.getFullYear());
   if(l.day===d&&l.month===m&&l.year===y&&!!l.leap===!!leap)return{d:t.getDate(),mo:t.getMonth()+1,y:t.getFullYear()}}
  return null}
-function computeFrom(b){
- if(!b||!b.day){out.innerHTML="<p>Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh cũng không sao, thầy sẽ hỏi thêm vài điều con nhớ được để tìm giờ gần đúng nhất cho con.</p>";return}
- if(b.hourChi==null){
-  var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"chưa rõ buổi";
-  out.innerHTML="<p>Con sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh thầy đang cân nhắc giữa: <b>"+esc(cand)+
-   "</b>. Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc con sinh giúp thầy. Hoặc con quay lại trò chuyện, kể thầy nghe lúc con sinh trời sáng hay tối, gần bữa cơm nào, để thầy tìm giờ gần đúng nhất cho con.</p>";return}
- if(!Number.isInteger(b.day)||!Number.isInteger(b.month)||!Number.isInteger(b.year)||b.day<1||b.day>31||b.month<1||b.month>12||b.year<1900||b.year>new Date().getFullYear()){out.innerHTML="<p>Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.</p>";return}
- if(b.gender!=="nam"&&b.gender!=="nu"){out.innerHTML="<p>Con chọn giúp thầy Nam hay Nữ ở trên nhé, vì lá số nam và nữ đi khác nhau. Thầy chưa lập lá số khi chưa rõ điều này.</p>";return}
- var sol=b.calendar==="lunar"?lunarToSolar(b.day,b.month,b.year,b.leap):{d:b.day,mo:b.month,y:b.year};
- if(!sol){var msg="Ngày âm con cho thầy chưa khớp lịch, con kiểm lại giúp thầy nhé.";if(b.leap){var mx=0;for(var i=0;i<500;i++){var t=new Date(b.year-1,11,1);t=new Date(t.getTime()+i*864e5);var l=solarToLunar(t.getDate(),t.getMonth()+1,t.getFullYear());if(l.year===b.year&&l.month===b.month&&l.leap&&l.day>mx)mx=l.day;}msg=mx?("Tháng "+b.month+" nhuận năm "+b.year+" chỉ có "+mx+" ngày con ạ, con kiểm lại ngày sinh giúp thầy nhé."):("Năm "+b.year+" không có tháng "+b.month+" nhuận con ạ, con kiểm lại giúp thầy nhé.");}out.innerHTML="<p>"+msg+"</p>";return}
- var chk=new Date(sol.y,sol.mo-1,sol.d);
- if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date()){out.innerHTML="<p>Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.</p>";return}
- var eff=new Date(sol.y,sol.mo-1,sol.d);
- if(b.hourChi===1&&b.hour!=null&&b.hour>=23)eff=new Date(eff.getTime()+864e5);
- var dob=("0"+eff.getDate()).slice(-2)+"/"+("0"+(eff.getMonth()+1)).slice(-2)+"/"+eff.getFullYear();
- var ds=B.compute({dob:dob,hourChi:b.hourChi,gender:b.gender});
- if(!ds||!ds.fullChart){out.innerHTML="<p>Thầy chưa lập được lá số từ dữ kiện này, con kiểm lại ngày giờ giúp thầy nhé.</p>";return}
- renderAll(ds);}
-/* Form */
+/* laSo1832: ban chup du kien luc lap thanh cong, gio Ty, mui gio, tre nho */
 var form=document.getElementById("lsForm");
+var askBtn=document.getElementById("askBtn");
+var staleNote=document.getElementById("staleNote");
+var filling=false,lastSnapshot=null;
+function pad2(n){return ("0"+n).slice(-2)}
+function fmtDate(d){return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear()}
+function chiFromHour(h){return Math.floor(((h+1)%24)/2)+1}
+function clearLink(){
+ lastSnapshot=null;
+ try{sessionStorage.removeItem("dhtl_laso_snapshot");sessionStorage.removeItem("dhtl_laso_summary");sessionStorage.removeItem("dhtl_subject_confirmed");}catch(e){}
+ if(askBtn)askBtn.style.display="none";}
+function fail(msg){
+ clearLink();
+ if(staleNote)staleNote.hidden=true;
+ out.style.display="";
+ out.innerHTML="<p>"+esc(msg)+"</p>";
+ return false;}
+function subjectLabelOf(b){
+ var lab=(b.subjectLabel||"").trim();
+ if(b.subject==="child")return lab||"bé";
+ if(b.subject==="other")return lab||"người thân của con";
+ return "con";}
+function computeFrom(b){
+ if(!b||!b.day){clearLink();out.innerHTML="<p>Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh cũng không sao, thầy sẽ hỏi thêm vài điều con nhớ được để tìm giờ gần đúng nhất cho con.</p>";return false}
+ if(b.hourChi==null&&b.hour==null){
+  var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"chưa rõ buổi";
+  return fail("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh thầy đang cân nhắc giữa: "+cand+". Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào.");}
+ if(b.hour!=null&&(!(b.hour>=0&&b.hour<=23)||!(b.minute>=0&&b.minute<=59)))
+  return fail("Giờ sinh đúng phải từ 0 đến 23 giờ, phút từ 0 đến 59. Con kiểm lại giúp thầy nhé.");
+ if(b.hour==null&&b.hourChi===1)
+  return fail("Giờ Tý có hai đầu ngày khác nhau: 23:00–23:59 thầy tính ngày lập sang hôm sau, còn 00:00–00:59 thầy tính đúng ngày con ghi. Con ghi rõ giờ đúng là 23 giờ hay 0 giờ ở ô Giờ sinh đúng giúp thầy, thầy chưa lập khi chưa rõ điều này.");
+ if(!Number.isInteger(b.day)||!Number.isInteger(b.month)||!Number.isInteger(b.year)||b.day<1||b.day>31||b.month<1||b.month>12||b.year<1900||b.year>new Date().getFullYear())
+  return fail("Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.");
+ if(b.gender!=="nam"&&b.gender!=="nu")
+  return fail("Con chọn giúp thầy Nam hay Nữ ở trên nhé, vì lá số nam và nữ đi khác nhau. Thầy chưa lập lá số khi chưa rõ điều này.");
+ var sol=b.calendar==="lunar"?lunarToSolar(b.day,b.month,b.year,b.leap):{d:b.day,mo:b.month,y:b.year};
+ if(!sol){var msg="Ngày âm con cho thầy chưa khớp lịch, con kiểm lại giúp thầy nhé.";
+  if(b.leap){var mx=0;for(var i=0;i<500;i++){var t=new Date(b.year-1,11,1);t=new Date(t.getTime()+i*864e5);var l=solarToLunar(t.getDate(),t.getMonth()+1,t.getFullYear());if(l.year===b.year&&l.month===b.month&&l.leap&&l.day>mx)mx=l.day;}
+   msg=mx?("Tháng "+b.month+" nhuận năm "+b.year+" chỉ có "+mx+" ngày con ạ, con kiểm lại ngày sinh giúp thầy nhé."):("Năm "+b.year+" không có tháng "+b.month+" nhuận con ạ, con kiểm lại giúp thầy nhé.");}
+  return fail(msg);}
+ var chk=new Date(sol.y,sol.mo-1,sol.d);
+ if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date())
+  return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.");
+ /* Quy doi mui gio noi sinh ve gio Viet Nam (UTC+7) */
+ var tzKnown=b.tzOffset!=null&&b.tzOffset!=="";
+ var tz=tzKnown?+b.tzOffset:7;
+ var vnHour,vnMinute,dayShift=0,exact=b.hour!=null;
+ if(exact){
+  var total=b.hour*60+(b.minute||0)+(7-tz)*60;
+  dayShift=Math.floor(total/1440);
+  var rem=total-dayShift*1440;
+  vnHour=Math.floor(rem/60);vnMinute=rem%60;
+ }else{
+  vnHour=((b.hourChi-1)*2+23)%24;vnMinute=0;
+ }
+ var hourChi=chiFromHour(vnHour);
+ var vnDate=new Date(sol.y,sol.mo-1,sol.d+dayShift);
+ /* Gio Ty 23:00-23:59: ngay lap sang hom sau; 00:00-00:59: dung ngay ghi */
+ var eff=new Date(vnDate.getFullYear(),vnDate.getMonth(),vnDate.getDate()+(vnHour>=23?1:0));
+ var dob=fmtDate(eff);
+ var ds=B.compute({dob:dob,hourChi:hourChi,gender:b.gender});
+ if(!ds||!ds.fullChart)return fail("Thầy chưa lập được lá số từ dữ kiện này, con kiểm lại ngày giờ giúp thầy nhé.");
+ var now=new Date(),age=now.getFullYear()-sol.y-((now.getMonth()+1<sol.mo||(now.getMonth()+1===sol.mo&&now.getDate()<sol.d))?1:0);
+ var subject=b.subject||"self",label=subjectLabelOf(b);
+ var young=age<18;
+ var who=subject==="self"?"con":label;
+ var origDate=b.day+"/"+b.month+"/"+b.year+" ("+(b.calendar==="lunar"?("âm lịch"+(b.leap?", tháng nhuận":"")):"dương lịch")+")";
+ var origTime=exact?(pad2(b.hour)+":"+pad2(b.minute||0)):("khoảng giờ "+CHI[b.hourChi-1]+" ("+HOUR_RANGES[b.hourChi-1]+"), chưa rõ phút");
+ var basis="Lá số này thầy lập cho "+who+". Ngày sinh con ghi: "+origDate+". Giờ sinh con ghi: "+origTime+".";
+ if(b.birthplace)basis+=" Nơi sinh: "+b.birthplace+".";
+ if(!tzKnown)basis+=" Con chưa cho thầy múi giờ nơi sinh, nên thầy lập theo đúng giờ con ghi, chưa quy đổi sang giờ Việt Nam. Sinh ngoài Việt Nam thì con chọn múi giờ rồi lập lại nhé.";
+ else if(tz!==7)basis+=" Giờ ở nơi sinh theo UTC"+(tz>=0?"+":"")+tz+", thầy đã quy đổi về giờ Việt Nam là "+pad2(vnHour)+":"+pad2(vnMinute)+" ngày "+fmtDate(vnDate)+".";
+ else basis+=" Giờ sinh theo giờ Việt Nam.";
+ if(vnHour>=23)basis+=" Sinh vào 23 giờ nên ngày lập lá số tính sang hôm sau: "+fmtDate(eff)+".";
+ else basis+=" Ngày lập lá số: "+fmtDate(eff)+".";
+ basis+=" Âm lịch của ngày lập: "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+", giờ "+CHI[hourChi-1]+".";
+ if(young)basis+=" "+(subject==="self"?"Con":"Bé")+" năm nay khoảng "+age+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.";
+ var ctx={subject:subject,label:label,age:age,young:young,basis:basis};
+ renderAll(ds,ctx);
+ out.style.display="";
+ if(staleNote)staleNote.hidden=true;
+ var fc=ds.fullChart;
+ var scored={};fc.palaces.forEach(function(p){scored[p.name]=score(p,fc,ds.chart.menhChi)});
+ var pool=fc.palaces.slice().sort(function(a,c){return scored[c.name]-scored[a.name]});
+ if(young)pool=pool.filter(function(p){return HIDDEN_FOR_CHILD.indexOf(p.name)<0});
+ var summary=basis+" Phần thuận nhất: "+pool.slice(0,3).map(function(p){return p.name.toLowerCase()}).join(", ")+
+  ". Phần cần chăm hơn: "+pool.slice(-3).reverse().map(function(p){return p.name.toLowerCase()}).join(", ")+".";
+ var snapshot={
+  id:"ls"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+  subject:subject,label:label,age:age,young:young,
+  birth:{day:b.day,month:b.month,year:b.year,calendar:b.calendar||"solar",leap:b.leap?1:0,
+   gender:b.gender,hour:exact?b.hour:null,minute:exact?(b.minute||0):null,
+   hourChi:hourChi,birthplace:b.birthplace||"",tzOffset:tzKnown?tz:null},
+  originalHour:exact?b.hour:null,originalMinute:exact?(b.minute||0):null,
+  vnHour:vnHour,vnMinute:vnMinute,chartDate:fmtDate(eff),basis:basis,summary:summary,
+  createdAt:Date.now()};
+ lastSnapshot=snapshot;
+ try{
+  sessionStorage.setItem("dhtl_laso_snapshot",JSON.stringify(snapshot));
+  sessionStorage.setItem("dhtl_laso_summary",summary);
+  sessionStorage.removeItem("dhtl_subject_confirmed");
+  sessionStorage.removeItem("dhtl_subject_removed");
+ }catch(e){}
+ if(askBtn){askBtn.style.display="flex";askBtn.textContent=subject==="self"?"Hỏi vị thầy về lá số này":"Hỏi vị thầy về lá số của "+label;}
+ return true;}
 function fillForm(b){
  if(!b||!form)return;
+ filling=true;
  form.day.value=b.day||"";form.month.value=b.month||"";form.year.value=b.year||"";
- Array.prototype.forEach.call(form.calendar,function(r){r.checked=(r.value===(b.calendar||"solar"));});if(form.leap)form.leap.checked=!!b.leap&&b.calendar==="lunar";Array.prototype.forEach.call(form.calendar,function(r){if(r.checked)r.dispatchEvent(new Event("change"));});Array.prototype.forEach.call(form.gender,function(r){r.checked=(r.value===b.gender);});
- form.hourChi.value=b.hourChi==null?"":String(b.hourChi);}
+ Array.prototype.forEach.call(form.calendar,function(r){r.checked=(r.value===(b.calendar||"solar"));});
+ if(form.leap)form.leap.checked=!!b.leap&&b.calendar==="lunar";
+ Array.prototype.forEach.call(form.gender,function(r){r.checked=(r.value===b.gender);});
+ if(form.subject)Array.prototype.forEach.call(form.subject,function(r){r.checked=(r.value===(b.subject||"self"));r.dispatchEvent(new Event("change"));});
+ if(form.subjectLabel)form.subjectLabel.value=b.subjectLabel||"";
+ if(form.birthplace)form.birthplace.value=b.birthplace||"";
+ if(form.tzOffset)form.tzOffset.value=(b.tzOffset==null?"7":String(b.tzOffset));
+ if(form.hourExact)form.hourExact.value=(b.hour==null?"":b.hour);
+ if(form.minuteExact)form.minuteExact.value=(b.hour==null?"":(b.minute||0));
+ form.hourChi.value=b.hourChi==null?(b.hour==null?"":String(chiFromHour(b.hour))):String(b.hourChi);
+ Array.prototype.forEach.call(form.calendar,function(r){if(r.checked)r.dispatchEvent(new Event("change"));});
+ filling=false;}
 function fromBirth(b){if(!b||!b.day)return null;
  return{day:+b.day,month:+b.month,year:+b.year,
   hour:(b.hour==null||b.hour==="")?null:+b.hour,
-  hourChi:(b.hour==null||b.hour==="")?null:Math.floor(((+b.hour+1)%24)/2)+1,
-  gender:b.gender||null,calendar:b.calendar||"solar",leap:!!b.leap,candidates:b.candidates||[]}}
+  minute:(b.minute==null||b.minute==="")?0:+b.minute,
+  hourChi:(b.hour==null||b.hour==="")?null:chiFromHour(+b.hour),
+  gender:b.gender||null,calendar:b.calendar||"solar",leap:!!b.leap,candidates:b.candidates||[],
+  birthplace:b.birthplace||"",tzOffset:(b.tzOffset==null?7:b.tzOffset),
+  subject:b.subject||"self",subjectLabel:b.subjectLabel||""}}
 function fromQuery(){if(!q.get("ngay"))return null;
  var hour=q.get("gio")===""||q.get("gio")==null?null:+q.get("gio");
- return{day:+q.get("ngay"),month:+q.get("thang"),year:+q.get("nam"),hour:hour,
-  hourChi:hour==null?null:Math.floor(((hour+1)%24)/2)+1,
-  gender:q.get("gioitinh")||null,calendar:q.get("lich")||"solar",leap:q.get("nhuan")==="1",candidates:[]}}
+ var b={day:+q.get("ngay"),month:+q.get("thang"),year:+q.get("nam"),hour:hour,
+  minute:q.get("phut")===""||q.get("phut")==null?0:+q.get("phut"),
+  hourChi:hour==null?null:chiFromHour(hour),
+  gender:q.get("gioitinh")||null,calendar:q.get("lich")||"solar",leap:q.get("nhuan")==="1",candidates:[],
+  birthplace:"",tzOffset:7,subject:"self",subjectLabel:""};
+ /* Link cu chua ngay gio sinh: doc xong xoa khoi thanh dia chi ngay */
+ try{history.replaceState(null,"",location.pathname);}catch(e){}
+ return b}
+function fromPrefill(){
+ try{
+  var raw=sessionStorage.getItem("dhtl_laso_prefill");
+  if(!raw)return null;
+  sessionStorage.removeItem("dhtl_laso_prefill");
+  var d=JSON.parse(raw);
+  if(!d||!d.birth||Date.now()-(d.ts||0)>1800000)return null;
+  return fromBirth(d.birth);
+ }catch(e){return null}}
+function formData(){
+ var hourRaw=form.hourExact?String(form.hourExact.value).trim():"";
+ var minRaw=form.minuteExact?String(form.minuteExact.value).trim():"";
+ var hour=hourRaw===""?null:+hourRaw;
+ return{day:+form.day.value,month:+form.month.value,year:+form.year.value,
+  calendar:form.calendar.value,gender:form.gender.value||null,
+  hour:hour,minute:minRaw===""?0:+minRaw,
+  hourChi:hour!=null?chiFromHour(hour):(form.hourChi.value?+form.hourChi.value:null),
+  leap:!!(form.leap&&form.leap.checked),candidates:[],
+  birthplace:form.birthplace?String(form.birthplace.value).trim():"",
+  tzOffset:form.tzOffset?(form.tzOffset.value===""?null:+form.tzOffset.value):7,
+  subject:form.subject?form.subject.value:"self",
+  subjectLabel:form.subjectLabel?String(form.subjectLabel.value).trim():""};}
+function signature(b){
+ return [b.subject,b.subjectLabel,b.day,b.month,b.year,b.calendar,b.leap?1:0,b.gender,
+  b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset].join("|");}
 if(form){
  var sel=form.hourChi;
  sel.innerHTML="<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){
   return "<option value=\""+(i+1)+"\">Giờ "+c+" ("+HOUR_RANGES[i]+")</option>"}).join("");
+ /* Doi dau vao sau khi lap: an ket qua cu, an nut hoi, huy lien ket */
+ var onEdit=function(){
+  if(filling||!lastSnapshot)return;
+  var cur=formData();
+  var snapBirth=lastSnapshot.birth;
+  var snapSig=signature({subject:lastSnapshot.subject,subjectLabel:lastSnapshot.subject==="self"?"":lastSnapshot.label,
+   day:snapBirth.day,month:snapBirth.month,year:snapBirth.year,calendar:snapBirth.calendar,leap:snapBirth.leap,
+   gender:snapBirth.gender,hour:lastSnapshot.originalHour,minute:lastSnapshot.originalMinute||0,
+   hourChi:snapBirth.hourChi,birthplace:snapBirth.birthplace,tzOffset:snapBirth.tzOffset});
+  /* Gio chi trong ban chup la gio sau quy doi; khi so sanh dung gio goc */
+  if(lastSnapshot.originalHour!=null)snapSig=snapSig.replace("|"+snapBirth.hourChi+"|","|"+chiFromHour(lastSnapshot.originalHour)+"|");
+  if(signature(cur)!==snapSig){
+   clearLink();
+   out.style.display="none";
+   if(staleNote){staleNote.hidden=false;staleNote.scrollIntoView({block:"nearest"});}
+  }};
+ form.addEventListener("input",onEdit);
+ form.addEventListener("change",onEdit);
+ if(form.hourExact)form.hourExact.addEventListener("input",function(){
+  var v=String(form.hourExact.value).trim();
+  if(v!==""&&+v>=0&&+v<=23)sel.value=String(chiFromHour(+v));});
+ sel.addEventListener("change",function(){
+  if(sel.value==="1"&&form.hourExact&&String(form.hourExact.value).trim()===""){
+   form.hourExact.focus();
+  }});
  form.addEventListener("submit",function(e){e.preventDefault();
-  computeFrom({day:+form.day.value,month:+form.month.value,year:+form.year.value,
-   calendar:form.calendar.value,gender:form.gender.value||null,
-   hourChi:form.hourChi.value?+form.hourChi.value:null,hour:null,leap:!!(form.leap&&form.leap.checked),candidates:[]});
+  var b=formData();
+  if(b.hour!=null&&form.hourChi)form.hourChi.value=String(chiFromHour(b.hour));
+  if(b.subject!=="self"&&!b.subjectLabel){
+   fail("Con cho thầy biết thầy gọi người này là gì nhé, ví dụ bé Lan hoặc mẹ, để thầy không lẫn với người khác.");
+   if(form.subjectLabel)form.subjectLabel.focus();
+   return;}
+  computeFrom(b);
   var giam=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  out.scrollIntoView({behavior:giam?"auto":"smooth",block:"start"});});}
-var b=fromQuery();
+  (staleNote&&!staleNote.hidden?staleNote:out).scrollIntoView({behavior:giam?"auto":"smooth",block:"start"});});}
+var b=fromPrefill()||fromQuery();
 if(!b){try{b=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}}
 if(b){fillForm(b);computeFrom(b)}
 else{var token="";try{token=localStorage.getItem("dhtl_session")||""}catch(e){}
  if(token)fetch("https://api.lll.vn/agent/birth",{headers:{Authorization:"Bearer "+token}})
-  .then(function(r){return r.json()}).then(function(d){var bb=fromBirth(d.birth);fillForm(bb);computeFrom(bb)})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var bb=fromBirth(d.birth);fillForm(bb);computeFrom(bb)})
   .catch(function(){computeFrom(null)});
  else computeFrom(null)}
 })();

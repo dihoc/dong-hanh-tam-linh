@@ -221,7 +221,10 @@ body.kb .composer{bottom:0!important}
     <p id="talkStatus" aria-live="polite">Bấm nút rồi nói, thầy nghe và trả lời bằng giọng nói.</p>
     <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button>
     <p id="talkLive" aria-live="polite"></p>
+    <p class="note" style="margin:6px 0 0">Khi con bấm nút nói, tiếng của con được gửi tới Google để nghe thành chữ và soạn câu trả lời. Thầy chỉ nghe khi con bấm nút, con bấm Dừng là thầy dừng nghe ngay.</p>
   </div>
+
+  <section id="subjectCard" hidden aria-live="polite" style="background:#fffdf6;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
 
   <div id="crisis" role="alert">
     <strong>Thầy ở đây với con.</strong><br>
@@ -248,7 +251,8 @@ body.kb .composer{bottom:0!important}
     <button id="todayBtn" type="button" aria-expanded="false">Hôm nay của con</button>
   </div>
   <div id="todayBox" hidden></div>
-  <p class="note">Chuyện con kể chỉ lưu trong tài khoản của con, xoá được bất cứ lúc nào. Vị thầy trên trang là trợ lý AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
+  <section id="guestBox" style="background:#fffdf6;border:1px solid #ddd2bf;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
+  <p class="note">Điều con kể được gửi tới dịch vụ AI của Google, tên là Gemini, để soạn câu trả lời cho con. Thầy không bán chuyện của con. Con đừng kể mật khẩu hay số giấy tờ quan trọng ở đây nhé. Vị thầy trên trang là trợ lý AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 
@@ -619,6 +623,110 @@ function prefetchFiller(){
   if(!fillerPromise)fillerPromise=fetchChunk("Ừ, thầy nghe con đây.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
   return fillerPromise;
 }
+
+/* hoiThay1832: the xac nhan nguoi dang xem, chi gui ban da chon */
+function readSnapshot(){try{const d=JSON.parse(sessionStorage.getItem("dhtl_laso_snapshot")||"null");return d&&d.birth?d:null;}catch(e){return null;}}
+function readProfile(){try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){return null;}}
+function subjectKey(){const sn=readSnapshot();if(sn)return "snap:"+sn.id;const pr=readProfile();return pr&&pr.day?"profile:"+[pr.day,pr.month,pr.year,pr.hour,pr.gender].join("-"):null;}
+function subjectConfirmed(){
+ const key=subjectKey();if(!key)return false;
+ try{
+  if(sessionStorage.getItem("dhtl_subject_removed")===key)return false;
+  return sessionStorage.getItem("dhtl_subject_confirmed")===key;
+ }catch(e){return false;}}
+function selectedBirth(){
+ if(!subjectConfirmed())return null;
+ const sn=readSnapshot();if(sn)return sn.birth;
+ return readProfile();}
+function subjectContext(){
+ if(!subjectConfirmed())return "";
+ const sn=readSnapshot();
+ if(sn){
+  if(sn.subject==="self")return "[Câu hỏi này hỏi về chính người đang trò chuyện. "+sn.summary+"] ";
+  return "[Câu hỏi này hỏi về "+sn.label+", không phải người đang trò chuyện. Con hãy trả lời về "+sn.label+" và gọi đúng tên "+sn.label+". "+sn.summary+"] ";
+ }
+ return "[Câu hỏi này hỏi về chính người đang trò chuyện, dựa trên ngày giờ sinh người này đã cho thầy.] ";}
+function renderSubjectCard(){
+ const card=$("subjectCard");if(!card)return;
+ const sn=readSnapshot(),pr=readProfile(),key=subjectKey();
+ if(!key){card.hidden=true;card.innerHTML="";return;}
+ let removed=false;try{removed=sessionStorage.getItem("dhtl_subject_removed")===key;}catch(e){}
+ if(removed){card.hidden=true;card.innerHTML="";return;}
+ card.hidden=false;
+ const confirmed=subjectConfirmed();
+ let title,detail;
+ if(sn){
+  title=sn.subject==="self"?"Thầy đang xem lá số của chính con":"Thầy đang xem lá số của "+sn.label;
+  detail=sn.basis||sn.summary||"";
+ }else{
+  title="Thầy đang nhớ ngày giờ sinh của con";
+  detail="Ngày sinh con đã cho thầy: "+pr.day+"/"+pr.month+"/"+pr.year+(pr.hour==null?", chưa rõ giờ sinh":", giờ sinh "+pr.hour+" giờ")+".";
+ }
+ card.innerHTML="";
+ const h=document.createElement("div");h.style.cssText="font-weight:800;font-size:18px;margin-bottom:6px";h.textContent=title;card.appendChild(h);
+ const d=document.createElement("p");d.style.cssText="margin:0 0 10px;line-height:1.6";d.textContent=detail;card.appendChild(d);
+ const note=document.createElement("p");note.style.cssText="margin:0 0 10px;font-weight:700";
+ note.textContent=confirmed?"Con đã xác nhận đúng người này. Thầy chỉ dùng dữ kiện này khi trả lời con.":"Con xác nhận giúp thầy đây đúng là người con muốn hỏi. Chưa xác nhận thì thầy chưa dùng dữ kiện này, để không lẫn sang người khác.";
+ card.appendChild(note);
+ const row=document.createElement("div");row.style.cssText="display:flex;gap:10px;flex-wrap:wrap";
+ const mk=(txt,fn,primary)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;
+  b.style.cssText="flex:1 1 150px;min-height:52px;font:inherit;font-weight:800;border-radius:10px;cursor:pointer;"+(primary?"background:#8c2f22;color:#fff;border:0":"background:#fff;color:#2b2118;border:1.5px solid #8c2f22");
+  b.onclick=fn;row.appendChild(b);return b;};
+ if(!confirmed)mk("Đúng người này",()=>{try{sessionStorage.setItem("dhtl_subject_confirmed",key);sessionStorage.removeItem("dhtl_subject_removed");}catch(e){}renderSubjectCard();},true);
+ mk("Không phải, bỏ liên kết",()=>{
+  try{sessionStorage.setItem("dhtl_subject_removed",key);sessionStorage.removeItem("dhtl_subject_confirmed");
+   if(sn){sessionStorage.removeItem("dhtl_laso_snapshot");sessionStorage.removeItem("dhtl_laso_summary");}}catch(e){}
+  renderSubjectCard();
+  addMsg("model","Thầy đã bỏ liên kết dữ kiện đó rồi. Thầy sẽ không dùng dữ kiện của người đó để trả lời con nữa.");
+ },false);
+ const a=document.createElement("a");a.href="tu-vi-online.html";a.textContent="Xem cho người khác";
+ a.style.cssText="flex:1 1 150px;min-height:52px;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:10px;background:#fff;color:#2b2118;border:1.5px solid #8c2f22;text-decoration:none";
+ row.appendChild(a);card.appendChild(row);
+}
+window.DHTL_SUBJECT_REFRESH=renderSubjectCard;
+/* hoiThay1832: lich su khach tren may, khong luu / xoa ngay */
+function guestNoSave(){try{return localStorage.getItem("dhtl_guest_nosave")==="1";}catch(e){return false;}}
+function renderGuestBox(){
+ const box=$("guestBox");if(!box)return;
+ box.innerHTML="";
+ const h=document.createElement("div");h.style.cssText="font-weight:800;font-size:17px;margin-bottom:6px";
+ const p=document.createElement("p");p.style.cssText="margin:0 0 10px;line-height:1.6";
+ if(token){
+  h.textContent="Chuyện con kể khi đã đăng nhập";
+  p.textContent="Con đang đăng nhập, chuyện con kể được lưu trong tài khoản của con để lần sau thầy nhớ tiếp. Con muốn xoá thì bấm nút Thầy đang nhớ con ở trên.";
+  box.append(h,p);return;
+ }
+ let has=false;try{has=!!localStorage.getItem("dhtl_guest_history");}catch(e){}
+ h.textContent="Cuộc trò chuyện khách trên máy này";
+ p.textContent=guestNoSave()
+  ?"Con đã chọn không lưu. Máy này không giữ cuộc trò chuyện khách của con, đóng trang là thầy không còn nhớ đoạn vừa kể."
+  :(has?"Máy này đang nhớ cuộc trò chuyện khách của con trên chính máy này, để con quay lại thầy còn nhớ đoạn trước. Ai cầm máy này cũng có thể mở ra xem."
+       :"Con chưa đăng nhập. Nếu con kể chuyện ở đây, máy này có thể nhớ cuộc trò chuyện trên chính máy này để lần sau thầy nhớ tiếp.");
+ box.append(h,p);
+ const label=document.createElement("label");
+ label.style.cssText="display:flex;align-items:center;gap:10px;min-height:52px;font-size:17px;font-weight:700;cursor:pointer";
+ const cb=document.createElement("input");cb.type="checkbox";cb.checked=guestNoSave();
+ cb.style.cssText="width:26px;height:26px;flex:none";
+ cb.onchange=()=>{
+  try{
+   if(cb.checked){localStorage.setItem("dhtl_guest_nosave","1");localStorage.removeItem("dhtl_guest_history");}
+   else localStorage.removeItem("dhtl_guest_nosave");
+  }catch(e){}
+  renderGuestBox();
+ };
+ label.append(cb,document.createTextNode("Không lưu cuộc trò chuyện khách trên máy này"));
+ box.appendChild(label);
+ const del=document.createElement("button");del.type="button";del.textContent="Xoá hội thoại khách ngay";
+ del.style.cssText="width:100%;min-height:52px;margin-top:8px;font:inherit;font-weight:800;border-radius:10px;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;cursor:pointer";
+ del.onclick=()=>{
+  history=[];turns=0;log.innerHTML="";
+  try{localStorage.removeItem("dhtl_guest_history");}catch(e){}
+  addMsg("model","Chào con thân mến. Thầy đã xoá hội thoại khách trên máy này như con dặn. Hôm nay lòng con thế nào?");
+  renderGuestBox();
+ };
+ box.appendChild(del);
+}
+window.DHTL_GUEST_REFRESH=renderGuestBox;
 async function ask(text,isRetry,voice,autoRetried,fu){
   loadLazyMedia();
   if(busy)return false;busy=true;if(!isRetry)turns++;
@@ -647,10 +755,15 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     const headers={"Content-Type":"application/json"};
     const tk=token||localStorage.getItem("dhtl_session")||"";
     if(tk)headers.Authorization="Bearer "+tk;
+    renderSubjectCard();
+    const payloadHistory=history.slice(voice?-8:-20).map((h,i,arr)=>
+      i===arr.length-1&&h.role==="user"?{role:h.role,text:subjectContext()+h.text}:h);
+    const snNow=subjectConfirmed()?readSnapshot():null;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
-      body:JSON.stringify({history:history.slice(voice?-8:-20),voice:!!voice,
+      body:JSON.stringify({history:payloadHistory,voice:!!voice,
         ...(fu?{followupRef:fu.ref,queNums:fu.queNums}:{}),
-        birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+        ...(snNow?{subject:{subject:snNow.subject,label:snNow.label,snapshotId:snNow.id}}:{}),
+        birth:selectedBirth()})});
     clearTimeout(timer);
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;
@@ -683,7 +796,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     if(fu&&fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;
       fu.card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=false);
       const m=fu.card.querySelector(".fuMsg");
-      if(m)m.textContent="Mạng đang chập chờn, thầy chưa trả lời được. Con bấm nút hỏi thêm để thử lại nhé, lượt này chưa trừ thêm điểm.";
+      if(m)m.textContent="Mạng đang chập chờn, thầy chưa nhận được xác nhận nên chưa biết lượt này đã trừ điểm hay chưa. Con bấm đúng nút hỏi thêm này để thử lại nhé, thầy vẫn dùng cùng mã lượt để hệ thống đối chiếu, tránh trừ hai lần cho cùng một lượt.";
       fu.card.scrollIntoView({behavior:"smooth",block:"center"});busy=false;return;}
     const err=addMsg("model","Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
@@ -781,7 +894,7 @@ let fuPendingRef=null;
       setTimeout(()=>openReading(d),700);
     }catch(e){
       wrap.classList.remove("shaking"); btn.disabled=false;
-      msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
+      msg.textContent="Mạng đang chập chờn, thầy chưa nhận được xác nhận. Con bấm lắc ống lại giúp thầy nhé, hệ thống sẽ đối chiếu lượt hôm nay của con trước khi tính tiếp.";
     }
   };
   call(true).then(d=>{ if(d.already) show(d,true); }).catch(()=>{});
@@ -858,7 +971,7 @@ function addFollowupCard(queNums,prevFu){
   log.scrollTop=log.scrollHeight;
   return card;
 }
-function saveGuest(){if(!token)try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}}
+function saveGuest(){if(token)return;if(guestNoSave()){try{localStorage.removeItem("dhtl_guest_history");}catch(e){}return;}try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}renderGuestBox();}
 
 $("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t)return;
   if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("Thầy đọc chữ con gõ đây.");}
@@ -1328,8 +1441,8 @@ async function startLive(gen){
     if(token)headers.Authorization="Bearer "+token;
     try{
       const r=await fetch(API+"/agent/live/token",{method:"POST",headers,signal:ctrl.signal,
-        body:JSON.stringify({history:history.slice(-8),
-          birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+        body:JSON.stringify({history:subjectContext()?history.slice(-8).concat([{role:"user",text:subjectContext()}]).slice(-8):history.slice(-8),
+          birth:selectedBirth()})});
       const tok=await r.json().catch(()=>null);
       if(!r.ok||!tok||!tok.ok||!tok.token)throw new Error("live gate");
       return tok;
@@ -1497,7 +1610,7 @@ $("registerBtn").onclick=()=>auth("/auth/register");
 $("logoutBtn").onclick=async()=>{try{await fetch(API+"/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch(e){}
   token="";history=[];log.innerHTML="";
   ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));
-  authUi();$("authDlg").close();
+  authUi();$("authDlg").close();renderSubjectCard();renderGuestBox();
   addMsg("model","Chào con thân mến. Thầy đã quên chuyện cũ trên máy này. Hôm nay lòng con thế nào?");};
 $("wipeBtn").onclick=async()=>{
   if(!confirm("Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được."))return;
@@ -1525,12 +1638,12 @@ async function loadHistory(justLoggedIn){
   return false;
 }
 (async()=>{
-  authUi();
+  authUi();renderSubjectCard();renderGuestBox();
   const fillHoi=()=>{try{const q=new URLSearchParams(location.search).get("hoi");
     if(q&&!input.value){input.value=q.slice(0,300);input.scrollIntoView({block:"center"});}}catch(e){}};
   if(token&&await loadHistory(false)){fillHoi();return;}
   try{
-    const g=JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
+    const g=guestNoSave()?[]:JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
     if(Array.isArray(g)&&g.length){
       history=g;g.forEach(m=>addMsg(m.role,m.text,true));
       addMsg("model","Chào con thân mến, con quay lại rồi. Hôm nay lòng con thế nào?");
@@ -1552,7 +1665,7 @@ async function loadHistory(justLoggedIn){
 })();
 </script>
 <script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};</script>
-<script src="assets/teacher/birth.js?v=20261219b"></script>
+<script src="assets/teacher/birth.js?v=20261219c"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var hadController=!!navigator.serviceWorker.controller;var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||!hadController)return;reloaded=true;try{if(sessionStorage.getItem('dhtl_sw_reloaded'))return;sessionStorage.setItem('dhtl_sw_reloaded','1');}catch(e){}location.reload();});}</script>
 <nav class="dh-bottomnav" aria-label="Điều hướng chính">
   <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Trang chủ</span></a>
