@@ -223,6 +223,15 @@ ready(function(){
   n.style.cssText="background:#FFF6E3;color:#173831;border:1px solid #E4D9C4;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.55;margin:12px auto;max-width:760px";
   main.insertBefore(n,main.firstChild);
  }
+ if(lang!=="vi"){/*kiemKhach0543: tieu de tab theo tieng khach*/
+  var T={en:{"hoan-tien":"Refund of unused points","dieu-khoan":"Terms","chinh-sach-rieng-tu":"Privacy","baiviet":"Articles","article":"Article (in Vietnamese)"},
+   th:{"hoan-tien":"การคืนแต้มที่ยังไม่ได้ใช้","dieu-khoan":"เงื่อนไข","chinh-sach-rieng-tu":"ความเป็นส่วนตัว","baiviet":"บทความ","article":"บทความ (ภาษาเวียดนาม)"},
+   ko:{"hoan-tien":"사용하지 않은 포인트 환불","dieu-khoan":"이용 약관","chinh-sach-rieng-tu":"개인정보","baiviet":"글","article":"글 (베트남어)"},
+   ja:{"hoan-tien":"未使用ポイントの返金","dieu-khoan":"利用規約","chinh-sach-rieng-tu":"プライバシー","baiviet":"記事","article":"記事（ベトナム語）"},
+   es:{"hoan-tien":"Reembolso de puntos sin usar","dieu-khoan":"Términos","chinh-sach-rieng-tu":"Privacidad","baiviet":"Artículos","article":"Artículo (en vietnamita)"}}[lang];
+  if(T){var key=/^\/baiviet\/[^/]+\.html$/.test(path)?"article":path.replace(/^\//,"").replace(/\.html$/,"").replace(/\/$/,"");
+   if(T[key])document.title=T[key]+" — Đồng Hành Tâm Linh";}
+ }
  if(lang!=="vi"){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href")||"";if(/^(https?:|mailto:|tel:|#)/.test(h)||h.indexOf("lang=")>-1)return;if(/(\.html|\/|^\.\/$|^\.\.\/$)/.test(h))a.setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"lang="+lang);});}/*kiemKhach0113c*/
  var foot=document.querySelector("footer");
  if(foot&&!document.querySelector(".dh-lang-row")){
@@ -247,7 +256,7 @@ ready(function(){
   });
   if(foot&&!/chinh-sach-rieng-tu/.test(foot.innerHTML)){
    var legal=document.createElement("nav");legal.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0";
-   [["../chinh-sach-rieng-tu.html","Riêng tư"],["../dieu-khoan.html","Điều khoản"]].forEach(function(L){
+   [["../chinh-sach-rieng-tu.html","Riêng tư"],["../dieu-khoan.html","Điều khoản"],["../hoan-tien.html","Hoàn tiền"]]/*kiemKhach0543: tron bo ba mot noi, khong tach chan bai*/.forEach(function(L){
     var a=document.createElement("a");a.href=L[0];a.textContent=L[1];
     a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#A33E22;font-size:17px;font-weight:700";
     legal.appendChild(a);
