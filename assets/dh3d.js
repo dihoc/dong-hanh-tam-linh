@@ -24,7 +24,7 @@ function init(cv, mini) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: mini ? "low-power" : "high-performance", stencil: false });
+    renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: !mini, powerPreference: mini ? "low-power" : "high-performance", stencil: false });
   } catch (e) { if (isTube) document.body.classList.add("xam3d-fail"); return; }
   if (isTube) { document.body.classList.add("xam3d-on"); document.body.classList.remove("xam3d-fail"); }
   let ctxLost = false;
@@ -386,7 +386,7 @@ function init(cv, mini) {
   luMed.position.set(0, 0.25, 0.416); bowlG.add(luMed);
   const ashTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 256, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return; if (mini) { x.scale(.5, .5); w = 256; h = 256; }
     x.fillStyle = "#b3a58c"; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2400; i++) {
+    for (let i = 0, n = mini ? 600 : 2400; i < n; i++) {
       x.fillStyle = rnd() > 0.55 ? "rgba(240,232,214,.5)" : "rgba(90,78,58,.4)";
       x.fillRect(rnd() * w, rnd() * h, 2, 2);
     }
@@ -410,7 +410,7 @@ function init(cv, mini) {
      dau tro xam, than hong phat sang; pivot o diem cam vao tro */
   const powderTex = canvasTex(bowlHidden ? 64 : mini ? 64 : 128, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return;
     x.fillStyle = "#3b2517"; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 1600; i++) {
+    for (let i = 0, n = mini ? 400 : 1600; i < n; i++) {
       x.fillStyle = rnd() > 0.5 ? "rgba(122,84,48,.55)" : "rgba(16,8,3,.6)";
       x.fillRect(rnd() * w, rnd() * h, 1.8, 3.2);
     }
@@ -492,8 +492,8 @@ function init(cv, mini) {
     const dir = (b - 1) * 0.55;
     for (let k = 0; k < 5; k++) { pts.push(new THREE.Vector3(px, py, pz)); px += dir * 0.16 + (rnd() - .5) * .08; py += 0.24; pz += (rnd() - .5) * .1; }
     const curve = new THREE.CatmullRomCurve3(pts);
-    vaseG.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, mini ? 12 : 20, 0.02, mini ? 5 : 7), branchMat)));
-    for (let k = 0; k < 9; k++) {
+    vaseG.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, mini ? 8 : 20, 0.02, mini ? 5 : 7), branchMat)));
+    for (let k = 0, nb = mini ? 5 : 9; k < nb; k++) {
       const p = curve.getPoint(0.35 + rnd() * 0.65);
       const br = 0.045 + rnd() * 0.03;
       blossomXf.push([p.x + (rnd() - .5) * .14, p.y + (rnd() - .5) * .1,
