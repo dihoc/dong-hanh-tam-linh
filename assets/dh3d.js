@@ -356,10 +356,16 @@ function init(cv, mini) {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, quality.dpr));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = camera.aspect >= 1 ? 7.9 : Math.min(11.4, 8.7 / Math.sqrt(camera.aspect));
+    /* Khung doc dien thoai: camera lui du xa de tron ong + hai den long
+       (nua be ngang can thay ~2.75) va ban tho, khong cat hai ben.
+       19/12 loi tran man hinh: aspect nho lam canh nho/trong. */
+    camera.position.z = camera.aspect >= 1.04 ? 7.9
+      : Math.max(7.9, Math.min(12.5, 8.22 / camera.aspect));
     camera.updateProjectionMatrix();
   }
   resize(); addEventListener("resize", resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+  setTimeout(resize, 350);
 
   let visible = true, rafOn = false;
   const clock = new THREE.Clock();
