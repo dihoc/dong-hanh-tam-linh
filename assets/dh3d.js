@@ -86,20 +86,20 @@ function init(cv, mini) {
   /* ---- cong tron (moon gate) + hao quang sau ---- */
   const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 6, mini ? 36 : 48), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 20 : 28),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 18 : 24),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
   const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 28 : 32), woodTable));
   table.position.y = -0.1; root.add(table);
-  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 6, mini ? 28 : 32), gold));
+  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 6, mini ? 24 : 28), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
-  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 20 : 28), velvet));
+  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 18 : 24), velvet));
   cloth.position.y = 0.022; root.add(cloth);
-  const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, 6, mini ? 20 : 28), gold);
+  const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, 6, mini ? 18 : 24), gold);
   clothRing.rotation.x = Math.PI / 2; clothRing.position.y = 0.046; root.add(clothRing);
-  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 20 : 28), woodTable));
+  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 18 : 24), woodTable));
   pedestal.position.y = -0.36; root.add(pedestal);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 16 : 24),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
@@ -127,7 +127,7 @@ function init(cv, mini) {
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
   inner.rotation.x = -Math.PI / 2; inner.position.y = 1.6; tubeG.add(inner);
   [[1.66, 0.685], [0.17, 0.665]].forEach(([y, r]) => {
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 6, mini ? 20 : 28), gold));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 6, mini ? 18 : 24), gold));
     band.rotation.x = Math.PI / 2; band.position.y = y; tubeG.add(band);
   });
   const redBand = shadowed(new THREE.Mesh(
@@ -151,7 +151,7 @@ function init(cv, mini) {
   const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 16 : 24),
     physMat({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
-  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, 6, mini ? 18 : 28), gold));
+  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, 6, mini ? 16 : 24), gold));
   medRing.position.copy(med.position); tubeG.add(medRing);
 
   /* ---- que xam (instanced) ---- */
@@ -602,6 +602,7 @@ function init(cv, mini) {
   const dprCap=mini?1.5:isBurner?1.75:((window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<640)?1.5:2);const applyQuality=()=>{quality.dpr=Math.min(dprCap,(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level]);const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
 
   let visible = true, rafOn = false, frameNo = 0, swayVal = 0, bobVal = 0, tiltVal = 0;
+  let lastCamX = NaN, lastCamY = NaN, lastCamZ = NaN, dustLvl = -1;
   const clock = new THREE.Clock();
   function kick() { if (!rafOn && visible && !document.hidden && !ctxLost) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
   new IntersectionObserver(en => { visible = en[0].isIntersecting && en[0].intersectionRatio >= 0.02; kick(); }, { threshold: [0, 0.02] }).observe(cv);
@@ -706,9 +707,9 @@ function init(cv, mini) {
     if (tapRing.visible && !reduced && decoTick) { const tp = Math.sin(t * 2.6), pu = 1 + tp * 0.07;
       tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + tp * 0.3; }
     if (decoTick || reduced) emberLight.intensity = ((isTube && !isAltar) || smokeAmt < 0.001) ? 0 : smokeAmt * (reduced ? 2.2 : 2.2 + Math.sin(t * 3.4) * 0.5);
-    dust.visible = quality.level < 2;
-    { const dn = mini ? (quality.level ? 40 : 60) : (quality.level ? 90 : 190);
-      if (dustGeo.drawRange.count !== dn) dustGeo.setDrawRange(0, dn); }
+    if (dustLvl !== quality.level) { dustLvl = quality.level;
+      dust.visible = quality.level < 2;
+      dustGeo.setDrawRange(0, mini ? (quality.level ? 40 : 60) : (quality.level ? 90 : 190)); }
     if (dust.visible) { dust.rotation.y = reduced ? 0 : t * 0.016;
       if(!reduced&&decoTick){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
       if(reduced||!(mini||idleScene)||frameNo%2===0) dust.position.y = reduced ? 0 : Math.sin(t * 0.4) * 0.05; }
@@ -749,7 +750,12 @@ function init(cv, mini) {
     camera.position.x = px * 0.35;
     if(reduced||!(mini||idleScene)||frameNo%2===0||Math.abs(py)>0.001)
       camera.position.y = (isBurner ? 1.62 : isAltar ? 2.42 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
-    if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.16, 0.25); else camera.lookAt(0, 1.32, 0);
+    if (Math.abs(camera.position.x - lastCamX) > 0.0001 ||
+        Math.abs(camera.position.y - lastCamY) > 0.0001 ||
+        camera.position.z !== lastCamZ) {
+      lastCamX = camera.position.x; lastCamY = camera.position.y; lastCamZ = camera.position.z;
+      if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.16, 0.25); else camera.lookAt(0, 1.32, 0);
+    }
     if (!mini && (reduced || frameNo % ((shake > 0.02 || shakeTarget ||
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : (quality.level === 2 || idleScene) ? 6 : 3) === 1))
       renderer.shadowMap.needsUpdate = true;
