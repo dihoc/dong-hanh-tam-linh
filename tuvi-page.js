@@ -275,7 +275,9 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
  var phuLuc=out.querySelector("#ls-phu-luc-thong-ke-cung");
  if(phuLuc){var phuSum=phuLuc.querySelector("summary");
-  phuSum.addEventListener("click",function(ev){ev.preventDefault();phuLuc.open=!phuLuc.open;
+  phuLuc.addEventListener("click",function(ev){/*kiemKhach0434b: bam chu nhan cung mo/thu*/
+   if(!ev.target.closest||!ev.target.closest("summary"))return;
+   ev.preventDefault();phuLuc.open=!phuLuc.open;
    var st=phuLuc.querySelector(".lsPhuLucState");
    if(st)st.textContent=phuLuc.open?"(chạm để thu lại)":"(chạm để mở)";});}
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
