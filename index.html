@@ -758,23 +758,46 @@ let fuPendingRef=null;
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   function xamArt(st){
+    /* Anh minh hoa rieng tung que Quan Am: canh ve theo mo-tif dien tich
+       (rong/ca/trang/thuyen/nui/kiem/ngua/hoa/mua/chim/guong/den/chua/may/
+       song/cau/ngoc/vang/sach/tien) + nhan vat + bo cuc theo so xam,
+       khong con 8 hinh chung lap lai. */
     const sky={thuong:["#f7d98a","#e8905a"],trung:["#f2dfae","#c9a35f"],ha:["#b8c4d4","#5a6a84"]}[st.hang]||["#f2dfae","#c9a35f"];
     const mot={
-     "mat-troi":'<circle cx="200" cy="78" r="34" fill="#f4a940"/><circle cx="200" cy="78" r="46" fill="none" stroke="#f4a940" stroke-width="3" stroke-dasharray="6 8"/>',
-     "trang":'<path d="M225 38a42 42 0 1 0 22 66a34 34 0 1 1-22-66z" fill="#f7e8c9"/><circle cx="150" cy="52" r="3" fill="#fff"/><circle cx="268" cy="44" r="2.5" fill="#fff"/><circle cx="120" cy="84" r="2" fill="#fff"/>',
-     "nui":'<path d="M60 150 L160 52 L225 118 L268 76 L345 150 Z" fill="#4a5a4a"/><path d="M160 52 L186 78 L160 88 L138 76 Z" fill="#f7f2e4"/>',
-     "song":'<path d="M0 118 Q60 100 120 118 T240 118 T400 118 V170 H0 Z" fill="#3a6a8a"/><path d="M0 136 Q60 120 120 136 T240 136 T400 136" fill="none" stroke="#bcd8e8" stroke-width="4"/>',
-     "sen":'<path d="M200 62 C222 88 222 116 200 132 C178 116 178 88 200 62Z" fill="#e88aa8"/><path d="M158 84 C184 92 196 112 194 132 C172 126 158 108 158 84Z" fill="#d96a92"/><path d="M242 84 C216 92 204 112 206 132 C228 126 242 108 242 84Z" fill="#d96a92"/><ellipse cx="200" cy="146" rx="95" ry="12" fill="#3a6a4a"/>',
-     "den-long":'<ellipse cx="200" cy="92" rx="40" ry="48" fill="#c23a26"/><path d="M168 58 Q200 72 232 58 M162 92 H238 M168 126 Q200 112 232 126" stroke="#8c2f22" fill="none" stroke-width="3"/><rect x="186" y="38" width="28" height="8" fill="#d9a94f"/><rect x="196" y="140" width="8" height="26" fill="#d9a94f"/>',
-     "tre":'<path d="M170 168 V44 M205 168 V30 M240 168 V56" stroke="#4a7a3a" stroke-width="9" stroke-linecap="round"/><path d="M170 80 q-34-16-52-4 M205 62 q36-20 56-8 M240 96 q32-12 48-2" stroke="#5a9a4a" stroke-width="6" fill="none" stroke-linecap="round"/>',
-     "chim":'<path d="M130 92 q34-30 66-8 q30-26 62-6 q-30 4-44 20 q-22-12-42-2 q-20-10-42-4z" fill="#3a3a4a"/><circle cx="252" cy="74" r="4" fill="#3a3a4a"/>'};
-    return '<svg viewBox="0 0 400 170" style="display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px" role="img" aria-label="Hình minh họa quẻ xăm số '+st.so+'">'
+     "rong":'<path d="M70 108 Q140 40 210 88 Q280 132 340 62" fill="none" stroke="#b03a24" stroke-width="13" stroke-linecap="round"/><circle cx="344" cy="58" r="17" fill="#c94a2e"/><path d="M332 44 l-16-20 M352 42 l8-24" stroke="#d9a94f" stroke-width="5" stroke-linecap="round"/><circle cx="350" cy="54" r="3.5" fill="#fff"/>',
+     "ca":'<path d="M90 112 Q170 62 260 112 Q170 158 90 112Z" fill="#3a6a8a"/><path d="M260 112 L322 76 L310 112 L322 148Z" fill="#2e5876"/><circle cx="132" cy="104" r="6" fill="#fff"/><path d="M0 140 Q60 124 120 140 T240 140 T400 140" fill="none" stroke="#bcd8e8" stroke-width="4"/>',
+     "trang":'<path d="M285 30a46 46 0 1 0 24 72a37 37 0 1 1-24-72z" fill="#f7e8c9"/><circle cx="120" cy="48" r="3" fill="#fff"/><circle cx="180" cy="36" r="2.5" fill="#fff"/>',
+     "thuyen":'<path d="M110 128 L290 128 L258 158 L142 158Z" fill="#6d4c2f"/><path d="M200 128 V44 M200 50 L262 116 L200 116Z" fill="#f7e8c9"/><path d="M0 162 Q60 148 120 162 T240 162 T400 162" fill="none" stroke="#bcd8e8" stroke-width="4"/>',
+     "nui":'<path d="M30 158 L150 44 L220 112 L268 68 L375 158Z" fill="#4a5a4a"/><path d="M150 44 L178 72 L150 84 L126 70Z" fill="#f7f2e4"/>',
+     "kiem":'<path d="M120 150 L292 34 L306 48 L164 158Z" fill="#c8ccd4"/><path d="M104 132 L150 176 L132 188 L92 150Z" fill="#8c2f22"/><circle cx="118" cy="160" r="9" fill="#d9a94f"/>',
+     "ngua":'<ellipse cx="205" cy="104" rx="72" ry="34" fill="#7a4a28"/><path d="M258 88 L306 48 L330 62 L292 108Z" fill="#7a4a28"/><path d="M150 128 L138 166 M182 132 L182 168 M238 132 L250 166 M266 124 L286 158" stroke="#5d3a1e" stroke-width="10" stroke-linecap="round"/><path d="M136 92 Q104 108 112 146" fill="none" stroke="#3d2812" stroke-width="9" stroke-linecap="round"/>',
+     "hoa":'<path d="M200 54 C224 82 224 112 200 130 C176 112 176 82 200 54Z" fill="#e88aa8"/><path d="M154 80 C182 88 196 110 194 130 C170 124 154 106 154 80Z" fill="#d96a92"/><path d="M246 80 C218 88 204 110 206 130 C230 124 246 106 246 80Z" fill="#d96a92"/><ellipse cx="200" cy="146" rx="98" ry="12" fill="#3a6a4a"/>',
+     "mua":'<ellipse cx="200" cy="58" rx="86" ry="30" fill="#8a97a8"/><path d="M130 98 l-12 34 M180 102 l-12 34 M230 102 l-12 34 M280 98 l-12 34" stroke="#5a84a8" stroke-width="6" stroke-linecap="round"/>',
+     "chim":'<path d="M96 104 q44-40 86-12 q40-34 82-8 q-40 6-58 26 q-28-16-54-2 q-26-14-56-4z" fill="#3a3a4a"/><path d="M180 96 q10 34-8 58" fill="none" stroke="#3a3a4a" stroke-width="6" stroke-linecap="round"/>',
+     "guong":'<circle cx="200" cy="92" r="56" fill="#e8dcc0" stroke="#d9a94f" stroke-width="9"/><path d="M168 66 Q200 48 232 66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+     "den":'<ellipse cx="200" cy="92" rx="42" ry="50" fill="#c23a26"/><path d="M166 58 Q200 72 234 58 M160 92 H240 M166 126 Q200 112 234 126" stroke="#8c2f22" fill="none" stroke-width="3"/><rect x="186" y="36" width="28" height="8" fill="#d9a94f"/><rect x="196" y="142" width="8" height="26" fill="#d9a94f"/>',
+     "chua":'<path d="M110 78 L200 34 L290 78Z" fill="#8c2f22"/><rect x="132" y="78" width="136" height="78" fill="#a83a26"/><rect x="182" y="108" width="36" height="48" fill="#3d2812"/><path d="M96 52 L200 14 L304 52" fill="none" stroke="#d9a94f" stroke-width="6"/>',
+     "may":'<ellipse cx="150" cy="70" rx="70" ry="26" fill="rgba(255,252,244,.92)"/><ellipse cx="258" cy="54" rx="58" ry="22" fill="rgba(255,252,244,.8)"/>',
+     "song":'<path d="M0 112 Q60 94 120 112 T240 112 T400 112 V170 H0Z" fill="#3a6a8a"/><path d="M0 134 Q60 118 120 134 T240 134 T400 134" fill="none" stroke="#bcd8e8" stroke-width="4"/>',
+     "cau":'<path d="M20 150 Q200 66 380 150" fill="none" stroke="#8c2f22" stroke-width="12"/><path d="M70 128 V158 M140 104 V158 M200 94 V158 M260 104 V158 M330 128 V158" stroke="#6d4c2f" stroke-width="7"/>',
+     "ngoc":'<circle cx="200" cy="94" r="42" fill="#7ab8a0"/><circle cx="200" cy="94" r="42" fill="none" stroke="#d9a94f" stroke-width="5"/><path d="M176 70 Q200 54 224 70" fill="none" stroke="#eafff4" stroke-width="7" stroke-linecap="round"/>',
+     "vang":'<path d="M140 140 L172 96 H228 L260 140Z" fill="#e8b83a"/><rect x="172" y="78" width="56" height="20" rx="6" fill="#f4cc54"/>',
+     "sach":'<path d="M200 62 C164 44 120 44 92 58 V142 C120 128 164 128 200 146 C236 128 280 128 308 142 V58 C280 44 236 44 200 62Z" fill="#f7e8c9" stroke="#8c2f22" stroke-width="4"/><path d="M200 62 V146" stroke="#8c2f22" stroke-width="3"/>',
+     "tien":'<circle cx="200" cy="52" r="20" fill="#f2d8b8"/><path d="M200 72 L168 158 H232Z" fill="#f7f2e4"/><path d="M176 96 Q200 84 224 96" fill="none" stroke="#d9a94f" stroke-width="6"/>',
+     "sen":'<path d="M200 54 C224 82 224 112 200 130 C176 112 176 82 200 54Z" fill="#e88aa8"/><ellipse cx="200" cy="146" rx="98" ry="12" fill="#3a6a4a"/>',
+     "tre":'<path d="M164 168 V44 M200 168 V30 M236 168 V56" stroke="#4a7a3a" stroke-width="9" stroke-linecap="round"/><path d="M164 80 q-34-16-52-4 M200 62 q36-20 56-8" stroke="#5a9a4a" stroke-width="6" fill="none" stroke-linecap="round"/>',
+     "den-long":'<ellipse cx="200" cy="92" rx="42" ry="50" fill="#c23a26"/><rect x="186" y="36" width="28" height="8" fill="#d9a94f"/>',
+     "mat-troi":'<circle cx="200" cy="80" r="36" fill="#f4a940"/><circle cx="200" cy="80" r="50" fill="none" stroke="#f4a940" stroke-width="3" stroke-dasharray="6 8"/>'};
+    const list=Array.isArray(st.hinh)?st.hinh:[st.hinh];
+    const seed=st.so*37%53, dx=seed-26;
+    const layers=list.map((k,i)=>'<g transform="translate('+(i===0?dx:(i===1?-70:70))+' '+(i===0?0:18)+') scale('+(i===0?1:0.55)+')" opacity="'+(i===0?1:0.85)+'">'+(mot[k]||mot["sen"])+'</g>').join("");
+    return '<svg viewBox="0 0 400 170" style="display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px" role="img" aria-label="Hình minh họa điển tích '+escX(st.ten)+'">'
       +'<defs><linearGradient id="xamSky'+st.so+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs>'
       +'<rect width="400" height="170" fill="url(#xamSky'+st.so+')"/>'
-      +(mot[st.hinh]||mot["sen"])
-      +'<path d="M0 152 Q100 136 200 150 T400 148 V170 H0 Z" fill="rgba(43,33,24,.55)"/>'
+      +layers
+      +'<path d="M0 152 Q100 136 200 150 T400 148 V170 H0Z" fill="rgba(43,33,24,.55)"/>'
       +'<text x="14" y="30" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#2b2118">Xăm số '+st.so+' · Hạng '+escX(st.hangTen)+'</text>'
-      +(st.chuDe?'<text x="14" y="52" font-family="Georgia,serif" font-size="14" fill="#4a3826">'+escX(st.chuDe)+'</text>':"")
+      +'<text x="14" y="52" font-family="Georgia,serif" font-size="15" fill="#4a3826">'+escX(st.ten)+'</text>'
       +'</svg>';
   }
   function show(d,already){ const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
@@ -787,6 +810,8 @@ let fuPendingRef=null;
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
       +'<div class="xamRead">'+escX(d.reading)+'</div>'
       +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>'
+      +'<button type="button" id="xamNewBtn" style="display:block;width:100%;min-height:54px;font:inherit;font-size:17px;font-weight:700;background:transparent;color:#f3dfae;border:1.5px solid #d9a94f;border-radius:10px;cursor:pointer;margin-top:10px">Xin quẻ khác · 10 điểm</button>'
+      +'<div class="xamTich" style="margin-top:8px;text-align:center">Mỗi ngày thầy tặng một quẻ miễn phí, xin lại trong ngày vẫn là quẻ hôm nay. Muốn xin quẻ khác ngay, con dùng 10 điểm, quẻ mới ngẫu nhiên và khác quẻ này.</div>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Con trả lời câu thầy hỏi ở cuối bài, hoặc bấm nút trên để hỏi sâu thêm về quẻ này nhé.</div>';
     res.scrollIntoView({behavior:"smooth",block:"start"});
     msg.textContent=already
@@ -800,6 +825,24 @@ let fuPendingRef=null;
       log.hidden=false;log.innerHTML="";
       const card=addFollowupCard(null,null);
       card.scrollIntoView({behavior:"smooth",block:"center"});
+    };
+    $("xamNewBtn").onclick=async()=>{
+      if(!token){ msg.textContent="Con đăng nhập ở mục Tài khoản của con rồi xin quẻ khác nhé, tài khoản mới được tặng 100 điểm."; return; }
+      const nb=$("xamNewBtn"); nb.disabled=true; nb.textContent="Thầy đang lắc ống xin quẻ khác cho con…";
+      const ref="xamnew"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+      try{
+        const r=await fetch(API+"/agent/xam",{method:"POST",
+          headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+          body:JSON.stringify({deviceId:dev,newStick:true,ref:ref,wish:$("xamWish").value.trim()})});
+        const d=await r.json().catch(()=>null);
+        if(!r.ok||!d||!d.ok) throw new Error(d&&d.error||"xamnew");
+        hideResult(); drawn=d;
+        dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
+        msg.textContent="Que xăm mới của con đây, khác quẻ trước. Con nhìn tên quẻ in trên que nhé.";
+        document.getElementById("xamScene").scrollIntoView({behavior:"smooth",block:"center"});
+        setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?700:4600);
+      }catch(e){ nb.disabled=false; nb.textContent="Xin quẻ khác · 10 điểm";
+        msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư nhé.":"Mạng đang chập chờn, con bấm xin quẻ khác lại giúp thầy nhé, chưa trừ điểm đâu."; }
     };
   }
   function showStickCard(st){
@@ -1668,7 +1711,7 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<link rel="modulepreload" href="assets/dh3d.js?v=20261219ag">
-<script type="module" src="assets/dh3d.js?v=20261219ag"></script>
+<link rel="modulepreload" href="assets/dh3d.js?v=20261219ah">
+<script type="module" src="assets/dh3d.js?v=20261219ah"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/vendor/confetti.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script></body>
 </html>
