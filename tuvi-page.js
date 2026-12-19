@@ -229,7 +229,7 @@ function subjectLabelOf(b){
  if(b.subject==="other")return lab||"người thân của con";
  return "con";}
 function computeFrom(b){
- if(!b||!b.day){clearLink();out.innerHTML="<p>Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh cũng không sao, thầy sẽ hỏi thêm vài điều con nhớ được để tìm giờ gần đúng nhất cho con.</p>";return false}
+ if(!b||!b.day){clearLink();out.innerHTML="<p>Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con. /*kiemKhach0101*/</p>";return false}
  if(b.hourChi==null&&b.hour==null){
   var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"chưa rõ buổi";
   return fail("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh thầy đang cân nhắc giữa: "+cand+". Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào.");}
