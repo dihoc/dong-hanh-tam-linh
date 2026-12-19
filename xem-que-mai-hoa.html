@@ -88,7 +88,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 .dhShare>div:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
 .dhShare a,.dhShare button{min-height:56px!important;height:100%!important;color:#fff!important;font-size:17px!important;line-height:1.35!important}
 [data-dh-share-msg]{color:#43564d!important;font-size:16px!important;line-height:1.55!important}
-</style><!--banB2001--><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Xem việc cần quyết sớm — Đồng Hành Tâm Linh"><meta name="twitter:description" content="Con kể một việc, nghĩ hai số, thầy gợi ý bằng lời thường. Phần đầu con đọc miễn phí."><meta name="twitter:image" content="https://api.lll.vn/og.png"><style>/*kiemKhach2243: chip muc luc xuong dong, khong tran ngang/thanh cuon cat chu*/.banBChips,.palmChips{flex-wrap:wrap!important;overflow-x:visible!important}.banBChips button,.palmChips button{flex:0 1 auto!important}</style></head><body>
+</style><!--banB2001--><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Xem việc cần quyết sớm — Đồng Hành Tâm Linh"><meta name="twitter:description" content="Con kể một việc, nghĩ hai số, thầy gợi ý bằng lời thường. Phần đầu con đọc miễn phí."><meta name="twitter:image" content="https://api.lll.vn/og.png"><style>/*kiemKhach2243: chip muc luc xuong dong, khong tran ngang/thanh cuon cat chu*/.banBChips,.palmChips{flex-wrap:wrap!important;overflow-x:visible!important}.banBChips button,.palmChips button{flex:0 1 auto!important}</style><style>/*kiemKhach2313: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article{opacity:1!important;animation:none!important}</style></head><body>
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Việc cần quyết sớm</h1>
@@ -99,11 +99,11 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <div class="card">
 <form id="queForm" data-kind="Mai Hoa">
 <label for="qText">Con đang băn khoăn điều gì?</label>
-<textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea><p class="note">Con chỉ kể phần cần cho việc này thôi nhé. Con đừng ghi mật khẩu, số giấy tờ, địa chỉ chi tiết hay số của người khác vào đây.</p>
+<textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea><p class="note" id="qErr" aria-live="polite" style="color:#b3261e!important;font-weight:600"></p><!--kiemKhach2313--><p class="note">Con chỉ kể phần cần cho việc này thôi nhé. Con đừng ghi mật khẩu, số giấy tờ, địa chỉ chi tiết hay số của người khác vào đây.</p>
 <label for="qNum1">Hai số con vừa nghĩ trong đầu là gì?</label>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Số thứ nhất<input id="qNum1" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="Số thứ nhất" placeholder="7" style="width:100%;box-sizing:border-box"></label><label>Số thứ hai<input id="qNum2" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Số thứ hai" placeholder="12" style="width:100%;box-sizing:border-box"></label></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Số thứ nhất<input id="qNum1" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="Số thứ nhất" placeholder="Ví dụ: 7" style="width:100%;box-sizing:border-box"></label><label>Số thứ hai<input id="qNum2" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Số thứ hai" placeholder="Ví dụ: 12" style="width:100%;box-sizing:border-box"></label></div>
 <p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" checked style="width:32px;height:32px;flex:0 0 auto"><!--kiemKhach2200: mac dinh khong gui ho so ngay sinh-->Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi đi để soạn lời luận cho con. Thầy mặc định không gửi kèm hồ sơ ngày sinh của con. Con muốn thầy xem kèm lá số thì bỏ dấu ở ô trên giúp thầy nhé. Hai số con ghi ở ô trên cũng gửi kèm để thầy xem cho con.</p>
-<button class="btn" type="submit">Nhờ thầy xem giúp con</button>
+<p class="note">Phần đầu con đọc miễn phí. Hỏi thầy thêm mỗi lượt 10 điểm.</p><button class="btn" type="submit">Nhờ thầy xem giúp con</button>
 </form></div>
 <div class="card" id="queResult" hidden aria-live="polite"></div><div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 <script>
@@ -112,7 +112,7 @@ var form=document.getElementById("queForm");
 var qEl=document.getElementById("qText"),n1=document.getElementById("qNum1"),n2=document.getElementById("qNum2");
 var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
 var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,lastMethod="",lastBasis="";
-function say(msg,focusEl){if(note)note.textContent=msg;if(focusEl)focusEl.focus();if(msg&&note)setTimeout(function(){note.scrollIntoView({behavior:"smooth",block:"center"});},60);}
+function say(msg,focusEl){/*kiemKhach2313: loi hien canh o sai*/var qe=document.getElementById("qErr");if(qe)qe.textContent=(focusEl===qEl&&msg)?msg:"";if(note)note.textContent=msg;if(focusEl)focusEl.focus();if(msg&&note)setTimeout(function(){note.scrollIntoView({behavior:"smooth",block:"center"});},60);}
 function stale(){if(!box.hidden){box.hidden=true;say("Con vừa sửa dữ kiện, thầy đã ẩn kết quả cũ để con khỏi nhầm. Con bấm xem lại nhé.");}}[qEl,n1,n2].forEach(function(el){el.addEventListener("input",stale)});function show(html){box.hidden=false;box.innerHTML=html;box.scrollIntoView({behavior:"smooth",block:"start"});}
 
 function queFigure(q){
