@@ -610,11 +610,14 @@ function init(cv, mini) {
   let lastDraw = 0;
   function frame(ts) {
     rafOn = false;
-    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2) ? 32 : 15)) { rafOn = true; requestAnimationFrame(frame); return; }
+    const idleScene = !shakeTarget && shake <= 0.02 && !dragging &&
+      !(heroT >= 0 && heroT <= 1) && !(fallT >= 0 && fallT <= 1) &&
+      !incenseSticks.some(st => st.state === 1 || (st.state === 2 && st.plantT < 0.6));
+    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2 || idleScene) ? 32 : 15)) { rafOn = true; requestAnimationFrame(frame); return; }
     lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
-    if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2)?0.05:0.027))quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
+    if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2||idleScene)?0.05:0.027))quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
         quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];key.shadow.mapSize.set(quality.level===2?512:quality.level?1024:2048,quality.level===2?512:quality.level?1024:2048);
         if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;} resize();}}
@@ -733,7 +736,7 @@ function init(cv, mini) {
     camera.position.y = (isBurner ? 1.62 : isAltar ? 2.42 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
     if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.16, 0.25); else camera.lookAt(0, 1.32, 0);
     if (!mini && (reduced || frameNo % ((shake > 0.02 || shakeTarget ||
-      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : quality.level === 2 ? 6 : 3) === 1))
+      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : (quality.level === 2 || idleScene) ? 6 : 3) === 1))
       renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
     const busy = !reduced || shakeTarget || shake > 0.01 ||
