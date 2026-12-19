@@ -52,7 +52,7 @@ footer.site p{max-width:860px;margin:8px auto}
 .palmSum{background:#173831;color:#fff8ec;border-radius:14px;padding:20px;margin:16px 0}
 .palmSum p{color:#fff8ec!important;font-size:18px;line-height:1.7;margin:8px 0}
 .palmChips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#FFFBF3}
-.palmChips button{flex:0 0 auto;min-height:48px;border:1px solid #d8c9a8;background:#fffdf6;color:#173831;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.palmChips button{flex:0 0 auto;min-height:50px;border:1px solid #d8c9a8;background:#fffdf6;color:#173831;border-radius:999px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
 .palmSec{background:#fffdf6;border:1px solid #eadfce;border-left:5px solid #d8c9a8;border-radius:12px;margin:12px 0;padding:4px 18px}
 .palmSec.thuan{border-left-color:#2e7d4f}.palmSec.luuy{border-left-color:#b23a2a}
 .palmSec summary{display:flex;align-items:center;min-height:56px;font-size:19px;font-weight:800;color:#173831;cursor:pointer}
@@ -68,14 +68,62 @@ footer.site p{max-width:860px;margin:8px auto}
 .palmAns{background:#fffdf6;border:1px solid #eadfce;border-radius:12px;padding:18px;margin:12px 0}
 .palmAns p{color:#2b2118!important;font-size:18px;line-height:1.75;white-space:pre-wrap}
 #palmMsg{font-size:17px;line-height:1.6;color:#8c2f22;font-weight:700}
-</style></head><body>
+</style><style>/*banB2001: ra cong cu nhu khach dien thoai - tuong phan footer.site, note 16px, cham>=54, o nhap 17px, khong tran ngang; rieng tung trang, khong cham trang chu/file dung chung*/
+html,body{overflow-x:clip}
+[hidden]{display:none!important}
+footer.site{background:transparent!important;color:#43564d!important;border-top:1px solid #E4D9C4;padding:18px 20px 22px}
+footer.site p,footer.site .brand{color:#43564d!important}
+footer.site a,footer.site nav a{color:#A33E22!important;min-height:48px;display:inline-flex;align-items:center;padding:6px 8px}
+footer:not(.site){color:#43564d!important;line-height:1.7;padding:18px 20px 22px}
+footer:not(.site) a{color:#A33E22!important;min-height:48px;display:inline-flex;align-items:center;padding:6px 8px}
+.ai-note1903{font-size:13px!important;line-height:1.5!important;opacity:1!important;color:#5b6b62!important;margin-top:10px!important}
+.note{font-size:16px!important;line-height:1.65!important;color:#4E6259!important}
+label{line-height:1.5}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:17px!important;min-height:54px;width:100%;box-sizing:border-box}
+textarea{min-height:88px}
+.btn,a.btn,button{min-height:54px}
+summary{min-height:52px;display:flex;align-items:center;line-height:1.45}
+details p{line-height:1.7}
+.dh-bottomnav a{min-height:56px!important}
+.dhShare button,.dhShare a{min-height:56px!important}
+.banBWays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.banBWays a.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:12px 10px;line-height:1.4;overflow-wrap:anywhere}
+.banBGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.banBGrid{grid-template-columns:1fr}}
+.banBSum{background:#173831;color:#fff8ec;border-radius:14px;padding:20px;margin:16px 0}
+.banBSum p{color:#fff8ec!important;font-size:18px;line-height:1.7;margin:8px 0}
+.banBProg{height:6px;background:#eadfce;border-radius:99px;overflow:hidden;margin:8px 0}
+.banBProg i{display:block;height:100%;width:0;background:#A33E22}
+.banBChips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#FFFBF3;scrollbar-width:none}
+.banBChips button{flex:0 0 auto;min-height:48px;border:1px solid #d8c9a8;background:#fffdf6;color:#173831;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.banBSec{background:#fffdf6;border:1px solid #eadfce;border-left:5px solid #d8c9a8;border-radius:12px;margin:12px 0;padding:4px 18px}
+.banBSec.thuan{border-left-color:#2e7d4f}.banBSec.luuy{border-left-color:#b23a2a}
+.banBSec summary{display:flex;align-items:center;min-height:56px;font-size:19px;font-weight:800;color:#173831;cursor:pointer}
+.banBSec p{color:#2b2118!important;font-size:18px;line-height:1.75}
+.banBLogin{background:#fff3cd;border:2px solid #d8a928;border-radius:14px;padding:20px;margin:16px 0;color:#2b2118}
+.banBLogin p{color:#2b2118!important;font-size:18px;line-height:1.65}
+.banBLogin a{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin:10px 0;padding:12px;text-align:center}
+.banBLogin a.alt{background:#fffdf6;color:#A33E22!important;border:1.5px solid #A33E22}
+.banBConfirm{background:#fffdf6;border:2px solid #d8a928;border-radius:14px;padding:18px;margin:14px 0;color:#2b2118}
+.banBConfirm p{color:#2b2118!important;font-size:18px;line-height:1.65}
+.banBConfirm button{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer;padding:12px;margin:10px 0;box-sizing:border-box}
+.banBConfirm .go{background:#A33E22;color:#fff;border:0}
+.banBConfirm .edit{background:#fffdf6;color:#A33E22;border:1.5px solid #A33E22}
+/*banB2003 chia se: nen giay kem tep he mau, mot tieu de, chu muc ro, nut deu cao*/
+section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.dhShare{background:#fffdf6!important;border:1px solid #E4D9C4!important;border-radius:14px;padding:18px!important;margin:16px 0!important;color:#173831!important}
+.dhShare>div:first-child{color:#173831!important;font-size:19px!important;line-height:1.45!important}
+.dhShare>div:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
+.dhShare a,.dhShare button{min-height:56px!important;height:100%!important;color:#fff!important;font-size:17px!important;line-height:1.35!important}
+[data-dh-share-msg]{color:#43564d!important;font-size:16px!important;line-height:1.55!important}
+</style><!--banB2001--><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Nhìn bàn tay của con — Đồng Hành Tâm Linh"><meta name="twitter:description" content="Con gửi ảnh lòng bàn tay, thầy xem cho con từng mục. Phần đầu miễn phí."><meta name="twitter:image" content="https://api.lll.vn/og.png"></head><body>
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1"><div class="palmWrap">
 <h1>Nhìn bàn tay của con</h1>
 <p>Con gửi ảnh lòng bàn tay, thầy xem và luận cho con từng mục: công việc, gia đạo, tiền bạc và điều con nên làm tiếp. Phần luận đầu miễn phí. Hỏi thầy thêm 10 điểm mỗi lượt, khách mới được tặng 100 điểm.</p>
 <div class="palmCard">
 <h2>Con chụp lòng bàn tay cho rõ nhé</h2>
-<p><b>Nam chụp tay trái, nữ chụp tay phải</b> là tay chính theo lệ xưa con nhé. Nam chụp tay phải vẫn xem được, thầy luận theo tay con gửi và ghi rõ đang xem tay nào.</p>
+<p><b>Nam chụp tay trái, nữ chụp tay phải</b> là tay chính theo lệ xưa con nhé. Con gửi tay kia vẫn xem được, thầy luận theo tay con gửi và ghi rõ đang xem tay nào.</p>
 <p>Chụp được <b>cả hai lòng bàn tay trong một ảnh</b> thì càng đầy đủ: tay chính là gốc của con, tay kia là hiện tại con đang tạo dựng. Một tay vẫn xem được trọn vẹn.</p>
 <p>Cách chụp cho rõ: lòng bàn tay mở phẳng, chụp thẳng từ trên xuống, đủ sáng, thấy trọn các đường trong lòng bàn tay và các ngón, không bị lóa sáng, không mờ.</p>
 <label for="palmFile" class="palmBtn palmBtn2">Chạm vào đây để chọn ảnh bàn tay</label>
@@ -88,8 +136,8 @@ footer.site p{max-width:860px;margin:8px auto}
 <label for="palmSex" style="font-weight:700">Con là nam hay nữ?</label>
 <select id="palmSex" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px">
 <option value="">Con là nam hay nữ?</option><option>Nam</option><option>Nữ</option></select>
-<button class="palmBtn" id="palmGo" type="button" disabled>Xem chỉ tay · Miễn phí</button>
-<p style="font-size:13px;line-height:1.5;opacity:.6;margin:8px 0 0;color:#2b2118">Ảnh chỉ dùng để xem, không lưu lại.</p>
+<button class="palmBtn" id="palmGo" type="button" disabled>Xem bàn tay của con · Miễn phí</button>
+<p style="font-size:15px;line-height:1.55;margin:10px 0 0;color:#4E6259">Ảnh chỉ dùng để xem, không lưu lại.</p>
 <p id="palmMsg" aria-live="polite"></p>
 <button class="palmSmall" id="palmClear" type="button" hidden>Xoá ảnh này</button>
 </div>
@@ -103,7 +151,7 @@ var API="https://api.lll.vn";
 var f=document.getElementById("palmFile"),img=document.getElementById("palmPreview"),
 go=document.getElementById("palmGo"),clr=document.getElementById("palmClear"),
 msg=document.getElementById("palmMsg"),nameEl=document.getElementById("palmName"),
-result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuBusy=false;
+result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuRefQ="",fuBusy=false;
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function token(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return""}}
 f.addEventListener("change",function(){
@@ -138,15 +186,15 @@ go.addEventListener("click",function(){
   body:JSON.stringify({image:imgData,mime:"image/jpeg",note:[document.getElementById("palmHand").value,document.getElementById("palmSex").value].filter(Boolean).join(", ")})})
  .then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})})
  .then(function(x){
-  go.disabled=false;go.textContent="Xem chỉ tay · Miễn phí";
+  go.disabled=false;go.textContent="Xem bàn tay của con · Miễn phí";
   if(x.d&&x.d.ok){reading=x.d;fuRef=null;
    try{sessionStorage.setItem("dhtl_palm_reading",JSON.stringify(reading))}catch(e){}
    renderReading();return}
   if(x.d&&x.d.error==="photo_unclear"){msg.textContent=x.d.reason;msg.scrollIntoView({behavior:"smooth",block:"center"});return}
-  msg.textContent="Mạng đang chậm con ạ. Con bấm Xem chỉ tay lại giúp thầy nhé, phần này miễn phí.";
+  msg.textContent="Mạng đang chậm con ạ. Con bấm Xem bàn tay của con lại giúp thầy nhé, phần này miễn phí.";
  })
- .catch(function(){go.disabled=false;go.textContent="Xem chỉ tay · Miễn phí";
-  msg.textContent="Mạng đang chậm con ạ. Con bấm Xem chỉ tay lại giúp thầy nhé, phần này miễn phí."});
+ .catch(function(){go.disabled=false;go.textContent="Xem bàn tay của con · Miễn phí";
+  msg.textContent="Mạng đang chậm con ạ. Con bấm Xem bàn tay của con lại giúp thầy nhé, phần này miễn phí."});
 });
 function readingText(){
  if(!reading)return"";
@@ -168,6 +216,7 @@ function renderReading(){
   +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'+esc(reading.closing)+'</p>'
   +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>Thầy hỏi con:</b> '+esc(reading.question)+'</p></div>'
   +'<div class="palmCard" id="palmFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
+  +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>':'')
   +'<button class="palmSug" type="button">Việc con đang lo nhất, bàn tay con nói điều gì?</button>'
   +'<button class="palmSug" type="button">Năm nay con nên tập trung vào điều gì nhất?</button>'
   +'<button class="palmSug" type="button">Điều gì trên tay con thầy thấy cần lưu ý nhất?</button>'
@@ -233,7 +282,8 @@ function askFlow(){
 }
 function sendAsk(q){
  if(fuBusy)return;fuBusy=true;
- if(!fuRef)fuRef="palm-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+ if(fuRef&&fuRefQ!==q)fuRef=null;
+ if(!fuRef){fuRefQ=q;fuRef="palm-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
  var box=document.getElementById("palmFuBox");
  box.innerHTML='<p class="palmNote">Thầy đang nghĩ cho con…</p>';
  var hist=[{role:"user",text:"Con vừa gửi ảnh lòng bàn tay nhờ thầy xem."},
@@ -245,7 +295,7 @@ function sendAsk(q){
   fuBusy=false;
   if(x.d&&x.d.ok&&x.d.text){
    var charged=x.d.charged||0;
-   box.innerHTML='<div class="palmAns"><p>'+esc(x.d.text)+'</p>'
+   box.innerHTML='<div class="palmAns">'+x.d.text.split(/\n+/).filter(Boolean).map(function(y){return '<p>'+esc(y)+'</p>';}).join("")
     +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm. Con còn "+x.d.balance+" điểm.":"Lượt này không trừ thêm điểm. Con còn "+x.d.balance+" điểm.")+'</p></div>';
    fuRef=null;document.getElementById("palmAsk").value="";
    box.scrollIntoView({behavior:"smooth",block:"start"});return;

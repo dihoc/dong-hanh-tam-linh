@@ -2,7 +2,7 @@
 .lh-sum{background:#fffdf6;border:2px solid #d9a94f;border-radius:14px;padding:16px;margin:14px 0;color:#2b2118}
 .lh-sum-title{font-size:22px;font-weight:800;margin:0 0 8px;color:#8c2f22}
 .lh-sum p{margin:6px 0;font-size:17px;line-height:1.65}
-.lh-tag{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.lh-tag{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:700;font-size:16px}
 .lh-tag-thuan{background:#e3f2e6;color:#1d6b3a}.lh-tag-luu{background:#fbe7e2;color:#8c2f22}
 .lh-tablewrap{overflow-x:auto;margin:12px 0}
 .lh-table{border-collapse:collapse;width:100%;min-width:340px;font-size:15px;color:#2b2118;background:#fff}
@@ -11,9 +11,9 @@
 .lh-line{letter-spacing:1px;white-space:nowrap}
 .lh-row-dong{background:#fff7e0}
 .lh-the{color:#1d6b3a}.lh-ung{color:#8a6d1f}.lh-dong{color:#8c2f22}.lh-khong{color:#8c2f22;font-size:13px}
-.lh-note{font-size:15px;color:#4f4436}
+.lh-note{font-size:16px;color:#4f4436}
 .lh-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:#fbf9f4;z-index:5}
-.lh-chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;border:1.5px solid #cbbd8f;border-radius:999px;color:#2b2118;text-decoration:none;font-size:15px;font-weight:700;background:#fffdf6}
+.lh-chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:50px;padding:8px 14px;border:1.5px solid #cbbd8f;border-radius:999px;color:#2b2118;text-decoration:none;font-size:16px;font-weight:700;background:#fffdf6}
 .lh-sec{background:#fff;border:1px solid #e5d9b8;border-radius:14px;padding:6px 16px;margin:12px 0}
 .lh-sec summary{font-weight:800;font-size:18px;color:#8c2f22}
 .lh-sec-body{font-size:17px;line-height:1.75;color:#2b2118}
@@ -22,7 +22,55 @@
 #sdtPurpose{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:14px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0;min-height:56px}
 .lh-login{background:#fff7e0;border:2px solid #d9a94f;border-radius:12px;padding:16px;margin-top:10px;color:#2b2118}
 .lh-login .btn{margin-top:10px}main{padding-top:18px!important}h1{font-size:28px;margin:6px 0}
-</style><link rel="stylesheet" href="dai-tu.css?v=20261219daiTu1840"><!--daiTu1840--></head><body data-funnel-page="xem-so-dien-thoai-hop-menh"><a class="skip" href="#main">Con bấm vào đây để tới nội dung chính nhé</a><main id="main"><h1>Xem số điện thoại hợp mệnh</h1><p>Thầy xem miễn phí ngay tại đây số này hợp ở mặt nào, chưa hợp ở mặt nào.</p><div class="card" id="sdtFree">
+</style><link rel="stylesheet" href="dai-tu.css?v=20261219daiTu1840"><!--daiTu1840--><style>/*banB2001: ra cong cu nhu khach dien thoai - tuong phan footer.site, note 16px, cham>=54, o nhap 17px, khong tran ngang; rieng tung trang, khong cham trang chu/file dung chung*/
+html,body{overflow-x:clip}
+[hidden]{display:none!important}
+footer.site{background:transparent!important;color:#43564d!important;border-top:1px solid #E4D9C4;padding:18px 20px 22px}
+footer.site p,footer.site .brand{color:#43564d!important}
+footer.site a,footer.site nav a{color:#A33E22!important;min-height:48px;display:inline-flex;align-items:center;padding:6px 8px}
+footer:not(.site){color:#43564d!important;line-height:1.7;padding:18px 20px 22px}
+footer:not(.site) a{color:#A33E22!important;min-height:48px;display:inline-flex;align-items:center;padding:6px 8px}
+.ai-note1903{font-size:13px!important;line-height:1.5!important;opacity:1!important;color:#5b6b62!important;margin-top:10px!important}
+.note{font-size:16px!important;line-height:1.65!important;color:#4E6259!important}
+label{line-height:1.5}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:17px!important;min-height:54px;width:100%;box-sizing:border-box}
+textarea{min-height:88px}
+.btn,a.btn,button{min-height:54px}
+summary{min-height:52px;display:flex;align-items:center;line-height:1.45}
+details p{line-height:1.7}
+.dh-bottomnav a{min-height:56px!important}
+.dhShare button,.dhShare a{min-height:56px!important}
+.banBWays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.banBWays a.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:12px 10px;line-height:1.4;overflow-wrap:anywhere}
+.banBGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.banBGrid{grid-template-columns:1fr}}
+.banBSum{background:#173831;color:#fff8ec;border-radius:14px;padding:20px;margin:16px 0}
+.banBSum p{color:#fff8ec!important;font-size:18px;line-height:1.7;margin:8px 0}
+.banBProg{height:6px;background:#eadfce;border-radius:99px;overflow:hidden;margin:8px 0}
+.banBProg i{display:block;height:100%;width:0;background:#A33E22}
+.banBChips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#FFFBF3;scrollbar-width:none}
+.banBChips button{flex:0 0 auto;min-height:48px;border:1px solid #d8c9a8;background:#fffdf6;color:#173831;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.banBSec{background:#fffdf6;border:1px solid #eadfce;border-left:5px solid #d8c9a8;border-radius:12px;margin:12px 0;padding:4px 18px}
+.banBSec.thuan{border-left-color:#2e7d4f}.banBSec.luuy{border-left-color:#b23a2a}
+.banBSec summary{display:flex;align-items:center;min-height:56px;font-size:19px;font-weight:800;color:#173831;cursor:pointer}
+.banBSec p{color:#2b2118!important;font-size:18px;line-height:1.75}
+.banBLogin{background:#fff3cd;border:2px solid #d8a928;border-radius:14px;padding:20px;margin:16px 0;color:#2b2118}
+.banBLogin p{color:#2b2118!important;font-size:18px;line-height:1.65}
+.banBLogin a{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin:10px 0;padding:12px;text-align:center}
+.banBLogin a.alt{background:#fffdf6;color:#A33E22!important;border:1.5px solid #A33E22}
+.banBConfirm{background:#fffdf6;border:2px solid #d8a928;border-radius:14px;padding:18px;margin:14px 0;color:#2b2118}
+.banBConfirm p{color:#2b2118!important;font-size:18px;line-height:1.65}
+.banBConfirm button{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer;padding:12px;margin:10px 0;box-sizing:border-box}
+.banBConfirm .go{background:#A33E22;color:#fff;border:0}
+.banBConfirm .edit{background:#fffdf6;color:#A33E22;border:1.5px solid #A33E22}
+/*banB2003 chia se: nen giay kem tep he mau, mot tieu de, chu muc ro, nut deu cao*/
+section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.dhShare{background:#fffdf6!important;border:1px solid #E4D9C4!important;border-radius:14px;padding:18px!important;margin:16px 0!important;color:#173831!important}
+.dhShare>div:first-child{color:#173831!important;font-size:19px!important;line-height:1.45!important}
+.dhShare>div:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
+.dhShare a,.dhShare button{min-height:56px!important;height:100%!important;color:#fff!important;font-size:17px!important;line-height:1.35!important}
+[data-dh-share-msg]{color:#43564d!important;font-size:16px!important;line-height:1.55!important}
+</style><!--banB2001--></head><body data-funnel-page="xem-so-dien-thoai-hop-menh"><a class="skip" href="#main">Con bấm vào đây để tới nội dung chính nhé</a><main id="main"><h1>Xem số điện thoại hợp mệnh</h1><p>Thầy xem miễn phí ngay tại đây số này hợp ở mặt nào, chưa hợp ở mặt nào.</p><div class="card" id="sdtFree">
 <p>Con ghi số dạng 0 hay +84 đều ra cùng một kết quả.</p>
 <label for="sdtInput" style="font-weight:700">Số điện thoại của con</label>
 <input id="sdtInput" inputmode="tel" autocomplete="tel" placeholder="Ví dụ 0901234567" style="width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:14px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0">
@@ -34,8 +82,8 @@
 <button type="button" class="btn" id="sdtComboBtn" style="border:0;cursor:pointer">Xem kỹ cho riêng con · 10 điểm</button>
 <p id="sdtComboMsg" aria-live="polite" style="font-weight:700"></p>
 <div id="sdtComboResult" style="white-space:pre-wrap;font-size:18px;line-height:1.75"></div>
-</div></div><h2>Con hay hỏi thầy</h2><details><summary>Xem số điện thoại hợp mệnh ở đây có mất phí không?</summary><p>Con đọc phần đầu miễn phí. Nếu con muốn hỏi thầy thêm, con dùng 10 điểm.</p></details><details><summary>Số chưa hợp thì con có phải đổi số ngay không?</summary><p>Không cần đổi vội. Con đọc gợi ý trước rồi tự cân nhắc, vì đổi số còn nhiều việc đi kèm.</p></details><section class="card" style="margin-top:18px"><h2>Chia sẻ cho bạn bè cùng xem</h2><div data-dh-share=""></div></section>
-</main><footer>Đồng hành cùng con trước mỗi quyết định. · <a href="baiviet/">Bài viết</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a><br><br>Lời gợi ý ở đây do trí tuệ nhân tạo (AI) soạn. Con đọc để tham khảo và tự cân nhắc nhé.</footer><script>
+</div></div><div data-dh-share=""></div><h2>Con hay hỏi thầy</h2><details><summary>Xem số điện thoại hợp mệnh ở đây có mất phí không?</summary><p>Con đọc phần đầu miễn phí. Nếu con muốn hỏi thầy thêm, con dùng 10 điểm.</p></details><details><summary>Số chưa hợp thì con có phải đổi số ngay không?</summary><p>Không cần đổi vội. Con đọc gợi ý trước rồi tự cân nhắc, vì đổi số còn nhiều việc đi kèm.</p></details>
+</main><footer>Đồng hành cùng con trước mỗi quyết định. · <a href="baiviet/">Bài viết</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer><script>
 /* Sự kiện ẩn danh: chỉ gửi tên sự kiện + tên trang tới api.lll.vn/event,
    không gửi nội dung con kể, không email/tên/số điện thoại.
    Tôn trọng Do Not Track / GPC. Gửi kiểu fire-and-forget, lỗi thì
@@ -405,7 +453,7 @@ function digits(){var d=inp.value.replace(/[\s.()-]/g,"");if(d.indexOf("+84")===
 function soChuaDung(){var raw=inp.value.replace(/[\s.()-]/g,"");var rest=raw.indexOf("+84")===0?raw.slice(3):(raw.indexOf("0084")===0?raw.slice(4):raw);return /\D/.test(rest);}
 var purSel=document.getElementById("sdtPurpose");
 function clearCombo(){
- cmsg.textContent="";cres.textContent="";
+ cmsg.textContent="";cres.innerHTML="";
  cbtn.disabled=false;cbtn.textContent="Xem kỹ cho riêng con · 10 điểm";
 }
 function invalidate(notice){
@@ -451,9 +499,44 @@ btn.onclick=function(){
  res.hidden=false;
  res.innerHTML=renderLuan(d,a,b,up,lo,moving,confirmedPurpose);
  combo.hidden=false;
+ var tkL=null;try{tkL=localStorage.getItem("dhtl_session");}catch(e){}
+ if(!tkL)cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm, rồi mở phần xem kỹ 10 điểm. Số của con vẫn còn nguyên ở đây.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
  res.scrollIntoView({behavior:"smooth",block:"center"});
 };
+var comboConfirmedFor="";var comboOpenedFor="";
 cbtn.onclick=async function(){
+ var d0=digits();
+ if(!confirmed||d0!==confirmed||((purSel||{}).value||"lienlac")!==confirmedPurpose){
+  cmsg.textContent="Con bấm xem miễn phí với số này trước giúp thầy nhé, rồi thầy mới mở phần xem kỹ cho đúng số đó.";
+  cmsg.scrollIntoView({block:"center"});return;
+ }
+ var token0=null;try{token0=localStorage.getItem("dhtl_session");}catch(e){}
+ if(!token0){
+  cres.innerHTML="";
+  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+  cmsg.scrollIntoView({block:"center"});return;
+ }
+ if(comboOpenedFor===d0||comboConfirmedFor===d0){comboConfirmedFor="";openCombo();return;}
+ cmsg.textContent="Thầy đang xem điểm của con…";
+ var bal=null;
+ try{
+  var rr=await fetch("https://api.lll.vn/me",{headers:{"Authorization":"Bearer "+token0}});
+  var dd=await rr.json().catch(function(){return null;});
+  if(dd&&dd.ok&&dd.user&&typeof dd.user.points==="number")bal=dd.user.points;
+ }catch(e){}
+ if(bal===null){
+  try{var acc=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(acc&&typeof acc.points==="number")bal=acc.points;}catch(e){}
+ }
+ if(bal===null){cmsg.textContent="Thầy chưa xem được điểm của con nên chưa mở phần này, chưa trừ điểm đâu. Con thử lại giúp thầy nhé, số của con vẫn còn nguyên.";return;}
+ if(bal<10){cmsg.innerHTML="Con đang còn "+bal+" điểm, chưa đủ 10 điểm cho phần xem kỹ này. Con nhận điểm miễn phí ở <a href=\"diem.html\">trang Điểm</a> rồi mở lại nhé, số của con vẫn còn nguyên.";cmsg.scrollIntoView({block:"center"});return;}
+ comboConfirmedFor=d0;
+ cmsg.innerHTML='<div class="banBConfirm"><p><b>Xem kỹ số '+d0.slice(0,3)+"•••"+d0.slice(-3)+' cho riêng con</b></p><p>Phần này trừ 10 điểm. Con đang còn '+bal+' điểm, mở xong con còn '+(bal-10)+' điểm. Đọc lại cùng số không trừ thêm.</p><button type="button" class="go" id="sdtComboGo">Mở xem kỹ · 10 điểm</button><button type="button" class="edit" id="sdtComboEdit">Sửa số điện thoại</button><p>Chưa bấm Mở là chưa trừ điểm.</p></div>';
+ cmsg.scrollIntoView({block:"center"});
+ var go=document.getElementById("sdtComboGo"),ed=document.getElementById("sdtComboEdit");
+ if(go)go.onclick=function(){cbtn.click();};
+ if(ed)ed.onclick=function(){comboConfirmedFor="";cmsg.textContent="";inp.focus();inp.scrollIntoView({behavior:"smooth",block:"center"});};
+};
+async function openCombo(){
  var d=digits();
  if(!confirmed||d!==confirmed||((purSel||{}).value||"lienlac")!==confirmedPurpose){
   cmsg.textContent="Con bấm xem miễn phí với số này trước giúp thầy nhé, rồi thầy mới mở phần xem kỹ cho đúng số đó.";
@@ -461,7 +544,7 @@ cbtn.onclick=async function(){
  }
  var token=null;try{token=localStorage.getItem("dhtl_session");}catch(e){}
  if(!token){
-  cres.textContent="";
+  cres.innerHTML="";
   cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
   cmsg.scrollIntoView({block:"center"});return;
  }
@@ -495,8 +578,8 @@ cbtn.onclick=async function(){
    cmsg.scrollIntoView({block:"center"});
    return;
   }
-  delete comboRefByPhone[d];
-  cres.textContent=j.content||"";
+  delete comboRefByPhone[d];comboOpenedFor=d;
+  cres.innerHTML="<div class=\"banBSum\"><p><b>Thầy xem kỹ cho riêng con</b></p></div>"+String(j.content||"").split(/\n+/).filter(Boolean).map(function(y){var d=document.createElement("div");d.textContent=y;return "<p>"+d.innerHTML+"</p>";}).join("");
   var bal=(typeof j.balance==="number")?(" Con còn "+j.balance+" điểm."):"";
   cmsg.textContent=j.charged
    ?("Đã trừ 10 điểm."+bal+" Đọc lại số này không trừ thêm.")
