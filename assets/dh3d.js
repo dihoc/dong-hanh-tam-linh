@@ -25,13 +25,13 @@ function init(cv, mini) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: mini ? "low-power" : "high-performance", stencil: false });
-  } catch (e) { return; }
-  if (isTube) document.body.classList.add("xam3d-on");
+  } catch (e) { if (isTube) document.body.classList.add("xam3d-fail"); return; }
+  if (isTube) { document.body.classList.add("xam3d-on"); document.body.classList.remove("xam3d-fail"); }
   let ctxLost = false;
   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ctxLost=true;
-    if (isTube) document.body.classList.remove("xam3d-on");cv.style.display="none";});
+    if (isTube) { document.body.classList.remove("xam3d-on"); document.body.classList.add("xam3d-fail"); } cv.style.display="none";});
   cv.addEventListener("webglcontextrestored",()=>{ctxLost=false;cv.style.display="";
-    if (isTube) document.body.classList.add("xam3d-on");
+    if (isTube) { document.body.classList.add("xam3d-on"); document.body.classList.remove("xam3d-fail"); }
     lastRW=0;lastRH=0;lastRD=0;resize();kick();});
   renderer.shadowMap.enabled = !mini;
   renderer.shadowMap.autoUpdate = false;
