@@ -208,21 +208,29 @@ function init(cv, mini) {
       x.fillStyle = "#d9a94f"; x.fillRect(0, 150, w, 10); x.fillRect(0, h - 16, w, 16);
       x.strokeStyle = "#6e2418"; x.lineWidth = 10; x.strokeRect(20, 182, w - 40, h - 232);
       x.textAlign = "center"; x.textBaseline = "middle";
-      x.fillStyle = "#fff3d6"; x.font = "900 78px Georgia,serif";
+      /* Chu vua be ngang que: do that roi thu, khong xen hai ben (thay phe 09:51 19/12) */
+      const fit = (txt, size, maxW) => { let f = size;
+        x.font = "900 " + f + "px Georgia,'Times New Roman',serif";
+        const mw = x.measureText(txt).width;
+        if (mw > maxW) { f = Math.max(28, Math.floor(f * maxW / mw));
+          x.font = "900 " + f + "px Georgia,'Times New Roman',serif"; }
+        return f; };
+      x.fillStyle = "#fff3d6"; fit("XĂM SỐ " + d.so, 72, w - 72);
       x.fillText("XĂM SỐ " + d.so, w / 2, 78);
       const words = String(d.ten || "").trim().split(/\s+/).filter(Boolean);
       const maxLen = Math.max.apply(null, words.map(wd => wd.length).concat([1]));
-      let fs = Math.min(184, Math.floor(320 / (maxLen * 0.54)));
+      let fs = Math.min(170, Math.floor(268 / (maxLen * 0.62)));
       fs = Math.min(fs, Math.floor(840 / Math.max(words.length, 1) / 1.22));
+      words.forEach(wd => { fs = Math.min(fs, fit(wd, fs, w - 116)); });
       x.fillStyle = "#241103"; x.strokeStyle = "#241103"; x.lineWidth = Math.max(2, fs*0.035); x.font = "900 " + fs + "px Georgia,'Times New Roman',serif";
       const step = fs * 1.24, top = 640 - step * words.length / 2;
       words.forEach((wd, i) => { const yy = top + step * i + step / 2; x.strokeText(wd, w / 2, yy); x.fillText(wd, w / 2, yy); });
       const sealY = h - 150;
       x.fillStyle = "#7e2a1e"; x.beginPath(); x.arc(w / 2, sealY, 82, 0, 7); x.fill();
       x.lineWidth = 5; x.strokeStyle = "#d9a94f"; x.stroke();
-      x.fillStyle = "#fff3d6"; x.font = "900 52px Georgia,serif";
+      x.fillStyle = "#fff3d6"; fit("Hạng", 48, 120);
       x.fillText("Hạng", w / 2, sealY - 30);
-      x.font = "900 64px Georgia,serif"; x.fillText(String(d.hangTen || ""), w / 2, sealY + 36);
+      fit(String(d.hangTen || ""), 60, 128); x.fillText(String(d.hangTen || ""), w / 2, sealY + 36);
     });
   }
   function buildHero(d) {
@@ -498,8 +506,8 @@ function init(cv, mini) {
         const k1 = seg(0, 0.18), k2 = seg(0.18, 0.34), k3 = seg(0.82, 1);
         hx = lerp(lerp(lerp(0, 0.15, k1), 0, k2), 1.35, k3);
         hy = lerp(lerp(lerp(2.25, 3.05, k1), 1.52, k2), 1.02, k3) + (u > 0.34 && u < 0.82 ? Math.sin(t * 1.9) * 0.045 : 0);
-        hz = lerp(lerp(lerp(0.25, 1.15, k1), 4.35, k2), 1.0, k3);
-        hs = lerp(lerp(lerp(0.42, 0.72, k1), 1.07, k2), 0.5, k3);
+        hz = lerp(lerp(lerp(0.25, 1.15, k1), 3.95, k2), 1.0, k3);
+        hs = lerp(lerp(lerp(0.42, 0.72, k1), 0.92, k2), 0.5, k3);
         hry = (1 - k2) * u * 14 + lerp(0, -0.3, k3);
         hrz = lerp(lerp(0.35, 0, k2), -0.45, k3) + (u < 0.18 ? Math.sin(u * 22) * 0.16 : 0) + (u > 0.34 && u < 0.82 ? Math.sin(t * 1.4) * 0.022 : 0);
       }
