@@ -54,16 +54,14 @@ function init(cv, mini) {
   camera.position.set(0, 2.35, 8.1);
 
   /* ---- anh sang ---- */
-  scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.48));
+  scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.56));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
   key.shadow.mapSize.set(mini ? 512 : 1536, mini ? 512 : 1536); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
   key.shadow.radius = 6; scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffb36b, 1.5);
+  const rim = new THREE.DirectionalLight(0xffb36b, mini ? 1.5 : 1.65);
   rim.position.set(-4, 3.4, -3.5); scene.add(rim);
-  if (!mini) { const fill = new THREE.PointLight(0xff9a5c, 3, 14, 1.8);
-    fill.position.set(-2.4, 1.8, 4.6); scene.add(fill); }
 
   /* ---- vat lieu ---- */
   const physMat = p => { if (!mini) return new THREE.MeshPhysicalMaterial(p);
@@ -86,22 +84,22 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 14, mini ? 56 : 96), gold));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 12, mini ? 56 : 84), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 8, mini ? 48 : 72),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 8, mini ? 48 : 64),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
-  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 40 : 60), woodTable));
+  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 40 : 52), woodTable));
   table.position.y = -0.1; root.add(table);
   const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 8, mini ? 36 : 52), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
-  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 32 : 40), velvet));
+  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 32 : 36), velvet));
   cloth.position.y = 0.022; root.add(cloth);
   const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, mini ? 6 : 8, mini ? 32 : 48), gold);
   clothRing.rotation.x = Math.PI / 2; clothRing.position.y = 0.046; root.add(clothRing);
-  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 32 : 40), woodTable));
+  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 32 : 36), woodTable));
   pedestal.position.y = -0.36; root.add(pedestal);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 24 : 36),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
@@ -123,17 +121,17 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 48 : 72), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 48 : 64), woodDark));
   tubeG.add(tube);
   const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 24 : 36),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
   inner.rotation.x = -Math.PI / 2; inner.position.y = 1.6; tubeG.add(inner);
   [[1.66, 0.685], [0.17, 0.665]].forEach(([y, r]) => {
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, mini ? 8 : 8, mini ? 32 : 48), gold));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, mini ? 8 : 8, mini ? 32 : 40), gold));
     band.rotation.x = Math.PI / 2; band.position.y = y; tubeG.add(band);
   });
   const redBand = shadowed(new THREE.Mesh(
-    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 32 : 48, 1, true), lacquer));
+    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 32 : 40, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
   const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 384, isBurner ? 64 : mini ? 256 : 384, (x) => { if (isBurner) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
@@ -150,10 +148,10 @@ function init(cv, mini) {
     x.fillStyle = "#f7e8c9"; x.font = "250px Georgia,'Times New Roman',serif";
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 256, 268);
   });
-  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 32 : 44),
+  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 32 : 36),
     physMat({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
-  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 8, mini ? 24 : 40), gold));
+  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 8, mini ? 24 : 36), gold));
   medRing.position.copy(med.position); tubeG.add(medRing);
 
   /* ---- que xam (instanced) ---- */
@@ -183,9 +181,9 @@ function init(cv, mini) {
   function layoutSticks(t, shake) {
     for (let i = 0; i < N; i++) {
       const b = stickBase[i];
-      const wob = shake * Math.sin(t * 46 + b.ph) * 0.16;
+      const sw = Math.sin(t * 46 + b.ph), wob = shake * sw * 0.16;
       e.set(b.tx + wob, b.ry, b.tz + wob * 0.7); q.setFromEuler(e);
-      v.set(b.px, 1.28 + shake * Math.abs(Math.sin(t * 30 + b.ph)) * 0.14, b.pz);
+      v.set(b.px, 1.28 + shake * Math.abs(sw) * 0.14, b.pz);
       s.set(1, b.len, 1); m4.compose(v, q, s); sticks.setMatrixAt(i, m4);
       const top = topV.set(0, b.len - 0.16, 0).applyQuaternion(q).add(v);
       s.set(1, 1, 1); m4.compose(top, q, s); tips.setMatrixAt(i, m4);
