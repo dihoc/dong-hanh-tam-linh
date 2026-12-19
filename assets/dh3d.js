@@ -300,41 +300,184 @@ function init(cv, mini) {
     lanterns.push({ g, ph: li * 2.1, pl });
   });
 
-  /* ---- bat huong + khoi ---- */
-  const bowlG = new THREE.Group(); bowlG.position.set(0, 0, 1.55); bowlG.scale.setScalar(1.32); root.add(bowlG);
-  const bowlProfile = [[0.001, 0.02], [0.2, 0.02], [0.3, 0.08], [0.36, 0.2], [0.37, 0.27], [0.33, 0.29]]
-    .map(p => new THREE.Vector2(p[0], p[1]));
-  bowlG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(bowlProfile, 48), bronze)));
-  const ash = new THREE.Mesh(new THREE.CircleGeometry(0.32, 40),
-    new THREE.MeshStandardMaterial({ color: 0xb8a88f, roughness: 1 }));
-  ash.rotation.x = -Math.PI / 2; ash.position.y = 0.27; bowlG.add(ash);
-  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.018, 10, 64),
+  /* ---- lu huong dong + nhang cam tung cay (thay lenh 10:24 19/12/2026)
+     Lu dong chan/quai/hoa van/tro vom; nhang chan do than huong dau chay,
+     nhap la mot cay bay vao cam xuong tro nay nhe, khoi theo tung cay. ---- */
+  const bowlG = new THREE.Group(); bowlG.position.set(0, 0, 1.55); bowlG.scale.setScalar(1.25); root.add(bowlG);
+  const bronzeTex = canvasTex(512, 256, (x, w, h) => {
+    const g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#9a743f"); g.addColorStop(0.45, "#7d5a2e");
+    g.addColorStop(0.75, "#8f6a38"); g.addColorStop(1, "#5e421f");
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { /* patina + vet oxy hoa */
+      x.fillStyle = "rgba(" + (40 + rnd() * 60 | 0) + "," + (52 + rnd() * 40 | 0) + ",30," + (0.05 + rnd() * 0.16) + ")";
+      x.beginPath(); x.ellipse(rnd() * w, rnd() * h, 4 + rnd() * 26, 2 + rnd() * 9, rnd() * 3, 0, 7); x.fill();
+    }
+    for (let i = 0; i < 900; i++) { x.fillStyle = rnd() > 0.5 ? "rgba(255,220,150,.13)" : "rgba(30,18,6,.16)";
+      x.fillRect(rnd() * w, rnd() * h, 1.6, 1.6); }
+    x.strokeStyle = "rgba(46,30,10,.55)"; x.lineWidth = 3;
+    [52, 92, 164, 204].forEach(y => { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); });
+    x.strokeStyle = "rgba(255,222,160,.4)"; x.lineWidth = 1.4;
+    [56, 96, 168, 208].forEach(y => { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); });
+    for (let i = 0; i < 16; i++) { /* hoa van thoi khac quanh bung lu */
+      const cx = (i + 0.5) * w / 16, cy = 128;
+      x.save(); x.translate(cx, cy); x.rotate(Math.PI / 4);
+      x.strokeStyle = "rgba(43,27,8,.7)"; x.lineWidth = 3.4; x.strokeRect(-13, -13, 26, 26);
+      x.strokeStyle = "rgba(255,222,160,.45)"; x.lineWidth = 1.4; x.strokeRect(-8, -8, 16, 16);
+      x.restore();
+      x.fillStyle = "rgba(43,27,8,.65)"; x.beginPath(); x.arc(cx, cy, 3.4, 0, 7); x.fill();
+    }
+  });
+  bronzeTex.wrapS = THREE.RepeatWrapping; bronzeTex.repeat.set(2, 1);
+  const bronzeMat = new THREE.MeshStandardMaterial({ map: bronzeTex, bumpMap: bronzeTex,
+    bumpScale: 0.015, metalness: 0.86, roughness: 0.44 });
+  const bronzeDark = new THREE.MeshStandardMaterial({ color: 0x5e421f, metalness: 0.88, roughness: 0.5 });
+  const bowlProfile = [[0.001, 0.045], [0.15, 0.045], [0.23, 0.055], [0.25, 0.09],
+    [0.33, 0.13], [0.395, 0.21], [0.41, 0.29], [0.385, 0.355], [0.335, 0.39],
+    [0.33, 0.42], [0.385, 0.455], [0.40, 0.475], [0.375, 0.49], [0.34, 0.475],
+    [0.325, 0.44], [0.32, 0.41]].map(p => new THREE.Vector2(p[0], p[1]));
+  bowlG.add(shadowed(new THREE.Mesh(
+    new THREE.LatheGeometry(bowlProfile, mini ? 48 : 80), bronzeMat)));
+  [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 10, 72), bronzeDark));
+    band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
+  });
+  const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, 10, 56), bronzeDark));
+  footRing.rotation.x = Math.PI / 2; footRing.position.y = 0.06; bowlG.add(footRing);
+  for (let i = 0; i < 3; i++) { /* ba chan lu */
+    const a = Math.PI / 2 + i * Math.PI * 2 / 3;
+    const foot = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.058, 16, 12), bronzeDark));
+    foot.scale.set(1, 0.72, 1.25);
+    foot.position.set(Math.cos(a) * 0.21, 0.032, Math.sin(a) * 0.21);
+    foot.rotation.y = -a; bowlG.add(foot);
+  }
+  [-1, 1].forEach(side => { /* hai quai lu */
+    const handle = shadowed(new THREE.Mesh(
+      new THREE.TorusGeometry(0.115, 0.021, 10, 32, Math.PI), bronzeMat));
+    handle.position.set(side * 0.40, 0.39, 0);
+    handle.rotation.z = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+    handle.rotation.y = side * 0.18; bowlG.add(handle);
+    [-0.115, 0.115].forEach(dy => {
+      const lug = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 10), bronzeDark));
+      lug.position.set(side * 0.40, 0.39 + dy, 0); bowlG.add(lug);
+    });
+  });
+  for (let i = 0; i < 18; i++) { /* dinh dong quanh bung */
+    const a = i / 18 * Math.PI * 2;
+    const stud = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 8), gold);
+    stud.position.set(Math.cos(a) * 0.412, 0.25, Math.sin(a) * 0.412); bowlG.add(stud);
+  }
+  const luMedTex = canvasTex(256, 256, (x) => {
+    x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fillStyle = "#6e2418"; x.fill();
+    x.lineWidth = 8; x.strokeStyle = "#d9a94f"; x.stroke();
+    x.fillStyle = "#f7e8c9"; x.font = "128px Georgia,serif";
+    x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 128, 136);
+  });
+  const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, 40),
+    new THREE.MeshStandardMaterial({ map: luMedTex, transparent: true, roughness: 0.5, metalness: 0.25 }));
+  luMed.position.set(0, 0.25, 0.416); bowlG.add(luMed);
+  const ashTex = canvasTex(256, 256, (x, w, h) => {
+    x.fillStyle = "#b3a58c"; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2400; i++) {
+      x.fillStyle = rnd() > 0.55 ? "rgba(240,232,214,.5)" : "rgba(90,78,58,.4)";
+      x.fillRect(rnd() * w, rnd() * h, 2, 2);
+    }
+    const g = x.createRadialGradient(128, 128, 6, 128, 128, 90);
+    g.addColorStop(0, "rgba(70,58,40,.55)"); g.addColorStop(1, "rgba(70,58,40,0)");
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+  });
+  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, 48, 24),
+    new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
+  ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
+  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 10, 64),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
   tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, 1.55); root.add(tapRing);
   const emberLight = new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
-  emberLight.position.set(0, 1.35, 1.55); root.add(emberLight);
+  emberLight.position.set(0, 1.5, 1.55); root.add(emberLight);
   const emberMats = [];
   let litCount = mini ? 3 : 0, smokeAmt = mini ? 1 : 0;
-  addEventListener("dhtl-incense", ev => { if (!mini && ev.detail) litCount = Math.max(0, Math.min(3, ev.detail.count | 0)); });
-  [[-0.07, 0.1], [0.05, -0.06], [0.1, 0.09]].forEach(([ix, iz], ii) => {
-    const emberMat = new THREE.MeshStandardMaterial({ color: 0x8a5a3a, emissive: 0xff4a12, emissiveIntensity: 0.04 });
-    emberMats.push(emberMat);
-    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.72, 8),
-      new THREE.MeshStandardMaterial({ color: 0x7a4a28, roughness: 0.9 }));
-    st.position.set(ix, 0.6, iz); st.rotation.z = ix * 0.7; st.rotation.x = -iz * 0.7; bowlG.add(st);
-    const em = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8), emberMat);
-    em.position.set(ix * 0.75, 0.96, iz * 0.75); bowlG.add(em);
+  addEventListener("dhtl-incense", ev => { if (!mini && ev.detail) {
+    litCount = Math.max(0, Math.min(3, ev.detail.count | 0)); kick(); } });
+  /* cay nhang that: chan tre son do, dai vang, than huong nau den phu bot,
+     dau tro xam, than hong phat sang; pivot o diem cam vao tro */
+  const powderTex = canvasTex(128, 256, (x, w, h) => {
+    x.fillStyle = "#3b2517"; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1600; i++) {
+      x.fillStyle = rnd() > 0.5 ? "rgba(122,84,48,.55)" : "rgba(16,8,3,.6)";
+      x.fillRect(rnd() * w, rnd() * h, 1.8, 3.2);
+    }
   });
+  powderTex.wrapS = powderTex.wrapT = THREE.RepeatWrapping; powderTex.repeat.set(2, 3);
+  const glowTex2 = canvasTex(128, 128, (x) => {
+    const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
+    g.addColorStop(0, "rgba(255,150,60,.95)"); g.addColorStop(0.35, "rgba(255,90,25,.45)");
+    g.addColorStop(1, "rgba(255,90,25,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  });
+  const stickSpots = [
+    { x: -0.078, z: 0.022, tz: 0.075, tx: -0.045, len: 0.70 },
+    { x: 0, z: -0.038, tz: -0.018, tx: 0.035, len: 0.77 },
+    { x: 0.078, z: 0.022, tz: -0.075, tx: -0.045, len: 0.70 }];
+  const incenseSticks = stickSpots.map((spot, ii) => {
+    const g = new THREE.Group();
+    g.position.set(spot.x, 0.47, spot.z);
+    g.rotation.set(spot.tx, 0, spot.tz);
+    const foot = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0105, 0.30, 10),
+      new THREE.MeshStandardMaterial({ color: 0xb03a24, roughness: 0.5 })));
+    foot.position.y = 0.05; g.add(foot);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.0135, 0.02, 12), gold);
+    collar.position.y = 0.205; g.add(collar);
+    const bodyH = spot.len - 0.30;
+    const body = shadowed(new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0135, 0.0175, bodyH, 12),
+      new THREE.MeshStandardMaterial({ map: powderTex, roughness: 0.96 })));
+    body.position.y = 0.20 + bodyH / 2; g.add(body);
+    const ashTip = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0135, 0.05, 12),
+      new THREE.MeshStandardMaterial({ color: 0x9a8f7d, roughness: 1 }));
+    ashTip.position.y = spot.len - 0.04; g.add(ashTip);
+    const emberMat = new THREE.MeshStandardMaterial({ color: 0x8a5a3a,
+      emissive: 0xff4a12, emissiveIntensity: 0.04 });
+    emberMats.push(emberMat);
+    const ember = new THREE.Mesh(new THREE.SphereGeometry(0.0165, 12, 10), emberMat);
+    ember.scale.y = 0.78; ember.position.y = spot.len - 0.008; g.add(ember);
+    const glowSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex2,
+      transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    glowSp.scale.set(0.17, 0.17, 1); glowSp.position.y = spot.len; g.add(glowSp);
+    g.visible = mini; bowlG.add(g);
+    return { g, spot, emberMat, glowSp, state: mini ? 2 : 0, t: 0, plantT: 9, smoke: mini ? 1 : 0,
+      tip: new THREE.Vector3(spot.x * 1.25, (0.47 + spot.len) * 1.25, 1.55 + spot.z * 1.25) };
+  });
+  /* bui tro bay + vong tro khi cay nhang cam xuong */
   const smokeTex = canvasTex(128, 128, (x) => {
     const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
     g.addColorStop(0, "rgba(240,230,215,.55)"); g.addColorStop(1, "rgba(240,230,215,0)");
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
   });
+  const ashPuffs = [];
+  for (let i = 0; i < 12; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex,
+      transparent: true, opacity: 0, depthWrite: false }));
+    sp.visible = false; root.add(sp);
+    ashPuffs.push({ sp, t: 9, vx: 0, vy: 0, vz: 0 });
+  }
+  const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, 8, 40),
+    new THREE.MeshBasicMaterial({ color: 0xe8dcc2, transparent: true, opacity: 0, depthWrite: false }));
+  ashRipple.rotation.x = Math.PI / 2; ashRipple.visible = false; root.add(ashRipple);
+  let rippleT = 9;
+  function puffAsh(spot) {
+    let n = 0;
+    ashPuffs.forEach(pf => { if (pf.t < 1 || n >= 6) return; n++;
+      pf.t = 0; pf.sp.visible = true;
+      pf.sp.position.set(spot.x * 1.25, 0.60, 1.55 + spot.z * 1.25);
+      pf.vx = (rnd() - 0.5) * 0.35; pf.vy = 0.28 + rnd() * 0.3; pf.vz = (rnd() - 0.5) * 0.3;
+    });
+    ashRipple.position.set(spot.x * 1.25, 0.605, 1.55 + spot.z * 1.25);
+    ashRipple.visible = true; rippleT = 0;
+  }
   const smokes = [];
   for (let i = 0; i < 22; i++) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({
       map: smokeTex, transparent: true, opacity: 0, depthWrite: false }));
-    sp.userData.ph = i / 22; root.add(sp); smokes.push(sp);
+    sp.userData.ph = i / 22; sp.userData.stick = i % 3; root.add(sp); smokes.push(sp);
   }
 
   /* ---- binh hoa dao phai ---- */
@@ -490,16 +633,63 @@ function init(cv, mini) {
       L.pl.intensity = reduced?9:9 + Math.sin(t * 3.1 + L.ph * 3) * 1.1 + Math.sin(t * 5.3 + L.ph) * 0.5;
     });
     smokeAmt += ((litCount / 3) - smokeAmt) * (1 - Math.exp(-dt * 1.6));
+    /* nhang bay vao cam xuong tro: bay vong cung -> cam dip -> nay rung tat dan */
+    incenseSticks.forEach((st, ii) => {
+      const should = ii < litCount;
+      if (should && st.state === 0) {
+        st.g.visible = true;
+        if (reduced || mini) { st.state = 2; st.plantT = 9; st.smoke = 1;
+          st.g.position.set(st.spot.x, 0.47, st.spot.z);
+          st.g.rotation.set(st.spot.tx, 0, st.spot.tz); }
+        else { st.state = 1; st.t = 0; }
+      }
+      if (!should && st.state !== 0) { st.state = 0; st.smoke = 0; st.g.visible = false; }
+      if (st.state === 1) {
+        st.t += dt / 0.95;
+        const u = Math.min(1, st.t), eo = k => 1 - Math.pow(1 - k, 3);
+        if (u < 0.72) { const k = eo(u / 0.72);
+          st.g.position.set(st.spot.x + (1 - k) * 0.85,
+            0.47 + (1 - k) * 1.02 + Math.sin(k * Math.PI) * 0.20,
+            st.spot.z + (1 - k) * 0.55);
+          st.g.rotation.set(st.spot.tx + (1 - k) * 0.55, 0, st.spot.tz - (1 - k) * 1.05);
+        } else { const k = (u - 0.72) / 0.28;
+          st.g.position.set(st.spot.x, 0.47 + (1 - k) * 0.16 - Math.sin(k * Math.PI) * 0.035, st.spot.z);
+          st.g.rotation.set(st.spot.tx, 0, st.spot.tz + Math.sin(k * 16) * (1 - k) * 0.055);
+        }
+        if (u >= 1) { st.state = 2; st.plantT = 0;
+          st.g.position.set(st.spot.x, 0.47, st.spot.z); puffAsh(st.spot); }
+      }
+      if (st.state === 2) {
+        st.plantT += dt;
+        st.smoke = Math.min(1, st.smoke + dt * 0.55);
+        const wob = reduced ? 0 : Math.exp(-st.plantT * 3.2) * Math.sin(st.plantT * 13 + ii * 2) * 0.035;
+        st.g.rotation.set(st.spot.tx + wob * 0.6, 0, st.spot.tz + wob);
+      }
+      const on = st.state === 2;
+      const flare = on && st.plantT < 0.5 ? (0.5 - st.plantT) * 2.4 : 0;
+      st.emberMat.emissiveIntensity = on
+        ? (reduced ? 1.9 : 1.9 + Math.sin(t * 3.4 + ii * 2.1) * 0.4 + flare) : 0.04;
+      st.emberMat.color.setHex(on ? 0xff6a2a : 0x8a5a3a);
+      st.glowSp.material.opacity = on ? (reduced ? 0.55 : 0.5 + Math.sin(t * 4.2 + ii * 1.7) * 0.14 + flare * 0.3) : 0;
+    });
+    ashPuffs.forEach(pf => { if (pf.t >= 1) { pf.sp.visible = false; return; }
+      pf.t += dt / 0.75;
+      pf.sp.position.x += pf.vx * dt; pf.sp.position.y += pf.vy * dt; pf.sp.position.z += pf.vz * dt;
+      const sc = 0.07 + pf.t * 0.24; pf.sp.scale.set(sc, sc, 1);
+      pf.sp.material.opacity = Math.sin(Math.min(1, pf.t) * Math.PI) * 0.5; });
+    if (rippleT < 1) { rippleT += dt / 0.7;
+      const rk = Math.min(1, rippleT), rs = 1 + rk * 3.4;
+      ashRipple.scale.set(rs, rs, 1);
+      ashRipple.material.opacity = (1 - rk) * 0.65;
+      ashRipple.visible = rk < 1; }
     const smokeOn = smokeAmt > 0.01;
-    emberMats.forEach((m, ii) => { const on = ii < litCount;
-      m.emissiveIntensity = on ? (reduced ? 1.7 : 1.7 + Math.sin(t * 3.4 + ii * 2.1) * 0.35) : 0.04;
-      m.color.setHex(on ? 0xff6a2a : 0x8a5a3a); });
     smokes.forEach((sp, si) => { sp.visible = smokeOn && (!mini && quality.level < 1 || si % 2 === 0); if (!sp.visible) return;
+      const st = incenseSticks[sp.userData.stick];
       const u = reduced ? 0.4 : (t * 0.11 + sp.userData.ph) % 1;
-      sp.position.set(0 + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
-        1.3 + u * 2.1, 1.55 + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
+      sp.position.set(st.tip.x + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
+        st.tip.y + u * 1.9, st.tip.z + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
       const sc = 0.2 + u * 0.8; sp.scale.set(sc, sc * 1.55, 1);
-      sp.material.opacity = Math.sin(u * Math.PI) * 0.5 * smokeAmt; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.3*(sp.userData.ph>0.5?1:-1));
+      sp.material.opacity = Math.sin(u * Math.PI) * 0.5 * st.smoke; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.3*(sp.userData.ph>0.5?1:-1));
     });
     tapRing.visible = !mini && litCount < 3;
     if (tapRing.visible && !reduced) { const pu = 1 + Math.sin(t * 2.6) * 0.07;
