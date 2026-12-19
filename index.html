@@ -763,21 +763,25 @@ let fuPendingRef=null;
       btn.disabled=true;
       $("keoA").className=""; $("keoB").className="";
       msg.textContent="Con gieo keo…";
-      try{
+      const ref="keo"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+      const keoCall=async()=>{
         const r=await fetch(API+"/agent/xam/keo",{method:"POST",
           headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
-          body:JSON.stringify({deviceId:dev})});
+          body:JSON.stringify({deviceId:dev,ref})});
         const k=await r.json().catch(()=>null);
         if(!r.ok||!k||!k.ok) throw new Error("keo");
+        return k;};
+      try{
+        const k=await keoCall().catch(()=>new Promise(r=>setTimeout(r,600)).then(keoCall));
         if(k.keo){ $("keoA").className=k.keo[0]?"":"flat"; $("keoB").className=k.keo[1]?"":"flat"; }
         if(k.thanh){ msg.textContent="Keo âm dương, quẻ đã ứng. Thầy mở lời xăm cho con đây.";
-          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),500); }
+          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),300); }
         else if(k.redraw){ msg.textContent="Ba lần keo chưa thuận, quẻ này chưa ứng. Con tĩnh tâm khấn lại, thầy lắc ống xin quẻ mới cho con nhé.";
           drawn=null; keo.style.display="none"; res.hidden=true;
           btn.hidden=false; btn.disabled=false; btn.textContent="Lắc ống xin xăm";
           btn.onclick=drawXam; }
         else if(k.accept){ msg.textContent="Keo chưa thuận hẳn, con cứ nhận quẻ này mà ngẫm, giữ lòng tĩnh nhé.";
-          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),500); }
+          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),300); }
         else { btn.disabled=false;
           msg.textContent="Keo chưa thuận, con tĩnh tâm khấn lại rồi gieo keo lần nữa nhé. Còn "+k.left+" lần gieo."; }
       }catch(e){ btn.disabled=false;
@@ -798,14 +802,14 @@ let fuPendingRef=null;
     msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
     try{
       const [d]=await Promise.all([call(false),
-        new Promise(r=>setTimeout(r,900))]);
+        new Promise(r=>setTimeout(r,650))]);
       wrap.classList.remove("shaking");
       if(d.already&&!d.keoPending){ show(d,true); return; }
       dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
       $("xamFall").classList.add("drop");
       msg.textContent="Que xăm của con đây. Con nhìn tên quẻ in trên que nhé.";
       showStickCard(d.stick);
-      setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?700:1900);
+      setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?600:1500);
     }catch(e){
       wrap.classList.remove("shaking"); btn.disabled=false;
       msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
