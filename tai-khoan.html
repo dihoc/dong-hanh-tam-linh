@@ -110,7 +110,7 @@ main .ghost{color:#2b2118!important;background:#fffdf6!important}
 #recoveryOnce .btn{background:#d9a94f!important;color:#241b12!important;border-color:#d9a94f!important}
 #recoveryOnce .ghost{background:transparent!important;color:#f5efe4!important;border:2px solid #f5efe4!important}
 footer.site p{color:#e6d3ab!important}
-</style><style>/*kiemKhach2218: bieu tuong menu day co dinh 23px moi kho man hinh, khong phong to che noi dung (4 trang thieu dai-tu.css)*/.dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}.dh-bottomnav a{min-height:56px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}</style><style>/*kiemKhach2253: tieu de the muc tren nen kem (chot tk1831 sot the b), the cuoi trai het hang khong o trong den*/.tk-card b{color:#173831!important}.tk-cards .tk-card:last-child{grid-column:1/-1}@media(max-width:420px){.tk-cards .tk-card:last-child{grid-column:auto}}</style><style>/*kiemKhach2253: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article,main .tk-card{opacity:1!important}</style><style>/*kiemKhach2253b: kho the nen kem chu muc, tieu de khong tang hinh tren den*/#tkCatalogue{background:#FFFBF3!important;border:1px solid #E4D9C4;border-radius:16px;padding:18px;margin:16px 0}#tkCatalogue h2{color:#173831!important}#tkCatalogue .note{color:#43564d!important}</style><style>/*kiemKhach0509: the mau khong keo the ben canh cao trong; o sai khong do khi chua gui; placeholder ro*/.tk-cards{align-items:start}main input:invalid{border-color:#cbbd8f}main input[aria-invalid="true"]{border-color:#A33E22}main input::placeholder,main textarea::placeholder{color:#5A4A3A;opacity:1}main .note a{display:inline-flex;align-items:center;min-height:48px;padding:4px 6px}</style></head><body>
+</style><style>/*kiemKhach2218: bieu tuong menu day co dinh 23px moi kho man hinh, khong phong to che noi dung (4 trang thieu dai-tu.css)*/.dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}.dh-bottomnav a{min-height:56px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}</style><style>/*kiemKhach2253: tieu de the muc tren nen kem (chot tk1831 sot the b), the cuoi trai het hang khong o trong den*/.tk-card b{color:#173831!important}.tk-cards .tk-card:last-child{grid-column:1/-1}@media(max-width:420px){.tk-cards .tk-card:last-child{grid-column:auto}}</style><style>/*kiemKhach2253: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article,main .tk-card{opacity:1!important}</style><style>/*kiemKhach2253b: kho the nen kem chu muc, tieu de khong tang hinh tren den*/#tkCatalogue{background:#FFFBF3!important;border:1px solid #E4D9C4;border-radius:16px;padding:18px;margin:16px 0}#tkCatalogue h2{color:#173831!important}#tkCatalogue .note{color:#43564d!important}</style><style>/*kiemKhach0509: the mau khong keo the ben canh cao trong; o sai khong do khi chua gui; placeholder ro*/.tk-cards{align-items:start}.tk-card.sample-open{grid-column:1/-1}/*kiemKhach0509b: mo mau rong het hang, khong cot trong*/main input:invalid{border-color:#cbbd8f}main input[aria-invalid="true"]{border-color:#A33E22}main input::placeholder,main textarea::placeholder{color:#5A4A3A;opacity:1}main .note a{display:inline-flex;align-items:center;min-height:48px;padding:4px 6px}</style></head><body>
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Tài khoản của con</h1>
@@ -135,7 +135,7 @@ footer.site p{color:#e6d3ab!important}
 <nav><a href="./">Trang chủ</a><a href="xem-que.html">Xem quẻ</a><a href="baiviet/">Bài viết</a><a href="chinh-sach-rieng-tu.html">Riêng tư</a><a href="dieu-khoan.html">Điều khoản</a><a href="gioi-thieu.html">Giới thiệu</a><a href="hoan-tien.html">Hoàn tiền</a></nav>
 <p>Lời gợi ý ở đây do trí tuệ nhân tạo (AI) soạn. Con đọc để tham khảo và tự cân nhắc.</p>
 </div></footer>
-<script src="account.js?v=20261220kiemKhach0509" defer></script>
+<script src="account.js?v=20261220kiemKhach0509b" defer></script>
 <script src="pwa.js?v=20261218b" defer></script>
 <script src="ui.js?v=20261220kiemKhach0509" data-base="" defer></script>
 <script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
@@ -210,7 +210,7 @@ function addSample(cardEl, id, suffix) {
   panel.hidden = true; panel.innerHTML = sampleHTML(id);
   btn.onclick = function () {
     var open = panel.hidden;
-    panel.hidden = !open;
+    panel.hidden = !open; cardEl.classList.toggle("sample-open", open);
     btn.setAttribute("aria-expanded", String(open));
     btn.textContent = open ? "Ẩn báo cáo mẫu" : "Xem báo cáo mẫu";
   };
