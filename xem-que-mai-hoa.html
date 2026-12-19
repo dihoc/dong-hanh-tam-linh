@@ -40,7 +40,7 @@ footer.site p{max-width:860px;margin:8px auto}
 #palmPreview{max-width:100%;border-radius:14px;margin-top:12px}
 @media(max-width:640px){h1{font-size:27px}.authBtn{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
-<link rel="stylesheet" href="ui.css?v=20261218a"><link rel="stylesheet" href="giay.css?v=20261219l"><style>.dhShare>div:first-child{line-height:1.45!important;padding:6px 0 2px}#queResult{transform:none!important;animation:none!important}[data-dh-share]{position:relative;z-index:1;clear:both}</style><!--kiemkhach1748b--></head><body>
+<link rel="stylesheet" href="ui.css?v=20261218a"><link rel="stylesheet" href="giay.css?v=20261219l"><style>.dhShare>div:first-child{line-height:1.45!important;padding:6px 0 2px}</style><style>/* xemQue1801MaiHoa: rieng trang nay, khong cham trang chu/file dung chung */header nav.menu{display:none!important}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow-x:hidden}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none}body.kb .dh-bottomnav{display:none!important}header>a{display:inline-flex;align-items:center;padding:6px 4px}header a{min-height:48px}.authBtn{min-height:48px!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}summary{display:flex;align-items:center;min-height:52px;padding:8px 2px;cursor:pointer}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{font:inherit;font-size:17px;max-width:100%;box-sizing:border-box}img,canvas{max-width:100%}.byline{color:#4f4436!important;font-size:16px}#palmName{overflow-wrap:anywhere}</style></head><body>
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <header class="site"><div class="bar">
 <a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="40" height="40">Đồng Hành Tâm Linh</a>
@@ -59,7 +59,7 @@ footer.site p{max-width:860px;margin:8px auto}
 <textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea>
 <label for="qNum1">Hai số con vừa nghĩ trong đầu là gì?</label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Số thứ nhất<input id="qNum1" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="Số thứ nhất" placeholder="7" style="width:100%;box-sizing:border-box"></label><label>Số thứ hai<input id="qNum2" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Số thứ hai" placeholder="12" style="width:100%;box-sizing:border-box"></label></div>
-<p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" style="width:24px;height:24px">Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi tới máy chủ của thầy (api.lll.vn) để trợ lý AI soạn lời luận. Máy này có lưu hồ sơ ngày sinh thì hồ sơ cũng gửi kèm, trừ khi con đánh dấu ô trên. Con đừng ghi số điện thoại hay biển số xe vào câu hỏi nếu con không muốn chia sẻ nhé.</p>
+<p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" style="width:28px;height:28px;flex:0 0 auto">Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi đi để trợ lý AI soạn lời luận cho con. Máy này có lưu hồ sơ ngày sinh thì hồ sơ cũng gửi kèm, trừ khi con đánh dấu ô trên. Con đừng ghi số điện thoại hay biển số xe vào câu hỏi nếu con không muốn chia sẻ nhé.</p>
 <button class="btn" type="submit">Nhờ thầy xem giúp con</button>
 </form></div>
 <div class="card" id="queResult" hidden aria-live="polite"></div>
@@ -69,7 +69,7 @@ var form=document.getElementById("queForm");
 var qEl=document.getElementById("qText"),n1=document.getElementById("qNum1"),n2=document.getElementById("qNum2");
 var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
 var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,fuBusy=false,lastMethod="",lastBasis="";
-function say(msg,focusEl){if(note)note.textContent=msg;if(focusEl)focusEl.focus();}
+function say(msg,focusEl){if(note)note.textContent=msg;if(focusEl)focusEl.focus();if(msg&&note)setTimeout(function(){note.scrollIntoView({behavior:"smooth",block:"center"});},60);}
 function stale(){if(!box.hidden){box.hidden=true;say("Con vừa sửa dữ kiện, thầy đã ẩn kết quả cũ để con khỏi nhầm. Con bấm xem lại nhé.");}}[qEl,n1,n2].forEach(function(el){el.addEventListener("input",stale)});function show(html){box.hidden=false;box.innerHTML=html;box.scrollIntoView({behavior:"smooth",block:"start"});}
 
 function queFigure(q){
