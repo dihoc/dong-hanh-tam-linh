@@ -346,8 +346,8 @@ function init(cv, mini) {
   cv.addEventListener("pointermove", ev => {
     if (!cvRect) refreshRect();
     const r = cvRect;
-    tx = ((ev.clientX - r.left) / r.width - 0.5) * 2;
-    ty = ((ev.clientY - r.top) / r.height - 0.5) * 2;
+    tx = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - 0.5) * 2));
+    ty = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - 0.5) * 2));
     if (dragging && !reduced) { const dx = ev.clientX - dragX; dragX = ev.clientX;
       dragMoved += Math.abs(dx); dragVel = Math.max(-6, Math.min(6, dx * 0.045)); }
   }, { passive: true });
@@ -362,12 +362,16 @@ function init(cv, mini) {
     if (t === "pointerup" && dragging && dragMoved < 6 && !reduced) dragVel += 1.6;
     dragging = false; tx=0; ty=0;
   }, { passive: true }));
-  if(!reduced) addEventListener("deviceorientation",ev=>{if(ev.gamma!=null&&!document.hidden){tx=Math.max(-1,Math.min(1,ev.gamma/28));ty=Math.max(-1,Math.min(1,(ev.beta-45)/35));}},{passive:true});
+  if(!reduced) addEventListener("deviceorientation",ev=>{if(ev.gamma!=null&&ev.beta!=null&&visible&&!document.hidden){tx=Math.max(-1,Math.min(1,ev.gamma/28));ty=Math.max(-1,Math.min(1,(ev.beta-45)/35));}},{passive:true});
 
   const quality={dpr:Math.min(devicePixelRatio||1,mini?1.5:2.25),frames:0,slow:0,level:0};
+  let lastRW = 0, lastRH = 0, lastRD = 0;
   function resize() {
     const w = cv.clientWidth || 360, h = cv.clientHeight || 340;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, quality.dpr));
+    const dpr = Math.min(devicePixelRatio || 1, quality.dpr);
+    if (w === lastRW && h === lastRH && dpr === lastRD) return;
+    lastRW = w; lastRH = h; lastRD = dpr;
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     /* Khung doc dien thoai: camera lui du xa de tron ong + hai den long
@@ -391,7 +395,6 @@ function init(cv, mini) {
   function frame() {
     rafOn = false;
     if (!visible || document.hidden) return;
-    rafOn = true; requestAnimationFrame(frame);
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>0.034)quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
