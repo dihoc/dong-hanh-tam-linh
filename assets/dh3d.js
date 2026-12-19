@@ -97,11 +97,11 @@ function init(cv, mini) {
   /* ---- ban tho ---- */
   const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 40 : 96), woodTable));
   table.position.y = -0.1; root.add(table);
-  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 14, mini ? 48 : 90), goldSoft));
+  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 14, mini ? 36 : 90), goldSoft));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
   const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 32 : 56), velvet));
   cloth.position.y = 0.022; root.add(cloth);
-  const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, mini ? 6 : 10, mini ? 40 : 72), gold);
+  const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, mini ? 6 : 10, mini ? 32 : 72), gold);
   clothRing.rotation.x = Math.PI / 2; clothRing.position.y = 0.046; root.add(clothRing);
   const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 32 : 56), woodTable));
   pedestal.position.y = -0.36; root.add(pedestal);
@@ -127,15 +127,15 @@ function init(cv, mini) {
     .map(p => new THREE.Vector2(p[0], p[1]));
   const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 48 : 110), woodDark));
   tubeG.add(tube);
-  const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 28 : 48),
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 24 : 48),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
   inner.rotation.x = -Math.PI / 2; inner.position.y = 1.6; tubeG.add(inner);
   [[1.66, 0.685], [0.17, 0.665]].forEach(([y, r]) => {
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, mini ? 8 : 14, mini ? 40 : 72), gold));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, mini ? 8 : 14, mini ? 32 : 72), gold));
     band.rotation.x = Math.PI / 2; band.position.y = y; tubeG.add(band);
   });
   const redBand = shadowed(new THREE.Mesh(
-    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 40 : 72, 1, true), lacquer));
+    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 32 : 72, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
   const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 1024, isBurner ? 64 : mini ? 256 : 1024, (x) => { if (isBurner) return; x.scale(mini ? .5 : 2, mini ? .5 : 2);
@@ -155,11 +155,11 @@ function init(cv, mini) {
   const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 32 : 80),
     physMat({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
-  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 12, mini ? 28 : 64), gold));
+  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 12, mini ? 24 : 64), gold));
   medRing.position.copy(med.position); tubeG.add(medRing);
 
   /* ---- que xam (instanced) ---- */
-  const N = 84;
+  const N = mini ? 56 : 84;
   const stickGeo = new THREE.BoxGeometry(0.062, 1, 0.02);
   stickGeo.translate(0, 0.5, 0);
   const sticks = new THREE.InstancedMesh(stickGeo, bamboo, N);
@@ -341,7 +341,7 @@ function init(cv, mini) {
   bowlG.add(shadowed(new THREE.Mesh(
     new THREE.LatheGeometry(bowlProfile, mini ? 48 : 80), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, mini ? 6 : 10, mini ? 40 : 72), bronzeDark));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, mini ? 6 : 10, mini ? 32 : 72), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
   });
   const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, mini ? 6 : 10, mini ? 32 : 56), bronzeDark));
@@ -397,7 +397,7 @@ function init(cv, mini) {
   const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 28 : 48, mini ? 14 : 24),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
-  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, mini ? 6 : 10, mini ? 36 : 64),
+  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, mini ? 6 : 10, mini ? 28 : 64),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
   tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); if (!bowlHidden) root.add(tapRing);
   const emberLight = bowlHidden ? { intensity: 0 } : new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
@@ -631,7 +631,7 @@ function init(cv, mini) {
       vaseG.rotation.z=Math.sin(t*0.8+1.3)*0.012;}
     frameNo++;
     if (!isBurner && (shake > 0.02 || shakeTarget)) layoutSticks(t, shake);
-    else if (!isBurner && !reduced && frameNo % 8 === 0) layoutSticks(t*0.06, 0.5);
+    else if (!isBurner && !reduced && frameNo % (mini ? 16 : 8) === 0) layoutSticks(t*0.06, 0.5);
     for (let li = 0; li < lanterns.length; li++) { const L = lanterns[li];
       L.g.rotation.z = reduced ? 0 : Math.sin(t * 0.8 + L.ph) * 0.045;
       L.g.rotation.x = reduced ? 0 : Math.cos(t * 0.63 + L.ph) * 0.03;
@@ -733,7 +733,7 @@ function init(cv, mini) {
     camera.position.y = (isBurner ? 1.62 : isAltar ? 2.42 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
     if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.16, 0.25); else camera.lookAt(0, 1.32, 0);
     if (!mini && (reduced || frameNo % ((shake > 0.02 || shakeTarget ||
-      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : 3) === 1))
+      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : quality.level === 2 ? 6 : 3) === 1))
       renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
     const busy = !reduced || shakeTarget || shake > 0.01 ||
