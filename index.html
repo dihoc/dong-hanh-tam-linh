@@ -314,6 +314,20 @@ html body.homeApp.xamShowResult main{height:auto!important;overflow:visible!impo
 html body.homeApp.xamShowResult #xamBox{height:auto!important;overflow:visible!important}
 html body.homeApp.xamShowResult #xamScene{flex:none!important;height:min(42svh,400px)!important;min-height:250px!important}
 @media (max-height:700px){html body.homeApp.xamShowResult #xamScene{height:min(34svh,300px)!important;min-height:215px!important}}
+
+/* xamBigScene1501 19/12 15:01 thay: canh bi ep nho. Canh ban tho lon
+   tran man hinh, chu dau gon, an goi y trung, nut luon tren menu day. */
+html body.homeApp:not(.xamShowResult) .xamHead{padding:calc(env(safe-area-inset-top) + 6px) 18px 4px!important}
+html body.homeApp:not(.xamShowResult) .xamHead h2{font-size:23px!important;margin:0 0 2px!important}
+html body.homeApp:not(.xamShowResult) .xamHead .xamSub{font-size:14.5px!important;line-height:1.4!important;max-width:42ch!important}
+html body.homeApp:not(.xamShowResult) .xamHead::after{display:none!important}
+html body.homeApp:not(.xamShowResult) #xamScene{flex:1 1 auto!important;min-height:0!important}
+html body.homeApp:not(.xamShowResult) .xamHint{display:none!important}
+html body.homeApp:not(.xamShowResult) .xamControls{padding:6px 14px 8px!important}
+html body.homeApp:not(.xamShowResult) #xamWish{min-height:48px!important;padding:11px 14px!important;margin-bottom:8px!important}
+html body.homeApp:not(.xamShowResult) #xamBtn{min-height:56px!important}
+html body.homeApp:not(.xamShowResult) #xamMsg{min-height:0!important;margin-top:5px!important;font-size:14.5px!important}
+html body.homeApp.xamShowResult #xamScene{height:min(38svh,340px)!important;min-height:230px!important}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219k"></head>
 <body class="homeApp">
@@ -322,7 +336,7 @@ html body.homeApp.xamShowResult #xamScene{flex:none!important;height:min(42svh,4
 
   <section id="xamBox" aria-label="Xin xăm mỗi ngày">
     <div class="xamHead"><h2>Xin xăm hôm nay</h2>
-    <p class="xamSub">Con tĩnh tâm, thắp ba nén nhang, cúi đầu khấn một việc đang băn khoăn, rồi lắc ống xăm. Mỗi ngày thầy tặng con một quẻ xăm miễn phí để xem thời vận.</p></div>
+    <p class="xamSub">Thắp ba nén nhang, khấn một việc, rồi lắc ống xăm. Mỗi ngày một quẻ miễn phí.</p></div>
     <div id="xamScene" role="button" tabindex="0" aria-label="Bàn thờ xin xăm, chạm lư hương thắp từng nén nhang, đủ ba nén rồi chạm lắc ống xăm"><canvas id="xamCanvas" data-dh3d="altar" aria-hidden="true"></canvas><div id="xamGlow" aria-hidden="true"></div><div id="xamSmoke" aria-hidden="true"><i></i><i></i><i></i></div><div id="luHint" aria-hidden="true">🪔 Chạm lư hương thắp nhang</div><div id="xamTubeWrap" aria-hidden="true">
       <div id="xamSticks"></div>
       <div id="xamTube"></div>
@@ -960,7 +974,7 @@ let fuPendingRef=null;
       const keoRef="keo"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
       try{
         const k=await xamFetch("/agent/xam/keo",{deviceId:dev,ref:keoRef},
-          {timeout:18000,onRetry:()=>{msg.textContent="Mạng chậm, thầy đang gieo keo lại cho con…";}});
+          {timeout:25000,onRetry:()=>{msg.textContent="Mạng chậm, thầy đang gieo keo lại cho con…";}});
         clearTimeout(keoWait);
         if(!k||!k.ok) throw new Error("keo");
         if(k.keo){ $("keoA").className=k.keo[0]?"":"flat"; $("keoB").className=k.keo[1]?"":"flat"; }
@@ -982,7 +996,7 @@ let fuPendingRef=null;
   async function call(checkOnly){
     const d=await xamFetch("/agent/xam",{deviceId:dev,checkOnly:!!checkOnly,
         wish:$("xamWish").value.trim()},
-      {timeout:9000,onRetry:i=>{msg.textContent="Mạng đang chậm, thầy vẫn lắc ống và thử lại cho con (lần "+(i+1)+")…";}});
+      {timeout:25000,onRetry:i=>{msg.textContent="Mạng đang chậm, thầy vẫn lắc ống và thử lại cho con (lần "+(i+1)+")…";}});
     if(!d||!d.ok) throw new Error("xam");
     return d;
   }
@@ -1830,8 +1844,8 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<link rel="modulepreload" href="assets/dh3d.js?v=20261219bc">
-<script type="module" src="assets/dh3d.js?v=20261219bc"></script>
+<link rel="modulepreload" href="assets/dh3d.js?v=20261219bd">
+<script type="module" src="assets/dh3d.js?v=20261219bd"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/vendor/confetti.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219a" defer></script>
 </body>
 </html>

@@ -591,7 +591,7 @@ function init(cv, mini) {
     camera.position.z = isBurner
       ? Math.max(4.4, Math.min(7.2, 7.4 / camera.aspect))
       : camera.aspect >= 1.04 ? (isAltar ? 8.6 : 7.9)
-      : Math.max(isAltar ? 8.6 : 7.9, Math.min(13.5, (isAltar ? 9.0 : 8.22) / camera.aspect));
+      : Math.max(isAltar ? 7.7 : 7.9, Math.min(11.8, (isAltar ? 7.9 : 8.22) / camera.aspect)); /* xamBigScene1501: canh ban tho lon tran man hinh doc */
     camera.updateProjectionMatrix();
     if (reduced) renderer.render(scene, camera);
   }
