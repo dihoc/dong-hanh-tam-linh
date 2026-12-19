@@ -146,7 +146,7 @@ main>.reassure,#laSoBox .reassure{font-size:17px;line-height:1.6;color:#4a3f30!i
 #lsForm input[type=checkbox]{width:28px;height:28px;flex:0 0 auto;padding:0!important;accent-color:#a33e22}
 #lsForm input[type=radio]{padding:0!important}
 @media(max-width:480px){section.card{padding:16px 14px!important}}
-</style></head><body><a class="skip" href="#main">Tới nội dung chính</a>
+</style><style>/*kiemKhach2200: chu ro ngay khi tai, khong mo dan*/main h1,main .card,main p{opacity:1!important;animation:none!important;transition:none!important}input::placeholder,textarea::placeholder{color:#5A4A3A!important;opacity:1!important}</style></head><body><a class="skip" href="#main">Tới nội dung chính</a>
 <main id="main" tabindex="-1">
 <h1>Lá số của con</h1>
 <p class="sub">Con cho thầy ngày giờ sinh, thầy lập lá số và luận bằng lời thường.</p>
@@ -161,9 +161,9 @@ main>.reassure,#laSoBox .reassure{font-size:17px;line-height:1.6;color:#4a3f30!i
 <label id="subjectLabelRow" class="fld" style="display:none;margin:0 0 12px">Thầy gọi người này là gì?<input name="subjectLabel" type="text" maxlength="40" placeholder="Ví dụ: bé Lan, mẹ, chồng con" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px"></label>
 <script>(function(){var f=document.getElementById('lsForm');function sync(){var v=f.subject.value;document.getElementById('subjectLabelRow').style.display=v==='self'?'none':'flex';}f.subject.forEach(function(r){r.addEventListener('change',sync)});sync();})();</script>
 <div class="dmy">
-<label>Ngày<input name="day" autocomplete="bday-day" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" required placeholder="26"></label>
-<label>Tháng<input name="month" autocomplete="bday-month" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" required placeholder="02"></label>
-<label>Năm<input name="year" autocomplete="bday-year" enterkeyhint="done" type="text" inputmode="numeric" maxlength="4" required placeholder="1987"></label>
+<label>Ngày<input name="day" autocomplete="bday-day" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" required placeholder="--"></label>
+<label>Tháng<input name="month" autocomplete="bday-month" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" required placeholder="--"></label>
+<label>Năm<input name="year" autocomplete="bday-year" enterkeyhint="done" type="text" inputmode="numeric" maxlength="4" required placeholder="----"></label>
 </div>
 <p class="reassure">Con gõ ngày đủ 2 số, thầy tự chuyển sang tháng rồi năm giúp con. Con muốn chọn trên lịch thì bấm nút dưới đây.</p><button type="button" id="lsPick">Chọn ngày trên lịch</button>
 <input type="date" id="lsCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
@@ -192,8 +192,8 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <script>(function(){var f=document.getElementById('lsForm');function sync(){var lunar=f.calendar[1].checked;document.getElementById('leapRow').style.display=lunar?'flex':'none';document.getElementById('leapNote').style.display=lunar?'block':'none';if(!lunar)f.leap.checked=false;}f.calendar.forEach(function(r){r.addEventListener('change',sync)});sync();})();</script>
 <div class="hourRow"><label>Giờ sinh theo khoảng<select name="hourChi"></select></label></div>
 <div class="dmy" style="grid-template-columns:1fr 1fr;margin-top:10px">
-<label>Giờ đúng (0–23)<input name="hourExact" type="text" inputmode="numeric" maxlength="2" placeholder="23"></label>
-<label>Phút<input name="minuteExact" type="text" inputmode="numeric" maxlength="2" placeholder="30"></label>
+<label>Giờ đúng (0–23)<input name="hourExact" type="text" inputmode="numeric" maxlength="2" placeholder="--"></label>
+<label>Phút<input name="minuteExact" type="text" inputmode="numeric" maxlength="2" placeholder="--"></label>
 </div>
 <p class="reassure" style="text-align:left">Con biết giờ đúng thì ghi giờ và phút ở hai ô trên, thầy tính theo giờ đúng đó. Sinh từ 23:00 đến 23:59, thầy tính ngày lập lá số sang hôm sau. Sinh từ 00:00 đến 00:59, thầy tính đúng ngày con ghi. Hai khoảng này cùng là giờ Tý nhưng khác ngày lập, nên con sinh sát nửa đêm nhất định ghi rõ 23 giờ hay 0 giờ giúp thầy.</p>
 <p class="reassure">Sinh gần đầu xuân hoặc gần ngày đổi mùa, thầy tính mốc năm và mốc tháng theo mùa nên có thể khác cách tính theo lịch âm thường. Con muốn hiểu rõ chỗ khác nhau đó thì đọc bài này: <a href="baiviet/bat-tu-la-gi-tu-tru-nam-thang-ngay-gio-noi-len-dieu-gi.html">Bốn mốc năm, tháng, ngày, giờ sinh nói lên điều gì</a>.</p>
@@ -215,21 +215,21 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <p class="reassure" style="text-align:left">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số, và thầy ghi rõ giờ gốc cùng giờ đã quy đổi ở phần kết quả. Con chưa rõ múi giờ thì chọn ý cuối, thầy lập theo đúng giờ con ghi, chưa quy đổi, và thầy ghi rõ điều đó để con không hiểu lầm.</p>
 <p class="reassure">Chưa biết giờ sinh thì thầy chưa lập lá số được, vì thiếu giờ là thiếu một mốc quan trọng, lập ra sẽ sai. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại lúc đó sáng hay tối, gần bữa cơm nào rồi sang trang Hỏi thầy kể thầy nghe, thầy thu hẹp dần giúp con. </p>
 <button class="bigBtn" type="submit">Lập lá số cho con</button>
-<p class="reassure">Ngày giờ sinh của con chỉ dùng để lập lá số này và được giữ bí mật. Con chưa nhớ giờ sinh thì cứ chọn “Con không nhớ giờ”, đừng đoán giờ nhé.</p>
+<p class="reassure">Ngày giờ sinh của con chỉ dùng để lập lá số này và được giữ bí mật. Con chưa nhớ giờ sinh thì đừng đoán giờ nhé, thầy chưa lập lá số vội. Con cứ kể thầy nghe những mốc con nhớ được, thầy thu hẹp dần giúp con.</p>
 </form>
 <p id="staleNote" hidden style="background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:14px;font-weight:700;color:#2b2118">Con vừa sửa dữ kiện nên thầy đã ẩn lá số cũ và bỏ liên kết hỏi tiếp, để không lẫn sang người khác. Con bấm “Lập lá số cho con” lại giúp thầy nhé.</p>
-<div id="laSoOut" style="scroll-margin-top:12px" aria-live="polite"><p>Con điền ngày, tháng, năm sinh ở trên rồi bấm “Lập lá số cho con” nhé. Lá số hiện ra, con chạm vào từng ô để đọc rõ hơn.</p></div>
-<a class="askBtn" id="askBtn" href="hoi-thay.html" style="display:none">Hỏi thầy về lá số này</a>
+<p class="reassure" style="text-align:left">Mấy chữ ở ô giữa lá số là tên gọi riêng của lá số, con không cần nhớ đâu. Thầy luận bằng lời thường ở phần dưới cho con. Khoảng tuổi ghi ở mỗi ô là chặng mười năm của ô đó, không phải lời đoán con sống bao lâu.</p><div id="laSoOut" style="scroll-margin-top:12px" aria-live="polite"><p>Con điền ngày, tháng, năm sinh ở trên rồi bấm “Lập lá số cho con” nhé. Lá số hiện ra, con chạm vào từng ô để đọc rõ hơn.</p></div>
+<a class="askBtn" id="askBtn" href="hoi-thay.html" style="display:none">Hỏi thầy về lá số này · câu đầu miễn phí, hỏi thêm 10 điểm</a>
 </section>
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 <footer><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
-<script src="ui.js?v=20261219a" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261219c"></script>
+<script src="ui.js?v=20261219a" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261219kiemKhach2200"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219b" defer></script>
 <!-- laSo1832 --><script src="dai-tu.js?v=20261219daiTu1840" defer></script><script>/*kiemKhach2018: loi bao thieu du kien bang tieng Viet tai cho, khong de trinh duyet bao tieng Anh*/
 (function(){var f=document.getElementById('lsForm');if(!f)return;
 var loi={day:'Con ghi ngày sinh giúp thầy nhé.',month:'Con ghi tháng sinh giúp thầy nhé.',year:'Con ghi năm sinh giúp thầy nhé.',gender:'Con chọn Nam hoặc Nữ giúp thầy nhé.'};
 Object.keys(loi).forEach(function(n){var els=f.querySelectorAll('[name="'+n+'"]');
 els.forEach(function(el){el.addEventListener('invalid',function(){el.setCustomValidity(loi[n]);});
-['input','change'].forEach(function(ev){el.addEventListener(ev,function(){el.setCustomValidity('');});});});});
+['input','change'].forEach(function(ev){el.addEventListener(ev,function(){els.forEach(function(x){x.setCustomValidity('');});});}); /*kiemKhach2200: xoa loi ca nhom radio, chon Nu khong con ket loi o o Nam*/});});
 })();</script></body></html>
