@@ -291,6 +291,21 @@ body.homeApp #xamResult{flex:none;width:100%;box-sizing:border-box}
  body.homeApp #xamScene{height:min(34svh,300px);min-height:215px}
  body.homeApp .xamHint{display:none}
 }
+
+/* xamFixed1444 19/12 14:44 thay: khung hinh truot khong co dinh.
+   Khoa trang chu dung mot man hinh, khong truot/khong cuon, canh tu
+   co gian phan con lai, o khan+nut luon tren menu day. Chi khi que
+   da ung hien luan (body.xamShowResult) trang moi mo cuon doc luan. */
+html body.homeApp:not(.xamShowResult){position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;padding-bottom:0!important}
+html body.homeApp:not(.xamShowResult) main{height:100%!important;overflow:hidden!important}
+html body.homeApp:not(.xamShowResult) #xamBox{height:100%!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
+html body.homeApp:not(.xamShowResult) #xamScene{flex:1 1 auto!important;height:auto!important;min-height:0!important}
+html body.homeApp:not(.xamShowResult) .xamControls{position:relative!important;bottom:auto!important;flex:0 0 auto!important}
+html body.homeApp.xamShowResult{position:static!important;overflow-y:auto!important}
+html body.homeApp.xamShowResult main{height:auto!important;overflow:visible!important}
+html body.homeApp.xamShowResult #xamBox{height:auto!important;overflow:visible!important}
+html body.homeApp.xamShowResult #xamScene{flex:none!important;height:min(42svh,400px)!important;min-height:250px!important}
+@media (max-height:700px){html body.homeApp.xamShowResult #xamScene{height:min(34svh,300px)!important;min-height:215px!important}}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219k"></head>
 <body class="homeApp">
@@ -807,8 +822,40 @@ let fuPendingRef=null;
   let drawn=null,keoTries=0;
   /* An ket qua hoan toan toi khi xong xin xam (thay phe 10:29):
      thap nhang khan lac que gieo keo ung moi hien luan + hoi them. */
-  function hideResult(){ res.hidden=true; res.innerHTML=""; const xc=document.querySelector(".xamControls"); if(xc)xc.style.position=""; const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=false; }
+  function hideResult(){ document.body.classList.remove("xamShowResult"); res.hidden=true; res.innerHTML=""; const xc=document.querySelector(".xamControls"); if(xc)xc.style.position=""; const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=false; }
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  /* xamRetry1444 19/12 14:44 thay: lac khong ra que, mang chap chon.
+     Tu thu lai nhieu duong truoc khi bao loi: JSON+phien, roi text/plain
+     khong phien (yeu cau don gian, khong kiem tra truoc CORS - trinh duyet
+     trong app Facebook hay chan buoc kiem tra nay), roi no-store.
+     Rut xam mien phi idempotent theo thiet bi/ngay, gieo keo theo ma ref,
+     xin que khac theo ma ref: thu lai khong dot luot, khong tru trung. */
+  async function xamFetch(path,payload,opt){
+    opt=opt||{}; const needAuth=!!opt.needAuth, timeout=opt.timeout||9000;
+    const tries=needAuth
+      ? [{ct:"application/json",auth:true},{ct:"application/json",auth:true,ns:true},{ct:"text/plain;charset=UTF-8",auth:true},{ct:"application/json",auth:true,ns:true}]
+      : [{ct:"application/json",auth:!!token},{ct:"text/plain;charset=UTF-8",auth:false},{ct:"text/plain;charset=UTF-8",auth:false,ns:true},{ct:"application/json",auth:false,ns:true},{ct:"application/json",auth:!!token,ns:true}];
+    let lastErr=null;
+    for(let i=0;i<tries.length;i++){
+      if(i>0){ if(opt.onRetry)opt.onRetry(i);
+        await new Promise(r=>setTimeout(r,[0,700,1500,2800,4000][i]||4000)); }
+      const t=tries[i],ctrl=new AbortController();
+      const timer=setTimeout(()=>ctrl.abort(),timeout);
+      try{
+        const r=await fetch(API+path,{method:"POST",signal:ctrl.signal,
+          cache:t.ns?"no-store":"default",credentials:"omit",
+          headers:{"Content-Type":t.ct,...(t.auth&&token?{Authorization:"Bearer "+token}:{})},
+          body:JSON.stringify(payload)});
+        const d=await r.json().catch(()=>null);
+        if(d&&(d.ok||d.error==="insufficient"))return d;
+        lastErr=new Error(d&&d.error||("http"+r.status));
+        if(d&&d.error==="insufficient")return d;
+      }catch(e){ lastErr=e; }finally{ clearTimeout(timer); }
+    }
+    throw lastErr||new Error("xam");
+  }
+  function xamWarm(){ try{ fetch(API+"/health",{cache:"no-store",credentials:"omit"}).catch(()=>{}); }catch(e){} }
+  xamWarm();
 
   function xamArt(st){
     /* Anh that chi tiet tung dien tich (thay lenh 14:01 19/12/2026: dung
@@ -833,7 +880,7 @@ let fuPendingRef=null;
     dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
     msg.textContent="Que xăm của con đây. Con nhìn tên quẻ in trên que nhé.";
     setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:4600); }
-  function show(d,already){ unlockScroll(); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
+  function show(d,already){ unlockScroll(); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none"; const xc=document.querySelector(".xamControls"); if(xc)xc.style.position="static"; const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
     res.hidden=false;
@@ -866,13 +913,9 @@ let fuPendingRef=null;
       if(!window.xamNewRef)window.xamNewRef="xamnew"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
       const ref=window.xamNewRef;
       try{
-        const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),35000);
-        const r=await fetch(API+"/agent/xam",{method:"POST",signal:ctrl.signal,
-          headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
-          body:JSON.stringify({deviceId:dev,newStick:true,ref:ref,wish:$("xamWish").value.trim()})});
-        clearTimeout(timer);
-        const d=await r.json().catch(()=>null);
-        if(!r.ok||!d||!d.ok) throw new Error(d&&d.error||"xamnew");
+        const d=await xamFetch("/agent/xam",{deviceId:dev,newStick:true,ref:ref,wish:$("xamWish").value.trim()},
+          {needAuth:true,timeout:20000,onRetry:()=>{nb.textContent="Mạng chậm, thầy đang thử lại cho con…";}});
+        if(!d||!d.ok) throw new Error(d&&d.error||"xamnew");
         drawn=d;window.xamNewRef=null;
         if(typeof d.balance==="number")msg.textContent="Đã trừ 10 điểm, con còn "+d.balance+" điểm.";
         heroShow(d,()=>keoStep(d));
@@ -899,13 +942,10 @@ let fuPendingRef=null;
       $("keoA").className=""; $("keoB").className="";
       msg.textContent="Con gieo keo…";
       const keoRef="keo"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
-      const gieoKeo=async()=>{const r=await fetch(API+"/agent/xam/keo",{method:"POST",
-          headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
-          body:JSON.stringify({deviceId:dev,ref:keoRef})});
-        const k=await r.json().catch(()=>null);
-        if(!r.ok||!k||!k.ok) throw new Error("keo"); return k;};
       try{
-        let k; try{k=await gieoKeo();}catch(e1){await new Promise(r=>setTimeout(r,600)); k=await gieoKeo();}
+        const k=await xamFetch("/agent/xam/keo",{deviceId:dev,ref:keoRef},
+          {timeout:18000,onRetry:()=>{msg.textContent="Mạng chậm, thầy đang gieo keo lại cho con…";}});
+        if(!k||!k.ok) throw new Error("keo");
         if(k.keo){ $("keoA").className=k.keo[0]?"":"flat"; $("keoB").className=k.keo[1]?"":"flat"; }
         else if(k.thanh){ $("keoA").className="flat"; $("keoB").className=""; }
         if(k.thanh){ msg.textContent="Keo âm dương, quẻ đã ứng. Thầy mở lời xăm cho con đây.";
@@ -923,13 +963,10 @@ let fuPendingRef=null;
     };
   }
   async function call(checkOnly){
-    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
-    let r; try{ r=await fetch(API+"/agent/xam",{method:"POST",signal:ctrl.signal,
-      headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
-      body:JSON.stringify({deviceId:dev,checkOnly:!!checkOnly,
-        wish:$("xamWish").value.trim()})}); }finally{clearTimeout(timer);}
-    const d=await r.json().catch(()=>null);
-    if(!r.ok||!d||!d.ok) throw new Error("xam");
+    const d=await xamFetch("/agent/xam",{deviceId:dev,checkOnly:!!checkOnly,
+        wish:$("xamWish").value.trim()},
+      {timeout:9000,onRetry:i=>{msg.textContent="Mạng đang chậm, thầy vẫn lắc ống và thử lại cho con (lần "+(i+1)+")…";}});
+    if(!d||!d.ok) throw new Error("xam");
     return d;
   }
   let drawing=false;
@@ -953,8 +990,7 @@ let fuPendingRef=null;
       drawing=false; unlockScroll();
       wrap.classList.remove("shaking"); btn.hidden=false; btn.disabled=false;
       btn.textContent="Lắc ống xăm lại"; btn.onclick=drawXam;
-      msg.textContent="Mạng đang chập chờn, con bấm nút Lắc ống xăm lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
-      btn.scrollIntoView({behavior:"smooth",block:"center"});
+      msg.textContent="Mạng đang chập chờn, thầy đã thử lại mấy lần chưa được. Con bấm nút Lắc ống xăm lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
     }
   }
   let lit=0,wantShake=false;
@@ -964,7 +1000,7 @@ let fuPendingRef=null;
       const lh=document.getElementById("luHint"); if(lh){ if(lit<3) lh.textContent="🪔 Đã thắp "+lit+"/3 nén — chạm lư hương thắp tiếp"; else lh.hidden=true; }
       if(lit===1){ btn.textContent="Thắp nén nhang thứ hai"; msg.textContent="Nén nhang đầu đã thắp. Con tĩnh tâm, thắp nén thứ hai nhé."; }
       else if(lit===2){ btn.textContent="Thắp nén nhang thứ ba"; msg.textContent="Nén thứ hai đã thắp. Con thắp nốt nén thứ ba, lòng giữ một việc thôi nhé."; }
-      else { btn.disabled=true; btn.textContent="Con cúi đầu khấn một việc…";
+      else { xamWarm(); btn.disabled=true; btn.textContent="Con cúi đầu khấn một việc…";
         msg.textContent="Ba nén nhang đã thắp, khói đang uốn bay. Con cúi đầu, khấn rõ một việc trong lòng nhé.";
         setTimeout(()=>{ btn.disabled=false; btn.textContent="Lắc ống xăm"; btn.onclick=drawXam;
           msg.textContent="Khấn xong rồi, con lắc ống xăm nhé."; if(wantShake){wantShake=false;drawXam();} },1600); }
