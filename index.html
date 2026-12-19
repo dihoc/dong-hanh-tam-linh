@@ -735,7 +735,6 @@ let fuPendingRef=null;
       +'<div class="xamRead">'+escX(d.reading)+'</div>'
       +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Con trả lời câu thầy hỏi ở cuối bài, hoặc bấm nút trên để hỏi sâu thêm về quẻ này nhé.</div>';
-    res.scrollIntoView({behavior:"smooth",block:"start"});
     msg.textContent=already
       ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
       : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
@@ -746,19 +745,11 @@ let fuPendingRef=null;
       log.scrollIntoView({behavior:"smooth",block:"start"});
     };
   }
-  function showStickCard(st){
-    res.hidden=false;
-    res.innerHTML='<div class="xamCard"><span class="xamNo">Xăm số '+st.so+'</span>'
-      +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
-      +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
-      +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>';
-  }
   function keoStep(d){
     // Gieo keo ngau nhien that phia may chu: mot sap mot ngua la que ung.
     const keo=$("xamKeo"); keo.style.display="flex";
     btn.hidden=false; btn.disabled=false; btn.textContent="Gieo keo xin xác nhận";
     msg.textContent="Một thẻ đã rơi ra. Con tĩnh tâm khấn lại một lần, rồi gieo keo xin xác nhận quẻ này nhé.";
-    btn.scrollIntoView({behavior:"smooth",block:"center"});
     btn.onclick=async()=>{
       btn.disabled=true;
       $("keoA").className=""; $("keoB").className="";
@@ -771,13 +762,13 @@ let fuPendingRef=null;
         if(!r.ok||!k||!k.ok) throw new Error("keo");
         if(k.keo){ $("keoA").className=k.keo[0]?"":"flat"; $("keoB").className=k.keo[1]?"":"flat"; }
         if(k.thanh){ msg.textContent="Keo âm dương, quẻ đã ứng. Thầy mở lời xăm cho con đây.";
-          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),500); }
+          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),900); }
         else if(k.redraw){ msg.textContent="Ba lần keo chưa thuận, quẻ này chưa ứng. Con tĩnh tâm khấn lại, thầy lắc ống xin quẻ mới cho con nhé.";
           drawn=null; keo.style.display="none"; res.hidden=true;
           btn.hidden=false; btn.disabled=false; btn.textContent="Lắc ống xin xăm";
           btn.onclick=drawXam; }
         else if(k.accept){ msg.textContent="Keo chưa thuận hẳn, con cứ nhận quẻ này mà ngẫm, giữ lòng tĩnh nhé.";
-          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),500); }
+          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),900); }
         else { btn.disabled=false;
           msg.textContent="Keo chưa thuận, con tĩnh tâm khấn lại rồi gieo keo lần nữa nhé. Còn "+k.left+" lần gieo."; }
       }catch(e){ btn.disabled=false;
@@ -798,14 +789,13 @@ let fuPendingRef=null;
     msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
     try{
       const [d]=await Promise.all([call(false),
-        new Promise(r=>setTimeout(r,900))]);
+        new Promise(r=>setTimeout(r,1500))]);
       wrap.classList.remove("shaking");
       if(d.already&&!d.keoPending){ show(d,true); return; }
       dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
       $("xamFall").classList.add("drop");
       msg.textContent="Que xăm của con đây. Con nhìn tên quẻ in trên que nhé.";
-      showStickCard(d.stick);
-      setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?700:1900);
+      setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?1100:3000);
     }catch(e){
       wrap.classList.remove("shaking"); btn.disabled=false;
       msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
@@ -1587,6 +1577,6 @@ async function loadHistory(justLoggedIn){
   <a href="hoi-thay.html" id="navAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hỏi thầy</span></a>
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
-<script type="module" src="assets/dh3d.js?v=20261219g"></script>
+<script type="module" src="assets/dh3d.js?v=20261219i"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/vendor/confetti.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script></body>
 </html>

@@ -227,7 +227,7 @@ function init(cv, mini) {
     face.position.z = 0.037;
     const back = face.clone(); back.rotation.y = Math.PI; back.position.z = -0.037;
     heroG.add(core, face, back);
-    heroG.visible = true; heroT = 0; fallG.visible = false; fallT = 2;
+    heroG.visible = true; heroT = 0; fallG.visible = false; fallT = 2; kick();
   }
   addEventListener("dhtl-xam-hero", ev => { if (!mini && ev.detail) buildHero(ev.detail); });
 
@@ -333,10 +333,10 @@ function init(cv, mini) {
   const wrap = document.getElementById("xamTubeWrap");
   const fallEl = document.getElementById("xamFall");
   if (wrap) new MutationObserver(() => {
-    shakeTarget = wrap.classList.contains("shaking") ? 1 : 0; if(shakeTarget){fallT=-1;fallG.visible=false;}
+    shakeTarget = wrap.classList.contains("shaking") ? 1 : 0; if(shakeTarget){fallT=-1;fallG.visible=false;} kick();
   }).observe(wrap, { attributes: true, attributeFilter: ["class"] });
   if (fallEl) new MutationObserver(() => {
-    if (fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; }
+    if (fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; kick(); }
   }).observe(fallEl, { attributes: true, attributeFilter: ["class"] });
   let cvRect = null;
   const refreshRect = () => { cvRect = cv.getBoundingClientRect(); };
@@ -376,6 +376,7 @@ function init(cv, mini) {
     camera.position.z = camera.aspect >= 1.04 ? 7.9
       : Math.max(7.9, Math.min(12.5, 8.22 / camera.aspect));
     camera.updateProjectionMatrix();
+    if (reduced) renderer.render(scene, camera);
   }
   resize(); addEventListener("resize", resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
@@ -394,7 +395,7 @@ function init(cv, mini) {
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>0.034)quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
-        quality.dpr=[2.25,1.6,1.15][quality.level];key.shadow.mapSize.set(quality.level===2?512:quality.level?1024:2048,quality.level===2?512:quality.level?1024:2048);
+        quality.dpr=(mini?[1.5,1.25,1]:[2.25,1.6,1.15])[quality.level];key.shadow.mapSize.set(quality.level===2?512:quality.level?1024:2048,quality.level===2?512:quality.level?1024:2048);
         if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;} resize();}}
     shake += ((reduced?shakeTarget*0.12:shakeTarget) - shake) * (1-Math.exp(-dt*7));
     const pk=reduced?0:(1-Math.exp(-dt*3)); px += (tx - px) * pk; py += (ty - py) * pk; if(reduced){px=0;py=0;}
@@ -458,12 +459,15 @@ function init(cv, mini) {
       }
       heroG.position.set(hx, hy, hz); heroG.scale.setScalar(hs);
       heroG.rotation.set(0, hry, hrz);
-      if (heroT > 1 && !reduced) heroG.position.y += Math.sin(t * 1.6) * 0.02;
+      if (heroT > 1 && !reduced) heroG.position.y = 1.02 + Math.sin(t * 1.6) * 0.02;
     }
     camera.position.x = px * 0.35;
     camera.position.y = 2.35 - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
     camera.lookAt(0, 1.32, 0);
     renderer.render(scene, camera);
+    const busy = !reduced || shakeTarget || shake > 0.01 ||
+      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1);
+    if (busy && visible && !document.hidden) { rafOn = true; requestAnimationFrame(frame); }
   }
   kick();
   if (reduced) { renderer.render(scene, camera); }
