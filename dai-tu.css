@@ -113,3 +113,35 @@ body.homeApp .xamHead h2{color:#f3dfae!important}
 body.homeApp .xamHead .xamSub{color:#d8c39a!important}
 body.homeApp .dt-topbar{display:none!important}
 body.homeApp .dt-card{display:none!important}
+
+/* tuongPhan2227 (thầy chụp 19/12 22:27): chốt màu chữ theo nền từng họ.
+   Gốc lỗi: ui.css lớp tối đặt p,li gần trắng, giay.css ép mực tối;
+   hộp tự đặt nền mà không chốt chữ con là tàng hình. Trang chủ giữ
+   bố cục, chỉ họ chia sẻ/cài app áp cả trang chủ. */
+.dhShare{background:#FFFBF3!important;color:#173831!important}
+.dhShare>div:first-child{color:#173831!important;opacity:1!important}
+.dhShare [data-dh-share-msg]{color:#43564d!important}
+body:not(.homeApp) main .card,body:not(.homeApp) main section.card{background:#fff!important;color:#173831!important}
+body:not(.homeApp) main .card h1,body:not(.homeApp) main .card h2,body:not(.homeApp) main .card h3,
+body:not(.homeApp) main .card p,body:not(.homeApp) main .card li,body:not(.homeApp) main .card label,
+body:not(.homeApp) main .card summary,body:not(.homeApp) main .card small{color:#173831!important;opacity:1!important}
+body:not(.homeApp) main .lh-login,body:not(.homeApp) main .loginBox{background:#FFF6E3!important;color:#173831!important;border:1px solid #E4D9C4!important}
+body:not(.homeApp) main .lh-login p,body:not(.homeApp) main .lh-login b,body:not(.homeApp) main .loginBox p,body:not(.homeApp) main .loginBox b{color:#173831!important}
+#recoveryOnce{background:#241b12!important;color:#ffe9a8!important}
+#recoveryOnce p,#recoveryOnce b,#recoveryOnce span,#recoveryOnce .shareCode{color:#ffe9a8!important;opacity:1!important}
+body:not(.homeApp) main .chips button,body:not(.homeApp) main .chipsStart button,
+body:not(.homeApp) main [class*="fuChip"],body:not(.homeApp) main [class*="suggest"] button{background:#FFF6E3!important;color:#173831!important;border:1px solid #cbbd8f!important;opacity:1!important}
+body:not(.homeApp) main details.dt-part,body:not(.homeApp) main .dt-summary{color:#173831!important}
+body:not(.homeApp) main details.dt-part p,body:not(.homeApp) main details.dt-part li,body:not(.homeApp) main .dt-summary p{color:#173831!important;opacity:1!important}
+body:not(.homeApp) main input,body:not(.homeApp) main select,body:not(.homeApp) main textarea{background:#fff!important;color:#173831!important;opacity:1!important}
+body:not(.homeApp) main input::placeholder,body:not(.homeApp) main textarea::placeholder{color:#5A4A3A!important;opacity:1!important}
+body:not(.homeApp) main label{color:#173831!important;opacity:1!important}
+body:not(.homeApp) main .btn:not(.ghost):not(.sub),body:not(.homeApp) main button.btn{background:#A33E22;color:#fff!important}
+body:not(.homeApp) main .btn.ghost,body:not(.homeApp) main .btn.sub{background:#FFF6E3!important;color:#173831!important;border:1px solid #cbbd8f!important}
+body:not(.homeApp) footer,body:not(.homeApp) footer.site{background:#211510!important;color:#f3dfae!important}
+body:not(.homeApp) footer p,body:not(.homeApp) footer li,body:not(.homeApp) footer span{color:#e8d5ae!important;opacity:1!important}
+body:not(.homeApp) footer a,body:not(.homeApp) footer .brand{color:#f3dfae!important;opacity:1!important}
+body:not(.homeApp) main .tk-points .btn{background:#d9a94f!important;color:#241b12!important}
+body:not(.homeApp) main .tk-points .btn:disabled{background:transparent!important;color:#e6d3ab!important}
+#recoveryOnce .btn{background:#d9a94f!important;color:#241b12!important}
+#recoveryOnce .ghost{background:transparent!important;color:#f5efe4!important}
