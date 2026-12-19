@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nhật ký của con — Đồng Hành Tâm Linh</title>
-<meta name="description" content="Ghi lại cảm xúc hôm nay và những điều con đã kể, xem lòng thầy thay đổi ra sao theo từng ngày.">
+<meta name="description" content="Ghi lại cảm xúc hôm nay và những điều con đã kể, xem lòng con thay đổi ra sao theo từng ngày.">
 <link rel="canonical" href="https://lll.vn/nhat-ky.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
 <meta property="og:title" content="Nhật ký của con — Đồng Hành Tâm Linh">
@@ -118,7 +118,7 @@ footer.site .brand{color:#173831!important}
 label:has(>input[type=radio]),label:has(>input[type=checkbox]){display:flex!important;align-items:center!important;min-height:48px!important}
 label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width:24px!important;height:24px!important}
 #recoveryOnce .shareCode{background:#241b12!important;color:#ffe9a8!important;border:1px solid #d9a94f!important}
-</style><style>/*kiemKhach2253: nut phu vung cham tu 48px*/.footRow button{min-height:48px;padding:10px 6px;font:inherit;cursor:pointer}</style><style>/*kiemKhach2253: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article,main .tk-card{opacity:1!important}</style></head><body>
+</style><style>/*kiemKhach2253: nut phu vung cham tu 48px*/.footRow button{min-height:48px;padding:10px 6px;font:inherit;cursor:pointer}</style><style>/*kiemKhach2253: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article,main .tk-card{opacity:1!important}</style><style>/*kiemKhach0017: nut phu >=48px chu ro, chu ghi chu muc*/.del,.footRow button{min-height:48px!important;padding:10px 14px!important;color:#A33E22!important;font-weight:700;background:transparent;border:1.5px solid #A33E22;border-radius:12px;cursor:pointer}.footRow span{color:#173831!important}.footRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}</style><style>/*kiemKhach0017: menu day 5 muc moi kho man hinh, bieu tuong 23px khong phong to*/.dh-bottomnav{display:grid!important}.dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}.dh-bottomnav a{min-height:56px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}</style></head><body>
 <a class="skip" href="#noi-dung">Mời con tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Hôm nay lòng con thế nào?</h1>
@@ -237,7 +237,7 @@ document.getElementById('dlXoaThat').onclick=function(){
  xacNhan.hidden=true;ve();
  bao.textContent='Thầy đã xoá xong phần con chọn trên máy này rồi nhé. Con mở lại trang cũng không thấy phần đó nữa. Điểm và tài khoản của con vẫn còn nguyên.';
  try{document.dispatchEvent(new CustomEvent('dhtl-du-lieu-da-xoa'))}catch(e){}};
-ve();
+ve();document.addEventListener('dhtl-nhat-ky-doi',ve);/*kiemKhach0017: luu/xoa dong thi muc du lieu ve lai ngay*/
 })();
 </script>
 </main>
@@ -271,7 +271,7 @@ function fmtDate(v){var d=new Date(v);
 function entries(){
  var j=load('dhtl_journal').map(function(x,i){return{
   kind:'journal',idx:i,at:x.at||x.d||'',date:x.d||x.date||'',
-  title:(x.t||x.text||'').trim()||('Hôm nay thầy thấy '+(x.m||x.mood||'').toLowerCase()),
+  title:(x.t||x.text||'').trim()||('Hôm nay con thấy '+(x.m||x.mood||'').toLowerCase()),
   mood:x.m||x.mood||'',topic:'Nhật ký'}});
  var r=load('dhtl_readings').map(function(x,i){return{
   kind:'reading',idx:i,at:x.d||'',date:x.d||'',
@@ -290,7 +290,7 @@ function render(){
   var p=b.getAttribute('data-del').split(':'),khoa=p[0]==='journal'?'dhtl_journal':'dhtl_readings';
   var a=load(khoa);a.splice(Number(p[1]),1);
   try{localStorage.setItem(khoa,JSON.stringify(a))}catch(e){}
-  render();$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi nhé.'}})}
+  render();$('saveNote').textContent='Con chọn cảm xúc thôi cũng được, viết thêm là tuỳ con. Nhật ký chỉ lưu trên máy này.';$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi nhé.';try{document.dispatchEvent(new CustomEvent('dhtl-nhat-ky-doi'))}catch(e){}/*kiemKhach0017: xoa xong khong con loi bao da luu mau thuan*/}})}
 
 $('moods').querySelectorAll('.mood').forEach(function(b){b.onclick=function(){
  /*kiemKhach2253: bam lai cam xuc dang chon de bo chon*/
@@ -313,7 +313,7 @@ $('saveBtn').onclick=function(){
   m:selected,t:t});
  saveJournal(a);$('jText').value='';selected='';
  $('moods').querySelectorAll('.mood').forEach(function(x){x.setAttribute('aria-pressed','false')});render();
- $('saveNote').textContent='Thầy đã giữ lại dòng này cho con rồi nhé. Vài ngày sau con quay lại đọc, xem lòng thầy đã nhẹ hơn chưa.'};
+ $('footNote').textContent='';try{document.dispatchEvent(new CustomEvent('dhtl-nhat-ky-doi'))}catch(e){}$('saveNote').textContent='Thầy đã giữ lại dòng này cho con rồi nhé. Vài ngày sau con quay lại đọc, xem lòng con đã nhẹ hơn chưa.'};
 
 $('exportBtn').onclick=function(){
  var khoa=['dhtl_journal','dhtl_guest_history','dhtl_readings','dhtl_fu_pending',
