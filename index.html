@@ -408,6 +408,8 @@ body.xamShowResult #xaBar{display:block}
 #xamResult .xaSecB{display:none;padding:0 16px 16px}
 #xamResult .xaSec.open .xaSecB{display:block}
 #xamResult .xaSecB p{font-size:18px;line-height:1.75;color:#2b2118!important;margin:0 0 10px}
+#xamResult .xaFrame{margin:12px 0;background:#2e2015;border:1px solid #c9a24b;border-radius:14px;color:#fff6e0!important;padding:16px;text-align:left;font-size:17.5px;line-height:1.7;font-style:italic}
+#xamResult .xaFrame b{color:#ffd98a;font-style:normal}
 #xamResult .xaAi{color:#b8a888;font-size:13px;text-align:center;padding:4px 12px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){#xamResult .xaChev{transition:none}}
 
@@ -1078,7 +1080,7 @@ let fuPendingRef=null;
     try{ dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick})); }catch(e){} }
 
   /* xamLuanA1918: tach luan 8 phan hien thi phuong an A */
-  const XA_TITLES=[["Lời xăm nói gì","Lời xăm",""],["Thời vận hôm nay","Thời vận",""],["Công việc và tiền bạc","Công việc",""],["Gia đạo và tình cảm","Gia đạo",""],["Sức khoẻ và đi lại","Sức khoẻ",""],["Việc nên làm hôm nay","Nên làm","xaThuan"],["Điều cần tránh","Cần tránh","xaLuuy"],["Thầy hỏi con","Thầy hỏi",""]];
+  const XA_TITLES=[["Thầy dặn con","Thầy dặn","xaFrameSec"],["Lời xăm nói gì","Lời xăm",""],["Thời vận hôm nay","Thời vận",""],["Công việc và tiền bạc","Công việc",""],["Gia đạo và tình cảm","Gia đạo",""],["Sức khoẻ và đi lại","Sức khoẻ",""],["Việc nên làm hôm nay","Nên làm","xaThuan"],["Điều cần tránh","Cần tránh","xaLuuy"],["Thầy hỏi con","Thầy hỏi",""]];
   function xamSplitReading(text){
     const t=String(text||"").trim(); if(!t)return[];
     const hits=[];
@@ -1098,13 +1100,17 @@ let fuPendingRef=null;
   }
   function xamLuanA(st,reading){
     const parts=xamSplitReading(reading||"Thầy đang mở lời luận cho con, con chờ một chút rồi bấm hỏi thầy thêm ở dưới nhé.");
-    const nen=parts.find(p=>p.i===5);
+    const nen=parts.find(p=>p.i===6);
     const cauNen=nen?nen.body.split(/(?<=[.!?])\s+/)[0]:"";
     const sum=[st.y||"",st.chuDe?("Chủ đề lá xăm: "+st.chuDe+"."):"",cauNen].filter(Boolean).join(" ");
+    const secs=parts.filter(p=>p.i!==0), dan=parts.find(p=>p.i===0);
+    const pre=String(reading||"").split(/\n\s*(?:Lời xăm nói gì|Thầy dặn con)\s*\n/)[0].trim();
     let h='<div id="xaBar" aria-hidden="true"><i></i></div>';
+    if(pre&&pre.length>20&&!pre.includes("Lời xăm nói gì"))h+='<div class="xaFrame"><b>Thầy mở lời.</b> '+escX(pre)+'</div>';
     h+='<div class="xaSum"><h3>Thầy tóm tắt cho con</h3><p>'+escX(sum)+'</p></div>';
-    h+='<nav class="xaChips" aria-label="Mục lục lời luận">'+parts.map((p,k)=>'<button type="button" class="xaChip" data-xa="'+k+'">'+escX(p.short)+'</button>').join("")+'</nav>';
-    h+=parts.map((p,k)=>'<section class="xaSec '+p.cls+(k<2?" open":"")+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="'+(k<2)+'"><span>'+(p.i>=0?(p.i+1)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">▾</span></button><div class="xaSecB">'
+    h+='<nav class="xaChips" aria-label="Mục lục lời luận">'+secs.map((p,k)=>'<button type="button" class="xaChip" data-xa="'+k+'">'+escX(p.short)+'</button>').join("")+'</nav>';
+    h+=secs.map((p,k)=>((dan&&k===secs.length-1)?'<div class="xaFrame"><b>Thầy dặn con.</b> '+escX(dan.body)+'</div>':"")
+      +'<section class="xaSec '+p.cls+(k<2?" open":"")+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="'+(k<2)+'"><span>'+(p.i>0?(p.i)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">▾</span></button><div class="xaSecB">'
       +p.body.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>'<p>'+escX(x.trim())+'</p>').join("")+'</div></section>').join("");
     h+='<p class="xaAi">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. Lời xăm không thay lời khuyên của bác sĩ, luật sư hay người làm tài chính.</p>';
     return h;
@@ -1205,8 +1211,20 @@ let fuPendingRef=null;
       :"Thời vận còn đoạn khó, chưa tới lúc. Đây là nhắc cẩn trọng và chờ thời, không phải thất bại.";
     return {so:n,hang:q[1],hangTen:hangTen,ten:q[0],tho:[q[2],q[3],q[4],q[5]],tich:q[6],y:y,
       chuDe:q[1]==="thuong"?"thuận thời giữ khiêm tốn":q[1]==="trung"?"giữ nhịp chờ rõ":"kiên nhẫn chờ thời"}; }
-  function xamLocalReading(st,wish){
-    return "Lời xăm nói gì\nLá xăm số "+st.so+" hạng "+st.hangTen+", chủ đề "+st.chuDe+". "+st.tich
+  /* xamKhung1939: khung loi thay cho luan may khach mat mang */
+  const XAM_FRAME_LOCAL={gestures:["Thầy vuốt chòm râu bạc, mỉm cười hiền từ.", "Thầy đặt chén trà xuống, nhìn con bằng ánh mắt hiền hậu.", "Thầy khẽ gật đầu, giọng trầm ấm chậm rãi.", "Thầy mỉm cười, rót thêm một chén trà rồi mới nói.", "Thầy nhìn lá xăm một lúc, rồi ngẩng lên nhìn con thật hiền.", "Thầy thở nhẹ một hơi, giọng nói chậm và ấm.", "Thầy vuốt râu, mắt ánh lên vẻ mừng cho con.", "Thầy ngồi thẳng lại, hai tay đặt ngay ngắn trên bàn, giọng hiền từ."],touch:{"thuong": ["Quẻ này sáng lắm con ạ, thầy mừng cho con. Chắc thời gian qua con đã cố gắng nhiều vì {v} rồi, phải không?", "Lá xăm đẹp thế này hiếm lắm con. Bao lâu nay con mong mỏi điều gì ở {v}, nay thầy thấy có chỗ đỡ cho con rồi.", "Con đến đúng lúc vận đang mở đấy. Chắc {v} làm con trăn trở đã lâu, hôm nay lòng con nhẹ đi được một phần rồi.", "Thầy đọc quẻ mà vui lây cho con. Công sức con bỏ vào {v} bấy lâu không uổng đâu con ạ.", "Quẻ Thượng rơi ra là thầy yên tâm phần nào cho con rồi. {V} đang có chiều thuận, con cứ bình tĩnh mà đi tiếp.", "Con khấn thành tâm nên quẻ ứng rõ lắm. {V} sắp có tin làm con mỉm cười, thầy nói trước để con vững lòng."], "trung": ["Chắc con đang vướng lòng vì {v} lắm, phải không? Quẻ chưa nói hết đâu, còn thiếu một điều kiện nữa, thầy gỡ cùng con nhé.", "Thầy hiểu, {v} chưa rõ ràng nên lòng con cứ thấp thỏm. Con ngồi yên nghe thầy nói, việc này gỡ được từng chút một.", "Lá xăm ở giữa chừng, như con đang đứng giữa ngã ba vậy. {V} chưa xấu, chỉ là chưa tới lúc rõ ràng thôi con.", "Con mang {v} trong lòng đã lâu rồi nhỉ. Thầy không nói vội, mình xem kỹ từng phần rồi con sẽ thấy đường đi.", "Quẻ Trung là quẻ của người đang chờ thêm một tin nữa. {V} của con cũng vậy, chờ đúng nhịp thì mọi việc sáng ra.", "Thầy thấy con lo cho {v} nhiều hơn con nói ra. Cứ để thầy luận chậm rãi, con nghe rồi mình tính tiếp cùng nhau."], "ha": ["Chắc con đang trải qua nhiều đau khổ vì {v} lắm, phải không? Con ngồi xuống đây, thầy nói chậm rãi cho con nghe. Chưa tới lúc không phải là hết đường đâu con.", "Thầy nhìn quẻ mà thương con. {V} làm con mệt mỏi đã lâu rồi nhỉ. Con cứ thở nhẹ một hơi, nghe thầy dặn từng điều một.", "Lá xăm này trầm, thầy không giấu con. Nhưng trầm là để mình đi chậm lại, giữ sức, chứ không phải để con buông xuôi đâu.", "Con đến với thầy lúc lòng đang nặng vì {v}, thầy hiểu. Mình không vội quyết gì lớn hôm nay, trước hết giữ cho lòng con yên đã.", "Quẻ Hạ rơi ra, thầy chỉ muốn con nhớ một điều: đoạn khó nào rồi cũng qua. {V} cần thời gian, và con cần được nghỉ ngơi nữa.", "Thầy biết {v} đang làm con nhiều đêm không ngủ được. Con nghe thầy nói hết đã nhé, trong quẻ vẫn còn chỗ sáng cho con bám vào."]},close:{"thuong": ["Cố lên con nhé. Vận đang thuận, con giữ lòng khiêm tốn và làm thêm việc thiện, phúc sẽ ở lại lâu với con. Chúc con mọi việc hanh thông.", "Thầy chúc con đi đâu cũng gặp người tốt nâng đỡ. Thuận rồi càng nhớ giữ mình ngay thẳng con nhé, lộc bền là lộc ở lại.", "Con cứ vững bước mà đi, thầy tin con làm được. Chúc con và gia đình luôn yên ấm, việc con mong sớm thành.", "Ngày mai con quay lại, thầy lại tặng con một quẻ mới. Hôm nay con cứ mỉm cười mà làm việc của mình nhé.", "Thầy mừng cho con thật lòng đấy. Chúc con giữ được nhịp tốt này, tiền bạc công việc đều có chỗ đứng vững vàng.", "Con nhớ dặn của thầy: thuận thời thì càng khiêm tốn. Chúc con vượt qua mọi chuyện nhẹ nhàng như quẻ hôm nay."], "trung": ["Cố lên con nhé. Việc chưa rõ thì mình đi từng bước nhỏ, chắc bước nào hay bước ấy. Chúc con sớm gặp điều kiện còn thiếu để mọi việc sáng ra.", "Thầy ở đây cùng con, con đừng ôm lo một mình. Cứ làm tốt phần hôm nay, ngày mai tính tiếp, rồi đường sẽ rõ dần con ạ.", "Chúc con lòng yên, ngủ ngon, sáng dậy đầu óc sáng suốt để quyết đúng việc. Thầy tin con qua được chặng này.", "Con nhớ nhé, chờ đúng nhịp không phải là đứng yên. Thầy chúc con gặp đúng người, đúng lúc, đúng việc của mình.", "Cố lên con, chặng giữa chừng này ai cũng phải qua. Thầy chúc con bền lòng, việc con mong sẽ có ngày rõ ràng.", "Hôm nay con cứ nhẹ lòng một chút đã. Ngày mai quay lại, thầy xem tiếp cùng con, mình gỡ từng nút một nhé."], "ha": ["Cố lên con nhé. Chúc con vượt qua mọi chuyện, thầy ở đây cùng con, con không đi một mình đâu.", "Con nhớ giữ sức khỏe và ăn ngủ cho đều nhé. Đoạn khó này rồi sẽ qua, thầy chúc con sớm thấy ánh sáng ở cuối đường.", "Thầy thương con, nên thầy dặn chậm lại chứ không dừng lại. Chúc con lòng yên dần, việc nặng hóa nhẹ từng ngày.", "Đêm nay con ngủ một giấc thật ngon đã nhé. Ngày mai trời lại sáng, thầy vẫn ở đây chờ con quay lại kể tiếp.", "Cố lên con, người bền lòng rồi cũng gặp thời của mình. Thầy chúc con và người thân luôn bình an, qua hết đoạn này.", "Con đừng tự trách mình nữa nhé. Thầy chúc con đủ sức, đủ kiên nhẫn, và sớm gặp bàn tay nâng đỡ đúng lúc."]},topics:[["tien|no|vay|luong|gia ca|kinh doanh|dau tu|ban hang|mua ban", "chuyện tiền bạc"], ["viec|lam|cong ty|sep|nghe|thang chuc|xin viec", "chuyện công việc"], ["yeu|tinh|vo|chong|nguoi ay|chia tay|cuoi|hon", "chuyện tình cảm"], ["suc khoe|benh|dau|om|khoe", "chuyện sức khỏe"], ["con cai|gia dinh|cha|me|nha cua|anh em", "chuyện gia đình"], ["nha|dat|phong|huong", "chuyện nhà cửa"], ["hoc|thi|truong|bang", "chuyện học hành"], ["di xa|nuoc ngoai|xuat khau|du lich", "chuyện đi xa"]]};
+  function xamFrameLocal(st,wish){
+    const w=String(wish||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+    let viec="chuyện trong lòng con";
+    for(const kv of XAM_FRAME_LOCAL.topics) if(new RegExp(kv[0]).test(w)){viec=kv[1];break;}
+    let hh=0; for(const c of w) hh=(hh*31+c.charCodeAt(0))>>>0;
+    const seed=st.so*31+hh;
+    const t=XAM_FRAME_LOCAL.touch[st.hang][seed%6].replace("{v}",viec).replace("{V}",viec[0].toUpperCase()+viec.slice(1));
+    return {open:XAM_FRAME_LOCAL.gestures[seed%XAM_FRAME_LOCAL.gestures.length]+" "+t,
+            close:XAM_FRAME_LOCAL.close[st.hang][Math.floor(seed/6)%6]};
+  }
+  function xamLocalReading(st,wish){ const fr=xamFrameLocal(st,wish);
+    return fr.open+"\n\nLời xăm nói gì\nLá xăm số "+st.so+" hạng "+st.hangTen+", chủ đề "+st.chuDe+". "+st.tich
       +" Thơ xăm nhắc con: "+st.tho.join(", ").toLowerCase()+". "+st.y
       +"\nThời vận hôm nay\nHôm nay con đi chậm mà chắc, việc nào rõ thì làm trước, việc chưa rõ để quan sát thêm một nhịp. Buổi sáng hợp bắt đầu việc nhỏ, buổi chiều hợp rà soát lại."
       +"\nCông việc và tiền bạc\nViệc đang làm cứ giữ nhịp đều, tiền bạc chi tiêu ghi rõ từng khoản nhỏ, chưa vội vay mượn hay hứa hẹn lớn."
@@ -1214,7 +1232,7 @@ let fuPendingRef=null;
       +"\nSức khoẻ và đi lại\nNgủ đủ giấc, đi lại cẩn thận chỗ đông người, việc nặng chia nhỏ ra làm, mệt thì nghỉ một nhịp."
       +"\nViệc nên làm hôm nay\nLàm một việc nhỏ cho xong hẳn, dọn một góc nhà cho gọn, giữ lời nói nhẹ nhàng cả ngày."
       +"\nĐiều cần tránh\nTránh quyết việc lớn lúc lòng đang nóng, tránh hứa điều chưa chắc làm được, tránh tranh hơn thua chuyện nhỏ."
-      +"\nThầy hỏi con\n"+(wish?"Về việc con vừa khấn hỏi, điều gì đang làm lòng con nặng nhất lúc này? Con kể thầy nghe, thầy gỡ cùng con từng chút một nhé."
+      +"\nThầy dặn con\n"+fr.close+"\nThầy hỏi con\n"+(wish?"Về việc con vừa khấn hỏi, điều gì đang làm lòng con nặng nhất lúc này? Con kể thầy nghe, thầy gỡ cùng con từng chút một nhé."
         :"Hôm nay điều gì trong lòng con muốn thầy gỡ cùng con nhất? Con kể thầy nghe nhé."); }
   function xamLocalRand(n){ const lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);
     do{crypto.getRandomValues(a);}while(a[0]>=lim); return a[0]%n; }
