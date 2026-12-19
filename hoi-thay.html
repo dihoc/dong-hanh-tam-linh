@@ -173,10 +173,32 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
 .fuMsg:not(:empty){background:rgba(217,169,79,.14);border:1px solid rgba(217,169,79,.55);border-radius:10px;padding:10px 12px}
 .fuMsg a{color:#ffd98a;font-weight:800}
 </style>
-<link rel="stylesheet" href="giay.css?v=20261219m"></head>
+<link rel="stylesheet" href="giay.css?v=20261219m"><style>/* hoiThay1801: rieng trang Hoi thay, khong cham trang chu/file dung chung */
+html,body{overflow-x:hidden}
+main{padding-top:12px;padding-bottom:20px}
+main .dh-hero{display:none!important}
+#log .msg{color:#2b2118!important}
+#log .msg.user{color:#5d5041!important}
+#log .msg.old{opacity:.8}
+.fuMsg{color:#2b2118!important}
+.fuMsg a{color:#8c2f22!important}
+.fuLoginBox,.fuLoginBox div{color:#2b2118!important}
+.fuLoginBox b{color:#8c2f22!important}
+#authMsg{color:#8c2f22!important}
+.note{font-size:14.5px}
+#replayBtn{width:100%;min-height:52px;font-size:17px;font-weight:700;margin-top:8px;cursor:pointer}
+header{flex-wrap:wrap!important}
+a.brand{color:#2b2118!important;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+#authBtn{white-space:normal;text-align:center}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px calc(4px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left))}
+.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}
+body:not(.kb) .composer{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+body.kb .composer{bottom:0!important}
+</style></head>
 <body class="homeApp">
 <header>
-  <div class="brand">Đồng Hành Tâm Linh<small>Vị thầy lắng nghe con</small></div>
+  <a class="brand" href="./">Đồng Hành Tâm Linh<small>Vị thầy lắng nghe con</small></a>
   <nav>
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
   </nav>
