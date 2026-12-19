@@ -18,7 +18,8 @@ let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 21474836
 
 function init(cv, mini) {
   const mode = cv.dataset.dh3d || (mini ? "mini" : "tube");
-  const isBurner = mode === "burner", isTube = mode === "tube";
+  const isAltar = mode === "altar";
+  const isBurner = mode === "burner", isTube = mode === "tube" || isAltar;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer;
   try {
@@ -127,7 +128,7 @@ function init(cv, mini) {
   }
 
   /* ---- ong xam ---- */
-  const tubeG = new THREE.Group(); tubeG.position.y = 0.045; root.add(tubeG);
+  const tubeG = new THREE.Group(); tubeG.position.set(0, 0.045, isAltar ? -0.62 : 0); if (isAltar) tubeG.scale.setScalar(0.94); root.add(tubeG);
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
@@ -308,7 +309,7 @@ function init(cv, mini) {
   /* ---- lu huong dong + nhang cam tung cay (thay lenh 10:24 19/12/2026)
      Lu dong chan/quai/hoa van/tro vom; nhang chan do than huong dau chay,
      nhap la mot cay bay vao cam xuong tro nay nhe, khoi theo tung cay. ---- */
-  const bowlG = new THREE.Group(); bowlG.position.set(0, 0, 1.55); bowlG.scale.setScalar(1.25); root.add(bowlG);
+  const bowlG = new THREE.Group(); bowlG.position.set(0, 0, isAltar ? 1.28 : 1.55); bowlG.scale.setScalar(isAltar ? 1.08 : 1.25); root.add(bowlG);
   const bronzeTex = canvasTex(512, 256, (x, w, h) => {
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#9a743f"); g.addColorStop(0.45, "#7d5a2e");
@@ -396,12 +397,12 @@ function init(cv, mini) {
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
   const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 10, 64),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
-  tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, 1.55); root.add(tapRing);
+  tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); root.add(tapRing);
   const emberLight = new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
-  emberLight.position.set(0, 1.5, 1.55); root.add(emberLight);
+  emberLight.position.set(0, 1.35, bowlG.position.z); root.add(emberLight);
   const emberMats = [];
   let litCount = mini ? 3 : 0, smokeAmt = mini ? 1 : 0;
-  addEventListener("dhtl-incense", ev => { if ((isBurner || mini) && ev.detail) {
+  addEventListener("dhtl-incense", ev => { if ((isBurner || isAltar || mini) && ev.detail) {
     litCount = Math.max(0, Math.min(3, ev.detail.count | 0)); kick(); } });
   /* cay nhang that: chan tre son do, dai vang, than huong nau den phu bot,
      dau tro xam, than hong phat sang; pivot o diem cam vao tro */
@@ -449,7 +450,7 @@ function init(cv, mini) {
     glowSp.scale.set(0.17, 0.17, 1); glowSp.position.y = spot.len; g.add(glowSp);
     g.visible = mini; bowlG.add(g);
     return { g, spot, emberMat, glowSp, state: mini ? 2 : 0, t: 0, plantT: 9, smoke: mini ? 1 : 0,
-      tip: new THREE.Vector3(spot.x * 1.25, (0.47 + spot.len) * 1.25, 1.55 + spot.z * 1.25) };
+      tip: new THREE.Vector3(spot.x * bowlG.scale.x, (0.47 + spot.len) * bowlG.scale.x, bowlG.position.z + spot.z * bowlG.scale.x) };
   });
   /* bui tro bay + vong tro khi cay nhang cam xuong */
   const smokeTex = canvasTex(128, 128, (x) => {
@@ -472,10 +473,10 @@ function init(cv, mini) {
     let n = 0;
     ashPuffs.forEach(pf => { if (pf.t < 1 || n >= 6) return; n++;
       pf.t = 0; pf.sp.visible = true;
-      pf.sp.position.set(spot.x * 1.25, 0.60, 1.55 + spot.z * 1.25);
+      pf.sp.position.set(spot.x * bowlG.scale.x, 0.52 * bowlG.scale.x, bowlG.position.z + spot.z * bowlG.scale.x);
       pf.vx = (rnd() - 0.5) * 0.35; pf.vy = 0.28 + rnd() * 0.3; pf.vz = (rnd() - 0.5) * 0.3;
     });
-    ashRipple.position.set(spot.x * 1.25, 0.605, 1.55 + spot.z * 1.25);
+    ashRipple.position.set(spot.x * bowlG.scale.x, 0.525 * bowlG.scale.x, bowlG.position.z + spot.z * bowlG.scale.x);
     ashRipple.visible = true; rippleT = 0;
   }
   const smokes = [];
@@ -485,12 +486,12 @@ function init(cv, mini) {
     sp.userData.ph = i / 22; sp.userData.stick = i % 3; root.add(sp); smokes.push(sp);
   }
 
-  /* hai khu rieng (thay lenh 10:30): tren ong xam, duoi lu huong */
-  if (isTube) { bowlG.visible = false; }
+  /* mot ban tho lien mach (thay phe 10:46): ong tren lu duoi cung mot canh */
+  if (isTube && !isAltar) { bowlG.visible = false; }
   if (isBurner) { tubeG.visible = false; heroG.visible = false; fallG.visible = false; }
 
   /* ---- binh hoa dao phai ---- */
-  const vaseG = new THREE.Group(); vaseG.position.set(1.5, 0, 0.8); root.add(vaseG);
+  const vaseG = new THREE.Group(); vaseG.position.set(isAltar ? 1.62 : 1.5, 0, isAltar ? -0.15 : 0.8); if (isAltar) vaseG.scale.setScalar(0.92); root.add(vaseG);
   const vaseProfile = [[0.001, 0], [0.19, 0], [0.26, 0.1], [0.27, 0.34], [0.15, 0.58], [0.13, 0.72], [0.17, 0.78]]
     .map(p => new THREE.Vector2(p[0], p[1]));
   vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 28 : 48),
@@ -698,7 +699,7 @@ function init(cv, mini) {
       ashRipple.material.opacity = (1 - rk) * 0.65;
       ashRipple.visible = rk < 1; }
     const smokeOn = smokeAmt > 0.01;
-    smokes.forEach((sp, si) => { sp.visible = !isTube && smokeOn && (!mini && quality.level < 1 || si % 2 === 0); if (!sp.visible) return;
+    smokes.forEach((sp, si) => { sp.visible = (!isTube || isAltar) && smokeOn && (!mini && quality.level < 1 || si % 2 === 0); if (!sp.visible) return;
       const st = incenseSticks[sp.userData.stick];
       const u = reduced ? 0.4 : (t * 0.11 + sp.userData.ph) % 1;
       sp.position.set(st.tip.x + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
@@ -706,10 +707,10 @@ function init(cv, mini) {
       const sc = 0.2 + u * 0.8; sp.scale.set(sc, sc * 1.55, 1);
       sp.material.opacity = Math.sin(u * Math.PI) * 0.5 * st.smoke; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.3*(sp.userData.ph>0.5?1:-1));
     });
-    tapRing.visible = isBurner && litCount < 3;
+    tapRing.visible = (isBurner || isAltar) && litCount < 3;
     if (tapRing.visible && !reduced) { const pu = 1 + Math.sin(t * 2.6) * 0.07;
       tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + Math.sin(t * 2.6) * 0.3; }
-    emberLight.intensity = isTube ? 0 : smokeAmt * (reduced ? 2.2 : 2.2 + Math.sin(t * 3.4) * 0.5);
+    emberLight.intensity = (isTube && !isAltar) ? 0 : smokeAmt * (reduced ? 2.2 : 2.2 + Math.sin(t * 3.4) * 0.5);
     dust.visible = quality.level < 2;
     if (!mini) dustGeo.setDrawRange(0, quality.level ? 90 : 190);
     dust.rotation.y = reduced ? 0 : t * 0.016;
@@ -719,7 +720,7 @@ function init(cv, mini) {
       fallT = Math.min(1, fallT + dt/1.05);
       const u = fallT, ease = 1 - Math.pow(1 - u, 3);
       const bounce = u>0.78 ? Math.abs(Math.sin((u-0.78)/0.22*Math.PI))*0.09*(1-u) : 0;
-      fallG.position.set(0.25 + ease * 0.95, 2.6 - Math.pow(u,1.65) * 1.78 + bounce, 0.35 + ease * 0.55);
+      fallG.position.set(0.15 - ease * 0.85, 2.6 - Math.pow(u,1.65) * 1.78 + bounce, 0.35 + ease * 0.55);
       fallG.rotation.set(ease * 1.25, 0.3, 0.25 + ease * 0.5);
       if (u >= 1) fallT = 2;
     }
@@ -732,26 +733,26 @@ function init(cv, mini) {
       let hx, hy, hz, hs, hry, hrz;
       if (reduced) {
         const k1 = seg(0, 0.18), k2 = seg(0.8, 1);
-        hx = lerp(lerp(0, 0, k1), 1.35, k2); hy = lerp(lerp(2.4, 1.52, k1), 1.02, k2);
-        hz = lerp(lerp(0.3, 4.0, k1), 1.0, k2); hs = lerp(lerp(0.5, 1.0, k1), 0.5, k2);
+        hx = lerp(lerp(0, 0, k1), 0, k2); hy = lerp(lerp(2.4, 1.52, k1), 2.05, k2);
+        hz = lerp(lerp(0.3, 4.0, k1), -0.55, k2); hs = lerp(lerp(0.5, 1.0, k1), 0.06, k2);
         hry = lerp(0, -0.3, k2); hrz = lerp(0, -0.45, k2);
       } else {
         const k1 = seg(0, 0.18), k2 = seg(0.18, 0.34), k3 = seg(0.82, 1);
-        hx = lerp(lerp(lerp(0, 0.15, k1), 0, k2), 1.35, k3);
-        hy = lerp(lerp(lerp(2.25, 3.05, k1), 1.52, k2), 1.02, k3) + (u > 0.34 && u < 0.82 ? Math.sin(t * 1.9) * 0.045 : 0);
-        hz = lerp(lerp(lerp(0.25, 1.15, k1), 3.95, k2), 1.0, k3);
-        hs = lerp(lerp(lerp(0.42, 0.72, k1), 0.92, k2), 0.5, k3);
+        hx = lerp(lerp(lerp(0, 0.15, k1), 0, k2), 0, k3);
+        hy = lerp(lerp(lerp(2.25, 3.05, k1), 1.52, k2), 2.05, k3) + (u > 0.34 && u < 0.82 ? Math.sin(t * 1.9) * 0.045 : 0);
+        hz = lerp(lerp(lerp(0.25, 1.15, k1), 3.95, k2), -0.55, k3);
+        hs = lerp(lerp(lerp(0.42, 0.72, k1), 0.92, k2), 0.06, k3);
         if (u > 0.34 && u < 0.82) hs += Math.exp(-(u-0.34)*9) * Math.sin((u-0.34)*46) * 0.018; /* lo xo tat dan khi que dung giua */
         hry = (1 - k2) * u * 14 + lerp(0, -0.3, k3);
         hrz = lerp(lerp(0.35, 0, k2), -0.45, k3) + (u < 0.18 ? Math.sin(u * 22) * 0.16 : 0) + (u > 0.34 && u < 0.82 ? Math.sin(t * 1.4) * 0.022 : 0);
       }
       heroG.position.set(hx, hy, hz); heroG.scale.setScalar(hs);
       heroG.rotation.set(0, hry, hrz);
-      if (heroT > 1 && !reduced) heroG.position.y = 1.02 + Math.sin(t * 1.6) * 0.02;
+      if (heroT > 1) heroG.visible = false;
     }
     camera.position.x = px * 0.35;
-    camera.position.y = (isBurner ? 1.62 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
-    if (isBurner) camera.lookAt(0, 0.78, 1.3); else camera.lookAt(0, 1.32, 0);
+    camera.position.y = (isBurner ? 1.62 : isAltar ? 2.55 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
+    if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.28, 0.25); else camera.lookAt(0, 1.32, 0);
     if (mini || reduced || frameNo % 2 === 1) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
     const busy = !reduced || shakeTarget || shake > 0.01 ||
