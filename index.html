@@ -420,6 +420,16 @@ html body.homeApp:not(.xamShowResult) #xamBox{display:flex!important;flex-direct
 html body.homeApp:not(.xamShowResult) #xamScene{flex:1 1 auto!important;min-height:0!important;height:auto!important}
 html body.homeApp:not(.xamShowResult) .xamControls{position:static!important;flex:0 0 auto!important;margin-top:0!important}
 html body.homeApp:not(.xamShowResult) #xamMsg{height:40px!important;min-height:40px!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important}
+
+/* xamLienMach1924 19/12 19:24 thay khoanh do: bo gach ngang giua canh
+   va o loi khan, mot nen son mai lien mach tieu de -> canh -> o khan
+   -> nut -> menu day, khong duong ke/vien/seam cat canh. */
+html:has(body.homeApp),body.homeApp,body.homeApp main,body.homeApp #xamBox{background:#170f0a!important;border:0!important;box-shadow:none!important}
+body.homeApp #xamBox{background:radial-gradient(130% 75% at 50% -8%,#3a2417,#211510 55%,#170f0a)!important}
+body.homeApp .xamHead,body.homeApp #xamScene,body.homeApp .xamControls{background:transparent!important;border:0!important;box-shadow:none!important}
+body.homeApp .xamHead::after{display:none!important}
+body.homeApp #xamScene::after{background:radial-gradient(115% 85% at 50% 12%,transparent 62%,rgba(10,5,2,.22))!important}
+html body.homeApp .dh-bottomnav{background:#170f0a!important;border-top:0!important;box-shadow:none!important}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219m"><link rel="stylesheet" href="dai-tu.css?v=20261219xamCu1850"><!--daiTu1840 xamCu1850--></head>
 <body class="homeApp">
