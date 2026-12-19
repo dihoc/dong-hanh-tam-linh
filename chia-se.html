@@ -271,7 +271,7 @@ function platformOf(link){link=(link||'').trim();
 $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
  var link=$('shareLink').value.trim(),pl=platformOf(link),msg=$('shareCredit');
  /*kiemKhach2253: mot loi duy nhat va cuon toi loi bao, khong de loi duoi man hinh*/
- if(!link){msg.textContent='Con dán link bài đăng của con vào ô trên trước nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}
+ if(!link){/*kiemKhach2253b: mot loi duy nhat, an ghi chu tinh*/$('shareStats').textContent='';msg.textContent='Con dán link bài đăng của con vào ô trên trước nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}
  if(!sessionTok()){msg.innerHTML='Con hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để thầy cộng điểm vào tài khoản của con. Đăng nhập xong con gửi lại link này cho thầy.';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!pl){msg.textContent='Đường link này thầy chưa nhận ra là Facebook, TikTok hay YouTube. Con kiểm tra lại giúp thầy nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
  sb.disabled=true;msg.textContent='Thầy đang xem bài đăng của con, con chờ thầy một chút nhé…';
