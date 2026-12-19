@@ -327,6 +327,17 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
   if(di.phuc)return "<p><b>"+label+":</b> mặt này chưa lộ rõ qua số, cần dùng thật một thời gian hoặc có người giới thiệu mới thấy. Thầy không kết luận vội ở mặt này.</p>";
   return "";
  }
+ /* giong1955 khung loi thay cam xuc */
+ var seedF=0; for(var ci=0;ci<masked.length;ci++)seedF=(seedF*31+masked.charCodeAt(ci))>>>0;
+ var frameOpen=["Vuốt chòm râu bạc, thầy trầm tư nhìn vào dãy số con vừa gửi… Chắc con đã cân nhắc số này nhiều lần rồi, phải không? Con ngồi yên nghe thầy nói chậm rãi nhé.",
+ "Thầy đặt chén trà xuống, nhìn dãy số của con thật lâu rồi mới nói… Con tìm đến thầy là muốn lòng mình rõ ràng hơn, thầy thương cái thành tâm ấy.",
+ "Thầy khẽ gật đầu, ánh mắt hiền hậu dừng lại nơi dãy số con gửi… Chuyện này làm con trăn trở không ít đâu nhỉ, mình gỡ từng chút một nhé con."][seedF%3];
+ var frameMid=["Thầy dừng lại dặn riêng con: số chỉ là một phần nhỏ, cách con sống tử tế và giữ lời hứa mới là phước lớn đỡ con lâu dài.",
+ "Con nghe thầy này, đừng tự trách mình vì một dãy số nhé. Mình nhìn cho rõ rồi chọn bước nhẹ nhàng nhất cho con.",
+ "Thầy nói thêm ngoài quẻ: những việc phước đức con gieo mỗi ngày sẽ đỡ con lúc vận chưa sáng, con cứ lặng lẽ tạo phước nhé."][Math.floor(seedF/3)%3];
+ var frameClose=["Thầy cầu nguyện cho con vượt qua mọi chuyện một cách nhẹ nhàng nhất. Cố lên con nhé, chúc con đi đâu cũng gặp người tốt nâng đỡ.",
+ "Những việc phước đức của con đã tạo nên thời vận tốt như hiện tại, con nên cố gắng tạo phước, giữ lòng hiền hậu. Chúc con mọi việc hanh thông.",
+ "Cố lên con nhé. Chúc con lòng yên, ngủ ngon, việc nặng hóa nhẹ từng ngày, thầy ở đây cùng con."][Math.floor(seedF/9)%3];
  var sections=[
   ["Kết quả chính",true,
    "<p><b>"+levelTitle+"</b> "+levelWhy+"</p>"
@@ -346,7 +357,8 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
      :rel==="khắc"?"Người phía bên kia dễ ép con hơn, con giữ ranh giới rõ khi trao đổi qua số này."
      :rel==="được sinh"?"Qua số này con dễ cho đi nhiều hơn nhận lại, con cân nhắc trước khi hứa giúp người ta."
      :"Qua số này con chủ động hơn người phía bên kia, con nói mềm một chút là việc trôi.")+"</p>"
-   +(ung.khong?"<p>Phía bên ngoài lúc này chưa rõ mặt, con kiểm chứng lời hứa bằng việc thật trước khi tin hẳn.</p>":"")],
+   +(ung.khong?"<p>Phía bên ngoài lúc này chưa rõ mặt, con kiểm chứng lời hứa bằng việc thật trước khi tin hẳn.</p>":"")
+   +"<p>"+frameMid+"</p>"],
   ["Điểm thuận",false,
    "<ul>"+thuan.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>"],
   ["Điểm lưu ý",false,
@@ -354,13 +366,15 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
   ["Chặng thử và kết luận",false,
    "<p>Thầy gợi ý con thử số này một chặng ngắn trước khi chốt việc lớn: dùng cho việc "+pur[0]+" trong khoảng một đến hai tuần, ghi lại ba điều — người ta có đáp lại nhanh không, việc có trôi không, tiền và giấy tờ có rõ không.</p>"
    +"<p><b>Nên làm:</b> dùng số cho việc đúng mặt thuận, nói rõ ràng từ đầu, giữ giấy tờ và lời hứa bằng văn bản. <b>Nên chậm:</b> chốt tiền lớn, ký kết, đổi số hàng loạt khi kết quả còn chưa rõ. <b>Nên tránh:</b> đổi số chỉ vì một lần xem, vì đổi số kéo theo ngân hàng, giấy tờ, người thân. Thầy không hù con đổi số.</p>"
-   +"<p><b>Kết luận của thầy:</b> "+levelTitle+" "+levelNext+" "+levelRetry+" Phần mở thêm ở dưới xét số này cùng ngày giờ sinh của con.</p>"]
+   +"<p><b>Kết luận của thầy:</b> "+levelTitle+" "+levelNext+" "+levelRetry+" Phần mở thêm ở dưới xét số này cùng ngày giờ sinh của con.</p>"
+   +"<p><b>Thầy dặn con:</b> "+frameClose+"</p>"
+   +"<p><b>Thầy hỏi con:</b> Số này con đang dùng cho việc gì là chính, để thầy dặn kỹ hơn cho con?</p>"]
  ];
  var chips=sections.map(function(s,i){return "<a class='lh-chip' href='#lh-sec-"+i+"'>"+s[0]+"</a>";}).join("");
  var body=sections.map(function(s,i){
   return "<details class='lh-sec' id='lh-sec-"+i+"'"+(s[1]?" open":"")+"><summary>"+s[0]+"</summary><div class='lh-sec-body'>"+s[2]+"</div></details>";
  }).join("");
- return "<div class='lh-sum' data-ket-luan='"+levelKey+"'><p class='lh-sum-title'>"+levelTitle+"</p>"
+ return "<div class='lh-sum' data-ket-luan='"+levelKey+"'><p>"+frameOpen+"</p><p class='lh-sum-title'>"+levelTitle+"</p>"
   +"<p>Số "+masked+" · mặt con chọn: "+pur[0]+". "+levelWhy+"</p>"
   +"<p>"+levelNext+" "+levelRetry+"</p>"
   +(nearNote?"<p>"+nearNote+"</p>":"")
