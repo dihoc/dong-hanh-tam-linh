@@ -40,7 +40,7 @@ function init(cv, mini) {
   renderer.toneMappingExposure = 0.94;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-  MAX_ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  MAX_ANISO = Math.min(mini ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
   const scene = new THREE.Scene();
   const pmrem = mini ? null : new THREE.PMREMGenerator(renderer);
   const roomEnv = mini ? null : new RoomEnvironment();
@@ -306,7 +306,7 @@ function init(cv, mini) {
      Lu dong chan/quai/hoa van/tro vom; nhang chan do than huong dau chay,
      nhap la mot cay bay vao cam xuong tro nay nhe, khoi theo tung cay. ---- */
   const bowlG = new THREE.Group(); bowlG.position.set(0, 0, isAltar ? 1.54 : 1.55); bowlG.scale.setScalar(isAltar ? 0.99 : 1.25); root.add(bowlG);
-  const bronzeTex = canvasTex(bowlHidden ? 64 : 512, bowlHidden ? 64 : 256, (x, w, h) => { if (bowlHidden) return;
+  const bronzeTex = canvasTex(bowlHidden ? 64 : mini ? 256 : 512, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return; if (mini) { x.scale(.5, .5); w = 512; h = 256; }
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#9a743f"); g.addColorStop(0.45, "#7d5a2e");
     g.addColorStop(0.75, "#8f6a38"); g.addColorStop(1, "#5e421f");
@@ -375,7 +375,7 @@ function init(cv, mini) {
     }
     bowlG.add(studs);
   }
-  const luMedTex = canvasTex(bowlHidden ? 64 : 256, bowlHidden ? 64 : 256, (x) => { if (bowlHidden) return;
+  const luMedTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 256, bowlHidden ? 64 : mini ? 128 : 256, (x) => { if (bowlHidden) return; if (mini) x.scale(.5, .5);
     x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fillStyle = "#6e2418"; x.fill();
     x.lineWidth = 8; x.strokeStyle = "#d9a94f"; x.stroke();
     x.fillStyle = "#f7e8c9"; x.font = "128px Georgia,serif";
@@ -384,7 +384,7 @@ function init(cv, mini) {
   const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, mini ? 24 : 40),
     new THREE.MeshStandardMaterial({ map: luMedTex, transparent: true, roughness: 0.5, metalness: 0.25 }));
   luMed.position.set(0, 0.25, 0.416); bowlG.add(luMed);
-  const ashTex = canvasTex(bowlHidden ? 64 : 256, bowlHidden ? 64 : 256, (x, w, h) => { if (bowlHidden) return;
+  const ashTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 256, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return; if (mini) { x.scale(.5, .5); w = 256; h = 256; }
     x.fillStyle = "#b3a58c"; x.fillRect(0, 0, w, h);
     for (let i = 0; i < 2400; i++) {
       x.fillStyle = rnd() > 0.55 ? "rgba(240,232,214,.5)" : "rgba(90,78,58,.4)";
@@ -408,7 +408,7 @@ function init(cv, mini) {
     litCount = Math.max(0, Math.min(3, ev.detail.count | 0)); kick(); } });
   /* cay nhang that: chan tre son do, dai vang, than huong nau den phu bot,
      dau tro xam, than hong phat sang; pivot o diem cam vao tro */
-  const powderTex = canvasTex(bowlHidden ? 64 : 128, bowlHidden ? 64 : 256, (x, w, h) => { if (bowlHidden) return;
+  const powderTex = canvasTex(bowlHidden ? 64 : mini ? 64 : 128, bowlHidden ? 64 : mini ? 128 : 256, (x, w, h) => { if (bowlHidden) return;
     x.fillStyle = "#3b2517"; x.fillRect(0, 0, w, h);
     for (let i = 0; i < 1600; i++) {
       x.fillStyle = rnd() > 0.5 ? "rgba(122,84,48,.55)" : "rgba(16,8,3,.6)";
@@ -416,11 +416,12 @@ function init(cv, mini) {
     }
   });
   powderTex.wrapS = powderTex.wrapT = THREE.RepeatWrapping; powderTex.repeat.set(2, 3);
-  const glowTex2 = canvasTex(bowlHidden ? 64 : 128, bowlHidden ? 64 : 128, (x) => { if (bowlHidden) return;
+  const glowTex2 = canvasTex(bowlHidden ? 64 : mini ? 64 : 128, bowlHidden ? 64 : mini ? 64 : 128, (x) => { if (bowlHidden) return; if (mini) x.scale(.5, .5);
     const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
     g.addColorStop(0, "rgba(255,150,60,.95)"); g.addColorStop(0.35, "rgba(255,90,25,.45)");
     g.addColorStop(1, "rgba(255,90,25,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
   }, 1);
+  glowTex2.generateMipmaps = false; glowTex2.minFilter = THREE.LinearFilter;
   const stickSpots = [
     { x: -0.078, z: 0.022, tz: 0.075, tx: -0.045, len: 0.70 },
     { x: 0, z: -0.038, tz: -0.018, tx: 0.035, len: 0.77 },
@@ -461,11 +462,12 @@ function init(cv, mini) {
       tip: new THREE.Vector3(spot.x * bowlG.scale.x, (0.47 + spot.len) * bowlG.scale.x, bowlG.position.z + spot.z * bowlG.scale.x) };
   });
   /* bui tro bay + vong tro khi cay nhang cam xuong */
-  const smokeTex = canvasTex(bowlHidden ? 64 : 128, bowlHidden ? 64 : 128, (x) => { if (bowlHidden) return;
+  const smokeTex = canvasTex(bowlHidden ? 64 : mini ? 64 : 128, bowlHidden ? 64 : mini ? 64 : 128, (x) => { if (bowlHidden) return; if (mini) x.scale(.5, .5);
     const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
     g.addColorStop(0, "rgba(242,233,218,.85)"); g.addColorStop(0.55, "rgba(232,220,200,.38)"); g.addColorStop(1, "rgba(240,230,215,0)");
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
   }, 1);
+  smokeTex.generateMipmaps = false; smokeTex.minFilter = THREE.LinearFilter;
   const ashPuffs = []; let puffActive = false;
   for (let i = 0; i < 12; i++) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex,
@@ -622,7 +624,7 @@ function init(cv, mini) {
   let visible = true, rafOn = false, frameNo = 0;
   const clock = new THREE.Clock();
   function kick() { if (!rafOn && visible && !document.hidden && !ctxLost) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
-  new IntersectionObserver(en => { visible = en[0].isIntersecting; kick(); }).observe(cv);
+  new IntersectionObserver(en => { visible = en[0].isIntersecting && en[0].intersectionRatio >= 0.02; kick(); }, { threshold: [0, 0.02] }).observe(cv);
   document.addEventListener("visibilitychange", kick);
 
   const easeOut = k => 1 - Math.pow(1 - k, 3);
@@ -773,8 +775,8 @@ function init(cv, mini) {
     camera.position.x = px * 0.35;
     camera.position.y = (isBurner ? 1.62 : isAltar ? 2.42 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
     if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.16, 0.25); else camera.lookAt(0, 1.32, 0);
-    if (mini || reduced || frameNo % ((shake > 0.02 || shakeTarget ||
-      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : 3) === 1)
+    if (!mini && (reduced || frameNo % ((shake > 0.02 || shakeTarget ||
+      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : 3) === 1))
       renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
     const busy = !reduced || shakeTarget || shake > 0.01 ||
