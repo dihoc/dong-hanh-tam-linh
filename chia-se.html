@@ -143,8 +143,8 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 <p class="note" id="shareCredit" aria-live="polite"></p>
 <p class="note" id="shareStats" aria-live="polite"></p>
 <div class="invite">
-<span>Mã mời của con:</span><b id="shareCode">…</b>
-<button id="copyInviteBtn" type="button">Sao chép link mời</button>
+<span>Mã mời của con:</span><b id="shareCode" style="color:#173831">…</b><!--kiemKhach2048-->
+<button id="copyInviteBtn" type="button" style="display:none">Sao chép link mời</button>
 <span id="copyThanks" aria-live="polite"></span>
 </div>
 </section>
@@ -171,7 +171,7 @@ function apiCall(path,body){var tok=sessionTok();
   headers:Object.assign({'Content-Type':'application/json'},tok?{'Authorization':'Bearer '+tok}:{}),
   body:body?JSON.stringify(body):undefined}).then(function(r){return r.json()})}
 function render(){
- $('shareCode').textContent=server?server.code:(sessionTok()?'Thầy đang lấy mã mời của con…':'Đăng nhập để thầy cấp mã mời');/*kiemkhach1648*/
+ $('copyInviteBtn').style.display=server?'':'none';/*kiemKhach2048*/$('shareCode').textContent=server?server.code:(sessionTok()?'Thầy đang lấy mã mời của con…':'Đăng nhập để thầy cấp mã mời');/*kiemkhach1648*/
  /*banC2001: header/authBtn da go gon1819*/
  if(server)$('shareStats').textContent='Tháng này con đã nhận '+server.monthEarned+'/'+server.monthCap+' điểm từ chia sẻ và mời bạn bè. Con đã mời '+server.invitedCredited+' người bạn mới xem xong lượt đầu.'+(server.sharesPending?' Thầy đang xem '+server.sharesPending+' bài của con.':'');
  else if(!sessionTok())$('shareStats').textContent='Con đăng nhập trước khi gửi link nhé, để thầy cộng điểm vào tài khoản của con, đổi máy cũng không mất.';
