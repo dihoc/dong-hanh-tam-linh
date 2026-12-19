@@ -254,7 +254,7 @@ function init(cv, mini) {
       heroFaceGeo = new THREE.PlaneGeometry(0.8, 2.9);
       heroCoreMat = new THREE.MeshStandardMaterial({ color: 0xb98d4a, roughness: 0.75 }); }
     const tex = heroTexture(d);
-    tex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+    tex.anisotropy = MAX_ANISO;
     heroFaceMat = new THREE.MeshBasicMaterial({ map: tex });
     const core = shadowed(new THREE.Mesh(heroCoreGeo, heroCoreMat));
     const face = new THREE.Mesh(heroFaceGeo, heroFaceMat);
@@ -570,7 +570,10 @@ function init(cv, mini) {
     else if (dragging && (t === "pointercancel" || ev.timeStamp - dragT > 90)) dragVel = 0;
     dragging = false; dragId = null; tx=0; ty=0;
   }, { passive: true }));
-  if(!reduced) addEventListener("deviceorientation",ev=>{if(ev.gamma!=null&&ev.beta!=null&&visible&&!document.hidden&&!dragging){
+  let lastOrient=0;
+  if(!reduced) addEventListener("deviceorientation",ev=>{const now=performance.now();
+    if(now-lastOrient<50)return; lastOrient=now;
+    if(ev.gamma!=null&&ev.beta!=null&&visible&&!document.hidden&&!dragging){
     const dz=v=>Math.abs(v)<0.05?0:v;
     tx=dz(Math.max(-1,Math.min(1,ev.gamma/28)));ty=dz(Math.max(-1,Math.min(1,(ev.beta-45)/35)));}},{passive:true});
 
@@ -638,7 +641,7 @@ function init(cv, mini) {
     for (let li = 0; li < lanterns.length; li++) { const L = lanterns[li];
       L.g.rotation.z = reduced ? 0 : Math.sin(t * 0.8 + L.ph) * 0.045;
       L.g.rotation.x = reduced ? 0 : Math.cos(t * 0.63 + L.ph) * 0.03;
-      L.pl.intensity = reduced?9:9 + Math.sin(t * 3.1 + L.ph * 3) * 1.1 + Math.sin(t * 5.3 + L.ph) * 0.5;
+      if (!mini) L.pl.intensity = reduced?9:9 + Math.sin(t * 3.1 + L.ph * 3) * 1.1 + Math.sin(t * 5.3 + L.ph) * 0.5;
     }
     smokeAmt += ((litCount / 3) - smokeAmt) * (1 - Math.exp(-dt * 1.6));
     /* nhang bay vao cam xuong tro: bay vong cung -> cam dip -> nay rung tat dan */
@@ -689,8 +692,8 @@ function init(cv, mini) {
       ashRipple.material.opacity = (1 - rk) * 0.65;
       ashRipple.visible = rk < 1; }
     tapRing.visible = (isBurner || isAltar) && litCount < 3;
-    if (tapRing.visible && !reduced) { const pu = 1 + Math.sin(t * 2.6) * 0.07;
-      tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + Math.sin(t * 2.6) * 0.3; }
+    if (tapRing.visible && !reduced) { const tp = Math.sin(t * 2.6), pu = 1 + tp * 0.07;
+      tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + tp * 0.3; }
     emberLight.intensity = (isTube && !isAltar) ? 0 : smokeAmt * (reduced ? 2.2 : 2.2 + Math.sin(t * 3.4) * 0.5);
     dust.visible = quality.level < 2;
     { const dn = mini ? (quality.level ? 40 : 60) : (quality.level ? 90 : 190);
