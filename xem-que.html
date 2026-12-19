@@ -98,7 +98,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 .dhShare>div:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
 .dhShare a,.dhShare button{min-height:56px!important;height:100%!important;color:#fff!important;font-size:17px!important;line-height:1.35!important}
 [data-dh-share-msg]{color:#43564d!important;font-size:16px!important;line-height:1.55!important}
-</style><!--banB2001--></head><body>
+</style><!--banB2001--><style>/*kiemKhach2243: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main .card,main .libcard,main .que,main section,main article,main .packCard{opacity:1!important}</style></head><body>
 <a class="skip" href="#noi-dung">Mời con tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Xem quẻ</h1>
@@ -139,4 +139,4 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219chanTrang2246" defer></script>
-<script src="dai-tu.js?v=20261219kiemKhach2200b" defer></script></body></html>
+<script src="dai-tu.js?v=20261219kiemKhach2200b" defer></script><script>/*kiemKhach2243: khach ngoai ngu thay ro phan chua dich, CTA giu ?lang= thay vi rot ve tieng Viet im lang*/(function(){try{var lang=new URLSearchParams(location.search).get("lang");if(!lang||["en","th","ko","ja","es"].indexOf(lang)<0)return;document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(!h||/^(https?:|#|mailto:)/.test(h)||h.indexOf("lang=")>=0)return;a.setAttribute("href",h+(h.indexOf("?")>=0?"&":"?")+"lang="+lang)});var note={en:"Some parts below are still in Vietnamese. We are translating them step by step.",th:"บางส่วนด้านล่างยังเป็นภาษาเวียดนาม เรากำลังแปลทีละขั้น",ko:"아래 일부는 아직 베트남어로 되어 있습니다. 단계별로 번역 중입니다.",ja:"以下の一部はまだベトナム語です。順次翻訳しています。",es:"Algunas partes de abajo aún están en vietnamita. Las estamos traduciendo paso a paso."}[lang];var h=document.querySelector("main h1");if(h&&note){var p=document.createElement("p");p.textContent=note;p.style.cssText="font-weight:700;color:#173831!important;background:#FFF3D6;border:1px solid #E3C98F;border-radius:12px;padding:12px 16px";h.parentNode.insertBefore(p,h.nextSibling)}}catch(e){}})();</script></body></html>
