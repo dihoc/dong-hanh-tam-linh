@@ -39,7 +39,7 @@ footer.site a{color:#f3d98b}
 footer.site p{max-width:860px;margin:8px auto}
 #palmPreview{max-width:100%;border-radius:14px;margin-top:12px}
 @media(max-width:640px){h1{font-size:27px}.authBtn{flex:1 1 100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}#palmClear[hidden],#palmPreview[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219l"></head><body>
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <header class="site"><div class="bar">
@@ -51,7 +51,7 @@ footer.site p{max-width:860px;margin:8px auto}
 </nav></header>
 <main id="noi-dung" tabindex="-1">
 <h1>Xem chỉ tay</h1>
-<p>Con tự nhìn bàn tay của con theo hướng dẫn ở dưới nhé. Cách này giúp con ngẫm lại tính cách và thói quen của con, thầy không nói về bệnh tật hay tuổi thọ đâu.</p>
+<p>Con tự nhìn bàn tay của con theo hướng dẫn ở dưới nhé. Cách này giúp con ngẫm lại tính cách và thói quen của con, thầy không nói về bệnh tật hay tuổi thọ đâu.</p><p>Con đọc phần hướng dẫn và xem ảnh tay trên máy này miễn phí. Nếu con muốn hỏi thầy thêm, con dùng 10 điểm cho mỗi lượt hỏi. Khách mới được tặng 100 điểm.</p><!--kiemkhach1748-->
 <div class="card"><h2>Con nhìn tay con từng bước nhé</h2>
 <p><b>Bước 1.</b> Con mở lòng bàn tay, để dưới ánh sáng rõ. Con nhìn đường cong ôm quanh ngón cái: đường này rõ và dài thường cho thấy con có sức bền, việc gì cũng cố làm cho xong.</p>
 <p><b>Bước 2.</b> Con nhìn đường ngang ở giữa lòng bàn tay: đường này thẳng thường cho thấy con nghĩ kỹ trước khi làm, đường này cong thường cho thấy con giàu cảm xúc.</p>
@@ -61,8 +61,7 @@ footer.site p{max-width:860px;margin:8px auto}
 <p class="note">Đây là gợi ý để con tự ngẫm thôi nhé, không phải lời phán chắc về đời con.</p></div>
 <div class="card"><h2>Con xem ảnh tay ngay trên máy này</h2>
 <p>Con chọn một ảnh bàn tay để nhìn cho rõ. Ảnh chỉ hiện trên máy của con, không tải đi đâu, con xoá lúc nào cũng được.</p>
-<label for="palmFile">Chọn ảnh bàn tay của con</label>
-<input id="palmFile" type="file" accept="image/*">
+<label for="palmFile" style="display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 18px;border:1.5px solid #8c2f22;border-radius:12px;background:#fffdf6;color:#8c2f22;font-weight:800;font-size:18px;cursor:pointer;text-align:center">Chạm vào đây để chọn ảnh bàn tay</label><input id="palmFile" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><p class="note" id="palmName">Con chưa chọn ảnh nào.</p>
 <img id="palmPreview" alt="Ảnh bàn tay con vừa chọn, chỉ hiện trên máy của con" hidden>
 <p id="palmMeasure" aria-live="polite"></p>
 <p><button class="btn" id="palmClear" type="button" hidden>Xoá ảnh này</button></p>
@@ -76,12 +75,12 @@ footer.site p{max-width:860px;margin:8px auto}
  f.addEventListener("change",function(){
   var note=document.getElementById("palmMeasure");
   if(url)URL.revokeObjectURL(url);
-  if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;return}
+  var pn=document.getElementById("palmName");if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;if(pn)pn.textContent="Con chưa chọn ảnh nào.";return}
   var file=f.files[0];
   if(file.type&&file.type.indexOf("image/")!==0){img.hidden=true;clr.hidden=true;
    note.textContent="File này không phải ảnh con ạ. Con chọn một ảnh bàn tay (jpg hoặc png) giúp thầy nhé.";
    note.scrollIntoView({behavior:"smooth",block:"center"});return}
-  url=URL.createObjectURL(file);
+  if(pn)pn.textContent="Ảnh con đã chọn: "+file.name;url=URL.createObjectURL(file);
   img.onerror=function(){img.hidden=true;clr.hidden=true;
    note.textContent="Thầy chưa mở được ảnh này con ạ. Con chọn một ảnh bàn tay khác (jpg hoặc png) giúp thầy nhé.";
    note.scrollIntoView({behavior:"smooth",block:"center"});};
@@ -97,7 +96,7 @@ footer.site p{max-width:860px;margin:8px auto}
  });
  clr.addEventListener("click",function(){
   if(url)URL.revokeObjectURL(url);url=null;f.value="";img.removeAttribute("src");img.hidden=true;clr.hidden=true;
-  document.getElementById("palmMeasure").textContent="";
+  document.getElementById("palmMeasure").textContent="";var pn2=document.getElementById("palmName");if(pn2)pn2.textContent="Con chưa chọn ảnh nào.";
  });
 })();
 </script>

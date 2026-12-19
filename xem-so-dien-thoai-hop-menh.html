@@ -64,10 +64,10 @@ inp.addEventListener("input",function(){if(confirmed&&digits()!==confirmed){res.
  else if(GEN[taEl]===suEl){verdict="Lưu ý: quái trước sinh quái sau, dãy số thiên về cho đi; việc quan trọng con nên chậm một nhịp.";cls="#8c2f22";}
  else if(CTL[taEl]===suEl){verdict="Thuận: quái trước khắc được quái sau, nhịp dãy số nằm trong tay người dùng.";cls="#1d6b3a";}
  else{verdict="Lưu ý: quái sau khắc quái trước, nhịp dãy số hơi ép; con không cần đổi vội, chỉ nên cân nhắc khi chốt việc lớn.";cls="#8c2f22";}
- res.hidden=false;
+ /*kiemkhach1748*/res.hidden=false;
  res.innerHTML='<p style="font-size:20px"><b>Quẻ '+HEX[up][lo]+'</b> · hào động '+moving+'</p>'
  +'<p>Thầy chuẩn hoá số của con thành '+d+' rồi mới lập quẻ dịch từ dãy số, nên con ghi dạng 0 hay +84 đều ra cùng một quẻ. Phần đầu cộng '+a+', phần sau cộng '+b+'.</p><p>Nhận xét trên là quan hệ sinh khắc giữa hai quái trong quẻ, chưa phải bản mệnh của riêng con.</p>'
- +'<p style="color:'+cls+';font-weight:700">'+verdict+'</p>'
+ +'<p style="color:'+cls+';font-weight:700;line-height:1.75">'+verdict+'</p>'
  +'<p>Đây là phần xem miễn phí theo dãy số. Số hợp hay chưa còn tùy mệnh và thời vận của chính con nữa.</p>';
  combo.hidden=false;
  res.scrollIntoView({behavior:"smooth",block:"center"});
