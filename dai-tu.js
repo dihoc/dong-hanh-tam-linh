@@ -23,10 +23,12 @@ if(/xem-que\.html$/.test(path)){
     var msg=el('<p class="dt-search-msg" aria-live="polite" style="display:none;font-weight:700"></p>');
     s.appendChild(msg);
     s.querySelector("input").addEventListener("input",function(e){
-      var q=e.target.value.trim().toLowerCase(),shown=0;
+      var q=e.target.value.trim().toLowerCase().replace(/công việc/g,"việc"),shown=0;
+      var toks=q.split(/\s+/).filter(function(w){return w.length>1;});
       document.querySelectorAll("main .card").forEach(function(c){
         var t=(c.textContent||"").toLowerCase();
-        var ok=!q||t.indexOf(q)>=0;
+        var hit=toks.filter(function(w){return t.indexOf(w)>=0;}).length;
+        var ok=!q||hit>=Math.max(1,Math.ceil(toks.length/2)); /*kiemKhach2200b: khop theo tung chu, "cong viec moi" van ra the viec can quyet som*/
         c.style.display=ok?"":"none";if(ok)shown++;
       });
       msg.style.display=q&&!shown?"block":"none";
