@@ -84,22 +84,22 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 8 : 10, mini ? 44 : 72), gold));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 8, mini ? 44 : 64), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
   const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 36 : 40),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
-  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 32 : 44), woodTable));
+  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 32 : 40), woodTable));
   table.position.y = -0.1; root.add(table);
-  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 8, mini ? 32 : 44), gold));
+  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 8, mini ? 32 : 40), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
-  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 28 : 36), velvet));
+  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 28 : 32), velvet));
   cloth.position.y = 0.022; root.add(cloth);
-  const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, mini ? 6 : 8, mini ? 28 : 40), gold);
+  const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, 6, mini ? 28 : 36), gold);
   clothRing.rotation.x = Math.PI / 2; clothRing.position.y = 0.046; root.add(clothRing);
-  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 28 : 36), woodTable));
+  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 28 : 32), woodTable));
   pedestal.position.y = -0.36; root.add(pedestal);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 24 : 28),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
@@ -121,17 +121,17 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 40 : 56), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 40 : 48), woodDark));
   tubeG.add(tube);
   const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 20 : 28),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
   inner.rotation.x = -Math.PI / 2; inner.position.y = 1.6; tubeG.add(inner);
   [[1.66, 0.685], [0.17, 0.665]].forEach(([y, r]) => {
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, mini ? 6 : 8, mini ? 28 : 40), gold));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 6, mini ? 28 : 36), gold));
     band.rotation.x = Math.PI / 2; band.position.y = y; tubeG.add(band);
   });
   const redBand = shadowed(new THREE.Mesh(
-    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 28 : 40, 1, true), lacquer));
+    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 28 : 36, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
   const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 384, isBurner ? 64 : mini ? 256 : 384, (x) => { if (isBurner) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
@@ -151,7 +151,7 @@ function init(cv, mini) {
   const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 24 : 28),
     physMat({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
-  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 8, mini ? 24 : 36), gold));
+  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 6, mini ? 24 : 32), gold));
   medRing.position.copy(med.position); tubeG.add(medRing);
 
   /* ---- que xam (instanced) ---- */
@@ -277,10 +277,10 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 18 : 24, mini ? 12 : 18);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 18 : 20, mini ? 12 : 16);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
-  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 16);
+  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, 14);
   const lanTasselGeo = new THREE.CylinderGeometry(0.02, 0.075, 0.42, mini ? 8 : 10);
   const lanTasselMat = new THREE.MeshStandardMaterial({ color: 0xc0442c, roughness: 0.9 });
   [-2.15, 2.15].forEach((lx, li) => {
@@ -337,12 +337,12 @@ function init(cv, mini) {
     [0.33, 0.42], [0.385, 0.455], [0.40, 0.475], [0.375, 0.49], [0.34, 0.475],
     [0.325, 0.44], [0.32, 0.41]].map(p => new THREE.Vector2(p[0], p[1]));
   bowlG.add(shadowed(new THREE.Mesh(
-    new THREE.LatheGeometry(bowlProfile, mini ? 36 : 44), bronzeMat)));
+    new THREE.LatheGeometry(bowlProfile, mini ? 36 : 40), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
     const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 6, mini ? 28 : 40), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
   });
-  const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, mini ? 6 : 8, mini ? 28 : 36), bronzeDark));
+  const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, 6, mini ? 28 : 32), bronzeDark));
   footRing.rotation.x = Math.PI / 2; footRing.position.y = 0.06; bowlG.add(footRing);
   for (let i = 0; i < 3; i++) { /* ba chan lu */
     const a = Math.PI / 2 + i * Math.PI * 2 / 3;
@@ -392,7 +392,7 @@ function init(cv, mini) {
     g.addColorStop(0, "rgba(70,58,40,.55)"); g.addColorStop(1, "rgba(70,58,40,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 20 : 26, mini ? 10 : 13),
+  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 20 : 22, mini ? 10 : 11),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
   const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 6, mini ? 28 : 32),
@@ -479,7 +479,7 @@ function init(cv, mini) {
   const vaseG = new THREE.Group(); vaseG.position.set(isAltar ? 1.62 : 1.5, 0, isAltar ? -0.15 : 0.8); if (isAltar) vaseG.scale.setScalar(0.92); root.add(vaseG);
   const vaseProfile = [[0.001, 0], [0.19, 0], [0.26, 0.1], [0.27, 0.34], [0.15, 0.58], [0.13, 0.72], [0.17, 0.78]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 24 : 32),
+  vaseG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(vaseProfile, mini ? 24 : 28),
     physMat({ color: 0x9db8a4, roughness: 0.18, clearcoat: 0.9, clearcoatRoughness: 0.15 }))));
   const branchMat = new THREE.MeshStandardMaterial({ color: 0x4a2f1c, roughness: 0.95 });
   const blossomMat = new THREE.MeshStandardMaterial({ color: 0xf2b8c6, roughness: 0.7,
@@ -490,7 +490,7 @@ function init(cv, mini) {
     const dir = (b - 1) * 0.55;
     for (let k = 0; k < 5; k++) { pts.push(new THREE.Vector3(px, py, pz)); px += dir * 0.16 + (rnd() - .5) * .08; py += 0.24; pz += (rnd() - .5) * .1; }
     const curve = new THREE.CatmullRomCurve3(pts);
-    vaseG.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, mini ? 8 : 16, 0.02, mini ? 5 : 6), branchMat)));
+    vaseG.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, mini ? 8 : 14, 0.02, mini ? 5 : 5), branchMat)));
     for (let k = 0, nb = mini ? 5 : 9; k < nb; k++) {
       const p = curve.getPoint(0.35 + rnd() * 0.65);
       const br = 0.045 + rnd() * 0.03;
@@ -626,12 +626,12 @@ function init(cv, mini) {
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
         quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);
         if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;} resize();}}
-    shake += ((reduced?shakeTarget*0.12:shakeTarget) - shake) * (1-Math.exp(-dt*7));
-    const pk=reduced?0:(1-Math.exp(-dt*3)); px += (tx - px) * pk; py += (ty - py) * pk; if(reduced){px=0;py=0;}
+    { const shT = reduced?shakeTarget*0.12:shakeTarget; if (Math.abs(shT-shake)>0.0001) shake += (shT-shake)*(1-Math.exp(-dt*7)); else shake = shT; }
+    if(reduced){px=0;py=0;} else if (Math.abs(tx-px)>0.0001||Math.abs(ty-py)>0.0001){ const pk=1-Math.exp(-dt*3); px += (tx-px)*pk; py += (ty-py)*pk; } else { px=tx; py=ty; }
     const sway = reduced ? 0 : Math.sin(t * 0.55) * 0.035;
     root.rotation.y = sway + px * 0.14;
     root.rotation.x = py * 0.045;
-    if (!reduced) { tubeG.rotation.y += dt * ((0.42 + shake * 2.6) * (quality.level ? 0.65 : 1) + dragVel); if (!dragging) dragVel *= Math.exp(-dt * 1.8); }
+    if (!reduced) { tubeG.rotation.y += dt * ((0.42 + shake * 2.6) * (quality.level ? 0.65 : 1) + dragVel); if (!dragging && dragVel) { dragVel *= Math.exp(-dt * 1.8); if (Math.abs(dragVel)<0.0001) dragVel=0; } }
     if (shake > 0.001) { tubeG.rotation.z = shake * Math.sin(t * 42) * 0.085;
       tubeG.rotation.x = shake * Math.cos(t * 37) * 0.05; } else { tubeG.rotation.z = 0; tubeG.rotation.x = 0; }
     tubeG.position.y = 0.045 + (shake > 0.001 ? shake * Math.abs(Math.sin(t * 26)) * 0.09 : 0) + (reduced?0:Math.sin(t*1.15)*0.012);
@@ -647,7 +647,7 @@ function init(cv, mini) {
       L.g.rotation.x = reduced ? 0 : Math.cos(t * 0.63 + L.ph) * 0.03;
       if (!mini) L.pl.intensity = reduced?9:9 + Math.sin(t * 3.1 + L.ph * 3) * 1.1 + Math.sin(t * 5.3 + L.ph) * 0.5;
     }
-    smokeAmt += ((litCount / 3) - smokeAmt) * (1 - Math.exp(-dt * 1.6));
+    { const smT = litCount/3; if (Math.abs(smT-smokeAmt)>0.0001) smokeAmt += (smT-smokeAmt)*(1-Math.exp(-dt*1.6)); else smokeAmt = smT; }
     /* nhang bay vao cam xuong tro: bay vong cung -> cam dip -> nay rung tat dan */
     for (let ii = 0; ii < incenseSticks.length; ii++) { const st = incenseSticks[ii];
       const should = ii < litCount;
