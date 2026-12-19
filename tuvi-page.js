@@ -122,7 +122,7 @@ function gridHTML(ds){
    "<span class=\"lsHead\"><span class=\"lsZodiac\" aria-hidden=\"true\">"+CON_GIAP[chi]+"</span><span class=\"lsCanChi\">"+CAN[pl.can]+" "+pl.chiName+"</span>"+
    (dvAge[chi]!=null?"<span class=\"lsDv\" title=\"Tuổi bắt đầu giai đoạn mười năm\">"+dvAge[chi]+"</span>":"")+"</span>"+
    "<span class=\"lsPalace\">"+esc(pl.name.toUpperCase())+(pl.isThan?" <i>THÂN</i>":"")+
-   "<span class=\"lsTone\">"+(sc>=6?"Thuận":sc>=5?"Bình hoà":"Lưu ý")+"</span></span>"+
+   "<span class=\"lsTone\">"+(sc>=8?"Thuận":sc>=6?"Khá thuận":sc>=5?"Bình hoà":"Lưu ý")/*kiemKhach2200: nhan hien khop nhan doc*/+"</span></span>"+
    (pl.mainStars.length?pl.mainStars.map(function(s){
      var cls="lsMain "+(s.bright==="H"?"lsMainDim":(s.bright==="M"||s.bright==="V")?"lsMainBright":"lsMainMid");
      return "<span class=\""+cls+"\">"+starLine(s)+"</span>"}).join("")
@@ -309,7 +309,7 @@ function computeFrom(b){
   sessionStorage.removeItem("dhtl_subject_confirmed");
   sessionStorage.removeItem("dhtl_subject_removed");
  }catch(e){}
- if(askBtn){askBtn.style.display="flex";askBtn.textContent=subject==="self"?"Hỏi vị thầy về lá số này":"Hỏi vị thầy về lá số của "+label;}
+ if(askBtn){askBtn.style.display="flex";askBtn.textContent=(subject==="self"?"Hỏi vị thầy về lá số này":"Hỏi vị thầy về lá số của "+label)+" · câu đầu miễn phí, hỏi thêm 10 điểm";}
  return true;}
 function fillForm(b){
  if(!b||!form)return;
