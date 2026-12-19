@@ -876,10 +876,10 @@ let fuPendingRef=null;
   if(!dev){dev="dev"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
     try{localStorage.setItem("dhtl_device",dev);}catch(e){}}
   const btn=$("xamBtn"),msg=$("xamMsg"),res=$("xamResult"),wrap=$("xamTubeWrap");
-  let drawn=null,keoTries=0,xamPhase="ritual"; /* xamPhase1601: ritual|drawing|hero|keo|show - cham canh khong bao gio rut lai khi dang xem que/luan */
+  let drawn=null,keoTries=0,xamPhase="ritual",xamLockY=0; /* xamHero1733: khai bao xamLockY, thieu la heroShow chet giua chung duoi use strict */ /* xamPhase1601: ritual|drawing|hero|keo|show - cham canh khong bao gio rut lai khi dang xem que/luan */
   /* An ket qua hoan toan toi khi xong xin xam (thay phe 10:29):
      thap nhang khan lac que gieo keo ung moi hien luan + hoi them. */
-  function hideResult(){ document.body.classList.remove("xamShowResult"); document.body.classList.remove("xamKeo"); res.hidden=true; res.innerHTML=""; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="";xc.style.display="";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=false; }
+  function hideResult(){ try{hideStick();}catch(e){} document.body.classList.remove("xamShowResult"); document.body.classList.remove("xamKeo"); res.hidden=true; res.innerHTML=""; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="";xc.style.display="";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=false; }
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   /* xamRetry1444 19/12 14:44 thay: lac khong ra que, mang chap chon.
      Tu thu lai nhieu duong truoc khi bao loi: JSON+phien, roi text/plain
@@ -927,8 +927,10 @@ let fuPendingRef=null;
          {ct:"application/json",auth:true,ns:true}]
       : [{ct:"application/json",auth:!!token},{ct:"text/plain;charset=UTF-8",auth:false},
          {get:true,ns:true},{ct:"application/json",auth:false,ns:true}];
+    let settled=false; /* xamHero1733 */
     const staggered=paths.map((t,i)=>new Promise((resolve,reject)=>{
-      setTimeout(()=>{ if(i>0&&opt.onRetry)opt.onRetry(i); one(t).then(resolve,reject); },i*700);
+      setTimeout(()=>{ if(settled)return; if(i>0&&opt.onRetry)opt.onRetry(i);
+        one(t).then(v=>{settled=true;resolve(v);},reject); },i*700);
     }));
     try{ return await Promise.any(staggered); }
     catch(e){ throw (e&&e.errors&&e.errors[0])||e||new Error("xam"); }
@@ -961,12 +963,15 @@ let fuPendingRef=null;
       +'<div class="xsTho">'+st.tho.map(escX).join("<br>")+'</div>'; }
   function hideStick(){ const o=$("xamStick"); if(o)o.hidden=true; }
   function heroShow(d,next,ms){ xamPhase="hero"; hideResult(); stickOverlay(d.stick);
-    document.getElementById("xamScene").scrollIntoView({behavior:"auto",block:"center"});
-    lockScroll();
-    dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
+    /* xamHero1733 19/12 17:32 thay chup: the que 92 de canh, nut ket
+       "dang lac", khong luan duoi. Hen gio buoc tiep truoc, cuon/khoa
+       boc try rieng: loi hieu ung khong bao gio chan gieo keo/luan. */
     btn.disabled=true; btn.textContent="Quẻ đã rơi ra, con xem tên quẻ nhé";
     msg.textContent="Quẻ xăm của con đây: số "+d.stick.so+", "+d.stick.ten+", hạng "+d.stick.hangTen+".";
-    setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:(ms||4600)); }
+    setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:(ms||4600));
+    try{ document.getElementById("xamScene").scrollIntoView({behavior:"auto",block:"center"}); }catch(e){}
+    try{ lockScroll(); }catch(e){}
+    try{ dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick})); }catch(e){} }
   function show(d,already){ xamPhase="show"; hideStick(); unlockScroll(); document.body.classList.remove("xamKeo"); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none"; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="static";xc.style.display="none";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
@@ -1142,6 +1147,10 @@ let fuPendingRef=null;
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
       heroShow(d,()=>keoStep(d),2600);
     }catch(e){
+      if(drawn&&(xamPhase==="hero"||xamPhase==="keo")){ /* xamHero1733 */
+        drawing=false; wrap.classList.remove("shaking");
+        if(drawn.already&&drawn.reading)show(drawn,true); else keoStep(drawn);
+        return; }
       /* xamLocal1728: may chu khong cham duoc thi rut ngay tren may con,
          que van hien, khong bao mang chap chon. Ghi ma loi nho de doi chieu. */
       const d=xamLocalDraw($("xamWish").value.trim());
