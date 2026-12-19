@@ -369,3 +369,16 @@ html.dh-reduced main .card,html.dh-reduced .dh-hero{transform:none!important}
   main .card,main .libcard,main .que,.dh-hero,.stage{transform:none!important;will-change:auto}
   .dh-bottomnav a,button,.btn{transition:none!important}
 }
+
+/* P0 tuong phan hoi dong 3D 19/12: component toi cu lo tren nen kem */
+.balanceNum,.earn a{color:var(--muc,#2b2118)!important}
+.streak,.balanceRow .lbl{color:var(--muc-nhat,#5d5041)!important}
+.week span{background:#f3ead9!important;color:var(--muc,#2b2118)!important}
+.btn.ghost{color:var(--son,#8c2f22)!important;background:transparent!important;
+  border:1.5px solid var(--son,#8c2f22)!important}
+nav.menu #fontBtn,nav.menu #langSel{color:#f3dfae!important;background:rgba(255,240,210,.08)!important}
+#navAsk{color:#f3dfae!important}
+.jitem,.shareCard,.modeCard,.dh-card,.methodCard,details,nav.toc{
+  background:linear-gradient(180deg,#fffdf6,#faf3e2)!important;color:var(--muc,#2b2118)!important;
+  border:1px solid #e3d3ae!important;border-radius:18px!important;box-shadow:var(--dh-shadow)}
+:root{color-scheme:light}
