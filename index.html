@@ -369,6 +369,23 @@ html body.homeApp:not(.xamShowResult) .xamControls{margin-top:auto!important;pad
 html body.homeApp:not(.xamShowResult) #xamWish{min-height:48px!important;font-size:16px!important;margin-bottom:8px!important}
 html body.homeApp:not(.xamShowResult) #xamBtn{white-space:nowrap!important;font-size:clamp(15.5px,4.6vw,19px)!important;min-height:56px!important;padding:0 10px!important}
 html body.homeApp:not(.xamShowResult) #xamMsg{min-height:20px!important;margin-top:4px!important;font-size:14px!important}
+
+/* xamMau1915 19/12 19:15 thay gui mau: sen vang hai ke, tieu de, mot
+   dong mien phi, canh to giua man, ba vach sang dan, o khan nen toi
+   vien vang, nut do cam mot dong theo tung nen. */
+html body.homeApp:not(.xamShowResult) .xamLotus{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:2px}
+html body.homeApp:not(.xamShowResult) .xamLotus i{height:1px;width:64px;background:linear-gradient(90deg,transparent,#d9a94f)}
+html body.homeApp:not(.xamShowResult) .xamLotus i:last-child{background:linear-gradient(90deg,#d9a94f,transparent)}
+html body.homeApp:not(.xamShowResult) .xamLotus span{font-size:20px;filter:sepia(1) saturate(2.2) hue-rotate(2deg) brightness(1.15)}
+html body.homeApp:not(.xamShowResult) .xamHead h2{font-size:27px!important}
+html body.homeApp:not(.xamShowResult) .xamHead .xamSub{font-size:15px!important;color:#d8c39a!important}
+html body.homeApp:not(.xamShowResult) .xamTicks{display:flex;align-items:center;justify-content:center;gap:7px;margin:2px 0 10px;color:#e6d3ab;font-size:14.5px}
+html body.homeApp:not(.xamShowResult) .xamTicks b{width:26px;height:4px;border-radius:99px;background:rgba(217,169,79,.28);transition:background .4s,box-shadow .4s}
+html body.homeApp:not(.xamShowResult) .xamTicks b.on{background:#f0b84a;box-shadow:0 0 10px rgba(240,184,74,.85)}
+html body.homeApp:not(.xamShowResult) .xamTicks span{margin-left:6px;letter-spacing:.02em}
+html body.homeApp:not(.xamShowResult) #xamWish{background:rgba(26,17,10,.72)!important;border:1.5px solid rgba(217,169,79,.65)!important;color:#f5efe4!important;text-align:center}
+html body.homeApp:not(.xamShowResult) #xamWish::placeholder{color:#c8ab7d}
+html body.homeApp:not(.xamShowResult) #xamBtn{background:linear-gradient(180deg,#c24a24,#9c3418)!important;border-radius:999px!important;min-height:60px!important}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219m"><link rel="stylesheet" href="dai-tu.css?v=20261219xamCu1850"><!--daiTu1840 xamCu1850--></head>
 <body class="homeApp">
@@ -376,17 +393,17 @@ html body.homeApp:not(.xamShowResult) #xamMsg{min-height:20px!important;margin-t
 
 
   <section id="xamBox" aria-label="Xin xăm mỗi ngày">
-    <div class="xamHead"><h2>Xin xăm hôm nay</h2>
-    <p class="xamSub">Thắp ba nén nhang, khấn một việc, rồi lắc ống xăm. Mỗi ngày một quẻ miễn phí.</p></div>
+    <div class="xamHead"><div class="xamLotus" aria-hidden="true"><i></i><span>🪷</span><i></i></div><h2>Xin xăm hôm nay</h2>
+    <p class="xamSub">Mỗi ngày một quẻ miễn phí</p></div>
     <div id="xamScene" role="button" tabindex="0" aria-label="Bàn thờ xin xăm, chạm lư hương thắp từng nén nhang, đủ ba nén rồi chạm lắc ống xăm"><canvas id="xamCanvas" data-dh3d="altar" aria-hidden="true"></canvas><div id="xamGlow" aria-hidden="true"></div><div id="xamSmoke" aria-hidden="true"><i></i><i></i><i></i></div><div id="luHint" aria-hidden="true">🪔 Chạm lư hương thắp nhang</div><div id="xamTubeWrap" aria-hidden="true">
       <div id="xamSticks"></div>
       <div id="xamTube"></div>
       <div id="xamFall"></div>
     </div></div>
     <div class="xamControls">
-    <p class="xamHint">Chạm vào lư hương dưới ống xăm để thắp đủ ba nén nhang, khấn một việc, rồi mới lắc ống xăm</p>
-    <input id="xamWish" type="text" maxlength="300" placeholder="Việc con muốn khấn hỏi (không bắt buộc)…" aria-label="Việc con muốn hỏi">
-    <button id="xamBtn" type="button">Thắp nhang khấn xin · Miễn phí hôm nay</button>
+    <div class="xamTicks" aria-hidden="true"><b></b><b></b><b></b><span>Ba nén nhang · Một lời khấn</span></div>
+    <input id="xamWish" type="text" maxlength="300" placeholder="Lời khấn (không bắt buộc)" aria-label="Việc con muốn hỏi">
+    <button id="xamBtn" type="button">Thắp nén nhang đầu tiên</button>
     <p id="xamMsg" aria-live="polite"></p>
     </div>
     <div id="xamResult" hidden></div>
@@ -1103,7 +1120,7 @@ let fuPendingRef=null;
     if(drawing||xamPhase==="hero"||xamPhase==="show")return;
     if(lit<3){ msg.textContent="Con thắp đủ ba nén nhang ở lư hương dưới ống xăm, cúi đầu khấn một việc rồi mới lắc ống nhé.";
       btn.hidden=false; btn.disabled=false;
-      btn.textContent=lit===0?"Thắp nhang khấn xin · Miễn phí hôm nay":(lit===1?"Thắp nén nhang thứ hai":"Thắp nén nhang thứ ba");
+      btn.textContent=lit===0?"Thắp nén nhang đầu tiên":(lit===1?"Thắp nén nhang thứ hai":"Thắp nén nhang thứ ba");
       btn.onclick=ritual; return; }
     drawing=true; xamPhase="drawing"; btn.hidden=false; btn.disabled=true; btn.textContent="Thầy đang lắc ống xăm…"; wrap.classList.add("shaking");
     msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
@@ -1135,7 +1152,7 @@ let fuPendingRef=null;
   let lit=0,wantShake=false;
   function ritual(){
     if(lit<3){ lit++;
-      dispatchEvent(new CustomEvent("dhtl-incense",{detail:{count:lit}}));
+      dispatchEvent(new CustomEvent("dhtl-incense",{detail:{count:lit}})); document.querySelectorAll(".xamTicks b").forEach((t,i)=>t.classList.toggle("on",i<lit));
       const lh=document.getElementById("luHint"); if(lh){ if(lit<3) lh.textContent="🪔 Đã thắp "+lit+"/3 nén — chạm lư hương thắp tiếp"; else lh.hidden=true; }
       if(lit===1){ btn.textContent="Thắp nén nhang thứ hai"; msg.textContent="Nén nhang đầu đã thắp. Con tĩnh tâm, thắp nén thứ hai nhé."; }
       else if(lit===2){ btn.textContent="Thắp nén nhang thứ ba"; msg.textContent="Nén thứ hai đã thắp. Con thắp nốt nén thứ ba, lòng giữ một việc thôi nhé."; }
