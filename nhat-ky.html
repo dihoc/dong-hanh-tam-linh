@@ -193,7 +193,7 @@ var NHOM=[
 function doc(k){try{var s=localStorage.getItem(k);if(s==null)return null;
  try{return JSON.parse(s)}catch(e){return s}}catch(e){return null}}
 function dem(v){return Array.isArray(v)?v.length:0}
-function co(v){for(var k in v)if(v[k]!=null&&v[k]!=='')return true;return false}
+function co(v){for(var k in v){var x=v[k];if(x!=null&&x!==''&&!(Array.isArray(x)&&!x.length))return true}return false}/*kiemKhach0017b: mang rong la chua co du lieu, o chon tat*/
 function giaTri(nhom){var v={};nhom.khoa.forEach(function(k){v[k]=doc(k)});return v}
 function coDuLieu(nhom){return co(giaTri(nhom))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
