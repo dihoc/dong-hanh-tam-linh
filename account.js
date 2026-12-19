@@ -755,18 +755,25 @@
             msg.textContent = '';
             api('/cards/unlock', { method: 'POST', body: { card: btn.getAttribute('data-card') } })
               .then(function (d) {
+                /* sdtMo2020: khong co bai thi khong bao da mo; thu lai
+                   cung the khong tru trung (may chu giu theo the). */
+                if (!d || !d.content || String(d.content).length <= 20) throw { code: 'card_empty' };
                 unlocked[d.card] = d;
                 setServerBalance(d.balance);
                 var ptsEl = document.getElementById('acctPoints');
                 if (ptsEl) ptsEl.textContent = d.balance + ' điểm';
                 msg.style.color = '#2e5b23';
                 msg.textContent = d.charged ? 'Thầy đã mở thẻ cho con, trừ 10 điểm. Điểm còn lại: ' + d.balance + ' điểm.' : 'Thẻ này con đã mở rồi, thầy không trừ thêm điểm.';
-                render(); msg.scrollIntoView({ block: 'center' });
+                render();
+                var openEl = box.querySelector('.tk-open');
+                (openEl || msg).scrollIntoView({ block: 'center' });
               })
               .catch(function (err) {
                 btn.disabled = false; btn.textContent = 'Mở thẻ · 10 điểm';
                 msg.style.color = '#8c2f22';
-                msg.textContent = (err && err.data && err.data.message) || errMsg(err && err.code);
+                msg.textContent = ((err && err.data && err.data.message) || errMsg(err && err.code)) +
+                  (err && err.data && err.data.charged === 0 ? ' Chưa trừ điểm của con đâu.'
+                   : ' Thầy chưa xác nhận được lượt này đã trừ điểm hay chưa; con bấm Mở thẻ lại giúp thầy nhé, thẻ đã mở rồi thì không trừ thêm.');
                 if (err && err.code === 'needs_birth') {
                   var pd2 = document.getElementById('profDetails');
                   if (pd2) { pd2.open = true; pd2.scrollIntoView({ block: 'start' }); }

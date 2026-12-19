@@ -79,7 +79,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <div id="sdtResult" hidden></div>
 <div id="sdtCombo" hidden style="background:#fff7e0;border:2px solid #d9a94f;border-radius:12px;padding:16px;margin-top:14px">
 <p style="margin:0 0 10px"><b>Muốn thầy xem kỹ hơn cho riêng con không?</b> Phần trên xét dãy số theo mặt con chọn. Phần mở thêm xét số này đi cùng ngày giờ sinh của con, lúc đó thầy mới nói rõ số có hợp với chính con hay không.</p>
-<button type="button" class="btn" id="sdtComboBtn" style="border:0;cursor:pointer">Xem kỹ cho riêng con · 10 điểm</button>
+<button type="button" class="btn" id="sdtComboBtn" data-sdt-mo="sdtMo2020" style="border:0;cursor:pointer">Xem kỹ cho riêng con · 10 điểm</button>
 <p id="sdtComboMsg" aria-live="polite" style="font-weight:700"></p>
 <div id="sdtComboResult" style="white-space:pre-wrap;font-size:18px;line-height:1.75"></div>
 </div></div><div data-dh-share=""></div><h2>Con hay hỏi thầy</h2><details><summary>Xem số điện thoại hợp mệnh ở đây có mất phí không?</summary><p>Con đọc phần đầu miễn phí. Nếu con muốn hỏi thầy thêm, con dùng 10 điểm.</p></details><details><summary>Số chưa hợp thì con có phải đổi số ngay không?</summary><p>Không cần đổi vội. Con đọc gợi ý trước rồi tự cân nhắc, vì đổi số còn nhiều việc đi kèm.</p></details>
@@ -449,6 +449,40 @@ var confirmed="",confirmedPurpose="";
    khang dinh da tru hay chua khi chua co xac nhan. */
 var comboSeq=0;
 var comboRefByPhone={};
+var comboBusy=false;
+/* sdtMo2020: bai da tra tien khong bao gio bi bo. Ma luot + bai da mo
+   luu tren may theo tung so; mo lai trang tu khoi phuc bai da mo tu
+   may hoac tu kho the may chu (GET /cards, khong tru), phan hoi tra
+   tien ve muon/du khach da cham cho khac van hien nguyen bai. */
+function sdtStore(k){try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return{}}}
+function sdtSave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function sdtRef(d){var m=sdtStore("dhtl_sdt_ref");if(!m[d]){m[d]="sdt-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e9).toString(36);sdtSave("dhtl_sdt_ref",m)}return m[d]}
+function sdtMask(d){return d.slice(0,3)+"\u2022\u2022\u2022"+d.slice(-3)}
+function sdtRenderOpened(d,content,charged,balance){
+ comboOpenedFor=d;combo.hidden=false;
+ var m=sdtStore("dhtl_sdt_opened");m[d]={content:content,balance:(typeof balance==="number"?balance:null)};sdtSave("dhtl_sdt_opened",m);
+ cres.innerHTML="<div class=\"banBSum\"><p><b>Thầy xem kỹ cho riêng con</b></p><p>Số "+sdtMask(d)+" đi cùng ngày giờ sinh của con.</p></div>"
+  +String(content||"").split(/\n+/).filter(Boolean).map(function(y){var t=document.createElement("div");t.textContent=y;return "<p style=\"color:#2b2118\">"+t.innerHTML+"</p>"}).join("");
+ var bal=(typeof balance==="number")?(" Con còn "+balance+" điểm."):"";
+ cmsg.textContent=charged?("Đã trừ 10 điểm."+bal+" Đọc lại số này không trừ thêm.")
+  :("Phần này con đã mở rồi, đọc lại không trừ thêm."+bal);
+ if(typeof balance==="number"){try{var acc=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(acc){acc.points=balance;localStorage.setItem("dhtl_account",JSON.stringify(acc))}}catch(e){}}
+ cbtn.disabled=false;cbtn.textContent="Đọc lại phần xem kỹ · không trừ thêm";
+ requestAnimationFrame(function(){setTimeout(function(){cres.scrollIntoView({behavior:"smooth",block:"start"})},60)});
+}
+function sdtRestoreOpened(d){
+ var m=sdtStore("dhtl_sdt_opened");
+ if(m[d]&&m[d].content&&m[d].content.length>20){sdtRenderOpened(d,m[d].content,0,m[d].balance);return true}
+ var tk=null;try{tk=localStorage.getItem("dhtl_session")}catch(e){}
+ if(!tk)return false;
+ fetch("https://api.lll.vn/cards",{headers:{"Authorization":"Bearer "+tk}})
+  .then(function(r){return r.json()}).then(function(j){
+   if(!j||!j.ok||confirmed!==d)return;
+   var hit=(j.unlocked||[]).filter(function(u){return u.card==="sodienthoai"&&u.period==="sdt-"+d&&u.content&&u.content.length>20})[0];
+   if(hit)sdtRenderOpened(d,hit.content,0,j.balance);
+  }).catch(function(){});
+ return false;
+}
 function digits(){var d=inp.value.replace(/[\s.()-]/g,"");if(d.indexOf("+84")===0)d="0"+d.slice(3);else if(d.indexOf("0084")===0)d="0"+d.slice(4);return d;}
 function soChuaDung(){var raw=inp.value.replace(/[\s.()-]/g,"");var rest=raw.indexOf("+84")===0?raw.slice(3):(raw.indexOf("0084")===0?raw.slice(4):raw);return /\D/.test(rest);}
 var purSel=document.getElementById("sdtPurpose");
@@ -499,9 +533,10 @@ btn.onclick=function(){
  res.hidden=false;
  res.innerHTML=renderLuan(d,a,b,up,lo,moving,confirmedPurpose);
  combo.hidden=false;
+ var restored=sdtRestoreOpened(d);
  var tkL=null;try{tkL=localStorage.getItem("dhtl_session");}catch(e){}
- if(!tkL)cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm, rồi mở phần xem kỹ 10 điểm. Số của con vẫn còn nguyên ở đây.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
- res.scrollIntoView({behavior:"smooth",block:"center"});
+ if(!tkL&&!restored)cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm, rồi mở phần xem kỹ 10 điểm. Số của con vẫn còn nguyên ở đây.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+ if(!restored)res.scrollIntoView({behavior:"smooth",block:"center"});
 };
 var comboConfirmedFor="";var comboOpenedFor="";
 cbtn.onclick=async function(){
@@ -539,62 +574,59 @@ cbtn.onclick=async function(){
 async function openCombo(){
  var d=digits();
  if(!confirmed||d!==confirmed||((purSel||{}).value||"lienlac")!==confirmedPurpose){
-  cmsg.textContent="Con bấm xem miễn phí với số này trước giúp thầy nhé, rồi thầy mới mở phần xem kỹ cho đúng số đó.";
+  cmsg.textContent="Con bấm xem miễn phí với số này trước giúp thầy nhé, rồi thầy mới mở phần xem kỹ cho đúng số đó. Thầy chưa trừ điểm đâu.";
   cmsg.scrollIntoView({block:"center"});return;
  }
  var token=null;try{token=localStorage.getItem("dhtl_session");}catch(e){}
  if(!token){
   cres.innerHTML="";
-  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Số của con vẫn còn nguyên ở đây, thầy chưa trừ điểm đâu. Đăng nhập xong con quay lại trang này, bấm xem miễn phí rồi mở xem kỹ nhé.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
   cmsg.scrollIntoView({block:"center"});return;
  }
- var mySeq=++comboSeq;
- var myPurpose=confirmedPurpose;
- function isCurrent(){
-  return mySeq===comboSeq&&confirmed===d&&digits()===d
-   &&((purSel||{}).value||"lienlac")===myPurpose;
- }
- if(!comboRefByPhone[d])
-  comboRefByPhone[d]="sdt-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e9).toString(36);
- var ref=comboRefByPhone[d];
+ if(comboBusy)return;comboBusy=true;
+ var ref=sdtRef(d);
  cbtn.disabled=true;cbtn.textContent="Thầy đang xem kỹ cho riêng con với số này…";
+ function failCard(html){
+  cmsg.innerHTML='<div class="banBConfirm">'+html
+   +'<button type="button" class="go" id="sdtComboRetry">Thử lại cùng lượt · không trừ trùng</button></div>';
+  var rb=document.getElementById("sdtComboRetry");
+  if(rb)rb.onclick=function(){openCombo();};
+  cbtn.disabled=false;cbtn.textContent="Xem kỹ cho riêng con · 10 điểm";
+  cmsg.scrollIntoView({block:"center"});
+ }
  try{
-  var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
-  var r;
-  try{
-   r=await fetch("https://api.lll.vn/cards/unlock",{method:"POST",signal:ctrl.signal,
-    headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
-    body:JSON.stringify({card:"sodienthoai",phone:d,ref:ref})});
-  }finally{clearTimeout(timer);}
-  var j=await r.json().catch(function(){return null;});
-  if(!isCurrent())return;
-  if(!r.ok||!j||!j.ok){
-   if(j&&j.message){
-    /* May chu da tra loi ro rang: hien nguyen loi bao cua may chu. */
-    cmsg.textContent=j.message;
-   }else{
-    cmsg.textContent="Thầy chưa nhận được xác nhận nên chưa biết điểm đã trừ hay chưa. Con bấm lại đúng số này giúp thầy nhé; cùng một lượt mở thầy giữ nguyên mã đối chiếu, nên không trừ hai lần cho một lần mở.";
+  for(var attempt=0;attempt<2;attempt++){
+   var j=null,r=null;
+   try{
+    var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
+    try{
+     r=await fetch("https://api.lll.vn/cards/unlock",{method:"POST",signal:ctrl.signal,
+      headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+      body:JSON.stringify({card:"sodienthoai",phone:d,purpose:confirmedPurpose,ref:ref})});
+    }finally{clearTimeout(timer);}
+    j=await r.json().catch(function(){return null;});
+   }catch(e){j=null;r=null;}
+   if(j&&j.ok&&j.content&&String(j.content).length>20){
+    /* Bai da co (da tru hoac da mo truoc): hien nguyen bai bat ke
+       khach da cham cho khac trong luc cho, khong bo bai da tra tien. */
+    sdtRenderOpened(d,String(j.content),j.charged,j.balance);
+    return;
    }
-   cmsg.scrollIntoView({block:"center"});
+   if(j&&!j.ok&&j.message){
+    /* May chu tra loi ro rang truoc khi tru: noi ro chua tru. */
+    var extra=(j.error==="needs_birth"||j.error==="needs_hour")
+     ?'<p>Con ghi hồ sơ ngày giờ sinh ở <a href="tai-khoan.html">trang Tài khoản của con</a> rồi quay lại mở nhé, số của con vẫn còn nguyên ở đây.</p>':"";
+    failCard("<p><b>Thầy chưa mở được phần xem kỹ.</b></p><p>"+j.message+"</p>"
+     +"<p>Chưa trừ điểm của con đâu"+(typeof j.balance==="number"?(", con đang còn "+j.balance+" điểm"):"")+".</p>"+extra);
+    return;
+   }
+   if(attempt===0){cmsg.textContent="Thầy đang kiểm tra lại lượt mở này cho con, con chờ thầy một chút nhé…";
+    await new Promise(function(res2){setTimeout(res2,1200)});continue;}
+   failCard("<p><b>Thầy chưa nhận được bài xem kỹ.</b></p>"
+    +"<p>Thầy chưa xác nhận được lượt này đã trừ điểm hay chưa, nên thầy không nói chắc là chưa trừ. Con bấm Thử lại giúp thầy nhé: hệ thống dùng đúng mã của lượt này, nếu đã trừ rồi con nhận nguyên bài cũ, không trừ thêm lần nữa.</p>");
    return;
   }
-  delete comboRefByPhone[d];comboOpenedFor=d;
-  cres.innerHTML="<div class=\"banBSum\"><p><b>Thầy xem kỹ cho riêng con</b></p></div>"+String(j.content||"").split(/\n+/).filter(Boolean).map(function(y){var d=document.createElement("div");d.textContent=y;return "<p>"+d.innerHTML+"</p>";}).join("");
-  var bal=(typeof j.balance==="number")?(" Con còn "+j.balance+" điểm."):"";
-  cmsg.textContent=j.charged
-   ?("Đã trừ 10 điểm."+bal+" Đọc lại số này không trừ thêm.")
-   :("Phần này con đã mở rồi, đọc lại không trừ thêm."+bal);
-  cres.scrollIntoView({behavior:"smooth",block:"center"});
- }catch(e){
-  if(!isCurrent())return;
-  cmsg.textContent="Thầy chưa nhận được xác nhận nên chưa biết điểm đã trừ hay chưa. Con bấm lại đúng số này giúp thầy nhé; cùng một lượt mở thầy giữ nguyên mã đối chiếu, nên không trừ hai lần cho một lần mở.";
-  cmsg.scrollIntoView({block:"center"});
- }finally{
-  if(isCurrent()){
-   cbtn.disabled=false;
-   cbtn.textContent="Xem kỹ cho riêng con · 10 điểm";
-  }
- }
+ }finally{comboBusy=false;}
 };
 })();
 </script><script src="share.js?v=20261219banB2005" defer></script><script src="dai-tu.js?v=20261219daiTu1840" defer></script><script src="pwa.js?v=20261219banB2005" defer></script></body></html>
