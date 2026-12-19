@@ -663,7 +663,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     if(!reply&&talkOn&&fillerBlob&&sound){setState("answer");fillerPlay=playBlob(fillerBlob,speakGen).catch(()=>{});}
   },900):null;
   try{
-    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),fu?35000:20000);
     const headers={"Content-Type":"application/json"};
     const tk=token||localStorage.getItem("dhtl_session")||"";
     if(tk)headers.Authorization="Bearer "+tk;
@@ -696,7 +696,15 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       setTimeout(()=>{if(talkOn)ask(text,true,voice,true);},600);
       return;
     }
+    if(fu&&!autoRetried){busy=false;
+      if(fu.card){const m=fu.card.querySelector(".fuMsg");if(m)m.textContent="Thầy đang trả lời, con chờ thầy một chút nhé.";}
+      setTimeout(()=>ask(text,true,voice,true,fu),800);return;}
     setState("greeting");
+    if(fu&&fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;
+      fu.card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=false);
+      const m=fu.card.querySelector(".fuMsg");
+      if(m)m.textContent="Mạng đang chập chờn, thầy chưa trả lời được. Con bấm nút hỏi thêm để thử lại nhé, lượt này chưa trừ thêm điểm.";
+      fu.card.scrollIntoView({behavior:"smooth",block:"center"});busy=false;return;}
     const err=addMsg("model","Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
     btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
@@ -705,7 +713,9 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     busy=false;return;
   }
   if(!voice)setState("answer");
-  addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
+  const replyEl=addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
+  if(fu){replyEl.scrollIntoView({behavior:"smooth",block:"start"});
+    if(fu.card)fu.card.remove();}
   if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
     const ns=(text.match(/\d+/g)||[]).slice(0,2);
     addFollowupCard(ns.length===2?ns:null,null);}
@@ -783,10 +793,13 @@ let fuPendingRef=null;
       ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
       : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
     $("xamFuBtn").onclick=()=>{
+      const b=$("xamFuBtn");const hint=b.nextElementSibling;b.remove();
+      if(hint)hint.remove();
       history.push({role:"user",text:"Con vừa xin xăm số "+st.so+" hạng "+st.hangTen+" hỏi thời vận hôm nay."});
       history.push({role:"model",text:d.reading});
-      log.hidden=false;log.innerHTML="";addFollowupCard(null,null);
-      log.scrollIntoView({behavior:"smooth",block:"start"});
+      log.hidden=false;log.innerHTML="";
+      const card=addFollowupCard(null,null);
+      card.scrollIntoView({behavior:"smooth",block:"center"});
     };
   }
   function showStickCard(st){
@@ -923,17 +936,21 @@ function addFollowupCard(queNums,prevFu){
    +'<textarea class="fuText" rows="2" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+  let cardRef=null;
   const send=q=>{
-    if(busy)return;
+    const msg0=card.querySelector(".fuMsg");
+    if(busy){msg0.textContent="Thầy đang trả lời lượt trước, con chờ thầy một chút nhé.";return;}
     q=(q||"").trim();
     const msg=card.querySelector(".fuMsg");
     if(!q){msg.textContent="Con ghi điều muốn hỏi thêm giúp thầy nhé.";card.querySelector(".fuText").focus();return;}
     if(isCrisis(q)){ask(q);return;}
     if(!token&&!localStorage.getItem("dhtl_session")){
       msg.innerHTML='Con <a href="tai-khoan.html">đăng nhập hoặc đăng ký</a> giúp thầy nhé, khách mới được tặng 100 điểm để hỏi thêm. Câu con vừa ghi vẫn còn nguyên ở đây.';return;}
-    if(!fuPendingRef)fuPendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-    const ref=fuPendingRef;fuPendingRef=null;
+    if(!cardRef)cardRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+    const ref=cardRef;
     card.querySelector(".fuBtn").disabled=true;
+    card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=true);
+    msg.textContent="Thầy đang trả lời, con chờ thầy một chút nhé.";
     ask(q,false,false,false,{ref,queNums,card});
   };
   card.querySelector(".fuBtn").onclick=()=>send(card.querySelector(".fuText").value);
