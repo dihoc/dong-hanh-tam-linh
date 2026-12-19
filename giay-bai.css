@@ -93,3 +93,6 @@ body:not(.homeApp) footer.site{background:#FFFBF3!important;color:#173831!import
 body:not(.homeApp) footer.site .brand{color:#173831!important}
 body:not(.homeApp) footer.site p{color:#3d4a43!important}
 body:not(.homeApp) footer.site nav.foot a{color:#A33E22!important;opacity:1!important}
+/*kiemKhach0113: link chan bai vung cham 48*/
+body:not(.homeApp) footer a{display:inline-flex!important;align-items:center;min-height:48px;padding:4px 6px}
+body:not(.homeApp) .dhShare a,body:not(.homeApp) .dhShare button{min-height:56px!important}
