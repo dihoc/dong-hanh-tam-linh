@@ -30,6 +30,7 @@ function init(cv, mini) {
     if (!mini) document.body.classList.add("xam3d-on");
     lastRW=0;lastRH=0;lastRD=0;resize();kick();});
   renderer.shadowMap.enabled = !mini;
+  renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.94;
@@ -379,6 +380,7 @@ function init(cv, mini) {
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
     color: 0xe8c47e, size: 0.026, sizeAttenuation: true, transparent: true, opacity: 0.38,
     blending: THREE.AdditiveBlending, depthWrite: false }));
+  if (mini) dustGeo.setDrawRange(0, 90);
   root.add(dust);
 
   /* ---- tuong tac / trang thai ---- */
@@ -492,7 +494,7 @@ function init(cv, mini) {
     emberMats.forEach((m, ii) => { const on = ii < litCount;
       m.emissiveIntensity = on ? (reduced ? 1.7 : 1.7 + Math.sin(t * 3.4 + ii * 2.1) * 0.35) : 0.04;
       m.color.setHex(on ? 0xff6a2a : 0x8a5a3a); });
-    smokes.forEach(sp => { sp.visible = smokeOn; if (!smokeOn) return;
+    smokes.forEach((sp, si) => { sp.visible = smokeOn && (!mini && quality.level < 1 || si % 2 === 0); if (!sp.visible) return;
       const u = reduced ? 0.4 : (t * 0.11 + sp.userData.ph) % 1;
       sp.position.set(0 + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
         1.3 + u * 2.1, 1.55 + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
@@ -504,6 +506,7 @@ function init(cv, mini) {
       tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + Math.sin(t * 2.6) * 0.3; }
     emberLight.intensity = smokeAmt * (reduced ? 2.2 : 2.2 + Math.sin(t * 3.4) * 0.5);
     dust.visible = quality.level < 2;
+    if (!mini) dustGeo.setDrawRange(0, quality.level ? 90 : 190);
     dust.rotation.y = reduced ? 0 : t * 0.016;
     if(!reduced){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
     dust.position.y = reduced ? 0 : Math.sin(t * 0.4) * 0.05;
@@ -544,6 +547,7 @@ function init(cv, mini) {
     camera.position.x = px * 0.35;
     camera.position.y = 2.35 - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
     camera.lookAt(0, 1.32, 0);
+    if (mini || reduced || frameNo % 2 === 1) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
     const busy = !reduced || shakeTarget || shake > 0.01 ||
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1);
