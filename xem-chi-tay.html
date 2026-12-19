@@ -75,17 +75,19 @@ footer.site p{max-width:860px;margin:8px auto}
 <p>Con gửi ảnh lòng bàn tay, thầy xem và luận cho con từng mục: công việc, gia đạo, tiền bạc và điều con nên làm tiếp. Phần luận đầu miễn phí. Hỏi thầy thêm 10 điểm mỗi lượt, khách mới được tặng 100 điểm.</p>
 <div class="palmCard">
 <h2>Con chụp lòng bàn tay cho rõ nhé</h2>
-<p>Mở lòng bàn tay, để dưới ánh sáng rõ, chụp thấy trọn lòng bàn tay và các ngón. Ảnh rõ thì thầy mới nhìn đúng đường nét trên tay con được.</p>
+<p><b>Nam chụp tay trái, nữ chụp tay phải</b> là tay chính theo lệ xưa con nhé. Nam chụp tay phải vẫn xem được, thầy luận theo tay con gửi và ghi rõ đang xem tay nào.</p>
+<p>Chụp được <b>cả hai lòng bàn tay trong một ảnh</b> thì càng đầy đủ: tay chính là gốc của con, tay kia là hiện tại con đang tạo dựng. Một tay vẫn xem được trọn vẹn.</p>
+<p>Cách chụp cho rõ: lòng bàn tay mở phẳng, chụp thẳng từ trên xuống, đủ sáng, thấy trọn các đường trong lòng bàn tay và các ngón, không bị lóa sáng, không mờ.</p>
 <label for="palmFile" class="palmBtn palmBtn2">Chạm vào đây để chọn ảnh bàn tay</label>
 <input id="palmFile" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
 <p class="palmNote" id="palmName">Con chưa chọn ảnh nào.</p>
 <img id="palmPreview" alt="Ảnh lòng bàn tay con vừa chọn" hidden>
-<label for="palmHand" style="font-weight:700">Đây là bàn tay nào của con?</label>
+<label for="palmHand" style="font-weight:700">Ảnh này là tay nào của con?</label>
 <select id="palmHand" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px">
-<option value="">Con chưa nói cũng được</option><option>Tay trái</option><option>Tay phải</option></select>
+<option value="">Ảnh này là tay nào?</option><option>Tay trái</option><option>Tay phải</option><option>Cả hai tay</option></select>
 <label for="palmSex" style="font-weight:700">Con là nam hay nữ?</label>
 <select id="palmSex" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px">
-<option value="">Con chưa nói cũng được</option><option>Nam</option><option>Nữ</option></select>
+<option value="">Con là nam hay nữ?</option><option>Nam</option><option>Nữ</option></select>
 <p class="palmNote">Ảnh con gửi sẽ đi qua máy của thầy tới nền tảng trí tuệ nhân tạo để xem cho con. Thầy không lưu ảnh của con sau khi xem xong.</p>
 <button class="palmBtn" id="palmGo" type="button" disabled>Xem chỉ tay · Miễn phí</button>
 <p id="palmMsg" aria-live="polite"></p>
@@ -157,8 +159,10 @@ function renderReading(){
   var cls=/thuận/i.test(s.title)?" thuan":(/lưu ý|tránh/i.test(s.title)?" luuy":"");
   return '<details class="palmSec'+cls+'" id="palmSec'+i+'"'+(i<2?" open":"")+'><summary>'+esc(s.title)+'</summary><p>'+esc(s.body)+'</p></details>';
  }).join("");
+ var handSel=(document.getElementById("palmHand")||{}).value||"";
+ var handLine=handSel?("Thầy đang xem "+handSel.toLowerCase()+" của con. "):"";
  result.innerHTML=
-  '<div class="palmSum"><p>'+esc(reading.opening)+'</p><p><b>Thầy tóm tắt cho con:</b> '+esc(reading.summary)+'</p></div>'
+  '<div class="palmSum"><p>'+esc(handLine+reading.opening)+'</p><p><b>Thầy tóm tắt cho con:</b> '+esc(reading.summary)+'</p></div>'
   +'<div class="palmProg"><i id="palmProgBar"></i></div>'
   +'<div class="palmChips">'+chips+'</div>'+secs
   +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'+esc(reading.closing)+'</p>'
