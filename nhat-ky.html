@@ -118,7 +118,7 @@ footer.site .brand{color:#173831!important}
 label:has(>input[type=radio]),label:has(>input[type=checkbox]){display:flex!important;align-items:center!important;min-height:48px!important}
 label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width:24px!important;height:24px!important}
 #recoveryOnce .shareCode{background:#241b12!important;color:#ffe9a8!important;border:1px solid #d9a94f!important}
-</style></head><body>
+</style><style>/*kiemKhach2253: nut phu vung cham tu 48px*/.footRow button{min-height:48px;padding:10px 6px;font:inherit;cursor:pointer}</style><style>/*kiemKhach2253: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article,main .tk-card{opacity:1!important}</style></head><body>
 <a class="skip" href="#noi-dung">Mời con tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Hôm nay lòng con thế nào?</h1>
@@ -293,6 +293,10 @@ function render(){
   render();$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi nhé.'}})}
 
 $('moods').querySelectorAll('.mood').forEach(function(b){b.onclick=function(){
+ /*kiemKhach2253: bam lai cam xuc dang chon de bo chon*/
+ if(selected===b.getAttribute('data-mood')){selected='';
+  $('moods').querySelectorAll('.mood').forEach(function(x){x.setAttribute('aria-pressed','false')});
+  $('saveNote').textContent='Con chưa chọn cảm xúc cũng không sao, viết vài dòng rồi bấm Lưu nhật ký nhé.';return}
  selected=b.getAttribute('data-mood');
  $('moods').querySelectorAll('.mood').forEach(function(x){
   x.setAttribute('aria-pressed',x===b?'true':'false')});
