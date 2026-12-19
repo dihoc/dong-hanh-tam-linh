@@ -114,33 +114,65 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
  #laSoBox .lsMain{font-size:11.5px}
  #laSoBox .lsTone{font-size:10px}
 }
-</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="dai-tu.css?v=20261219daiTu1840"><!--daiTu1840--></head><body><a class="skip" href="#main">Tới nội dung chính</a>
+</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="dai-tu.css?v=20261219daiTu1840"><!--daiTu1840--><style>/* formNgayGio2003: ho form ngay/gio deu cao mot dong, khong chen nut vao cau (thay chup 19/12 20:00) */
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+@media(min-width:1024px){body{padding-bottom:24px!important}}
+.sub{font-size:17px}
+main>.reassure,#laSoBox .reassure{font-size:17px;line-height:1.6;color:#4a3f30!important;text-align:left!important;margin:10px 0 0}
+#lsForm label{font-size:17px}
+#lsForm .seg{border:1.5px solid #c9b98a!important;border-radius:12px!important}
+#lsForm .seg label{display:block;height:100%}
+#lsForm .seg span{height:100%;min-height:56px;padding:0 6px;font-size:17px;font-weight:600;line-height:1.2;white-space:nowrap;background:#fff!important;color:#3d4a42!important}
+#lsForm .seg input:checked+span{background:#173831!important;color:#fff!important}
+#lsForm .segSubject{grid-template-columns:1fr 1fr;margin-bottom:12px}
+#lsForm .segSubject label:last-child{grid-column:1/-1;border-top:1.5px solid #c9b98a}
+#lsForm .segRow{grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){
+#lsForm .segSubject{grid-template-columns:1fr 1fr 1fr}
+#lsForm .segSubject label:last-child{grid-column:auto;border-top:0}
+#lsForm .segRow{grid-template-columns:1fr 1fr}
+}
+#lsForm .dmy label{display:flex;flex-direction:column;gap:6px;font-weight:600;white-space:nowrap;color:#173831!important}
+#lsForm .dmy input{height:56px;min-height:56px;margin-top:0;padding:0 6px!important;font-size:20px!important;text-align:center}
+#lsForm .hourRow label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#173831!important}
+#lsForm select{height:56px;min-height:56px;padding:0 12px!important;font-size:17px!important}
+#lsForm label.fld{flex-direction:column;gap:6px;font-weight:600;color:#173831!important}
+#lsForm label.fld input,#lsForm label.fld select{margin-top:0!important}
+#lsForm input[type=text]{height:56px;min-height:56px;padding:0 12px!important;font-size:17px!important}
+#lsForm .dmy input[type=text]{padding:0 6px!important;font-size:20px!important}
+#lsPick{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:10px 0 2px;padding:10px 14px;font-size:17px;font-weight:700;background:#f7f0e1!important;color:#173831!important;border:1.5px solid #a33e22!important;border-radius:12px!important;cursor:pointer}
+#lsDateMsg{font-size:17px;margin:8px 0 0}
+#lsForm #leapRow{gap:12px;padding:6px 2px;white-space:nowrap}
+#lsForm input[type=checkbox]{width:28px;height:28px;flex:0 0 auto;padding:0!important;accent-color:#a33e22}
+#lsForm input[type=radio]{padding:0!important}
+@media(max-width:480px){section.card{padding:16px 14px!important}}
+</style></head><body><a class="skip" href="#main">Tới nội dung chính</a>
 <main id="main" tabindex="-1">
 <h1>Lá số của con</h1>
 <p class="sub">Con cho thầy ngày giờ sinh, thầy lập lá số và luận bằng lời thường.</p>
 <p class="reassure" style="text-align:left">Trước hết con cho thầy biết lá số này xem cho ai, để thầy không lẫn người này với người khác.</p>
 <section class="card" id="laSoBox">
 <form id="lsForm">
-<div class="seg" role="radiogroup" aria-label="Xem lá số cho ai" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:12px">
-<label><input type="radio" name="subject" value="self" checked><span>Cho bản thân con</span></label>
-<label><input type="radio" name="subject" value="child"><span>Cho con của con</span></label>
-<label><input type="radio" name="subject" value="other"><span>Cho người thân khác</span></label>
+<div class="seg segSubject" role="radiogroup" aria-label="Xem lá số cho ai">
+<label><input type="radio" name="subject" value="self" checked><span>Bản thân con</span></label>
+<label><input type="radio" name="subject" value="child"><span>Con của con</span></label>
+<label><input type="radio" name="subject" value="other"><span>Người thân khác</span></label>
 </div>
-<label id="subjectLabelRow" style="display:none;margin:0 0 12px">Thầy gọi người này là gì?<input name="subjectLabel" type="text" maxlength="40" placeholder="Ví dụ: bé Lan, mẹ, chồng con" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px"></label>
-<script>(function(){var f=document.getElementById('lsForm');function sync(){var v=f.subject.value;document.getElementById('subjectLabelRow').style.display=v==='self'?'none':'block';}f.subject.forEach(function(r){r.addEventListener('change',sync)});sync();})();</script>
+<label id="subjectLabelRow" class="fld" style="display:none;margin:0 0 12px">Thầy gọi người này là gì?<input name="subjectLabel" type="text" maxlength="40" placeholder="Ví dụ: bé Lan, mẹ, chồng con" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px"></label>
+<script>(function(){var f=document.getElementById('lsForm');function sync(){var v=f.subject.value;document.getElementById('subjectLabelRow').style.display=v==='self'?'none':'flex';}f.subject.forEach(function(r){r.addEventListener('change',sync)});sync();})();</script>
 <div class="dmy">
 <label>Ngày<input name="day" autocomplete="bday-day" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" required placeholder="26"></label>
 <label>Tháng<input name="month" autocomplete="bday-month" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" required placeholder="02"></label>
 <label>Năm<input name="year" autocomplete="bday-year" enterkeyhint="done" type="text" inputmode="numeric" maxlength="4" required placeholder="1987"></label>
 </div>
-<p class="reassure">Con gõ ngày đủ 2 số, thầy tự chuyển sang tháng rồi năm giúp con. <button type="button" id="lsPick" style="min-height:48px">Chọn ngày trên lịch</button></p>
+<p class="reassure">Con gõ ngày đủ 2 số, thầy tự chuyển sang tháng rồi năm giúp con. Con muốn chọn trên lịch thì bấm nút dưới đây.</p><button type="button" id="lsPick">Chọn ngày trên lịch</button>
 <input type="date" id="lsCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
 <p id="lsDateMsg" aria-live="polite" style="min-height:24px;font-weight:700"></p>
 <script>(function(){var f=document.getElementById('lsForm'),d=f.day,m=f.month,y=f.year,msg=document.getElementById('lsDateMsg');
 function adv(el,next,len){el.addEventListener('input',function(){el.value=el.value.replace(/\D/g,'').slice(0,len);msg.textContent='';if(el.value.length===len&&next)next.focus();});}
 adv(d,m,2);adv(m,y,2);adv(y,null,4);
 var cal=document.getElementById('lsCal');
-document.getElementById('lsPick').onclick=function(){cal.max=new Date().toISOString().slice(0,10);if(cal.showPicker){try{cal.showPicker();return;}catch(e){}}cal.style.cssText='width:100%;box-sizing:border-box;margin:8px 0';cal.focus();cal.click();};
+document.getElementById('lsPick').onclick=function(){cal.max=new Date().toISOString().slice(0,10);if(cal.showPicker){try{cal.showPicker();return;}catch(e){}}cal.style.cssText='display:block;width:100%;box-sizing:border-box;height:56px;margin:8px 0;font-size:17px';cal.focus();cal.click();};
 cal.onchange=function(){if(!cal.value)return;var p=cal.value.split('-');d.value=+p[2];m.value=+p[1];y.value=p[0];f.calendar[0].checked=true;if(f.leap)f.leap.checked=false;f.calendar[0].dispatchEvent(new Event("change"));msg.style.color='#2e5b23';msg.textContent='Ngày sinh của con: '+p[2]+'/'+p[1]+'/'+p[0]+'.';};
 f.addEventListener('submit',function(e){var dd=+d.value,mm=+m.value,yy=+y.value;
 if(f.calendar[0].checked){var dt=new Date(yy,mm-1,dd);
@@ -156,17 +188,17 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 </div>
 </div>
 <label id="leapRow" style="display:none;align-items:center;gap:10px;min-height:52px;margin-top:10px;font-size:17px;font-weight:700"><input type="checkbox" name="leap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>
-<p class="reassure" id="leapNote" style="display:none;text-align:left">Năm có tháng nhuận thì có hai tháng cùng số, ví dụ tháng 6 rồi tháng 6 nhuận. Con sinh tháng nhuận thì đánh dấu ô trên giúp thầy. Thầy tính rõ: sinh ngày 1 đến 15 tháng nhuận an sao theo tháng đó, từ ngày 16 an theo tháng kế tiếp.</p>
+<p class="reassure" id="leapNote" style="display:none;text-align:left">Năm có tháng nhuận thì có hai tháng cùng số, ví dụ tháng 6 rồi tháng 6 nhuận. Con sinh tháng nhuận thì đánh dấu ô trên giúp thầy. Thầy tính rõ: sinh ngày 1 đến 15 tháng nhuận, thầy tính theo tháng đó; từ ngày 16, thầy tính theo tháng kế tiếp.</p>
 <script>(function(){var f=document.getElementById('lsForm');function sync(){var lunar=f.calendar[1].checked;document.getElementById('leapRow').style.display=lunar?'flex':'none';document.getElementById('leapNote').style.display=lunar?'block':'none';if(!lunar)f.leap.checked=false;}f.calendar.forEach(function(r){r.addEventListener('change',sync)});sync();})();</script>
 <div class="hourRow"><label>Giờ sinh theo khoảng<select name="hourChi"></select></label></div>
 <div class="dmy" style="grid-template-columns:1fr 1fr;margin-top:10px">
-<label>Giờ sinh đúng (0–23, nếu con biết)<input name="hourExact" type="text" inputmode="numeric" maxlength="2" placeholder="23"></label>
+<label>Giờ đúng (0–23)<input name="hourExact" type="text" inputmode="numeric" maxlength="2" placeholder="23"></label>
 <label>Phút<input name="minuteExact" type="text" inputmode="numeric" maxlength="2" placeholder="30"></label>
 </div>
 <p class="reassure" style="text-align:left">Con biết giờ đúng thì ghi giờ và phút ở hai ô trên, thầy tính theo giờ đúng đó. Sinh từ 23:00 đến 23:59, thầy tính ngày lập lá số sang hôm sau. Sinh từ 00:00 đến 00:59, thầy tính đúng ngày con ghi. Hai khoảng này cùng là giờ Tý nhưng khác ngày lập, nên con sinh sát nửa đêm nhất định ghi rõ 23 giờ hay 0 giờ giúp thầy.</p>
-<p class="reassure" style="text-align:left">Bốn mốc năm, tháng, ngày, giờ sinh có cách tính đổi năm và đổi tháng theo mốc mùa trong năm, gọi là tiết khí. Sinh gần mốc Lập Xuân đầu xuân, hoặc gần ngày đổi mùa, mốc năm và mốc tháng có thể khác cách tính theo lịch âm trên trang này. Con muốn hiểu rõ chỗ khác nhau đó thì đọc bài này: <a href="baiviet/bat-tu-la-gi-tu-tru-nam-thang-ngay-gio-noi-len-dieu-gi.html">Bốn mốc năm, tháng, ngày, giờ sinh nói lên điều gì</a>.</p>
-<label style="display:block;margin:10px 0">Nơi sinh (tỉnh, thành hoặc nước)<input name="birthplace" type="text" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px"></label>
-<label style="display:block;margin:10px 0">Giờ sinh ở nơi đó theo múi giờ nào?<select name="tzOffset" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px">
+<p class="reassure">Sinh gần đầu xuân hoặc gần ngày đổi mùa, thầy tính mốc năm và mốc tháng theo mùa nên có thể khác cách tính theo lịch âm thường. Con muốn hiểu rõ chỗ khác nhau đó thì đọc bài này: <a href="baiviet/bat-tu-la-gi-tu-tru-nam-thang-ngay-gio-noi-len-dieu-gi.html">Bốn mốc năm, tháng, ngày, giờ sinh nói lên điều gì</a>.</p>
+<label class="fld" style="display:flex;margin:10px 0">Nơi sinh (tỉnh, thành hoặc nước)<input name="birthplace" type="text" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px"></label>
+<label class="fld" style="display:flex;margin:10px 0">Giờ sinh ở nơi đó theo múi giờ nào?<select name="tzOffset" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px">
 <option value="7" selected>Việt Nam, Thái Lan (UTC+7)</option>
 <option value="8">Trung Quốc, Singapore, Malaysia (UTC+8)</option>
 <option value="9">Nhật Bản, Hàn Quốc (UTC+9)</option>
@@ -187,11 +219,11 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 </form>
 <p id="staleNote" hidden style="background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:14px;font-weight:700;color:#2b2118">Con vừa sửa dữ kiện nên thầy đã ẩn lá số cũ và bỏ liên kết hỏi tiếp, để không lẫn sang người khác. Con bấm “Lập lá số cho con” lại giúp thầy nhé.</p>
 <div id="laSoOut" style="scroll-margin-top:12px" aria-live="polite"><p>Con điền ngày, tháng, năm sinh ở trên rồi bấm “Lập lá số cho con” nhé. Lá số hiện ra, con chạm vào từng ô để đọc rõ hơn.</p></div>
-<a class="askBtn" id="askBtn" href="hoi-thay.html" style="display:none">Hỏi vị thầy về lá số này</a>
+<a class="askBtn" id="askBtn" href="hoi-thay.html" style="display:none">Hỏi thầy về lá số này</a>
 </section>
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
-<footer>Lời luận do AI soạn, con đọc để tham khảo và tự cân nhắc.</footer>
+<footer><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
 <script src="ui.js?v=20261219a" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261219c"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219b" defer></script>
 <!-- laSo1832 --><script src="dai-tu.js?v=20261219daiTu1840" defer></script></body></html>
