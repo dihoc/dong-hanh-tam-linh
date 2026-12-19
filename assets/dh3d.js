@@ -22,7 +22,12 @@ function init(cv, mini) {
     renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: mini ? "low-power" : "high-performance", stencil: false });
   } catch (e) { return; }
   if (!mini) document.body.classList.add("xam3d-on");
-  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();document.body.classList.remove("xam3d-on");cv.style.display="none";});
+  let ctxLost = false;
+  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ctxLost=true;
+    if (!mini) document.body.classList.remove("xam3d-on");cv.style.display="none";});
+  cv.addEventListener("webglcontextrestored",()=>{ctxLost=false;cv.style.display="";
+    if (!mini) document.body.classList.add("xam3d-on");
+    lastRW=0;lastRH=0;lastRD=0;resize();kick();});
   renderer.shadowMap.enabled = !mini;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -183,7 +188,7 @@ function init(cv, mini) {
 
   /* ---- que xam bay ra phong to: in so xam, ten que, hang tren than que ---- */
   const heroG = new THREE.Group(); heroG.visible = false; root.add(heroG);
-  let heroT = -1, heroFaceMat = null;
+  let heroT = -1, heroFaceMat = null, heroCoreGeo = null, heroFaceGeo = null, heroCoreMat = null;
   function heroTexture(d) {
     return canvasTex(576, 2100, (x, w, h) => { x.scale(1.5, 1.5); w = 384; h = 1400;
       const g = x.createLinearGradient(0, 0, w, 0);
@@ -215,15 +220,20 @@ function init(cv, mini) {
     });
   }
   function buildHero(d) {
+    const seenMat = new Set();
     while (heroG.children.length) { const c = heroG.children.pop();
-      if (c.geometry) c.geometry.dispose();
-      if (c.material) { if (c.material.map) c.material.map.dispose(); c.material.dispose(); }
+      if (c.material && c.material !== heroCoreMat && !seenMat.has(c.material)) {
+        seenMat.add(c.material);
+        if (c.material.map) c.material.map.dispose(); c.material.dispose(); }
       heroG.remove(c); }
+    if (!heroCoreGeo) { heroCoreGeo = new THREE.BoxGeometry(0.8, 2.9, 0.07);
+      heroFaceGeo = new THREE.PlaneGeometry(0.8, 2.9);
+      heroCoreMat = new THREE.MeshStandardMaterial({ color: 0xd9b878, roughness: 0.6 }); }
     const tex = heroTexture(d);
+    tex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
     heroFaceMat = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.35 });
-    const core = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.8, 2.9, 0.07),
-      new THREE.MeshStandardMaterial({ color: 0xd9b878, roughness: 0.6 })));
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 2.9), heroFaceMat);
+    const core = shadowed(new THREE.Mesh(heroCoreGeo, heroCoreMat));
+    const face = new THREE.Mesh(heroFaceGeo, heroFaceMat);
     face.position.z = 0.037;
     const back = face.clone(); back.rotation.y = Math.PI; back.position.z = -0.037;
     heroG.add(core, face, back);
@@ -360,6 +370,7 @@ function init(cv, mini) {
   let tiltAsked = false;
   cv.addEventListener("pointerdown", ev => { if (dragging) return;
     dragging = true; dragId = ev.pointerId; dragX = ev.clientX; dragMoved = 0;
+    try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
     if (!tiltAsked && !reduced && window.DeviceOrientationEvent &&
         typeof DeviceOrientationEvent.requestPermission === "function") {
       tiltAsked = true;
@@ -396,13 +407,13 @@ function init(cv, mini) {
 
   let visible = true, rafOn = false, frameNo = 0;
   const clock = new THREE.Clock();
-  function kick() { if (!rafOn && visible && !document.hidden) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
+  function kick() { if (!rafOn && visible && !document.hidden && !ctxLost) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
   new IntersectionObserver(en => { visible = en[0].isIntersecting; kick(); }).observe(cv);
   document.addEventListener("visibilitychange", kick);
 
   function frame() {
     rafOn = false;
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>0.034)quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
@@ -478,7 +489,7 @@ function init(cv, mini) {
     renderer.render(scene, camera);
     const busy = !reduced || shakeTarget || shake > 0.01 ||
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1);
-    if (busy && visible && !document.hidden) { rafOn = true; requestAnimationFrame(frame); }
+    if (busy && visible && !document.hidden && !ctxLost) { rafOn = true; requestAnimationFrame(frame); }
   }
   kick();
   if (reduced) { renderer.render(scene, camera); }
