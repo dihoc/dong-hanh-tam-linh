@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nhật ký của bạn — Đồng Hành Tâm Linh</title>
 <meta name="description" content="Ghi lại cảm xúc hôm nay và những điều bạn đã kể, xem lòng mình thay đổi ra sao theo từng ngày.">
 <link rel="canonical" href="https://lll.vn/nhat-ky.html">
@@ -8,9 +8,9 @@
 <meta property="og:description" content="Hôm nay lòng bạn thế nào? Chọn cảm xúc, viết vài dòng nếu bạn muốn, rồi giữ lại cho riêng mình.">
 <meta property="og:url" content="https://lll.vn/nhat-ky.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://lll.vn/logo.svg">
+<meta property="og:image" content="https://api.lll.vn/icon-512.png"><meta property="og:image:type" content="image/png">
 <meta name="theme-color" content="#fbf9f4">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="https://api.lll.vn/icon-180.png"><meta name="apple-mobile-web-app-title" content="Đồng Hành">
 <style>
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f7f5;color:#17211c;margin:0;line-height:1.6;font-size:18px}
 header.site{background:#fff;border-bottom:1px solid #dfe7e1;padding:14px 20px}
@@ -60,7 +60,7 @@ footer.site a{color:#3d4a43}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219i"></head><body>
-<a class="skip" href="#noi-dung">Mời bạn tới nội dung chính</a>
+<a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <header class="site"><div class="bar">
 <a class="brand" href="./"><img src="logo.svg" alt="Logo Đồng Hành Tâm Linh" width="38" height="38">Đồng Hành Tâm Linh</a>
 <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button></div>
@@ -187,14 +187,14 @@ $('clearBtn').onclick=function(){
 
 var a=null,tok=null;
 try{a=JSON.parse(localStorage.getItem('dhtl_account')||'null');tok=localStorage.getItem('dhtl_session')}catch(e){}
-if(tok&&a&&a.email)$('authBtn').textContent='Tài khoản của bạn · '+a.email+
+if(tok&&a&&a.email)$('authBtn').textContent='Tài khoản của con · '+a.email+
  (typeof a.points==='number'?' · '+a.points+' điểm':'');
-else if(tok)$('authBtn').textContent='Tài khoản của bạn';
+else if(tok)$('authBtn').textContent='Tài khoản của con';
 $('menuBtn').onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false')};
 render();
 })();
 </script>
-<script src="ui.js?v=20261218b" data-base="" defer></script>
+<script src="ui.js?v=20261218c" data-base="" defer></script>
 <script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219b" defer></script></body></html>
