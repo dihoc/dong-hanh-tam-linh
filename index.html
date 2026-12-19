@@ -246,9 +246,14 @@ body.homeApp #crisis,body.homeApp #log{margin-left:16px;margin-right:16px}
 /* Mot ban tho lien mach (thay phe 10:46 19/12 hai khung nhin ghe):
    ong xam tren be sau, lu huong truoc duoi, mot vong vang mot binh hoa,
    khong nhan khung cung, khong lap ban tho. */
-body.homeApp #xamScene{flex:1 1 auto;min-height:min(430px,52dvh)}
+body.homeApp #xamBox{height:calc(100dvh - 68px - env(safe-area-inset-bottom));min-height:0}
+body.homeApp #xamScene{flex:1 1 auto;min-height:0}
+body.homeApp .xamControls{flex:0 0 auto}
+body.homeApp .xamHead{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:12px}
+body.homeApp .xamHead::after{margin-top:10px}
+body.homeApp .xamHint{font-size:14.5px;line-height:1.45;margin-bottom:8px}
 #luHint{bottom:10px;font-size:13.5px;padding:6px 12px;background:rgba(26,17,10,.62);border-color:rgba(217,169,79,.45)}
-@media (max-height:680px){body.homeApp #xamScene{min-height:min(340px,46dvh)}}
+@media (max-height:680px){body.homeApp #xamScene{min-height:0}body.homeApp .xamHead h2{font-size:24px}body.homeApp .xamSub{font-size:15px;line-height:1.45}}
 
 /* Hoi them son mai chu ro (thay phe 12:38 19/12/2026): goi y trang xanh
    chu mo tren nen toi, loi moi dang nhap nam duoi man hinh tuong khong chay. */
@@ -895,36 +900,41 @@ let fuPendingRef=null;
     };
   }
   async function call(checkOnly){
-    const r=await fetch(API+"/agent/xam",{method:"POST",
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+    let r; try{ r=await fetch(API+"/agent/xam",{method:"POST",signal:ctrl.signal,
       headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
       body:JSON.stringify({deviceId:dev,checkOnly:!!checkOnly,
-        wish:$("xamWish").value.trim()})});
+        wish:$("xamWish").value.trim()})}); }finally{clearTimeout(timer);}
     const d=await r.json().catch(()=>null);
     if(!r.ok||!d||!d.ok) throw new Error("xam");
     return d;
   }
+  let drawing=false;
   async function drawXam(){
+    if(drawing)return;
     if(lit<3){ msg.textContent="Con thắp đủ ba nén nhang ở lư hương dưới ống xăm, cúi đầu khấn một việc rồi mới lắc ống nhé.";
       btn.hidden=false; btn.disabled=false;
       btn.textContent=lit===0?"Thắp nhang khấn xin · Miễn phí hôm nay":(lit===1?"Thắp nén nhang thứ hai":"Thắp nén nhang thứ ba");
       btn.onclick=ritual; return; }
-    hideResult(); btn.disabled=true; wrap.classList.add("shaking");
+    drawing=true; hideResult(); btn.hidden=false; btn.disabled=true; btn.textContent="Thầy đang lắc ống xăm…"; wrap.classList.add("shaking");
     msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
     try{
       const [d]=await Promise.all([call(false),
         new Promise(r=>setTimeout(r,900))]);
       wrap.classList.remove("shaking");
-      drawn=d;
+      drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true)); return; }
       heroShow(d,()=>keoStep(d));
     }catch(e){
-      unlockScroll();
-      wrap.classList.remove("shaking"); btn.disabled=false;
-      msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
+      drawing=false; unlockScroll();
+      wrap.classList.remove("shaking"); btn.hidden=false; btn.disabled=false;
+      btn.textContent="Lắc ống xăm lại"; btn.onclick=drawXam;
+      msg.textContent="Mạng đang chập chờn, con bấm nút Lắc ống xăm lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
+      btn.scrollIntoView({behavior:"smooth",block:"center"});
     }
   }
-  let lit=0;
+  let lit=0,wantShake=false;
   function ritual(){
     if(lit<3){ lit++;
       dispatchEvent(new CustomEvent("dhtl-incense",{detail:{count:lit}}));
@@ -934,7 +944,7 @@ let fuPendingRef=null;
       else { btn.disabled=true; btn.textContent="Con cúi đầu khấn một việc…";
         msg.textContent="Ba nén nhang đã thắp, khói đang uốn bay. Con cúi đầu, khấn rõ một việc trong lòng nhé.";
         setTimeout(()=>{ btn.disabled=false; btn.textContent="Lắc ống xăm"; btn.onclick=drawXam;
-          msg.textContent="Khấn xong rồi, con lắc ống xăm nhé."; },2600); }
+          msg.textContent="Khấn xong rồi, con lắc ống xăm nhé."; if(wantShake){wantShake=false;drawXam();} },1600); }
       return; }
     drawXam();
   }
@@ -961,8 +971,10 @@ let fuPendingRef=null;
         if(!btn.hidden&&!btn.disabled&&pat.test(btn.textContent))btn.click();});
       el.addEventListener("pointerup",e=>{
         if(!downAt)return;const dx=e.clientX-downAt[0],dy=e.clientY-downAt[1];downAt=null;
-        if(dx*dx+dy*dy>81)return;
+        if(dx*dx+dy*dy>196)return;
+        if(lit>=3&&btn.disabled&&/khấn/.test(btn.textContent)){wantShake=true;msg.textContent="Con cúi đầu khấn một việc, thầy lắc ống ngay cho con đây.";return;}
         if(!btn.hidden&&!btn.disabled&&pat.test(btn.textContent))btn.click();
+        else if(lit>=3&&!drawing)drawXam();
       }); };
     tapScene(scene,/^(Thắp|Lắc ống|Gieo keo)/); /* mot ban tho: cham thap nhang roi lac ong theo nhip nghi thuc */
   }
