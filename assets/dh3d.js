@@ -138,7 +138,7 @@ function init(cv, mini) {
     new THREE.CylinderGeometry(0.632, 0.632, 0.17, 72, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
-  const medTex = canvasTex(mini ? 512 : 1024, mini ? 512 : 1024, (x) => { x.scale(mini ? 1 : 2, mini ? 1 : 2);
+  const medTex = canvasTex(1024, 1024, (x) => { x.scale(2, 2);
     x.clearRect(0, 0, 512, 512);
     x.beginPath(); x.arc(256, 256, 238, 0, 7); x.fillStyle = "#8c2f22"; x.fill();
     x.lineWidth = 13; x.strokeStyle = "#d9a94f"; x.stroke();
@@ -267,7 +267,7 @@ function init(cv, mini) {
   addEventListener("dhtl-xam-hero", ev => { if (!mini && ev.detail) buildHero(ev.detail); });
 
   /* ---- den long ---- */
-  const lanternTex = canvasTex(mini ? 512 : 1024, mini ? 384 : 768, (x, w, h) => { x.scale(mini ? 1 : 2, mini ? 1 : 2); w = 512; h = 384;
+  const lanternTex = canvasTex(1024, 768, (x, w, h) => { x.scale(2, 2); w = 512; h = 384;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#c0442c"); g.addColorStop(0.5, "#e0583a"); g.addColorStop(1, "#a83a26");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -294,19 +294,24 @@ function init(cv, mini) {
     const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.075, 0.42, 12),
       new THREE.MeshStandardMaterial({ color: 0xc0442c, roughness: 0.9 }));
     tassel.position.y = -2.48; g.add(tassel);
-    const pl = mini ? { intensity: 9 } : new THREE.PointLight(0xff7a3c, 9, 9, 1.9);
-    if (!mini) { pl.position.y = -1.85; g.add(pl); }
+    const pl = new THREE.PointLight(0xff7a3c, 9, 9, 1.9);
+    pl.position.y = -1.85; g.add(pl);
     lanterns.push({ g, ph: li * 2.1, pl });
   });
 
   /* ---- bat huong + khoi ---- */
-  const bowlG = new THREE.Group(); bowlG.position.set(-1.42, 0, 0.92); root.add(bowlG);
+  const bowlG = new THREE.Group(); bowlG.position.set(-1.45, 0, 1.0); bowlG.scale.setScalar(1.32); root.add(bowlG);
   const bowlProfile = [[0.001, 0.02], [0.2, 0.02], [0.3, 0.08], [0.36, 0.2], [0.37, 0.27], [0.33, 0.29]]
     .map(p => new THREE.Vector2(p[0], p[1]));
   bowlG.add(shadowed(new THREE.Mesh(new THREE.LatheGeometry(bowlProfile, 48), bronze)));
   const ash = new THREE.Mesh(new THREE.CircleGeometry(0.32, 40),
     new THREE.MeshStandardMaterial({ color: 0xb8a88f, roughness: 1 }));
   ash.rotation.x = -Math.PI / 2; ash.position.y = 0.27; bowlG.add(ash);
+  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.018, 10, 64),
+    new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
+  tapRing.rotation.x = Math.PI / 2; tapRing.position.set(-1.45, 0.04, 1.0); root.add(tapRing);
+  const emberLight = new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
+  emberLight.position.set(-1.45, 1.35, 1.0); root.add(emberLight);
   const emberMats = [];
   let litCount = mini ? 3 : 0, smokeAmt = mini ? 1 : 0;
   addEventListener("dhtl-incense", ev => { if (!mini && ev.detail) litCount = Math.max(0, Math.min(3, ev.detail.count | 0)); });
@@ -451,11 +456,8 @@ function init(cv, mini) {
   new IntersectionObserver(en => { visible = en[0].isIntersecting; kick(); }).observe(cv);
   document.addEventListener("visibilitychange", kick);
 
-  let lastDraw = 0;
-  function frame(ts) {
+  function frame() {
     rafOn = false;
-    if (!reduced && ts && ts - lastDraw < 15) { rafOn = true; requestAnimationFrame(frame); return; }
-    lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>0.034)quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
@@ -489,11 +491,15 @@ function init(cv, mini) {
       m.color.setHex(on ? 0xff6a2a : 0x8a5a3a); });
     smokes.forEach(sp => { sp.visible = smokeOn; if (!smokeOn) return;
       const u = reduced ? 0.4 : (t * 0.11 + sp.userData.ph) % 1;
-      sp.position.set(-1.42 + Math.sin(u * 11 + sp.userData.ph * 7) * 0.2 * u,
-        1.0 + u * 1.9, 0.92 + Math.cos(u * 7) * 0.06 * u);
-      const sc = 0.22 + u * 0.85; sp.scale.set(sc, sc, 1);
-      sp.material.opacity = Math.sin(u * Math.PI) * 0.42 * smokeAmt; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.12*(sp.userData.ph>0.5?1:-1));
+      sp.position.set(-1.45 + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
+        1.3 + u * 2.1, 1.0 + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
+      const sc = 0.2 + u * 0.8; sp.scale.set(sc, sc * 1.55, 1);
+      sp.material.opacity = Math.sin(u * Math.PI) * 0.5 * smokeAmt; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.3*(sp.userData.ph>0.5?1:-1));
     });
+    tapRing.visible = !mini && litCount < 3;
+    if (tapRing.visible && !reduced) { const pu = 1 + Math.sin(t * 2.6) * 0.07;
+      tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + Math.sin(t * 2.6) * 0.3; }
+    emberLight.intensity = smokeAmt * (reduced ? 2.2 : 2.2 + Math.sin(t * 3.4) * 0.5);
     dust.visible = quality.level < 2;
     dust.rotation.y = reduced ? 0 : t * 0.016;
     if(!reduced){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}

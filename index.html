@@ -162,6 +162,9 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
 #xamScene:focus-visible{outline:2px solid #d9a94f;outline-offset:3px}
 #xamScene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 90% at 50% 42%,transparent 58%,rgba(10,5,2,.42));border-radius:18px}
 #xamCanvas{height:356px}
+#luHint{position:absolute;left:12px;bottom:12px;z-index:3;pointer-events:none;background:rgba(26,17,10,.82);border:1px solid rgba(217,169,79,.75);color:#f0dcb2;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;animation:luPulse 2.2s ease-in-out infinite}
+@keyframes luPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(217,169,79,.45)}50%{transform:scale(1.05);box-shadow:0 0 0 9px rgba(217,169,79,0)}}
+@media (prefers-reduced-motion:reduce){#luHint{animation:none}}
 .xamHint{margin:10px 0 0;font-size:14px;color:#c8ab7d;letter-spacing:.02em}
 #xamWish{margin-top:12px;border-radius:13px;padding:14px 15px;transition:border-color .2s,box-shadow .2s}
 #xamWish:focus{outline:none;border-color:#d9a94f;box-shadow:0 0 0 3px rgba(217,169,79,.35)}
@@ -238,13 +241,13 @@ body.homeApp #crisis,body.homeApp #log{margin-left:16px;margin-right:16px}
   <section id="xamBox" aria-label="Xin xăm mỗi ngày">
     <div class="xamHead"><h2>Xin xăm hôm nay</h2>
     <p class="xamSub">Con tĩnh tâm, thắp ba nén nhang, cúi đầu khấn một việc đang băn khoăn, rồi lắc ống xăm. Mỗi ngày thầy tặng con một quẻ xăm miễn phí để xem thời vận.</p></div>
-    <div id="xamScene" role="button" tabindex="0" aria-label="Chạm để thắp nhang khấn xin"><canvas id="xamCanvas" aria-hidden="true"></canvas><div id="xamGlow" aria-hidden="true"></div><div id="xamSmoke" aria-hidden="true"><i></i><i></i><i></i></div><div id="xamTubeWrap" aria-hidden="true">
+    <div id="xamScene" role="button" tabindex="0" aria-label="Chạm vào lư hương để thắp nhang khấn xin"><canvas id="xamCanvas" aria-hidden="true"></canvas><div id="luHint" aria-hidden="true">🪔 Chạm lư hương thắp nhang</div><div id="xamGlow" aria-hidden="true"></div><div id="xamSmoke" aria-hidden="true"><i></i><i></i><i></i></div><div id="xamTubeWrap" aria-hidden="true">
       <div id="xamSticks"></div>
       <div id="xamTube"></div>
       <div id="xamFall"></div>
     </div></div>
     <div class="xamControls">
-    <p class="xamHint">Chạm nút dưới để thắp từng nén nhang, khấn một việc, rồi lắc ống xăm</p>
+    <p class="xamHint">Chạm vào lư hương bên trái để thắp từng nén nhang, khấn một việc, rồi lắc ống xăm</p>
     <input id="xamWish" type="text" maxlength="300" placeholder="Việc con muốn khấn hỏi (không bắt buộc)…" aria-label="Việc con muốn hỏi">
     <button id="xamBtn" type="button">Thắp nhang khấn xin · Miễn phí hôm nay</button>
     <div id="xamKeo" aria-hidden="true"><i id="keoA"></i><i id="keoB"></i></div>
@@ -733,7 +736,7 @@ let fuPendingRef=null;
   const btn=$("xamBtn"),msg=$("xamMsg"),res=$("xamResult"),wrap=$("xamTubeWrap");
   let drawn=null,keoTries=0;
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  function show(d,already){
+  function show(d,already){ const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none";
     res.hidden=false;
@@ -826,6 +829,7 @@ let fuPendingRef=null;
   function ritual(){
     if(lit<3){ lit++;
       dispatchEvent(new CustomEvent("dhtl-incense",{detail:{count:lit}}));
+      const lh=document.getElementById("luHint"); if(lh){ if(lit<3) lh.textContent="🪔 Đã thắp "+lit+"/3 nén — chạm lư hương thắp tiếp"; else lh.hidden=true; }
       if(lit===1){ btn.textContent="Thắp nén nhang thứ hai"; msg.textContent="Nén nhang đầu đã thắp. Con tĩnh tâm, thắp nén thứ hai nhé."; }
       else if(lit===2){ btn.textContent="Thắp nén nhang thứ ba"; msg.textContent="Nén thứ hai đã thắp. Con thắp nốt nén thứ ba, lòng giữ một việc thôi nhé."; }
       else { btn.disabled=true; btn.textContent="Con cúi đầu khấn một việc…";
