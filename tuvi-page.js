@@ -267,22 +267,13 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
    var chi=(dauQuan+i)%12,pl=fc.palaces.find(function(p){return p.chi===chi});
    return "<li>Tháng "+(i+1)+" âm: nổi bật là "+esc(pl?pl.plain:"")+
     (pl&&pl.mainStars.length?", với "+esc(pl.mainStars.map(function(s){return s.name}).join(", ")):"")+".</li>"}).join("")+"</ul></section>";
- html+="<div id=\"ls-phu-luc-thong-ke-cung\"><button type=\"button\" class=\"lsPhuLucBtn\" aria-expanded=\"false\">Phụ lục thống kê cung <span class=\"lsPhuLucState\">(chạm để mở)</span></button><div class=\"lsPhuLucBody\" hidden><ul>"+
+ html+="<section id=\"ls-phu-luc-thong-ke-cung\"><h3>Phụ lục thống kê cung</h3><ul>"+/*kiemKhach0434e: hien san, khong nut mo thu*/
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+" · điểm "+scored[p.name]+"/10</li>"}).join("")+
-  "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p><button type=\"button\" class=\"lsPhuLucBtn lsPhuLucClose\">Thu lại phụ lục</button></div></div>";
+  "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></section>";
  out.innerHTML=html;
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
- var phuLuc=out.querySelector("#ls-phu-luc-thong-ke-cung");/*kiemKhach0434c: nut tron kho, bam dau cung an*/
- if(phuLuc){var phuBtn=phuLuc.querySelector(".lsPhuLucBtn"),phuBody=phuLuc.querySelector(".lsPhuLucBody");
-  var togglePhu=function(){var open=phuBody.hidden;phuBody.hidden=!open;/*kiemKhach0434d*/
-   phuBtn.setAttribute("aria-expanded",String(open));
-   var st=phuLuc.querySelector(".lsPhuLucState");
-   if(st)st.textContent=open?"(chạm để thu lại)":"(chạm để mở)";
-   if(!open)phuBtn.scrollIntoView({block:"nearest"});};
-  phuBtn.addEventListener("click",togglePhu);
-  var phuClose=phuLuc.querySelector(".lsPhuLucClose");
-  if(phuClose)phuClose.addEventListener("click",togglePhu);}
+ /*kiemKhach0434e: phu luc hien san*/
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
   btn.addEventListener("click",function(){
    var pl=fc.palaces.find(function(p){return p.name===btn.getAttribute("data-palace")});
