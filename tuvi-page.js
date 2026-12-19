@@ -267,11 +267,17 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
    var chi=(dauQuan+i)%12,pl=fc.palaces.find(function(p){return p.chi===chi});
    return "<li>Tháng "+(i+1)+" âm: nổi bật là "+esc(pl?pl.plain:"")+
     (pl&&pl.mainStars.length?", với "+esc(pl.mainStars.map(function(s){return s.name}).join(", ")):"")+".</li>"}).join("")+"</ul></section>";
- html+="<details id=\"ls-phu-luc-thong-ke-cung\"><summary>Phụ lục thống kê cung (chạm để mở)</summary><ul>"+
+ html+="<details id=\"ls-phu-luc-thong-ke-cung\"><summary>Phụ lục thống kê cung <span class=\"lsPhuLucState\">(chạm để mở)</span></summary><ul>"+
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+" · điểm "+scored[p.name]+"/10</li>"}).join("")+
   "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></details>";
  out.innerHTML=html;
+ /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
+ var phuLuc=out.querySelector("#ls-phu-luc-thong-ke-cung");
+ if(phuLuc){var phuSum=phuLuc.querySelector("summary");
+  phuSum.addEventListener("click",function(ev){ev.preventDefault();phuLuc.open=!phuLuc.open;
+   var st=phuLuc.querySelector(".lsPhuLucState");
+   if(st)st.textContent=phuLuc.open?"(chạm để thu lại)":"(chạm để mở)";});}
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
   btn.addEventListener("click",function(){
    var pl=fc.palaces.find(function(p){return p.name===btn.getAttribute("data-palace")});
@@ -294,12 +300,13 @@ var filling=false,lastSnapshot=null;
 function pad2(n){return ("0"+n).slice(-2)}
 function fmtDate(d){return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear()}
 function chiFromHour(h){return Math.floor(((h+1)%24)/2)+1}
+function shareBox(show){var b=document.querySelector("[data-dh-share]");if(b)b.style.display=show?"":"none";}/*kiemKhach0434*/
 function clearLink(){
  lastSnapshot=null;
  try{sessionStorage.removeItem("dhtl_laso_snapshot");sessionStorage.removeItem("dhtl_laso_summary");sessionStorage.removeItem("dhtl_subject_confirmed");}catch(e){}
  if(askBtn)askBtn.style.display="none";}
 function fail(msg){
- clearLink();
+ clearLink();shareBox(false);/*kiemKhach0434*/
  if(staleNote)staleNote.hidden=true;
  out.style.display="";
  out.innerHTML="<p>"+esc(msg)+"</p>";
@@ -366,7 +373,7 @@ function computeFrom(b){
  if(young)basis+=" "+(subject==="self"?"Con":"Bé")+" năm nay khoảng "+age+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.";
  var ctx={subject:subject,label:label,age:age,young:young,basis:basis};
  renderAll(ds,ctx);
- out.style.display="";
+ out.style.display="";shareBox(true);/*kiemKhach0434*/
  if(staleNote)staleNote.hidden=true;
  var fc=ds.fullChart;
  var scored={};fc.palaces.forEach(function(p){scored[p.name]=score(p,fc,ds.chart.menhChi)});
@@ -457,7 +464,11 @@ if(form){
   return "<option value=\""+(i+1)+"\">Giờ "+c+" ("+HOUR_RANGES[i]+")</option>"}).join("");
  /* Doi dau vao sau khi lap: an ket qua cu, an nut hoi, huy lien ket */
  var onEdit=function(){
-  if(filling||!lastSnapshot)return;
+  if(filling)return;
+  if(!lastSnapshot){/*kiemKhach0434: sua roi thi loi tu choi cu khong dung nua*/
+   if(out.innerHTML.indexOf("chưa lập lá số")>=0)
+    out.innerHTML="<p>Con sửa xong rồi bấm \u201cLập lá số cho con\u201d giúp thầy nhé.</p>";
+   return;}
   var cur=formData();
   var snapBirth=lastSnapshot.birth;
   var snapSig=signature({subject:lastSnapshot.subject,subjectLabel:lastSnapshot.subject==="self"?"":lastSnapshot.label,
@@ -467,7 +478,7 @@ if(form){
   /* Gio chi trong ban chup la gio sau quy doi; khi so sanh dung gio goc */
   if(lastSnapshot.originalHour!=null)snapSig=snapSig.replace("|"+snapBirth.hourChi+"|","|"+chiFromHour(lastSnapshot.originalHour)+"|");
   if(signature(cur)!==snapSig){
-   clearLink();
+   clearLink();shareBox(false);/*kiemKhach0434*/
    out.style.display="none";
    if(staleNote){staleNote.hidden=false;staleNote.scrollIntoView({block:"nearest"});}
   }};
@@ -490,6 +501,7 @@ if(form){
   computeFrom(b);
   var giam=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   (staleNote&&!staleNote.hidden?staleNote:out).scrollIntoView({behavior:giam?"auto":"smooth",block:"start"});});}
+shareBox(false);/*kiemKhach0434*/
 var b=fromPrefill()||fromQuery();
 if(!b){try{b=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}}
 if(b){fillForm(b);computeFrom(b)}
