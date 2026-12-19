@@ -12,7 +12,8 @@
 (function () {
   function shareUrl() {
     try {
-      var code = localStorage.getItem("dhtl_invite_code");
+      /*kiemKhach2253: ma moi chi khi da dang nhap, khach chua dang nhap khong gan ma tu che vao link chia se*/
+      var code = localStorage.getItem("dhtl_session") ? localStorage.getItem("dhtl_invite_code") : null;
       var u = "https://lll.vn/";
       return code ? u + "?moi=" + encodeURIComponent(code) : u;
     } catch (e) { return "https://lll.vn/"; }
@@ -66,7 +67,7 @@
         function fallback() {
           var d = "";
           try { d = btoa(JSON.stringify({ url: url })); } catch (e) {}
-          if (d) window.open("https://button-share.zalo.me/share_external?d=" + encodeURIComponent(d), "_blank", "noopener");
+          /*kiemKhach2253: button-share.zalo.me hong DNS, khong mo trang chet; sao chep link de con dan vao Zalo*/
           copyText(url, function () {
             if (msg) msg.textContent = "Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé.";
           });
