@@ -40,7 +40,7 @@ function init(cv, mini) {
   renderer.toneMappingExposure = 0.94;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-  MAX_ANISO = Math.min(mini ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
+  MAX_ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const scene = new THREE.Scene();
   const pmrem = mini ? null : new THREE.PMREMGenerator(renderer);
   const roomEnv = mini ? null : new RoomEnvironment();
@@ -57,7 +57,7 @@ function init(cv, mini) {
   scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.56));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
-  key.shadow.mapSize.set(mini ? 512 : 1536, mini ? 512 : 1536); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
+  key.shadow.mapSize.set(mini ? 512 : 1280, mini ? 512 : 1280); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
   key.shadow.radius = 6; scene.add(key);
   const rim = new THREE.DirectionalLight(0xffb36b, mini ? 1.5 : 1.65);
@@ -86,7 +86,7 @@ function init(cv, mini) {
   /* ---- cong tron (moon gate) + hao quang sau ---- */
   const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 8 : 10, mini ? 44 : 72), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 36 : 48),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 36 : 40),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
@@ -101,7 +101,7 @@ function init(cv, mini) {
   clothRing.rotation.x = Math.PI / 2; clothRing.position.y = 0.046; root.add(clothRing);
   const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 28 : 36), woodTable));
   pedestal.position.y = -0.36; root.add(pedestal);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 24 : 36),
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 24 : 28),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; floor.receiveShadow = true; floor.visible = !mini; root.add(floor);
   /* Bong tiep xuc mem duoi ban tho (ky thuat ContactShadows cua drei, tu dung 0KB) */
@@ -123,7 +123,7 @@ function init(cv, mini) {
     .map(p => new THREE.Vector2(p[0], p[1]));
   const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 40 : 56), woodDark));
   tubeG.add(tube);
-  const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 20 : 36),
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 20 : 28),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
   inner.rotation.x = -Math.PI / 2; inner.position.y = 1.6; tubeG.add(inner);
   [[1.66, 0.685], [0.17, 0.665]].forEach(([y, r]) => {
@@ -148,7 +148,7 @@ function init(cv, mini) {
     x.fillStyle = "#f7e8c9"; x.font = "250px Georgia,'Times New Roman',serif";
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 256, 268);
   });
-  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 24 : 36),
+  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 24 : 28),
     physMat({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
   const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 8, mini ? 24 : 36), gold));
@@ -339,7 +339,7 @@ function init(cv, mini) {
   bowlG.add(shadowed(new THREE.Mesh(
     new THREE.LatheGeometry(bowlProfile, mini ? 36 : 44), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, mini ? 6 : 8, mini ? 28 : 48), bronzeDark));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 6, mini ? 28 : 40), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
   });
   const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, mini ? 6 : 8, mini ? 28 : 36), bronzeDark));
@@ -379,7 +379,7 @@ function init(cv, mini) {
     x.fillStyle = "#f7e8c9"; x.font = "128px Georgia,serif";
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 128, 136);
   });
-  const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, mini ? 24 : 32),
+  const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, mini ? 24 : 20),
     new THREE.MeshStandardMaterial({ map: luMedTex, transparent: true, roughness: 0.5, metalness: 0.25 }));
   luMed.position.set(0, 0.25, 0.416); bowlG.add(luMed);
   const ashTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 192, bowlHidden ? 64 : mini ? 128 : 192, (x, w, h) => { if (bowlHidden) return; x.scale(mini ? .5 : .75, mini ? .5 : .75); w = 256; h = 256;
@@ -395,7 +395,7 @@ function init(cv, mini) {
   const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 20 : 26, mini ? 10 : 13),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
-  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, mini ? 6 : 8, mini ? 28 : 40),
+  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 6, mini ? 28 : 32),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
   tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); if (!bowlHidden) root.add(tapRing);
   const emberLight = bowlHidden ? { intensity: 0 } : new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
@@ -462,7 +462,7 @@ function init(cv, mini) {
   /* vong tro khi cay nhang cam xuong. CAM sprite khoi/bui trang: 30 sprite
      opacity .85 scale lon bay len mieng ong chong thanh cuc sang trang che
      que (thay phe 11:34, 12:21 ba lan) - da xoa han khoi ma moi duong. */
-  const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, mini ? 6 : 8, mini ? 24 : 40),
+  const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, 6, mini ? 24 : 28),
     new THREE.MeshBasicMaterial({ color: 0xe8dcc2, transparent: true, opacity: 0, depthWrite: false }));
   ashRipple.rotation.x = Math.PI / 2; ashRipple.visible = false; if (!bowlHidden) root.add(ashRipple);
   let rippleT = 9;
@@ -624,7 +624,7 @@ function init(cv, mini) {
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2||idleScene)?0.05:0.027))quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
-        quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1536,1024,512][quality.level];key.shadow.mapSize.set(shSz,shSz);
+        quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);
         if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;} resize();}}
     shake += ((reduced?shakeTarget*0.12:shakeTarget) - shake) * (1-Math.exp(-dt*7));
     const pk=reduced?0:(1-Math.exp(-dt*3)); px += (tx - px) * pk; py += (ty - py) * pk; if(reduced){px=0;py=0;}
