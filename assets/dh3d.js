@@ -54,7 +54,7 @@ function init(cv, mini) {
   camera.position.set(0, 2.35, 8.1);
 
   /* ---- anh sang ---- */
-  scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.62 : 0.48));
+  scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.48));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
   key.shadow.mapSize.set(mini ? 512 : 2048, mini ? 512 : 2048); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
@@ -62,8 +62,8 @@ function init(cv, mini) {
   key.shadow.radius = 6; scene.add(key);
   const rim = new THREE.DirectionalLight(0xffb36b, 1.5);
   rim.position.set(-4, 3.4, -3.5); scene.add(rim);
-  const fill = new THREE.PointLight(0xff9a5c, 3, 14, 1.8);
-  fill.position.set(-2.4, 1.8, 4.6); scene.add(fill);
+  if (!mini) { const fill = new THREE.PointLight(0xff9a5c, 3, 14, 1.8);
+    fill.position.set(-2.4, 1.8, 4.6); scene.add(fill); }
 
   /* ---- vat lieu ---- */
   const physMat = p => { if (!mini) return new THREE.MeshPhysicalMaterial(p);
@@ -279,7 +279,7 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 24 : 56, mini ? 16 : 40);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 20 : 56, mini ? 14 : 40);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
   const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 24);
@@ -394,7 +394,7 @@ function init(cv, mini) {
     g.addColorStop(0, "rgba(70,58,40,.55)"); g.addColorStop(1, "rgba(70,58,40,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 28 : 48, mini ? 14 : 24),
+  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 24 : 48, mini ? 12 : 24),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
   const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, mini ? 6 : 10, mini ? 28 : 64),
@@ -464,7 +464,7 @@ function init(cv, mini) {
   /* vong tro khi cay nhang cam xuong. CAM sprite khoi/bui trang: 30 sprite
      opacity .85 scale lon bay len mieng ong chong thanh cuc sang trang che
      que (thay phe 11:34, 12:21 ba lan) - da xoa han khoi ma moi duong. */
-  const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, 8, 40),
+  const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, mini ? 6 : 8, mini ? 24 : 40),
     new THREE.MeshBasicMaterial({ color: 0xe8dcc2, transparent: true, opacity: 0, depthWrite: false }));
   ashRipple.rotation.x = Math.PI / 2; ashRipple.visible = false; if (!bowlHidden) root.add(ashRipple);
   let rippleT = 9;
@@ -610,11 +610,11 @@ function init(cv, mini) {
   let lastDraw = 0;
   function frame(ts) {
     rafOn = false;
-    if (!reduced && ts && ts - lastDraw < 15) { rafOn = true; requestAnimationFrame(frame); return; }
+    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2) ? 32 : 15)) { rafOn = true; requestAnimationFrame(frame); return; }
     lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
-    if(!reduced&&dt>0){quality.frames++; if(dt>0.027)quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
+    if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2)?0.05:0.027))quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
       if(quality.frames>240&&quality.slow>90&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;
         quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];key.shadow.mapSize.set(quality.level===2?512:quality.level?1024:2048,quality.level===2?512:quality.level?1024:2048);
         if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;} resize();}}
