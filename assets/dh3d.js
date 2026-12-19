@@ -356,7 +356,7 @@ function init(cv, mini) {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, quality.dpr));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = camera.aspect < 1 ? 8.7 : 7.9;
+    camera.position.z = camera.aspect >= 1 ? 7.9 : Math.min(11.4, 8.7 / Math.sqrt(camera.aspect));
     camera.updateProjectionMatrix();
   }
   resize(); addEventListener("resize", resize);
