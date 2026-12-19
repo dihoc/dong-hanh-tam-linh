@@ -105,9 +105,6 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 #xamBtn{display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer}
 #xamBtn:disabled{opacity:.55}
 #xamMsg{font-size:15px;color:#5c4a36;margin-top:8px;line-height:1.5}
-#xamKeo{display:none;gap:18px;justify-content:center;margin:10px 0}
-#xamKeo i{width:44px;height:44px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(#a33b2a,#7c2415);display:block;transition:transform .5s}
-#xamKeo i.flat{background:linear-gradient(#e8cf9f,#c9a35f)}
 #xamResult{text-align:left;margin-top:12px}
 #xamResult .xamCard{background:#fffdf6;border:1px solid #cbbd8f;border-radius:12px;padding:14px;margin-bottom:12px}
 #xamResult .xamNo{font-family:Lora,Georgia,serif;font-size:20px;font-weight:700}
@@ -718,11 +715,11 @@ let fuPendingRef=null;
   if(!dev){dev="dev"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
     try{localStorage.setItem("dhtl_device",dev);}catch(e){}}
   const btn=$("xamBtn"),msg=$("xamMsg"),res=$("xamResult"),wrap=$("xamTubeWrap");
-  let drawn=null,keoTries=0;
+  let drawn=null;
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function show(d,already){
     drawn=d; const st=d.stick;
-    btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none";
+    btn.hidden=true; $("xamWish").hidden=true;
     res.hidden=false;
     res.innerHTML='<div class="xamCard"><span class="xamNo">Xăm số '+st.so+'</span>'
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
@@ -742,21 +739,9 @@ let fuPendingRef=null;
       card.scrollIntoView({behavior:"smooth",block:"center"});
     };
   }
-  function keoStep(d){
-    const keo=$("xamKeo"); keo.style.display="flex";
-    btn.hidden=false; btn.disabled=false; btn.textContent="Gieo keo xin xác nhận";
-    msg.textContent="Một thẻ đã rơi ra. Con gieo keo xin xác nhận quẻ này nhé.";
-    btn.onclick=()=>{
-      keoTries++;
-      const a=Math.random()<0.5, b=!a || keoTries>=3 ? !a : Math.random()<0.5;
-      $("keoA").className=a?"":"flat"; $("keoB").className=b?"":"flat";
-      const thanh=a!==b;
-      if(thanh){ msg.textContent="Keo âm dương, quẻ đã được xác nhận.";
-        setTimeout(()=>show(d,false),650); }
-      else if(keoTries>=3){ msg.textContent="Thầy mở lời xăm cho con đây.";
-        setTimeout(()=>show(d,false),650); }
-      else msg.textContent="Keo chưa thuận, con tĩnh tâm khấn lại rồi gieo keo lần nữa nhé.";
-    };
+  function openReading(d){ /* xamNoKeo1740: bo gieo keo, mo luan ngay */
+    if(d.reading){ show(d,!!d.already); return; }
+    call(true).then(r=>show({...d,reading:r.reading},!!d.already)).catch(()=>show(d,!!d.already));
   }
   async function call(checkOnly){
     const r=await fetch(API+"/agent/xam",{method:"POST",
@@ -776,7 +761,7 @@ let fuPendingRef=null;
       wrap.classList.remove("shaking");
       if(d.already){ show(d,true); return; }
       $("xamFall").classList.add("drop");
-      setTimeout(()=>keoStep(d),700);
+      setTimeout(()=>openReading(d),700);
     }catch(e){
       wrap.classList.remove("shaking"); btn.disabled=false;
       msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
