@@ -713,8 +713,10 @@ let fuPendingRef=null;
         new Promise(r=>setTimeout(r,1500))]);
       wrap.classList.remove("shaking");
       if(d.already){ show(d,true); return; }
+      dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
       $("xamFall").classList.add("drop");
-      setTimeout(()=>keoStep(d),700);
+      msg.textContent="Que xăm của con đây. Con nhìn tên quẻ in trên que nhé.";
+      setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?1100:3000);
     }catch(e){
       wrap.classList.remove("shaking"); btn.disabled=false;
       msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
@@ -733,6 +735,14 @@ let fuPendingRef=null;
     });
     box.addEventListener("pointerleave",()=>{wrap.style.transform="";});
   }
+  if(scene){let downAt=null;
+    scene.addEventListener("pointerdown",e=>{downAt=[e.clientX,e.clientY];});
+    scene.addEventListener("pointerup",e=>{
+      if(!downAt)return;const dx=e.clientX-downAt[0],dy=e.clientY-downAt[1];downAt=null;
+      if(dx*dx+dy*dy>81)return;
+      if(drawn&&drawn.stick){dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:drawn.stick}));return;}
+      if(!btn.hidden&&!btn.disabled&&btn.textContent.indexOf("Lắc ống")===0)btn.click();
+    });}
   const navAsk=$("navAsk");
   if(navAsk&&document.querySelector(".stage"))navAsk.addEventListener("click",e=>{
     e.preventDefault();
@@ -1483,6 +1493,6 @@ async function loadHistory(justLoggedIn){
   <a href="hoi-thay.html" id="navAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hỏi thầy</span></a>
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
-<script type="module" src="assets/dh3d.js?v=20261219b"></script>
+<script type="module" src="assets/dh3d.js?v=20261219c"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/vendor/confetti.min.js" defer></script><script src="assets/dh-motion.js?v=20261219b" defer></script></body>
 </html>
