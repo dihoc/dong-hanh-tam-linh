@@ -146,8 +146,14 @@ setTimeout(function(){var q=norm(e.target.value.trim()),toks=q.split(/\s+/).filt
 document.querySelectorAll(".banBWays a").forEach(function(a){var t=norm(a.textContent);
 var ok=!q||toks.every(function(w){return t.indexOf(w)>=0;});a.style.display=ok?"":"none";if(ok)shown++;});
 var ways=document.querySelector(".banBWays");if(ways){var card=ways.closest(".card");if(card&&q)card.style.display=shown?"":"none";}
+/*kiemKhach0211b: loc ca the rieng theo du tung chu, dem dung so muc khach thay*/
+var cardShown=0;document.querySelectorAll("main .card").forEach(function(c){
+if(c.querySelector(".banBWays"))return;
+if(!c.querySelector("a.btn")){c.style.display=q?"none":"";return;}
+var ok=!q||toks.every(function(w){return norm(c.textContent).indexOf(w)>=0;});
+c.style.display=ok?"":"none";if(ok&&q)cardShown++;});
 var m=document.querySelector(".dt-search-msg");
-if(m&&q){var cards=[].filter.call(document.querySelectorAll("main .card"),function(c){return c.style.display!=="none";}).length;
+if(m&&q){var cards=cardShown+shown;
 m.style.display="block";m.textContent=cards?("Thầy thấy "+cards+" mục khớp chữ con gõ ở dưới đây nhé."):"Thầy chưa thấy việc nào khớp chữ con gõ. Con xoá bớt chữ, hoặc xoá hết để xem lại mọi việc nhé.";}
 else if(m){m.style.display="none";m.textContent="";}
 },0);});})();</script></body></html>
