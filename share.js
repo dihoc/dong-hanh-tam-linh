@@ -1,4 +1,5 @@
-/* Nut chia se lon o moi ket qua (thay phe 13:51 19/12/2026 khong thay nut
+/* banB2005: nut TikTok muc xanh tiep he mau giay, khong den lac tong; khoi chia se nen kem o CSS tung trang.
+   Nut chia se lon o moi ket qua (thay phe 13:51 19/12/2026 khong thay nut
    chia se): Facebook, Zalo, TikTok, sao chep link. TikTok khong co duong
    chia se web truc tiep nen nut TikTok sao chep link roi mo trang dang
    video de con dan kem.
@@ -37,7 +38,7 @@
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">Chia sẻ Facebook</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</button>'
-      + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#161823">Chia sẻ TikTok</button>'
+      + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#173831">Chia sẻ TikTok</button>'
       + '<button type="button" data-dh-copy style="' + BTN + ';background:#8c2f22">Sao chép link</button>'
       + '</div>'
       + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:15px;margin-top:8px;min-height:20px"></div>'

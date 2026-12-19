@@ -16,7 +16,7 @@
       install: 'Con muốn cài app',
       later: 'Để sau nhé',
       foot: 'Cài app về điện thoại',
-      howTitle: 'Con cài app theo các bước này theo các bước này nhé',
+      howTitle: 'Con cài app theo các bước này nhé',
       close: 'Con hiểu rồi',
       ios: [
         'Con chạm nút Chia sẻ ở dưới màn hình nhé. Nút đó là hình ô vuông có mũi tên đi lên.',
@@ -166,25 +166,32 @@
   });
 
   var css = document.createElement('style');
+  /* banB2005: khung cai app tiep nen trang hien tai - trang giay kem chu muc,
+     trang chu son mai (body.homeApp) nen son mai chu kem; khong hop navy lac tong. */
   css.textContent =
-    '#dhtl-install{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9990;background:#101a3a;color:#fff;' +
-    'border:1px solid #b8912f;border-radius:16px;padding:16px 18px;box-shadow:0 10px 34px rgba(16,26,58,.35);' +
+    '#dhtl-install{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9990;background:#fffdf6;color:#173831;' +
+    'border:1px solid #E4D9C4;border-radius:16px;padding:16px 18px;box-shadow:0 10px 34px rgba(23,56,49,.18);' +
     'display:flex;gap:14px;align-items:center;max-width:620px;margin:auto;font-size:17px;line-height:1.5}' +
     '#dhtl-install img{width:52px;height:52px;border-radius:12px;flex:none}' +
-    '#dhtl-install b{display:block;font-size:18px;color:#f3d98b}' +
+    '#dhtl-install b{display:block;font-size:18px;color:#173831}' +
     '#dhtl-install .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}' +
-    '#dhtl-install button{min-height:48px;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;border:0}' +
-    '#dhtl-install .go{background:#b8912f;color:#fff}' +
-    '#dhtl-install .no{background:transparent;color:#cfd6ee;border:1px solid rgba(255,255,255,.4)}' +
-    '#dhtl-how{position:fixed;inset:0;z-index:9991;background:rgba(16,26,58,.62);display:flex;align-items:flex-end;justify-content:center}' +
-    '#dhtl-how .sheet{background:#fffdf6;color:#1c2340;border-radius:20px 20px 0 0;padding:24px 22px 30px;max-width:620px;width:100%;' +
+    '#dhtl-install button{min-height:52px;border-radius:999px;padding:10px 20px;font-size:17px;font-weight:700;cursor:pointer;border:0}' +
+    '#dhtl-install .go{background:#A33E22;color:#fff}' +
+    '#dhtl-install .no{background:transparent;color:#43564d;border:1.5px solid #cbbd8f}' +
+    '#dhtl-how{position:fixed;inset:0;z-index:9991;background:rgba(23,56,49,.55);display:flex;align-items:flex-end;justify-content:center}' +
+    '#dhtl-how .sheet{background:#fffdf6;color:#173831;border-radius:20px 20px 0 0;padding:24px 22px 30px;max-width:620px;width:100%;' +
     'max-height:88vh;overflow:auto;font-size:18px;line-height:1.6;box-sizing:border-box}' +
-    '#dhtl-how h2{font-family:Georgia,serif;color:#101a3a;font-size:24px;margin:0 0 14px}' +
+    '#dhtl-how h2{font-family:Georgia,serif;color:#173831;font-size:24px;margin:0 0 14px}' +
     '#dhtl-how ol{margin:0 0 8px;padding-left:26px}#dhtl-how li{margin:12px 0}' +
-    '#dhtl-how button{width:100%;min-height:52px;border:0;border-radius:999px;background:#101a3a;color:#fff;' +
+    '#dhtl-how button{width:100%;min-height:56px;border:0;border-radius:999px;background:#A33E22;color:#fff;' +
     'font-size:17px;font-weight:700;cursor:pointer;margin-top:16px}' +
-    '#dhtl-toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:9992;background:#101a3a;color:#fff;border:1px solid #b8912f;' +
-    'border-radius:14px;padding:14px 18px;max-width:620px;margin:auto;font-size:17px;text-align:center}';
+    '#dhtl-toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:9992;background:#fffdf6;color:#173831;border:1px solid #E4D9C4;' +
+    'border-radius:14px;padding:14px 18px;max-width:620px;margin:auto;font-size:17px;text-align:center;box-shadow:0 10px 34px rgba(23,56,49,.18)}' +
+    'body.homeApp #dhtl-install{background:#2a1c10;color:#f5efe4;border-color:#8a6d1f;box-shadow:0 10px 34px rgba(0,0,0,.45)}' +
+    'body.homeApp #dhtl-install b{color:#f3dfae}' +
+    'body.homeApp #dhtl-install .go{background:#A33E22;color:#fff}' +
+    'body.homeApp #dhtl-install .no{color:#f5efe4;border-color:rgba(243,223,174,.55)}' +
+    'body.homeApp #dhtl-toast{background:#2a1c10;color:#f5efe4;border-color:#8a6d1f}';
   document.head.appendChild(css);
 
   function toast(msg) {
