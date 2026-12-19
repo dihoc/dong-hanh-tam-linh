@@ -176,6 +176,7 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
 #xamResult .xamNo{font-size:23px}
 #xamResult .xamTho{font-size:19px;line-height:1.85}
 #xamResult .xamRead{font-size:17.5px;line-height:1.72}
+body.xamLock{position:fixed;left:0;right:0;overflow:hidden}
 @media (max-width:640px){#xamCanvas{height:348px}#xamBox{padding:22px 14px 18px}}
 #log{margin-top:14px;text-align:left}#log .msg{margin:0 0 10px;line-height:1.65;font-size:17px;color:#f5efe4}#log .msg.user{color:#e6d3ab;text-align:right}
 
@@ -800,7 +801,20 @@ let fuPendingRef=null;
       +'<text x="14" y="52" font-family="Georgia,serif" font-size="15" fill="#4a3826">'+escX(st.ten)+'</text>'
       +'</svg>';
   }
-  function show(d,already){ const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
+  let xamLockY=0;
+  function lockScroll(){ if(document.body.classList.contains("xamLock"))return;
+    xamLockY=window.scrollY; document.body.classList.add("xamLock");
+    document.body.style.top=(-xamLockY)+"px"; }
+  function unlockScroll(){ if(!document.body.classList.contains("xamLock"))return;
+    document.body.classList.remove("xamLock"); document.body.style.top="";
+    window.scrollTo(0,xamLockY); }
+  function heroShow(d,next){ hideResult();
+    document.getElementById("xamScene").scrollIntoView({behavior:"auto",block:"center"});
+    lockScroll();
+    dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
+    msg.textContent="Que xăm của con đây. Con nhìn tên quẻ in trên que nhé.";
+    setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:4600); }
+  function show(d,already){ unlockScroll(); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none";
     res.hidden=false;
@@ -836,11 +850,8 @@ let fuPendingRef=null;
           body:JSON.stringify({deviceId:dev,newStick:true,ref:ref,wish:$("xamWish").value.trim()})});
         const d=await r.json().catch(()=>null);
         if(!r.ok||!d||!d.ok) throw new Error(d&&d.error||"xamnew");
-        hideResult(); drawn=d;
-        dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
-        msg.textContent="Que xăm mới của con đây, khác quẻ trước. Con nhìn tên quẻ in trên que nhé.";
-        document.getElementById("xamScene").scrollIntoView({behavior:"smooth",block:"center"});
-        setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?700:4600);
+        drawn=d;
+        heroShow(d,()=>keoStep(d));
       }catch(e){ nb.disabled=false; nb.textContent="Xin quẻ khác · 10 điểm";
         msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư nhé.":"Mạng đang chập chờn, con bấm xin quẻ khác lại giúp thầy nhé, chưa trừ điểm đâu."; }
     };
@@ -854,6 +865,7 @@ let fuPendingRef=null;
   }
   function keoStep(d){
     // Gieo keo ngau nhien that phia may chu: mot sap mot ngua la que ung.
+    unlockScroll();
     const keo=$("xamKeo"); keo.style.display="flex";
     btn.hidden=false; btn.disabled=false; btn.textContent="Gieo keo xin xác nhận";
     msg.textContent="Một thẻ đã rơi ra. Con tĩnh tâm khấn lại một lần, rồi gieo keo xin xác nhận quẻ này nhé.";
@@ -906,12 +918,11 @@ let fuPendingRef=null;
         new Promise(r=>setTimeout(r,900))]);
       wrap.classList.remove("shaking");
       drawn=d;
-      if(d.already&&d.reading){ show(d,true); return; }
-      dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
       $("xamFall").classList.add("drop");
-      msg.textContent="Que xăm của con đây. Con nhìn tên quẻ in trên que nhé.";
-      setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?700:4600);
+      if(d.already&&d.reading){ heroShow(d,()=>show(d,true)); return; }
+      heroShow(d,()=>keoStep(d));
     }catch(e){
+      unlockScroll();
       wrap.classList.remove("shaking"); btn.disabled=false;
       msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
     }
@@ -1711,7 +1722,7 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<link rel="modulepreload" href="assets/dh3d.js?v=20261219ak">
-<script type="module" src="assets/dh3d.js?v=20261219ak"></script>
+<link rel="modulepreload" href="assets/dh3d.js?v=20261219al">
+<script type="module" src="assets/dh3d.js?v=20261219al"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/vendor/confetti.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script></body>
 </html>

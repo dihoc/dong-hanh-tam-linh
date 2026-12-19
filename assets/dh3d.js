@@ -461,39 +461,16 @@ function init(cv, mini) {
     return { g, spot, emberMat, glowSp, state: mini ? 2 : 0, t: 0, plantT: 9, smoke: mini ? 1 : 0,
       tip: new THREE.Vector3(spot.x * bowlG.scale.x, (0.47 + spot.len) * bowlG.scale.x, bowlG.position.z + spot.z * bowlG.scale.x) };
   });
-  /* bui tro bay + vong tro khi cay nhang cam xuong */
-  const smokeTex = canvasTex(bowlHidden ? 64 : mini ? 64 : 128, bowlHidden ? 64 : mini ? 64 : 128, (x) => { if (bowlHidden) return; if (mini) x.scale(.5, .5);
-    const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
-    g.addColorStop(0, "rgba(242,233,218,.85)"); g.addColorStop(0.55, "rgba(232,220,200,.38)"); g.addColorStop(1, "rgba(240,230,215,0)");
-    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-  }, 1);
-  smokeTex.generateMipmaps = false; smokeTex.minFilter = THREE.LinearFilter;
-  const ashPuffs = []; let puffActive = false;
-  for (let i = 0; i < 12; i++) {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex,
-      transparent: true, opacity: 0, depthWrite: false }));
-    sp.visible = false; if (!bowlHidden) root.add(sp);
-    ashPuffs.push({ sp, t: 9, vx: 0, vy: 0, vz: 0 });
-  }
+  /* vong tro khi cay nhang cam xuong. CAM sprite khoi/bui trang: 30 sprite
+     opacity .85 scale lon bay len mieng ong chong thanh cuc sang trang che
+     que (thay phe 11:34, 12:21 ba lan) - da xoa han khoi ma moi duong. */
   const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, 8, 40),
     new THREE.MeshBasicMaterial({ color: 0xe8dcc2, transparent: true, opacity: 0, depthWrite: false }));
   ashRipple.rotation.x = Math.PI / 2; ashRipple.visible = false; if (!bowlHidden) root.add(ashRipple);
   let rippleT = 9;
   function puffAsh(spot) {
-    let n = 0;
-    ashPuffs.forEach(pf => { if (pf.t < 1 || n >= 6) return; n++;
-      pf.t = 0; pf.sp.visible = true;
-      pf.sp.position.set(spot.x * bowlG.scale.x, 0.52 * bowlG.scale.x, bowlG.position.z + spot.z * bowlG.scale.x);
-      pf.vx = (rnd() - 0.5) * 0.35; pf.vy = 0.28 + rnd() * 0.3; pf.vz = (rnd() - 0.5) * 0.3;
-    });
     ashRipple.position.set(spot.x * bowlG.scale.x, 0.525 * bowlG.scale.x, bowlG.position.z + spot.z * bowlG.scale.x);
-    ashRipple.visible = true; rippleT = 0; puffActive = true;
-  }
-  const smokes = [];
-  for (let i = 0; i < 30; i++) {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: smokeTex, transparent: true, opacity: 0, depthWrite: false }));
-    sp.userData.ph = i / 30; sp.userData.stick = i % 3; if (!bowlHidden) root.add(sp); smokes.push(sp);
+    ashRipple.visible = true; rippleT = 0;
   }
 
   /* mot ban tho lien mach (thay phe 10:46): ong tren lu duoi cung mot canh */
@@ -630,7 +607,7 @@ function init(cv, mini) {
   const easeOut = k => 1 - Math.pow(1 - k, 3);
   const lerpN = (a, b, k) => a + (b - a) * k;
   const segN = (u, a, b) => easeOut(Math.max(0, Math.min(1, (u - a) / (b - a))));
-  let lastDraw = 0, smokeShown = false;
+  let lastDraw = 0;
   function frame(ts) {
     rafOn = false;
     if (!reduced && ts && ts - lastDraw < 15) { rafOn = true; requestAnimationFrame(frame); return; }
@@ -703,31 +680,11 @@ function init(cv, mini) {
         st.emberMat.color.setHex(on ? 0xff6a2a : 0x8a5a3a);
         if (!on) { st.emberMat.emissiveIntensity = 0.04; st.glowSp.material.opacity = 0; } }
     }
-    if (puffActive) { let puffAny = false;
-      for (let pi = 0; pi < ashPuffs.length; pi++) { const pf = ashPuffs[pi];
-        if (pf.t >= 1) { pf.sp.visible = false; continue; }
-        puffAny = true;
-        pf.t += dt / 0.75;
-        pf.sp.position.x += pf.vx * dt; pf.sp.position.y += pf.vy * dt; pf.sp.position.z += pf.vz * dt;
-        const sc = 0.07 + pf.t * 0.24; pf.sp.scale.set(sc, sc, 1);
-        pf.sp.material.opacity = Math.sin(Math.min(1, pf.t) * Math.PI) * 0.5; }
-      puffActive = puffAny; }
     if (rippleT < 1) { rippleT += dt / 0.7;
       const rk = Math.min(1, rippleT), rs = 1 + rk * 3.4;
       ashRipple.scale.set(rs, rs, 1);
       ashRipple.material.opacity = (1 - rk) * 0.65;
       ashRipple.visible = rk < 1; }
-    const smokeOn = smokeAmt > 0.01;
-    if (smokeOn || smokeShown) { smokeShown = smokeOn;
-    for (let si = 0; si < smokes.length; si++) { const sp = smokes[si];
-      sp.visible = (!isTube || isAltar) && smokeOn && (!mini && quality.level < 1 || si % 2 === 0); if (!sp.visible) continue;
-      const st = incenseSticks[sp.userData.stick];
-      const u = reduced ? 0.4 : (t * 0.11 + sp.userData.ph) % 1;
-      sp.position.set(st.tip.x + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
-        st.tip.y + u * 2.25, st.tip.z + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
-      const sc = 0.27 + u * 1.05; sp.scale.set(sc, sc * 1.6, 1);
-      sp.material.opacity = Math.sin(u * Math.PI) * 0.85 * st.smoke; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.3*(sp.userData.ph>0.5?1:-1));
-    } }
     tapRing.visible = (isBurner || isAltar) && litCount < 3;
     if (tapRing.visible && !reduced) { const pu = 1 + Math.sin(t * 2.6) * 0.07;
       tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + Math.sin(t * 2.6) * 0.3; }
