@@ -186,6 +186,14 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
 #xamResult .xamTho{font-size:19px;line-height:1.85}
 #xamResult .xamRead{font-size:17.5px;line-height:1.72}
 body.xamLock{position:fixed;left:0;right:0;overflow:hidden}
+/* xamStickDom 19/12 15:03 thay bao lan 4 khong hien que: que chi hien
+   qua 3D, 3D loi/cham la trang. The que DOM lon hien ngay bat ke 3D,
+   giu suot gieo keo, khong chan nut (pointer-events none). */
+#xamStick{position:fixed;z-index:90;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 48px);max-width:520px;margin:0 auto;background:linear-gradient(180deg,#fff8e6,#f7e8c9);color:#2b2118;border:2px solid #d9a94f;border-radius:16px;padding:14px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55);pointer-events:none}
+#xamStick .xsNo{font-family:Lora,Georgia,serif;font-size:25px;font-weight:800}
+#xamStick .xsTen{font-family:Lora,Georgia,serif;font-size:22px;font-weight:700;margin:3px 0}
+#xamStick .xsHang{display:inline-block;padding:3px 14px;border-radius:999px;background:#8c2f22;color:#ffe9a8;font-weight:800;font-size:15px}
+#xamStick .xsTho{font-size:16px;line-height:1.55;margin-top:7px}
 @media (max-width:640px){#xamCanvas{height:348px}#xamBox{padding:22px 14px 18px}}
 #log{margin-top:14px;text-align:left}#log .msg{margin:0 0 10px;line-height:1.65;font-size:17px;color:#f5efe4}#log .msg.user{color:#e6d3ab;text-align:right}
 
@@ -874,13 +882,20 @@ let fuPendingRef=null;
   function unlockScroll(){ if(!document.body.classList.contains("xamLock"))return;
     document.body.classList.remove("xamLock"); document.body.style.top="";
     window.scrollTo(0,xamLockY); }
-  function heroShow(d,next){ hideResult();
+  function stickOverlay(st){ let o=$("xamStick");
+    if(!o){ o=document.createElement("div"); o.id="xamStick"; document.body.appendChild(o); }
+    o.hidden=false;
+    o.innerHTML='<div class="xsNo">Xăm số '+st.so+'</div><div class="xsTen">'+escX(st.ten)+'</div>'
+      +'<span class="xsHang">Hạng '+escX(st.hangTen)+'</span>'
+      +'<div class="xsTho">'+st.tho.map(escX).join("<br>")+'</div>'; }
+  function hideStick(){ const o=$("xamStick"); if(o)o.hidden=true; }
+  function heroShow(d,next,ms){ hideResult(); stickOverlay(d.stick);
     document.getElementById("xamScene").scrollIntoView({behavior:"auto",block:"center"});
     lockScroll();
     dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
-    msg.textContent="Que xăm của con đây. Con nhìn tên quẻ in trên que nhé.";
-    setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:4600); }
-  function show(d,already){ unlockScroll(); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
+    msg.textContent="Quẻ xăm của con đây: số "+d.stick.so+", "+d.stick.ten+", hạng "+d.stick.hangTen+".";
+    setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:(ms||4600)); }
+  function show(d,already){ hideStick(); unlockScroll(); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; $("xamKeo").style.display="none"; const xc=document.querySelector(".xamControls"); if(xc)xc.style.position="static"; const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
     res.hidden=false;
@@ -933,33 +948,35 @@ let fuPendingRef=null;
   }
   function keoStep(d){
     // Gieo keo ngau nhien that phia may chu: mot sap mot ngua la que ung.
-    unlockScroll();
+    unlockScroll(); stickOverlay(d.stick);
     const keo=$("xamKeo"); keo.style.display="flex";
     btn.hidden=false; btn.disabled=false; btn.textContent="Gieo keo xin xác nhận";
-    msg.textContent="Một thẻ đã rơi ra. Con tĩnh tâm khấn lại một lần, rồi gieo keo xin xác nhận quẻ này nhé.";
+    msg.textContent="Quẻ số "+d.stick.so+" "+d.stick.ten+" đã rơi ra. Con tĩnh tâm khấn lại một lần, rồi bấm nút gieo keo xin xác nhận nhé.";
     btn.onclick=async()=>{
       btn.disabled=true;
       $("keoA").className=""; $("keoB").className="";
       msg.textContent="Con gieo keo…";
+      const keoWait=setTimeout(()=>{ if(btn.disabled)msg.textContent="Keo đã gieo, thầy đang mở lời xăm cho con. Con chờ một chút nhé, quẻ của con vẫn ở trên màn hình đây."; },3500);
       const keoRef="keo"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
       try{
         const k=await xamFetch("/agent/xam/keo",{deviceId:dev,ref:keoRef},
           {timeout:18000,onRetry:()=>{msg.textContent="Mạng chậm, thầy đang gieo keo lại cho con…";}});
+        clearTimeout(keoWait);
         if(!k||!k.ok) throw new Error("keo");
         if(k.keo){ $("keoA").className=k.keo[0]?"":"flat"; $("keoB").className=k.keo[1]?"":"flat"; }
         else if(k.thanh){ $("keoA").className="flat"; $("keoB").className=""; }
         if(k.thanh){ msg.textContent="Keo âm dương, quẻ đã ứng. Thầy mở lời xăm cho con đây.";
           setTimeout(()=>show({stick:k.stick,reading:k.reading},false),300); }
         else if(k.redraw){ msg.textContent="Ba lần keo chưa thuận, quẻ này chưa ứng. Con tĩnh tâm khấn lại, thầy lắc ống xin quẻ mới cho con nhé.";
-          drawn=null; keo.style.display="none"; hideResult();
+          drawn=null; keo.style.display="none"; hideResult(); hideStick();
           btn.hidden=false; btn.disabled=false; btn.textContent="Lắc ống xin xăm";
           btn.onclick=drawXam; }
         else if(k.accept){ msg.textContent="Keo chưa thuận hẳn, con cứ nhận quẻ này mà ngẫm, giữ lòng tĩnh nhé.";
           setTimeout(()=>show({stick:k.stick,reading:k.reading},false),300); }
         else { btn.disabled=false;
           msg.textContent="Keo chưa thuận, con tĩnh tâm khấn lại rồi gieo keo lần nữa nhé. Còn "+k.left+" lần gieo."; }
-      }catch(e){ btn.disabled=false;
-        msg.textContent="Mạng đang chập chờn, con gieo keo lại giúp thầy nhé."; }
+      }catch(e){ clearTimeout(keoWait); btn.disabled=false;
+        msg.textContent="Mạng đang chập chờn, con gieo keo lại giúp thầy nhé. Quẻ của con vẫn ở trên màn hình đây."; }
     };
   }
   async function call(checkOnly){
@@ -984,7 +1001,7 @@ let fuPendingRef=null;
       wrap.classList.remove("shaking");
       drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
-      if(d.already&&d.reading){ heroShow(d,()=>show(d,true)); return; }
+      if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
       heroShow(d,()=>keoStep(d));
     }catch(e){
       drawing=false; unlockScroll();
