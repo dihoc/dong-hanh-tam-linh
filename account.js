@@ -393,6 +393,7 @@
         '<label for="acctPass">Mật khẩu của con (ít nhất 8 ký tự)</label>' +
         '<input type="password" id="acctPass" autocomplete="current-password" minlength="8">' +
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
+        '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' + /*kiemKhach0017: loi bao ngay duoi nut gui, khong nam duoi muc quen mat khau*/
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote"></p></div>' +
         '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
         '<details><summary>Con quên mật khẩu?</summary>' +
@@ -401,7 +402,7 @@
         '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX">' +
         '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8">' +
         '<button type="button" class="btn" id="acctRecover">Khôi phục tài khoản</button></details>' +
-        '<div id="recoveryOnce" hidden></div><p class="tk-msg" id="accountMsg" aria-live="polite"></p>';
+        '<div id="recoveryOnce" hidden></div>';
       var emailEl = document.getElementById('acctEmail');
       var passEl = document.getElementById('acctPass');
       var mode = 'login';
@@ -412,6 +413,7 @@
         document.getElementById('acctSubmit').textContent =
           m === 'login' ? 'Đăng nhập' : 'Đăng ký mới · nhận 30 điểm';
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
+        var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; /*kiemKhach0017: doi che do xoa loi cu*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
       document.getElementById('modeRegister').onclick = function () { setMode('register'); };
@@ -466,7 +468,7 @@
       '<button type="button" class="btn" id="acctCheckin">Nhận 2 điểm hôm nay</button></section>' +
       '<div id="acctBack"></div>' +
       '<h2>Kho thẻ của con</h2>' +
-      '<p class="note">Mỗi thẻ mở một lần dùng 10 điểm, thẻ đã mở đọc lại không trừ thêm. Con ghi hồ sơ ngày giờ sinh ở dưới trước nhé.</p>' +
+      '<p class="note">Mỗi thẻ mở một lần, giá 10–80 điểm tuỳ mức sâu, thầy ghi rõ trên từng thẻ. Thẻ đã mở đọc lại không trừ thêm. Con ghi hồ sơ ngày giờ sinh ở dưới trước nhé.</p>' +
       '<div id="khoThe" class="tk-cards"></div>' +
       '<p id="khoTheMsg" class="tk-msg" aria-live="polite"></p>' +
       '<details id="profDetails"><summary>Hồ sơ ngày giờ sinh của con</summary>' +
