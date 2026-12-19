@@ -103,11 +103,100 @@ footer:not(.site) a{color:#8c2f22!important;min-height:48px;display:inline-flex;
 <h2 style="margin-top:0">Những lần trước</h2>
 <div id="entryList"></div>
 <div class="footRow">
-<span>Nhật ký chỉ lưu trên máy này</span>
-<span><button id="exportBtn" type="button">Tải về</button> · <button id="clearBtn" type="button">Xoá</button></span>
+<span>Máy này cũng có thể nhớ hội thoại và điều con đã kể. Con xem và xoá từng phần ở mục dưới nhé.</span>
+<span><button id="exportBtn" type="button">Tải bản sao</button> · <button id="clearBtn" type="button">Xoá dữ liệu trên máy này</button></span>
 </div>
 <p class="note" id="footNote" aria-live="polite"></p>
 </section>
+<section class="card" id="duLieuMayNay" aria-label="Dữ liệu trên máy này của con" style="background:#fffdf6;color:#2b2118;border:1px solid #e3d3ae;border-radius:20px;padding:22px;margin:16px 0">
+<h2 style="margin-top:0">Dữ liệu trên máy này của con</h2>
+<p>Máy này có thể đang nhớ một phần chuyện của con, để con mở lại còn thấy. Thầy ghi rõ từng phần ở dưới, con xem trước rồi mới chọn phần muốn xoá.</p>
+<p>Phần này chỉ xoá dữ liệu lưu trên máy này. Điểm và tài khoản của con nằm trên máy chủ, xoá ở đây không đụng tới điểm hay tài khoản của con. Lịch sử trò chuyện trong tài khoản con xoá riêng ở trang <a href="tai-khoan.html">Tài khoản của con</a>.</p>
+<div id="dlDanhSach"></div>
+<button class="btn" id="dlTaiVe" type="button" style="background:#fffdf6;color:#8c2f22;border:1.5px solid #8c2f22">Tải bản sao dữ liệu trên máy này</button>
+<button class="btn" id="dlXoaChon" type="button">Xoá phần con đã chọn</button>
+<div id="dlXacNhan" hidden style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
+<b>Con xem lại trước khi xoá nhé.</b>
+<p id="dlXacNhanChu"></p>
+<p>Xoá rồi thầy không khôi phục lại được. Con mở lại trang cũng không thấy phần đã xoá nữa.</p>
+<button class="btn" id="dlXoaThat" type="button">Thầy xoá thật giúp con</button>
+<button class="btn" id="dlThoi" type="button" style="background:#fffdf6;color:#8c2f22;border:1.5px solid #8c2f22">Thôi, thầy giữ lại giúp con</button>
+</div>
+<p class="note" id="dlBao" aria-live="polite"></p>
+</section>
+<script>
+/*xoaDuLieu1832: xem truoc + chon pham vi + xac nhan rieng + xoa that khoa local, khong cham diem/tai khoan may chu*/
+(function(){
+"use strict";
+var NHOM=[
+ {id:'nhatky',ten:'Nhật ký của con',khoa:['dhtl_journal'],
+  mo:function(v){var n=dem(v.dhtl_journal);return n?n+' dòng nhật ký':'Chưa có dòng nhật ký nào'}},
+ {id:'trochuyen',ten:'Hội thoại và điều con đã kể trên máy này',khoa:['dhtl_guest_history','dhtl_readings','dhtl_fu_pending'],
+  mo:function(v){var p=[];var g=dem(v.dhtl_guest_history),r=dem(v.dhtl_readings);
+   if(g)p.push(g+' lượt trò chuyện khi chưa đăng nhập');
+   if(r)p.push(r+' điều con đã kể');
+   if(v.dhtl_fu_pending)p.push('một câu hỏi con đang hỏi dở');
+   return p.length?p.join(', '):'Chưa có hội thoại nào lưu trên máy này'}},
+ {id:'hososinh',ten:'Hồ sơ ngày sinh và phần xem đã mở trên máy này',khoa:['dhtl_birth','dhtl_daily_profile','dhtl_base_profile','dhtl_base_dataset','dhtl_laso_summary','dhtl_chart_unlocked'],
+  mo:function(v){return co(v)?'Máy này đang giữ hồ sơ ngày sinh của con':'Chưa có hồ sơ ngày sinh nào trên máy này'}},
+ {id:'dieuKhan',ten:'Điều con đã khấn và quẻ dự phòng trên máy này',khoa:['dhtl_xam_local'],
+  mo:function(v){var x=v.dhtl_xam_local;
+   if(!x||typeof x!=='object')return 'Chưa có quẻ dự phòng nào trên máy này';
+   var s='Quẻ dự phòng ngày '+(x.day||'chưa rõ ngày');
+   if(x.wish)s+=', kèm điều con đã khấn hôm đó';
+   s+='. Quẻ này chỉ dùng trong ngày con rút. Qua ngày, máy không dùng lại nữa, nhưng bản ghi vẫn nằm trên máy này tới khi con xoá, hoặc tới khi con rút quẻ dự phòng mới ghi đè lên.';
+   return s}}
+];
+function doc(k){try{var s=localStorage.getItem(k);if(s==null)return null;
+ try{return JSON.parse(s)}catch(e){return s}}catch(e){return null}}
+function dem(v){return Array.isArray(v)?v.length:0}
+function co(v){for(var k in v)if(v[k]!=null&&v[k]!=='')return true;return false}
+function giaTri(nhom){var v={};nhom.khoa.forEach(function(k){v[k]=doc(k)});return v}
+function coDuLieu(nhom){return co(giaTri(nhom))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var hop=document.getElementById('dlDanhSach'),bao=document.getElementById('dlBao');
+var xacNhan=document.getElementById('dlXacNhan');
+function ve(){
+ hop.innerHTML=NHOM.map(function(n){
+  var v=giaTri(n),coDl=co(v);
+  return '<label style="display:flex;gap:12px;align-items:flex-start;min-height:56px;padding:14px 2px;border-bottom:1px solid #eee3c8;cursor:pointer">'+
+   '<input type="checkbox" data-dl-nhom="'+n.id+'" '+(coDl?'':'disabled')+
+   ' style="width:26px;height:26px;flex:0 0 auto;margin-top:2px" aria-label="Chọn xoá: '+esc(n.ten)+'">'+
+   '<span><b>'+esc(n.ten)+'</b><br><small style="color:#5d5041">'+esc(n.mo(v))+'</small></span></label>'}).join('');
+}
+function daChon(){var ids=[];
+ hop.querySelectorAll('[data-dl-nhom]:checked').forEach(function(c){ids.push(c.getAttribute('data-dl-nhom'))});
+ return NHOM.filter(function(n){return ids.indexOf(n.id)>=0})}
+document.getElementById('dlTaiVe').onclick=function(){
+ var du={taiVeLuc:new Date().toISOString(),
+  ghiChu:'Bản sao dữ liệu Đồng Hành Tâm Linh lưu trên máy này. Không gồm tài khoản, điểm và lịch sử trên máy chủ.'};
+ NHOM.forEach(function(n){du[n.id]={ten:n.ten,duLieu:giaTri(n)}});
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(du,null,2)],{type:'application/json'}));
+ a.download='dong-hanh-tam-linh-du-lieu-tren-may-nay.json';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+ bao.textContent='Thầy đã tải bản sao về máy của con rồi nhé. Con giữ file đó ở nơi riêng của con nhé.'};
+document.getElementById('dlXoaChon').onclick=function(){
+ var chon=daChon();
+ if(!chon.length){bao.textContent='Con đánh dấu phần muốn xoá trước nhé. Chưa đánh dấu thì thầy chưa xoá gì đâu.';xacNhan.hidden=true;return}
+ document.getElementById('dlXacNhanChu').textContent='Thầy sẽ xoá trên máy này: '+
+  chon.map(function(n){return n.ten.toLowerCase()}).join('; ')+
+  '. Điểm và tài khoản của con trên máy chủ vẫn còn nguyên.';
+ xacNhan.hidden=false;
+ xacNhan.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('dlThoi').onclick=function(){
+ xacNhan.hidden=true;bao.textContent='Thầy giữ lại nguyên như cũ giúp con nhé.'};
+document.getElementById('dlXoaThat').onclick=function(){
+ var chon=daChon();if(!chon.length){xacNhan.hidden=true;return}
+ chon.forEach(function(n){n.khoa.forEach(function(k){
+  try{localStorage.removeItem(k)}catch(e){}})});
+ xacNhan.hidden=true;ve();
+ bao.textContent='Thầy đã xoá xong phần con chọn trên máy này rồi nhé. Con mở lại trang cũng không thấy phần đó nữa. Điểm và tài khoản của con vẫn còn nguyên.';
+ try{document.dispatchEvent(new CustomEvent('dhtl-du-lieu-da-xoa'))}catch(e){}};
+ve();
+})();
+</script>
 </main>
 <footer class="site"><div>
 <p><a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p>
@@ -151,13 +240,14 @@ function render(){
  if(!list.length){el.innerHTML='<p class="note">Góc nhỏ của con còn trống. Hôm nay con chọn cảm xúc đầu tiên nhé, vài chữ thôi cũng quý.</p>';return}
  el.innerHTML=list.map(function(x){
   var pill=x.mood?'<span class="pill '+(MOOD_CLASS[x.mood]||'peace')+'">'+esc(x.mood)+'</span>':'';
-  var del=x.kind==='journal'
-   ?'<button class="del" type="button" data-del="'+x.idx+'">Xoá dòng này</button>':'';
+  var del='<button class="del" type="button" data-del="'+x.kind+':'+x.idx+'">Xoá dòng này</button>';
   return '<div class="entry"><div><b>'+esc(x.title)+'</b><small>'+
    esc(fmtDate(x.date))+' · '+esc(x.topic)+'</small>'+del+'</div>'+pill+'</div>'}).join('');
  el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
-  var a=load('dhtl_journal');a.splice(Number(b.getAttribute('data-del')),1);
-  saveJournal(a);render();$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi nhé.'}})}
+  var p=b.getAttribute('data-del').split(':'),khoa=p[0]==='journal'?'dhtl_journal':'dhtl_readings';
+  var a=load(khoa);a.splice(Number(p[1]),1);
+  try{localStorage.setItem(khoa,JSON.stringify(a))}catch(e){}
+  render();$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi nhé.'}})}
 
 $('moods').querySelectorAll('.mood').forEach(function(b){b.onclick=function(){
  selected=b.getAttribute('data-mood');
@@ -179,17 +269,23 @@ $('saveBtn').onclick=function(){
  $('saveNote').textContent='Thầy đã giữ lại dòng này cho con rồi nhé. Vài ngày sau con quay lại đọc, xem lòng thầy đã nhẹ hơn chưa.'};
 
 $('exportBtn').onclick=function(){
- var data={exported:new Date().toISOString(),
-  journal:load('dhtl_journal'),readings:load('dhtl_readings')};
+ var khoa=['dhtl_journal','dhtl_guest_history','dhtl_readings','dhtl_fu_pending',
+  'dhtl_birth','dhtl_daily_profile','dhtl_base_profile','dhtl_base_dataset',
+  'dhtl_laso_summary','dhtl_chart_unlocked','dhtl_xam_local'];
+ var du={taiVeLuc:new Date().toISOString(),
+  ghiChu:'Bản sao dữ liệu Đồng Hành Tâm Linh lưu trên máy này. Không gồm tài khoản, điểm và lịch sử trên máy chủ.'};
+ khoa.forEach(function(k){try{var v=localStorage.getItem(k);
+  du[k]=v==null?null:JSON.parse(v)}catch(e){du[k]=null}});
  var a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
- a.download='dong-hanh-tam-linh-nhat-ky.json';a.click();
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(du,null,2)],{type:'application/json'}));
+ a.download='dong-hanh-tam-linh-du-lieu-tren-may-nay.json';a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
- $('footNote').textContent='Thầy đã tải nhật ký về máy của con rồi nhé.'};
+ $('footNote').textContent='Thầy đã tải bản sao dữ liệu trên máy này về cho con rồi nhé.'};
 $('clearBtn').onclick=function(){
- if(!confirm('Con xoá toàn bộ nhật ký trên máy này nhé? Xoá rồi thầy không khôi phục lại được đâu.'))return;
- try{localStorage.removeItem('dhtl_journal')}catch(e){}
- render();$('footNote').textContent='Thầy đã xoá toàn bộ nhật ký trên máy này giúp con rồi nhé.'};
+ var p=document.getElementById('duLieuMayNay');
+ if(p){p.scrollIntoView({behavior:'smooth',block:'start'});
+  $('footNote').textContent='Con xem từng phần ở mục dưới rồi chọn phần muốn xoá nhé.'}};
+document.addEventListener('dhtl-du-lieu-da-xoa',function(){render()});
 
 var a=null,tok=null;
 try{a=JSON.parse(localStorage.getItem('dhtl_account')||'null');tok=localStorage.getItem('dhtl_session')}catch(e){}
