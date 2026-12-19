@@ -56,7 +56,7 @@
       var copyBtn = bar.querySelector("[data-dh-copy]");
       if (copyBtn) copyBtn.onclick = function () {
         copyText(shareUrl(), function () {
-          if (msg) { msg.textContent = "Đã sao chép link. Con dán gửi bạn bè nhé."; msg.scrollIntoView({behavior:"smooth",block:"center"}); } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
+          if (msg) { msg.textContent = "Đã sao chép link. Con dán gửi bạn bè nhé."; (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
         });
       };
       var zl = bar.querySelector("[data-dh-zalo]");
@@ -69,7 +69,7 @@
           try { d = btoa(JSON.stringify({ url: url })); } catch (e) {}
           /*kiemKhach2253: button-share.zalo.me hong DNS, khong mo trang chet; sao chep link de con dan vao Zalo*/
           copyText(url, function () {
-            if (msg) { msg.textContent = "Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé."; msg.scrollIntoView({behavior:"smooth",block:"center"}); }
+            if (msg) { msg.textContent = "Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé."; (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; }
           });
         }
         if (navigator.share) {
