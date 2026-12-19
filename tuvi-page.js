@@ -205,7 +205,7 @@ function cachCucText(fc,ds,ctx,scored){
   else if(GEN[me]===ce)parts.push("Bản mệnh của con nuôi nhịp đời: con hay phải bỏ công trước, thành quả đến sau, nên giữ sức và đừng ôm hết một mình.");
   else if(CTL[ce]===me)parts.push("Nhịp đời có phần ép bản mệnh của con: con trưởng thành qua thử thách, chọn việc vừa sức và có người đỡ thì đi xa hơn.");
   else if(CTL[me]===ce)parts.push("Bản mệnh của con thắng nhịp đời: con tự tạo được đường đi, nhưng cần tránh cứng quá mà mất người đồng hành.");
-  else parts.push("Bản mệnh và nhịp đời của con cùng một hành: con đi đều, hợp việc bền bỉ một hướng.");}
+  else parts.push("Bản mệnh và nhịp đời của con cùng một tính chất: con đi đều, hợp việc bền bỉ một hướng.");}
  if(ds.chart.daiVan&&fc.daiVans[ds.chart.daiVan.index]&&scored){
   var dv=fc.daiVans[ds.chart.daiVan.index];
   var dvPl=fc.palaces.find(function(p){return p.name===dv.palace});
@@ -230,7 +230,7 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
  if(ds.lunarBirth.leap){var effM=ds.lunarBirth.month+(ds.lunarBirth.day>15?1:0);if(effM>12)effM-=12;
   html+="<p>Sinh tháng "+ds.lunarBirth.month+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng "+ds.lunarBirth.month+", từ ngày 16 an theo tháng kế tiếp. Sinh ngày "+ds.lunarBirth.day+" nên lá số này an theo tháng "+effM+".</p>";}
  html+=gridHTML(ds);
- var tocNames=["Tổng quan"].concat(ctx.young?["Sinh hoạt và sở thích của bé"]:[]).concat(ORDER.filter(function(n){return !(ctx.young&&HIDDEN_FOR_CHILD.indexOf(n)>=0)})).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"]);
+ var tocNames=["Tổng quan"].concat(ctx.young?["Sinh hoạt và sở thích của bé"]:["Nền lá số của con"]).concat(ORDER.filter(function(n){return !(ctx.young&&HIDDEN_FOR_CHILD.indexOf(n)>=0)})).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"]);
  html+="<nav class=\"lsToc\" aria-label=\"Mục lục lá số\"><b>Mục lục:</b> "+
   tocNames.map(function(t){return "<a href=\"#ls-"+slug(t)+"\">"+t+"</a>"}).join(" · ")+"</nav>";
  var rankPool=ctx.young?sorted.filter(function(p){return HIDDEN_FOR_CHILD.indexOf(p.name)<0}):sorted;
