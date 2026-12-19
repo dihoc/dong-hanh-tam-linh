@@ -263,3 +263,16 @@ ready(function(){
  }
 });
 })();
+
+/*kiemKhach0310: chan bai viet bo link trung + slogan cung con (khong cham trang chu)*/
+(function(){if(!/\/baiviet\/.+\.html$/.test(location.pathname))return;
+ function fix(){var foot=document.querySelector('footer');if(!foot)return;
+  foot.querySelectorAll('p').forEach(function(p){
+   if(p.textContent.indexOf('Đồng hành cùng bạn')>=0)
+    p.textContent=p.textContent.replace('Đồng hành cùng bạn','Đồng hành cùng con');});
+  var seen={};
+  foot.querySelectorAll('nav a').forEach(function(a){
+   var k=a.getAttribute('href')+'|'+a.textContent.trim();
+   if(seen[k])a.remove();else seen[k]=1;});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+})();
