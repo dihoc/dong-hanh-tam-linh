@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://api.lll.vn" crossorigin>
 <title>Tài khoản của con — Đồng Hành Tâm Linh</title>
-<meta name="description" content="Con đăng nhập, xem điểm, mở kho thẻ và giữ hồ sơ của con tại Đồng Hành Tâm Linh.">
+<meta name="description" content="Đăng ký mới nhận 30 điểm, điểm danh nhận 2 điểm mỗi ngày. Con đăng nhập, xem điểm, xem báo cáo mẫu và mở kho thẻ tại Đồng Hành Tâm Linh.">
 <link rel="canonical" href="https://lll.vn/tai-khoan.html">
 <meta property="og:title" content="Tài khoản của con — Đồng Hành Tâm Linh">
 <meta property="og:description" content="Con đăng nhập, xem điểm và mở kho thẻ của con tại trang riêng này.">
@@ -75,6 +75,13 @@ details[open ]>summary::after{content:"–"}
 .tk-hist .tk-plus{color:#2e5b23;font-weight:800}
 .tk-hist .tk-minus{color:var(--son);font-weight:800}
 .tk-share{border-top:1px solid var(--ke);margin-top:14px;padding-top:16px}
+[hidden]{display:none!important}
+.tk-notice{background:#fff7e0;border:2px solid var(--vang);border-radius:14px;padding:16px 18px;margin:16px 0}
+.tk-notice h2{font-size:22px}
+.tk-price{font-weight:800;color:var(--son);font-size:19px;margin:8px 0 0}
+.tk-card .ghost{min-height:52px;font-size:16px;padding:10px 8px;margin:8px 0 0}
+.tk-sample{border-top:1px dashed #c9a45c;margin-top:12px;padding-top:10px;font-size:16px;line-height:1.65}
+.tk-sample p{margin:8px 0}
 footer.site{background:linear-gradient(180deg,#2e1d12,#211510);color:#e6d3ab;padding:20px 18px calc(26px + env(safe-area-inset-bottom));font-size:16px}
 footer.site .tk-foot{max-width:640px;margin:0 auto}
 footer.site nav{display:flex;gap:6px 16px;flex-wrap:wrap}
@@ -103,62 +110,171 @@ main .ghost{color:#2b2118!important;background:#fffdf6!important}
 #recoveryOnce .btn{background:#d9a94f!important;color:#241b12!important;border-color:#d9a94f!important}
 #recoveryOnce .ghost{background:transparent!important;color:#f5efe4!important;border:2px solid #f5efe4!important}
 footer.site p{color:#e6d3ab!important}
-</style><link rel="stylesheet" href="dai-tu.css?v=20261219daiTu1840"><!--daiTu1840--><style>/*banC2001: ho tuong phan/cham/form trang con, khong cham trang chu*/
-input[type=checkbox],input[type=radio]{padding:0!important;accent-color:#8c2f22}
-label:has(>input[type=radio]),label:has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:48px;margin:4px 0;font-weight:600;cursor:pointer}
-label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width:24px;height:24px;flex:0 0 auto;margin:0}
-main a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;text-align:center;box-sizing:border-box}
-main p:has(>a.btn){display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-main p:has(>a.btn)>span{grid-column:1/-1}
-main p:has(>a.btn)>a.btn{width:100%;margin:0}
-@media(max-width:480px){main p:has(>a.btn){grid-template-columns:1fr}}
-.cta-box p,.cta-box b{color:#f5efe4!important}
-footer.site p{color:#e6d3ab!important}
-article.card p a{display:inline-flex;align-items:center;min-height:48px}
-.fbtn{min-height:48px!important}
-.tk-mode button{display:flex;align-items:center;justify-content:center;text-align:center}
-.tk-card .note{font-size:16px}
-html,body{overflow-x:clip}
-/*banC2003: chia se/chan trang tiep tong giay, khong nen den lac tong*/
-[data-dh-share]{background:#fff;border:1px solid #E4D9C4;border-radius:14px;padding:18px;box-shadow:0 2px 14px rgba(23,56,49,.08);color:#173831}
-.card [data-dh-share]{background:transparent;border:0;box-shadow:none;padding:0}
-section.tk-share{background:transparent!important;border:0!important;box-shadow:none!important}
-[data-dh-share] .dhShare{margin:0!important}
-[data-dh-share] .dhShare>div:first-child{color:#173831!important;font-size:19px!important;opacity:1!important}
-.card [data-dh-share] .dhShare>div:first-child,.tk-share [data-dh-share] .dhShare>div:first-child{display:none!important}
-[data-dh-share] .dhShare>div:nth-of-type(2){grid-auto-rows:1fr!important;align-items:stretch!important}
-[data-dh-share] a,[data-dh-share] button{min-height:56px!important;height:100%;display:flex!important;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
-[data-dh-share] [data-dh-share-msg]{color:#4E6259!important;font-size:16px!important}
-footer.site{background:#F7F0E1!important;color:#173831!important;border-top:1px solid #E4D9C4!important}
-footer.site p,footer.site li{color:#173831!important}
-footer.site a,footer.site nav a,footer.site nav.foot a{color:#A33E22!important}
-footer.site .brand{color:#173831!important}
-/*banC2005: khung cai app/ho thoai tiep tong giay, chu muc ro*/
-#dhtl-install{background:#FFFBF3!important;color:#173831!important;border:1px solid #E4D9C4!important;box-shadow:0 8px 30px rgba(23,56,49,.16)!important}
-#dhtl-install b{color:#173831!important}
-#dhtl-install .go{background:#A33E22!important;color:#fff!important}
-#dhtl-install .no{background:transparent!important;color:#173831!important;border:1.5px solid #c9b98f!important}
-#dhtl-how{background:rgba(23,56,49,.45)!important}
-#dhtl-how .sheet{background:#FFFBF3!important;color:#173831!important}
-#dhtl-how h2{color:#173831!important}
-#dhtl-how button{background:#A33E22!important;color:#fff!important}
-#dhtl-toast{background:#FFFBF3!important;color:#173831!important;border:1px solid #E4D9C4!important}
-label:has(>input[type=radio]),label:has(>input[type=checkbox]){display:flex!important;align-items:center!important;min-height:48px!important}
-label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width:24px!important;height:24px!important}
-#recoveryOnce .shareCode{background:#241b12!important;color:#ffe9a8!important;border:1px solid #d9a94f!important}
 </style></head><body>
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Tài khoản của con</h1>
 <div id="accountBox"><p class="note">Thầy đang mở tài khoản của con…</p></div>
+<section class="tk-notice" aria-label="Thông báo điểm tặng mới">
+<h2>Điểm tặng mới, rõ ràng từ đầu</h2>
+<p>Từ nay, <b>đăng ký mới nhận 30 điểm</b>, <b>điểm danh nhận 2 điểm mỗi ngày</b>, <b>chia sẻ Facebook nhận 5 điểm</b>, <b>mời bạn bè nhận 10 điểm</b> khi bạn đăng ký và xem xong lượt đầu.</p>
+<p><b>Điểm con đã có giữ nguyên.</b> Thầy không thu hồi điểm của khách cũ; mức mới chỉ áp dụng cho lượt điểm tặng nhận từ nay.</p>
+<p>Thầy chưa mở nạp điểm. Con dùng điểm tặng và điểm nhận miễn phí trước nhé.</p>
+<a class="btn" id="tkRegisterBtn" href="tai-khoan.html?dang=ky">Đăng ký mới · nhận 30 điểm</a>
+</section>
+<section id="tkCatalogue" aria-label="Kho thẻ và báo cáo mẫu">
+<h2>Kho thẻ của con</h2>
+<p class="note">Giá theo từng thẻ, thầy ghi rõ trước khi con mở. Con bấm “Xem báo cáo mẫu” để xem bản rút gọn trước nhé, xem mẫu không trừ điểm.</p>
+<div id="tkCatalogueCards" class="tk-cards"></div>
+<noscript><p class="note">Giá thẻ: hôm nay 10 điểm; tháng này và người hợp tuổi 20 điểm; năm nay, công việc, tình duyên, tiền bạc 30 điểm; đại vận mười năm 50 điểm; lá số trọn đời 80 điểm.</p></noscript>
+</section>
 <section class="tk-share"><h2>Chia sẻ cho bạn bè cùng xem</h2><div data-dh-share=""></div></section>
 </main>
 <footer class="site"><div class="tk-foot">
 <nav><a href="./">Trang chủ</a><a href="xem-que.html">Xem quẻ</a><a href="baiviet/">Bài viết</a><a href="chinh-sach-rieng-tu.html">Riêng tư</a><a href="dieu-khoan.html">Điều khoản</a><a href="gioi-thieu.html">Giới thiệu</a></nav>
-<p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p>
+<p>Lời gợi ý ở đây do trí tuệ nhân tạo (AI) soạn. Con đọc để tham khảo và tự cân nhắc.</p>
 </div></footer>
 <script src="account.js?v=20261219tk1831" defer></script>
 <script src="pwa.js?v=20261218b" defer></script>
 <script src="ui.js?v=20261219sub1802" data-base="" defer></script>
 <script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219zalo1826" defer></script><script src="dai-tu.js?v=20261219daiTu1840" defer></script></body></html>
+<script>/* diemMoi1912: gia the phan tang + bao cao mau + chu diem moi.
+   Id the that lay tu account.js (CARDS): laso/daivan/nam/thang/homnay/
+   congviec/tinhduyen/tienbac/nguoihop. Khach chua dang nhap xem kho the
+   mau o day; da dang nhap thi gan nut mau + gia dung vao the that cua
+   account.js. Chua mo nap. */
+(function () {
+"use strict";
+var ORDER = ["laso", "daivan", "nam", "thang", "homnay", "congviec", "tinhduyen", "tienbac", "nguoihop"];
+var CARDS = {
+laso: {price: 80, title: "Lá số trọn đời của con", desc: "Cần đủ giờ sinh, nơi sinh, giới tính",
+ sample: "Lá số của con cho thấy một người bền bỉ, càng về sau càng vững khi biết chọn đúng người đồng hành. Đường công việc hợp việc có chuyên môn sâu; tiền bạc đến chậm mà chắc nếu con giữ kỷ luật. Gia đình là nơi con nạp lại sức, cũng là nơi con cần học cách nói ra nhu cầu của mình.",
+ gets: "luận giải trọn đời theo các cung chính: mệnh, công việc, tiền bạc, tình duyên, gia đình, sức khỏe và các chặng vận lớn.",
+ diff: "phần miễn phí là một lời gợi ý ngắn; đây là báo cáo đầy đủ nhất, lập từ ngày, giờ, nơi sinh của con và lưu để đọc lại lâu dài."},
+daivan: {price: 50, title: "Đại vận mười năm của con", desc: "Cần đủ giờ sinh, nơi sinh, giới tính",
+ sample: "Mười năm tới của con chia làm hai nhịp: những năm đầu hợp tích lũy tay nghề và quan hệ tin cậy, những năm sau hợp đứng ra gánh việc lớn hơn. Việc con gieo đều đặn ở đầu vận sẽ là nền cho cơ hội ở cuối vận.",
+ gets: "bức tranh mười năm: giai đoạn thuận, giai đoạn cần giữ sức, và trọng tâm công việc, tiền bạc, gia đình trong từng chặng.",
+ diff: "phần miễn phí chỉ chạm một thời điểm; thẻ đại vận nhìn cả chặng mười năm trong lá số của con."},
+nam: {price: 30, title: "Thời vận năm nay của con", desc: "Theo tuổi và mệnh của con",
+ sample: "Năm nay là năm con củng cố nền tảng hơn là bung ra quá rộng. Đầu năm hợp học thêm hoặc sắp xếp lại công việc; giữa năm có cơ hội nhỏ nhưng thật, con nắm khi đã chuẩn bị đủ. Cuối năm, sức khỏe và giấc ngủ là phần con nên giữ trước tiên.",
+ gets: "vận trình năm nay theo từng giai đoạn: công việc, tiền bạc, tình cảm, sức khỏe và việc con nên ưu tiên.",
+ diff: "phần miễn phí trả lời một băn khoăn trước mắt; thẻ năm cho bức tranh cả năm theo tuổi và mệnh của con."},
+thang: {price: 20, title: "Thời vận tháng này của con", desc: "Nhịp việc trong tháng này",
+ sample: "Tháng này việc của con rõ dần ở nửa sau tháng. Đầu tháng hợp sắp xếp lại giấy tờ và lịch hẹn; giữa tháng có một cuộc trao đổi đáng để con chuẩn bị kỹ. Tiền ra nhỏ lẻ dễ rò rỉ, con ghi lại các khoản lặt vặt sẽ thấy nhẹ đầu hơn.",
+ gets: "nhịp công việc, tiền bạc, tình cảm trong tháng này và những mốc ngày đáng chú ý.",
+ diff: "phần miễn phí là một lời gợi ý cho một câu hỏi; thẻ tháng nhìn cả tháng theo lá số của con, có mốc thời gian cụ thể hơn."},
+homnay: {price: 10, title: "Hôm nay: màu sắc và giờ tốt", desc: "Màu hợp mệnh, giờ tốt hôm nay",
+ sample: "Hôm nay nhịp của con hợp việc gọn nhẹ: ưu tiên một việc quan trọng vào buổi sáng, màu xanh lá hoặc vàng nhạt giúp con thấy dễ chịu hơn; giờ thuận để bắt đầu việc mới là khoảng 9–11 giờ. Việc cần ký kết, con đọc kỹ thêm một lượt trước khi quyết.",
+ gets: "màu hợp mệnh hôm nay, giờ tốt trong ngày và một gợi ý nhịp việc ngắn gọn cho riêng ngày hôm đó.",
+ diff: "phần miễn phí cho lời gợi ý chung của quẻ; thẻ này đi vào màu sắc, giờ tốt và nhịp việc của đúng hôm nay."},
+congviec: {price: 30, title: "Công việc năm nay của con", desc: "Hướng việc làm năm nay",
+ sample: "Năm nay hướng việc hợp với con là việc có tay nghề rõ và người tin cậy giới thiệu. Nếu đổi việc, con nên thử sức ở vai trò mới trước khi dứt hẳn chỗ cũ; lúc có tín hiệu tốt là lúc con trình bày kế hoạch ngắn gọn, bằng số liệu cụ thể.",
+ gets: "hướng nghề và vai trò hợp năm nay, thời điểm thuận để đổi việc, xin việc, mở rộng, và điều con cần tránh.",
+ diff: "phần miễn phí gợi ý chung cho một câu hỏi công việc; thẻ này xét riêng đường công việc năm nay trong lá số của con."},
+tinhduyen: {price: 30, title: "Tình duyên năm nay của con", desc: "Duyên và người hợp với con",
+ sample: "Duyên năm nay đến qua những mối quen biết bình thường hơn là tình cờ bất ngờ. Người hợp với con là người nói chuyện thẳng thắn, tôn trọng nhịp sống của con. Nếu đã có đôi, năm nay hợp cùng nhau bàn một kế hoạch dài hơi thay vì giữ trong lòng.",
+ gets: "nhịp tình duyên năm nay, kiểu người hợp với con, thời điểm dễ gặp gỡ, hòa hợp và điều nên tránh trong quan hệ.",
+ diff: "phần miễn phí là lời gợi ý cho một tình huống; thẻ này nhìn cả năm tình duyên theo lá số của con."},
+tienbac: {price: 30, title: "Tiền bạc năm nay của con", desc: "Giữ tiền và mở rộng năm nay",
+ sample: "Tiền của con năm nay hợp giữ chắc trước, mở rộng sau. Nguồn thu phụ có thể đến từ kỹ năng con đã có; khoản chi lớn nên chờ qua một chu kỳ thu nhập ổn định. Con tránh cho vay chỉ vì nể nang trong năm nay nhé.",
+ gets: "nhịp thu và chi năm nay, hướng giữ tiền, cơ hội tăng thu và khoản rủi ro con cần tránh.",
+ diff: "phần miễn phí không xét cung tài lộc của con; thẻ này đi riêng vào tiền bạc năm nay theo lá số."},
+nguoihop: {price: 20, title: "Người hợp tuổi với con", desc: "Tuổi hợp làm ăn, đồng hành",
+ sample: "Tuổi hợp đồng hành lâu dài với con thường là người điềm đạm, giữ lời và không thúc con quyết vội. Khi làm ăn chung, hai bên nên ghi rõ phần việc và phần tiền ngay từ đầu; hợp tuổi vẫn cần hợp cách làm việc mới bền.",
+ gets: "nhóm tuổi hợp làm ăn, hợp đồng hành, tuổi con nên cân nhắc kỹ và cách phối hợp với từng nhóm.",
+ diff: "phần miễn phí không đối chiếu tuổi của con với người khác; thẻ này xét riêng quan hệ tuổi của con."}
+};
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
+  return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
+function sampleHTML(id) {
+  var c = CARDS[id];
+  return "<p><b>Báo cáo mẫu rút gọn — " + esc(c.title) + " (" + c.price + " điểm khi mở thẻ thật)</b></p>" +
+    "<p><i>Đây là mẫu để con xem trước cách viết, không phải lá số của con và xem mẫu không trừ điểm.</i></p>" +
+    "<p>“" + esc(c.sample) + "”</p>" +
+    "<p><b>Khi mở thẻ thật, con nhận:</b> " + esc(c.gets) + "</p>" +
+    "<p><b>Khác phần miễn phí:</b> " + esc(c.diff) + "</p>" +
+    "<p>Thẻ đã mở được lưu trong tài khoản của con, con đọc lại bất cứ lúc nào, không trừ thêm điểm. " +
+    "Đọc xong muốn hỏi sâu một việc cụ thể, con <a href=\"hoi-thay.html\">hỏi thầy thêm</a> nhé (10 điểm mỗi câu).</p>";
+}
+function addSample(cardEl, id, suffix) {
+  if (!cardEl || cardEl.querySelector('[data-sample-btn="' + id + '"]')) return;
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "ghost";
+  btn.setAttribute("data-sample-btn", id);
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", "tkSample-" + id + "-" + suffix);
+  btn.textContent = "Xem báo cáo mẫu";
+  var panel = document.createElement("div");
+  panel.className = "tk-sample"; panel.id = "tkSample-" + id + "-" + suffix;
+  panel.hidden = true; panel.innerHTML = sampleHTML(id);
+  btn.onclick = function () {
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Ẩn báo cáo mẫu" : "Xem báo cáo mẫu";
+  };
+  cardEl.appendChild(btn); cardEl.appendChild(panel);
+}
+/* Kho the mau cho khach chua dang nhap */
+var cat = document.getElementById("tkCatalogueCards");
+if (cat) {
+  cat.innerHTML = ORDER.map(function (id) {
+    var c = CARDS[id];
+    return '<div class="tk-card" data-catalogue-card="' + id + '"><b>' + esc(c.title) + "</b>" +
+      '<div class="note">' + esc(c.desc) + '</div><p class="tk-price">' + c.price + " điểm</p>" +
+      '<a class="btn" href="tai-khoan.html?dang=ky">Đăng ký · nhận 30 điểm</a></div>';
+  }).join("");
+  cat.querySelectorAll("[data-catalogue-card]").forEach(function (el) {
+    addSample(el, el.getAttribute("data-catalogue-card"), "cat");
+  });
+}
+/* The that cua account.js: gia phan tang + nut mau + chu diem moi */
+var lastPrice = null;
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest ? e.target.closest("[data-card]") : null;
+  if (b && CARDS[b.getAttribute("data-card")]) lastPrice = CARDS[b.getAttribute("data-card")].price;
+}, true);
+function fixText(root) {
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = walker.nextNode())) {
+    var t = n.nodeValue, o = t;
+    t = t.replace(/tặng 100 điểm/g, "tặng 30 điểm")
+         .replace(/nhận 100 điểm/g, "nhận 30 điểm")
+         .replace(/Nhận 10 điểm hôm nay/g, "Nhận 2 điểm hôm nay")
+         .replace(/đã nhận 10 điểm rồi/g, "đã nhận 2 điểm rồi")
+         .replace(/tặng con 10 điểm hôm nay/g, "tặng con 2 điểm hôm nay")
+         .replace("Mỗi thẻ mở một lần dùng 10 điểm, thẻ đã mở đọc lại không trừ thêm.",
+                  "Giá thẻ theo từng thẻ (10–80 điểm) ghi rõ trên mỗi thẻ; thẻ đã mở đọc lại không trừ thêm. Con xem báo cáo mẫu miễn phí trước khi mở nhé.");
+    if (lastPrice && lastPrice !== 10) t = t.replace(/trừ 10 điểm/g, "trừ " + lastPrice + " điểm");
+    if (t !== o) n.nodeValue = t;
+  }
+}
+function patch() {
+  var box = document.getElementById("accountBox");
+  if (!box) return;
+  fixText(box);
+  box.querySelectorAll("[data-card]").forEach(function (btn) {
+    var id = btn.getAttribute("data-card"), c = CARDS[id];
+    if (!c) return;
+    var want = "Mở thẻ · " + c.price + " điểm";
+    if (!btn.disabled && btn.textContent !== want) btn.textContent = want;
+    addSample(btn.closest(".tk-card"), id, "kho");
+  });
+  box.querySelectorAll("#khoThe .tk-card").forEach(function (card) {
+    if (card.querySelector("[data-sample-btn]")) return;
+    var b = card.querySelector("b");
+    if (!b) return;
+    for (var id in CARDS) if (CARDS[id].title === b.textContent.trim()) { addSample(card, id, "kho"); break; }
+  });
+  var logged = !!document.getElementById("khoThe");
+  if (!logged) { try { logged = !!localStorage.getItem("dhtl_session"); } catch (e) {} }
+  var catSec = document.getElementById("tkCatalogue"), reg = document.getElementById("tkRegisterBtn");
+  if (catSec) catSec.hidden = logged;
+  if (reg) reg.hidden = logged;
+}
+var box = document.getElementById("accountBox");
+if (box) new MutationObserver(patch).observe(box, {childList: true, subtree: true, characterData: true});
+patch();
+})();
+</script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219zalo1826" defer></script></body></html>

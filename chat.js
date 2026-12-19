@@ -470,13 +470,13 @@ function handle(text,val){
   return;
  }
  if(/diem cua minh|vi diem|bao nhieu diem|diem danh/.test(t)){
-  if(/diem danh/.test(t)){addMsg("<p>Mình mở phần điểm danh cho bạn ngay phía dưới nhé. Mỗi ngày bạn điểm danh, mình tặng bạn 10 điểm.</p>");reveal("#gia");return}
+  if(/diem danh/.test(t)){addMsg("<p>Mình mở phần điểm danh cho bạn ngay phía dưới nhé. Mỗi ngày bạn điểm danh, mình tặng bạn 2 điểm.</p>");reveal("#gia");return}
   addMsg("<p>Bạn xem điểm của bạn của mình ở trang tài khoản riêng nhé: <a href=\"tai-khoan.html\">Tài khoản của bạn</a>.</p>");
   return;
  }
  if(/chia se|moi ban|link moi|facebook|tiktok|youtube/.test(t)){
   addMsg("<p>Mình mở phần chia sẻ cho bạn ngay phía dưới nhé. "+
-   "Bạn chia sẻ lên Facebook được tặng 10 điểm, đăng video TikTok hay YouTube được tặng 30 điểm, "+
+   "Bạn chia sẻ lên Facebook được tặng 5 điểm, đăng video TikTok hay YouTube được tặng 30 điểm, "+
    "mời bạn bè xem thử lần đầu được tặng thêm 10 điểm.</p>");
   reveal("#chia-se");return;
  }
@@ -508,8 +508,8 @@ function handle(text,val){
      &&!/xem la so|lay la so|dung la so|la so cua minh$/.test(t)){
    if(DHTL_BASE.chartUnlocked&&!DHTL_BASE.chartUnlocked(ds)){
     addMsg("<p>Chào con thân mến, phần lĩnh vực này nằm trong lá số trọn đời của bạn. "+
-     "Bạn mở một lần bằng 100 điểm rồi xem lại không trừ thêm nhé. "+
-     "Khách mới mình tặng 100 điểm chào mừng, phần đầu bạn vẫn đọc miễn phí.</p>");
+     "Bạn mở một lần bằng 80 điểm rồi xem lại không trừ thêm nhé. "+
+     "Khách mới mình tặng 30 điểm chào mừng, phần đầu bạn vẫn đọc miễn phí.</p>");
     startTuVi(text);return;
    }
    addMsg("<p>Chào con thân mến, "+esc(DHTL_BASE.chartReading(ds,text))+"</p>");

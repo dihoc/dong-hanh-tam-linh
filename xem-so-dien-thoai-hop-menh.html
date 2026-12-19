@@ -70,7 +70,9 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 .dhShare>div:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
 .dhShare a,.dhShare button{min-height:56px!important;height:100%!important;color:#fff!important;font-size:17px!important;line-height:1.35!important}
 [data-dh-share-msg]{color:#43564d!important;font-size:16px!important;line-height:1.55!important}
-</style><!--banB2001--></head><body data-funnel-page="xem-so-dien-thoai-hop-menh"><a class="skip" href="#main">Con bấm vào đây để tới nội dung chính nhé</a><main id="main"><h1>Xem số điện thoại hợp mệnh</h1><p>Thầy xem miễn phí ngay tại đây số này hợp ở mặt nào, chưa hợp ở mặt nào.</p><div class="card" id="sdtFree">
+</style><!--banB2001--></head><body data-funnel-page="xem-so-dien-thoai-hop-menh"><a class="skip" href="#main">Con bấm vào đây để tới nội dung chính nhé</a><main id="main"><h1>Xem số điện thoại hợp mệnh</h1><p>Thầy xem miễn phí ngay tại đây số này hợp ở mặt nào, chưa hợp ở mặt nào.</p><button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'Ẩn báo cáo mẫu':'Xem báo cáo mẫu'" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">Xem báo cáo mẫu</button>
+<section id="samplePanel" hidden aria-label="Báo cáo mẫu rút gọn" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">Báo cáo mẫu rút gọn — Số điện thoại hợp mệnh</h2><p><i>Đây là mẫu minh họa để con xem trước cách thầy viết, không phải kết quả của con. Xem mẫu không trừ điểm. Bản thật dựa trên dữ kiện của chính con và dài, kỹ hơn bản mẫu này.</i></p><p><b>Số mẫu:</b> 0901 234 567, dùng chủ yếu cho công việc. Đây là số minh họa, không phải số của con.</p><p><b>Hợp ở mặt nào:</b> Dãy số mẫu dễ nhớ, hợp việc liên lạc và gặp khách thường xuyên.</p><p><b>Chưa hợp ở mặt nào:</b> Đuôi số mẫu thiên về nhịp nhanh, người dùng dễ nóng vội khi chờ tin trả lời.</p><p><b>Gợi ý:</b> Chưa cần đổi số vội. Phần xem kỹ cho riêng con xét thêm số đi cùng ngày giờ sinh, lúc đó thầy mới nói rõ số có hợp với chính con hay không.</p></section>
+<div class="card" id="sdtFree">
 <p>Con ghi số dạng 0 hay +84 đều ra cùng một kết quả.</p>
 <label for="sdtInput" style="font-weight:700">Số điện thoại của con</label>
 <input id="sdtInput" inputmode="tel" autocomplete="tel" placeholder="Ví dụ 0901234567" style="width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:14px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0">
@@ -535,7 +537,7 @@ btn.onclick=function(){
  combo.hidden=false;
  var restored=sdtRestoreOpened(d);
  var tkL=null;try{tkL=localStorage.getItem("dhtl_session");}catch(e){}
- if(!tkL&&!restored)cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm, rồi mở phần xem kỹ 10 điểm. Số của con vẫn còn nguyên ở đây.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+ if(!tkL&&!restored)cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm, rồi mở phần xem kỹ 10 điểm. Số của con vẫn còn nguyên ở đây.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
  if(!restored)res.scrollIntoView({behavior:"smooth",block:"center"});
 };
 var comboConfirmedFor="";var comboOpenedFor="";
@@ -548,7 +550,7 @@ cbtn.onclick=async function(){
  var token0=null;try{token0=localStorage.getItem("dhtl_session");}catch(e){}
  if(!token0){
   cres.innerHTML="";
-  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
   cmsg.scrollIntoView({block:"center"});return;
  }
  if(comboOpenedFor===d0||comboConfirmedFor===d0){comboConfirmedFor="";openCombo();return;}
@@ -580,7 +582,7 @@ async function openCombo(){
  var token=null;try{token=localStorage.getItem("dhtl_session");}catch(e){}
  if(!token){
   cres.innerHTML="";
-  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Số của con vẫn còn nguyên ở đây, thầy chưa trừ điểm đâu. Đăng nhập xong con quay lại trang này, bấm xem miễn phí rồi mở xem kỹ nhé.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Số của con vẫn còn nguyên ở đây, thầy chưa trừ điểm đâu. Đăng nhập xong con quay lại trang này, bấm xem miễn phí rồi mở xem kỹ nhé.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
   cmsg.scrollIntoView({block:"center"});return;
  }
  if(comboBusy)return;comboBusy=true;

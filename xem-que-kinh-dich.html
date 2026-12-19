@@ -94,6 +94,8 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <h1>Việc nhiều phía, cần xem kỹ</h1>
 <p>Con kể một việc dính nhiều người, nhiều phía, rồi ghi hai dãy số gắn với riêng con. Thầy xem kỹ từng phía cho con: phía con, phía bên kia, tiền bạc và thời điểm, rồi thầy nói thẳng con nên xử lý phía nào trước. Phần đầu con đọc miễn phí.</p><p>Ví dụ hợp với phần này: con có nên góp vốn làm ăn chung lâu dài không, chuyện nhà cửa nên gỡ phía nào trước. Việc chỉ cần quyết nhanh trong hôm nay hoặc tuần này, con sang <a href="xem-que-mai-hoa.html">phần quyết sớm</a>, thầy trả một lời khuyên thẳng ngay.</p>
 
+<button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'Ẩn báo cáo mẫu':'Xem báo cáo mẫu'" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">Xem báo cáo mẫu</button>
+<section id="samplePanel" hidden aria-label="Báo cáo mẫu rút gọn" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">Báo cáo mẫu rút gọn — Việc nhiều phía, cần xem kỹ</h2><p><i>Đây là mẫu minh họa để con xem trước cách thầy viết, không phải kết quả của con. Xem mẫu không trừ điểm. Bản thật dựa trên dữ kiện của chính con và dài, kỹ hơn bản mẫu này.</i></p><p><b>Câu hỏi mẫu:</b> “Con có nên góp vốn làm ăn chung lâu dài với người bạn này không ạ?”</p><p><b>Nói thẳng:</b> Việc này làm chung được, nhưng chưa nên góp tiền trước khi rõ phần việc của từng người.</p><p><b>Phía con:</b> Con mạnh ở khâu giữ khách và sổ sách. <b>Phía bên kia:</b> bạn con nhanh việc nhưng hay quyết vội khi tiền về chậm.</p><p><b>Tiền bạc và thời điểm:</b> Ba tháng đầu hợp thử nhỏ, chưa hợp vay thêm để mở rộng.</p><p><b>Xử lý phía nào trước:</b> Ghi rõ ai giữ tiền, ai quyết chi khoản lớn, và nếu dừng thì chia thế nào — xong phần giấy tờ này rồi mới tính chuyện góp vốn.</p></section>
 <div class="card">
 <form id="queForm" data-kind="Kinh Dịch">
 <label for="qText">Con đang băn khoăn điều gì?</label>
@@ -204,10 +206,10 @@ function followupHtml(note){
  var bal=balanceKnown();
  var sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
  var tk0=null;try{tk0=localStorage.getItem("dhtl_session");}catch(e){}
- var loginHtml=tk0?"":'<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+ var loginHtml=tk0?"":'<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
  return '<div id="fuBox" style="border-top:1px solid #ddd2bf;margin-top:18px;padding-top:16px">'
   +'<h3 style="margin:0 0 8px">Con muốn hỏi thầy thêm điều gì?</h3>'+loginHtml
-  +'<p class="note" style="margin:0 0 10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 100 điểm, hỏi được 10 lượt.'
+  +'<p class="note" style="margin:0 0 10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
   +(bal!==null?' Con đang còn <b>'+bal+' điểm</b>.':'')+'</p>'
   +(note?'<p class="note" style="margin:0 0 10px">'+note+'</p>':"")
   +'<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">'
@@ -233,7 +235,7 @@ async function sendFu(q){
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  var tEl=document.getElementById("fuText");if(tEl&&tEl.value.trim()!==q)tEl.value=q;
  if(!tk){try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}
-   fuSay('<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>');return;}
+   fuSay('<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>');return;}
  fuSay("Thầy đang xem điểm của con…");
  var bal=null;
  try{
@@ -256,7 +258,7 @@ async function doSendFu(q){
  if(crisis(q)){fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  if(!tk){try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}
-   fuSay('<span style="display:block;background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:16px;color:#2b2118"><b style="font-size:20px">Đăng nhập để xem tiếp</b><br>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.<br><a href="tai-khoan.html" style="display:inline-block;margin:10px 8px 0 0;background:#8c2f22;color:#fff;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng nhập</a><a href="tai-khoan.html" style="display:inline-block;margin-top:10px;background:#d9a94f;color:#2b2118;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng ký mới · tặng 100 điểm</a></span>');return;}
+   fuSay('<span style="display:block;background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:16px;color:#2b2118"><b style="font-size:20px">Đăng nhập để xem tiếp</b><br>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.<br><a href="tai-khoan.html" style="display:inline-block;margin:10px 8px 0 0;background:#8c2f22;color:#fff;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng nhập</a><a href="tai-khoan.html?dang=ky" style="display:inline-block;margin-top:10px;background:#d9a94f;color:#2b2118;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng ký mới · tặng 30 điểm</a></span>');return;}
  if(pendingRef&&pendingQ!==q)pendingRef=null;
  if(!pendingRef){pendingQ=q;pendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
  fuBusy=true;

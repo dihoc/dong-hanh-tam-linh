@@ -23,9 +23,9 @@ window.DHToolReading={
   function loginBox(q,box){
    try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}
    box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p>'
-    +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 100 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
+    +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
     +'<a href="tai-khoan.html">Đăng nhập</a>'
-    +'<a class="alt" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+    +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
    box.scrollIntoView({behavior:"smooth",block:"center"});
   }
   function render(data){
@@ -50,15 +50,15 @@ window.DHToolReading={
     +esc(reading.question)+'</p></div>'
     +'<div class="palmCard" id="toolFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
     +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p>'
-      +'<p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p>'
+      +'<p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p>'
       +'<a href="tai-khoan.html">Đăng nhập</a>'
-      +'<a class="alt" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>':"")
+      +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':"")
     +sugs
     +'<label for="toolAsk" style="font-weight:700">Hoặc con tự hỏi thầy</label>'
     +'<textarea id="toolAsk" placeholder="Con viết câu hỏi của con ở đây"></textarea>'
     +'<div id="toolFuBox"></div>'
     +'<button class="palmBtn" id="toolAskBtn" type="button" style="margin-top:12px">Hỏi thầy thêm · 10 điểm</button>'
-    +'<p class="palmNote">Phần luận đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, khách mới được tặng 100 điểm.</p></div>';
+    +'<p class="palmNote">Phần luận đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, khách mới được tặng 30 điểm.</p></div>';
    result.scrollIntoView({behavior:"smooth",block:"start"});
    var bar=document.getElementById("toolProgBar");
    window.addEventListener("scroll",function(){

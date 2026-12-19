@@ -104,7 +104,7 @@
   function localWallet() {
     var w = lsGet(POINTS_KEY, null);
     if (!w || typeof w.balance !== 'number') {
-      w = { balance: 0, welcome: 1, welcome100: 1, ledger: [] }; /* 100 diem chao mung chi tang mot lan o may chu khi dang ky */
+      w = { balance: 0, welcome: 1, welcome100: 1, ledger: [] }; /* 30 diem chao mung chi tang mot lan o may chu khi dang ky */
       lsSet(POINTS_KEY, w);
     }
     return w;
@@ -386,7 +386,7 @@
       box.innerHTML =
         '<div class="tk-mode" role="group" aria-label="Con chọn đăng nhập hay đăng ký">' +
         '<button type="button" id="modeLogin" aria-pressed="true">Đăng nhập</button>' +
-        '<button type="button" id="modeRegister" aria-pressed="false">Đăng ký mới · tặng 100 điểm</button></div>' +
+        '<button type="button" id="modeRegister" aria-pressed="false">Đăng ký mới · tặng 30 điểm</button></div>' +
         '<p class="note" id="acctPendingNote" hidden>Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập xong, thầy đưa con quay lại hỏi tiếp ngay nhé.</p>' +
         '<label for="acctEmail">Email của con</label>' +
         '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: con@example.com">' +
@@ -410,7 +410,7 @@
         document.getElementById('modeLogin').setAttribute('aria-pressed', String(m === 'login'));
         document.getElementById('modeRegister').setAttribute('aria-pressed', String(m === 'register'));
         document.getElementById('acctSubmit').textContent =
-          m === 'login' ? 'Đăng nhập' : 'Đăng ký mới · nhận 100 điểm';
+          m === 'login' ? 'Đăng nhập' : 'Đăng ký mới · nhận 30 điểm';
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
@@ -463,7 +463,7 @@
       '<p class="tk-plabel">Điểm của con</p>' +
       '<p class="tk-pnum" id="acctPoints">' + esc(serverBalance()) + ' điểm</p>' +
       '<p class="tk-pemail">' + esc(s.email || '') + '</p>' +
-      '<button type="button" class="btn" id="acctCheckin">Nhận 10 điểm hôm nay</button></section>' +
+      '<button type="button" class="btn" id="acctCheckin">Nhận 2 điểm hôm nay</button></section>' +
       '<div id="acctBack"></div>' +
       '<h2>Kho thẻ của con</h2>' +
       '<p class="note">Mỗi thẻ mở một lần dùng 10 điểm, thẻ đã mở đọc lại không trừ thêm. Con ghi hồ sơ ngày giờ sinh ở dưới trước nhé.</p>' +
@@ -527,7 +527,7 @@
     /* Điểm danh hôm nay */
     (function () {
       var btn = document.getElementById('acctCheckin');
-      function done() { btn.disabled = true; btn.textContent = 'Hôm nay con đã nhận 10 điểm rồi'; }
+      function done() { btn.disabled = true; btn.textContent = 'Hôm nay con đã nhận 2 điểm rồi'; }
       api('/wallet/checkin').then(function (d) {
         if (typeof d.balance === 'number') {
           setServerBalance(d.balance);
@@ -544,10 +544,10 @@
           setServerBalance(d.balance);
           document.getElementById('acctPoints').textContent = d.balance + ' điểm';
           done();
-          say(d.credited ? 'Thầy tặng con 10 điểm hôm nay nhé. Con đang có ' + d.balance + ' điểm.'
+          say(d.credited ? 'Thầy tặng con 2 điểm hôm nay nhé. Con đang có ' + d.balance + ' điểm.'
                          : 'Hôm nay con đã điểm danh rồi, thầy không cộng trùng đâu nhé.');
         }).catch(function (err) {
-          btn.disabled = false; btn.textContent = 'Nhận 10 điểm hôm nay';
+          btn.disabled = false; btn.textContent = 'Nhận 2 điểm hôm nay';
           say(errMsg(err && err.code));
         });
       };
