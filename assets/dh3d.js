@@ -88,16 +88,16 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 28, mini ? 56 : 160), goldSoft));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 20, mini ? 56 : 128), goldSoft));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 12, mini ? 48 : 110),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 10, mini ? 48 : 96),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
   const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 40 : 96), woodTable));
   table.position.y = -0.1; root.add(table);
-  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 14, mini ? 36 : 90), goldSoft));
+  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 12, mini ? 36 : 72), goldSoft));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
   const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 32 : 56), velvet));
   cloth.position.y = 0.022; root.add(cloth);
@@ -125,7 +125,7 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 48 : 110), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 48 : 88), woodDark));
   tubeG.add(tube);
   const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 24 : 48),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
@@ -281,10 +281,10 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 20 : 56, mini ? 14 : 40);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 20 : 40, mini ? 14 : 28);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
-  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 24);
+  const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 14 : 20);
   const lanTasselGeo = new THREE.CylinderGeometry(0.02, 0.075, 0.42, mini ? 8 : 12);
   const lanTasselMat = new THREE.MeshStandardMaterial({ color: 0xc0442c, roughness: 0.9 });
   [-2.15, 2.15].forEach((lx, li) => {
