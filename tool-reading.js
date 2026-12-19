@@ -1,0 +1,155 @@
+/* QT72xb — hiển thị luận tại chỗ + hỏi thêm, khuôn chỉ tay/phương án A.
+   CHƯA gắn vào trang live. Khi thầy gật: nạp file này sau khối kết quả,
+   gọi DHToolReading.mount({kind, resultEl, contextText}). */
+(function(){
+"use strict";
+var API="https://api.lll.vn";
+var SUGGESTIONS={
+ dream:["Hình ảnh nào trong mơ thầy thấy quan trọng nhất?","Giấc mơ này nhắc con điều gì trong tuần này?","Con nên làm gì để ngủ yên hơn?"],
+ cards:["Ba lá này, điều gì làm lòng con nặng nhất?","Con nên quyết việc này khi nào thì nhẹ lòng?","Bước nhỏ đầu tiên thầy khuyên con là gì?"],
+ numbers:["Năm nay con nên tập trung vào điều gì nhất?","Điểm mạnh nào của con chưa dùng hết?","Chỗ con hay vấp, thầy dặn con gỡ thế nào?"]};
+function esc(t){return String(t||"").replace(/[&<>\"]/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function token(){try{return localStorage.getItem("dhtl_session")||"";}catch(e){return"";}}
+window.DHToolReading={
+ mount:function(opts){
+  var kind=opts.kind,result=opts.resultEl,reading=null,fuRef=null,fuRefQ="",fuBusy=false;
+  function readingText(){
+   if(!reading)return"";
+   return[reading.opening,reading.summary]
+    .concat(reading.sections.map(function(s){return s.title+": "+s.body;}))
+    .concat([reading.closing,reading.question]).join("\n").slice(0,3500);
+  }
+  function loginBox(q,box){
+   try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}
+   box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p>'
+    +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 100 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
+    +'<a href="tai-khoan.html">Đăng nhập</a>'
+    +'<a class="alt" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+   box.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  function render(data){
+   reading=data;fuRef=null;
+   try{sessionStorage.setItem("dhtl_tool_reading_"+kind,JSON.stringify(reading));}catch(e){}
+   var chips=reading.sections.map(function(s,i){
+    return'<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>';}).join("");
+   var secs=reading.sections.map(function(s,i){
+    var cls=/thuận/i.test(s.title)?" thuan":(/lưu ý|tránh/i.test(s.title)?" luuy":"");
+    return'<details class="palmSec'+cls+'" id="toolSec'+i+'"'+(i<2?" open":"")
+     +'><summary>'+esc(s.title)+'</summary><p>'+esc(s.body)+'</p></details>';}).join("");
+   var sugs=(SUGGESTIONS[kind]||[]).map(function(q){
+    return'<button class="palmSug" type="button">'+esc(q)+'</button>';}).join("");
+   result.innerHTML=(opts.headerHtml||"")
+    +'<div class="palmSum"><p>'+esc(reading.opening)+'</p>'
+    +'<p><b>Thầy tóm tắt cho con:</b> '+esc(reading.summary)+'</p></div>'
+    +'<div class="palmProg"><i id="toolProgBar"></i></div>'
+    +'<div class="palmChips">'+chips+'</div>'+secs
+    +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'
+    +esc(reading.closing)+'</p>'
+    +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>Thầy hỏi con:</b> '
+    +esc(reading.question)+'</p></div>'
+    +'<div class="palmCard" id="toolFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
+    +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p>'
+      +'<p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p>'
+      +'<a href="tai-khoan.html">Đăng nhập</a>'
+      +'<a class="alt" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>':"")
+    +sugs
+    +'<label for="toolAsk" style="font-weight:700">Hoặc con tự hỏi thầy</label>'
+    +'<textarea id="toolAsk" placeholder="Con viết câu hỏi của con ở đây"></textarea>'
+    +'<div id="toolFuBox"></div>'
+    +'<button class="palmBtn" id="toolAskBtn" type="button" style="margin-top:12px">Hỏi thầy thêm · 10 điểm</button>'
+    +'<p class="palmNote">Phần luận đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, khách mới được tặng 100 điểm.</p></div>';
+   result.scrollIntoView({behavior:"smooth",block:"start"});
+   var bar=document.getElementById("toolProgBar");
+   window.addEventListener("scroll",function(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    if(bar&&max>0)bar.style.width=Math.min(100,Math.round(h.scrollTop/max*100))+"%";
+   },{passive:true});
+   result.querySelectorAll("[data-sec]").forEach(function(b){
+    b.addEventListener("click",function(){
+     var el=document.getElementById("toolSec"+b.getAttribute("data-sec"));
+     if(el){el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"});}
+    });
+   });
+   result.querySelectorAll(".palmSug").forEach(function(b){
+    b.addEventListener("click",function(){
+     document.getElementById("toolAsk").value=b.textContent.trim();askFlow();
+    });
+   });
+   document.getElementById("toolAskBtn").addEventListener("click",askFlow);
+   try{
+    var pend=localStorage.getItem("dhtl_fu_pending");
+    if(pend)document.getElementById("toolAsk").value=pend;
+   }catch(e){}
+  }
+  function askFlow(){
+   if(fuBusy)return;
+   var q=document.getElementById("toolAsk").value.trim();
+   var box=document.getElementById("toolFuBox");
+   if(!q){box.innerHTML='<p id="palmMsg">Con viết câu hỏi giúp thầy nhé.</p>';return;}
+   if(!token()){loginBox(q,box);return;}
+   box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
+   fetch(API+"/me",{headers:{"Authorization":"Bearer "+token()}})
+   .then(function(r){return r.json();})
+   .then(function(d){
+    if(!d||!d.ok||!d.user){loginBox(q,box);return;}
+    var bal=d.user.points;
+    if(bal<10){
+     box.innerHTML='<div class="palmLogin"><p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Con vào mục Điểm nhận điểm miễn phí mỗi ngày nhé. Câu hỏi của con thầy giữ nguyên.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';
+     box.scrollIntoView({behavior:"smooth",block:"center"});return;
+    }
+    box.innerHTML='<div class="palmLogin"><p><b>'+esc(q)+'</b></p>'
+     +'<p>Lượt này trừ 10 điểm. Con đang còn '+bal+' điểm, gửi xong con còn '+(bal-10)+' điểm.</p>'
+     +'<button class="palmBtn" id="toolSend" type="button">Gửi hỏi thầy</button>'
+     +'<button class="palmBtn palmBtn2" id="toolEdit" type="button" style="margin-top:10px">Sửa câu hỏi</button>'
+     +'<p class="palmNote">Chưa bấm Gửi là chưa trừ điểm.</p></div>';
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+    document.getElementById("toolEdit").addEventListener("click",function(){
+     box.innerHTML="";var a=document.getElementById("toolAsk");
+     a.focus();a.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    document.getElementById("toolSend").addEventListener("click",function(){sendAsk(q);});
+   })
+   .catch(function(){
+    box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';
+   });
+  }
+  function sendAsk(q){
+   if(fuBusy)return;fuBusy=true;
+   if(fuRef&&fuRefQ!==q)fuRef=null;
+   if(!fuRef){fuRefQ=q;fuRef=kind+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
+   var box=document.getElementById("toolFuBox");
+   box.innerHTML='<p class="palmNote">Thầy đang nghĩ cho con…</p>';
+   var hist=[{role:"user",text:opts.contextText||"Con vừa nhờ thầy xem giúp con."},
+    {role:"model",text:readingText()},{role:"user",text:q}];
+   fetch(API+"/agent",{method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+token()},
+    body:JSON.stringify({history:hist,followupRef:fuRef})})
+   .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
+   .then(function(x){
+    fuBusy=false;
+    if(x.d&&x.d.ok&&x.d.text){
+     var charged=x.d.charged||0;
+     box.innerHTML='<div class="palmAns">'
+      +x.d.text.split(/\n+/).filter(Boolean).map(function(y){
+        return"<p>"+esc(y)+"</p>";}).join("")
+      +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm. Con còn "+x.d.balance+" điểm."
+        :"Lượt này không trừ thêm điểm. Con còn "+x.d.balance+" điểm.")+"</p></div>";
+     fuRef=null;document.getElementById("toolAsk").value="";
+     box.scrollIntoView({behavior:"smooth",block:"start"});return;
+    }
+    if(x.s===401){loginBox(q,box);return;}
+    if(x.d&&x.d.error==="insufficient"){
+     box.innerHTML='<div class="palmLogin"><p>Con đang còn '+x.d.balance+' điểm, chưa đủ một lượt hỏi thêm. Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return;
+    }
+    box.innerHTML='<p id="palmMsg">Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
+   })
+   .catch(function(){
+    fuBusy=false;
+    box.innerHTML='<p id="palmMsg">Mạng đang chậm con ạ. Con bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';
+   });
+  }
+  return{render:render};
+ }
+};
+})();
