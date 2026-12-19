@@ -40,16 +40,16 @@ else{try{var _ql=new URLSearchParams(location.search).get("lang");if(_ql&&["en",
 if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
 var LBL={
  vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",teacher:"Hỏi thầy",login:"Đăng nhập",account:"Tài khoản của con",nav:"Điều hướng chính",top:"Lên đầu trang"},
- en:{home:"Home",ask:"Readings",chart:"My chart",book:"Articles",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
- th:{home:"หน้าแรก",ask:"ดูดวง",chart:"ดวงของฉัน",book:"บทความ",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
- ko:{home:"홈",ask:"점보기",chart:"내 차트",book:"글",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
- ja:{home:"ホーム",ask:"占い",chart:"私の星図",book:"記事",login:"ログイン",account:"あなたのアカウント",nav:"メインメニュー",top:"トップへ戻る"},
- es:{home:"Inicio",ask:"Lecturas",chart:"Mi carta",book:"Artículos",login:"Iniciar sesión",account:"Tu cuenta",nav:"Navegación principal",top:"Volver arriba"},
- fil:{home:"Home",ask:"Pagbasa",chart:"Aking chart",book:"Mga artikulo",login:"Mag-log in",account:"Iyong account",nav:"Pangunahing nabigasyon",top:"Bumalik sa itaas"},
- fr:{home:"Accueil",ask:"Tirages",chart:"Mon thème",book:"Articles",login:"Se connecter",account:"Votre compte",nav:"Navigation principale",top:"Retour en haut"},
- pt:{home:"Início",ask:"Leituras",chart:"Meu mapa",book:"Artigos",login:"Entrar",account:"Sua conta",nav:"Navegação principal",top:"Voltar ao topo"},
- hi:{home:"होम",ask:"पठन",chart:"मेरी कुंडली",book:"लेख",login:"लॉग इन",account:"आपका खाता",nav:"मुख्य नेविगेशन",top:"ऊपर जाएं"},
- "zh-tw":{home:"首頁",ask:"占卜",chart:"我的星盤",book:"文章",login:"登入",account:"您的帳戶",nav:"主要導覽",top:"回到頂部"}
+ en:{home:"Home",ask:"Readings",chart:"My chart",book:"Articles",teacher:"Ask the teacher",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
+ th:{home:"หน้าแรก",ask:"ดูดวง",chart:"ดวงของฉัน",book:"บทความ",teacher:"ถามอาจารย์",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
+ ko:{home:"홈",ask:"점보기",chart:"내 차트",book:"글",teacher:"선생님께 묻기",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
+ ja:{home:"ホーム",ask:"占い",chart:"私の星図",book:"記事",teacher:"先生に聞く",login:"ログイン",account:"あなたのアカウント",nav:"メインメニュー",top:"トップへ戻る"},
+ es:{home:"Inicio",ask:"Lecturas",chart:"Mi carta",book:"Artículos",teacher:"Preguntar al maestro",login:"Iniciar sesión",account:"Tu cuenta",nav:"Navegación principal",top:"Volver arriba"},
+ fil:{home:"Home",ask:"Pagbasa",chart:"Aking chart",book:"Mga artikulo",teacher:"Magtanong",login:"Mag-log in",account:"Iyong account",nav:"Pangunahing nabigasyon",top:"Bumalik sa itaas"},
+ fr:{home:"Accueil",ask:"Tirages",chart:"Mon thème",book:"Articles",teacher:"Demander",login:"Se connecter",account:"Votre compte",nav:"Navigation principale",top:"Retour en haut"},
+ pt:{home:"Início",ask:"Leituras",chart:"Meu mapa",book:"Artigos",teacher:"Perguntar",login:"Entrar",account:"Sua conta",nav:"Navegação principal",top:"Voltar ao topo"},
+ hi:{home:"होम",ask:"पठन",chart:"मेरी कुंडली",book:"लेख",teacher:"गुरु से पूछें",login:"लॉग इन",account:"आपका खाता",nav:"मुख्य नेविगेशन",top:"ऊपर जाएं"},
+ "zh-tw":{home:"首頁",ask:"占卜",chart:"我的星盤",book:"文章",teacher:"問老師",login:"登入",account:"您的帳戶",nav:"主要導覽",top:"回到頂部"}
 };
 var T=LBL[LANG]||LBL.vi;
 var loggedIn=false;
@@ -61,7 +61,7 @@ var ITEMS=[
  {key:"home",label:T.home,href:base+"./",icon:ICONS.home},
  {key:"ask",label:T.ask,href:base+"xem-que.html"+q,icon:ICONS.ask},
  {key:"chart",label:T.chart,href:base+"tu-vi-online.html"+q,icon:ICONS.chart},
- LANG==="vi"?{key:"teacher",label:T.teacher,href:base+"hoi-thay.html",icon:ICONS.mic}:{key:"book",label:T.book,href:base+"baiviet/"+q,icon:ICONS.book},/*kiemKhach0113*/
+ {key:"teacher",label:T.teacher,href:base+"hoi-thay.html"+q,icon:ICONS.mic},/*kiemKhach0326: menu day muc 4 Hoi thay moi tieng*/
  {key:"user",label:T.account/*chanTrang2246*/,href:base+"tai-khoan.html"+q,icon:ICONS.user}
 ];
 
