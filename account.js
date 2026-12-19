@@ -41,7 +41,7 @@
     insufficient: 'Điểm trong tài khoản của con chưa đủ cho lượt này con ạ.',
     payments_closed: 'Thầy chưa mở nạp điểm con ạ. Con dùng điểm tặng và điểm nhận miễn phí trước nhé.',
     points_ref: 'Thầy chưa trừ điểm được lúc này con ạ.',
-    google_not_configured: 'Đăng nhập bằng Gmail thầy đang mở con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.',
+    google_not_configured: 'Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.',
     google_invalid: 'Gmail chưa xác nhận được lần đăng nhập này con ạ. Con thử lại giúp thầy nhé.',
     google_email_unverified: 'Email Gmail của con chưa được Google xác minh con ạ.',
     birthdate: 'Ngày sinh con ghi chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé, ví dụ 26/02/1987.',
@@ -325,7 +325,7 @@
     var note = document.getElementById('googleNote');
     api('/auth/config', { auth: false }).then(function (cfg) {
       if (!cfg.googleEnabled || !cfg.googleClientId) {
-        if (note) note.textContent = 'Đăng nhập bằng Gmail thầy đang mở con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.';
+        if (note) note.textContent = 'Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.';
         return;
       }
       var start = function () {
@@ -400,7 +400,7 @@
         '<input type="password" id="acctPass" autocomplete="current-password" minlength="8">' +
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
         '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' + /*kiemKhach0017: loi bao ngay duoi nut gui, khong nam duoi muc quen mat khau*/
-        '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Đăng nhập bằng Gmail thầy đang mở con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
+        '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
         '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
         '<details><summary>Con quên mật khẩu?</summary>' +
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
@@ -449,7 +449,7 @@
         var dang = new URLSearchParams(location.search).get('dang');
         if (dang === 'ky') setMode('register');
       } catch (e) {}
-      document.getElementById('acctSubmit').onclick = function () {
+      document.getElementById('acctSubmit').onclick = function () { /*kiemKhach0643*/ var _rm=document.getElementById('recoverMsg'); if(_rm)_rm.textContent='';
         var btn = this;
         var email = emailEl.value.trim(), pass = passEl.value;
         if (!emailOk(email)) { say(errMsg('email')); emailEl.focus(); return; }
@@ -469,7 +469,7 @@
             if (err && err.code === 'email_taken') setMode('login');
           });
       };
-      document.getElementById('acctRecover').onclick = function () {
+      document.getElementById('acctRecover').onclick = function () { /*kiemKhach0643: mot loi bao mot noi, xoa loi form chinh*/ var _am=document.getElementById('accountMsg'); if(_am)_am.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid');
         var email = document.getElementById('recEmail').value.trim();
         var code = document.getElementById('recCode').value.trim();
         var pass = document.getElementById('recPass').value;
