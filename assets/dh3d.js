@@ -55,7 +55,7 @@ function init(cv, mini) {
 
   /* ---- anh sang ---- */
   scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, 0.48));
-  const key = new THREE.SpotLight(0xffd9a0, 115, 30, 0.72, 0.9, 1.6);
+  const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
   key.shadow.mapSize.set(mini ? 512 : 2048, mini ? 512 : 2048); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
@@ -81,7 +81,7 @@ function init(cv, mini) {
   const goldSoft = new THREE.MeshStandardMaterial({ color: 0xc99b4a, metalness: 0.9, roughness: 0.42 });
   const lacquer = physMat({ color: 0x7e2a1e, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.4 });
   const bronze = new THREE.MeshStandardMaterial({ color: 0x8a6a3b, metalness: 0.95, roughness: 0.38 });
-  const bamboo = new THREE.MeshStandardMaterial({ color: 0xd3ac6e, roughness: 0.72 });
+  const bamboo = new THREE.MeshStandardMaterial({ color: 0xb98f52, roughness: 0.92 });
   const velvet = new THREE.MeshStandardMaterial({ color: 0x6e1f14, roughness: 1 });
 
   const root = new THREE.Group(); scene.add(root);
@@ -96,9 +96,9 @@ function init(cv, mini) {
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 6.2),
     new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0, depthWrite: false }));
   glow.position.set(0, 1.95, -2.45); glow.visible = false; root.add(glow);
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.045, mini ? 16 : 28, mini ? 80 : 160), goldSoft));
-  gate.position.set(0, 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(2.24, 0.016, mini ? 8 : 12, mini ? 64 : 110),
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 16 : 28, mini ? 80 : 160), goldSoft));
+  gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 8 : 12, mini ? 64 : 110),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
@@ -173,7 +173,7 @@ function init(cv, mini) {
   const sticks = new THREE.InstancedMesh(stickGeo, bamboo, N);
   const tipGeo = new THREE.BoxGeometry(0.064, 0.17, 0.022); tipGeo.translate(0, 0.08, 0);
   const tips = new THREE.InstancedMesh(tipGeo,
-    new THREE.MeshStandardMaterial({ color: 0xa83a26, roughness: 0.5 }), N);
+    new THREE.MeshStandardMaterial({ color: 0x93331f, roughness: 0.78 }), N);
   sticks.castShadow = true;
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
     v = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color(), topV = new THREE.Vector3();
@@ -184,7 +184,7 @@ function init(cv, mini) {
     const len = 1.15 + rnd() * 0.55;
     const tx = (rnd() - 0.5) * 0.34 + px * 0.35, tz = (rnd() - 0.5) * 0.34 + pz * 0.35;
     stickBase.push({ px, pz, len, tx, tz, ry: rnd() * Math.PI, ph: rnd() * 6.28 });
-    col.setHSL(0.1 + rnd() * 0.02, 0.46, 0.54 + rnd() * 0.12);
+    col.setHSL(0.1 + rnd() * 0.02, 0.4, 0.42 + rnd() * 0.1);
     sticks.setColorAt(i, col);
   }
   tubeG.add(sticks, tips);
@@ -310,7 +310,7 @@ function init(cv, mini) {
   /* ---- lu huong dong + nhang cam tung cay (thay lenh 10:24 19/12/2026)
      Lu dong chan/quai/hoa van/tro vom; nhang chan do than huong dau chay,
      nhap la mot cay bay vao cam xuong tro nay nhe, khoi theo tung cay. ---- */
-  const bowlG = new THREE.Group(); bowlG.position.set(0, 0, isAltar ? 1.28 : 1.55); bowlG.scale.setScalar(isAltar ? 1.08 : 1.25); root.add(bowlG);
+  const bowlG = new THREE.Group(); bowlG.position.set(0, 0, isAltar ? 1.54 : 1.55); bowlG.scale.setScalar(isAltar ? 0.99 : 1.25); root.add(bowlG);
   const bronzeTex = canvasTex(bowlHidden ? 64 : 512, bowlHidden ? 64 : 256, (x, w, h) => { if (bowlHidden) return;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#9a743f"); g.addColorStop(0.45, "#7d5a2e");
@@ -462,7 +462,7 @@ function init(cv, mini) {
   /* bui tro bay + vong tro khi cay nhang cam xuong */
   const smokeTex = canvasTex(bowlHidden ? 64 : 128, bowlHidden ? 64 : 128, (x) => { if (bowlHidden) return;
     const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
-    g.addColorStop(0, "rgba(240,230,215,.55)"); g.addColorStop(1, "rgba(240,230,215,0)");
+    g.addColorStop(0, "rgba(242,233,218,.85)"); g.addColorStop(0.55, "rgba(232,220,200,.38)"); g.addColorStop(1, "rgba(240,230,215,0)");
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
   });
   const ashPuffs = [];
@@ -487,10 +487,10 @@ function init(cv, mini) {
     ashRipple.visible = true; rippleT = 0;
   }
   const smokes = [];
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 30; i++) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({
       map: smokeTex, transparent: true, opacity: 0, depthWrite: false }));
-    sp.userData.ph = i / 22; sp.userData.stick = i % 3; if (!bowlHidden) root.add(sp); smokes.push(sp);
+    sp.userData.ph = i / 30; sp.userData.stick = i % 3; if (!bowlHidden) root.add(sp); smokes.push(sp);
   }
 
   /* mot ban tho lien mach (thay phe 10:46): ong tren lu duoi cung mot canh */
@@ -609,8 +609,8 @@ function init(cv, mini) {
        19/12 loi tran man hinh: aspect nho lam canh nho/trong. */
     camera.position.z = isBurner
       ? Math.max(4.4, Math.min(7.2, 7.4 / camera.aspect))
-      : camera.aspect >= 1.04 ? 7.9
-      : Math.max(7.9, Math.min(12.5, 8.22 / camera.aspect));
+      : camera.aspect >= 1.04 ? (isAltar ? 8.6 : 7.9)
+      : Math.max(isAltar ? 8.6 : 7.9, Math.min(13.5, (isAltar ? 9.0 : 8.22) / camera.aspect));
     camera.updateProjectionMatrix();
     if (reduced) renderer.render(scene, camera);
   }
@@ -715,9 +715,9 @@ function init(cv, mini) {
       const st = incenseSticks[sp.userData.stick];
       const u = reduced ? 0.4 : (t * 0.11 + sp.userData.ph) % 1;
       sp.position.set(st.tip.x + Math.sin(u * 15 + sp.userData.ph * 7) * 0.36 * u + Math.sin(t * 0.7 + sp.userData.ph * 9) * 0.06 * u,
-        st.tip.y + u * 1.9, st.tip.z + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
-      const sc = 0.2 + u * 0.8; sp.scale.set(sc, sc * 1.55, 1);
-      sp.material.opacity = Math.sin(u * Math.PI) * 0.5 * st.smoke; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.3*(sp.userData.ph>0.5?1:-1));
+        st.tip.y + u * 2.25, st.tip.z + Math.cos(u * 9 + sp.userData.ph * 5) * 0.1 * u);
+      const sc = 0.27 + u * 1.05; sp.scale.set(sc, sc * 1.6, 1);
+      sp.material.opacity = Math.sin(u * Math.PI) * 0.85 * st.smoke; sp.material.rotation=reduced?0:(sp.userData.ph*6.28+t*0.3*(sp.userData.ph>0.5?1:-1));
     }
     tapRing.visible = (isBurner || isAltar) && litCount < 3;
     if (tapRing.visible && !reduced) { const pu = 1 + Math.sin(t * 2.6) * 0.07;
@@ -764,8 +764,8 @@ function init(cv, mini) {
           heroFaceMat.dispose(); heroFaceMat = null; } }
     }
     camera.position.x = px * 0.35;
-    camera.position.y = (isBurner ? 1.62 : isAltar ? 2.55 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
-    if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.28, 0.25); else camera.lookAt(0, 1.32, 0);
+    camera.position.y = (isBurner ? 1.62 : isAltar ? 2.42 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
+    if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.16, 0.25); else camera.lookAt(0, 1.32, 0);
     if (mini || reduced || frameNo % 2 === 1) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
     const busy = !reduced || shakeTarget || shake > 0.01 ||
