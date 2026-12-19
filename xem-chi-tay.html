@@ -190,7 +190,7 @@ go.addEventListener("click",function(){
   if(x.d&&x.d.ok){reading=x.d;fuRef=null;
    try{sessionStorage.setItem("dhtl_palm_reading",JSON.stringify(reading))}catch(e){}
    renderReading();return}
-  if(x.d&&x.d.error==="photo_unclear"){msg.textContent=x.d.reason;msg.scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(x.d&&x.d.error==="photo_unclear"){msg.textContent=x.d.reason+" Con chụp lại lòng bàn tay mở phẳng, đủ sáng, thấy trọn các đường và các ngón giúp thầy nhé.";msg.scrollIntoView({behavior:"smooth",block:"center"});return}
   msg.textContent="Mạng đang chậm con ạ. Con bấm Xem bàn tay của con lại giúp thầy nhé, phần này miễn phí.";
  })
  .catch(function(){go.disabled=false;go.textContent="Xem bàn tay của con · Miễn phí";
