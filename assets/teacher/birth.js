@@ -34,11 +34,22 @@ function render(){
   dlg.querySelector("#birthNext").textContent=step===3?"Lưu ngày giờ sinh của con":"Tiếp tục";
   if(step===1){
     box.innerHTML=`<label>Ngày sinh của con</label>
-    <div style="display:flex;gap:8px"><input id="bDay" type="number" inputmode="numeric" placeholder="Ngày" min="1" max="31" value="${draft.day||""}">
-    <input id="bMonth" type="number" inputmode="numeric" placeholder="Tháng" min="1" max="12" value="${draft.month||""}">
-    <input id="bYear" type="number" inputmode="numeric" placeholder="Năm" min="1900" max="2100" value="${draft.year||""}"></div>
+    <div style="display:flex;gap:8px"><input id="bDay" type="text" inputmode="numeric" autocomplete="bday-day" enterkeyhint="next" maxlength="2" placeholder="Ngày" value="${draft.day||""}">
+    <input id="bMonth" type="text" inputmode="numeric" autocomplete="bday-month" enterkeyhint="next" maxlength="2" placeholder="Tháng" value="${draft.month||""}">
+    <input id="bYear" type="text" inputmode="numeric" autocomplete="bday-year" enterkeyhint="done" maxlength="4" placeholder="Năm" value="${draft.year||""}"></div>
+    <p class="privacy">Con gõ ngày đủ 2 số, thầy tự chuyển sang tháng rồi năm giúp con.</p>
+    <button type="button" id="bPick" style="min-height:48px;margin:4px 0 8px">Chọn ngày trên lịch</button>
+    <input type="date" id="bCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
     <label>Ngày trên là lịch nào?</label>${choices([["Dương lịch, như trên giấy tờ"],["Âm lịch"]],"bCal")}
     <label>Con là</label>${choices([["Nam"],["Nữ"]],"bGender")}`;
+    const adv=(id,next,len)=>{const el=$(id);el.oninput=()=>{el.value=el.value.replace(/\D/g,"").slice(0,len);if(el.value.length===len&&next)$(next).focus();};};
+    adv("bDay","bMonth",2);adv("bMonth","bYear",2);adv("bYear",null,4);
+    $("bPick").onclick=()=>{const c=$("bCal");c.max=new Date().toISOString().slice(0,10);
+      if(c.showPicker){try{c.showPicker();return;}catch(e){}}
+      c.style.cssText="width:100%;box-sizing:border-box;margin:8px 0";c.focus();c.click();};
+    $("bCal").onchange=e=>{if(!e.target.value)return;const p=e.target.value.split("-");
+      $("bDay").value=+p[2];$("bMonth").value=+p[1];$("bYear").value=p[0];
+      box.querySelectorAll('[name=bCal]')[0].checked=true;msg.textContent="Ngày sinh của con: "+p[2]+"/"+p[1]+"/"+p[0]+".";};
     const cal=box.querySelectorAll('[name=bCal]'),gen=box.querySelectorAll('[name=bGender]');
     cal[draft.calendar==="lunar"?1:0].checked=true;
     if(draft.gender)gen[draft.gender==="nu"?1:0].checked=true;
@@ -51,14 +62,16 @@ function render(){
     const show=()=>{
       const v=[...conf].findIndex(c=>c.checked),hb=$("bHourBox");
       if(v===0)hb.innerHTML=`<label>Giờ sinh (0–23 giờ) và phút</label>
-        <div style="display:flex;gap:8px"><input id="bHour" type="number" inputmode="numeric" placeholder="Giờ" min="0" max="23" value="${draft.hour??""}">
-        <input id="bMinute" type="number" inputmode="numeric" placeholder="Phút" min="0" max="59" value="${draft.minute??0}"></div>
-        <p class="privacy">Giấy chứng sinh thường có ghi giờ. Sinh từ 23 giờ, ngày âm tính sang hôm sau.</p>`;
+        <div style="display:flex;gap:8px"><input id="bHour" type="text" inputmode="numeric" enterkeyhint="next" maxlength="2" placeholder="Giờ" value="${draft.hour??""}">
+        <input id="bMinute" type="text" inputmode="numeric" enterkeyhint="done" maxlength="2" placeholder="Phút" value="${draft.minute??0}"></div>
+        <p class="privacy">Con gõ giờ đủ 2 số, thầy tự chuyển sang phút giúp con. Giấy chứng sinh thường có ghi giờ. Sinh từ 23 giờ, ngày âm tính sang hôm sau.</p>`;
       else if(v===1)hb.innerHTML=`<label>Con sinh vào buổi nào?</label>${choices(BUOI,"bBuoi")}`;
       else hb.innerHTML=`<p class="privacy">Không sao. Con hỏi người có mặt lúc con sinh, hoặc nhớ lại mốc này:</p>
         <label>Lúc con sinh, nhà mình đang thế nào?</label>${choices(MOC,"bMoc")}`;
     };
-    conf.forEach(c=>c.onchange=show);show();
+    const wireHour=()=>{const hb2=$("bHour");if(hb2){hb2.oninput=()=>{hb2.value=hb2.value.replace(/\D/g,"").slice(0,2);if(hb2.value.length===2)$("bMinute").focus();};
+      $("bMinute").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,2);};}};
+    conf.forEach(c=>c.onchange=()=>{show();wireHour();});show();wireHour();
   }else{
     box.innerHTML=`<label>Nơi con sinh (tỉnh, thành hoặc nước)</label>
     <input id="bPlace" type="text" placeholder="Ví dụ: Hà Nội" value="${esc(draft.birthplace)}">
@@ -85,7 +98,11 @@ function collect(){
   if(step===1){
     draft.day=Number($("bDay").value);draft.month=Number($("bMonth").value);draft.year=Number($("bYear").value);
     if(!(draft.day>=1&&draft.day<=31&&draft.month>=1&&draft.month<=12&&draft.year>=1900&&draft.year<=2100)){
-      msg.textContent="Con cho thầy đủ ngày, tháng, năm sinh nhé.";return false;}
+      msg.textContent="Con cho thầy đủ ngày, tháng, năm sinh nhé. Ví dụ ngày 26, tháng 2, năm 1987.";return false;}
+    if(box.querySelectorAll('[name=bCal]')[0].checked){
+      const dt=new Date(draft.year,draft.month-1,draft.day);
+      if(dt.getFullYear()!==draft.year||dt.getMonth()!==draft.month-1||dt.getDate()!==draft.day||dt>new Date()){
+        msg.textContent="Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.";$("bDay").focus();return false;}}
     draft.calendar=box.querySelectorAll('[name=bCal]')[1].checked?"lunar":"solar";
     const g=[...box.querySelectorAll('[name=bGender]')].findIndex(c=>c.checked);
     if(g<0){msg.textContent="Con cho thầy biết con là nam hay nữ nhé.";return false;}
@@ -94,8 +111,8 @@ function collect(){
     const v=[...box.querySelectorAll('[name=bConf]')].findIndex(c=>c.checked);
     if(v===0){
       draft.hour_confidence="exact";draft.hour=Number($("bHour").value);draft.minute=Number($("bMinute").value||0);
-      if(!(draft.hour>=0&&draft.hour<=23&&draft.minute>=0&&draft.minute<=59)){
-        msg.textContent="Giờ sinh từ 0 đến 23, con kiểm lại giúp thầy nhé.";return false;}
+      if($("bHour").value===""||!(draft.hour>=0&&draft.hour<=23&&draft.minute>=0&&draft.minute<=59)){
+        msg.textContent="Giờ sinh từ 0 đến 23, phút từ 0 đến 59, con kiểm lại giúp thầy nhé.";$("bHour").focus();return false;}
       draft.candidates=[];
     }else{
       const list=v===1?BUOI:MOC,name=v===1?"bBuoi":"bMoc";

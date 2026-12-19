@@ -348,8 +348,9 @@
     var box = document.getElementById('recoveryOnce');
     if (!box || !code) return;
     box.hidden = false;
-    box.innerHTML = '<p><b>Mã khôi phục của con đây, thầy chỉ hiện một lần này thôi con nhé:</b></p>' +
-      '<p class="shareCode" style="font-size:22px;font-weight:800;letter-spacing:1px;background:#101a3a;color:#f3d98b;border-radius:12px;padding:12px;text-align:center;word-break:break-all">' + esc(code) + '</p>' +
+    box.innerHTML = '<div style="background:#241b12;border:2px solid #d9a94f;border-radius:12px;padding:16px;margin:12px 0">' +
+      '<p style="color:#f5efe4!important;font-size:18px;margin:0 0 10px"><b style="color:#f5efe4!important">Mã khôi phục của con đây, thầy chỉ hiện một lần này thôi con nhé:</b></p>' +
+      '<p class="shareCode" style="font-size:24px;font-weight:800;letter-spacing:1px;background:#101a3a;color:#ffe9a8!important;border:1px solid #d9a94f;border-radius:12px;padding:14px;text-align:center;word-break:break-all;margin:0">' + esc(code) + '</p></div>' +
       '<p>Con hãy chép mã này ra giấy hoặc lưu vào nơi an toàn giúp thầy nhé. Nếu con quên mật khẩu, con cần mã này để vào lại tài khoản. Thầy không lưu mã này trên máy của con và không hiện lại được đâu con ạ.</p>' +
       '<p><button type="button" class="btn" id="recoveryCopy" style="width:auto">Con muốn chép mã này</button> ' +
       '<button type="button" class="ghost" id="recoveryDone" style="width:auto">Con đã lưu mã rồi</button></p>';
@@ -540,9 +541,14 @@
       '<input type="text" id="recoverOrderCode" autocomplete="off" placeholder="Ví dụ: DHAB12CD" style="width:100%;box-sizing:border-box">' +
       '<p><button type="button" class="btn" id="acctRecoverOrder" style="width:auto">Con muốn chuyển điểm của mã đơn này vào tài khoản của con</button></p></details>' +
       '<details open><summary>Hồ sơ của con</summary>' +
-      '<p class="note">Con ghi tên và ngày sinh thì thầy chào con thân hơn và gợi ý sát hơn nhé. Ngày sinh con gõ liền cũng được, ví dụ 26021987.</p>' +
+      '<p class="note">Con ghi tên và ngày sinh thì thầy chào con thân hơn và gợi ý sát hơn nhé. Con gõ liền 8 số, thầy tự chèn dấu giúp con, ví dụ gõ 26021987 thành 26/02/1987. Con cũng có thể bấm nút chọn trên lịch.</p>' +
       '<label for="profName">Tên của con</label><input type="text" id="profName" autocomplete="name" value="' + esc(profile().name || '') + '" style="width:100%;box-sizing:border-box">' +
-      '<label for="profBirth">Ngày sinh của con</label><input type="text" id="profBirth" inputmode="numeric" placeholder="Ví dụ: 26/02/1987" value="' + esc(profile().birthdate ? profile().birthdate.split('-').reverse().join('/') : '') + '" style="width:100%;box-sizing:border-box">' +
+      '<label for="profBirth">Ngày sinh của con</label>' +
+      '<div style="display:flex;gap:8px;align-items:stretch"><input type="text" id="profBirth" inputmode="numeric" autocomplete="bday" enterkeyhint="done" maxlength="10" placeholder="26/02/1987" aria-describedby="profBirthHint profBirthMsg" value="' + esc(profile().birthdate ? profile().birthdate.split('-').reverse().join('/') : '') + '" style="flex:1;min-width:0;box-sizing:border-box">' +
+      '<button type="button" class="ghost" id="profBirthPick" style="width:auto;flex:0 0 auto;margin:0">Chọn trên lịch</button></div>' +
+      '<input type="date" id="profBirthCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">' +
+      '<p class="note" id="profBirthHint" style="margin:6px 0 0">Con gõ liền 8 số cũng được, thầy tự thêm dấu / giúp con.</p>' +
+      '<p id="profBirthMsg" aria-live="polite" style="min-height:24px;margin:6px 0 0;font-weight:700"></p>' +
       '<p><button type="button" class="btn" id="profSave" style="width:auto">Con muốn lưu hồ sơ</button></p></details>' +
       '<details><summary>Đổi mật khẩu của con</summary>' +
       '<label for="oldPass">Mật khẩu hiện tại của con</label><input type="password" id="oldPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
@@ -572,23 +578,84 @@
         say('Con đã đăng xuất rồi nhé. Điểm trong tài khoản vẫn còn nguyên, con đăng nhập lại là dùng tiếp được.');
       });
     };
-    document.getElementById('profSave').onclick = function () {
-      var name = document.getElementById('profName').value.trim();
-      var raw = document.getElementById('profBirth').value.replace(/\D/g, '');
-      var birthdate = '';
-      if (raw) {
-        if (raw.length !== 8) return say(errMsg('birthdate'));
-        birthdate = raw.slice(4) + '-' + raw.slice(2, 4) + '-' + raw.slice(0, 2);
+    (function () {
+      var inp = document.getElementById('profBirth');
+      var cal = document.getElementById('profBirthCal');
+      var msgEl = document.getElementById('profBirthMsg');
+      function fmtDate(raw) {
+        raw = String(raw || '').replace(/\D/g, '').slice(0, 8);
+        if (raw.length > 4) return raw.slice(0, 2) + '/' + raw.slice(2, 4) + '/' + raw.slice(4);
+        if (raw.length > 2) return raw.slice(0, 2) + '/' + raw.slice(2);
+        return raw;
       }
-      say('Thầy đang lưu hồ sơ cho con…');
-      api('/profile', { method: 'POST', body: { name: name, birthdate: birthdate } })
-        .then(function (d) {
-          var s3 = session();
-          if (s3) saveSession(s3.token, d.user.email, d.user.points, d.user);
-          say('Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + '.');
-        })
-        .catch(function (err) { say(errMsg(err && err.code)); });
-    };
+      function checkDate(showOk) {
+        var raw = inp.value.replace(/\D/g, '');
+        if (!raw) { msgEl.textContent = ''; inp.removeAttribute('aria-invalid'); return ''; }
+        if (raw.length !== 8) {
+          msgEl.style.color = '#8c2f22';
+          msgEl.textContent = 'Con gõ đủ 8 số ngày sinh giúp thầy nhé, ví dụ 26021987.';
+          inp.setAttribute('aria-invalid', 'true'); return null;
+        }
+        var d = +raw.slice(0, 2), m = +raw.slice(2, 4), y = +raw.slice(4);
+        var dt = new Date(y, m - 1, d);
+        var now = new Date();
+        if (y < 1900 || dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d || dt > now) {
+          msgEl.style.color = '#8c2f22';
+          msgEl.textContent = 'Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.';
+          inp.setAttribute('aria-invalid', 'true'); return null;
+        }
+        inp.value = fmtDate(raw);
+        inp.removeAttribute('aria-invalid');
+        if (showOk) { msgEl.style.color = '#2e5b23'; msgEl.textContent = 'Ngày sinh của con: ' + inp.value + '. Con bấm lưu hồ sơ nhé.'; }
+        return y + '-' + raw.slice(2, 4) + '-' + raw.slice(0, 2);
+      }
+      inp.addEventListener('input', function () {
+        var atEnd = inp.selectionStart === inp.value.length;
+        inp.value = fmtDate(inp.value);
+        if (atEnd) inp.setSelectionRange(inp.value.length, inp.value.length);
+        if (inp.value.replace(/\D/g, '').length === 8) checkDate(true);
+        else { msgEl.textContent = ''; inp.removeAttribute('aria-invalid'); }
+      });
+      inp.addEventListener('blur', function () { checkDate(true); });
+      document.getElementById('profBirthPick').onclick = function () {
+        var iso = checkDate(false);
+        if (iso) cal.value = iso;
+        cal.max = new Date().toISOString().slice(0, 10);
+        if (cal.showPicker) { try { cal.showPicker(); return; } catch (e) {} }
+        cal.style.cssText = 'width:100%;box-sizing:border-box;margin-top:8px';
+        cal.focus(); cal.click();
+      };
+      cal.addEventListener('change', function () {
+        if (!cal.value) return;
+        var p = cal.value.split('-');
+        inp.value = p[2] + '/' + p[1] + '/' + p[0];
+        checkDate(true); inp.focus();
+      });
+      document.getElementById('profSave').onclick = function () {
+        var btn = this;
+        var name = document.getElementById('profName').value.trim();
+        var birthdate = checkDate(false);
+        if (birthdate === null) { inp.focus(); inp.scrollIntoView({ block: 'center' }); return; }
+        btn.disabled = true; btn.textContent = 'Thầy đang lưu cho con…';
+        say('Thầy đang lưu hồ sơ cho con…');
+        api('/profile', { method: 'POST', body: { name: name, birthdate: birthdate } })
+          .then(function (d) {
+            var s3 = session();
+            if (s3) saveSession(s3.token, d.user.email, d.user.points, d.user);
+            btn.disabled = false; btn.textContent = 'Con muốn lưu hồ sơ';
+            msgEl.style.color = '#2e5b23';
+            msgEl.textContent = 'Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + (birthdate ? '. Ngày sinh: ' + inp.value + '.' : '.');
+            say(msgEl.textContent);
+            msgEl.scrollIntoView({ block: 'center' });
+          })
+          .catch(function (err) {
+            btn.disabled = false; btn.textContent = 'Con muốn lưu hồ sơ';
+            msgEl.style.color = '#8c2f22';
+            msgEl.textContent = errMsg(err && err.code) + ' Con bấm lưu lại giúp thầy nhé.';
+            say(msgEl.textContent);
+          });
+      };
+    })();
     document.getElementById('acctChangePass').onclick = function () {
       var oldP = document.getElementById('oldPass').value;
       var newP = document.getElementById('newPass').value;

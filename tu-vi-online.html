@@ -92,7 +92,7 @@ details{margin:16px 0}summary{font-weight:800;color:#101a3a;cursor:pointer;min-h
 }
 @media(max-width:480px){h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style><link rel="stylesheet" href="giay.css?v=20261219i"></head><body><a class="skip" href="#main">Tới nội dung chính</a>
+</style><link rel="stylesheet" href="giay.css?v=20261219j"></head><body><a class="skip" href="#main">Tới nội dung chính</a>
 <main id="main" tabindex="-1"><div class="dh-hero" aria-hidden="true"><canvas class="dh3d-mini" aria-hidden="true"></canvas></div>
 <div class="top"><a href="./">← Vị thầy</a><a href="baiviet/">Bài viết</a></div>
 <h1>Lá số của con</h1>
@@ -100,10 +100,22 @@ details{margin:16px 0}summary{font-weight:800;color:#101a3a;cursor:pointer;min-h
 <section class="card" id="laSoBox">
 <form id="lsForm">
 <div class="dmy">
-<label>Ngày<input name="day" autocomplete="bday-day" enterkeyhint="next" type="number" inputmode="numeric" min="1" max="31" required placeholder="26"></label>
-<label>Tháng<input name="month" autocomplete="bday-month" enterkeyhint="next" type="number" inputmode="numeric" min="1" max="12" required placeholder="02"></label>
-<label>Năm<input name="year" autocomplete="bday-year" enterkeyhint="done" type="number" inputmode="numeric" min="1900" required placeholder="1987"></label>
+<label>Ngày<input name="day" autocomplete="bday-day" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" required placeholder="26"></label>
+<label>Tháng<input name="month" autocomplete="bday-month" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" required placeholder="02"></label>
+<label>Năm<input name="year" autocomplete="bday-year" enterkeyhint="done" type="text" inputmode="numeric" maxlength="4" required placeholder="1987"></label>
 </div>
+<p class="reassure">Con gõ ngày đủ 2 số, thầy tự chuyển sang tháng rồi năm giúp con. <button type="button" id="lsPick" style="min-height:48px">Chọn ngày trên lịch</button></p>
+<input type="date" id="lsCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+<p id="lsDateMsg" aria-live="polite" style="min-height:24px;font-weight:700"></p>
+<script>(function(){var f=document.getElementById('lsForm'),d=f.day,m=f.month,y=f.year,msg=document.getElementById('lsDateMsg');
+function adv(el,next,len){el.addEventListener('input',function(){el.value=el.value.replace(/\D/g,'').slice(0,len);msg.textContent='';if(el.value.length===len&&next)next.focus();});}
+adv(d,m,2);adv(m,y,2);adv(y,null,4);
+var cal=document.getElementById('lsCal');
+document.getElementById('lsPick').onclick=function(){cal.max=new Date().toISOString().slice(0,10);if(cal.showPicker){try{cal.showPicker();return;}catch(e){}}cal.style.cssText='width:100%;box-sizing:border-box;margin:8px 0';cal.focus();cal.click();};
+cal.onchange=function(){if(!cal.value)return;var p=cal.value.split('-');d.value=+p[2];m.value=+p[1];y.value=p[0];f.calendar[0].checked=true;msg.style.color='#2e5b23';msg.textContent='Ngày sinh của con: '+p[2]+'/'+p[1]+'/'+p[0]+'.';};
+f.addEventListener('submit',function(e){var dd=+d.value,mm=+m.value,yy=+y.value;
+if(f.calendar[0].checked){var dt=new Date(yy,mm-1,dd);
+if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||dt>new Date()){e.preventDefault();e.stopImmediatePropagation();msg.style.color='#8c2f22';msg.textContent='Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.';d.focus();msg.scrollIntoView({block:'center'});}}},true);})();</script>
 <div class="segRow">
 <div class="seg" role="radiogroup" aria-label="Loại lịch">
 <label><input type="radio" name="calendar" value="solar" checked><span>Dương lịch</span></label>

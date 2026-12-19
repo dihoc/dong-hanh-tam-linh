@@ -382,3 +382,12 @@ nav.menu #fontBtn,nav.menu #langSel{color:#f3dfae!important;background:rgba(255,
   background:linear-gradient(180deg,#fffdf6,#faf3e2)!important;color:var(--muc,#2b2118)!important;
   border:1px solid #e3d3ae!important;border-radius:18px!important;box-shadow:var(--dh-shadow)}
 :root{color-scheme:light}
+
+/* 19/12 12:57 thay: ma khoi phuc chu toi nen toi khong xem duoc.
+   main p ep mau muc !important de len chu kem inline cua hop nen toi.
+   Chot: hop/ma nen toi chu kem ro, nut tren nen toi chu kem. */
+.shareCode,#recoveryOnce p,#recoveryOnce b{color:#ffe9a8!important}
+#recoveryOnce .btn{background:#d9a94f!important;color:#241b12!important}
+#recoveryOnce .ghost{background:transparent!important;color:#f5efe4!important;border:2px solid #f5efe4!important}
+main .dh-dark,main .dh-dark p,main .dh-dark li,main .dh-dark b,main .dh-dark span{color:#f5efe4!important}
+button:disabled{opacity:.75}
