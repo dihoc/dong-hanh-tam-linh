@@ -44,15 +44,15 @@ footer.site p{max-width:860px;margin:8px auto}
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Việc cần quyết sớm</h1>
-<p>Con kể một việc đang băn khoăn, rồi nghĩ hai số bất chợt trong đầu, chẳng hạn <b>7</b> và <b>12</b>. Thầy xem ngay lúc này cho con, trả lời bằng lời thường. Phần đầu con đọc miễn phí.</p><p>Việc nhiều phía, cần xem kỹ từng lớp, con sang <a href="xem-que-kinh-dich.html">phần xem kỹ</a>.</p>
+<p>Con kể một việc đang băn khoăn, rồi nghĩ hai số bất chợt trong đầu, chẳng hạn <b>7</b> và <b>12</b>. Thầy trả lời ngay một lời khuyên thẳng cho quyết định trước mắt, kèm việc con nên làm trước tiên. Phần đầu con đọc miễn phí.</p><p>Ví dụ hợp với phần này: chiều nay con có nên ký giấy tờ này không, tuần này con có nên nhận việc mới không. Việc dính nhiều người và kéo dài, con sang <a href="xem-que-kinh-dich.html">phần xem kỹ từng phía</a>, thầy xem riêng phía con, phía bên kia, tiền bạc và thời điểm.</p>
 
 <div class="card">
 <form id="queForm" data-kind="Mai Hoa">
 <label for="qText">Con đang băn khoăn điều gì?</label>
-<textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea>
+<textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea><p class="note">Con chỉ kể phần cần cho việc này thôi nhé. Con đừng ghi mật khẩu, số giấy tờ, địa chỉ chi tiết hay số của người khác vào đây.</p>
 <label for="qNum1">Hai số con vừa nghĩ trong đầu là gì?</label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Số thứ nhất<input id="qNum1" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="Số thứ nhất" placeholder="7" style="width:100%;box-sizing:border-box"></label><label>Số thứ hai<input id="qNum2" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Số thứ hai" placeholder="12" style="width:100%;box-sizing:border-box"></label></div>
-<p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" style="width:28px;height:28px;flex:0 0 auto">Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi đi để trợ lý AI soạn lời luận cho con. Máy này có lưu hồ sơ ngày sinh thì hồ sơ cũng gửi kèm, trừ khi con đánh dấu ô trên. Con đừng ghi số điện thoại hay biển số xe vào câu hỏi nếu con không muốn chia sẻ nhé.</p>
+<p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" style="width:28px;height:28px;flex:0 0 auto">Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi đi để trợ lý AI soạn lời luận cho con. Máy này có lưu hồ sơ ngày sinh thì hồ sơ cũng gửi kèm, trừ khi con đánh dấu ô trên. Hai số con ghi ở ô trên cũng gửi kèm để thầy xem cho con.</p>
 <button class="btn" type="submit">Nhờ thầy xem giúp con</button>
 </form></div>
 <div class="card" id="queResult" hidden aria-live="polite"></div>
@@ -182,7 +182,7 @@ async function sendFu(q){
    div.scrollIntoView({behavior:"smooth",block:"start"});
   }
  }catch(e){
-  fuSay('Mạng đang chập chờn, thầy chưa nhận được câu trả lời. Thầy giữ nguyên mã lượt này để đối chiếu, con bấm Thử lại thì hệ thống kiểm tra mã cũ, không trừ hai lần cho cùng một lượt. <button type="button" id="fuRetry" style="font:inherit;font-weight:700;background:none;border:0;color:#8c2f22;text-decoration:underline;cursor:pointer;padding:8px">Thử lại</button>');
+  fuSay('Mạng đang chập chờn, thầy chưa nhận được câu trả lời. Thầy chưa xác nhận được lượt này đã trừ điểm hay chưa, nên thầy không nói chắc là chưa trừ. Con bấm Thử lại, hệ thống dùng đúng mã lượt cũ để kiểm tra, không tạo lượt mới. <button type="button" id="fuRetry" style="font:inherit;font-weight:700;background:none;border:0;color:#8c2f22;text-decoration:underline;cursor:pointer;padding:8px">Thử lại</button>');
   var rb=document.getElementById("fuRetry");
   if(rb)rb.addEventListener("click",function(){sendFu(q);});
  }
@@ -195,20 +195,21 @@ form.addEventListener("submit",function(e){
  var q=qEl.value.trim(),a=n1.value.trim(),b=n2.value.trim();
  if(!q){say("Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi thầy xem ngay cho con.",qEl);return;}
  if(crisis(q)){show("<h2>Thầy ở đây với con</h2><p>Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con đừng ở một mình lúc này.</p>");return;}
- if(a&&!/^\d+$/.test(a)){say("Số thứ nhất chỉ gồm chữ số thôi con ạ, ví dụ 7. Thầy chưa tự sửa số của con đâu.",n1);return;}if(b&&!/^\d+$/.test(b)){say("Số thứ hai chỉ gồm chữ số thôi con ạ, ví dụ 12. Thầy chưa tự sửa số của con đâu.",n2);return;}if(a.length>12){say("Số thứ nhất dài quá 12 chữ số con ạ, con ghi ngắn lại giúp thầy nhé.",n1);return;}if(b.length>12){say("Số thứ hai dài quá 12 chữ số con ạ, con ghi ngắn lại giúp thầy nhé.",n2);return;}
+ function numErr(v,ten){if(!v)return "";if(/^[0-9]+[.,][0-9]*$/.test(v))return ten+" con ghi là số thập phân, thầy chỉ nhận số nguyên thôi con ạ, ví dụ 7. Thầy giữ nguyên số con ghi, chưa tự sửa đâu.";if(!/^[0-9]+$/.test(v))return ten+" chỉ gồm chữ số thôi con ạ, ví dụ 7. Thầy giữ nguyên số con ghi, chưa tự sửa đâu.";if(v.length>12)return ten+" dài quá 12 chữ số con ạ, con ghi ngắn lại giúp thầy nhé. Thầy giữ nguyên số con ghi, chưa tự cắt bớt đâu.";return "";}
+ var ea=numErr(a,"Số thứ nhất");if(ea){say(ea,n1);return;}var eb=numErr(b,"Số thứ hai");if(eb){say(eb,n2);return;}
  if(a&&!b){say("Con ghi thêm số thứ hai giúp thầy nhé, rồi thầy xem ngay cho con.",n2);return;}
  if(!a&&b){say("Con ghi thêm số thứ nhất giúp thầy nhé, rồi thầy xem ngay cho con.",n1);return;}
  say("");
  var kind=form.getAttribute("data-kind")||"xem quẻ";
- lastMethod=kind;queNums=(a&&b)?[a,b]:null;pendingRef=null;lastBasis="cách "+kind+((a&&b)?", hai số "+a+" và "+b:", con không ghi hai số nên thầy xem theo lúc con hỏi")+", lúc "+new Date().toLocaleString("vi-VN");
+ lastMethod=kind;queNums=(a&&b)?[a,b]:null;pendingRef=null;
+ lastBasis="việc con đã kể: \u201c"+q+"\u201d"+((a&&b)?"; hai số con ghi là "+a+" và "+b:"; con không ghi hai số nên thầy xem theo lúc con hỏi")+"; lúc con hỏi là "+new Date().toLocaleString("vi-VN")+". Thầy chỉ dùng đúng mấy dữ kiện này, con thấy sai chỗ nào thì con sửa rồi xem lại nhé";
  lastText="Thầy xem giúp con một việc ạ: "+q+
-  (a&&b?". Hai số con nghĩ tới là "+a+" và "+b+". Thầy xem theo cách "+kind+" giúp con, trả lời ngay cho con bằng lời thường nhé."
-       :". Con chưa nghĩ ra hai số, thầy xem giúp con theo lúc này, trả lời ngay cho con bằng lời thường nhé.");
+  (a&&b?". Hai số con ghi là "+a+" và "+b+".":" . Con chưa ghi hai số, thầy xem giúp con theo lúc này.")+" Thầy trả lời ngay bằng lời thường, nói thẳng con nên làm gì trước, không nước đôi nhé.";
  ask(lastText);
 });
 })();
 </script>
-<div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
+<section class="card"><h2>Nhà ở của con</h2><p>Con hỏi về nhà thì thầy cần con kể rõ mấy điều này. Hướng nhà thầy tính theo hướng cửa chính con ra vào hằng ngày, không tính theo mặt tiền đẹp nhất. Nhà lệch hướng thì con đo hướng của hai cạnh ranh rồi kể cả hai hướng cho thầy. Thầy không kết luận hợp hay không hợp chỉ từ một chữ về tuổi của con, thầy còn cần năm sinh của người ở chính và cách nhà đang bố trí. Chọn ngày cho việc nhà thì con cho thầy biết việc gì, ở tỉnh thành nào, khoảng ngày con làm được và hạn chót nếu có.</p><p>Con mô tả nhà bằng lời cho thầy nhé. Thầy chưa nhận sơ đồ hay ảnh nhà qua tin nhắn, nên con đừng chờ gửi sơ đồ. Con cũng đừng ghi địa chỉ chi tiết, chỉ cần tỉnh thành là đủ.</p><p><a class="btn" href="hoi-thay.html?hoi=Th%E1%BA%A7y%20%C6%A1i%2C%20con%20mu%E1%BB%91n%20h%E1%BB%8Fi%20v%E1%BB%81%20nh%C3%A0%20%E1%BB%9F%20c%E1%BB%A7a%20con%3A%20">Hỏi thầy về nhà ở</a></p></section><!--queNgay1850--><div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 <footer class="site">
 <p><b>Đồng Hành Tâm Linh</b> — Thầy đồng hành cùng con trước mỗi quyết định.</p>
