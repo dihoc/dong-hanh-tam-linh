@@ -26,3 +26,14 @@ gỡ watermark từ 12 USD/tháng — trái quy tắc có phí là dẹp).
 - Hậu kỳ: pmndrs/postprocessing (MIT) thêm ~100KB+ và tốn GPU iPhone; thay bằng ACES tone mapping + glow sprite + vignette CSS, 0KB thêm.
 - Chuyển cảnh: View Transitions gốc trình duyệt + GSAP fade; Barba.js (MIT) thừa với site nhiều trang tĩnh, không chọn.
 - Cuộn mượt: Lenis (MIT) can thiệp cuộn gốc iOS, rủi ro giật/kẹt, không chọn.
+
+## Ra lai 19/12/2026 10:00 (thay lenh tim repo tieu chuan cao nhat, sao that qua GitHub API)
+three.js 121.636 MIT (giu, cao nhat 3D web) · anime.js 76.131 MIT ·
+pixijs 49.169 MIT (2D) · motion 36.940 MIT · lottie-web 33.171 MIT (2D) ·
+GSAP 32.519 (giu, mien phi thuong mai) · Babylon.js 26.706 Apache-2.0 ·
+theatre 13.340 Apache-2.0 · canvas-confetti 12.884 ISC (giu) ·
+drei 10.299 MIT · model-viewer 8.426 Apache-2.0 · postprocessing 3.114 Zlib.
+Ket luan: khong repo nao hon three.js+GSAP cho canh nay; anime/motion trung
+chuc nang GSAP nen khong chat them, chi ap ky thuat: lo xo tat dan (spring
+physics cua motion/anime) khi que dung giua + bong tiep xuc mem
+(ContactShadows cua drei) tu dung trong dh3d, 0KB thu vien them.

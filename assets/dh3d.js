@@ -108,6 +108,17 @@ function init(cv, mini) {
   const floor = new THREE.Mesh(new THREE.CircleGeometry(7, 48),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; floor.receiveShadow = true; root.add(floor);
+  /* Bong tiep xuc mem duoi ban tho (ky thuat ContactShadows cua drei, tu dung 0KB) */
+  if (!mini) {
+    const csC = document.createElement('canvas'); csC.width = csC.height = 256;
+    const csX = csC.getContext('2d');
+    const csG = csX.createRadialGradient(128,128,10,128,128,128);
+    csG.addColorStop(0,'rgba(0,0,0,.52)'); csG.addColorStop(.55,'rgba(0,0,0,.28)'); csG.addColorStop(1,'rgba(0,0,0,0)');
+    csX.fillStyle = csG; csX.fillRect(0,0,256,256);
+    const cs = new THREE.Mesh(new THREE.PlaneGeometry(6.4,3.4),
+      new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(csC), transparent:true, depthWrite:false }));
+    cs.rotation.x = -Math.PI/2; cs.position.set(0,-0.205,0.15); root.add(cs);
+  }
 
   /* ---- ong xam ---- */
   const tubeG = new THREE.Group(); tubeG.position.y = 0.045; root.add(tubeG);
@@ -510,6 +521,7 @@ function init(cv, mini) {
         hy = lerp(lerp(lerp(2.25, 3.05, k1), 1.52, k2), 1.02, k3) + (u > 0.34 && u < 0.82 ? Math.sin(t * 1.9) * 0.045 : 0);
         hz = lerp(lerp(lerp(0.25, 1.15, k1), 3.95, k2), 1.0, k3);
         hs = lerp(lerp(lerp(0.42, 0.72, k1), 0.92, k2), 0.5, k3);
+        if (u > 0.34 && u < 0.82) hs += Math.exp(-(u-0.34)*9) * Math.sin((u-0.34)*46) * 0.018; /* lo xo tat dan khi que dung giua */
         hry = (1 - k2) * u * 14 + lerp(0, -0.3, k3);
         hrz = lerp(lerp(0.35, 0, k2), -0.45, k3) + (u < 0.18 ? Math.sin(u * 22) * 0.16 : 0) + (u > 0.34 && u < 0.82 ? Math.sin(t * 1.4) * 0.022 : 0);
       }
