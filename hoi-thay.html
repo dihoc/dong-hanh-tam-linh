@@ -195,14 +195,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}
 body:not(.kb) .composer{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 body.kb .composer{bottom:0!important}
-</style></head>
+</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style></head>
 <body class="homeApp">
-<header>
-  <a class="brand" href="./">Đồng Hành Tâm Linh<small>Vị thầy lắng nghe con</small></a>
-  <nav>
-    <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
-  </nav>
-</header>
 <main>
   <section class="stage" aria-label="Vị thầy Đồng Hành">
     <img id="poster" class="still on" src="" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high"><script src="assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
@@ -250,6 +244,7 @@ body.kb .composer{bottom:0!important}
   </form>
   <p class="note" id="voiceNote"></p>
   <div id="subLinks" class="quickRow">
+    <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
     <button id="todayBtn" type="button" aria-expanded="false">Hôm nay của con</button>
   </div>
   <div id="todayBox" hidden></div>
