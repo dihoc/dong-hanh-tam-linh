@@ -191,7 +191,12 @@
     'body.homeApp #dhtl-install b{color:#f3dfae}' +
     'body.homeApp #dhtl-install .go{background:#A33E22;color:#fff}' +
     'body.homeApp #dhtl-install .no{color:#f5efe4;border-color:rgba(243,223,174,.55)}' +
-    'body.homeApp #dhtl-toast{background:#2a1c10;color:#f5efe4;border-color:#8a6d1f}';
+    'body.homeApp #dhtl-toast{background:#2a1c10;color:#f5efe4;border-color:#8a6d1f}' +
+    /* tuongPhan2227: ui.css p,li gan trang de len chu buoc cai app nen kem (thay chup 22:27) */
+    '#dhtl-how .sheet,#dhtl-how li,#dhtl-how p,#dhtl-how h2{color:#173831!important;opacity:1!important}' +
+    '#dhtl-install,#dhtl-install div,#dhtl-toast{color:#173831!important;opacity:1!important}' +
+    'body.homeApp #dhtl-install,body.homeApp #dhtl-install div,body.homeApp #dhtl-toast{color:#f5efe4!important}' +
+    '#dhtl-how button,#dhtl-install .go{color:#fff!important}';
   document.head.appendChild(css);
 
   function toast(msg) {
