@@ -138,7 +138,7 @@ function init(cv, mini) {
     new THREE.CylinderGeometry(0.632, 0.632, 0.17, 72, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
-  const medTex = canvasTex(1024, 1024, (x) => { x.scale(2, 2);
+  const medTex = canvasTex(mini ? 512 : 1024, mini ? 512 : 1024, (x) => { x.scale(mini ? 1 : 2, mini ? 1 : 2);
     x.clearRect(0, 0, 512, 512);
     x.beginPath(); x.arc(256, 256, 238, 0, 7); x.fillStyle = "#8c2f22"; x.fill();
     x.lineWidth = 13; x.strokeStyle = "#d9a94f"; x.stroke();
@@ -267,7 +267,7 @@ function init(cv, mini) {
   addEventListener("dhtl-xam-hero", ev => { if (!mini && ev.detail) buildHero(ev.detail); });
 
   /* ---- den long ---- */
-  const lanternTex = canvasTex(1024, 768, (x, w, h) => { x.scale(2, 2); w = 512; h = 384;
+  const lanternTex = canvasTex(mini ? 512 : 1024, mini ? 384 : 768, (x, w, h) => { x.scale(mini ? 1 : 2, mini ? 1 : 2); w = 512; h = 384;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#c0442c"); g.addColorStop(0.5, "#e0583a"); g.addColorStop(1, "#a83a26");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -294,8 +294,8 @@ function init(cv, mini) {
     const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.075, 0.42, 12),
       new THREE.MeshStandardMaterial({ color: 0xc0442c, roughness: 0.9 }));
     tassel.position.y = -2.48; g.add(tassel);
-    const pl = new THREE.PointLight(0xff7a3c, 9, 9, 1.9);
-    pl.position.y = -1.85; g.add(pl);
+    const pl = mini ? { intensity: 9 } : new THREE.PointLight(0xff7a3c, 9, 9, 1.9);
+    if (!mini) { pl.position.y = -1.85; g.add(pl); }
     lanterns.push({ g, ph: li * 2.1, pl });
   });
 
@@ -451,8 +451,11 @@ function init(cv, mini) {
   new IntersectionObserver(en => { visible = en[0].isIntersecting; kick(); }).observe(cv);
   document.addEventListener("visibilitychange", kick);
 
-  function frame() {
+  let lastDraw = 0;
+  function frame(ts) {
     rafOn = false;
+    if (!reduced && ts && ts - lastDraw < 15) { rafOn = true; requestAnimationFrame(frame); return; }
+    lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
     if(!reduced&&dt>0){quality.frames++; if(dt>0.034)quality.slow++; else quality.slow=Math.max(0,quality.slow-2);
