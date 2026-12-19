@@ -51,15 +51,15 @@ footer.site p{max-width:860px;margin:8px auto}
 </nav></header>
 <main id="noi-dung" tabindex="-1">
 <h1>Xem quẻ Kinh Dịch</h1>
-<p>Con kể một việc đang băn khoăn, rồi ghi hai dãy số của riêng con, chẳng hạn số điện thoại hay biển số xe. Thầy xem kỹ việc đó cho con, trả lời bằng lời thường. Phần đầu con đọc miễn phí.</p>
+<p>Con kể một việc đang băn khoăn, rồi nghĩ hai số bất chợt trong đầu, chẳng hạn <b>7</b> và <b>12</b>. Thầy xem kỹ việc đó cho con, trả lời bằng lời thường. Phần đầu con đọc miễn phí.</p><p><b>Khác nhau thế nào?</b> Ví dụ con hỏi “Con nên từ từ sửa nhà hay làm ngay?”: Kinh Dịch hợp việc nhiều phía, cần xem kỹ từng lớp. Việc cần quyết nhanh trước mắt, con sang <a href="xem-que-mai-hoa.html">Mai Hoa</a>.</p>
 <p>Cách này hợp khi việc của con có nhiều phía cần cân nhắc, như chuyện tiền bạc, nhà cửa hay một mối quan hệ.</p>
 <div class="card">
 <form id="queForm" data-kind="Kinh Dịch">
 <label for="qText">Con đang băn khoăn điều gì?</label>
 <textarea id="qText" required placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea>
-<label for="qNum1">Hai dãy số của riêng con là gì?</label>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="qNum1" autocomplete="off" enterkeyhint="next" aria-label="Dãy số thứ nhất" placeholder="Ví dụ: 0900 000 000" autocapitalize="off" spellcheck="false"><input id="qNum2" autocomplete="off" enterkeyhint="done" aria-label="Dãy số thứ hai" placeholder="Ví dụ: 51A 12345" autocapitalize="off" spellcheck="false"></div>
-<p class="note" id="queNote" aria-live="polite">Con chỉ ghi số khi con muốn, số chỉ dùng để xem việc này. Không ghi cũng không sao, thầy xem theo lúc này cho con.</p>
+<label for="qNum1">Hai số con vừa nghĩ trong đầu là gì?</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Số thứ nhất<input id="qNum1" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="Số thứ nhất" placeholder="7" style="width:100%;box-sizing:border-box"></label><label>Số thứ hai<input id="qNum2" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Số thứ hai" placeholder="12" style="width:100%;box-sizing:border-box"></label></div>
+<p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" style="width:24px;height:24px">Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi tới máy chủ của thầy (api.lll.vn) để trợ lý AI soạn lời luận. Máy này có lưu hồ sơ ngày sinh thì hồ sơ cũng gửi kèm, trừ khi con đánh dấu ô trên. Con đừng ghi số điện thoại hay biển số xe vào câu hỏi nếu con không muốn chia sẻ nhé.</p>
 <button class="btn" type="submit">Nhờ thầy xem giúp con</button>
 </form></div>
 <div class="card" id="queResult" hidden aria-live="polite"></div>
@@ -68,9 +68,9 @@ footer.site p{max-width:860px;margin:8px auto}
 var form=document.getElementById("queForm");
 var qEl=document.getElementById("qText"),n1=document.getElementById("qNum1"),n2=document.getElementById("qNum2");
 var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
-var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,fuBusy=false;
+var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,fuBusy=false,lastMethod="",lastBasis="";
 function say(msg,focusEl){if(note)note.textContent=msg;if(focusEl)focusEl.focus();}
-function show(html){box.hidden=false;box.innerHTML=html;box.scrollIntoView({behavior:"smooth",block:"start"});}
+function stale(){if(!box.hidden){box.hidden=true;say("Con vừa sửa dữ kiện, thầy đã ẩn kết quả cũ để con khỏi nhầm. Con bấm xem lại nhé.");}}[qEl,n1,n2].forEach(function(el){el.addEventListener("input",stale)});function show(html){box.hidden=false;box.innerHTML=html;box.scrollIntoView({behavior:"smooth",block:"start"});}
 
 function queFigure(q){
  if(!q||!q.chu)return "";
@@ -94,24 +94,23 @@ function queFigure(q){
 }
 
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function crisis(t){var s=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
- return /(tu tu|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu)/.test(s);}
+function crisis(t){var raw=t.toLowerCase().replace(/từ từ/g," ").replace(/tu tu(?=\s+(sua|lam|di|an|nghi|hoc|cho|tinh|buoc|noi|ke|viet|doc)\b)/g," ");var s=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)tu tu(\s|$)|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu/.test(s);}
 async function ask(text){
  busy=true;btn.disabled=true;btn.textContent="Thầy đang xem cho con…";
  show("<h2>Thầy đang xem cho con</h2><p>Con chờ thầy một chút nhé…</p>");
  try{
   var headers={"Content-Type":"application/json"};
   try{var tk=localStorage.getItem("dhtl_session");if(tk)headers.Authorization="Bearer "+tk;}catch(e){}
-  var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){}
+  var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){} var nb=document.getElementById("noBirth");if(nb&&nb.checked)birth=null;
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
-   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth})});
+   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,queNums:queNums,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
   clearTimeout(timer);
   var d=await r.json().catch(function(){return{};});
   if(!r.ok||!d.ok||!d.text)throw new Error("agent");
   var paras=d.text.split(/\n+/).filter(Boolean).map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
   thread=[{role:"user",text:text},{role:"model",text:d.text}];
-  show("<h2>Thầy xem cho con</h2>"+queFigure(d.que)+paras+
+  show("<h2>Thầy xem cho con</h2><p class=\"note\">Căn cứ thầy đã nhận: "+esc(lastBasis)+"</p>"+queFigure(d.que)+paras+
    "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé.</p>"+followupHtml(""));
   bindFollowup();
  }catch(e){
@@ -164,12 +163,12 @@ async function sendFu(q){
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
-   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,queNums:queNums})});
+   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,queNums:queNums,method:lastMethod,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
   clearTimeout(timer);
   var d=await r.json().catch(function(){return{};});
   if(r.status===409||d.error==="insufficient"){
    if(typeof d.balance==="number")saveBalance(d.balance);
-   fuSay("Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi này. Con <a href=\"thanh-toan.html\">nạp thêm điểm</a> rồi hỏi thầy tiếp nhé, câu hỏi của con vẫn còn nguyên ở đây.");
+   fuSay("Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi này. Thầy chưa mở nạp điểm con ạ. Con nhận điểm miễn phí ở <a href=\"diem.html\">trang Điểm</a> rồi hỏi thầy tiếp nhé, câu hỏi của con vẫn còn nguyên ở đây.");
    pendingRef=null;
   }else if(r.status===401||d.error==="auth_required"){
    fuSay('Phiên đăng nhập của con đã hết. Con <a href="tai-khoan.html">đăng nhập lại</a> giúp thầy nhé, câu hỏi vẫn còn nguyên ở đây.');
@@ -190,7 +189,7 @@ async function sendFu(q){
    div.scrollIntoView({behavior:"smooth",block:"start"});
   }
  }catch(e){
-  fuSay('Mạng đang chập chờn, thầy chưa trả lời được và chưa trừ điểm của con. <button type="button" id="fuRetry" style="font:inherit;font-weight:700;background:none;border:0;color:#8c2f22;text-decoration:underline;cursor:pointer;padding:8px">Thử lại</button>');
+  fuSay('Mạng đang chập chờn, thầy chưa nhận được câu trả lời. Thầy giữ nguyên mã lượt này để đối chiếu, con bấm Thử lại thì hệ thống kiểm tra mã cũ, không trừ hai lần cho cùng một lượt. <button type="button" id="fuRetry" style="font:inherit;font-weight:700;background:none;border:0;color:#8c2f22;text-decoration:underline;cursor:pointer;padding:8px">Thử lại</button>');
   var rb=document.getElementById("fuRetry");
   if(rb)rb.addEventListener("click",function(){sendFu(q);});
  }
@@ -203,13 +202,12 @@ form.addEventListener("submit",function(e){
  var q=qEl.value.trim(),a=n1.value.trim(),b=n2.value.trim();
  if(!q){say("Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi thầy xem ngay cho con.",qEl);return;}
  if(crisis(q)){show("<h2>Thầy ở đây với con</h2><p>Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con đừng ở một mình lúc này.</p>");return;}
- a=a.replace(/\D/g,"").slice(0,12);b=b.replace(/\D/g,"").slice(0,12);a=a.replace(/\D/g,"").slice(0,12);b=b.replace(/\D/g,"").slice(0,12);if((a&&!/\d/.test(a))){say("Số thứ nhất con ghi chưa đúng, con ghi lại giúp thầy nhé.",n1);return;}
- if((b&&!/\d/.test(b))){say("Số thứ hai con ghi chưa đúng, con ghi lại giúp thầy nhé.",n2);return;}
+ if(a&&!/^\d+$/.test(a)){say("Số thứ nhất chỉ gồm chữ số thôi con ạ, ví dụ 7. Thầy chưa tự sửa số của con đâu.",n1);return;}if(b&&!/^\d+$/.test(b)){say("Số thứ hai chỉ gồm chữ số thôi con ạ, ví dụ 12. Thầy chưa tự sửa số của con đâu.",n2);return;}if(a.length>12){say("Số thứ nhất dài quá 12 chữ số con ạ, con ghi ngắn lại giúp thầy nhé.",n1);return;}if(b.length>12){say("Số thứ hai dài quá 12 chữ số con ạ, con ghi ngắn lại giúp thầy nhé.",n2);return;}
  if(a&&!b){say("Con ghi thêm số thứ hai giúp thầy nhé, rồi thầy xem ngay cho con.",n2);return;}
  if(!a&&b){say("Con ghi thêm số thứ nhất giúp thầy nhé, rồi thầy xem ngay cho con.",n1);return;}
  say("");
  var kind=form.getAttribute("data-kind")||"xem quẻ";
- queNums=(a&&b)?[a,b]:null;pendingRef=null;
+ lastMethod=kind;queNums=(a&&b)?[a,b]:null;pendingRef=null;lastBasis="cách "+kind+((a&&b)?", hai số "+a+" và "+b:", con không ghi hai số nên thầy xem theo lúc con hỏi")+", lúc "+new Date().toLocaleString("vi-VN");
  lastText="Thầy xem giúp con một việc ạ: "+q+
   (a&&b?". Hai số con nghĩ tới là "+a+" và "+b+". Thầy xem theo cách "+kind+" giúp con, trả lời ngay cho con bằng lời thường nhé."
        :". Con chưa nghĩ ra hai số, thầy xem giúp con theo lúc này, trả lời ngay cho con bằng lời thường nhé.");

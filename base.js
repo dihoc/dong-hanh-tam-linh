@@ -182,12 +182,12 @@ function routeLevels(scopeKey){
    phụ tinh cơ bản, tứ hoá theo can năm, đại vận, lưu niên/tiểu vận. */
 var PALACES=["Mệnh","Phụ Mẫu","Phúc Đức","Điền Trạch","Quan Lộc","Nô Bộc",
  "Thiên Di","Tật Ách","Tài Bạch","Tử Tức","Phu Thê","Huynh Đệ"];
-var PALACE_PLAIN=["con người của con","cha mẹ và người nâng đỡ","điều may mắn và lòng con",
+var PALACE_PLAIN=["con người","cha mẹ và người nâng đỡ","điều may mắn và lòng con",
  "nhà cửa và chỗ ở","công việc và sự nghiệp","bạn bè và người đồng hành",
- "đi xa và môi trường bên ngoài","sức khoẻ và điều cần chăm sóc","tiền bạc và cách giữ của",
+ "đi xa và môi trường bên ngoài","sức khoẻ và điều cần chăm sóc","tiền bạc và cách con giữ tiền",
  "con cái và sáng tạo","hôn nhân và đối tác","anh chị em và người ngang hàng"];
 var STAR_PLAIN={"Tử Vi":"dẫn dắt, tự trọng","Thiên Cơ":"mưu trí, linh hoạt",
- "Thái Dương":"sáng, cho đi","Vũ Khúc":"quyết đoán, tiền bạc","Thiên Đồng":"ôn hoà, hưởng phúc",
+ "Thái Dương":"cho đi, rõ ràng","Vũ Khúc":"quyết đoán, tiền bạc","Thiên Đồng":"ôn hoà, hưởng phúc",
  "Liêm Trinh":"nguyên tắc, đam mê","Thiên Phủ":"giữ nền, ổn định","Thái Âm":"sâu lắng, tích luỹ",
  "Tham Lang":"ham học, đa tài","Cự Môn":"lời nói, phân tích","Thiên Tướng":"trợ giúp, công bằng",
  "Thiên Lương":"che chở, phúc thọ","Thất Sát":"mạnh mẽ, độc lập","Phá Quân":"đổi mới, phá cũ"};
@@ -289,7 +289,7 @@ function buildChart(ds,when){
      .map(function(x){return x.name})}});
  var daiVans=[];
  if(forward!==null){
-  for(var idx=0;idx<8;idx++){
+  for(var idx=0;idx<12;idx++){
    var dvChi=((menh+(forward?idx:-idx))%12+12)%12;
    var dvPalace=PALACES[palaceIndexAtChi(menh,dvChi)];
    daiVans.push({chi:dvChi,fromAge:ds.chart.cuc+idx*10,toAge:ds.chart.cuc+idx*10+9,

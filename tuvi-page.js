@@ -130,10 +130,9 @@ function renderAll(ds){
  ORDER.forEach(function(name){
   var pl=name==="Thân"?thanPl:fc.palaces.find(function(p){return p.name===name});
   if(!pl)return;
-  html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+
-   " — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+esc(palaceText(pl,fc,ds))+"</p></section>";});
+  var txt=(name==="Thân"&&pl.name==="Mệnh")?("Thân của con cư ngay cung Mệnh, nên sao trong cung đã luận ở phần Mệnh phía trên, thầy không lặp lại. Phần Thân nói về cách con tự tay gây dựng về sau: con dựa vào chính nền Mệnh của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+(ADVICE["Thân"]||"")):palaceText(pl,fc,ds);html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+    " — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+esc(txt)+"</p></section>";});
  html+="<section id=\"ls-loi-khuyen\"><h3>Lời khuyên của thầy</h3><p>Con dựa vào phần thuận để đi, chăm phần yếu bằng thói quen nhỏ đều đặn. Lá số là nền để cân nhắc, không thay con quyết định. Việc cụ thể trước mắt, con quay lại trò chuyện, thầy đối chiếu nền này rồi xem việc nhỏ cho con.</p></section>";
- html+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><ul>"+
+ html+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><p>Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ của con đâu nhé.</p><ul>"+
   fc.daiVans.map(function(d){return "<li><b>Tuổi "+d.fromAge+"–"+d.toAge+"</b>: nổi bật là "+esc(d.plain)+
    (d.mainStars.length?", với "+esc(d.mainStars.join(", ")):"")+".</li>"}).join("")+"</ul></section>";
  var mo=ds.lunarBirth.month+(ds.lunarBirth.leap&&ds.lunarBirth.day>15?1:0);if(mo>12)mo-=12;
@@ -148,7 +147,7 @@ function renderAll(ds){
  html+="<details id=\"ls-phu-luc-thong-ke-cung\"><summary>Phụ lục thống kê cung (chạm để mở)</summary><ul>"+
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+" · điểm "+scored[p.name]+"/10</li>"}).join("")+
-  "</ul><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></details>";
+  "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là điểm tham khảo thầy tự đặt trọng số: sao chính rất sáng (M) 9, sáng (V) 8, khá sáng (Đ) 6,5, bình hoà (B) 5,5, mờ (H) 3,5; Hoá Lộc, Hoá Quyền, Hoá Khoa cộng 0,7, Hoá Kỵ trừ 1,2, vài sao đỡ cộng 0,4, Tuần Không và Triệt Không trừ 0,5, sao xấu trừ 0,25; cung không có sao chính lấy cung đối diện trừ 1,2. Điểm giới hạn từ 3 đến 10, không phải xác suất và không phải phán quyết về đời con.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></details>";
  out.innerHTML=html;
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -173,7 +172,7 @@ function computeFrom(b){
  if(!Number.isInteger(b.day)||!Number.isInteger(b.month)||!Number.isInteger(b.year)||b.day<1||b.day>31||b.month<1||b.month>12||b.year<1900||b.year>new Date().getFullYear()){out.innerHTML="<p>Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.</p>";return}
  if(b.gender!=="nam"&&b.gender!=="nu"){out.innerHTML="<p>Con chọn giúp thầy Nam hay Nữ ở trên nhé, vì lá số nam và nữ đi khác nhau. Thầy chưa lập lá số khi chưa rõ điều này.</p>";return}
  var sol=b.calendar==="lunar"?lunarToSolar(b.day,b.month,b.year,b.leap):{d:b.day,mo:b.month,y:b.year};
- if(!sol){out.innerHTML="<p>Ngày âm con cho thầy chưa khớp lịch"+(b.leap?", năm "+b.year+" không có tháng "+b.month+" nhuận":"")+", con kiểm lại giúp thầy nhé.</p>";return}
+ if(!sol){var msg="Ngày âm con cho thầy chưa khớp lịch, con kiểm lại giúp thầy nhé.";if(b.leap){var mx=0;for(var i=0;i<500;i++){var t=new Date(b.year-1,11,1);t=new Date(t.getTime()+i*864e5);var l=solarToLunar(t.getDate(),t.getMonth()+1,t.getFullYear());if(l.year===b.year&&l.month===b.month&&l.leap&&l.day>mx)mx=l.day;}msg=mx?("Tháng "+b.month+" nhuận năm "+b.year+" chỉ có "+mx+" ngày con ạ, con kiểm lại ngày sinh giúp thầy nhé."):("Năm "+b.year+" không có tháng "+b.month+" nhuận con ạ, con kiểm lại giúp thầy nhé.");}out.innerHTML="<p>"+msg+"</p>";return}
  var chk=new Date(sol.y,sol.mo-1,sol.d);
  if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date()){out.innerHTML="<p>Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.</p>";return}
  var eff=new Date(sol.y,sol.mo-1,sol.d);
@@ -187,7 +186,7 @@ var form=document.getElementById("lsForm");
 function fillForm(b){
  if(!b||!form)return;
  form.day.value=b.day||"";form.month.value=b.month||"";form.year.value=b.year||"";
- form.calendar.value=b.calendar||"solar";if(form.leap){form.leap.checked=!!b.leap;form.calendar.dispatchEvent(new Event("change"));}form.gender.value=b.gender||"";
+ Array.prototype.forEach.call(form.calendar,function(r){r.checked=(r.value===(b.calendar||"solar"));});if(form.leap)form.leap.checked=!!b.leap&&b.calendar==="lunar";Array.prototype.forEach.call(form.calendar,function(r){if(r.checked)r.dispatchEvent(new Event("change"));});Array.prototype.forEach.call(form.gender,function(r){r.checked=(r.value===b.gender);});
  form.hourChi.value=b.hourChi==null?"":String(b.hourChi);}
 function fromBirth(b){if(!b||!b.day)return null;
  return{day:+b.day,month:+b.month,year:+b.year,
