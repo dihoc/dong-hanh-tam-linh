@@ -19,7 +19,7 @@ function init(cv, mini) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: "high-performance", stencil: false });
+    renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: mini ? "low-power" : "high-performance", stencil: false });
   } catch (e) { return; }
   if (!mini) document.body.classList.add("xam3d-on");
   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();document.body.classList.remove("xam3d-on");cv.style.display="none";});
@@ -40,7 +40,7 @@ function init(cv, mini) {
   /* ---- anh sang ---- */
   scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, 0.55));
   const key = new THREE.SpotLight(0xffd9a0, 260, 30, 0.62, 0.55, 1.6);
-  key.position.set(3.4, 6.4, 5.2); key.castShadow = true;
+  key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
   key.shadow.mapSize.set(mini ? 512 : 2048, mini ? 512 : 2048); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
   key.shadow.radius = 6; scene.add(key);
@@ -329,15 +329,21 @@ function init(cv, mini) {
   root.add(dust);
 
   /* ---- tuong tac / trang thai ---- */
-  let shake = 0, shakeTarget = 0, px = 0, py = 0, tx = 0, ty = 0, dragVel = 0, dragging = false, dragX = 0, dragMoved = 0;
+  let shake = 0, shakeTarget = 0, px = 0, py = 0, tx = 0, ty = 0, dragVel = 0, dragging = false, dragX = 0, dragMoved = 0, dragId = null;
   const wrap = document.getElementById("xamTubeWrap");
   const fallEl = document.getElementById("xamFall");
-  if (wrap) new MutationObserver(() => {
-    shakeTarget = wrap.classList.contains("shaking") ? 1 : 0; if(shakeTarget){fallT=-1;fallG.visible=false;} kick();
-  }).observe(wrap, { attributes: true, attributeFilter: ["class"] });
-  if (fallEl) new MutationObserver(() => {
+  const syncShake = () => {
+    shakeTarget = wrap.classList.contains("shaking") ? 1 : 0;
+    if (shakeTarget) { fallT = -1; fallG.visible = false; } kick();
+  };
+  if (wrap) { shakeTarget = wrap.classList.contains("shaking") ? 1 : 0;
+    if (shakeTarget) { fallT = -1; fallG.visible = false; }
+    new MutationObserver(syncShake).observe(wrap, { attributes: true, attributeFilter: ["class"] }); }
+  const syncFall = () => {
     if (fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; kick(); }
-  }).observe(fallEl, { attributes: true, attributeFilter: ["class"] });
+  };
+  if (fallEl) { if (fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; }
+    new MutationObserver(syncFall).observe(fallEl, { attributes: true, attributeFilter: ["class"] }); }
   let cvRect = null;
   const refreshRect = () => { cvRect = cv.getBoundingClientRect(); };
   cv.addEventListener("pointerenter", refreshRect, { passive: true });
@@ -348,19 +354,21 @@ function init(cv, mini) {
     const r = cvRect;
     tx = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - 0.5) * 2));
     ty = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - 0.5) * 2));
-    if (dragging && !reduced) { const dx = ev.clientX - dragX; dragX = ev.clientX;
+    if (dragging && ev.pointerId === dragId && !reduced) { const dx = ev.clientX - dragX; dragX = ev.clientX;
       dragMoved += Math.abs(dx); dragVel = Math.max(-6, Math.min(6, dx * 0.045)); }
   }, { passive: true });
   let tiltAsked = false;
-  cv.addEventListener("pointerdown", ev => { dragging = true; dragX = ev.clientX; dragMoved = 0;
+  cv.addEventListener("pointerdown", ev => { if (dragging) return;
+    dragging = true; dragId = ev.pointerId; dragX = ev.clientX; dragMoved = 0;
     if (!tiltAsked && !reduced && window.DeviceOrientationEvent &&
         typeof DeviceOrientationEvent.requestPermission === "function") {
       tiltAsked = true;
       DeviceOrientationEvent.requestPermission().catch(() => {});
     } }, { passive: true });
   ["pointerleave","pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,ev=>{
+    if (dragging && ev.pointerId !== dragId) return;
     if (t === "pointerup" && dragging && dragMoved < 6 && !reduced) dragVel += 1.6;
-    dragging = false; tx=0; ty=0;
+    dragging = false; dragId = null; tx=0; ty=0;
   }, { passive: true }));
   if(!reduced) addEventListener("deviceorientation",ev=>{if(ev.gamma!=null&&ev.beta!=null&&visible&&!document.hidden){tx=Math.max(-1,Math.min(1,ev.gamma/28));ty=Math.max(-1,Math.min(1,(ev.beta-45)/35));}},{passive:true});
 
