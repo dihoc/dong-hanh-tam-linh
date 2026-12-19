@@ -120,7 +120,7 @@ window.agentAsk=function(){
   var price=T&&T.price[r.program.id]?T.price[r.program.id]:r.program.price;
   var closing=(!T&&["core","time","face","phongthuy"].indexOf(r.program.id)<0)
     ?"<p>Bước nhỏ tiếp theo: bạn chọn một điều dễ làm nhất trong lời gợi ý trên và thử ngay hôm nay nhé. Bạn muốn hỏi tiếp điều gì nữa không? Cứ kể ngắn gọn, mình xem cùng bạn.</p>":"";
-  out.innerHTML=head+body+closing+"<p class=\"note\">"+(T?esc(T.note.replace("{price}",price)):"Nhân vật đồng hành AI · Bạn đọc để cân nhắc thôi nhé. Quyết định cuối cùng vẫn là của bạn · "+esc(price)+(/^(Miễn phí|Nằm trong)/.test(price)?".":"."))+"</p>"
+  out.innerHTML=head+body+closing+"<p class=\"note\">"+(T?esc(T.note.replace("{price}",price)):"Lời gợi ý do AI soạn · Con đọc để cân nhắc thôi nhé. Quyết định cuối cùng vẫn là của bạn · "+esc(price)+(/^(Miễn phí|Nằm trong)/.test(price)?".":"."))+"</p>"
     +"<div class=\"tabs\"><button type=\"button\" onclick=\"agentFeedback('Đúng nhiều')\">"+esc(T?T.fb[0]:"Đúng nhiều")+"</button><button type=\"button\" onclick=\"agentFeedback('Đúng một phần')\">"+esc(T?T.fb[1]:"Đúng một phần")+"</button><button type=\"button\" onclick=\"agentFeedback('Chưa đúng')\">"+esc(T?T.fb[2]:"Chưa đúng")+"</button></div><p class=\"note\" id=\"agentThanks\"></p>";
 };
 window.agentFeedback=function(v){

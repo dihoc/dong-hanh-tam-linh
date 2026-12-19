@@ -413,7 +413,7 @@ details>*{display:block}
 <g fill="#f6c9d4"><path class="elPetal" d="M250 500 q16-24 34 0 q-17 13-34 0"/><path class="elPetal p2" d="M520 510 q16-24 34 0 q-17 13-34 0"/><path class="elPetal p3" d="M390 530 q16-24 34 0 q-17 13-34 0"/></g></svg>
 <div class="elDoor elDoorL2"><i></i></div><div class="elDoor elDoorR2"><i></i></div>
 </div>
-<p class="elNote">Ông lão đồng hành AI — nhân vật hoạt hình của Đồng Hành Tâm Linh, không phải người thật hay chức sắc tôn giáo.</p>
+<p class="elNote">Ông lão trên trang là trợ lý AI của Đồng Hành Tâm Linh, không phải người thật hay chức sắc tôn giáo.</p>
 <div id="elGate" hidden>
 <h3>Trước khi trò chuyện, con hãy cho ông biết về con một chút nhé</h3>
 <p>Con hãy chia sẻ tên và ngày sinh của mình nhé. Ông nhớ điều con kể để đồng hành cùng con. Mỗi sáng ông chào con một câu. Thông tin của con chỉ ở trên máy của con thôi, lần sau ông không hỏi lại đâu. Con sửa hoặc xoá bất cứ lúc nào cũng được, ở mục Lời chào buổi sáng.</p>
@@ -1315,7 +1315,6 @@ function elToElder(text){
  return (text||'')
   .replace(/\bMình\b/g,'Ông').replace(/\bmình\b/g,'ông')
   .replace(/\bBạn\b/g,'Con').replace(/\bbạn\b/g,'con')
-  .replace(/ông lão đồng hành AI/g,'ông lão đồng hành AI');
 }
 function elCleanSpeech(text){
  return elToElder(text||'')
@@ -1510,7 +1509,7 @@ function elStart(returning){
   elSay('Chào con thân mến, ông vẫn nhớ con đây. Hôm nay trong lòng con đang hướng về điều gì?','greet',true,'chao-quay-lai');
   elChips(['Hôm nay của con sẽ như thế nào?','Chiều nay con ký hợp đồng được không?','Việc làm ăn của con sắp tới ra sao?']);
  }else{EL.stage='name';
-  elSay('Chào con, mời con ngồi xuống đây với ông. Ông là ông lão đồng hành AI của Đồng Hành Tâm Linh. Con tên gì để ông nhớ con nhé?','greet',true,'chao-moi');
+  elSay('Chào con, mời con ngồi xuống đây với ông. Ông là trợ lý AI của Đồng Hành Tâm Linh. Con tên gì để ông nhớ con nhé?','greet',true,'chao-moi');
   elChips(['Con tên Nam','Con không muốn nói tên']);}
 }
 function elRitual(){
@@ -1667,7 +1666,7 @@ function drawElderPhoto(ctx,x,y,w,h){
  ctx.fillStyle='#1d2c5e';ctx.fillRect(x,y,w,h);return false}
 window.dhCardTxt=function(k){var L='vi';try{L=localStorage.getItem('dhtl_lang')||'vi'}catch(e){}
 var T={vi:{tag:'Kể việc của bạn, mình lắng nghe cùng bạn',invite:'Mã mời: ',
-ai:'Nhân vật đồng hành AI · bạn xem cho vui thôi nhé',
+ai:'',
 cta:'Bạn cũng muốn nghe một lời gợi ý nhẹ nhàng? Xem thử miễn phí, không cần đăng ký nhé.',
 calm:'Cứ thong thả nhé. Việc khó thường rõ dần khi mình không vội.',
 calmTitle:'Cứ thong thả nhé',calmLine:'Việc khó thường rõ dần khi mình không vội.',
@@ -1881,7 +1880,7 @@ window.DHTLShareSync=function(){if(!sessionTok()){renderShare();return}
   if(d&&d.ok){shareState.server=d;try{localStorage.setItem('dhtl_invite_code',d.code)}catch(e){}
    if(typeof saveAccount==='function')saveAccount({email:(accountInfo()||{}).email,points:d.balance});
    renderShare()}}).catch(function(){})};
-window.shareCaption=function(){return 'Mình vừa ghé Đồng Hành Tâm Linh, lòng nhẹ hơn một chút. Bạn cũng muốn nghe một lời gợi ý nhẹ nhàng thì vào đây nhé: '+inviteLink()+' (nhân vật đồng hành AI, bạn xem cho vui thôi nhé)'};
+window.shareCaption=function(){return 'Mình vừa ghé Đồng Hành Tâm Linh, lòng nhẹ hơn một chút. Bạn cũng muốn nghe một lời gợi ý nhẹ nhàng thì vào đây nhé: '+inviteLink()};
 window.shareToFacebook=function(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(inviteLink())+'&quote='+encodeURIComponent(shareCaption()),'_blank','noopener')};
 window.copyShareCaption=function(pl){var done=function(){var el=document.getElementById('copyInviteThanks');
   if(el)el.textContent='Mình đã chép lời đăng '+pl+' kèm link mời của bạn rồi nhé. Bạn dán vào phần mô tả video, đăng công khai xong gửi link video về ô bên dưới cho mình.'};

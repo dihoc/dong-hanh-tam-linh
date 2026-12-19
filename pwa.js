@@ -1,5 +1,5 @@
 /* Cài Đồng Hành về điện thoại (Android và iPhone).
-   Android/Chrome: bấm một nút là cài. iPhone/Safari: mình chỉ từng bước. */
+   Android/Chrome: bấm một nút là cài. iPhone/Safari: thầy chỉ từng bước. */
 (function () {
   'use strict';
 
@@ -16,7 +16,7 @@
       install: 'Con muốn cài app',
       later: 'Để sau nhé',
       foot: 'Cài app về điện thoại',
-      howTitle: 'Con cài theo các bước này nhé',
+      howTitle: 'Con cài app theo các bước này theo các bước này nhé',
       close: 'Con hiểu rồi',
       ios: [
         'Con chạm nút Chia sẻ ở dưới màn hình nhé. Nút đó là hình ô vuông có mũi tên đi lên.',
@@ -280,7 +280,7 @@
 
   function init() {
     addFooterLink();
-    /* iPhone không tự mời cài, nên mình nhẹ nhàng mời sau vài giây.
+    /* iPhone không tự mời cài, nên thầy nhẹ nhàng mời sau vài giây.
        Android chờ trình duyệt sẵn sàng (beforeinstallprompt) hoặc mời luôn
        để khách bấm vào là thấy từng bước. */
     if (!standalone) setTimeout(showBanner, 25000);

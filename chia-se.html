@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chia sẻ cùng con bè — Đồng Hành Tâm Linh</title>
-<meta name="description" content="Tải thẻ ảnh hoặc tạo video dọc để chia sẻ cùng con bè, gửi link bài đăng để nhận điểm Đồng Hành Tâm Linh.">
+<title>Chia sẻ cùng bạn bè — Đồng Hành Tâm Linh</title>
+<meta name="description" content="Tải thẻ ảnh hoặc tạo video dọc để chia sẻ cùng bạn bè, gửi link bài đăng để nhận điểm Đồng Hành Tâm Linh.">
 <link rel="canonical" href="https://lll.vn/chia-se.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
-<meta property="og:title" content="Chia sẻ cùng con bè — Đồng Hành Tâm Linh">
+<meta property="og:title" content="Chia sẻ cùng bạn bè — Đồng Hành Tâm Linh">
 <meta property="og:description" content="Thẻ không ghi tên con, ngày sinh hay số điện thoại. Chia sẻ Facebook nhận 10 điểm, đăng video nhận 30 điểm.">
 <meta property="og:url" content="https://lll.vn/chia-se.html">
 <meta property="og:type" content="website">
@@ -64,17 +64,17 @@ footer.site a{color:#3d4a43}
 <a href="diem.html">Điểm</a>
 </nav></header>
 <main id="noi-dung" tabindex="-1">
-<h1>Chia sẻ cùng con bè</h1>
+<h1>Chia sẻ cùng bạn bè</h1>
 <p class="sub">Thẻ không ghi tên con, ngày sinh hay số điện thoại.</p>
 
 <section class="card" aria-label="Thẻ chia sẻ của con">
 <div class="preview" aria-label="Xem trước thẻ chia sẻ">
 <b id="previewTitle">Cứ thong thả nhé</b>
-<span id="previewLine">Việc khó thường rõ dần khi thầy không vội.</span>
+<span id="previewLine">Việc khó thường rõ dần khi con không vội.</span>
 </div>
 
 <label for="shareText">Đổi chữ trên thẻ (không bắt buộc)</label>
-<input id="shareText" type="text" maxlength="90" placeholder="Câu con muốn gửi con bè" autocomplete="off">
+<input id="shareText" type="text" maxlength="90" placeholder="Câu con muốn gửi bạn bè" autocomplete="off">
 
 <div class="two">
 <button class="btn" id="cardBtn" type="button">Tải thẻ ảnh</button>
@@ -90,7 +90,7 @@ footer.site a{color:#3d4a43}
 <input id="shareLink" type="url" inputmode="url" placeholder="https://" autocomplete="off">
 <button class="btn main" id="sendLinkBtn" type="button">Gửi</button>
 </div>
-<p class="note">Điểm được cộng sau khi thầy xem link, thường trong 24 giờ. Mỗi bài đăng chỉ tính một lần. Mỗi tháng con nhận tối đa 90 điểm từ chia sẻ và mời con bè.</p>
+<p class="note">Điểm được cộng sau khi thầy xem link, thường trong 24 giờ. Mỗi bài đăng chỉ tính một lần. Mỗi tháng con nhận tối đa 90 điểm từ chia sẻ và mời bạn bè.</p>
 <p class="note" id="shareCredit" aria-live="polite"></p>
 <p class="note" id="shareStats" aria-live="polite"></p>
 <div class="invite">
@@ -124,7 +124,7 @@ function render(){
  var a=accountInfo(),ab=$('authBtn');
  if(sessionTok()&&a&&a.email)ab.textContent='Tài khoản của con · '+a.email+(typeof a.points==='number'?' · '+a.points+' điểm':'');
  else if(sessionTok())ab.textContent='Tài khoản của con';
- if(server)$('shareStats').textContent='Tháng này con đã nhận '+server.monthEarned+'/'+server.monthCap+' điểm từ chia sẻ và mời con bè. Con đã mời '+server.invitedCredited+' người con mới xem xong lượt đầu.'+(server.sharesPending?' Thầy đang xem '+server.sharesPending+' bài của con.':'');
+ if(server)$('shareStats').textContent='Tháng này con đã nhận '+server.monthEarned+'/'+server.monthCap+' điểm từ chia sẻ và mời bạn bè. Con đã mời '+server.invitedCredited+' người bạn mới xem xong lượt đầu.'+(server.sharesPending?' Thầy đang xem '+server.sharesPending+' bài của con.':'');
  else if(!sessionTok())$('shareStats').textContent='Con đăng nhập trước khi gửi link nhé, để thầy cộng điểm vào tài khoản của con, đổi máy cũng không mất.';
 }
 function sync(){if(!sessionTok()){render();return}
@@ -134,18 +134,18 @@ function sync(){if(!sessionTok()){render();return}
  }).catch(function(){render()})}
 window.dhCardTxt=function(k){var L='vi';try{L=localStorage.getItem('dhtl_lang')||'vi'}catch(e){}
 var T={vi:{tag:'Kể việc của con, thầy lắng nghe cùng con',invite:'Mã mời: ',
-ai:'Nhân vật đồng hành AI · con xem cho vui thôi nhé',
+ai:'',
 cta:'Con cũng muốn nghe một lời gợi ý nhẹ nhàng? Xem thử miễn phí, không cần đăng ký nhé.',
-calm:'Cứ thong thả nhé. Việc khó thường rõ dần khi thầy không vội.',
-calmTitle:'Cứ thong thả nhé',calmLine:'Việc khó thường rõ dần khi thầy không vội.',
-concern:'Điều thầy đang băn khoăn',
+calm:'Cứ thong thả nhé. Việc khó thường rõ dần khi con không vội.',
+calmTitle:'Cứ thong thả nhé',calmLine:'Việc khó thường rõ dần khi con không vội.',
+concern:'Điều con đang băn khoăn',
 hookLove:'Con đang chờ một người, đúng không?',
 hookWork:'Trước khi quyết việc này, con nghe ông một câu đã.',
 hookMoney:'Tiền của con đang tắc ở đâu, ông nhìn cùng con nhé.',
 hookMorning:'Điểm may mắn hôm nay của con là…',
 hookGeneral:'Hôm nay của con, ông thấy một điều này…'},
 en:{tag:'Tell me what is on your mind, and I will listen with you',invite:'Invite code: ',
-ai:'AI companion character · just for gentle reflection',
+ai:'',
 cta:'Would you like a gentle suggestion too? Try it free, no sign-up needed.',
 calm:'Take it one calm step at a time. Hard things often become clearer when we do not rush.',
 calmTitle:'Take it one calm step at a time',calmLine:'Hard things often become clearer when we do not rush.',
@@ -156,7 +156,7 @@ hookMoney:'Where is your money feeling stuck? Let us look together.',
 hookMorning:'Your lucky score today is…',
 hookGeneral:'For your day today, I see one thing…'},
 th:{tag:'เล่าเรื่องที่อยู่ในใจของคุณมาได้เลย ฉันจะรับฟังไปพร้อมกับคุณ',invite:'รหัสเชิญ: ',
-ai:'ตัวละครเพื่อนร่วมทาง AI · ดูเพื่อความสบายใจเท่านั้น',
+ai:'',
 cta:'อยากฟังคำแนะนำเบา ๆ ด้วยไหม ลองดูฟรี ไม่ต้องสมัครเลย',
 calm:'ค่อย ๆ ไปทีละก้าวนะ เรื่องยากมักจะชัดขึ้นเมื่อเราไม่รีบ',
 calmTitle:'ค่อย ๆ ไปทีละก้าวนะ',calmLine:'เรื่องยากมักจะชัดขึ้นเมื่อเราไม่รีบ',
@@ -167,7 +167,7 @@ hookMoney:'เงินของคุณติดขัดตรงไหน �
 hookMorning:'คะแนนโชคดีของคุณวันนี้คือ…',
 hookGeneral:'สำหรับวันนี้ของคุณ ฉันเห็นสิ่งหนึ่ง…'},
 ko:{tag:'마음에 있는 이야기를 들려주세요. 함께 들어 드릴게요',invite:'초대 코드: ',
-ai:'AI 동행 캐릭터 · 가볍게 참고만 해 주세요',
+ai:'',
 cta:'부드러운 제안도 들어 보시겠어요? 가입 없이 무료로 볼 수 있어요.',
 calm:'천천히 한 걸음씩 가 보세요. 서두르지 않으면 어려운 일도 조금씩 또렷해져요.',
 calmTitle:'천천히 한 걸음씩 가 보세요',calmLine:'서두르지 않으면 어려운 일도 조금씩 또렷해져요.',
@@ -178,7 +178,7 @@ hookMoney:'돈이 어디에서 막혀 있는지 함께 살펴봐요.',
 hookMorning:'오늘 당신의 행운 점수는…',
 hookGeneral:'오늘 당신의 하루에서 한 가지가 보여요…'},
 ja:{tag:'心にあることを話してくださいね。いっしょに耳を傾けます',invite:'招待コード：',
-ai:'AIの寄り添いキャラクター · 気軽な参考としてどうぞ',
+ai:'',
 cta:'やさしい提案も聞いてみませんか。登録なしで無料で試せます。',
 calm:'ゆっくり一歩ずつ進みましょう。急がないとき、難しいことも少しずつ見えてきます。',
 calmTitle:'ゆっくり一歩ずつ進みましょう',calmLine:'急がないとき、難しいことも少しずつ見えてきます。',
@@ -189,7 +189,7 @@ hookMoney:'お金がどこで滞っているか、いっしょに見てみまし
 hookMorning:'今日のあなたの幸運スコアは…',
 hookGeneral:'今日のあなたの一日に、ひとつ見えることがあります…'},
 es:{tag:'Cuéntame lo que llevas en el corazón y te escucharé con calma',invite:'Código de invitación: ',
-ai:'Personaje acompañante de IA · solo para reflexionar con calma',
+ai:'',
 cta:'¿También quieres una sugerencia suave? Pruébalo gratis, sin registrarte.',
 calm:'Ve paso a paso, con calma. Las cosas difíciles suelen aclararse cuando no nos apresuramos.',
 calmTitle:'Ve paso a paso, con calma',calmLine:'Las cosas difíciles suelen aclararse cuando no nos apresuramos.',
@@ -268,7 +268,7 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
  if(!sessionTok()){msg.innerHTML='Con hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để thầy cộng điểm vào tài khoản của con. Đăng nhập xong con gửi lại link này cho thầy.';return}
  sb.disabled=true;msg.textContent='Thầy đang xem bài đăng của con, con chờ thầy một chút nhé…';
  apiCall('/share/claim',{url:link}).then(function(d){
-  if(d&&d.ok&&d.status==='credited')msg.textContent='Cảm ơn con đã chia sẻ niềm vui. Thầy đã cộng '+d.points+' điểm vào tài khoản của con rồi nhé. Tháng này con đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời con bè.';
+  if(d&&d.ok&&d.status==='credited')msg.textContent='Cảm ơn con đã chia sẻ niềm vui. Thầy đã cộng '+d.points+' điểm vào tài khoản của con rồi nhé. Tháng này con đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.';
   else if(d&&d.ok&&d.status==='pending')msg.textContent='Thầy đã nhận link của con rồi nhé. Thầy chưa xem tự động được, có thể bài chưa công khai hoặc chưa kèm link mời của con. Thầy sẽ xem tay, thường trong 24 giờ, đạt thì thầy cộng '+(pl==='facebook'?10:30)+' điểm vào tài khoản của con.';
   else if(d&&d.error==='duplicate')msg.textContent='Bài này đã được gửi rồi con ạ, mỗi bài đăng chỉ tính một lần thôi nhé.';
   else if(d&&d.error==='gone')msg.textContent='Thầy mở link này không thấy bài đăng nữa con ạ. Con kiểm tra lại bài còn công khai không giúp thầy nhé.';
@@ -278,7 +278,7 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;
  }).catch(function(){sb.disabled=false;msg.textContent='Thầy chưa nối được tới máy chủ con ạ. Con thử lại sau ít phút giúp thầy nhé.'});
 };
 $('copyInviteBtn').onclick=function(){
- var done=function(){$('copyThanks').textContent='Đã sao chép. Con gửi cho con bè nhé, con ấy xem thử miễn phí, không cần đăng ký.'};
+ var done=function(){$('copyThanks').textContent='Đã sao chép. Con gửi cho bạn bè nhé, bạn ấy xem thử miễn phí, không cần đăng ký.'};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inviteLink()).then(done,done);
  else{var ta=document.createElement('textarea');ta.value=inviteLink();document.body.appendChild(ta);
   ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}};
