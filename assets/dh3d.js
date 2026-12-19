@@ -90,31 +90,31 @@ function init(cv, mini) {
   /* ---- cong tron (moon gate) + hao quang sau ---- */
   const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, mini ? 12 : 16, mini ? 56 : 112), goldSoft));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
-  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 8, mini ? 48 : 80),
+  const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, mini ? 6 : 8, mini ? 48 : 72),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
-  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 40 : 72), woodTable));
+  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 40 : 60), woodTable));
   table.position.y = -0.1; root.add(table);
-  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 10, mini ? 36 : 60), goldSoft));
+  const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, mini ? 8 : 8, mini ? 36 : 52), goldSoft));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
-  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 32 : 44), velvet));
+  const cloth = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.045, mini ? 32 : 40), velvet));
   cloth.position.y = 0.022; root.add(cloth);
-  const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, mini ? 6 : 8, mini ? 32 : 56), gold);
+  const clothRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.014, mini ? 6 : 8, mini ? 32 : 48), gold);
   clothRing.rotation.x = Math.PI / 2; clothRing.position.y = 0.046; root.add(clothRing);
-  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 32 : 44), woodTable));
+  const pedestal = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.75, 0.34, mini ? 32 : 40), woodTable));
   pedestal.position.y = -0.36; root.add(pedestal);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 24 : 48),
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(7, mini ? 24 : 36),
     new THREE.ShadowMaterial({ opacity: 0.34 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; floor.receiveShadow = true; floor.visible = !mini; root.add(floor);
   /* Bong tiep xuc mem duoi ban tho (ky thuat ContactShadows cua drei, tu dung 0KB) */
   if (!mini) {
-    const csC = document.createElement('canvas'); csC.width = csC.height = 256;
+    const csC = document.createElement('canvas'); csC.width = csC.height = 192;
     const csX = csC.getContext('2d');
-    const csG = csX.createRadialGradient(128,128,10,128,128,128);
+    const csG = csX.createRadialGradient(96,96,8,96,96,96);
     csG.addColorStop(0,'rgba(0,0,0,.52)'); csG.addColorStop(.55,'rgba(0,0,0,.28)'); csG.addColorStop(1,'rgba(0,0,0,0)');
-    csX.fillStyle = csG; csX.fillRect(0,0,256,256);
+    csX.fillStyle = csG; csX.fillRect(0,0,192,192);
     const cs = new THREE.Mesh(new THREE.PlaneGeometry(6.4,3.4),
       new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(csC), transparent:true, depthWrite:false }));
     cs.rotation.x = -Math.PI/2; cs.position.set(0,-0.205,0.15); root.add(cs);
@@ -125,17 +125,17 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 48 : 88), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 48 : 72), woodDark));
   tubeG.add(tube);
-  const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 24 : 48),
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 24 : 36),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
   inner.rotation.x = -Math.PI / 2; inner.position.y = 1.6; tubeG.add(inner);
   [[1.66, 0.685], [0.17, 0.665]].forEach(([y, r]) => {
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, mini ? 8 : 10, mini ? 32 : 56), gold));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, mini ? 8 : 8, mini ? 32 : 48), gold));
     band.rotation.x = Math.PI / 2; band.position.y = y; tubeG.add(band);
   });
   const redBand = shadowed(new THREE.Mesh(
-    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 32 : 56, 1, true), lacquer));
+    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 32 : 48, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
   const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 512, isBurner ? 64 : mini ? 256 : 512, (x) => { if (isBurner) return; x.scale(mini ? .5 : 1, mini ? .5 : 1);
@@ -152,10 +152,10 @@ function init(cv, mini) {
     x.fillStyle = "#f7e8c9"; x.font = "250px Georgia,'Times New Roman',serif";
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 256, 268);
   });
-  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 32 : 56),
+  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 32 : 44),
     physMat({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
-  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 10, mini ? 24 : 48), gold));
+  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 8, mini ? 24 : 40), gold));
   medRing.position.copy(med.position); tubeG.add(medRing);
 
   /* ---- que xam (instanced) ---- */
