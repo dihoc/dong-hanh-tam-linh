@@ -100,7 +100,7 @@ function gridHTML(ds){
  var thanPl=fc.palaces.find(function(p){return p.isThan});
  var yy=(ds.pillars.raw.year.can%2===0?"Dương":"Âm")+(ds.profile.gender==="nam"?" Nam":ds.profile.gender==="nu"?" Nữ":"");
  var center="<div class=\"lsCenter\"><span class=\"lsZodiacBig\" aria-hidden=\"true\">"+CON_GIAP[ds.pillars.raw.year.chi]+"</span><b>LÁ SỐ ĐÃ LẬP</b>"+
-  "<div>Ngày sinh dương lịch "+esc(ds.profile.dob)/*kiemKhach0211: ngay sinh khong phai ngay lap la so*/+" · âm lịch "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+"</div>"+
+  "<div>Ngày sinh dương lịch "+esc(ds.profile.dob)/*kiemKhach0211: ngay sinh khong phai ngay lap la so*/+" · âm lịch "+pad2(ds.lunarBirth.day)+"/"+pad2(ds.lunarBirth.month)+"/"+ds.lunarBirth.year+/*kiemKhach0620*/(ds.lunarBirth.leap?" nhuận":"")+"</div>"+
   "<div>Giờ "+CHI[ds.profile.hourChi-1]+" · "+yy+" · năm "+esc(ds.pillars.year)+"</div>"+
   "<div>Bản mệnh: <b>"+esc(B.napAmName(ds.pillars.raw.year))+"</b></div>"+
   "<div>Cục: <b>"+esc(B.CUC_NAME[ds.chart.cucEl])+"</b> · Thân cư "+esc(thanPl?thanPl.name:"")+"</div>"+
@@ -225,7 +225,7 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
  var sorted=fc.palaces.slice().sort(function(a,b){return scored[b.name]-scored[a.name]});
  var html="";
  if(ctx.basis)html+="<section id=\"ls-can-cu\"><h3>Thầy đã dựa vào những điều này</h3><p>"+esc(ctx.basis)+"</p></section>";
- html+="<p>Âm lịch của "+esc(who)+": <b>"+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+
+ html+="<p>Âm lịch của "+esc(who)+": <b>"+pad2(ds.lunarBirth.day)+"/"+pad2(ds.lunarBirth.month)+"/"+ds.lunarBirth.year+/*kiemKhach0620*/
   (ds.lunarBirth.leap?" nhuận":"")+"</b>, giờ "+CHI[ds.profile.hourChi-1]+". Thầy lập lá số dựa đúng nền này, luận bằng lời thường.</p>";
  if(ds.lunarBirth.leap){var effM=ds.lunarBirth.month+(ds.lunarBirth.day>15?1:0);if(effM>12)effM-=12;
   html+="<p>Sinh tháng "+ds.lunarBirth.month+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng "+ds.lunarBirth.month+", từ ngày 16 an theo tháng kế tiếp. Sinh ngày "+ds.lunarBirth.day+" nên lá số này an theo tháng "+effM+".</p>";}
@@ -296,7 +296,7 @@ var filling=false,lastSnapshot=null;
 function pad2(n){return ("0"+n).slice(-2)}
 function fmtDate(d){return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear()}
 function chiFromHour(h){return Math.floor(((h+1)%24)/2)+1}
-function shareBox(show){var b=document.querySelector("[data-dh-share]");if(b)b.style.display=show?"":"none";}/*kiemKhach0434*/
+function shareBox(show){var b=document.querySelector("[data-dh-share]");if(b){b.style.display=show?"":"none";var m=b.querySelector("[data-dh-share-msg]");if(m)m.textContent="";}}/*kiemKhach0620: xoa loi bao chia se cu khi an/hien lai*/
 function clearLink(){
  lastSnapshot=null;
  try{sessionStorage.removeItem("dhtl_laso_snapshot");sessionStorage.removeItem("dhtl_laso_summary");sessionStorage.removeItem("dhtl_subject_confirmed");}catch(e){}
@@ -356,7 +356,7 @@ function computeFrom(b){
  var subject=b.subject||"self",label=subjectLabelOf(b);
  var young=age<18;
  var who=subject==="self"?"con":label;
- var origDate=b.day+"/"+b.month+"/"+b.year+" ("+(b.calendar==="lunar"?("âm lịch"+(b.leap?", tháng nhuận":"")):"dương lịch")+")";
+ var origDate=pad2(b.day)+"/"+pad2(b.month)+"/"+b.year+/*kiemKhach0620*/" ("+(b.calendar==="lunar"?("âm lịch"+(b.leap?", tháng nhuận":"")):"dương lịch")+")";
  var origTime=exact?(pad2(b.hour)+":"+pad2(b.minute||0)):("khoảng giờ "+CHI[b.hourChi-1]+" ("+HOUR_RANGES[b.hourChi-1]+"), chưa rõ phút");
  var basis="Lá số này thầy lập cho "+who+". Ngày sinh con ghi: "+origDate+". Giờ sinh con ghi: "+origTime+".";
  if(b.birthplace)basis+=" Nơi sinh: "+b.birthplace+".";
@@ -365,7 +365,7 @@ function computeFrom(b){
  else basis+=" Giờ sinh theo giờ Việt Nam.";
  if(vnHour>=23)basis+=" Sinh vào 23 giờ nên ngày lập lá số tính sang hôm sau: "+fmtDate(eff)+".";
  else basis+=" Ngày sinh thầy dùng để lập lá số: "+fmtDate(eff)+".";/*kiemKhach0211*/
- basis+=" Âm lịch của ngày lập: "+ds.lunarBirth.day+"/"+ds.lunarBirth.month+"/"+ds.lunarBirth.year+(ds.lunarBirth.leap?" nhuận":"")+", giờ "+CHI[hourChi-1]+".";
+ basis+=" Âm lịch của ngày lập: "+pad2(ds.lunarBirth.day)+"/"+pad2(ds.lunarBirth.month)+"/"+ds.lunarBirth.year+/*kiemKhach0620*/(ds.lunarBirth.leap?" nhuận":"")+", giờ "+CHI[hourChi-1]+".";
  if(young)basis+=" "+(subject==="self"?"Con":"Bé")+" năm nay khoảng "+age+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.";
  var ctx={subject:subject,label:label,age:age,young:young,basis:basis};
  renderAll(ds,ctx);
