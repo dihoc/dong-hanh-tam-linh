@@ -400,3 +400,17 @@ body.homeApp #todayBox,body.homeApp #crisis{max-height:none!important;overflow:v
 
 /* kiem-khach padding: menu day khong che noi dung cuoi trang */
 @media(max-width:820px){body{padding-bottom:92px}}
+
+/* KiemKhach 19/12 15:48 ho tuong phan: header/footer khong class site (landing)
+   bi nav a mau muc tren nen navy + footer a vang nhat tren giay = khong doc duoc.
+   Chot mot cho: header thuong son mai chu vang, footer thuong chu muc/son,
+   skip an toi khi focus, nut loc bai viet chu muc, tieu de chia se chu muc. */
+header:not(.site):not(.dh-top){background:linear-gradient(180deg,var(--son-mai-2,#3a2417),var(--son-mai,#241611))!important;color:#f3dfae!important}
+header:not(.site):not(.dh-top) a,header:not(.site):not(.dh-top) nav a{color:#f3dfae!important;border-color:rgba(232,207,159,.35)!important;background:rgba(255,240,210,.06)!important}
+footer:not(.site){color:var(--muc-nhat,#5d5041)!important}
+footer:not(.site) a{color:var(--son,#8c2f22)!important}
+.skip{position:absolute!important;left:-9999px!important;top:0!important;background:#241611!important;color:#ffe9a8!important;padding:12px 18px!important;z-index:99!important}
+.skip:focus{left:8px!important;top:8px!important}
+.fbtn{background:#eee3c8!important;color:#2b2118!important;border:1px solid #d8c49a!important}
+.fbtn.on{background:#8c2f22!important;color:#fff7e6!important}
+[data-dh-share] div{color:#2b2118!important}

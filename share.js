@@ -28,7 +28,7 @@
     var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
     var ue = encodeURIComponent(u);
     return '<div class="dhShare" style="margin:16px 0 6px">'
-      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px">Chia sẻ cho bạn bè cùng xem</div>'
+      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#2b2118">Chia sẻ cho bạn bè cùng xem</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">Chia sẻ Facebook</a>'
       + '<a href="https://zalo.me/share?url=' + ue + '" target="_blank" rel="noopener" style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</a>'
