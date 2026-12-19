@@ -317,3 +317,19 @@ ready(function(){
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
 })();
+
+/*kiemKhach0434: menu day kho may tinh keo het man hinh, muc cach xa nhau;
+  gioi han 760px can giua nhu tren dien thoai. Link chan trang thuong
+  (khong trong nav) vung cham nho; hang chon tieng thieu font Thai.
+  Khong cham trang chu dang chot.*/
+(function(){var path=location.pathname;
+ if(path==="/"||path==="/index.html")return;
+ function fix(){
+  if(document.getElementById("dh0434"))return;
+  var st=document.createElement("style");st.id="dh0434";
+  st.textContent="body .dh-bottomnav{max-width:760px;margin-left:auto;margin-right:auto}"
+   +"footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 10px}"
+   +"footer .dh-lang-row a,footer .dh-lang-row{font-family:'Noto Sans Thai','Leelawadee UI',system-ui,sans-serif}";
+  document.head.appendChild(st);}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
+})();
