@@ -772,21 +772,23 @@ let fuPendingRef=null;
       btn.disabled=true;
       $("keoA").className=""; $("keoB").className="";
       msg.textContent="Con gieo keo…";
-      try{
-        const r=await fetch(API+"/agent/xam/keo",{method:"POST",
+      const keoRef="keo"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+      const gieoKeo=async()=>{const r=await fetch(API+"/agent/xam/keo",{method:"POST",
           headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
-          body:JSON.stringify({deviceId:dev})});
+          body:JSON.stringify({deviceId:dev,ref:keoRef})});
         const k=await r.json().catch(()=>null);
-        if(!r.ok||!k||!k.ok) throw new Error("keo");
+        if(!r.ok||!k||!k.ok) throw new Error("keo"); return k;};
+      try{
+        let k; try{k=await gieoKeo();}catch(e1){await new Promise(r=>setTimeout(r,600)); k=await gieoKeo();}
         if(k.keo){ $("keoA").className=k.keo[0]?"":"flat"; $("keoB").className=k.keo[1]?"":"flat"; }
         if(k.thanh){ msg.textContent="Keo âm dương, quẻ đã ứng. Thầy mở lời xăm cho con đây.";
-          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),500); }
+          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),300); }
         else if(k.redraw){ msg.textContent="Ba lần keo chưa thuận, quẻ này chưa ứng. Con tĩnh tâm khấn lại, thầy lắc ống xin quẻ mới cho con nhé.";
           drawn=null; keo.style.display="none"; res.hidden=true;
           btn.hidden=false; btn.disabled=false; btn.textContent="Lắc ống xin xăm";
           btn.onclick=drawXam; }
         else if(k.accept){ msg.textContent="Keo chưa thuận hẳn, con cứ nhận quẻ này mà ngẫm, giữ lòng tĩnh nhé.";
-          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),500); }
+          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),300); }
         else { btn.disabled=false;
           msg.textContent="Keo chưa thuận, con tĩnh tâm khấn lại rồi gieo keo lần nữa nhé. Còn "+k.left+" lần gieo."; }
       }catch(e){ btn.disabled=false;
