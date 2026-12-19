@@ -179,6 +179,8 @@ function init(cv, mini) {
     col.setHSL(0.1 + rnd() * 0.02, 0.4, 0.42 + rnd() * 0.1);
     sticks.setColorAt(i, col);
   }
+  sticks.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  tips.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   tubeG.add(sticks, tips);
   function layoutSticks(t, shake) {
     for (let i = 0; i < N; i++) {
@@ -610,12 +612,16 @@ function init(cv, mini) {
   const easeOut = k => 1 - Math.pow(1 - k, 3);
   const lerpN = (a, b, k) => a + (b - a) * k;
   const segN = (u, a, b) => easeOut(Math.max(0, Math.min(1, (u - a) / (b - a))));
+  const incenseBusy = () => { for (let i = 0; i < incenseSticks.length; i++) {
+    const st = incenseSticks[i];
+    if (st.state === 1 || (st.state === 2 && st.plantT < 0.6)) return true; }
+    return false; };
   let lastDraw = 0;
   function frame(ts) {
     rafOn = false;
     const idleScene = !shakeTarget && shake <= 0.02 && !dragging &&
       !(heroT >= 0 && heroT <= 1) && !(fallT >= 0 && fallT <= 1) &&
-      !incenseSticks.some(st => st.state === 1 || (st.state === 2 && st.plantT < 0.6));
+      !incenseBusy();
     if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2 || idleScene) ? 32 : 15)) { rafOn = true; requestAnimationFrame(frame); return; }
     lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
@@ -638,7 +644,9 @@ function init(cv, mini) {
     frameNo++;
     if (!isBurner && (shake > 0.02 || shakeTarget)) layoutSticks(t, shake);
     else if (!isBurner && !reduced && frameNo % (mini ? 16 : 8) === 0) layoutSticks(t*0.06, 0.5);
+    const decoTick = !mini || reduced || frameNo % 2 === 0;
     for (let li = 0; li < lanterns.length; li++) { const L = lanterns[li];
+      if (!decoTick) break;
       L.g.rotation.z = reduced ? 0 : Math.sin(t * 0.8 + L.ph) * 0.045;
       L.g.rotation.x = reduced ? 0 : Math.cos(t * 0.63 + L.ph) * 0.03;
       if (!mini) L.pl.intensity = reduced?9:9 + Math.sin(t * 3.1 + L.ph * 3) * 1.1 + Math.sin(t * 5.3 + L.ph) * 0.5;
@@ -678,7 +686,7 @@ function init(cv, mini) {
       }
       const on = st.state === 2;
       const flare = on && st.plantT < 0.5 ? (0.5 - st.plantT) * 2.4 : 0;
-      if (on) { st.emberMat.emissiveIntensity = reduced ? 1.9
+      if (on && decoTick) { st.emberMat.emissiveIntensity = reduced ? 1.9
           : 1.9 + Math.sin(t * 3.4 + ii * 2.1) * 0.4 + flare;
         st.glowSp.material.opacity = reduced ? 0.55
           : 0.5 + Math.sin(t * 4.2 + ii * 1.7) * 0.14 + flare * 0.3; }
@@ -699,7 +707,7 @@ function init(cv, mini) {
     { const dn = mini ? (quality.level ? 40 : 60) : (quality.level ? 90 : 190);
       if (dustGeo.drawRange.count !== dn) dustGeo.setDrawRange(0, dn); }
     if (dust.visible) { dust.rotation.y = reduced ? 0 : t * 0.016;
-      if(!reduced){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
+      if(!reduced&&decoTick){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
       dust.position.y = reduced ? 0 : Math.sin(t * 0.4) * 0.05; }
     if (fallT >= 0 && fallT <= 1) {
       fallT = Math.min(1, fallT + dt/1.05);
