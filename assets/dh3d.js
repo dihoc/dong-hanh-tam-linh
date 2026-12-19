@@ -216,7 +216,9 @@ function init(cv, mini) {
   }
   function buildHero(d) {
     while (heroG.children.length) { const c = heroG.children.pop();
-      if (c.material && c.material.map) c.material.map.dispose(); heroG.remove(c); }
+      if (c.geometry) c.geometry.dispose();
+      if (c.material) { if (c.material.map) c.material.map.dispose(); c.material.dispose(); }
+      heroG.remove(c); }
     const tex = heroTexture(d);
     heroFaceMat = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.35 });
     const core = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.8, 2.9, 0.07),
@@ -336,14 +338,26 @@ function init(cv, mini) {
   if (fallEl) new MutationObserver(() => {
     if (fallEl.classList.contains("drop") && fallT < 0) { fallT = 0; fallG.visible = true; }
   }).observe(fallEl, { attributes: true, attributeFilter: ["class"] });
+  let cvRect = null;
+  const refreshRect = () => { cvRect = cv.getBoundingClientRect(); };
+  cv.addEventListener("pointerenter", refreshRect, { passive: true });
+  addEventListener("resize", () => { cvRect = null; }, { passive: true });
+  addEventListener("scroll", () => { cvRect = null; }, { passive: true });
   cv.addEventListener("pointermove", ev => {
-    const r = cv.getBoundingClientRect();
+    if (!cvRect) refreshRect();
+    const r = cvRect;
     tx = ((ev.clientX - r.left) / r.width - 0.5) * 2;
     ty = ((ev.clientY - r.top) / r.height - 0.5) * 2;
     if (dragging && !reduced) { const dx = ev.clientX - dragX; dragX = ev.clientX;
       dragMoved += Math.abs(dx); dragVel = Math.max(-6, Math.min(6, dx * 0.045)); }
   }, { passive: true });
-  cv.addEventListener("pointerdown", ev => { dragging = true; dragX = ev.clientX; dragMoved = 0; }, { passive: true });
+  let tiltAsked = false;
+  cv.addEventListener("pointerdown", ev => { dragging = true; dragX = ev.clientX; dragMoved = 0;
+    if (!tiltAsked && !reduced && window.DeviceOrientationEvent &&
+        typeof DeviceOrientationEvent.requestPermission === "function") {
+      tiltAsked = true;
+      DeviceOrientationEvent.requestPermission().catch(() => {});
+    } }, { passive: true });
   ["pointerleave","pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,ev=>{
     if (t === "pointerup" && dragging && dragMoved < 6 && !reduced) dragVel += 1.6;
     dragging = false; tx=0; ty=0;
@@ -367,7 +381,7 @@ function init(cv, mini) {
   if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
   setTimeout(resize, 350);
 
-  let visible = true, rafOn = false;
+  let visible = true, rafOn = false, frameNo = 0;
   const clock = new THREE.Clock();
   function kick() { if (!rafOn && visible && !document.hidden) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
   new IntersectionObserver(en => { visible = en[0].isIntersecting; kick(); }).observe(cv);
@@ -394,7 +408,9 @@ function init(cv, mini) {
     if(!reduced){tubeG.rotation.z+=Math.sin(t*0.9)*0.008;gate.rotation.z=Math.sin(t*0.22)*0.02;
       glow.material.opacity=0.88+Math.sin(t*1.4)*0.12;const gs=1+Math.sin(t*0.7)*0.02;glow.scale.set(gs,gs,1);
       vaseG.rotation.z=Math.sin(t*0.8+1.3)*0.012;}
-    if (shake > 0.02 || shakeTarget) layoutSticks(t, shake); else if(!reduced) layoutSticks(t*0.06, 0.5);
+    frameNo++;
+    if (shake > 0.02 || shakeTarget) layoutSticks(t, shake);
+    else if (!reduced && frameNo % 4 === 0) layoutSticks(t*0.06, 0.5);
     lanterns.forEach(L => {
       L.g.rotation.z = reduced ? 0 : Math.sin(t * 0.8 + L.ph) * 0.045;
       L.g.rotation.x = reduced ? 0 : Math.cos(t * 0.63 + L.ph) * 0.03;
