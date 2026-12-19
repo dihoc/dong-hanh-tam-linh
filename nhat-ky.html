@@ -118,7 +118,7 @@ footer.site .brand{color:#173831!important}
 label:has(>input[type=radio]),label:has(>input[type=checkbox]){display:flex!important;align-items:center!important;min-height:48px!important}
 label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width:24px!important;height:24px!important}
 #recoveryOnce .shareCode{background:#241b12!important;color:#ffe9a8!important;border:1px solid #d9a94f!important}
-</style><style>/*kiemKhach2253: nut phu vung cham tu 48px*/.footRow button{min-height:48px;padding:10px 6px;font:inherit;cursor:pointer}</style><style>/*kiemKhach2253: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article,main .tk-card{opacity:1!important}</style><style>/*kiemKhach0017: nut phu >=48px chu ro, chu ghi chu muc*/.del,.footRow button{min-height:48px!important;padding:10px 14px!important;color:#A33E22!important;font-weight:700;background:transparent;border:1.5px solid #A33E22;border-radius:12px;cursor:pointer}.footRow span{color:#173831!important}.footRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}</style><style>/*kiemKhach0017: menu day 5 muc moi kho man hinh, bieu tuong 23px khong phong to*/.dh-bottomnav{display:grid!important}.dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}.dh-bottomnav a{min-height:56px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}</style><style>/*kiemKhach0148: menu day 5 muc moi kho, khong trung thanh tren; chu ro ngay khi tai, cam mo dan; link chan trang 48*/.dt-topbar{display:none!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr)}main,main *{opacity:1!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}</style></head><body>
+</style><style>/*kiemKhach2253: nut phu vung cham tu 48px*/.footRow button{min-height:48px;padding:10px 6px;font:inherit;cursor:pointer}</style><style>/*kiemKhach2253: chu ro ngay khi tai, cam mo dan/washed-out*/main h1,main h2,main .card,main section,main article,main .tk-card{opacity:1!important}</style><style>/*kiemKhach0017: nut phu >=48px chu ro, chu ghi chu muc*/.del,.footRow button{min-height:48px!important;padding:10px 14px!important;color:#A33E22!important;font-weight:700;background:transparent;border:1.5px solid #A33E22;border-radius:12px;cursor:pointer}.footRow span{color:#173831!important}.footRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}</style><style>/*kiemKhach0017: menu day 5 muc moi kho man hinh, bieu tuong 23px khong phong to*/.dh-bottomnav{display:grid!important}.dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}.dh-bottomnav a{min-height:56px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}</style><style>/*kiemKhach0148: menu day 5 muc moi kho, khong trung thanh tren; chu ro ngay khi tai, cam mo dan; link chan trang 48*/.dt-topbar{display:none!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr)}main,main *{opacity:1!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}</style><style>/*kiemKhach0231: nut xoa khong de chu ngay gio*/.entry small{display:block;margin-top:2px}.entry .del{display:inline-flex;margin-top:8px}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}</style></head><body>
 <a class="skip" href="#noi-dung">Mời con tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Hôm nay lòng con thế nào?</h1>
@@ -286,7 +286,7 @@ function render(){
   var del='<button class="del" type="button" data-del="'+x.kind+':'+x.idx+'">Xoá dòng này</button>';
   return '<div class="entry"><div><b>'+esc(x.title)+'</b><small>'+
    esc(fmtDate(x.date))+' · '+esc(x.topic)+'</small>'+del+'</div>'+pill+'</div>'}).join('');
- el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
+ el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){/*kiemKhach0231: xoa hai buoc, cham dau chi hoi lai, cham hai moi xoa han*/if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Con chắc chưa? Bấm lại để xoá hẳn';b.style.background='#A33E22';b.style.color='#fff';setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent='Xoá dòng này';b.style.background='transparent';b.style.color='#A33E22'}},6000);return}
   var p=b.getAttribute('data-del').split(':'),khoa=p[0]==='journal'?'dhtl_journal':'dhtl_readings';
   var a=load(khoa);a.splice(Number(p[1]),1);
   try{localStorage.setItem(khoa,JSON.stringify(a))}catch(e){}
@@ -307,7 +307,7 @@ $('saveBtn').onclick=function(){
  if(crisisText(t)){$('crisisBox').hidden=false;
   $('crisisBox').scrollIntoView({behavior:'smooth',block:'center'});return}
  $('crisisBox').hidden=true;
- if(!selected&&!t){$('saveNote').textContent='Con chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';return}
+ if(!selected&&!t){$('footNote').textContent='';$('saveNote').textContent='Con chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';return}
  var a=load('dhtl_journal');
  a.unshift({d:new Date().toLocaleString('vi-VN'),at:new Date().toISOString(),
   m:selected,t:t});
@@ -340,4 +340,10 @@ render();
 </script>
 <script src="ui.js?v=20261219chanTrang2246" data-base="" defer></script>
 <script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="dai-tu.js?v=20261219daiTu1840" defer></script></body></html>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="dai-tu.js?v=20261219daiTu1840" defer></script><script>/*kiemKhach0231: menu day ngoai ngu muc 4 la Hoi thay, khong phai Bai viet*/
+(function(){var L={en:"Ask the teacher",th:"ถามอาจารย์",ko:"선생님께 묻기",ja:"先生に聞く",es:"Preguntar al maestro"};
+var lang=new URLSearchParams(location.search).get("lang");if(!lang||!L[lang])return;
+function fix(){var a=document.querySelector('.dh-bottomnav a[data-key="book"]');if(!a)return;
+a.href="hoi-thay.html?lang="+lang;var sp=a.querySelector("span");if(sp)sp.textContent=L[lang];}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){fix();setTimeout(fix,600);});
+else{fix();setTimeout(fix,600);}})();</script></body></html>
