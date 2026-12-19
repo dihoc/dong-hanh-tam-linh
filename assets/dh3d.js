@@ -76,7 +76,7 @@ function init(cv, mini) {
     map: walnut, color: 0xa9763f, roughness: 0.58, clearcoat: 0.28, clearcoatRoughness: 0.5 });
   const woodTable = physMat({
     map: walnut, color: 0x6e4526, roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.4 });
-  woodTable.map = walnut.clone(); woodTable.map.repeat.set(3, 3); woodTable.map.needsUpdate = true;
+  if (!mini) { woodTable.map = walnut.clone(); woodTable.map.repeat.set(3, 3); woodTable.map.needsUpdate = true; }
   const gold = new THREE.MeshStandardMaterial({ color: 0xc99b4a, metalness: 0.92, roughness: 0.4 });
   const goldSoft = new THREE.MeshStandardMaterial({ color: 0xc99b4a, metalness: 0.9, roughness: 0.42 });
   const lacquer = physMat({ color: 0x7e2a1e, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.4 });
@@ -138,7 +138,7 @@ function init(cv, mini) {
     new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 40 : 72, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
-  const medTex = canvasTex(isBurner ? 64 : mini ? 512 : 1024, isBurner ? 64 : mini ? 512 : 1024, (x) => { if (isBurner) return; x.scale(mini ? 1 : 2, mini ? 1 : 2);
+  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 1024, isBurner ? 64 : mini ? 256 : 1024, (x) => { if (isBurner) return; x.scale(mini ? .5 : 2, mini ? .5 : 2);
     x.clearRect(0, 0, 512, 512);
     x.beginPath(); x.arc(256, 256, 238, 0, 7); x.fillStyle = "#8c2f22"; x.fill();
     x.lineWidth = 13; x.strokeStyle = "#d9a94f"; x.stroke();
@@ -152,10 +152,10 @@ function init(cv, mini) {
     x.fillStyle = "#f7e8c9"; x.font = "250px Georgia,'Times New Roman',serif";
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("福", 256, 268);
   });
-  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 48 : 80),
+  const med = new THREE.Mesh(new THREE.CircleGeometry(0.4, mini ? 32 : 80),
     physMat({ map: medTex, transparent: true, roughness: 0.52, clearcoat: 0.25 }));
   med.position.set(0, 1.02, 0.628); tubeG.add(med);
-  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 12, mini ? 36 : 64), gold));
+  const medRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.022, mini ? 8 : 12, mini ? 28 : 64), gold));
   medRing.position.copy(med.position); tubeG.add(medRing);
 
   /* ---- que xam (instanced) ---- */
@@ -266,7 +266,7 @@ function init(cv, mini) {
   addEventListener("dhtl-xam-hero", ev => { if (isTube && ev.detail) buildHero(ev.detail); });
 
   /* ---- den long ---- */
-  const lanternTex = canvasTex(mini ? 512 : 1024, mini ? 384 : 768, (x, w, h) => { x.scale(mini ? 1 : 2, mini ? 1 : 2); w = 512; h = 384;
+  const lanternTex = canvasTex(mini ? 256 : 1024, mini ? 192 : 768, (x, w, h) => { x.scale(mini ? .5 : 2, mini ? .5 : 2); w = 512; h = 384;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#c0442c"); g.addColorStop(0.5, "#e0583a"); g.addColorStop(1, "#a83a26");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
