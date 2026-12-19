@@ -139,6 +139,85 @@ function gridHTML(ds){
   "Số nhỏ góc phải là tuổi bắt đầu giai đoạn mười năm ở cung đó. <b>Chạm một cung để đọc luận chi tiết.</b></p>"+
   "<div id=\"lsZoom\" class=\"card\" hidden></div>";
  return html;}
+
+/* tuViSau0057: cach cuc + phoi hop sao tinh may tu tam phuong tu chinh
+   cua Menh (Menh, Tai Bach, Quan Loc, Thien Di). Mat khach loi thuong,
+   khong ten cach cuc, khong phan chac. Nguon doi chieu dieu kien:
+   etuvi.vn/kien-thuc/cach-cuc, soimenh.vn/cach-cuc-tu-vi (tu viet loi). */
+function cachCucText(fc,ds,ctx,scored){
+ if(ctx&&ctx.young)return "";
+ var menh=fc.palaces.find(function(p){return p.name==="Mệnh"});
+ if(!menh)return "";
+ var frame=fc.palaces.filter(function(p){return p.chi%4===menh.chi%4||p.chi===(menh.chi+6)%12});
+ var inFrame={},atMenh={};
+ frame.forEach(function(p){p.mainStars.forEach(function(s){inFrame[s.name]=s})});
+ menh.mainStars.forEach(function(s){atMenh[s.name]=s});
+ function has(names,map){return names.every(function(n){return !!map[n]})}
+ function anyAt(names){return names.some(function(n){return !!atMenh[n]})}
+ function bright(names){var b=names.map(function(n){return inFrame[n]&&inFrame[n].bright});
+  return b.some(function(x){return x==="M"||x==="V"})&&!b.some(function(x){return x==="H"})}
+ var parts=[];
+ if(has(["Tử Vi","Thiên Phủ"],atMenh))
+  parts.push("Nền của con thuộc dạng vững và có chỗ dựa: hai sao chủ về tổ chức và giữ của cùng đứng ở phần bản thân, con hợp việc cần uy tín, giấy tờ và tích luỹ dần, không hợp đánh cược một lần.");
+ else if(anyAt(["Tử Vi","Thiên Phủ","Vũ Khúc","Thiên Tướng"])&&
+   ["Tử Vi","Thiên Phủ","Vũ Khúc","Thiên Tướng"].filter(function(n){return inFrame[n]}).length>=3)
+  parts.push("Nền của con thiên về ổn định và tổ chức: quanh phần bản thân, tiền bạc, công việc và môi trường bên ngoài đều có sao chủ về quản lý, giữ của và nâng đỡ. Con đi đường dài, xây hệ thống và giữ chữ tín thì bền hơn chạy theo cơ hội ngắn.");
+ if(has(["Thiên Phủ","Thiên Tướng"],inFrame)&&!atMenh["Thiên Phủ"]&&!atMenh["Thiên Tướng"])
+  parts.push("Hai sao giữ của và nâng đỡ cùng chiếu về phần bản thân từ phía tiền bạc, công việc: con thường được người có vị trí đỡ lời, cơm áo không đến nỗi chật vật nếu con giữ nhịp chi tiêu đều.");
+ if(anyAt(["Thất Sát","Phá Quân","Tham Lang"])&&has(["Thất Sát","Phá Quân","Tham Lang"],inFrame))
+  parts.push("Nền của con thuộc dạng dám đổi và khai phá: phần bản thân, tiền bạc, công việc gắn với bộ sao thích thay đổi"+(bright(["Thất Sát","Phá Quân","Tham Lang"])?", các sao này đang sáng nên sức bật rõ":"")+". Con hợp môi trường cạnh tranh, việc mới, khởi nghiệp; điểm cần rèn là kiên nhẫn và quản trị cảm xúc, vì đời dễ nhiều chặng rẽ, càng về sau càng giữ được thành quả.");
+ if(anyAt(["Thiên Cơ","Thái Âm","Thiên Đồng","Thiên Lương"])&&
+   ["Thiên Cơ","Thái Âm","Thiên Đồng","Thiên Lương"].filter(function(n){return inFrame[n]}).length>=3)
+  parts.push("Nền của con thiên về trí tuệ, kế hoạch và chuyên môn: bộ sao học hỏi, chăm sóc và mưu tính cùng hội quanh phần bản thân. Con hợp nghiên cứu, giảng dạy, tham mưu, y tế, dịch vụ dựa vào tích luỹ; điểm cần chăm là dễ lo nghĩ và chần chừ khi phải đối đầu trực diện.");
+ if(has(["Cự Môn","Thái Dương"],inFrame)&&(atMenh["Cự Môn"]||atMenh["Thái Dương"]))
+  parts.push("Lời nói là công cụ chính của con: sao tranh biện đi cùng sao sáng rõ quanh phần bản thân, con hợp nghề dùng miệng và chữ, nhưng càng cần nói có chứng cứ, tránh thắng lời mà mất lòng người.");
+ if(has(["Thái Dương","Thái Âm"],inFrame)&&(atMenh["Thái Dương"]||atMenh["Thái Âm"]))
+  parts.push("Trong con có cả mặt hướng ra ngoài và mặt lặng bên trong cùng mạnh: ban ngày quyết đoán, lúc riêng lại cần yên tĩnh để hồi sức. Cân bằng hai nhịp này thì con bền.");
+ if(!menh.mainStars.length)
+  parts.push("Phần bản thân của con không có sao chính đứng riêng, thầy mượn sao phía đối diện để đọc: con dễ thích nghi theo môi trường, đi xa hoặc đổi môi trường thường mở đường hơn ở yên một chỗ, nhưng cần tự tạo nề nếp riêng để không bị cuốn theo người khác.");
+ /* Phoi hop sao: tu hoa nam sinh o cung nao, cat/sat hoi Menh,
+    Tuan/Triet tai Menh/Than, menh-cuc sinh khac, han chong han. */
+ var HOA_PLAIN={"Hoá Lộc":"đường tiền và duyên thuận","Hoá Quyền":"thế quyết định và trách nhiệm",
+  "Hoá Khoa":"danh tiếng và học hành","Hoá Kỵ":"chỗ hay vướng, cần gỡ chậm"};
+ var hoaAt={};
+ fc.palaces.forEach(function(p){p.stars.forEach(function(s){
+  if(s.hoa&&!hoaAt[s.hoa])hoaAt[s.hoa]={palace:p.name,plain:p.plain,star:s.name}})});
+ var hoaLines=Object.keys(HOA_PLAIN).filter(function(h){return hoaAt[h]}).map(function(h){
+  return HOA_PLAIN[h]+" nằm ở phần "+hoaAt[h].plain});
+ if(hoaLines.length)parts.push("Bốn dấu ấn của năm sinh của con: "+hoaLines.join("; ")+
+  ". Chỗ vướng không phải án xấu, nó chỉ là nơi con cần đi chậm và rõ ràng hơn.");
+ var CAT=["Lộc Tồn","Tả Phù","Hữu Bật","Thiên Khôi","Thiên Việt","Văn Xương","Văn Khúc"];
+ var SAT=["Kình Dương","Đà La","Hỏa Tinh","Linh Tinh","Địa Không","Địa Kiếp"];
+ var catN=0,satN=0;
+ frame.forEach(function(p){p.stars.forEach(function(s){
+  if(CAT.indexOf(s.name)>=0)catN++;if(SAT.indexOf(s.name)>=0)satN++})});
+ if(catN>=4)parts.push("Quanh phần bản thân của con có nhiều sao nâng đỡ ("+catN+" sao đỡ cùng hội): con dễ gặp người giúp đúng lúc, nhất là khi con chủ động nhờ và giữ chữ tín.");
+ if(satN>=3)parts.push("Quanh phần bản thân cũng có "+satN+" sao gây va chạm cùng hội: con cần tránh quyết lúc nóng, giấy tờ và lời hứa nên ghi rõ, đi chậm ở chặng đầu thì chặng sau nhẹ.");
+ var than=fc.palaces.find(function(p){return p.isThan});
+ function hasKhong(pl){return pl&&pl.stars.some(function(s){return s.name==="Tuần Không"||s.name==="Triệt Không"})}
+ if(hasKhong(menh))parts.push("Phần bản thân của con có dấu ngắt quãng: đời con thường có một chặng đổi hướng rõ, trước chặng ấy tích luỹ chậm, qua rồi mới thông. Con đừng tự so mình với người đi thẳng một đường.");
+ if(than&&than.name!=="Mệnh"&&hasKhong(than))parts.push("Phần gây dựng về sau của con cũng có dấu ngắt quãng ở "+than.plain+": chặng sau con đổi cách làm một lần rồi mới bền.");
+ var GEN={"Kim":"Thuỷ","Thuỷ":"Mộc","Mộc":"Hoả","Hoả":"Thổ","Thổ":"Kim"};
+ var CTL={"Kim":"Mộc","Mộc":"Thổ","Thổ":"Thuỷ","Thuỷ":"Hoả","Hoả":"Kim"};
+ var me=ds.yearNapAmEl,ce=ds.chart.cucEl;
+ if(me&&ce){
+  if(GEN[ce]===me)parts.push("Nhịp đời nâng bản mệnh của con: hoàn cảnh thường nuôi con lớn dần, con càng đi càng có nền.");
+  else if(GEN[me]===ce)parts.push("Bản mệnh của con nuôi nhịp đời: con hay phải bỏ công trước, thành quả đến sau, nên giữ sức và đừng ôm hết một mình.");
+  else if(CTL[ce]===me)parts.push("Nhịp đời có phần ép bản mệnh của con: con trưởng thành qua thử thách, chọn việc vừa sức và có người đỡ thì đi xa hơn.");
+  else if(CTL[me]===ce)parts.push("Bản mệnh của con thắng nhịp đời: con tự tạo được đường đi, nhưng cần tránh cứng quá mà mất người đồng hành.");
+  else parts.push("Bản mệnh và nhịp đời của con cùng một hành: con đi đều, hợp việc bền bỉ một hướng.");}
+ if(ds.chart.daiVan&&fc.daiVans[ds.chart.daiVan.index]&&scored){
+  var dv=fc.daiVans[ds.chart.daiVan.index];
+  var dvPl=fc.palaces.find(function(p){return p.name===dv.palace});
+  var lnPl=fc.palaces.find(function(p){return p.plain===fc.luuNien.plain});
+  if(dvPl&&lnPl){
+   var a=scored[dvPl.name],b=scored[lnPl.name];
+   if(a>=6&&b<=5)parts.push("Chặng mười năm hiện tại của con là nền tốt, riêng năm nay có chỗ chậm lại: con giữ nhịp, đừng vì một năm chậm mà đổi cả hướng dài.");
+   else if(a<=5&&b>=6)parts.push("Chặng mười năm hiện tại của con hơi nặng nền, nhưng năm nay mở một cửa sổ thuận: việc cần quyết thì tranh thủ trong năm này, vẫn giữ đường lui.");
+   else if(a>=6&&b>=6)parts.push("Chặng mười năm và năm nay của con cùng thuận: đây là khoảng con nên dấn thêm một bước đã chuẩn bị kỹ.");
+   else if(a<=5&&b<=5)parts.push("Chặng mười năm và năm nay của con cùng cần chăm: con ưu tiên giữ sức, giữ tiền dự phòng và giấy tờ rõ ràng, hoãn việc mạo hiểm lớn.");}}
+ return parts.join(" ");
+}
 function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf(ctx);
  var fc=ds.fullChart,menhChi=ds.chart.menhChi;
  var scored={};fc.palaces.forEach(function(p){scored[p.name]=score(p,fc,menhChi)});
@@ -160,6 +239,7 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
   "</b>. Phần cần chăm hơn là <b>"+rankPool.slice(-3).reverse().map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
   "</b>. Điểm chỉ để biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời người. Thầy làm tròn điểm thành số nguyên, vì đây chỉ là mức tham khảo, không phải số đo chính xác."+
   (ctx.young?" Bé còn nhỏ nên thầy không xếp hạng chuyện hôn nhân, tiền bạc và nghề nghiệp cho bé. Thầy xem sinh hoạt, sở thích và cách bé giao tiếp trước.":"")+"</p></section>";
+ var ccTxt=cachCucText(fc,ds,ctx,scored);if(ccTxt)html+="<section id=\"ls-cach-cuc\"><h3>Nền lá số của con</h3><p>"+esc(ccTxt)+"</p></section>";
  if(ctx.young){
   html+="<section id=\"ls-sinh-hoat-va-so-thich-cua-be\"><h3>Sinh hoạt và sở thích của bé</h3>"+
   "<p><b>Sinh hoạt:</b> giữ giờ ngủ, giờ ăn và giờ chơi đều đặn mỗi ngày. Bé ngủ đủ thì ban ngày tỉnh táo, ít cáu và học nhanh hơn.</p>"+
