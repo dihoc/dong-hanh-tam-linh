@@ -328,6 +328,9 @@ html body.homeApp:not(.xamShowResult) #xamWish{min-height:48px!important;padding
 html body.homeApp:not(.xamShowResult) #xamBtn{min-height:56px!important}
 html body.homeApp:not(.xamShowResult) #xamMsg{min-height:0!important;margin-top:5px!important;font-size:14.5px!important}
 html body.homeApp.xamShowResult #xamScene{height:min(38svh,340px)!important;min-height:230px!important}
+/* qt72ua khung dien thoai: ban phim mo khi go viec khan thi an dau trang,
+   canh + nut lac khong bi ban phim che. */
+html body.homeApp:not(.xamShowResult):focus-within .xamHead{display:none!important}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219k"></head>
 <body class="homeApp">
@@ -910,6 +913,7 @@ let fuPendingRef=null;
     document.getElementById("xamScene").scrollIntoView({behavior:"auto",block:"center"});
     lockScroll();
     dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
+    btn.disabled=true; btn.textContent="Quẻ đã rơi ra, con xem tên quẻ nhé";
     msg.textContent="Quẻ xăm của con đây: số "+d.stick.so+", "+d.stick.ten+", hạng "+d.stick.hangTen+".";
     setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:(ms||4600)); }
   function show(d,already){ hideStick(); unlockScroll(); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
@@ -1043,8 +1047,10 @@ let fuPendingRef=null;
   }
   btn.onclick=ritual;
   hideResult(); /* mo trang khong hien ket qua, ke ca que hom nay cu */
+  /* qt72ua may yeu: 3D tai cham thi hien ong du phong sau 1,2 giay,
+     khong de canh trong 6 giay; 3D len sau tu go du phong (dh3d). */
   setTimeout(()=>{ if(!document.body.classList.contains("xam3d-on"))
-    document.body.classList.add("xam3d-fail"); },6000);
+    document.body.classList.add("xam3d-fail"); },1200);
 
   const scene=$("xamScene");
   if(scene&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
