@@ -215,7 +215,7 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <option value="">Con chưa rõ múi giờ nơi sinh</option>
 </select></label>
 <p class="reassure" style="text-align:left">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số, và thầy ghi rõ giờ gốc cùng giờ đã quy đổi ở phần kết quả. Con chưa rõ múi giờ thì chọn ý cuối, thầy lập theo đúng giờ con ghi, chưa quy đổi, và thầy ghi rõ điều đó để con không hiểu lầm.</p>
-<p class="reassure">Chưa biết giờ sinh thì thầy chưa lập lá số được, vì thiếu giờ là thiếu một mốc quan trọng, lập ra sẽ sai. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại lúc đó sáng hay tối, gần bữa cơm nào rồi sang trang Hỏi thầy kể thầy nghe, thầy thu hẹp dần giúp con. </p>
+<p class="reassure" id="chuaBietGio">Chưa biết giờ sinh thì thầy chưa lập lá số được, vì thiếu giờ là thiếu một mốc quan trọng, lập ra sẽ sai. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại lúc đó sáng hay tối, gần bữa cơm nào rồi sang trang Hỏi thầy kể thầy nghe, thầy thu hẹp dần giúp con. </p>
 <button class="bigBtn" type="submit">Lập lá số cho con</button>
 <p class="reassure">Ngày giờ sinh của con chỉ dùng để lập lá số này và được giữ bí mật. Con chưa nhớ giờ sinh thì đừng đoán giờ nhé, thầy chưa lập lá số vội. Con cứ kể thầy nghe những mốc con nhớ được, thầy thu hẹp dần giúp con.</p>
 </form>
@@ -226,7 +226,7 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 <footer><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
-<script src="ui.js?v=20261219chanTrang2246" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261220kiemKhach0211"></script>
+<script src="ui.js?v=20261220kiemKhach0326" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261218c"></script><script src="tuvi-page.js?v=20261220kiemKhach0211"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261219chanTrang2246" defer></script>
 <!-- laSo1832 --><script src="dai-tu.js?v=20261219daiTu1840" defer></script><script>/*kiemKhach2018: loi bao thieu du kien bang tieng Viet tai cho, khong de trinh duyet bao tieng Anh*/
 (function(){var f=document.getElementById('lsForm');if(!f)return;
@@ -234,4 +234,4 @@ var loi={day:'Con ghi ngày sinh giúp thầy nhé.',month:'Con ghi tháng sinh 
 Object.keys(loi).forEach(function(n){var els=f.querySelectorAll('[name="'+n+'"]');
 els.forEach(function(el){el.addEventListener('invalid',function(){el.setCustomValidity(loi[n]);});
 ['input','change'].forEach(function(ev){el.addEventListener(ev,function(){els.forEach(function(x){x.setCustomValidity('');});});}); /*kiemKhach2200: xoa loi ca nhom radio, chon Nu khong con ket loi o o Nam*/});});
-})();</script></body></html>
+})();</script><script>/*kiemKhach0326: an doan chua biet gio khi da nhap gio*/(function(){var f=document.getElementById('lsForm'),n=document.getElementById('chuaBietGio');if(!f||!n)return;function upd(){var h=f.querySelector('[name="hourExact"]'),c=f.querySelector('[name="hourChi"]');n.style.display=((h&&h.value.trim()!=='')||(c&&c.value))?'none':'';}['input','change'].forEach(function(ev){f.addEventListener(ev,upd);});upd();})();</script></body></html>
