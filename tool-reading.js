@@ -20,7 +20,7 @@ window.DHToolReading={
     .concat(reading.sections.map(function(s){return s.title+": "+s.body;}))
     .concat([reading.closing,reading.question]).join("\n").slice(0,3500);
   }
-  function loginBox(q,box){
+  function loginBox(q,box){/*kiemKhach0248: hop dang nhap da co san thi cuon toi do, khong ve hop thu hai*/var old=document.querySelector("#toolFu .palmLogin");if(old){try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
    try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}
    box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p>'
     +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
