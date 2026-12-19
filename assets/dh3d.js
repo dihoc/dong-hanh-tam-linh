@@ -84,14 +84,14 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 6, mini ? 36 : 48), gold));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 6, mini ? 32 : 40), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
   const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 18 : 24),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
-  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 28 : 32), woodTable));
+  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 24 : 28), woodTable));
   table.position.y = -0.1; root.add(table);
   const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 6, mini ? 24 : 28), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
@@ -121,7 +121,7 @@ function init(cv, mini) {
   const profile = [[0.001, 0], [0.52, 0], [0.62, 0.05], [0.66, 0.16], [0.63, 0.34],
     [0.615, 0.95], [0.63, 1.42], [0.68, 1.56], [0.68, 1.66], [0.60, 1.72], [0.52, 1.72], [0.52, 1.58]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 36 : 40), woodDark));
+  const tube = shadowed(new THREE.Mesh(new THREE.LatheGeometry(profile, mini ? 32 : 36), woodDark));
   tubeG.add(tube);
   const inner = new THREE.Mesh(new THREE.CircleGeometry(0.52, mini ? 20 : 24),
     new THREE.MeshStandardMaterial({ color: 0x1c0f06, roughness: 1 }));
@@ -131,7 +131,7 @@ function init(cv, mini) {
     band.rotation.x = Math.PI / 2; band.position.y = y; tubeG.add(band);
   });
   const redBand = shadowed(new THREE.Mesh(
-    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 20 : 28, 1, true), lacquer));
+    new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 18 : 24, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
   const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 384, isBurner ? 64 : mini ? 256 : 384, (x) => { if (isBurner) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
@@ -339,7 +339,7 @@ function init(cv, mini) {
   bowlG.add(shadowed(new THREE.Mesh(
     new THREE.LatheGeometry(bowlProfile, mini ? 18 : 28), bronzeMat)));
   [[0.355, 0.392], [0.145, 0.352]].forEach(([y, r]) => { /* dai dong noi */
-    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 6, mini ? 20 : 32), bronzeDark));
+    const band = shadowed(new THREE.Mesh(new THREE.TorusGeometry(r, 0.013, 6, mini ? 16 : 24), bronzeDark));
     band.rotation.x = Math.PI / 2; band.position.y = y; bowlG.add(band);
   });
   const footRing = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, 6, mini ? 16 : 24), bronzeDark));
@@ -392,10 +392,10 @@ function init(cv, mini) {
     g.addColorStop(0, "rgba(70,58,40,.55)"); g.addColorStop(1, "rgba(70,58,40,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 12 : 18, mini ? 7 : 9),
+  const ash = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.32, mini ? 12 : 16, mini ? 7 : 8),
     new THREE.MeshStandardMaterial({ map: ashTex, roughness: 1 })));
   ash.scale.y = 0.30; ash.position.y = 0.405; bowlG.add(ash);
-  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 6, mini ? 16 : 24),
+  const tapRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 6, mini ? 16 : 20),
     new THREE.MeshBasicMaterial({ color: 0xd9a94f, transparent: true, opacity: 0.8 }));
   tapRing.rotation.x = Math.PI / 2; tapRing.position.set(0, 0.04, bowlG.position.z); if (!bowlHidden) root.add(tapRing);
   const emberLight = bowlHidden ? { intensity: 0 } : new THREE.PointLight(0xff6a2a, 0, 3.2, 2);
@@ -462,7 +462,7 @@ function init(cv, mini) {
   /* vong tro khi cay nhang cam xuong. CAM sprite khoi/bui trang: 30 sprite
      opacity .85 scale lon bay len mieng ong chong thanh cuc sang trang che
      que (thay phe 11:34, 12:21 ba lan) - da xoa han khoi ma moi duong. */
-  const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, 6, mini ? 16 : 24),
+  const ashRipple = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, 6, mini ? 16 : 20),
     new THREE.MeshBasicMaterial({ color: 0xe8dcc2, transparent: true, opacity: 0, depthWrite: false }));
   ashRipple.rotation.x = Math.PI / 2; ashRipple.visible = false; if (!bowlHidden) root.add(ashRipple);
   let rippleT = 9;
@@ -603,6 +603,7 @@ function init(cv, mini) {
 
   let visible = true, rafOn = false, frameNo = 0, swayVal = 0, bobVal = 0, tiltVal = 0;
   let lastCamX = NaN, lastCamY = NaN, lastCamZ = NaN, dustLvl = -1;
+  let incenseSeen = true, tapSeen = -1;
   const clock = new THREE.Clock();
   function kick() { if (!rafOn && visible && !document.hidden && !ctxLost) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
   new IntersectionObserver(en => { visible = en[0].isIntersecting && en[0].intersectionRatio >= 0.02; kick(); }, { threshold: [0, 0.02] }).observe(cv);
@@ -656,6 +657,7 @@ function init(cv, mini) {
     }
     { const smT = litCount/3; if (Math.abs(smT-smokeAmt)>0.0001) smokeAmt += (smT-smokeAmt)*(1-Math.exp(-dt*1.6)); else smokeAmt = smT; }
     /* nhang bay vao cam xuong tro: bay vong cung -> cam dip -> nay rung tat dan */
+    if (litCount > 0 || incenseSeen) { incenseSeen = litCount > 0;
     for (let ii = 0; ii < incenseSticks.length; ii++) { const st = incenseSticks[ii];
       const should = ii < litCount;
       if (should && st.state === 0) {
@@ -697,20 +699,21 @@ function init(cv, mini) {
       if (st.emberOn !== on) { st.emberOn = on;
         st.emberMat.color.setHex(on ? 0xff6a2a : 0x8a5a3a);
         if (!on) { st.emberMat.emissiveIntensity = 0.04; st.glowSp.material.opacity = 0; } }
-    }
+    } }
     if (rippleT < 1) { rippleT += dt / 0.7;
       const rk = Math.min(1, rippleT), rs = 1 + rk * 3.4;
       ashRipple.scale.set(rs, rs, 1);
       ashRipple.material.opacity = (1 - rk) * 0.65;
       ashRipple.visible = rk < 1; }
-    tapRing.visible = (isBurner || isAltar) && litCount < 3;
+    if (tapSeen !== litCount) { tapSeen = litCount;
+      tapRing.visible = (isBurner || isAltar) && litCount < 3; }
     if (tapRing.visible && !reduced && decoTick) { const tp = Math.sin(t * 2.6), pu = 1 + tp * 0.07;
       tapRing.scale.set(pu, pu, 1); tapRing.material.opacity = 0.55 + tp * 0.3; }
     if (decoTick || reduced) emberLight.intensity = ((isTube && !isAltar) || smokeAmt < 0.001) ? 0 : smokeAmt * (reduced ? 2.2 : 2.2 + Math.sin(t * 3.4) * 0.5);
     if (dustLvl !== quality.level) { dustLvl = quality.level;
       dust.visible = quality.level < 2;
       dustGeo.setDrawRange(0, mini ? (quality.level ? 40 : 60) : (quality.level ? 90 : 190)); }
-    if (dust.visible) { dust.rotation.y = reduced ? 0 : t * 0.016;
+    if (dust.visible) { if (decoTick) dust.rotation.y = reduced ? 0 : t * 0.016;
       if(!reduced&&decoTick){dust.material.opacity=0.34+Math.sin(t*2.1)*0.1;dust.material.size=0.026+Math.sin(t*1.7)*0.005;}
       if(reduced||!(mini||idleScene)||frameNo%2===0) dust.position.y = reduced ? 0 : Math.sin(t * 0.4) * 0.05; }
     if (fallT >= 0 && fallT <= 1) {
