@@ -22,7 +22,7 @@
 #sdtPurpose{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:14px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0;min-height:56px}
 .lh-login{background:#fff7e0;border:2px solid #d9a94f;border-radius:12px;padding:16px;margin-top:10px;color:#2b2118}
 .lh-login .btn{margin-top:10px}main{padding-top:18px!important}h1{font-size:28px;margin:6px 0}
-</style></head><body data-funnel-page="xem-so-dien-thoai-hop-menh"><a class="skip" href="#main">Con bấm vào đây để tới nội dung chính nhé</a><main id="main"><h1>Xem số điện thoại hợp mệnh</h1><p>Thầy xem miễn phí ngay tại đây số này hợp với con ở mặt nào, chưa hợp ở mặt nào.</p><div class="card" id="sdtFree">
+</style></head><body data-funnel-page="xem-so-dien-thoai-hop-menh"><a class="skip" href="#main">Con bấm vào đây để tới nội dung chính nhé</a><main id="main"><h1>Xem số điện thoại hợp mệnh</h1><p>Thầy xem miễn phí ngay tại đây số này hợp ở mặt nào, chưa hợp ở mặt nào.</p><div class="card" id="sdtFree">
 <p>Con ghi số dạng 0 hay +84 đều ra cùng một kết quả.</p>
 <label for="sdtInput" style="font-weight:700">Số điện thoại của con</label>
 <input id="sdtInput" inputmode="tel" autocomplete="tel" placeholder="Ví dụ 0901234567" style="width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:14px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0">
@@ -30,8 +30,8 @@
 <p id="sdtMsg" aria-live="polite" style="font-weight:700"></p>
 <div id="sdtResult" hidden></div>
 <div id="sdtCombo" hidden style="background:#fff7e0;border:2px solid #d9a94f;border-radius:12px;padding:16px;margin-top:14px">
-<p style="margin:0 0 10px"><b>Muốn biết số này có hợp với chính tử vi của con không?</b> Thầy xem số này đi cùng ngày giờ sinh, mệnh và thời vận của con ra sao, luận riêng cho con.</p>
-<button type="button" class="btn" id="sdtComboBtn" style="border:0;cursor:pointer">Xem kết hợp tử vi của con · 10 điểm</button>
+<p style="margin:0 0 10px"><b>Muốn thầy xem kỹ hơn cho riêng con không?</b> Phần trên xét dãy số theo mặt con chọn. Phần mở thêm xét số này đi cùng ngày giờ sinh của con, lúc đó thầy mới nói rõ số có hợp với chính con hay không.</p>
+<button type="button" class="btn" id="sdtComboBtn" style="border:0;cursor:pointer">Xem kỹ cho riêng con · 10 điểm</button>
 <p id="sdtComboMsg" aria-live="polite" style="font-weight:700"></p>
 <div id="sdtComboResult" style="white-space:pre-wrap;font-size:18px;line-height:1.75"></div>
 </div></div><h2>Con hay hỏi thầy</h2><details><summary>Xem số điện thoại hợp mệnh ở đây có mất phí không?</summary><p>Con đọc phần đầu miễn phí. Nếu con muốn hỏi thầy thêm, con dùng 10 điểm.</p></details><details><summary>Số chưa hợp thì con có phải đổi số ngay không?</summary><p>Không cần đổi vội. Con đọc gợi ý trước rồi tự cân nhắc, vì đổi số còn nhiều việc đi kèm.</p></details><section class="card" style="margin-top:18px"><h2>Chia sẻ cho bạn bè cùng xem</h2><div data-dh-share=""></div></section>
@@ -109,16 +109,54 @@ function dayCanChi(date){
  var can=((jd+9)%10+10)%10, chi=((jd+1)%12+12)%12;
  return {can:can,chi:chi,text:CAN[can]+" "+CHI[chi],d:vn.getUTCDate(),m:vn.getUTCMonth()+1,y:vn.getUTCFullYear()};
 }
-function monthChi(date){
- var vn=new Date(date.getTime()+7*3600*1000);
- var md=(vn.getUTCMonth()+1)*100+vn.getUTCDate();
- /* nguyet kien theo tiet khi, moc xap xi */
- var marks=[[104,"Sửu"],[204,"Dần"],[305,"Mão"],[404,"Thìn"],[505,"Tỵ"],[605,"Ngọ"],[707,"Mùi"],[807,"Thân"],[907,"Dậu"],[1008,"Tuất"],[1107,"Hợi"],[1207,"Tý"]];
- var cur="Tý";
- for(var i=0;i<marks.length;i++){if(md>=marks[i][0])cur=marks[i][1];}
- if(md<104)cur="Tý";
- return cur;
+/* sdt1833: moc thang theo thoi diem giao tiet that cua tung nam.
+   Kinh do mat troi bieu kien (cong thuc thien van rut gon, sai so khoang
+   muoi phut); 12 tiet mo thang o kinh do 285,315,345,15,45,75,105,135,
+   165,195,225,255 do. Thoi diem tinh theo UTC roi doi gio Viet Nam
+   (UTC+7) khi hien thi/kiem; so sanh bang moc thoi gian tuyet doi nen
+   dung ca truoc/dung/sau gio giao tiet, khong dung ngay co dinh.
+   Kiem 2026: Tieu Han 05/01 15:23 gio VN, Thanh Minh 05/04 khoang
+   01:31-01:40 gio VN. Gan moc (<=12 gio) giam khang dinh o mat khach. */
+var TIET_MO_THANG=[[285,"Sửu",1,5],[315,"Dần",2,4],[345,"Mão",3,6],
+ [15,"Thìn",4,5],[45,"Tỵ",5,6],[75,"Ngọ",6,6],[105,"Mùi",7,7],
+ [135,"Thân",8,8],[165,"Dậu",9,8],[195,"Tuất",10,9],[225,"Hợi",11,8],
+ [255,"Tý",12,7]];
+function sunLonDeg(t){
+ var d=(t-Date.UTC(2000,0,1,12))/86400000;
+ var g=(357.529+0.98560028*d)*Math.PI/180;
+ var lon=280.459+0.98564736*d+1.915*Math.sin(g)+0.020*Math.sin(2*g);
+ return ((lon%360)+360)%360;
 }
+function tietKhiTime(year,idx){
+ var spec=TIET_MO_THANG[idx];
+ var nominal=Date.UTC(year,spec[2]-1,spec[3]);
+ var lo=nominal-3*86400000,hi=nominal+3*86400000;
+ function diff(t){return ((sunLonDeg(t)-spec[0]+540)%360)-180;}
+ for(var i=0;i<60;i++){var mid=(lo+hi)/2;if(diff(mid)<0)lo=mid;else hi=mid;}
+ return hi;
+}
+var tietCache={};
+function monthChiInfo(date){
+ var t=date.getTime();
+ var vnYear=new Date(t+7*3600*1000).getUTCFullYear();
+ var terms=[];
+ for(var y=vnYear-1;y<=vnYear+1;y++){
+  if(!tietCache[y]){
+   tietCache[y]=TIET_MO_THANG.map(function(spec,idx){
+    return {time:tietKhiTime(y,idx),chi:spec[1]};
+   });
+  }
+  terms=terms.concat(tietCache[y]);
+ }
+ terms.sort(function(a,b){return a.time-b.time;});
+ var cur=terms[0],nearMs=Infinity;
+ for(var i=0;i<terms.length;i++){
+  if(terms[i].time<=t)cur=terms[i];
+  nearMs=Math.min(nearMs,Math.abs(t-terms[i].time));
+ }
+ return {chi:cur.chi,nearHours:nearMs/3600000};
+}
+function monthChi(date){return monthChiInfo(date).chi;}
 var LUC_THAN=["Thanh Long","Chu Tước","Câu Trần","Đằng Xà","Bạch Hổ","Huyền Vũ"];
 function lucThanStart(can){return [0,0,1,1,2,3,4,4,5,5][can];}
 function vuongSuy(monthEl,el){
@@ -140,7 +178,7 @@ function buildQue(up,lo,moving,date){
  var pal=PALACE[up+"-"+lo];
  var palEl=TRI[pal.palace].el;
  var lines=TRI[lo].lines.concat(TRI[up].lines);
- var dc=dayCanChi(date), mChi=monthChi(date), mEl=CHI_EL[mChi];
+ var dc=dayCanChi(date), mInfo=monthChiInfo(date), mChi=mInfo.chi, mEl=CHI_EL[mChi];
  var start=(dc.chi-dc.can%12+12)%12;
  var khong=[CHI[(start+10)%12],CHI[(start+11)%12]];
  var ls0=lucThanStart(dc.can);
@@ -169,7 +207,7 @@ function buildQue(up,lo,moving,date){
   tien:TIEN[dong.chi]===bchi,thoai:TIEN[bchi]===dong.chi,
   phan:CHI[(CHI.indexOf(dong.chi)+6)%12]===bchi,phuc:dong.chi===bchi};
  return {up:up,lo:lo,moving:moving,palace:pal,palEl:palEl,rows:rows,bien:bien,
-  day:dc,monthChi:mChi,monthEl:mEl,khong:khong};
+  day:dc,monthChi:mChi,monthEl:mEl,khong:khong,nearTermHours:mInfo.nearHours};
 }
 function phucThan(q,thanName){
  var present=q.rows.filter(function(r){return r.than===thanName;});
@@ -182,7 +220,7 @@ function phucThan(q,thanName){
  }
  return null;
 }
-if(typeof module!=="undefined")module.exports={TRI:TRI,PALACE:PALACE,buildQue:buildQue,phucThan:phucThan,dayCanChi:dayCanChi,monthChi:monthChi};
+if(typeof module!=="undefined")module.exports={TRI:TRI,PALACE:PALACE,buildQue:buildQue,phucThan:phucThan,dayCanChi:dayCanChi,monthChi:monthChi,monthChiInfo:monthChiInfo,tietKhiTime:tietKhiTime};
 
 var MAT_Y={"Phụ Mẫu":"liên lạc, tin tức, giấy tờ và chỗ dựa","Huynh Đệ":"bạn bè, đồng nghiệp, người cùng chia phần","Tử Tôn":"sự thư thái, niềm vui và phúc khí","Thê Tài":"tiền bạc, tài sản, khách hàng và cái con nắm được","Quan Quỷ":"công việc, trách nhiệm, cấp trên và áp lực phải gánh"};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -272,6 +310,9 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
   "Sau hai tuần, nếu việc vẫn vướng như phần lưu ý, con đổi số khi có dịp gần nhất.",
   "Khi đã có số mới, con nhập số mới vào đây xem trước, hợp rồi mới dùng lâu dài."][level];
  var verdict=levelTitle+" "+levelWhy;
+ var nearNote=(q.nearTermHours<=12)
+  ?"Con xem đúng lúc ngày đang chuyển nhịp, phần xét theo thời gian còn sát mốc nên kết quả có thể đổi nhẹ sau ít giờ. Con xem lại vào ngày mai sẽ chắc hơn, đừng quyết giữ hay đổi chỉ vì lần xem sát mốc này."
+  :"";
  function matPara(name,label){
   var di=dungInfo(q,name);
   if(di.rows.length){
@@ -290,7 +331,8 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
   ["Kết quả chính",true,
    "<p><b>"+levelTitle+"</b> "+levelWhy+"</p>"
    +"<p>"+levelNext+" "+levelRetry+"</p>"
-   +"<p>Thầy xét riêng mặt con chọn là <b>"+pur[0]+"</b> trước, rồi nhìn thêm công việc, tiền bạc, liên lạc và người đối diện ở các mục dưới. Kết quả này nói về dãy số và thời gian con xem, chưa xét ngày giờ sinh của chính con.</p>"],
+   +"<p>Thầy xét riêng mặt con chọn là <b>"+pur[0]+"</b> trước, rồi nhìn thêm công việc, tiền bạc, liên lạc và người đối diện ở các mục dưới. Kết quả này nói về dãy số và thời gian con xem, chưa xét ngày giờ sinh của chính con.</p>"
+   +(nearNote?"<p>"+nearNote+"</p>":"")],
   ["Công việc",true,matPara("Quan Quỷ","Công việc")
    +"<p>Khi dùng số này cho việc làm ăn hay xin việc, con nói rõ ràng từ đầu, hẹn gì ghi lại bằng tin nhắn để khỏi quên.</p>"],
   ["Tiền bạc",false,matPara("Thê Tài","Tiền bạc")
@@ -312,7 +354,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
   ["Chặng thử và kết luận",false,
    "<p>Thầy gợi ý con thử số này một chặng ngắn trước khi chốt việc lớn: dùng cho việc "+pur[0]+" trong khoảng một đến hai tuần, ghi lại ba điều — người ta có đáp lại nhanh không, việc có trôi không, tiền và giấy tờ có rõ không.</p>"
    +"<p><b>Nên làm:</b> dùng số cho việc đúng mặt thuận, nói rõ ràng từ đầu, giữ giấy tờ và lời hứa bằng văn bản. <b>Nên chậm:</b> chốt tiền lớn, ký kết, đổi số hàng loạt khi kết quả còn chưa rõ. <b>Nên tránh:</b> đổi số chỉ vì một lần xem, vì đổi số kéo theo ngân hàng, giấy tờ, người thân. Thầy không hù con đổi số.</p>"
-   +"<p><b>Kết luận của thầy:</b> "+levelTitle+" "+levelNext+" "+levelRetry+" Phần xem kết hợp với ngày giờ sinh của chính con ở dưới sẽ nói rõ hơn số này đi cùng mệnh và thời vận của con ra sao.</p>"]
+   +"<p><b>Kết luận của thầy:</b> "+levelTitle+" "+levelNext+" "+levelRetry+" Phần mở thêm ở dưới xét số này cùng ngày giờ sinh của con.</p>"]
  ];
  var chips=sections.map(function(s,i){return "<a class='lh-chip' href='#lh-sec-"+i+"'>"+s[0]+"</a>";}).join("");
  var body=sections.map(function(s,i){
@@ -321,6 +363,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
  return "<div class='lh-sum' data-ket-luan='"+levelKey+"'><p class='lh-sum-title'>"+levelTitle+"</p>"
   +"<p>Số "+masked+" · mặt con chọn: "+pur[0]+". "+levelWhy+"</p>"
   +"<p>"+levelNext+" "+levelRetry+"</p>"
+  +(nearNote?"<p>"+nearNote+"</p>":"")
   +"<p><span class='lh-tag lh-tag-thuan'>Thuận "+thuan.length+"</span> <span class='lh-tag lh-tag-luu'>Lưu ý "+luu.length+"</span></p></div>"
   +"<nav class='lh-chips' aria-label='Mục kết quả'>"+chips+"</nav>"+body;
 }
@@ -336,41 +379,125 @@ var inp=document.getElementById("sdtInput"),btn=document.getElementById("sdtBtn"
 msg=document.getElementById("sdtMsg"),res=document.getElementById("sdtResult"),
 combo=document.getElementById("sdtCombo"),cbtn=document.getElementById("sdtComboBtn"),
 cmsg=document.getElementById("sdtComboMsg"),cres=document.getElementById("sdtComboResult");
-var confirmed="";function digits(){var d=inp.value.replace(/[\s.()-]/g,"");if(d.indexOf("+84")===0)d="0"+d.slice(3);else if(d.indexOf("0084")===0)d="0"+d.slice(4);return d;}
+var confirmed="",confirmedPurpose="";
+/* sdt1833 P1/21/41: moi luot mo the co ma luot rieng. Doi so hoac doi
+   muc dich thi tang ma luot, xoa sach the/thong bao/ket qua cu; phan hoi
+   cua luot cu ve muon khong hien duoi so moi. Mat mang thi giu nguyen
+   ma doi chieu cua cung so de thu lai khong tru hai lan, va khong
+   khang dinh da tru hay chua khi chua co xac nhan. */
+var comboSeq=0;
+var comboRefByPhone={};
+function digits(){var d=inp.value.replace(/[\s.()-]/g,"");if(d.indexOf("+84")===0)d="0"+d.slice(3);else if(d.indexOf("0084")===0)d="0"+d.slice(4);return d;}
 function soChuaDung(){var raw=inp.value.replace(/[\s.()-]/g,"");var rest=raw.indexOf("+84")===0?raw.slice(3):(raw.indexOf("0084")===0?raw.slice(4):raw);return /\D/.test(rest);}
-var purSel=document.getElementById("sdtPurpose");if(purSel)purSel.addEventListener("change",function(){if(confirmed){res.hidden=true;combo.hidden=true;confirmed="";msg.textContent="Con vừa đổi mục đích dùng số, thầy ẩn luận cũ để con khỏi nhầm. Con bấm xem lại nhé.";}});inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();btn.click();}});inp.addEventListener("input",function(){if(confirmed&&digits()!==confirmed){res.hidden=true;combo.hidden=true;confirmed="";cres.textContent="";msg.textContent="Con vừa đổi số, thầy đã ẩn kết quả cũ để con khỏi nhầm. Con bấm xem lại nhé.";}});btn.onclick=function(){  var d=digits();  if(soChuaDung()){msg.textContent="Số này chưa đúng con ạ: trong số có chữ cái hoặc ký tự lạ, thầy không tự sửa số của con đâu. Con ghi lại chỉ gồm chữ số, ví dụ 0901234567, hoặc +84 rồi 9 số sau nhé. Thầy chưa xem từ số chưa đúng.";res.hidden=true;combo.hidden=true;confirmed="";msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;}  if(!/^0[35789]\d{8}$/.test(d)){msg.textContent="Số này chưa đúng dạng số di động Việt Nam con ạ. Con ghi 10 số bắt đầu bằng 0, ví dụ 0901234567, hoặc ghi +84 rồi 9 số sau. Thầy chưa xem từ số chưa đúng dạng.";res.hidden=true;combo.hidden=true;confirmed="";msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;} confirmed=d;
+var purSel=document.getElementById("sdtPurpose");
+function clearCombo(){
+ cmsg.textContent="";cres.textContent="";
+ cbtn.disabled=false;cbtn.textContent="Xem kỹ cho riêng con · 10 điểm";
+}
+function invalidate(notice){
+ comboSeq++;
+ confirmed="";confirmedPurpose="";
+ res.hidden=true;res.innerHTML="";
+ combo.hidden=true;clearCombo();
+ if(notice)msg.textContent=notice;
+}
+if(purSel)purSel.addEventListener("change",function(){
+ if(confirmed||cmsg.textContent||cres.textContent)
+  invalidate("Con vừa đổi mục đích dùng số, thầy đã xóa kết quả và thông báo cũ để con khỏi nhầm. Con bấm xem lại nhé.");
+ else comboSeq++;
+});
+inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();btn.click();}});
+inp.addEventListener("input",function(){
+ if(digits()!==confirmed){
+  if(confirmed||cmsg.textContent||cres.textContent)
+   invalidate("Con vừa đổi số, thầy đã xóa kết quả và thông báo cũ để con khỏi nhầm. Con bấm xem lại nhé.");
+  else{comboSeq++;clearCombo();combo.hidden=true;}
+ }
+});
+btn.onclick=function(){
+ var d=digits();
+ if(soChuaDung()){
+  invalidate();
+  msg.textContent="Số này chưa đúng con ạ: trong số có chữ cái hoặc ký tự lạ, thầy không tự sửa số của con đâu. Con ghi lại chỉ gồm chữ số, ví dụ 0901234567, hoặc +84 rồi 9 số sau nhé. Thầy chưa xem từ số chưa đúng.";
+  msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;
+ }
+ if(!/^0[35789]\d{8}$/.test(d)){
+  invalidate();
+  msg.textContent="Số này chưa đúng dạng số di động Việt Nam con ạ. Con ghi 10 số bắt đầu bằng 0, ví dụ 0901234567, hoặc ghi +84 rồi 9 số sau. Thầy chưa xem từ số chưa đúng dạng.";
+  msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;
+ }
+ comboSeq++;clearCombo();
+ confirmed=d;
+ confirmedPurpose=(purSel||{}).value||"lienlac";
  msg.textContent="";
  var half=Math.ceil(d.length/2);
  var sum=function(t){return t.split("").reduce(function(a,c){return a+Number(c);},0);};
  var a=sum(d.slice(0,half)),b=sum(d.slice(half));
  var up=a%8||8,lo=b%8||8,moving=(a+b)%6||6;
- var purpose=(document.getElementById("sdtPurpose")||{}).value||"lienlac";
  res.hidden=false;
- res.innerHTML=renderLuan(d,a,b,up,lo,moving,purpose);
+ res.innerHTML=renderLuan(d,a,b,up,lo,moving,confirmedPurpose);
  combo.hidden=false;
  res.scrollIntoView({behavior:"smooth",block:"center"});
 };
 cbtn.onclick=async function(){
- var d=digits();  if(!confirmed||d!==confirmed){cmsg.textContent="Con bấm xem miễn phí với số này trước giúp thầy nhé, rồi thầy mới mở phần kết hợp tử vi cho đúng số đó.";cmsg.scrollIntoView({block:"center"});return;}
+ var d=digits();
+ if(!confirmed||d!==confirmed||((purSel||{}).value||"lienlac")!==confirmedPurpose){
+  cmsg.textContent="Con bấm xem miễn phí với số này trước giúp thầy nhé, rồi thầy mới mở phần xem kỹ cho đúng số đó.";
+  cmsg.scrollIntoView({block:"center"});return;
+ }
  var token=null;try{token=localStorage.getItem("dhtl_session");}catch(e){}
- if(!token){cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';cmsg.scrollIntoView({block:"center"});return;}
- cbtn.disabled=true;cbtn.textContent="Thầy đang kết hợp tử vi của con với số này…";
+ if(!token){
+  cres.textContent="";
+  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 100 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html">Đăng ký mới · tặng 100 điểm</a></div>';
+  cmsg.scrollIntoView({block:"center"});return;
+ }
+ var mySeq=++comboSeq;
+ var myPurpose=confirmedPurpose;
+ function isCurrent(){
+  return mySeq===comboSeq&&confirmed===d&&digits()===d
+   &&((purSel||{}).value||"lienlac")===myPurpose;
+ }
+ if(!comboRefByPhone[d])
+  comboRefByPhone[d]="sdt-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e9).toString(36);
+ var ref=comboRefByPhone[d];
+ cbtn.disabled=true;cbtn.textContent="Thầy đang xem kỹ cho riêng con với số này…";
  try{
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
-  var r=await fetch("https://api.lll.vn/cards/unlock",{method:"POST",signal:ctrl.signal,
-   headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
-   body:JSON.stringify({card:"sodienthoai",phone:d})});
-  clearTimeout(timer);
+  var r;
+  try{
+   r=await fetch("https://api.lll.vn/cards/unlock",{method:"POST",signal:ctrl.signal,
+    headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+    body:JSON.stringify({card:"sodienthoai",phone:d,ref:ref})});
+  }finally{clearTimeout(timer);}
   var j=await r.json().catch(function(){return null;});
-  if(!r.ok||!j||!j.ok)throw new Error((j&&j.message)||"loi");
-  cres.textContent=j.content;
-  cmsg.textContent=j.charged?("Đã trừ 10 điểm, con còn "+j.balance+" điểm. Đọc lại số này không trừ thêm."):("Thẻ này con đã mở rồi, đọc lại không trừ thêm. Con còn "+j.balance+" điểm.");
-  cbtn.textContent="Xem kết hợp tử vi của con · 10 điểm";
+  if(!isCurrent())return;
+  if(!r.ok||!j||!j.ok){
+   if(j&&j.message){
+    /* May chu da tra loi ro rang: hien nguyen loi bao cua may chu. */
+    cmsg.textContent=j.message;
+   }else{
+    cmsg.textContent="Thầy chưa nhận được xác nhận nên chưa biết điểm đã trừ hay chưa. Con bấm lại đúng số này giúp thầy nhé; cùng một lượt mở thầy giữ nguyên mã đối chiếu, nên không trừ hai lần cho một lần mở.";
+   }
+   cmsg.scrollIntoView({block:"center"});
+   return;
+  }
+  delete comboRefByPhone[d];
+  cres.textContent=j.content||"";
+  var bal=(typeof j.balance==="number")?(" Con còn "+j.balance+" điểm."):"";
+  cmsg.textContent=j.charged
+   ?("Đã trừ 10 điểm."+bal+" Đọc lại số này không trừ thêm.")
+   :("Phần này con đã mở rồi, đọc lại không trừ thêm."+bal);
   cres.scrollIntoView({behavior:"smooth",block:"center"});
  }catch(e){
-  cmsg.textContent=e.message==="loi"?"Mạng đang chập chờn, con bấm lại giúp thầy nhé, mở lại cùng số không trừ trùng đâu.":e.message;
+  if(!isCurrent())return;
+  cmsg.textContent="Thầy chưa nhận được xác nhận nên chưa biết điểm đã trừ hay chưa. Con bấm lại đúng số này giúp thầy nhé; cùng một lượt mở thầy giữ nguyên mã đối chiếu, nên không trừ hai lần cho một lần mở.";
   cmsg.scrollIntoView({block:"center"});
- }finally{cbtn.disabled=false;}
+ }finally{
+  if(isCurrent()){
+   cbtn.disabled=false;
+   cbtn.textContent="Xem kỹ cho riêng con · 10 điểm";
+  }
+ }
 };
 })();
 </script><script src="share.js?v=20261219b" defer></script></body></html>
