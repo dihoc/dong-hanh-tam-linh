@@ -61,7 +61,7 @@ var ITEMS=[
  {key:"home",label:T.home,href:base+"./",icon:ICONS.home},
  {key:"ask",label:T.ask,href:base+"xem-que.html"+q,icon:ICONS.ask},
  {key:"chart",label:T.chart,href:base+"tu-vi-online.html"+q,icon:ICONS.chart},
- LANG==="vi"?{key:"teacher",label:T.teacher,href:base+"hoi-thay.html",icon:ICONS.mic}:{key:"book",label:T.book,href:base+"baiviet/",icon:ICONS.book},
+ LANG==="vi"?{key:"teacher",label:T.teacher,href:base+"hoi-thay.html",icon:ICONS.mic}:{key:"book",label:T.book,href:base+"baiviet/"+q,icon:ICONS.book},/*kiemKhach0113*/
  {key:"user",label:T.account/*chanTrang2246*/,href:base+"tai-khoan.html"+q,icon:ICONS.user}
 ];
 
@@ -200,3 +200,65 @@ if(window.visualViewport){var vv=window.visualViewport;var chk=function(){if(vv.
 
 /* Dang ky SW moi trang co ui.js (bai viet tu Google vao cung co offline) */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function(){});}
+
+/*kiemKhach0113: trang con co cho chon tieng + dong bao phan chua dich;
+  bai viet co khoi chia se, link hoi thay dien san theo bai, link phap ly
+  o chan bai. Trang chu chot: khong chen gi o "/" va "/index.html".*/
+(function(){"use strict";
+var path=location.pathname;
+if(path==="/"||path==="/index.html")return;
+var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("dhtl_lang")||"vi"}catch(e){}
+if(["vi","en","th","ko","ja","es"].indexOf(lang)<0)lang="vi";
+var NOTE={en:"Some parts of this page are still in Vietnamese. The teacher is translating them gradually.",
+ th:"บางส่วนของหน้านี้ยังเป็นภาษาเวียดนาม ครูกำลังแปลให้ทีละน้อย",
+ ko:"이 페이지의 일부는 아직 베트남어입니다. 선생님이 조금씩 번역하고 있습니다.",
+ ja:"このページの一部はまだベトナム語です。先生が少しずつ翻訳しています。",
+ es:"Algunas partes de esta página aún están en vietnamita. El maestro las está traduciendo poco a poco."};
+var LANGS=[["vi","Tiếng Việt"],["en","English"],["th","ไทย"],["ko","한국어"],["ja","日本語"],["es","Español"]];
+function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
+ready(function(){
+ var main=document.querySelector("main")||document.body;
+ if(lang!=="vi"&&NOTE[lang]&&!document.querySelector(".dh-lang-note")){
+  var n=document.createElement("p");n.className="dh-lang-note";n.textContent=NOTE[lang];
+  n.style.cssText="background:#FFF6E3;color:#173831;border:1px solid #E4D9C4;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.55;margin:12px auto;max-width:760px";
+  main.insertBefore(n,main.firstChild);
+ }
+ var foot=document.querySelector("footer");
+ if(foot&&!document.querySelector(".dh-lang-row")){
+  var row=document.createElement("nav");row.className="dh-lang-row";row.setAttribute("aria-label","Language");
+  row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0";
+  LANGS.forEach(function(L){
+   var a=document.createElement("a");a.textContent=L[1];
+   a.href=path+(L[0]==="vi"?"":"?lang="+L[0]);
+   a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 14px;border:1px solid #cbbd93;border-radius:999px;color:#173831;background:#fff;font-size:16px;font-weight:700;text-decoration:none"+(L[0]===lang?";background:#173831;color:#FFFBF3":"");
+   a.addEventListener("click",function(){try{localStorage.setItem("dhtl_lang",L[0])}catch(e){}});
+   row.appendChild(a);
+  });
+  foot.appendChild(row);
+ }
+ /* Bai viet: chia se + hoi san + phap ly chan bai */
+ if(/^\/baiviet\/[^/]+\.html$/.test(path)){
+  var h1=document.querySelector("h1");
+  var topic=h1?h1.textContent.trim().replace(/\?+$/,""):"";
+  if(topic.length>70)topic=topic.slice(0,70).trim()+"…";
+  document.querySelectorAll('a[href$="hoi-thay.html"]').forEach(function(a){
+   if(topic)a.href="../hoi-thay.html?hoi="+encodeURIComponent("Thầy ơi, con muốn hỏi về bài “"+topic+"”: ");
+  });
+  if(foot&&!/chinh-sach-rieng-tu/.test(foot.innerHTML)){
+   var legal=document.createElement("nav");legal.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0";
+   [["../chinh-sach-rieng-tu.html","Riêng tư"],["../dieu-khoan.html","Điều khoản"]].forEach(function(L){
+    var a=document.createElement("a");a.href=L[0];a.textContent=L[1];
+    a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#A33E22;font-size:17px;font-weight:700";
+    legal.appendChild(a);
+   });
+   foot.insertBefore(legal,foot.firstChild);
+  }
+  if(!document.querySelector("[data-dh-share]")){
+   var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
+   if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
+   var sc=document.createElement("script");sc.src="../share.js?v=20261220kiemKhach0113";sc.defer=true;
+   document.body.appendChild(sc);
+  }
+ }
+});
+})();
