@@ -583,7 +583,7 @@ window.toggleSound=()=>{
 };
 
 const CRISIS=["tự tử","tự sát","tự vẫn","giết mình","muốn chết","không muốn sống","nhảy lầu","nhảy cầu","treo cổ","uống thuốc độc","rạch tay","cắt tay","tự hại","muốn biến mất","kết thúc cuộc đời","chán sống"];
-function isCrisis(t){const s=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+function isCrisis(t){const s=t.replace(/từ từ/gi,"dan dan").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   return ["tu tu","tu sat","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","tu hai","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(w=>s.includes(w));}
 $("crisisOk").onclick=()=>{$("crisis").style.display="none";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
 
