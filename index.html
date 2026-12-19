@@ -735,6 +735,7 @@ let fuPendingRef=null;
       +'<div class="xamRead">'+escX(d.reading)+'</div>'
       +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Con trả lời câu thầy hỏi ở cuối bài, hoặc bấm nút trên để hỏi sâu thêm về quẻ này nhé.</div>';
+    res.scrollIntoView({behavior:"smooth",block:"start"});
     msg.textContent=already
       ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
       : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
@@ -745,11 +746,19 @@ let fuPendingRef=null;
       log.scrollIntoView({behavior:"smooth",block:"start"});
     };
   }
+  function showStickCard(st){
+    res.hidden=false;
+    res.innerHTML='<div class="xamCard"><span class="xamNo">Xăm số '+st.so+'</span>'
+      +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
+      +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
+      +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>';
+  }
   function keoStep(d){
     // Gieo keo ngau nhien that phia may chu: mot sap mot ngua la que ung.
     const keo=$("xamKeo"); keo.style.display="flex";
     btn.hidden=false; btn.disabled=false; btn.textContent="Gieo keo xin xác nhận";
     msg.textContent="Một thẻ đã rơi ra. Con tĩnh tâm khấn lại một lần, rồi gieo keo xin xác nhận quẻ này nhé.";
+    btn.scrollIntoView({behavior:"smooth",block:"center"});
     btn.onclick=async()=>{
       btn.disabled=true;
       $("keoA").className=""; $("keoB").className="";
@@ -762,13 +771,13 @@ let fuPendingRef=null;
         if(!r.ok||!k||!k.ok) throw new Error("keo");
         if(k.keo){ $("keoA").className=k.keo[0]?"":"flat"; $("keoB").className=k.keo[1]?"":"flat"; }
         if(k.thanh){ msg.textContent="Keo âm dương, quẻ đã ứng. Thầy mở lời xăm cho con đây.";
-          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),900); }
+          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),500); }
         else if(k.redraw){ msg.textContent="Ba lần keo chưa thuận, quẻ này chưa ứng. Con tĩnh tâm khấn lại, thầy lắc ống xin quẻ mới cho con nhé.";
           drawn=null; keo.style.display="none"; res.hidden=true;
           btn.hidden=false; btn.disabled=false; btn.textContent="Lắc ống xin xăm";
           btn.onclick=drawXam; }
         else if(k.accept){ msg.textContent="Keo chưa thuận hẳn, con cứ nhận quẻ này mà ngẫm, giữ lòng tĩnh nhé.";
-          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),900); }
+          setTimeout(()=>show({stick:k.stick,reading:k.reading},false),500); }
         else { btn.disabled=false;
           msg.textContent="Keo chưa thuận, con tĩnh tâm khấn lại rồi gieo keo lần nữa nhé. Còn "+k.left+" lần gieo."; }
       }catch(e){ btn.disabled=false;
@@ -789,13 +798,14 @@ let fuPendingRef=null;
     msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
     try{
       const [d]=await Promise.all([call(false),
-        new Promise(r=>setTimeout(r,1500))]);
+        new Promise(r=>setTimeout(r,900))]);
       wrap.classList.remove("shaking");
       if(d.already&&!d.keoPending){ show(d,true); return; }
       dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick}));
       $("xamFall").classList.add("drop");
       msg.textContent="Que xăm của con đây. Con nhìn tên quẻ in trên que nhé.";
-      setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?1100:3000);
+      showStickCard(d.stick);
+      setTimeout(()=>keoStep(d),window.matchMedia("(prefers-reduced-motion: reduce)").matches?700:1900);
     }catch(e){
       wrap.classList.remove("shaking"); btn.disabled=false;
       msg.textContent="Mạng đang chập chờn, con bấm lắc ống lại giúp thầy nhé. Lượt miễn phí hôm nay của con vẫn còn nguyên.";
