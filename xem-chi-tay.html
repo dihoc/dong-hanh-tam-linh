@@ -218,7 +218,7 @@ function renderReading(){
   +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'+esc(reading.closing)+'</p>'
   +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>Thầy hỏi con:</b> '+esc(reading.question)+'</p></div>'
   +'<div class="palmCard" id="palmFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
-  +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':'')
+  +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':'')
   +'<p class="palmNote">Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm.</p>'/*kiemKhach1634: gia tren hang chip*/
   +'<button class="palmSug" type="button">Việc con đang lo nhất, bàn tay con nói điều gì?</button>'
   +'<button class="palmSug" type="button">Năm nay con nên tập trung vào điều gì nhất?</button>'
@@ -250,7 +250,7 @@ function renderReading(){
 function loginBox(q){
  var box=document.getElementById("palmFuBox");
  try{localStorage.setItem("dhtl_fu_pending",q)}catch(e){}
- box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p>'
+ box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
   +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
   +'<a href="tai-khoan.html">Đăng nhập</a>'
   +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';

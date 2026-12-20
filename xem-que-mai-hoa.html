@@ -207,7 +207,7 @@ function followupHtml(note){
  var bal=balanceKnown();
  var sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
  var tk0=null;try{tk0=localStorage.getItem("dhtl_session");}catch(e){}
- var loginHtml=tk0?"":'<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
+ var loginHtml=tk0?"":'<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để hỏi thêm</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
  return '<div id="fuBox" style="border-top:1px solid #ddd2bf;margin-top:18px;padding-top:16px">'
   +'<h3 style="margin:0 0 8px">Con muốn hỏi thầy thêm điều gì?</h3>'+loginHtml
   +'<p class="note" style="margin:0 0 10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
@@ -237,7 +237,7 @@ async function sendFu(q){
  var tEl=document.getElementById("fuText");if(tEl&&tEl.value.trim()!==q)tEl.value=q;
  if(!tk){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}/*kiemKhach1557 mot hop dang nhap duy nhat*/
    var _lb=document.querySelector("#fuBox .banBLogin");if(_lb){fuSay("Câu hỏi của con thầy đã giữ lại. Con đăng nhập ở hộp phía trên giúp thầy nhé.");_lb.scrollIntoView({behavior:"smooth",block:"center"});_lb.style.outline="3px solid #A33E22";setTimeout(function(){_lb.style.outline="";},2500);return;}
-   fuSay('<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>');return;}
+   fuSay('<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để hỏi thêm</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>');return;}
  fuSay("Thầy đang xem điểm của con…");
  var bal=null;
  try{
@@ -260,7 +260,7 @@ async function doSendFu(q){
  if(crisis(q)){fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  if(!tk){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}/*kiemKhach1557*/
-   fuSay('<span style="display:block;background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:16px;color:#2b2118"><b style="font-size:20px">Đăng nhập để xem tiếp</b><br>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.<br><a href="tai-khoan.html" style="display:inline-block;margin:10px 8px 0 0;background:#8c2f22;color:#fff;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng nhập</a><a href="tai-khoan.html?dang=ky" style="display:inline-block;margin-top:10px;background:#d9a94f;color:#2b2118;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng ký mới · tặng 30 điểm</a></span>');return;}
+   fuSay('<span style="display:block;background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:16px;color:#2b2118"><b style="font-size:20px">Đăng nhập để hỏi thêm</b><br>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.<br><a href="tai-khoan.html" style="display:inline-block;margin:10px 8px 0 0;background:#8c2f22;color:#fff;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng nhập</a><a href="tai-khoan.html?dang=ky" style="display:inline-block;margin-top:10px;background:#d9a94f;color:#2b2118;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng ký mới · tặng 30 điểm</a></span>');return;}
  if(pendingRef&&pendingQ!==q)pendingRef=null;
  if(!pendingRef){pendingQ=q;pendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
  fuBusy=true;

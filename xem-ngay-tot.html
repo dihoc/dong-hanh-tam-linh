@@ -58,7 +58,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <label>Nơi diễn ra, chỉ cần tỉnh thành<input id="ngayNoi" type="text" placeholder="Ví dụ: Hà Nội" style="width:100%;min-height:52px;box-sizing:border-box"></label>
 <div class="banBGrid">
 <label>Khoảng ngày con làm được, từ ngày<input id="ngayTu" type="date" style="width:100%;min-height:52px;box-sizing:border-box"></label>
-<label>Đến ngày<input id="ngayDen" type="date" style="width:100%;min-height:52px;box-sizing:border-box"></label></div>
+<label>Đến ngày<input id="ngayDen" type="date" style="width:100%;min-height:52px;box-sizing:border-box"></label></div><p style="margin:6px 0 0;line-height:1.55">Ô ngày hiện theo máy của con. Thầy đọc theo ngày/tháng/năm và ghi lại rõ ở bản xem trước bên dưới, con đối chiếu giúp thầy nhé.</p><!--kiemKhach1906-->
 <p class="note">Hai ô ngày ở trên là ngày dương lịch, thầy đã điền sẵn từ hôm nay tới bảy ngày sau. Con bấm vào ô để chọn ngày trong lịch hiện ra, rồi sửa lại theo việc của con nhé. Con đang nhắm một ngày âm lịch thì con ghi thêm ở dưới, thầy đối chiếu cả hai lịch cho con.</p><!--kiemKhach0211-->
 <label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="radio" name="ngayLich" value="duong" checked style="width:26px;height:26px;flex:0 0 auto">Con chưa nhắm ngày âm lịch nào</label>
 <label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="radio" name="ngayLich" value="am" style="width:26px;height:26px;flex:0 0 auto">Con đang nhắm một ngày âm lịch</label>
@@ -123,7 +123,7 @@ $("ngayGo").onclick=function(){
  var r=compose();if(!r){$("ngayPreview").hidden=true;return}
  $("ngayMsg").textContent="";var _e=document.getElementById("ngayLoiTaiCho");if(_e)_e.textContent="";
  $("ngayBasis").textContent=r.basis;
- $("ngayText").textContent=r.q;
+ $("ngayText").textContent="Thầy xem ngày giúp con ạ. "+r.basis+" Thầy cho con hai lựa chọn ngày trong khoảng con làm được, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng nhé.";/*kiemKhach1906: ban xem truoc khong lo chi dan noi bo, loi gui day du van o link*/
  $("ngaySend").href="hoi-thay.html?hoi="+encodeURIComponent(r.q);
  $("ngayMsg").textContent="Thầy soạn xong lời kể ở ngay dưới đây, con đọc lại giúp thầy nhé.";/*kiemKhach2328*/$("ngayPreview").hidden=false;$("ngayPreview").style.display="block";
  $("ngayPreview").scrollIntoView({behavior:"smooth",block:"start"});

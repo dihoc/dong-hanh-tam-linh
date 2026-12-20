@@ -22,7 +22,7 @@ window.DHToolReading={
   }
   function loginBox(q,box){/*kiemKhach0248: hop dang nhap da co san thi cuon toi do, khong ve hop thu hai*/var old=document.querySelector("#toolFu .palmLogin");if(old){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
    try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/
-   box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p>'
+   box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
     +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
     +'<a href="tai-khoan.html">Đăng nhập</a>'
     +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
@@ -49,7 +49,7 @@ window.DHToolReading={
     +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>Thầy hỏi con:</b> '
     +esc(reading.question)+'</p></div>'
     +'<div class="palmCard" id="toolFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
-    +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để xem tiếp</b></p>'
+    +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
       +'<p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p>'
       +'<a href="tai-khoan.html">Đăng nhập</a>'
       +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':"")

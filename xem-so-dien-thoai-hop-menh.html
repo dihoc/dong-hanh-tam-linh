@@ -75,7 +75,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <div class="card" id="sdtFree">
 <p>Con ghi số dạng 0 hay +84 đều ra cùng một kết quả.</p>
 <label for="sdtInput" style="font-weight:700">Số điện thoại của con</label>
-<input id="sdtInput" inputmode="tel" autocomplete="tel" placeholder="Ví dụ: 0901 234 567" style="width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:14px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0"><p id="sdtMsg" aria-live="polite" style="font-weight:700;color:#A33E22;line-height:1.6;margin:4px 0 10px"></p><!--kiemKhach1213: loi nam ngay duoi o so, khong duoi nut-->
+<input id="sdtInput" inputmode="tel" autocomplete="tel" placeholder="Ví dụ: 0901234567" style="width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:14px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0"><p id="sdtMsg" aria-live="polite" style="font-weight:700;color:#A33E22;line-height:1.6;margin:4px 0 10px"></p><!--kiemKhach1213: loi nam ngay duoi o so, khong duoi nut-->
 <label for="sdtPurpose" style="font-weight:700">Con dùng số này chủ yếu cho việc gì?</label><select id="sdtPurpose"><option value="lienlac">Liên lạc, tin tức</option><option value="congviec">Công việc</option><option value="tienbac">Tiền bạc, khách hàng</option></select><button type="button" class="btn" id="sdtBtn" style="border:0;cursor:pointer">Xem miễn phí</button>
 <div id="sdtResult" hidden></div>
 <div id="sdtCombo" hidden style="background:#fff7e0;border:2px solid #d9a94f;border-radius:12px;padding:16px;margin-top:14px">
@@ -466,7 +466,7 @@ function sdtRenderOpened(d,content,charged,balance){
  cres.innerHTML="<div class=\"banBSum\"><p><b>Thầy xem kỹ cho riêng con</b></p><p>Số "+sdtMask(d)+" đi cùng ngày giờ sinh của con.</p></div>"
   +String(content||"").split(/\n+/).filter(Boolean).map(function(y){var t=document.createElement("div");t.textContent=y;return "<p style=\"color:#2b2118\">"+t.innerHTML+"</p>"}).join("");
  var bal=(typeof balance==="number")?(" Con còn "+balance+" điểm."):"";
- cmsg.textContent=charged?("Đã trừ 10 điểm."+bal+" Đọc lại số này không trừ thêm.")
+ cmsg.textContent=charged?("Đã trừ 10 điểm."+(bal?" "+bal.trim():"")+" Đọc lại số này không trừ thêm.")/*kiemKhach1906: khong dinh chu "diem.Con"*/
   :("Phần này con đã mở rồi, đọc lại không trừ thêm."+bal);
  if(typeof balance==="number"){try{var acc=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(acc){acc.points=balance;localStorage.setItem("dhtl_account",JSON.stringify(acc))}}catch(e){}}
  cbtn.disabled=false;cbtn.textContent="Đọc lại phần xem kỹ · không trừ thêm";
@@ -537,7 +537,7 @@ btn.onclick=function(){
  combo.hidden=false;
  var restored=sdtRestoreOpened(d);
  var tkL=null;try{tkL=localStorage.getItem("dhtl_session");}catch(e){}
- if(!tkL&&!restored)cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm, rồi mở phần xem kỹ 10 điểm. Số của con vẫn còn nguyên ở đây.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
+ if(!tkL&&!restored)cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để hỏi thêm</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm, rồi mở phần xem kỹ 10 điểm. Số của con vẫn còn nguyên ở đây.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
  if(!restored)res.scrollIntoView({behavior:"smooth",block:"center"});
 };
 var comboConfirmedFor="";var comboOpenedFor="";
@@ -550,7 +550,7 @@ cbtn.onclick=async function(){
  var token0=null;try{token0=localStorage.getItem("dhtl_session");}catch(e){}
  if(!token0){
   cres.innerHTML="";
-  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
+  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để hỏi thêm</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Số của con vẫn còn nguyên ở đây, mở lại cùng số không trừ trùng.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
   cmsg.scrollIntoView({block:"center"});return;
  }
  if(comboOpenedFor===d0||comboConfirmedFor===d0){comboConfirmedFor="";openCombo();return;}
@@ -582,7 +582,7 @@ async function openCombo(){
  var token=null;try{token=localStorage.getItem("dhtl_session");}catch(e){}
  if(!token){
   cres.innerHTML="";
-  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để xem tiếp</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Số của con vẫn còn nguyên ở đây, thầy chưa trừ điểm đâu. Đăng nhập xong con quay lại trang này, bấm xem miễn phí rồi mở xem kỹ nhé.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
+  cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để hỏi thêm</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Số của con vẫn còn nguyên ở đây, thầy chưa trừ điểm đâu. Đăng nhập xong con quay lại trang này, bấm xem miễn phí rồi mở xem kỹ nhé.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
   cmsg.scrollIntoView({block:"center"});return;
  }
  if(comboBusy)return;comboBusy=true;
