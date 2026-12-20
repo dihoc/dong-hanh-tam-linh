@@ -247,6 +247,8 @@ ready(function(){
    row.appendChild(a);
   });
   foot.appendChild(row);
+  /*kiemKhach0839: an nav ma tieng tinh, tranh hai menu chon tieng trung nhau*/
+  foot.querySelectorAll("nav").forEach(function(n){if(n!==row&&n.querySelector("a[hreflang]"))n.style.display="none";});
  }
  /* Bai viet: chia se + hoi san + phap ly chan bai */
  if(/^\/baiviet\/[^/]+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*kiemKhach0543b: 404 khong chen chia se bai viet*/
@@ -309,12 +311,16 @@ ready(function(){
   if(/^\/baiviet\//.test(path)){/*kiemKhach0417b bai viet: an thanh tren + nav chan cu*/
    var nf=foot.querySelector("nav.foot");if(nf)nf.style.display="none";
    var hs=document.querySelector("header.site");if(hs)hs.style.display="none";}
-  var base=/\/baiviet\//.test(path)?"../":"";
+  var base=(/\/baiviet\//.test(path)||/^\/(en|th|ko|ja|es)\//.test(path))?"../":"";/*kiemKhach0839*/
   var lang="";try{var q=new URLSearchParams(location.search).get("lang");
    if(q&&q!=="vi")lang="?lang="+q;}catch(e){}
-  var trio=[[base+"chinh-sach-rieng-tu.html","Riêng tư"],
-            [base+"dieu-khoan.html","Điều khoản"],
-            [base+"hoan-tien.html","Hoàn tiền"]];
+  /*kiemKhach0839: nhan bo ba phap ly theo tieng khach, ke ca trang /en/ /ja/ khong co ?lang=*/
+  var seg=path.split("/")[1];var tl=seg;
+  try{var tq=new URLSearchParams(location.search).get("lang");if(tq)tl=tq;}catch(e){}
+  var TL={en:["Privacy","Terms","Refunds"],th:["ความเป็นส่วนตัว","เงื่อนไข","การคืนแต้ม"],ko:["개인정보","이용 약관","환불"],ja:["プライバシー","利用規約","返金"],es:["Privacidad","Términos","Reembolsos"]}[tl]||["Riêng tư","Điều khoản","Hoàn tiền"];
+  var trio=[[base+"chinh-sach-rieng-tu.html",TL[0]],
+            [base+"dieu-khoan.html",TL[1]],
+            [base+"hoan-tien.html",TL[2]]];
   var missing=trio.filter(function(L){
    return !foot.querySelector('a[href*="'+L[0].replace("../","")+'"]');});
   if(missing.length&&!foot.querySelector(".dh-legal0417")){
