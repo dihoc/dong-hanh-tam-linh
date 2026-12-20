@@ -109,3 +109,5 @@ body.homeApp .dhShare [data-dh-share-msg]{color:#f3dfae!important;opacity:1!impo
 body:not(.homeApp) .dhShare>div:first-child{color:#173831!important;opacity:1!important}
 body:not(.homeApp) .dhShare [data-dh-share-msg]{color:#43564d!important;opacity:1!important}
 .dhShare a,.dhShare button{color:#fff!important;opacity:1!important;min-height:56px!important}
+/* kiemKhach1322: khoi chia se vua cot bai 720, khong keo theo main 1120 desktop */
+[data-dh-share],.dhShare{max-width:720px;margin-left:auto!important;margin-right:auto!important}
