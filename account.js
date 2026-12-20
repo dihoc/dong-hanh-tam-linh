@@ -424,7 +424,7 @@
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
         '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
-        '<details><summary>Con quên mật khẩu?</summary>' +
+        '<details id="acctRecoverBox"><summary>Con quên mật khẩu?</summary>' + /*kiemKhach1610*/
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
         '<p class="note">Nếu con đã mất mã khôi phục, con viết thư cho thầy ở <a href="mailto:hotro@lll.vn" style="display:inline-flex;align-items:center;min-height:48px">hotro@lll.vn</a> nhé.</p>' +
         '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email">' +
@@ -463,6 +463,7 @@
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
         var _pl=document.getElementById('acctPassLabel'); if(_pl)_pl.textContent=m==='login'?'Mật khẩu của con':'Mật khẩu của con (ít nhất 8 ký tự)'; /*kiemKhach1038*/
         var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; var _mp=document.getElementById('accountMsgPass'); if(_mp)_mp.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509+1532: doi che do xoa ca hai loi*/
+        var _rb=document.getElementById('acctRecoverBox'); if(_rb)_rb.open=false; var _rm2=document.getElementById('recoverMsg'); if(_rm2)_rm2.textContent=''; /*kiemKhach1610: doi che do dong khoi khoi phuc + xoa loi cu*/
         var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem'))_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
