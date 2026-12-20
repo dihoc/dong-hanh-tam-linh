@@ -1,3 +1,4 @@
+/* shareFB1735: tu chua du 4 nut Facebook/Zalo/TikTok/Sao chep ke ca khoi cu/cache cu, observer bat khoi chen muon */
 /* share1218: tu bo sung nut Facebook neu khoi cu thieu, chong ban JS cu trong bo nho dem */
 /* share1209: bo nen trang, khoi chia se trong suot lien mach nhu trang, tieu de theo nen trang */
 /* share1117: tieu de muc ro !important, du 4 nut deu hang */
@@ -50,10 +51,23 @@
       + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:inherit;opacity:.92"></div>'
       + '</div>';
   };
+
+  /*shareFB1735*/
+  function ensureBar(bar){
+    var grid=bar.querySelector('div[style*="grid"]')||bar;
+    function mk(tag,attrs,text,bg){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.textContent=text;e.style.cssText=BTN+";background:"+bg;return e;}
+    if(!bar.querySelector('a[href*="facebook.com/sharer"]'))
+      grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),target:"_blank",rel:"noopener"},"Chia sẻ Facebook","#1877f2"),grid.firstChild);
+    if(!bar.querySelector("[data-dh-zalo]"))grid.appendChild(mk("button",{type:"button","data-dh-zalo":""},"Chia sẻ Zalo","#0068ff"));
+    if(!bar.querySelector("[data-dh-tiktok]"))grid.appendChild(mk("button",{type:"button","data-dh-tiktok":""},"Chia sẻ TikTok","#173831"));
+    if(!bar.querySelector("[data-dh-copy]"))grid.appendChild(mk("button",{type:"button","data-dh-copy":""},"Sao chép link","#8c2f22"));
+    if(!bar.querySelector("[data-dh-share-msg]")){var m=document.createElement("div");m.setAttribute("data-dh-share-msg","");m.setAttribute("aria-live","polite");m.style.cssText="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:inherit;opacity:.92";bar.appendChild(m);}
+  }
   window.dhShareBind = function (root) {
     root = root || document;
     var bars = root.querySelectorAll ? root.querySelectorAll(".dhShare") : [];
     Array.prototype.forEach.call(bars, function (bar) {
+      ensureBar(bar); /*shareFB1735*/
       if (bar.getAttribute("data-bound")) return;
       /*share1218: khoi cu thieu Facebook thi chen ngay dau luoi*/
       if(!bar.querySelector('a[href*="facebook.com/sharer"]')){
@@ -112,4 +126,7 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto);
   else auto();
+  /*shareFB1735: khoi chia se chen sau (ket qua xin xam/bai viet) cung du 4 nut*/
+  try{new MutationObserver(function(){auto();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+  var dhShareTicks=0;var dhShareTimer=setInterval(function(){auto();if(++dhShareTicks>20)clearInterval(dhShareTimer);},500);
 })();

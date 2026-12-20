@@ -205,7 +205,7 @@ body.homeApp main{max-width:760px!important;width:100%!important;margin:0 auto!i
 .note,#talkStatus,#talkLive{color:#4E6259!important}
 </style><style>/*kiemKhach2148: nhan Tro ly AI chu kem dam tren nen toi, doc ro tren anh thay*/.stage .badge{color:#FFF6E3!important;background:rgba(20,16,12,.85)!important;font-size:14px!important;font-weight:700;padding:7px 14px}</style><style>/*kiemKhach2313: may tinh van co menu 5 muc quay lai, nhan Tro ly AI tuong phan manh*/@media(min-width:821px){.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60}main{padding-bottom:88px}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:12.5px;text-decoration:none}.dh-bottomnav a svg{width:23px;height:23px;flex:0 0 auto}}/*kiemKhach2313b*/.stage .badge{color:#FFF6E3!important;background:rgba(20,16,12,.92)!important;font-size:14px!important;font-weight:700}main .stage,main section{opacity:1!important;animation:none!important}</style><style>/*kiemKhach0101: loi bao gui trong canh o ke, chip co nhan gia, nut phu ro*/#composerMsg{margin:8px 2px 0;font-size:17px;font-weight:700;color:#A33E22!important}#chips .chipsNote{flex:1 1 100%;font-size:16px;font-weight:700;color:#173831!important}#authBtn,#todayBtn{font-size:17px!important;min-height:52px!important}</style><style>/*kiemKhach0434b: menu day gioi han kho nhu trang con khac (trang nay khong nap ui.js)*/body .dh-bottomnav{width:min(760px,100%)!important;max-width:760px!important;left:50%!important;right:auto!important;transform:translateX(-50%)}/*kiemKhach0434c*/</style><style>/*kiemKhach0529b: o ke fixed tren menu day moi kho (sticky chet vi overflow-x:hidden o html/body); loi bao noi tren o ke*/.composer{position:fixed!important;left:50%!important;transform:translateX(-50%);width:min(724px,calc(100% - 36px));bottom:calc(74px + env(safe-area-inset-bottom))!important;z-index:55;background:#FFFBF3;padding:8px 0;margin:0}body.kb .composer{bottom:0!important}#composerMsg:not(:empty){position:fixed;left:50%;transform:translateX(-50%);width:min(724px,calc(100% - 36px));bottom:calc(148px + env(safe-area-inset-bottom));z-index:55;background:#FFF3D6;border:1px solid #E3C98F;border-radius:12px;padding:10px 14px;margin:0;box-sizing:border-box}body.kb #composerMsg:not(:empty){bottom:76px}body.homeApp main{padding-bottom:240px!important;perspective:none!important}/*kiemKhach0529c: perspective o main lam fixed troi theo trang*/</style><style>/*kiemKhach1448: chu goi y du tuong phan, o ke nen toi chu kem, o hoi them nen kem chu nau dam*/#input::placeholder{color:#5A4A3A!important;opacity:1!important}/*kiemKhach1448b*/.fuText::placeholder{color:#5A4A3A!important;opacity:1!important}</style></head>
 <body class="homeApp">
-<main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Hỏi thầy</h1><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
+<main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Hỏi một việc của con</h1><p class="note" style="font-size:17px;line-height:1.6;color:#173831!important;margin:0 0 12px"><!--motViec1750-->Con kể một việc đang làm con băn khoăn, theo cách của con. Thầy trả lời thẳng việc đó trước, rồi chỉ con một đến ba việc làm được ngay. Lượt đầu miễn phí, hỏi sâu thêm mỗi lượt 10 điểm, đọc lại lời thầy đã trả không trừ điểm. Điều con kể được gửi tới dịch vụ AI của Google để soạn câu trả lời; đăng nhập thì cuộc trò chuyện lưu trong tài khoản của con, con xoá được bất cứ lúc nào.</p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
   <section class="stage" aria-label="Vị thầy Đồng Hành">
     <img id="poster" class="still on" src="" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high"><script src="assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
     <img id="stillThreeQuarter" class="still" alt="" aria-hidden="true">
@@ -243,13 +243,14 @@ body.homeApp main{max-width:760px!important;width:100%!important;margin:0 auto!i
   <div id="log" aria-live="polite"></div>
 
   <div class="chips" id="chips"><span class="chipsNote">Con chọn một ý để bắt đầu nhé, lượt đầu miễn phí:</span>
-    <button type="button">Con lo chuyện công việc</button>
-    <button type="button">Con muốn xem một việc</button>
+    <button type="button">Tháng tới con có xin được việc không?</button>
+    <button type="button">Con đang phân vân có nên đổi việc không</button>
+    <button type="button">Việc tiền bạc này con nên quyết thế nào?</button>
     <button type="button">Con chỉ muốn kể</button>
   </div>
 
   <form class="composer" id="form">
-    <textarea id="input" rows="1" placeholder="Con hãy kể ra những điều trong lòng…" aria-label="Kể cho thầy nghe"></textarea>
+    <textarea id="input" rows="1" placeholder="Kể một việc của con, ví dụ: tháng tới con có xin được việc không?" aria-label="Kể cho thầy nghe"></textarea>
     <button class="big" id="send" type="submit" aria-label="Gửi" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Gửi</button>
   </form>
   <p id="composerMsg" aria-live="polite"></p>
@@ -1758,6 +1759,6 @@ async function loadHistory(justLoggedIn){
   <a href="hoi-thay.html" id="navAsk" class="dh-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hỏi thầy</span></a>
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261220share1218" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261220shareFB1735" defer></script>
 <script src="dai-tu.js?v=20261220kiemKhach1655" defer></script></body>
 </html>

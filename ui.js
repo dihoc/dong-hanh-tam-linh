@@ -85,7 +85,7 @@ function markActive(){
  var nav=document.querySelector(".dh-bottomnav");if(!nav)return;
  var path=location.pathname,hash=location.hash,key="home";
  if(path.indexOf("/baiviet/")>-1)key="book";
- else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1)key="ask";
+ else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1||path.indexOf("giai-giac-mo")>-1||path.indexOf("tarot-online")>-1||path.indexOf("than-so-hoc-online")>-1||path.indexOf("xem-nhan-tuong")>-1||path.indexOf("xem-ngay-tot")>-1||path.indexOf("xem-so-dien-thoai")>-1)key="ask";/*kiemKhach1724: tron ho cong cu Xem que sang muc Xem que*/
  else if(path.indexOf("tu-vi-online.html")>-1)key="chart";
  else if(path.indexOf("hoi-thay.html")>-1)key="teacher";
  else if(path.indexOf("tai-khoan.html")>-1||path.indexOf("diem.html")>-1||path.indexOf("chia-se.html")>-1||path.indexOf("nhat-ky.html")>-1)key="user";/*kiemKhach1643: trang con cua Tai khoan sang muc Tai khoan o menu day*/
@@ -270,7 +270,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="../share.js?v=20261220share1218";sc.defer=true;
+   var sc=document.createElement("script");sc.src="../share.js?v=20261220shareFB1735";sc.defer=true;
    document.body.appendChild(sc);
   }
  }
@@ -353,3 +353,12 @@ ready(function(){
   document.head.appendChild(st);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
 })();
+
+/*shareFB1735: trang co slot chia se ma chua nap share.js (phap ly/nhat ky)
+  thi tu nap ban moi, du 4 nut ke ca cache cu; khong cham trang chu chot*/
+(function(){if(location.pathname==="/"||location.pathname==="/index.html")return;
+ function go(){if(!document.querySelector("[data-dh-share]"))return;
+  if(document.querySelector('script[src*="share.js"]'))return;
+  var base=/^\/(baiviet|en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(location.pathname)?"../":"";
+  var sc=document.createElement("script");sc.src=base+"share.js?v=20261220shareFB1735";sc.defer=true;document.body.appendChild(sc);}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
