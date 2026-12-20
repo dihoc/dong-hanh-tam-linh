@@ -768,7 +768,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       i===arr.length-1&&h.role==="user"?{role:h.role,text:subjectContext()+h.text}:h);
     const snNow=subjectConfirmed()?readSnapshot():null;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
-      body:JSON.stringify({history:payloadHistory,voice:!!voice,
+      body:JSON.stringify({history:payloadHistory,voice:!!voice,lang:(function(){try{return new URLSearchParams(location.search).get("lang")||localStorage.getItem("dhtl_lang")||"vi"}catch(e){return "vi"}})(),/*qt72zr*/
         ...(fu?{followupRef:fu.ref,queNums:fu.queNums}:{}),
         ...(snNow?{subject:{subject:snNow.subject,label:snNow.label,snapshotId:snNow.id}}:{}),
         birth:selectedBirth()})});
