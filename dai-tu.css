@@ -179,6 +179,8 @@ body:not(.homeApp) footer .ai-note1903{color:#46584e!important}
    trong suot lien mach nhu trang; tieu de kem tren son mai trang chu,
    muc tren giay trang con/bai viet; du 4 nut deu hang. */
 .dhShare{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important}
+/* kiemKhach0222: hop chia se ngoai cung trong suot lien mach, khong hop trang o trang phap ly/gioi thieu/nhat ky */
+[data-dh-share]{background:transparent!important;border:0!important;box-shadow:none!important}
 body.homeApp .dhShare>div:first-child{color:#f3dfae!important;opacity:1!important}
 body.homeApp .dhShare [data-dh-share-msg]{color:#f3dfae!important;opacity:1!important}
 body:not(.homeApp) .dhShare>div:first-child{color:#173831!important;opacity:1!important}
@@ -189,3 +191,18 @@ body:not(.homeApp) .dhShare [data-dh-share-msg]{color:#43564d!important;opacity:
    in đậm rõ; font:inherit từng xoá font-weight ở xaSecH nên chốt !important. */
 #xamResult .xaSecH,.palmSec summary,.banBSec summary,.lh-sec summary,
 details.dt-part summary{font-weight:800!important}
+
+/* kiemKhach0042: dong khai bao + hang chon tieng cung cot 860px can giua
+   nhu p/nav footer.site, khong sat mep trai tren man rong */
+body:not(.homeApp) footer .ai-note1903{max-width:860px!important;margin:6px auto 0!important}
+body:not(.homeApp) footer.site .dh-lang-row{max-width:860px;margin-left:auto!important;margin-right:auto!important}
+
+/*kiemKhach0358: radio/checkbox khong nhan padding o nhap chu, vong chon tron gon*/
+input[type=radio],input[type=checkbox]{padding:0!important;width:24px;height:24px;flex:0 0 auto;box-shadow:none!important;border-radius:50%}
+input[type=checkbox]{border-radius:6px}
+
+/*kiemKhach0514: muc mo dong tran co chu Mo doc/Thu lai, khong mui ten mac dinh*/
+body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none}
+body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::-webkit-details-marker{display:none}
+body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"Mở đọc";flex:0 0 auto;font-size:15px;font-weight:700;color:#A33E22;text-decoration:underline}
+body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"Thu lại"}

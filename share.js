@@ -36,18 +36,33 @@
       navigator.clipboard.writeText(t).then(done, fallback);
     } else fallback();
   }
+  /*kiemKhach0024: loi bao chia se theo tieng cua trang, khong tieng Viet tren trang ngoai ngu*/
+  function dhLang(){try{var m=location.pathname.match(/^\/(en|th|ko|ja|es|fil|fr|hi|pt)(\/|$)/);if(m)return m[1];var q=new URLSearchParams(location.search).get("lang");if(q&&DH_T[q])return q;var h=(document.documentElement.lang||"").slice(0,2);if(DH_T[h])return h;}catch(e){}return "vi";}
+  var DH_T={
+   vi:{title:"Chia sẻ cho bạn bè cùng xem",copy:"Đã sao chép link. Con dán gửi bạn bè nhé.",invite:" Link này chưa kèm mã mời riêng của con; con đăng nhập rồi sao chép lại để nhận điểm khi người được mời tham gia nhé.",zalo:"Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé.",pick:"Con chọn Zalo trong bảng chia sẻ nhé.",tiktok:"Đã sao chép link. TikTok chưa cho chia sẻ thẳng từ đây: con đăng nhập TikTok, đăng video của con rồi dán link này vào phần mô tả nhé.",fb:"Chia sẻ Facebook",zl:"Chia sẻ Zalo",tt:"Chia sẻ TikTok",cp:"Sao chép link"},
+   en:{title:"Share with your friends",copy:"Link copied. Paste it to send to your friends.",invite:" This link does not carry your own invite code yet; sign in and copy again to earn points when your friend joins.",zalo:"Link copied. If Zalo did not open at the right place, paste the link into your chat.",pick:"Choose Zalo in the share sheet.",tiktok:"Link copied. TikTok does not allow direct sharing from here: sign in to TikTok, post your video, then paste this link into the description.",fb:"Share on Facebook",zl:"Share on Zalo",tt:"Share on TikTok",cp:"Copy link"},
+   th:{title:"แชร์ให้เพื่อนดูด้วยกัน",copy:"คัดลอกลิงก์แล้ว วางส่งให้เพื่อนได้เลย",invite:" ลิงก์นี้ยังไม่มีรหัสเชิญของคุณ เข้าสู่ระบบแล้วคัดลอกอีกครั้งเพื่อรับคะแนนเมื่อเพื่อนเข้าร่วม",zalo:"คัดลอกลิงก์แล้ว หาก Zalo ไม่เปิดตรงจุดที่ต้องการ วางลิงก์ลงในแชทได้เลย",pick:"เลือก Zalo ในหน้าต่างแชร์",tiktok:"คัดลอกลิงก์แล้ว TikTok ยังแชร์ตรงจากที่นี่ไม่ได้ เข้าสู่ระบบ TikTok โพสต์วิดีโอของคุณ แล้ววางลิงก์นี้ในคำอธิบาย",fb:"แชร์ Facebook",zl:"แชร์ Zalo",tt:"แชร์ TikTok",cp:"คัดลอกลิงก์"},
+   ko:{title:"친구와 함께 보도록 공유하세요",copy:"링크를 복사했습니다. 친구에게 붙여넣어 보내세요.",invite:" 이 링크에는 아직 내 초대 코드가 없습니다. 로그인한 뒤 다시 복사하면 친구가 참여할 때 포인트를 받습니다.",zalo:"링크를 복사했습니다. Zalo가 원하는 곳으로 열리지 않으면 대화에 링크를 붙여넣으세요.",pick:"공유 창에서 Zalo를 선택하세요.",tiktok:"링크를 복사했습니다. TikTok은 여기서 바로 공유할 수 없습니다. TikTok에 로그인해 영상을 올린 뒤 설명에 이 링크를 붙여넣으세요.",fb:"Facebook 공유",zl:"Zalo 공유",tt:"TikTok 공유",cp:"링크 복사"},
+   ja:{title:"友だちにも見てもらえるよう共有しましょう",copy:"リンクをコピーしました。貼り付けて友だちに送ってください。",invite:" このリンクにはまだあなたの招待コードが入っていません。ログインしてコピーし直すと、友だちが参加したときにポイントがもらえます。",zalo:"リンクをコピーしました。Zaloが思う場所で開かないときは、トークにリンクを貼り付けてください。",pick:"共有シートでZaloを選んでください。",tiktok:"リンクをコピーしました。TikTokはここから直接共有できません。TikTokにログインして動画を投稿し、説明にこのリンクを貼り付けてください。",fb:"Facebookで共有",zl:"Zaloで共有",tt:"TikTokで共有",cp:"リンクをコピー"},
+   es:{title:"Compártelo con tus amistades",copy:"Enlace copiado. Pégalo para enviarlo a tus amistades.",invite:" Este enlace aún no lleva tu código de invitación; inicia sesión y cópialo de nuevo para ganar puntos cuando tu amistad se una.",zalo:"Enlace copiado. Si Zalo no se abrió en el lugar correcto, pega el enlace en tu chat.",pick:"Elige Zalo en la hoja para compartir.",tiktok:"Enlace copiado. TikTok no permite compartir directamente desde aquí: inicia sesión en TikTok, publica tu video y pega este enlace en la descripción.",fb:"Compartir en Facebook",zl:"Compartir en Zalo",tt:"Compartir en TikTok",cp:"Copiar enlace"},
+   fil:{title:"I-share sa mga kaibigan mo",copy:"Nakopya ang link. I-paste ito para ipadala sa mga kaibigan mo.",invite:" Wala pang sariling invite code ang link na ito; mag-sign in at kopyahin ulit para makakuha ng puntos kapag sumali ang kaibigan mo.",zalo:"Nakopya ang link. Kung hindi bumukas ang Zalo sa tamang lugar, i-paste ang link sa chat mo.",pick:"Piliin ang Zalo sa share sheet.",tiktok:"Nakopya ang link. Hindi pa puwedeng direktang mag-share sa TikTok mula rito: mag-sign in sa TikTok, i-post ang video mo, saka i-paste ang link na ito sa description.",fb:"I-share sa Facebook",zl:"I-share sa Zalo",tt:"I-share sa TikTok",cp:"Kopyahin ang link"},
+   fr:{title:"Partagez avec vos amis",copy:"Lien copié. Collez-le pour l’envoyer à vos amis.",invite:" Ce lien ne porte pas encore votre code d’invitation ; connectez-vous et copiez-le à nouveau pour gagner des points quand votre ami nous rejoint.",zalo:"Lien copié. Si Zalo ne s’est pas ouvert au bon endroit, collez le lien dans votre conversation.",pick:"Choisissez Zalo dans la feuille de partage.",tiktok:"Lien copié. TikTok ne permet pas le partage direct depuis ici : connectez-vous à TikTok, publiez votre vidéo, puis collez ce lien dans la description.",fb:"Partager sur Facebook",zl:"Partager sur Zalo",tt:"Partager sur TikTok",cp:"Copier le lien"},
+   hi:{title:"दोस्तों के साथ साझा करें",copy:"लिंक कॉपी हो गया। दोस्तों को भेजने के लिए इसे पेस्ट करें।",invite:" इस लिंक में अभी आपका अपना आमंत्रण कोड नहीं है; साइन इन करके फिर से कॉपी करें ताकि दोस्त के जुड़ने पर आपको अंक मिलें।",zalo:"लिंक कॉपी हो गया। अगर Zalo सही जगह नहीं खुला, तो लिंक को अपनी चैट में पेस्ट करें।",pick:"शेयर शीट में Zalo चुनें।",tiktok:"लिंक कॉपी हो गया। TikTok यहाँ से सीधे शेयर नहीं करने देता: TikTok में साइन इन करें, अपना वीडियो पोस्ट करें, फिर विवरण में यह लिंक पेस्ट करें।",fb:"Facebook पर शेयर करें",zl:"Zalo पर शेयर करें",tt:"TikTok पर शेयर करें",cp:"लिंक कॉपी करें"},
+   pt:{title:"Compartilhe com seus amigos",copy:"Link copiado. Cole para enviar aos seus amigos.",invite:" Este link ainda não leva o seu código de convite; entre na conta e copie de novo para ganhar pontos quando seu amigo participar.",zalo:"Link copiado. Se o Zalo não abriu no lugar certo, cole o link na sua conversa.",pick:"Escolha o Zalo na folha de compartilhamento.",tiktok:"Link copiado. O TikTok não permite compartilhar direto daqui: entre no TikTok, poste seu vídeo e cole este link na descrição.",fb:"Compartilhar no Facebook",zl:"Compartilhar no Zalo",tt:"Compartilhar no TikTok",cp:"Copiar link"}
+  };
+  function dhT(){return DH_T[dhLang()]||DH_T.vi;}
   var BTN = "display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;border:0;color:#fff!important;text-align:center;opacity:1!important";
   window.dhShareBar = function (text) {
     var u = shareUrl();
     var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
     var ue = encodeURIComponent(u);
     return '<div class="dhShare" data-dh-text="' + q + '" style="margin:12px 0 4px;background:transparent;border:0;padding:4px 0;color:inherit">' /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
-      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:inherit!important;opacity:1!important">Chia sẻ cho bạn bè cùng xem</div>'
+      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:inherit!important;opacity:1!important">' + dhT().title + '</div>' /*kiemKhach0128: tieu de + nhan nut chia se theo tieng trang, ke ca khoi tinh trong HTML*/
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
-      + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">Chia sẻ Facebook</a>'
-      + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</button>'
-      + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#173831">Chia sẻ TikTok</button>'
-      + '<button type="button" data-dh-copy style="' + BTN + ';background:#8c2f22">Sao chép link</button>'
+      + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
+      + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">' + dhT().zl + '</button>'
+      + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#173831">' + dhT().tt + '</button>'
+      + '<button type="button" data-dh-copy style="' + BTN + ';background:#8c2f22">' + dhT().cp + '</button>'
       + '</div>'
       + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:inherit;opacity:.92"></div>'
       + '</div>';
@@ -58,12 +73,18 @@
     var grid=bar.querySelector('div[style*="grid"]')||bar;
     function mk(tag,attrs,text,bg){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.textContent=text;e.style.cssText=BTN+";background:"+bg;return e;}
     if(!bar.querySelector('a[href*="facebook.com/sharer"]'))
-      grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),target:"_blank",rel:"noopener"},"Chia sẻ Facebook","#1877f2"),grid.firstChild);
+      grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),target:"_blank",rel:"noopener"},dhT().fb,"#1877f2"),grid.firstChild);
     /*mattPocock1955: nut Facebook tinh trong HTML phai nhan lai href theo shareUrl() de khong mat ma moi*/
     var fb=bar.querySelector('a[href*="facebook.com/sharer"]');if(fb)fb.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());
-    if(!bar.querySelector("[data-dh-zalo]"))grid.appendChild(mk("button",{type:"button","data-dh-zalo":""},"Chia sẻ Zalo","#0068ff"));
-    if(!bar.querySelector("[data-dh-tiktok]"))grid.appendChild(mk("button",{type:"button","data-dh-tiktok":""},"Chia sẻ TikTok","#173831"));
-    if(!bar.querySelector("[data-dh-copy]"))grid.appendChild(mk("button",{type:"button","data-dh-copy":""},"Sao chép link","#8c2f22"));
+    if(!bar.querySelector("[data-dh-zalo]"))grid.appendChild(mk("button",{type:"button","data-dh-zalo":""},dhT().zl,"#0068ff"));
+    if(!bar.querySelector("[data-dh-tiktok]"))grid.appendChild(mk("button",{type:"button","data-dh-tiktok":""},dhT().tt,"#173831"));
+    if(!bar.querySelector("[data-dh-copy]"))grid.appendChild(mk("button",{type:"button","data-dh-copy":""},dhT().cp,"#8c2f22"));
+    /*kiemKhach0128: nut tinh trong HTML cung doi nhan theo tieng trang*/
+    var _t=dhT();var _fb=bar.querySelector('a[href*="facebook.com/sharer"]');if(_fb)_fb.textContent=_t.fb;
+    var _zl=bar.querySelector("[data-dh-zalo]");if(_zl)_zl.textContent=_t.zl;
+    var _tt=bar.querySelector("[data-dh-tiktok]");if(_tt)_tt.textContent=_t.tt;
+    var _cp=bar.querySelector("[data-dh-copy]");if(_cp)_cp.textContent=_t.cp;
+    var _hd=bar.querySelector(":scope > div");if(_hd&&!_hd.querySelector("a,button"))_hd.textContent=_t.title;
     if(!bar.querySelector("[data-dh-share-msg]")){var m=document.createElement("div");m.setAttribute("data-dh-share-msg","");m.setAttribute("aria-live","polite");m.style.cssText="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:inherit;opacity:.92";bar.appendChild(m);}
   }
   window.dhShareBind = function (root) {
@@ -75,14 +96,14 @@
       /*share1218: khoi cu thieu Facebook thi chen ngay dau luoi*/
       if(!bar.querySelector('a[href*="facebook.com/sharer"]')){
         var grid=bar.querySelector('div[style*="grid"]');
-        if(grid){var a=document.createElement("a");a.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());a.target="_blank";a.rel="noopener";a.textContent="Chia sẻ Facebook";a.style.cssText=BTN+";background:#1877f2";grid.insertBefore(a,grid.firstChild);}
+        if(grid){var a=document.createElement("a");a.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());a.target="_blank";a.rel="noopener";a.textContent=dhT().fb;a.style.cssText=BTN+";background:#1877f2";grid.insertBefore(a,grid.firstChild);}
       }
       bar.setAttribute("data-bound", "1");
       var msg = bar.querySelector("[data-dh-share-msg]");
       var copyBtn = bar.querySelector("[data-dh-copy]");
       if (copyBtn) copyBtn.onclick = function () {
         copyText(shareUrl(), function () {
-          if (msg) { msg.textContent = "Đã sao chép link. Con dán gửi bạn bè nhé." + (shareUrl().indexOf("moi=") > -1 ? "" : " Link này chưa kèm mã mời riêng của con; con đăng nhập rồi sao chép lại để nhận điểm khi bạn tham gia nhé."); /*kiemKhach1843*/ (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
+          if (msg) { msg.textContent = dhT().copy + (shareUrl().indexOf("moi=") > -1 ? "" : dhT().invite); /*kiemKhach1843*/ (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
         });
       };
       var zl = bar.querySelector("[data-dh-zalo]");
@@ -93,11 +114,11 @@
         function fallback() {
           /*kiemKhach2253: button-share.zalo.me hong DNS, khong mo trang chet; sao chep link de con dan vao Zalo*/
           copyText(url, function () {
-            if (msg) { msg.textContent = "Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé."; (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; }
+            if (msg) { msg.textContent = dhT().zalo; (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; }
           });
         }
         if (navigator.share) {
-          if (msg) msg.textContent = "Con chọn Zalo trong bảng chia sẻ nhé.";
+          if (msg) msg.textContent = dhT().pick;
           navigator.share({ title: "Đồng Hành Tâm Linh", text: text, url: url }).then(function () {
             if (msg) msg.textContent = "";
           }, function (err) {
@@ -109,7 +130,7 @@
       var tt = bar.querySelector("[data-dh-tiktok]");
       if (tt) tt.onclick = function () {
         copyText(shareUrl(), function () {
-          if (msg) msg.textContent = "Đã sao chép link. TikTok chưa cho chia sẻ thẳng từ đây: con đăng nhập TikTok, đăng video của con rồi dán link này vào phần mô tả nhé."; /*kiemKhach1843*/
+          if (msg) msg.textContent = dhT().tiktok; /*kiemKhach1843*/
           window.open("https://www.tiktok.com/upload", "_blank", "noopener");
         });
       };

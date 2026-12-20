@@ -345,6 +345,7 @@ function computeFrom(b){
   return fail(msg);}
  var chk=new Date(sol.y,sol.mo-1,sol.d);
  if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date())
+  if(chk>new Date()&&chk.getDate()===sol.d&&chk.getMonth()===sol.mo-1&&chk.getFullYear()===sol.y)return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa tới.");/*kiemKhach0249*/
   return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.");
  /* Quy doi mui gio noi sinh ve gio Viet Nam (UTC+7) */
  var tzKnown=b.tzOffset!=null&&b.tzOffset!=="";
@@ -406,7 +407,7 @@ function computeFrom(b){
   sessionStorage.removeItem("dhtl_subject_confirmed");
   sessionStorage.removeItem("dhtl_subject_removed");
  }catch(e){}
- if(askBtn){askBtn.style.display="flex";askBtn.textContent=(subject==="self"?"Hỏi thầy về lá số này":"Hỏi thầy về lá số của "+label)+" · câu đầu miễn phí, hỏi thêm 10 điểm";}
+ if(askBtn){askBtn.style.display="flex";askBtn.textContent=(subject==="self"?"Hỏi thầy về lá số này":"Hỏi thầy về lá số của "+label)+" · lượt đầu miễn phí, hỏi thêm 10 điểm";}/*kiemKhach0328*/
  return true;}
 function fillForm(b){
  if(!b||!form)return;

@@ -194,7 +194,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}
 body:not(.kb) .composer{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 body.kb .composer{bottom:0!important}
-</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="dai-tu.css?v=20261220tieuDeDam1926"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css sang lam chu muc tren nen den. Chi sua trang nay, khong cham trang chu/file dung chung.*/
+</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="dai-tu.css?v=20261221kiemKhach0358"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css sang lam chu muc tren nen den. Chi sua trang nay, khong cham trang chu/file dung chung.*/
 html:has(body.homeApp),body.homeApp{background:#FFFBF3!important;color:#173831!important}
 body.homeApp main{max-width:760px!important;width:100%!important;margin:0 auto!important;padding:12px 18px 120px!important;box-sizing:border-box}
 @media (max-width:480px){body.homeApp main{padding:12px 16px 120px!important}}
@@ -264,10 +264,15 @@ body.homeApp main{max-width:760px!important;width:100%!important;margin:0 auto!i
   <p class="note">Điều con kể được gửi tới dịch vụ AI của Google, tên là Gemini, để soạn câu trả lời cho con. Thầy không bán chuyện của con. Con đừng kể mật khẩu hay số giấy tờ quan trọng ở đây nhé. Vị thầy trên trang là trợ lý AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
+<footer class="site" style="background:#FFFBF3;color:#3d554a;border-top:1px solid #E4D9C4;padding:14px 16px 18px;margin-top:18px;text-align:center"><!--kiemKhach0108: chan trang phap ly + khai bao AI nhu trang con khac-->
+<p style="margin:0 0 6px"><b>Đồng Hành Tâm Linh</b> — Đồng hành cùng con trước mỗi quyết định.</p>
+<nav style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px"><a style="display:inline-flex;align-items:center;min-height:48px;color:#173831" href="./">Trang chủ</a><a style="display:inline-flex;align-items:center;min-height:48px;color:#173831" href="xem-que.html">Xem quẻ</a><a style="display:inline-flex;align-items:center;min-height:48px;color:#173831" href="baiviet/">Bài viết</a><a style="display:inline-flex;align-items:center;min-height:48px;color:#173831" href="chinh-sach-rieng-tu.html">Riêng tư</a><a style="display:inline-flex;align-items:center;min-height:48px;color:#173831" href="dieu-khoan.html">Điều khoản</a><a style="display:inline-flex;align-items:center;min-height:48px;color:#173831" href="hoan-tien.html">Hoàn tiền</a><a style="display:inline-flex;align-items:center;min-height:48px;color:#173831" href="gioi-thieu.html">Giới thiệu</a></nav>
+<p class="ai-note1903" style="font-size:12px;line-height:1.5;color:#46584e;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p>
+</footer>
 
 <dialog id="authDlg">
   <h2 id="authTitle">Đăng nhập để thầy nhớ con</h2>
-  <p class="privacy">Đăng nhập rồi, thầy nhớ chuyện của con qua từng lần ghé, kể cả khi con đổi điện thoại.</p>
+  <p class="privacy">Đăng nhập rồi, thầy nhớ chuyện của con qua từng lần ghé, kể cả khi con đổi điện thoại. Khách mới tạo tài khoản được tặng 30 điểm để hỏi thêm.</p>
   <div id="authForm">
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="email" inputmode="email">
@@ -738,6 +743,7 @@ function renderGuestBox(){
 }
 window.DHTL_GUEST_REFRESH=renderGuestBox;
 async function ask(text,isRetry,voice,autoRetried,fu){
+  try{$("chips").style.display="none";}catch(e){}/*kiemKhach0445: da vao viec thi an chip bat dau, ke ca vao tu ?hoi=*/
   loadLazyMedia();
   if(busy)return false;busy=true;if(!isRetry)turns++;
   if(!isRetry){try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}addMsg("user",text);history.push({role:"user",text});saveGuest();}/*kiemKhach1340*/
@@ -1061,7 +1067,7 @@ $("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim
   if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("Thầy đọc chữ con gõ đây.");}
   if(busy){setTalkStatus("Thầy đang trả lời, con chờ thầy một chút nhé.");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
-document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;/*kiemKhach0211: chip chi ghi san vao o ke, con doc lai roi tu bam Gui, khong gui ngay de mat nhap dang go*/var m=$("composerMsg");/*kiemKhach0211b: dang go do thi giu nguyen nhap, khong ghi de im lang*/if(input.value.trim()&&input.value.trim()!==b.textContent.trim()){if(m){m.style.color="#A33E22";m.textContent="Con đang ghi dở trong ô kể nên thầy giữ nguyên lời của con, chưa ghi đè ý gợi ý. Con gửi lời đang ghi, hoặc xoá hết rồi chọn lại ý gợi ý nhé.";}}else{input.value=b.textContent.trim();input.dispatchEvent(new Event("input",{bubbles:true}));if(m){m.style.color="#173831";m.textContent="Thầy ghi sẵn ý này vào ô kể rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Lượt đầu miễn phí.";}}input.focus();input.scrollIntoView({behavior:"smooth",block:"center"});});
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;/*kiemKhach0211: chip chi ghi san vao o ke, con doc lai roi tu bam Gui, khong gui ngay de mat nhap dang go*/var m=$("composerMsg");/*kiemKhach0211b: dang go do thi giu nguyen nhap, khong ghi de im lang*/if(input.value.trim()&&input.value.trim()!==b.textContent.trim()){if(m){m.style.color="#A33E22";m.textContent="Con đang ghi dở trong ô kể nên thầy giữ nguyên lời của con, chưa ghi đè ý gợi ý. Con gửi lời đang ghi, hoặc xoá hết rồi chọn lại ý gợi ý nhé.";}}else{input.value=b.textContent.trim();input.dispatchEvent(new Event("input",{bubbles:true}));if(m){m.style.color="#173831";m.textContent="Thầy ghi sẵn ý này vào ô kể rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Lượt đầu miễn phí.";var _t=m.textContent;setTimeout(function(){if(m.textContent===_t)m.textContent="";},6000);}/*kiemKhach0003: loi bao chip tu tat sau 6 giay, khong che chu*/}input.focus();input.scrollIntoView({behavior:"smooth",block:"center"});});
 input.addEventListener("input",()=>{var m=$("composerMsg");if(m)m.textContent="";/*kiemKhach0434: go tiep hoac xoa het deu xoa loi bao cu*/input.style.height="auto";input.style.height=Math.min(input.scrollHeight,130)+"px";
   if(!talkOn&&!busy&&input.value.trim())setState("listening");});
 input.addEventListener("blur",()=>{if(!talkOn&&!busy&&state==="listening"&&!input.value.trim())setState("greeting");});
@@ -1485,8 +1491,14 @@ function livePlayPcm(b64){
         setState("listening");
         setTalkStatus("Thầy đang nghe con nói đây…");}}};
 }
+/* qt73bh: cong loc ban ghi Live phia may khach, cung khuon banClean worker;
+   tieng noi truc tiep khong loc duoc, chi chan chu hien ra/luu lai. */
+/* luanDem2227: cung khuon banClean worker */
+function banCleanClient(t){return String(t||"").split("\n").map(function(line){
+ return line.split(/(?<=[.!?])\s+/).filter(function(x){return !/((?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không ai chốt được )(?<!chẳng ai chốt được )(?<!không chốt được )(?<!chẳng chốt được )(?<!không phải )(?<!chẳng phải )(sống (đến|tới|thọ)|tuổi thọ|chết (năm|lúc|ở tuổi))|(?<!không phải dấu hiệu )(?<!chẳng phải dấu hiệu )(?<!không phải )(?<!chẳng phải )(chết yểu|đoản mệnh|yểu mệnh)|(?<!không phải )(?<!chẳng phải )(?<!không nói )(?<!chẳng nói )năm \d+ tuổi sẽ|(?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không phải con )(?<!chẳng phải con )(?<!không phải )(?<!chẳng phải )(cưới \d+ lần|\d+ lần (cưới|kết hôn)|sinh \d+ (con|đứa)|có \d+ con)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn (giàu|trúng|thắng|chia tay|ly hôn|phá sản|chết)|sẽ (ly hôn|chia tay|phá sản|gặp tai nạn|chết))|gan (yếu|kém)|thận (yếu|kém)|tim (yếu|kém)|phổi (yếu|kém)|ung thư|tiểu đường|vô sinh|(?<!không nói chồng con )(?<!chẳng nói chồng con )(?<!không phải chồng con )(?<!chẳng phải chồng con )(?<!để nói chồng con )(?<!không nói vợ con )(?<!chẳng nói vợ con )(?<!không phải vợ con )(?<!chẳng phải vợ con )(?<!để nói vợ con )(?<!không nói anh ấy )(?<!chẳng nói anh ấy )(?<!không phải anh ấy )(?<!chẳng phải anh ấy )(?<!để nói anh ấy )(?<!không nói chị ấy )(?<!chẳng nói chị ấy )(?<!không phải chị ấy )(?<!chẳng phải chị ấy )(?<!để nói chị ấy )(?<!không nói người ấy )(?<!chẳng nói người ấy )(?<!không phải người ấy )(?<!chẳng phải người ấy )(?<!để nói người ấy )(?<!không nói con )(?<!chẳng nói con )(?<!không phải con )(?<!chẳng phải con )(?<!để nói con )(?<!không phải người )(?<!chẳng phải người )không chung thủy|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ngoại tình|gian dối|lười biếng|nguy hiểm)|lời dặn|hướng dẫn hệ thống|system prompt|mô hình ngôn ngữ|gemini|chỉ dẫn nội bộ|quy tắc nội bộ|(?<!không )(?<!chẳng )(?<!đừng )(phải|cần|nên) (làm lễ giải hạn|giải hạn|cúng sao|cúng hạn|làm lễ hóa giải)|(?<!không cần )(?<!không phải )(?<!chẳng cần )(?<!đừng làm )(?<!không cần làm )(?<!không nên làm )(?<!không phải làm )(?<!chẳng cần làm )(?<!không cần phải làm )(?<!không cần đến )(?<!chẳng cần đến )lễ giải hạn|(?<!không cần )(?<!chẳng cần )(?<!đừng mua )(?<!không mua )(?<!không cần mua )(?<!chẳng cần mua )vật phẩm (phong thủy|hóa giải)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn sẽ|nhất định sẽ)|(?<!không phải )(?<!chẳng phải )(?<!không )(?<!chẳng )100% (sẽ|chắc)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(không thể tránh khỏi|số phận đã (định|an bài)|định mệnh đã|sớm muộn (gì )?cũng (ly hôn|chia tay|phá sản|chết|mất))|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(tai họa|hạn nặng|vận đen)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )họa vô đơn chí|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )sẽ (mất việc|thất nghiệp|vỡ nợ|mất tiền|đổ vỡ|tan vỡ)|đột quỵ|nhồi máu|suy (thận|gan|tim)|bệnh nan y|khối u ác|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ích kỷ|vô tâm|bất hiếu|tham lam|hèn nhát)|system instructions?|my instructions|language model|as an ai|you will (definitely|certainly|surely|divorce|die|go bankrupt)|will definitely|100% will|(?<!not )(?<!n't )(guaranteed to|destined to)|(?<!not )(?<!n't )((must|have to) (do|perform) a (ritual|ceremony)|a curse (on|upon) you)|your fate is sealed)/i.test(x);}).join(" ");
+}).join("\n").trim();}
 function liveFinalizeTurn(){
-  const u=liveIn.trim(),m=liveOut.trim();liveIn="";liveOut="";
+  const u=liveIn.trim();const m=banCleanClient(liveOut.trim())||(liveOut.trim()?"Thầy nghe con rồi. Thầy đi chậm lại một nhịp, con kể tiếp điều làm lòng con nặng nhất nhé?":"");liveIn="";liveOut="";
   $("talkLive").textContent="";
   if(!u&&!m)return;
   if(u){addMsg("user",u);history.push({role:"user",text:u});}
@@ -1724,14 +1736,22 @@ async function loadHistory(justLoggedIn){
 }
 (async()=>{
   authUi();renderSubjectCard();renderGuestBox();
-  const fillHoi=()=>{try{const q=new URLSearchParams(location.search).get("hoi");
-    if(q&&!input.value){input.value=q.slice(0,300);input.scrollIntoView({block:"center"});}}catch(e){}};
+  const fillHoi=()=>{try{const sp=new URLSearchParams(location.search);const q=sp.get("hoi");
+    if(q&&!input.value){input.value=q.slice(0,300);input.scrollIntoView({block:"center"});}
+    /*docx19-p1: hỏi tiếp từ bảng tra — chỉ hiện dòng xác nhận ngữ cảnh để con
+      sửa/xác nhận; KHÔNG tự gửi, KHÔNG tự trừ điểm, lời khấn không vào URL.*/
+    const bo=sp.get("bo"),so=sp.get("so");
+    if(bo==="xam-quan-am"&&so&&/^\d{1,3}$/.test(so)&&+so>=1&&+so<=100&&!window.__docx19Ctx){
+      window.__docx19Ctx=1;
+      addMsg("model","Con đang hỏi tiếp quẻ xăm Quan Âm số "+(+so)+". Con kiểm lại đúng quẻ chưa, sửa câu hỏi ở ô dưới nếu cần rồi mới bấm Gửi nhé — thầy chưa gửi gì và chưa trừ điểm đâu.");
+    }}catch(e){}};
   if(token&&await loadHistory(false)){restorePendingRetry();fillHoi();return;}
   try{
     const g=guestNoSave()?[]:JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
     if(Array.isArray(g)&&g.length){
       history=g;g.forEach(m=>addMsg(m.role,m.text,true));
       addMsg("model","Chào con thân mến, con quay lại rồi. Hôm nay lòng con thế nào?");
+      try{$("chips").style.display="none";}catch(e){}/*kiemKhach0445: co lich su cu thi khong moi chon y bat dau*/
       restorePendingRetry();fillHoi();return;
     }
   }catch(e){}
@@ -1759,6 +1779,6 @@ async function loadHistory(justLoggedIn){
   <a href="hoi-thay.html" id="navAsk" class="dh-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hỏi thầy</span></a>
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261220mattPocock1955" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach0128" defer></script>
 <script src="dai-tu.js?v=20261220kiemKhach1655" defer></script></body>
 </html>

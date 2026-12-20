@@ -34,7 +34,7 @@ box.innerHTML=
  '<button type="button" data-topic="Chuyện tiền bạc của mình sắp tới ra sao?">Tiền bạc</button>'+
  '<button type="button" data-topic="Số điện thoại của mình có hợp với mình không?">Số điện thoại</button></div>'+
  '<button id="chatSend" type="submit">Nhận gợi ý</button></form>'+
- '<p class="note chatFree">Bạn đọc gợi ý đầu tiên miễn phí, không cần đăng ký. '+
+ '<p class="note chatFree">Lượt đầu con đọc miễn phí, không cần đăng ký. '+
  'Điều bạn kể chỉ lưu trên máy của bạn. Nếu bạn đang rất buồn, lo sợ hoặc thấy mình không an toàn, hãy gọi '+
  '<a href="tel:115">cấp cứu 115</a> ngay.</p>'+
  '<div class="otherWays"><h2>Cách xem khác</h2><div class="otherGrid">'+
@@ -465,8 +465,9 @@ function handle(text,val){
   return;
  }
  if(/nap diem|nap tien|thanh toan|mua diem/.test(t)){
-  addMsg("<p>Bạn nạp điểm ở trang này nhé: <a href=\"thanh-toan.html\">Nạp điểm</a>. "+
-   "Gói đầu 19.000đ được 200 điểm. Mình không tự trừ tiền của bạn đâu.</p>");
+  addMsg("<p>Thầy chưa mở nạp điểm, con chưa phải trả tiền gì đâu. "+
+   "Khi thầy mở thử nghiệm: 1 điểm = 1.000đ, nạp 10.000đ được 10 điểm hoặc 39.000đ được 39 điểm; "+
+   "hỏi thêm 10 điểm một câu, luận sâu một việc 39 điểm. Con xem thêm ở <a href=\"diem.html\">trang Điểm</a> nhé.</p>");/*giaNapRule2222*/
   return;
  }
  if(/diem cua minh|vi diem|bao nhieu diem|diem danh/.test(t)){
@@ -507,9 +508,9 @@ function handle(text,val){
   if(ds&&/cong viec|tien|tinh cam|gia dinh|suc kho|nha cua|di xa|ban be|nam nay|thang nay|hom nay/.test(t)
      &&!/xem la so|lay la so|dung la so|la so cua minh$/.test(t)){
    if(DHTL_BASE.chartUnlocked&&!DHTL_BASE.chartUnlocked(ds)){
-    addMsg("<p>Chào con thân mến, phần lĩnh vực này nằm trong lá số trọn đời của bạn. "+
-     "Bạn mở một lần bằng 80 điểm rồi xem lại không trừ thêm nhé. "+
-     "Khách mới mình tặng 30 điểm chào mừng, phần đầu bạn vẫn đọc miễn phí.</p>");
+    addMsg("<p>Chào con thân mến, phần lĩnh vực này nằm trong lá số trọn đời của con. "+
+     "Con mở một lần bằng 80 điểm rồi xem lại không trừ thêm nhé. "+
+     "Con đăng ký mới, thầy tặng 30 điểm chào mừng, lượt đầu con vẫn đọc miễn phí.</p>");/*kiemKhach0328*/
     startTuVi(text);return;
    }
    addMsg("<p>Chào con thân mến, "+esc(DHTL_BASE.chartReading(ds,text))+"</p>");

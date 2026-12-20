@@ -85,7 +85,7 @@ function markActive(){
  var nav=document.querySelector(".dh-bottomnav");if(!nav)return;
  var path=location.pathname,hash=location.hash,key="home";
  if(path.indexOf("/baiviet/")>-1)key="book";
- else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1||path.indexOf("giai-giac-mo")>-1||path.indexOf("tarot-online")>-1||path.indexOf("than-so-hoc-online")>-1||path.indexOf("xem-nhan-tuong")>-1||path.indexOf("xem-ngay-tot")>-1||path.indexOf("xem-so-dien-thoai")>-1||path.indexOf("van-2027-theo-tuoi")>-1||path.indexOf("tu-vi-cho-con")>-1||path.indexOf("check-in-cam-xuc")>-1||path.indexOf("hom-nay-cua-con")>-1||path.indexOf("ung-nghiem-la-so")>-1)key="ask";/*kiemKhach1724+1843: tron ho cong cu Xem que + 5 trang tinh nang sang muc Xem que*/
+ else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1||path.indexOf("giai-giac-mo")>-1||path.indexOf("tarot-online")>-1||path.indexOf("than-so-hoc-online")>-1||path.indexOf("xem-nhan-tuong")>-1||path.indexOf("xem-ngay-tot")>-1||path.indexOf("xem-so-dien-thoai")>-1||path.indexOf("van-2027-theo-tuoi")>-1||path.indexOf("tu-vi-cho-con")>-1||path.indexOf("check-in-cam-xuc")>-1||path.indexOf("hom-nay-cua-con")>-1||path.indexOf("ung-nghiem-la-so")>-1||path.indexOf("bang-tra-100-que")>-1)key="ask";/*kiemKhach2235*//*kiemKhach1724+1843: tron ho cong cu Xem que + 5 trang tinh nang sang muc Xem que*/
  else if(path.indexOf("tu-vi-online.html")>-1)key="chart";
  else if(path.indexOf("hoi-thay.html")>-1)key="teacher";
  else if(path.indexOf("tai-khoan.html")>-1||path.indexOf("diem.html")>-1||path.indexOf("chia-se.html")>-1||path.indexOf("nhat-ky.html")>-1||path.indexOf("thanh-toan.html")>-1)key="user";/*kiemKhach1643+1843: trang con cua Tai khoan (ke ca thanh-toan) sang muc Tai khoan o menu day*/
@@ -255,9 +255,9 @@ ready(function(){
   var h1=document.querySelector("h1");
   var topic=h1?h1.textContent.trim().replace(/\?+$/,""):"";
   if(topic.length>70)topic=topic.slice(0,70).trim()+"…";
-  /*kiemKhach1821: dong hoi thay + gia ngay dau bai, khach khoi cuon het bai moi thay gia*/
+  /*kiemKhach0551 gia Luot dau tron ho ke ca ui.js; kiemKhach1821: dong hoi thay + gia ngay dau bai, khach khoi cuon het bai moi thay gia*/
   if(h1&&!document.querySelector(".dh-ask-head")){
-   var ASK={vi:["Con muốn hỏi việc của mình? Câu đầu thầy xem miễn phí, hỏi thêm 10 điểm mỗi câu.","Hỏi thầy"],
+   var ASK={vi:["Con muốn hỏi việc của mình? Lượt đầu thầy xem miễn phí, hỏi thêm 10 điểm mỗi lượt.","Hỏi thầy"],
     en:["Want to ask about your own matter? The first question is free; each follow-up is 10 points.","Ask the teacher"],
     th:["อยากถามเรื่องของตัวเองไหม คำถามแรกครูดูให้ฟรี ถามเพิ่มครั้งละ 10 แต้ม","ถามครู"],
     ko:["자신의 일을 묻고 싶으신가요? 첫 질문은 무료, 추가 질문은 10포인트입니다.","선생님께 묻기"],
@@ -289,7 +289,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="../share.js?v=20261220mattPocock1955";sc.defer=true;
+   var sc=document.createElement("script");sc.src="../share.js?v=20261221kiemKhach0024";sc.defer=true;
    document.body.appendChild(sc);
   }
  }
@@ -379,5 +379,5 @@ ready(function(){
  function go(){if(!document.querySelector("[data-dh-share]"))return;
   if(document.querySelector('script[src*="share.js"]'))return;
   var base=/^\/(baiviet|en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(location.pathname)?"../":"";
-  var sc=document.createElement("script");sc.src=base+"share.js?v=20261220mattPocock1955";sc.defer=true;document.body.appendChild(sc);}
+  var sc=document.createElement("script");sc.src=base+"share.js?v=20261221kiemKhach0024";sc.defer=true;document.body.appendChild(sc);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();

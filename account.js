@@ -423,7 +423,7 @@
         '<p class="tk-msg" id="accountMsgPass" aria-live="polite"></p>' + /*kiemKhach1532: loi mat khau co dong rieng duoi o mat khau*/
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
-        '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
+        '<p class="note">Lượt đầu miễn phí, không cần tài khoản. Hỏi thầy thêm một câu là 10 điểm, thầy ghi rõ trước khi con hỏi. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' /*kiemKhach0018: gia hoi them ghi ngay tu dau*/ +
         '<details id="acctRecoverBox"><summary>Con quên mật khẩu?</summary>' + /*kiemKhach1610*/
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
         '<p class="note">Nếu con đã mất mã khôi phục, con viết thư cho thầy ở <a href="mailto:hotro@lll.vn" style="display:inline-flex;align-items:center;min-height:48px">hotro@lll.vn</a> nhé.</p>' +
@@ -468,7 +468,7 @@
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
         var _pl=document.getElementById('acctPassLabel'); if(_pl)_pl.textContent=m==='login'?'Mật khẩu của con':'Mật khẩu của con (ít nhất 8 ký tự)'; /*kiemKhach1038*/
         var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; var _mp=document.getElementById('accountMsgPass'); if(_mp)_mp.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509+1532: doi che do xoa ca hai loi*/
-        /*kiemKhach1843: doi che do ma o da co chu sai thi bao lai ngay duoi o, khong de form sai im lang*/if(emailEl.value.trim()&&!emailOk(emailEl.value))sayField(emailEl,'accountMsg',errMsg('email'));if(passEl.value&&passEl.value.length<8)sayField(passEl,'accountMsgPass',errMsg('password_min_8'));var _rb=document.getElementById('acctRecoverBox'); if(_rb){_rb.open=false;_rb.hidden=(m!=='login');} /*kiemKhach1945: dang ky moi thi khong co mat khau de quen, an khoi khoi phuc*/ passEl.type='password'; if(passToggle){passToggle.textContent='Hiện mật khẩu';passToggle.setAttribute('aria-pressed','false');} /*kiemKhach1945: doi che do an lai mat khau dang hien ro*/ ['recoverMsg','recoverMsgEmail','recoverMsgCode','recoverMsgPass'].forEach(function(_id){var _e=document.getElementById(_id); if(_e)_e.textContent='';}); /*kiemKhach1610+1743: doi che do dong khoi khoi phuc + xoa moi loi cu*/
+        /*kiemKhach0018: doi che do xoa loi cu, khong bao loi che do truoc khi khach chua bam gui o che do moi*/var _rb=document.getElementById('acctRecoverBox'); if(_rb){_rb.open=false;_rb.hidden=(m!=='login');} /*kiemKhach1945: dang ky moi thi khong co mat khau de quen, an khoi khoi phuc*/ passEl.type='password'; if(passToggle){passToggle.textContent='Hiện mật khẩu';passToggle.setAttribute('aria-pressed','false');} /*kiemKhach1945: doi che do an lai mat khau dang hien ro*/ ['recoverMsg','recoverMsgEmail','recoverMsgCode','recoverMsgPass'].forEach(function(_id){var _e=document.getElementById(_id); if(_e)_e.textContent='';}); ['recEmail','recCode','recPass'].forEach(function(_id){var _e=document.getElementById(_id); if(_e)_e.removeAttribute('aria-invalid');}); /*kiemKhach0018*/ /*kiemKhach1610+1743: doi che do dong khoi khoi phuc + xoa moi loi cu*/
         var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem')&&!_pn.getAttribute('data-tu-chia-se'))/*kiemKhach1643: loi ngu canh chia se giu khi doi che do*/_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
@@ -718,7 +718,7 @@
         var now = new Date();
         if (y < 1900 || dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d || dt > now) {
           msgEl.style.color = '#8c2f22';
-          msgEl.textContent = 'Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.';
+          msgEl.textContent = y < 1900 ? 'Năm sinh con ghi trước năm 1900, thầy chưa lập được lá số từ năm đó con ạ. Con kiểm lại năm sinh giúp thầy nhé.' : (dt > now && dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d) ? 'Ngày sinh con ghi đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.' : 'Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.'; /*kiemKhach0249*/
           inp.setAttribute('aria-invalid', 'true'); return null;
         }
         inp.value = fmtDate(raw);
