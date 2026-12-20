@@ -410,6 +410,7 @@
         '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: con@example.com">' +
         '<label for="acctPass" id="acctPassLabel">Mật khẩu của con</label>' + /*kiemKhach1038: nhan theo che do, dang nhap khong doi 8 ky tu*/
         '<input type="password" id="acctPass" autocomplete="current-password" minlength="8">' +
+        '<button type="button" id="acctPassToggle" aria-pressed="false" style="min-height:48px;padding:10px 16px;margin-top:8px;border-radius:12px;border:1.5px solid #cbbd8f;background:#fffdf6;color:#173831;font:inherit;font-weight:700;cursor:pointer">Hiện mật khẩu</button>' + /*kiemKhach1416: dien thoai go mat khau de sai, cho con xem lai*/
         '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' + /*kiemKhach0753: loi bao ngay duoi o mat khau, tren nut gui, gan o sai*/
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
@@ -425,6 +426,8 @@
         '<div id="recoveryOnce" hidden></div>';
       var emailEl = document.getElementById('acctEmail');
       var passEl = document.getElementById('acctPass');
+      var passToggle = document.getElementById('acctPassToggle'); /*kiemKhach1416*/
+      if (passToggle) passToggle.onclick = function () { var show = passEl.type === 'password'; passEl.type = show ? 'text' : 'password'; passToggle.textContent = show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'; passToggle.setAttribute('aria-pressed', show ? 'true' : 'false'); passEl.focus(); };
       var mode = 'login';
       /*kiemKhach0148: go tiep thi xoa loi cu ngay, khong de loi cu dung tren man hinh*/
       [emailEl, passEl].forEach(function (el) {
