@@ -1,14 +1,14 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy con. Việc nạp điểm và tài khoản
    vẫn cần mạng, thầy không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-v336-goiSang0633';
-var CORE = ['/offline.html', '/dai-tu.css?v=20261221kiemKhach0514', '/dai-tu.js?v=20261220kiemKhach1655', '/hoi-thay.html', '/chia-se.html', '/nhat-ky.html', '/diem.html', '/logo.svg', '/manifest.webmanifest', '/giay.css?v=20261219m', '/i18n.js?v=20261218a', '/pwa.js?v=20261218b', '/ui.css?v=20261218a', '/ui.js?v=20261220mattPocock1955', '/share.js?v=20261220mattPocock1955', '/gon.css?v=20261216p', '/gon.js?v=20261216e', '/chat.css?v=20261216p', '/tuong-tay.js?v=20261218a', '/base.js?v=20261218c', '/account.js?v=20261221kiemKhach0249', 'https://api.lll.vn/icon-192.png'];
+var CACHE = 'dong-hanh-v338-tocDo0651'; /*tocDo0651*/
+var CORE = ['/offline.html', '/dai-tu.css?v=20261221kiemKhach0514', '/dai-tu.js?v=20261220kiemKhach1655', '/logo.svg', '/manifest.webmanifest', '/giay.css?v=20261219m', '/ui.css?v=20261218a', '/ui.js?v=20261220mattPocock1955', '/share.js?v=20261220mattPocock1955', 'https://api.lll.vn/icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
       return Promise.all(CORE.map(function (u) {
-        return c.add(new Request(u, {cache:'no-store'})).catch(function () { /* thiếu một file vẫn cài tiếp */ });
+        return c.add(u).catch(function () { /* thiếu một file vẫn cài tiếp */ });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
@@ -31,27 +31,21 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return; /* api.lll.vn, thời tiết: để mạng lo */
   if (url.pathname.indexOf('thanh-toan') !== -1 || url.pathname.indexOf('tai-khoan') !== -1) return; /* nạp điểm + tài khoản luôn lấy bản mới */
 
-  if (req.mode === 'navigate' || /\.html$/.test(url.pathname)) {
+  /*tocDo0651: hien ban da luu ngay, tai ban moi o nen cho lan mo sau.
+     Truoc day HTML/JS/CSS cho mang (no-store/no-cache) moi lan mo trang,
+     may chu xa cham ~1 giay moi file nen dien thoai thay rat cham. */
+  if (req.mode === 'navigate' || /\.(html|js|css)$/.test(url.pathname)) {
     e.respondWith(
-      fetch(req, { cache: 'no-store' }).then(function (res) {
-        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
-        return res;
-      }).catch(function () {
-        return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-          return hit || caches.match('/offline.html', '/dai-tu.css?v=20261221kiemKhach0514', '/dai-tu.js?v=20261220kiemKhach1655');
+      caches.open(CACHE).then(function (c) {
+        return c.match(req, { ignoreSearch: req.mode === 'navigate' }).then(function (hit) {
+          var fresh = fetch(req).then(function (res) {
+            if (res && res.ok) c.put(req, res.clone());
+            return res;
+          }).catch(function () { return hit || c.match('/offline.html'); });
+          if (hit) { e.waitUntil(fresh.catch(function () {})); return hit; }
+          return fresh;
         });
       })
-    );
-    return;
-  }
-
-  /*kiemKhach0434: js/css lay ban moi truoc, khong de lan mo dau ban cu*/
-  if (/\.(js|css)$/.test(url.pathname)) {
-    e.respondWith(
-      fetch(req, { cache: 'no-cache' }).then(function (res) {
-        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
-        return res;
-      }).catch(function () { return caches.match(req, { ignoreSearch: true }); })
     );
     return;
   }
