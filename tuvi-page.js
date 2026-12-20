@@ -483,7 +483,10 @@ if(form){
  if(form.hourExact)form.hourExact.addEventListener("input",function(){
   var v=String(form.hourExact.value).trim();
   if(v!==""&&+v>=0&&+v<=23)sel.value=String(chiFromHour(+v));});
- sel.addEventListener("change",function(){
+ sel.addEventListener("change",function(){/*kiemKhach0745: mot nguon gio duy nhat, chon khong nho gio/gio khoang lech thi xoa gio dung cu*/
+  var hv=form.hourExact?String(form.hourExact.value).trim():"";
+  if(hv!==""&&(sel.value===""||chiFromHour(+hv)!==+sel.value)){
+   form.hourExact.value="";if(form.minuteExact)form.minuteExact.value="";}
   if(sel.value==="1"&&form.hourExact&&String(form.hourExact.value).trim()===""){
    form.hourExact.focus();
   }});
