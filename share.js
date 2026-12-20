@@ -14,7 +14,8 @@
     try {
       /*kiemKhach2253: ma moi chi khi da dang nhap, khach chua dang nhap khong gan ma tu che vao link chia se*/
       var code = localStorage.getItem("dhtl_session") ? localStorage.getItem("dhtl_invite_code") : null;
-      var u = "https://lll.vn/";
+      /*kiemKhach1013: chia se dung trang dang xem (bai viet/cong cu), bo query de khong lo cau hoi rieng, chi giu ma moi*/
+      var u = location.origin + location.pathname;
       return code ? u + "?moi=" + encodeURIComponent(code) : u;
     } catch (e) { return "https://lll.vn/"; }
   }
