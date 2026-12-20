@@ -278,6 +278,14 @@
     if (el && field && field.parentNode) field.parentNode.insertBefore(el, field.nextSibling);
     say(text);
   }
+  /*kiemKhach1532: hai o sai thi bao ca hai, moi loi nam duoi dung o cua no*/
+  function sayField(field, msgId, text) {
+    var el = document.getElementById(msgId);
+    if (!el) { sayNear(field, text); return; }
+    if (field && field.parentNode) field.parentNode.insertBefore(el, field.nextSibling);
+    el.textContent = text; el.style.fontWeight = '700';
+    if (field) field.setAttribute('aria-invalid', 'true');
+  }
   /*kiemKhach0148: loi khoi phuc hien ngay duoi nut khoi phuc, khong nhay ve dau trang*/
   function sayRec(text) {
     var el = document.getElementById('recoverMsg');
@@ -411,7 +419,8 @@
         '<label for="acctPass" id="acctPassLabel">Mật khẩu của con</label>' + /*kiemKhach1038: nhan theo che do, dang nhap khong doi 8 ky tu*/
         '<input type="password" id="acctPass" autocomplete="current-password" minlength="8">' +
         '<button type="button" id="acctPassToggle" aria-pressed="false" style="min-height:48px;padding:10px 16px;margin-top:8px;border-radius:12px;border:1.5px solid #cbbd8f;background:#fffdf6;color:#173831;font:inherit;font-weight:700;cursor:pointer">Hiện mật khẩu</button>' + /*kiemKhach1416: dien thoai go mat khau de sai, cho con xem lai*/
-        '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' + /*kiemKhach0753: loi bao ngay duoi o mat khau, tren nut gui, gan o sai*/
+        '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' +
+        '<p class="tk-msg" id="accountMsgPass" aria-live="polite"></p>' + /*kiemKhach1532: loi mat khau co dong rieng duoi o mat khau*/
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
         '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
@@ -430,9 +439,10 @@
       if (passToggle) passToggle.onclick = function () { var show = passEl.type === 'password'; passEl.type = show ? 'text' : 'password'; passToggle.textContent = show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'; passToggle.setAttribute('aria-pressed', show ? 'true' : 'false'); passEl.focus(); };
       var mode = 'login';
       /*kiemKhach0148: go tiep thi xoa loi cu ngay, khong de loi cu dung tren man hinh*/
-      [emailEl, passEl].forEach(function (el) {
-        el.addEventListener('input', function () {
-          var m = document.getElementById('accountMsg'); if (m) m.textContent = '';
+      [[emailEl, 'accountMsg'], [passEl, 'accountMsgPass']].forEach(function (pair) {
+        pair[0].addEventListener('input', function () {
+          var m = document.getElementById(pair[1]); if (m) m.textContent = '';
+          pair[0].removeAttribute('aria-invalid'); /*kiemKhach1532: go tiep o nao xoa loi o do*/
         });
       });
       /*kiemKhach1207: email khoi phuc tu dien email con da go o tren, khong bat go lai*/
@@ -452,7 +462,7 @@
           m === 'login' ? 'Đăng nhập' : 'Đăng ký mới · nhận 30 điểm';
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
         var _pl=document.getElementById('acctPassLabel'); if(_pl)_pl.textContent=m==='login'?'Mật khẩu của con':'Mật khẩu của con (ít nhất 8 ký tự)'; /*kiemKhach1038*/
-        var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509: doi che do xoa loi + vien do cu*/
+        var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; var _mp=document.getElementById('accountMsgPass'); if(_mp)_mp.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509+1532: doi che do xoa ca hai loi*/
         var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem'))_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
@@ -478,10 +488,15 @@
       document.getElementById('acctSubmit').onclick = function () { /*kiemKhach0643*/ var _rm=document.getElementById('recoverMsg'); if(_rm)_rm.textContent='';
         var btn = this;
         var email = emailEl.value.trim(), pass = passEl.value;
-        if (!email) { sayNear(emailEl, 'Con ghi email của con giúp thầy nhé.'); emailEl.focus(); return; } /*kiemKhach0917: email trong noi chua ghi*/
-        if (!emailOk(email)) { sayNear(emailEl, errMsg('email')); emailEl.focus(); return; }
-        if (!pass) { sayNear(passEl, 'Con ghi mật khẩu của con giúp thầy nhé.'); passEl.focus(); return; } /*kiemKhach1038: trong noi chua ghi*/
-        if (pass.length < 8) { sayNear(passEl, errMsg('password_min_8')); passEl.focus(); return; }
+        /*kiemKhach1532: kiem ca hai o mot luot, bao du moi o sai ngay duoi o do*/
+        var loiEmail = !email ? 'Con ghi email của con giúp thầy nhé.' : (!emailOk(email) ? errMsg('email') : '');
+        var loiPass = !pass ? 'Con ghi mật khẩu của con giúp thầy nhé.' : (pass.length < 8 ? errMsg('password_min_8') : '');
+        var _me = document.getElementById('accountMsg'); if (_me) _me.textContent = '';
+        var _mp2 = document.getElementById('accountMsgPass'); if (_mp2) _mp2.textContent = '';
+        emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid');
+        if (loiEmail) sayField(emailEl, 'accountMsg', loiEmail);
+        if (loiPass) sayField(passEl, 'accountMsgPass', loiPass);
+        if (loiEmail || loiPass) { (loiEmail ? emailEl : passEl).focus(); return; }
         btn.disabled = true;
         say(mode === 'login' ? 'Thầy đang đăng nhập cho con…' : 'Thầy đang tạo tài khoản cho con…');
         var refReg = null;

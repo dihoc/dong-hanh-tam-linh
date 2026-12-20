@@ -393,7 +393,7 @@ function computeFrom(b){
   sessionStorage.removeItem("dhtl_subject_confirmed");
   sessionStorage.removeItem("dhtl_subject_removed");
  }catch(e){}
- if(askBtn){askBtn.style.display="flex";askBtn.textContent=(subject==="self"?"Hỏi vị thầy về lá số này":"Hỏi vị thầy về lá số của "+label)+" · câu đầu miễn phí, hỏi thêm 10 điểm";}
+ if(askBtn){askBtn.style.display="flex";askBtn.textContent=(subject==="self"?"Hỏi thầy về lá số này":"Hỏi thầy về lá số của "+label)+" · câu đầu miễn phí, hỏi thêm 10 điểm";}
  return true;}
 function fillForm(b){
  if(!b||!form)return;
