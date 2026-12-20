@@ -751,7 +751,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   $("send").disabled=true;
   const wait=addMsg("model","");
   wait.innerHTML="Thầy đang lắng nghe, con chờ thầy một chút <span class=\"typing\"><i></i><i></i><i></i></span>";
-  let reply="",fillerPlay=null,replyQue=null;
+  let reply="",fillerPlay=null,replyQue=null,serverBusy=false;/*kiemKhach1148*/
   /* Sesame rhythm: if thinking takes >900ms, a short natural
      acknowledgement (prefetched, cached) fills the silence while the
      real reply is still being composed in parallel. */
@@ -774,7 +774,8 @@ async function ask(text,isRetry,voice,autoRetried,fu){
         birth:selectedBirth()})});
     clearTimeout(timer);
     const d=await r.json().catch(()=>({}));
-    if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;
+    if(r.ok&&d.ok&&d.text&&d.fallback&&!fu){serverBusy=true;/*kiemKhach1148: cau hoi nguoc mau khi may chu ban khong phai tra loi*/}
+    else if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;
       if(fu&&typeof d.balance==="number"){fu.balance=d.balance;fu.charged=d.charged;
         try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}}
     else if(fu&&(d.error==="insufficient"||d.error==="auth_required")){
@@ -807,7 +808,8 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       const m=fu.card.querySelector(".fuMsg");
       if(m)m.textContent="Mạng đang chập chờn, thầy chưa nhận được xác nhận nên chưa biết lượt này đã trừ điểm hay chưa. Con bấm đúng nút hỏi thêm này để thử lại nhé, thầy vẫn dùng cùng mã lượt để hệ thống đối chiếu, tránh trừ hai lần cho cùng một lượt.";
       fu.card.scrollIntoView({behavior:"smooth",block:"center"});busy=false;return;}
-    const err=addMsg("model","Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
+    if(serverBusy&&!autoRetried&&!voice){busy=false;setTimeout(()=>ask(text,true,voice,true,fu),1500);return;}/*kiemKhach1148: tu thu lai mot lan*/
+    const err=addMsg("model",serverBusy?"Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.":"Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
     btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
     err.appendChild(btn);
