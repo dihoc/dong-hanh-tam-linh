@@ -176,9 +176,14 @@ go.addEventListener("click",function(){
  var p=payload(),label=go.textContent;
  go.disabled=true;go.textContent="Thầy đang xem cho con…";msg.textContent="";
  var crisis=document.getElementById("toolCrisis");if(crisis)crisis.hidden=true;
- fetch(API+"/agent/tool-reading",{method:"POST",
+ (function thu(n){return fetch(API+"/agent/tool-reading",{method:"POST",
   headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})
  .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
+ .then(function(x){/*kiemKhach0814: loi tam thi tu thu lai mot lan, khach khong phai bam lai*/
+  if(n<1&&!(x.d&&x.d.ok)&&!(x.d&&x.d.error==="crisis"))
+   return new Promise(function(res){setTimeout(res,1500);}).then(function(){return thu(n+1);});
+  return x;})
+ .catch(function(e){if(n<1)return new Promise(function(res){setTimeout(res,1500);}).then(function(){return thu(n+1);});throw e;});})(0)
  .then(function(x){
   go.disabled=false;go.textContent=label;
   if(x.d&&x.d.ok){
@@ -207,5 +212,5 @@ note.textContent="Con vừa sửa ngày sinh nên thầy ẩn phần luận cũ 
 r.parentNode.insertBefore(note,r);
 function anCu(){if(r.innerHTML.trim()&&r.style.display!=="none"){r.style.display="none";note.style.display="block";}}
 ["numDay","numMonth","numYear"].forEach(function(id){var f=document.getElementById(id);if(f)f.addEventListener("input",anCu);});
-var go=document.getElementById("toolGo");if(go)go.addEventListener("click",function(){note.style.display="none";r.style.display="";});
+/*kiemKhach0814: chi hien lai khi luan moi that su ve, xem lai loi thi luan cu van an*/new MutationObserver(function(){if(r.innerHTML.trim()){r.style.display="";note.style.display="none";}}).observe(r,{childList:true});
 })();</script></body></html>
