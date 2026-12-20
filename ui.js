@@ -321,8 +321,10 @@ ready(function(){
   var trio=[[base+"chinh-sach-rieng-tu.html",TL[0]],
             [base+"dieu-khoan.html",TL[1]],
             [base+"hoan-tien.html",TL[2]]];
-  var missing=trio.filter(function(L){
-   return !foot.querySelector('a[href*="'+L[0].replace("../","")+'"]');});
+  /*kiemKhach0839b: hang chon tieng href chua ten trang hien tai, khong tinh la link phap ly*/
+  var missing=trio.filter(function(L){var f=L[0].replace("../","");
+   return ![].some.call(foot.querySelectorAll("a[href]"),function(a){
+    return !a.closest(".dh-lang-row")&&(a.getAttribute("href")||"").indexOf(f)>-1;});});
   if(missing.length&&!foot.querySelector(".dh-legal0417")){
    var nav=document.createElement("nav");nav.className="dh-legal0417";
    nav.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:8px auto;max-width:640px";/*kiemKhach0509*/
