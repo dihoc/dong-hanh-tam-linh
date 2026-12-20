@@ -441,7 +441,7 @@ form.addEventListener("submit",function(e){
  say("");
  lastMethod=form.getAttribute("data-kind")||"xem quẻ";queNums=null;pendingRef=null;
  lastBasis="việc con đã kể: \u201c"+q+"\u201d; sáu lần gieo của con từ dưới lên là "+castVals.map(linePlain).join(", ")+"; lúc con gieo là "+new Date().toLocaleString("vi-VN")+". Thầy chỉ dùng đúng mấy dữ kiện này, con thấy sai chỗ nào thì con sửa rồi gieo lại cho việc mới nhé";
- lastText="Thầy xem giúp con một việc ạ: "+q+". Con vừa tự gieo ba đồng xu sáu lần cho đúng việc này, thầy luận quẻ ấy kỹ từng phía giúp con: phía con, phía bên kia, tiền bạc và thời điểm, rồi nói thẳng con nên xử lý phía nào trước, không nước đôi nhé.";
+ lastText=q;/*lucHaoLo2023: chi gui viec con ke, loi dan nam o may luan*/
  ask(lastText);
 });
 })();
