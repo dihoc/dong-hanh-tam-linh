@@ -202,7 +202,8 @@ function applyFilter(keepLimit){/*kiemKhach0543: tu co dau khop dung dau, cum du
   const txt=c.textContent.toLowerCase(),ntxt=norm(txt);
   const title=(c.querySelector('h2')?c.querySelector('h2').textContent:'').toLowerCase(),ntitle=norm(title);
    const nwords=' '+ntxt.replace(/[^a-z0-9]+/g,' ')+' ';/*kiemKhach1013: tu khong dau khop tron tu, 'ngu' khong khop 'nguoi'*/
-  const okQ=!raw||raw.split(/\s+/).every(w=>w!==norm(w)?txt.includes(w):nwords.includes(' '+w+' '));
+   const _ws=raw.split(/\s+/);const _nt=' '+ntitle.replace(/[^a-z0-9]+/g,' ')+' ';
+  const okQ=!raw||(_ws.length>1&&_ws.every(w=>w===norm(w))?(nwords.includes(' '+q+' ')||_ws.every(w=>_nt.includes(' '+w+' ')))/*kiemKhach1013b: cum lien nhau hoac du tu trong tieu de*/:_ws.every(w=>w!==norm(w)?txt.includes(w):nwords.includes(' '+w+' ')));
   let score=0;
   if(raw){if(title.includes(raw))score+=100;else if(ntitle.includes(q))score+=60;
    raw.split(/\s+/).forEach(w=>{if(title.includes(w))score+=10;else if(ntitle.includes(norm(w)))score+=4});}
