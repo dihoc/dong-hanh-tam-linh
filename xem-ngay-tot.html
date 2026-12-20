@@ -84,7 +84,7 @@ function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+
 function vn(v){if(!v)return "";var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 if($("ngayTu")&&!$("ngayTu").value)$("ngayTu").value=iso(new Date());
 if($("ngayDen")&&!$("ngayDen").value)$("ngayDen").value=iso(new Date(Date.now()+7*864e5));
-function loi(msg,el){/*kiemKhach2243: loi chi hien canh o sai, khong trung duoi nut*/var m=$("ngayMsg");if(m)m.textContent="";/*kiemKhach2118: loi hien ngay canh o sai, khach thay ly do tai cho*/var e=document.getElementById("ngayLoiTaiCho");if(!e){e=document.createElement("p");e.id="ngayLoiTaiCho";e.setAttribute("role","alert");e.style.cssText="color:#A33E22!important;font-weight:700;font-size:17px;line-height:1.55;margin:8px 0 0"}if(el&&el.parentNode){el.parentNode.insertBefore(e,el.nextSibling);e.textContent=msg;try{el.focus({preventScroll:true})}catch(_){el.focus()}e.scrollIntoView({behavior:"smooth",block:"center"});}return null}
+function loi(msg,el){/*kiemKhach2243: loi chi hien canh o sai, khong trung duoi nut*/var m=$("ngayMsg");if(m)m.textContent="";/*kiemKhach2118: loi hien ngay canh o sai, khach thay ly do tai cho*/var e=document.getElementById("ngayLoiTaiCho");if(!e){e=document.createElement("p");e.id="ngayLoiTaiCho";e.setAttribute("role","alert");e.style.cssText="color:#A33E22!important;font-weight:700;font-size:17px;line-height:1.55;margin:8px 0 0"}if(el&&el.parentNode){el.parentNode.insertBefore(e,el.nextSibling);e.textContent=msg;el.style.setProperty("outline","3px solid #A33E22","important");/*kiemKhach1557*/try{el.focus({preventScroll:true})}catch(_){el.focus()}e.scrollIntoView({behavior:"smooth",block:"center"});}return null}
 function compose(){
  var viec=$("ngayViec").value,khac=viec==="Việc khác"?$("ngayViecKhac").value.trim():"",noi=$("ngayNoi").value.trim();
  var tu=$("ngayTu").value,den=$("ngayDen").value,am="",nhuan=false;
@@ -128,7 +128,7 @@ $("ngayGo").onclick=function(){
  $("ngayPreview").scrollIntoView({behavior:"smooth",block:"start"});
 };
 ["ngayViec","ngayViecKhac","ngayNoi","ngayTu","ngayDen","ngayAm","ngayNhuan","ngayHan","ngayKhongHan","ngayTranh","ngayNamSinh","ngayHuong"].forEach(function(id){
- var el=$(id);if(el)el.addEventListener("input",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;var _e=document.getElementById("ngayLoiTaiCho");if(_e)_e.textContent="";/*kiemKhach2328*/toggleNgay();});});
+ var el=$(id);if(el)el.addEventListener("input",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;var _e=document.getElementById("ngayLoiTaiCho");if(_e)_e.textContent="";el.style.removeProperty("outline");/*kiemKhach1557*/toggleNgay();});});
 document.querySelectorAll('input[name="ngayLich"]').forEach(function(el){
  el.addEventListener("change",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;toggleNgay();});});
 function toggleNgay(){

@@ -225,7 +225,7 @@ function bindFollowup(){
  var btn=document.getElementById("fuBtn");if(!btn)return;
  btn.addEventListener("click",function(){var t=document.getElementById("fuText");sendFu(t?t.value.trim():"");});
  Array.prototype.forEach.call(document.querySelectorAll(".fuSugg"),function(b){
-  b.addEventListener("click",function(){var q=b.getAttribute("data-q");var t=document.getElementById("fuText");if(t)t.value=q;sendFu(q);});});
+  b.addEventListener("click",function(){var q=b.getAttribute("data-q");var t=document.getElementById("fuText");if(t){t.value=q;t.focus();t.scrollIntoView({behavior:"smooth",block:"center"});}/*kiemKhach1557 chip ghi vao nhap, khong gui ngay*/});});
 }
 function fuSay(html){var m=document.getElementById("fuMsg");if(m){m.innerHTML=html;if(html)m.scrollIntoView({behavior:"smooth",block:"center"});}}
 
@@ -235,7 +235,8 @@ async function sendFu(q){
  if(crisis(q)){fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  var tEl=document.getElementById("fuText");if(tEl&&tEl.value.trim()!==q)tEl.value=q;
- if(!tk){try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}
+ if(!tk){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}/*kiemKhach1557 mot hop dang nhap duy nhat*/
+   var _lb=document.querySelector("#fuBox .banBLogin");if(_lb){fuSay("Câu hỏi của con thầy đã giữ lại. Con đăng nhập ở hộp phía trên giúp thầy nhé.");_lb.scrollIntoView({behavior:"smooth",block:"center"});_lb.style.outline="3px solid #A33E22";setTimeout(function(){_lb.style.outline="";},2500);return;}
    fuSay('<div class="banBLogin"><p><b style="font-size:20px">Đăng nhập để xem tiếp</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.</p><a href="tai-khoan.html">Đăng nhập</a><a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>');return;}
  fuSay("Thầy đang xem điểm của con…");
  var bal=null;
@@ -258,7 +259,7 @@ async function doSendFu(q){
  if(!q){fuSay("Con ghi điều muốn hỏi thêm giúp thầy nhé.");var t=document.getElementById("fuText");if(t)t.focus();return;}
  if(crisis(q)){fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
- if(!tk){try{localStorage.setItem("dhtl_fu_pending",q);}catch(e){}
+ if(!tk){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}/*kiemKhach1557*/
    fuSay('<span style="display:block;background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:16px;color:#2b2118"><b style="font-size:20px">Đăng nhập để xem tiếp</b><br>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.<br><a href="tai-khoan.html" style="display:inline-block;margin:10px 8px 0 0;background:#8c2f22;color:#fff;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng nhập</a><a href="tai-khoan.html?dang=ky" style="display:inline-block;margin-top:10px;background:#d9a94f;color:#2b2118;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng ký mới · tặng 30 điểm</a></span>');return;}
  if(pendingRef&&pendingQ!==q)pendingRef=null;
  if(!pendingRef){pendingQ=q;pendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
@@ -311,6 +312,7 @@ form.addEventListener("submit",function(e){
  if(crisis(q)){show("<h2>Thầy ở đây với con</h2><p>Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con đừng ở một mình lúc này.</p>");return;}
  function numErr(v,ten){if(!v)return "";if(/^[0-9]+[.,][0-9]*$/.test(v))return ten+" con ghi là số thập phân, thầy chỉ nhận số nguyên thôi con ạ, ví dụ 7. Thầy giữ nguyên số con ghi, chưa tự sửa đâu.";if(!/^[0-9]+$/.test(v))return ten+" chỉ gồm chữ số thôi con ạ, ví dụ 7. Thầy giữ nguyên số con ghi, chưa tự sửa đâu.";if(v.length>12)return ten+" dài quá 12 chữ số con ạ, con ghi ngắn lại giúp thầy nhé. Thầy giữ nguyên số con ghi, chưa tự cắt bớt đâu.";return "";}
  var ea=numErr(a,"Số thứ nhất");if(ea){say(ea,n1);return;}var eb=numErr(b,"Số thứ hai");if(eb){say(eb,n2);return;}
+ if(!a&&!b){say("Con nghĩ hai số bất chợt trong đầu rồi ghi giúp thầy nhé, thầy mới xem được cho con.",n1);return;}/*kiemKhach1557*/
  if(a&&!b){say("Con ghi thêm số thứ hai giúp thầy nhé, rồi thầy xem ngay cho con.",n2);return;}
  if(!a&&b){say("Con ghi thêm số thứ nhất giúp thầy nhé, rồi thầy xem ngay cho con.",n1);return;}
  say("");
