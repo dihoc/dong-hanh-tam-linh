@@ -255,6 +255,25 @@ ready(function(){
   var h1=document.querySelector("h1");
   var topic=h1?h1.textContent.trim().replace(/\?+$/,""):"";
   if(topic.length>70)topic=topic.slice(0,70).trim()+"…";
+  /*kiemKhach1821: dong hoi thay + gia ngay dau bai, khach khoi cuon het bai moi thay gia*/
+  if(h1&&!document.querySelector(".dh-ask-head")){
+   var ASK={vi:["Con muốn hỏi việc của mình? Câu đầu thầy xem miễn phí, hỏi thêm 10 điểm mỗi câu.","Hỏi thầy"],
+    en:["Want to ask about your own matter? The first question is free; each follow-up is 10 points.","Ask the teacher"],
+    th:["อยากถามเรื่องของตัวเองไหม คำถามแรกครูดูให้ฟรี ถามเพิ่มครั้งละ 10 แต้ม","ถามครู"],
+    ko:["자신의 일을 묻고 싶으신가요? 첫 질문은 무료, 추가 질문은 10포인트입니다.","선생님께 묻기"],
+    ja:["自分のことを聞きたいですか。最初の質問は無料、追加は1回10ポイントです。","先生に聞く"],
+    es:["¿Quieres preguntar por tu asunto? La primera pregunta es gratis; cada pregunta extra cuesta 10 puntos.","Preguntar al maestro"]}[lang]||null;
+   if(ASK){
+    var ask=document.createElement("p");ask.className="dh-ask-head";
+    ask.style.cssText="background:#FFF6E3;color:#173831;border:1px solid #E4D9C4;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.55;margin:12px 0";
+    ask.appendChild(document.createTextNode(ASK[0]+" "));
+    var askA=document.createElement("a");askA.textContent=ASK[1];
+    askA.href="../hoi-thay.html"+(topic?"?hoi="+encodeURIComponent("Thầy ơi, con muốn hỏi về bài \u201c"+topic+"\u201d: "):"")+(lang!=="vi"?(topic?"&":"?")+"lang="+lang:"");
+    askA.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:4px 10px;color:#A33E22;font-weight:700";
+    ask.appendChild(askA);
+    h1.parentNode.insertBefore(ask,h1.nextSibling);
+   }
+  }
   document.querySelectorAll('a[href$="hoi-thay.html"]').forEach(function(a){
    if(topic)a.href="../hoi-thay.html?hoi="+encodeURIComponent("Thầy ơi, con muốn hỏi về bài “"+topic+"”: ");
   });

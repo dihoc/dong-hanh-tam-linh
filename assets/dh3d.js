@@ -22,14 +22,17 @@ function init(cv, mini) {
   const isBurner = mode === "burner", isTube = mode === "tube" || isAltar;
   const bowlHidden = isTube && !isAltar;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: !mini, powerPreference: mini ? "low-power" : "high-performance", stencil: false });
-  } catch (e) { if (isTube) document.body.classList.add("xam3d-fail"); return; }
+  let renderer; /*xam3d1824: iPhone loi WebGL mot lan khong roi du phong vinh vien, thu lai nhe hon*/
+  const _isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  const _tries=mini?[["low-power",false]]:_isIOS?[["low-power",false],["default",false]]:[["high-performance",true],["low-power",false],["default",false]];
+  for(const [pp,aa] of _tries){ try{ renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:aa,powerPreference:pp,stencil:false}); if(renderer)break; }catch(e){ renderer=null; } }
+  if(!renderer){ if(isTube)document.body.classList.add("xam3d-fail"); return; }
   if (isTube) { document.body.classList.add("xam3d-on"); document.body.classList.remove("xam3d-fail"); }
   let ctxLost = false;
-  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ctxLost=true;
-    if (isTube) { document.body.classList.remove("xam3d-on"); document.body.classList.add("xam3d-fail"); } cv.style.display="none";});
+  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ctxLost=true; /*xam3d1824*/
+    const ext=renderer.getContext().getExtension("WEBGL_lose_context");
+    setTimeout(()=>{ try{ ext&&ext.restoreContext(); }catch(_){} },700);
+    setTimeout(()=>{ if(ctxLost){ if(isTube){document.body.classList.remove("xam3d-on");document.body.classList.add("xam3d-fail");} cv.style.display="none"; } },3500);});
   cv.addEventListener("webglcontextrestored",()=>{ctxLost=false;cv.style.display="";
     if (isTube) { document.body.classList.add("xam3d-on"); document.body.classList.remove("xam3d-fail"); }
     lastRW=0;lastRH=0;lastRD=0;resize();kick();});
@@ -57,7 +60,7 @@ function init(cv, mini) {
   scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.56));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
-  key.shadow.mapSize.set(mini ? 512 : (innerWidth<640 ? 896 : 1280), mini ? 512 : (innerWidth<640 ? 896 : 1280)); /* perfGiat1648 mobile shadow nhe */ key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
+  key.shadow.mapSize.set(mini ? 512 : (innerWidth<640 ? 640 : 1280), mini ? 512 : (innerWidth<640 ? 640 : 1280)); /* perfGiat1648 mobile shadow nhe */ key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
   key.shadow.radius = 6; scene.add(key);
   const rim = new THREE.DirectionalLight(0xffb36b, mini ? 1.5 : 1.65);
