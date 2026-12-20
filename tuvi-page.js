@@ -77,7 +77,8 @@ function palaceText(pl,fc,ds,ctx){ var who=whoOf(ctx);
  var good=pl.stars.filter(function(s){return["Lộc Tồn","Tả Phù","Hữu Bật","Thiên Khôi","Thiên Việt","Thiên Mã","Văn Xương","Văn Khúc","Long Trì","Phượng Các"].indexOf(s.name)>=0});
  var hard=pl.stars.filter(function(s){return s.kind==="hung"||s.kind==="khong"});
  if(good.length)parts.push("Điểm đỡ: "+good.map(function(s){return s.name+(s.plain?" ("+s.plain+")":"")}).join(", ")+".");
- if(hard.length)parts.push("Điểm cần chăm: "+hard.map(function(s){return s.name+(s.plain?" ("+s.plain+")":"")}).join(", ")+". Con đi chậm, rõ ràng, tránh quyết lúc nóng.");
+ if(hard.length)parts.push("Điểm cần chăm: "+hard.map(function(s){return s.name+(s.plain?" ("+s.plain+")":"")}).join(", ")+". Ở phần "+pl.plain+" này, "+who+" chậm lại trước khi chốt, ghi rõ điều đã hứa và tránh quyết lúc đang nóng hay đang mệt.");
+ if(good.length&&hard.length)parts.push("Thuận và vướng cùng nằm ở một phần, nên đây không phải chỗ tốt hẳn hay xấu hẳn: có người đỡ thì "+who+" đi được, nhưng chính chỗ vướng ấy là nơi phải rõ ràng nhất, rõ rồi thì phần này lại thành chỗ dựa.");
  var tamHop=fc.palaces.filter(function(p){return p.chi%4===pl.chi%4&&p.name!==pl.name});
  parts.push("Phần này gắn chặt với "+tamHop.map(function(p){return p.name.toLowerCase()}).join(" và ")+
   ", đối diện là "+pl.oppositePalace.toLowerCase()+". Ba phần cùng nhóm thuận thì phần này được nâng theo, và ngược lại.");
@@ -195,8 +196,18 @@ function cachCucText(fc,ds,ctx,scored){
  if(satN>=3)parts.push("Quanh phần bản thân cũng có "+satN+" sao gây va chạm cùng hội: con cần tránh quyết lúc nóng, giấy tờ và lời hứa nên ghi rõ, đi chậm ở chặng đầu thì chặng sau nhẹ.");
  var than=fc.palaces.find(function(p){return p.isThan});
  function hasKhong(pl){return pl&&pl.stars.some(function(s){return s.name==="Tuần Không"||s.name==="Triệt Không"})}
- if(hasKhong(menh))parts.push("Phần bản thân của con có dấu ngắt quãng: đời con thường có một chặng đổi hướng rõ, trước chặng ấy tích luỹ chậm, qua rồi mới thông. Con đừng tự so mình với người đi thẳng một đường.");
- if(than&&than.name!=="Mệnh"&&hasKhong(than))parts.push("Phần gây dựng về sau của con cũng có dấu ngắt quãng ở "+than.plain+": chặng sau con đổi cách làm một lần rồi mới bền.");
+ function khongNames(pl){return pl?pl.stars.filter(function(s){return s.name==="Tuần Không"||s.name==="Triệt Không"}).map(function(s){return s.name}):[]} /*luanDemBan2*/
+ function khongText(pl,who,age){var ns=khongNames(pl);if(!ns.length)return "";
+  var out=[];
+  if(ns.indexOf("Triệt Không")>=0)out.push(age!=null&&age>=30
+   ?"Dấu Triệt ở đây thường làm chặng đầu của "+who+" chậm và hay đứt quãng, qua khoảng ba mươi tuổi thì nhẹ dần; "+who+" đừng lấy chặng đầu làm thước đo cả đời."
+   :"Dấu Triệt ở đây thường làm chặng đầu của "+who+" chậm, dễ đổi hướng một lần rồi mới thông; đây là nhịp đi, không phải án xấu.");
+  if(ns.indexOf("Tuần Không")>=0)out.push(age!=null&&age>=30
+   ?"Dấu Tuần ở đây thường nhẹ lúc trẻ, rõ hơn về sau: càng về sau "+who+" càng cần giữ nề nếp riêng, không để việc trôi theo người khác."
+   :"Dấu Tuần ở đây lúc trẻ thường chưa rõ, về sau mới thành nếp: "+who+" cứ tích luỹ đều, đừng vội kết luận sớm.");
+  return out.join(" ")} /*luanDemBan2*/
+ if(hasKhong(menh))parts.push(khongText(menh,"con",ctx&&ctx.age)+(!menh.mainStars.length?" Phần bản thân không có sao chính mà gặp dấu này thì phía đối diện chiếu rõ hơn, con đi xa hoặc đổi môi trường thường mở đường hơn ở yên một chỗ.":"")+" Con đừng tự so mình với người đi thẳng một đường.");
+ if(than&&than.name!=="Mệnh"&&hasKhong(than))parts.push("Phần gây dựng về sau của con ở "+than.plain+": "+khongText(than,"con",ctx&&ctx.age)+"");
  var GEN={"Kim":"Thuỷ","Thuỷ":"Mộc","Mộc":"Hoả","Hoả":"Thổ","Thổ":"Kim"};
  var CTL={"Kim":"Mộc","Mộc":"Thổ","Thổ":"Thuỷ","Thuỷ":"Hoả","Hoả":"Kim"};
  var me=ds.yearNapAmEl,ce=ds.chart.cucEl;
@@ -238,7 +249,7 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
   rankPool.slice(0,3).map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
   "</b>. Phần cần chăm hơn là <b>"+rankPool.slice(-3).reverse().map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
   "</b>. Điểm chỉ để biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời người. Thầy làm tròn điểm thành số nguyên, vì đây chỉ là mức tham khảo, không phải số đo chính xác."+
-  (ctx.young?" Bé còn nhỏ nên thầy không xếp hạng chuyện hôn nhân, tiền bạc và nghề nghiệp cho bé. Thầy xem sinh hoạt, sở thích và cách bé giao tiếp trước.":"")+"</p></section>";
+  (ctx.young?" Bé còn nhỏ nên thầy không xếp hạng chuyện hôn nhân, tiền bạc và nghề nghiệp cho bé. Thầy xem sinh hoạt, sở thích và cách bé giao tiếp trước.":" Thầy mời con đối chiếu một mốc thật trong đời, như năm đổi việc, năm chuyển nhà hay năm cưới, xem có khớp với chặng mười năm ở dưới không; khớp hay không con cứ nói thẳng khi hỏi thầy, thầy nghiệm lý cùng con chứ không bẻ nghĩa cho thành đúng.")+"</p></section>";
  var ccTxt=cachCucText(fc,ds,ctx,scored);if(ccTxt)html+="<section id=\"ls-cach-cuc\"><h3>Nền lá số của con</h3><p>"+esc(ccTxt)+"</p></section>";
  if(ctx.young){
   html+="<section id=\"ls-sinh-hoat-va-so-thich-cua-be\"><h3>Sinh hoạt và sở thích của bé</h3>"+

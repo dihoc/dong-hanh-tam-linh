@@ -52,7 +52,7 @@ homNay:function(){var y=namSinh("ns");var raw=document.getElementById("ns").valu
  +"<p>Giờ đẹp trong ngày: "+gioDep(day)+". Việc quan trọng con xếp vào các giờ này thì lòng yên hơn.</p>"
  +(y?"<p>Con tuổi "+canChiNam(y)+", mệnh "+menhNam(y)+". </p>":"")
  +"<p>Việc nên làm hôm nay: "+nen[i]+". Việc nên kiêng: "+kieng[j]+".</p>"
- +"<p>Cuối ngày con tự hỏi: hôm nay mình đã làm được điều nên làm chưa. Chỉ một điều nhỏ thôi cũng đủ.</p>";
+ +"<p>Cuối ngày con tự hỏi: hôm nay con đã làm được điều nên làm chưa. Chỉ một điều nhỏ thôi cũng đủ.</p>";
  show("kq",khung("Mỗi sáng mở mắt, con muốn biết hôm nay nên đi hướng nào cho nhẹ lòng.",than));},
 ungNghiem:function(){var y=namSinh("ns");if(!y){show("kq","<p>Con ghi năm sinh giúp thầy nhé.</p>");return;}
  var nam=[y+18,y+25,y+32,y+40].filter(function(n){return n<2027;});if(!nam.length){show("kq","<p>Con còn trẻ, chưa tới năm mốc đầu tiên để đối chiếu. Thầy hẹn con khi qua tuổi mười tám, lúc đó lời đối chiếu mới có đời thật để so.</p>");return;}/*kiemKhach1837*/
