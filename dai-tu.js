@@ -52,7 +52,7 @@ if(/tu-vi-online\.html$/.test(path)){
     h1.parentNode.insertBefore(st,h1.nextSibling);}
 }
 /* bài viết: hỏi tiếp đúng ngữ cảnh cuối bài */
-if(/\/baiviet\/.+\.html$/.test(path)){
+if(/\/baiviet\/.+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*kiemKhach0727: 404 khong chen khoi bai viet*/
   var art=document.querySelector("article")||document.querySelector("main");
   if(art){var title=(document.querySelector("h1")||{}).textContent||"bài này";
     var box=el('<section class="dt-card"><h2>Điều cần nhớ</h2>'+
