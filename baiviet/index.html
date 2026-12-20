@@ -194,6 +194,7 @@ function applyFilter(keepLimit){/*kiemKhach0543: tu co dau khop dung dau, cum du
  if(!keepLimit)bvLimit=24;
  const raw=document.getElementById('bvSearch').value.trim().toLowerCase();
  const q=norm(raw);
+ /*kiemKhach1132: dang tim kiem thi an hang Nha o, xoa tim hien lai theo chu de*/var _showNha=!raw&&(curTopic==='Tất cả'||curTopic==='Phong thủy');var _nr=document.getElementById('nhaORow');if(_nr)_nr.style.display=_showNha?'':'none';var _nl=document.getElementById('nhaOLead');if(_nl)_nl.style.display=_showNha?'':'none';
  const cards=[...document.querySelectorAll('article.card')];
  cards.forEach((c,i)=>{if(c.dataset.bvIdx===undefined)c.dataset.bvIdx=i});
  let found=0,shown=0;
