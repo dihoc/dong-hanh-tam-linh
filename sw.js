@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy con. Việc nạp điểm và tài khoản
    vẫn cần mạng, thầy không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-v248-senior1712';
+var CACHE = 'dong-hanh-v250-xamLuanDai1715';
 var CORE = ['/offline.html', '/dai-tu.css?v=20261220share1209', '/dai-tu.js?v=20261220kiemKhach1655', '/hoi-thay.html', '/chia-se.html', '/nhat-ky.html', '/diem.html', '/logo.svg', '/manifest.webmanifest', '/giay.css?v=20261219m', '/i18n.js?v=20261218a', '/pwa.js?v=20261218b', '/ui.css?v=20261218a', '/ui.js?v=20261220share1209', '/gon.css?v=20261216p', '/gon.js?v=20261216e', '/chat.css?v=20261216p', '/tuong-tay.js?v=20261218a', '/base.js?v=20261218c', '/account.js?v=20261219p0', 'https://api.lll.vn/icon-192.png'];
 
 self.addEventListener('install', function (e) {
@@ -73,3 +73,7 @@ self.addEventListener('fetch', function (e) {
 /* anh-chat-l */
 
 // kiemKhach1651
+
+// kiemKhach1712
+
+// xamLuanDai1715
