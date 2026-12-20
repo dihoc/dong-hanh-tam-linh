@@ -270,7 +270,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="../share.js?v=20261220kiemKhach1013";sc.defer=true;
+   var sc=document.createElement("script");sc.src="../share.js?v=20261220qt72zq";sc.defer=true;
    document.body.appendChild(sc);
   }
  }
