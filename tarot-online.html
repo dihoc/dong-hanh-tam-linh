@@ -98,8 +98,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <style>/*baiUp2257*/.deckGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.deckCard{aspect-ratio:2/3;border-radius:12px;border:2px solid #c9a45c;background:repeating-linear-gradient(45deg,#173831 0 8px,#1e4a3f 8px 16px);color:#f3d98b;font-size:26px;cursor:pointer;min-height:96px;transition:transform .35s}.deckCard.sel{outline:3px solid #A33E22;transform:translateY(-8px)}.deckCard.flip{background:#fffdf6;color:#173831;padding:0;overflow:hidden;position:relative}.deckCard.flip img{width:100%;height:100%;object-fit:cover;display:block}.deckCard.flip .dcCap{position:absolute;left:0;right:0;bottom:0;background:rgba(23,56,49,.92);color:#fff8ec;font-size:12.5px;font-weight:800;line-height:1.3;padding:5px 4px}.toolCards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.toolCard{background:#fffdf6;border:2px solid #c9a45c;border-radius:14px;overflow:hidden;text-align:center}.toolCard img{width:100%;aspect-ratio:300/514;object-fit:cover;display:block}.toolCard .tcPos{display:block;font-size:13px;font-weight:700;color:#8c2f22;padding:8px 4px 0}.toolCard b{display:block;font-size:16px;line-height:1.35;color:#173831;padding:2px 6px 8px}.revImg{transform:rotate(180deg)}</style>
 <p style="font-weight:700;margin:14px 0 0">Con chạm chọn ba lá bài nhé <span id="deckCount">(đã chọn 0/3)</span></p>
 <div class="deckGrid" id="deckGrid" role="group" aria-label="Bộ bài úp, chạm chọn ba lá"></div>
-<button class="palmBtn" id="toolGo" type="button">Rút ba lá bài · Miễn phí</button>
-<p id="toolMsg" aria-live="polite"></p>
+<p id="toolMsg" aria-live="polite"></p><!--kiemKhach1508: loi bao ngay duoi o sai, tren nut gui--> <button class="palmBtn" id="toolGo" type="button">Rút ba lá bài · Miễn phí</button>
 </div>
 <div id="toolCrisis" class="crisisBox" hidden><b>Thầy ở đây với con. Con đừng ở một mình lúc này nhé.</b>
 <p>Điều con vừa kể làm thầy lo cho con. Con hãy gọi cấp cứu 115 ngay, hoặc nhờ người thân bên cạnh ở cùng con lúc này nhé.</p>
@@ -160,7 +159,7 @@ window.__deckSel=function(){return sel};
 window.__deckFlip=function(cards){sel.forEach(function(el,i){var c=cards[i];el.classList.add("flip");el.innerHTML=c?'<img data-tarot="'+window.__tarotImg(c)+'" alt="Tranh lá '+c.name+'" class="'+(c.reversed?"revImg":"")+'"><span class="dcCap">'+c.name+(c.reversed?" · ngược":" · xuôi")+"</span>":"✿";});};/*tarotTranh0603*/
 })();
 </script>
-<script src="tool-reading.js?v=20261220diemMu1200"></script>
+<script src="tool-reading.js?v=20261220kiemKhach1508"></script>
 <script>/*toolReading2104*/
 (function(){"use strict";
 var KIND="cards",API="https://api.lll.vn";
