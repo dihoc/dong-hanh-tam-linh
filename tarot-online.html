@@ -160,7 +160,7 @@ window.__deckSel=function(){return sel};
 window.__deckFlip=function(cards){sel.forEach(function(el,i){var c=cards[i];el.classList.add("flip");el.innerHTML=c?'<img data-tarot="'+window.__tarotImg(c)+'" alt="Tranh lá '+c.name+'" class="'+(c.reversed?"revImg":"")+'"><span class="dcCap">'+c.name+(c.reversed?" · ngược":" · xuôi")+"</span>":"✿";});};/*tarotTranh0603*/
 })();
 </script>
-<script src="tool-reading.js?v=20261219toolReading2104"></script>
+<script src="tool-reading.js?v=20261220diemMu1200"></script>
 <script>/*toolReading2104*/
 (function(){"use strict";
 var KIND="cards",API="https://api.lll.vn";
@@ -170,7 +170,7 @@ function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){
  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function payload(){
  if(KIND==="dream")return{kind:KIND,text:document.getElementById("dreamText").value.trim()};
- if(KIND==="cards")return{kind:KIND,text:document.getElementById("cardText").value.trim()};
+ if(KIND==="cards"){var _g=document.getElementById("deckGrid"),_sel=(window.__deckSel?window.__deckSel():[]);return{kind:KIND,text:document.getElementById("cardText").value.trim(),picks:_sel.map(function(el){return Array.prototype.indexOf.call(_g.children,el);})};}/*diemMu1200*/
  return{kind:KIND,day:+document.getElementById("numDay").value,
   month:+document.getElementById("numMonth").value,
   year:+document.getElementById("numYear").value};
