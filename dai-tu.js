@@ -40,10 +40,11 @@ if(/hoi-thay\.html$/.test(path)){
   var m=document.querySelector("main")||document.body;
   var chips=el('<div class="dt-chips" aria-label="Riêng tư và chi phí">'+
     '<span class="dt-chip">Trợ lý AI · thầy nghe con</span>'+
-    '<span class="dt-chip">Phần đầu <b>miễn phí</b></span>'+
+    '<span class="dt-chip">Lượt đầu <b>miễn phí</b></span>'+ /*kiemKhach1655*/
     '<span class="dt-chip">Hỏi thêm <b>10 điểm</b> một lượt</span>'+
     '<span class="dt-chip">Chuyện con kể được giữ riêng, con xoá được trong Tài khoản</span></div>');
-  m.insertBefore(chips,m.firstChild);
+  var h1ht=m.querySelector("h1"); /*kiemKhach1655: chip sau tieu de hien*/
+  if(h1ht&&h1ht.parentNode===m)m.insertBefore(chips,h1ht.nextSibling);else m.insertBefore(chips,m.firstChild);
 }
 /* lá số: bước rõ ràng */
 if(/tu-vi-online\.html$/.test(path)){
@@ -56,7 +57,7 @@ if(/\/baiviet\/.+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)
   var art=document.querySelector("article")||document.querySelector("main");
   if(art){var title=(document.querySelector("h1")||{}).textContent||"bài này";
     var box=el('<section class="dt-card"><h2>Điều cần nhớ</h2>'+
-      '<p>Con đọc xong mà còn vướng, cứ hỏi thầy tiếp đúng việc trong bài. Phần đầu miễn phí, hỏi thêm 10 điểm.</p>'+
+      '<p>Con đọc xong mà còn vướng, cứ hỏi thầy tiếp đúng việc trong bài. Lượt đầu miễn phí, hỏi thêm 10 điểm.</p>'+
       '<p><a class="btn" href="../hoi-thay.html?hoi='+encodeURIComponent("Thầy ơi, con vừa đọc bài "+title.trim()+", con muốn hỏi thêm ạ")+
       '" style="display:inline-flex;align-items:center;padding:0 22px;background:#A33E22;color:#fff;text-decoration:none">Hỏi thầy về bài này</a></p></section>');
     art.appendChild(box);}
