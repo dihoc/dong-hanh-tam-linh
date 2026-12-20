@@ -432,6 +432,9 @@
           var m = document.getElementById('accountMsg'); if (m) m.textContent = '';
         });
       });
+      /*kiemKhach1207: email khoi phuc tu dien email con da go o tren, khong bat go lai*/
+      emailEl.addEventListener('input', function () { var r = document.getElementById('recEmail'); if (r && !r.dataset.touched) r.value = emailEl.value; });
+      var _re = document.getElementById('recEmail'); if (_re) _re.addEventListener('input', function () { _re.dataset.touched = '1'; });
       ['recEmail', 'recCode', 'recPass'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.addEventListener('input', function () {
