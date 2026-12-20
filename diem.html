@@ -146,7 +146,7 @@ function syncCheckin(){
 }
 document.getElementById('checkinBtn').onclick=function(){
  var t=tok(),btn=this,msg=document.getElementById('checkinThanks');
- if(!t){location.href='tai-khoan.html?dang=nhap';return}
+ if(!t){location.href='tai-khoan.html?dang=nhap&tu=diem';return}/*kiemKhach0917: bao ro sang nhan diem danh*/
  btn.disabled=true;msg.textContent='Thầy đang cộng điểm danh cho con…';
  fetch('https://api.lll.vn/wallet/checkin',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:'{}'})
  .then(function(r){return r.json()}).then(function(d){
