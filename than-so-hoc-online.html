@@ -171,6 +171,8 @@ function headerHtml(d){
 });
 var ny=document.getElementById("numYear");
 if(ny)ny.addEventListener("input",function(){ny.value=ny.value.replace(/\D/g,"").slice(0,4);});
+ /*kiemKhach0943b: go tiep xoa loi bao cu, khong de loi dung nguyen khi da dien du*/
+ ["numDay","numMonth","numYear"].forEach(function(id){var f=document.getElementById(id);if(f)f.addEventListener("input",function(){if(msg)msg.textContent="";});});
 go.addEventListener("click",function(){
  if(go.disabled)return;
  var p=payload(),label=go.textContent;
