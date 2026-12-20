@@ -202,13 +202,18 @@ var ny=document.getElementById("numYear");
 if(ny)ny.addEventListener("input",function(){ny.value=ny.value.replace(/\D/g,"").slice(0,4);});
 go.addEventListener("click",function(){
  if(go.disabled)return;
- if(window.__deckSel&&window.__deckSel().length<3){var _q=document.getElementById("cardText");msg.textContent=(_q&&!_q.value.trim())?"Con kể việc đang băn khoăn vào ô trên, rồi chạm chọn đủ ba lá bài úp nhé.":"Con chạm chọn đủ ba lá bài úp ở trên nhé.";/*kiemKhach0529: nhac du buoc thieu*/document.getElementById("deckGrid").scrollIntoView({behavior:"smooth",block:"center"});return;}
+ if(window.__deckSel&&window.__deckSel().length<3){var _q=document.getElementById("cardText");msg.textContent=(_q&&!_q.value.trim())?"Con kể việc đang băn khoăn vào ô trên, rồi chạm chọn đủ ba lá bài úp nhé.":"Con chạm chọn đủ ba lá bài úp ở trên nhé.";/*kiemKhach0529: nhac du buoc thieu*/((_q&&!_q.value.trim())?_q:document.getElementById("deckGrid")).scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach0814: thieu cau hoi cuon ve o hoi*/
  var p=payload(),label=go.textContent;
  go.disabled=true;go.textContent="Thầy đang xem cho con…";msg.textContent="";
  var crisis=document.getElementById("toolCrisis");if(crisis)crisis.hidden=true;
- fetch(API+"/agent/tool-reading",{method:"POST",
+ (function thu(n){return fetch(API+"/agent/tool-reading",{method:"POST",
   headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})
  .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
+ .then(function(x){/*kiemKhach0814: loi tam thi tu thu lai mot lan, khach khong phai bam lai*/
+  if(n<1&&!(x.d&&x.d.ok)&&!(x.d&&x.d.error==="crisis"))
+   return new Promise(function(res){setTimeout(res,1500);}).then(function(){return thu(n+1);});
+  return x;})
+ .catch(function(e){if(n<1)return new Promise(function(res){setTimeout(res,1500);}).then(function(){return thu(n+1);});throw e;});})(0)
  .then(function(x){
   go.disabled=false;go.textContent=label;
   if(x.d&&x.d.ok){
@@ -237,5 +242,5 @@ note.textContent="Con vừa sửa điều con ghi nên thầy ẩn phần luận
 r.parentNode.insertBefore(note,r);
 function anCu(){if(r.innerHTML.trim()&&r.style.display!=="none"){r.style.display="none";note.style.display="block";}}
 f.addEventListener("input",anCu);var dg=document.getElementById("deckGrid");if(dg)dg.addEventListener("click",anCu);
-var go=document.getElementById("toolGo");if(go)go.addEventListener("click",function(){note.style.display="none";r.style.display="";});
+/*kiemKhach0814: chi hien lai khi luan moi that su ve, xem lai loi thi luan cu van an*/new MutationObserver(function(){if(r.innerHTML.trim()){r.style.display="";note.style.display="none";}}).observe(r,{childList:true});
 })();</script></body></html>
