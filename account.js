@@ -428,8 +428,11 @@
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
         '<p class="note">Nếu con đã mất mã khôi phục, con viết thư cho thầy ở <a href="mailto:hotro@lll.vn" style="display:inline-flex;align-items:center;min-height:48px">hotro@lll.vn</a> nhé.</p>' +
         '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email">' +
+        '<p class="tk-msg" id="recoverMsgEmail" aria-live="polite"></p>' + /*kiemKhach1743: loi khoi phuc duoi dung o, bao du mot luot*/
         '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX">' +
+        '<p class="tk-msg" id="recoverMsgCode" aria-live="polite"></p>' + /*kiemKhach1743*/
         '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8">' +
+        '<p class="tk-msg" id="recoverMsgPass" aria-live="polite"></p>' + /*kiemKhach1743*/
         '<button type="button" class="btn" id="acctRecover">Khôi phục tài khoản</button>' +
         '<p class="tk-msg" id="recoverMsg" aria-live="polite"></p></details>' +
         '<div id="recoveryOnce" hidden></div>';
@@ -448,10 +451,12 @@
       /*kiemKhach1207: email khoi phuc tu dien email con da go o tren, khong bat go lai*/
       emailEl.addEventListener('input', function () { var r = document.getElementById('recEmail'); if (r && !r.dataset.touched) r.value = emailEl.value; });
       var _re = document.getElementById('recEmail'); if (_re) _re.addEventListener('input', function () { _re.dataset.touched = '1'; });
-      ['recEmail', 'recCode', 'recPass'].forEach(function (id) {
-        var el = document.getElementById(id);
+      [['recEmail', 'recoverMsgEmail'], ['recCode', 'recoverMsgCode'], ['recPass', 'recoverMsgPass']].forEach(function (pair) { /*kiemKhach1743*/
+        var el = document.getElementById(pair[0]);
         if (el) el.addEventListener('input', function () {
           var m = document.getElementById('recoverMsg'); if (m) m.textContent = '';
+          var mm = document.getElementById(pair[1]); if (mm) mm.textContent = '';
+          el.removeAttribute('aria-invalid');
         });
       });
       function setMode(m) {
@@ -463,7 +468,7 @@
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
         var _pl=document.getElementById('acctPassLabel'); if(_pl)_pl.textContent=m==='login'?'Mật khẩu của con':'Mật khẩu của con (ít nhất 8 ký tự)'; /*kiemKhach1038*/
         var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; var _mp=document.getElementById('accountMsgPass'); if(_mp)_mp.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509+1532: doi che do xoa ca hai loi*/
-        var _rb=document.getElementById('acctRecoverBox'); if(_rb)_rb.open=false; var _rm2=document.getElementById('recoverMsg'); if(_rm2)_rm2.textContent=''; /*kiemKhach1610: doi che do dong khoi khoi phuc + xoa loi cu*/
+        var _rb=document.getElementById('acctRecoverBox'); if(_rb)_rb.open=false; ['recoverMsg','recoverMsgEmail','recoverMsgCode','recoverMsgPass'].forEach(function(_id){var _e=document.getElementById(_id); if(_e)_e.textContent='';}); /*kiemKhach1610+1743: doi che do dong khoi khoi phuc + xoa moi loi cu*/
         var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem')&&!_pn.getAttribute('data-tu-chia-se'))/*kiemKhach1643: loi ngu canh chia se giu khi doi che do*/_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
@@ -523,11 +528,15 @@
         var email = document.getElementById('recEmail').value.trim();
         var code = document.getElementById('recCode').value.trim();
         var pass = document.getElementById('recPass').value;
-        if (!email) { sayRecNear(document.getElementById('recEmail'), 'Con ghi email của con giúp thầy nhé.'); document.getElementById('recEmail').focus(); return; } /*kiemKhach1038: email trong noi chua ghi*/
-        if (!emailOk(email)) { sayRecNear(document.getElementById('recEmail'), errMsg('email')); document.getElementById('recEmail').focus(); return; }
-        if (!code) { sayRecNear(document.getElementById('recCode'), 'Con ghi mã khôi phục giúp thầy nhé.'); document.getElementById('recCode').focus(); return; }
-        if (!pass) { sayRecNear(document.getElementById('recPass'), 'Con ghi mật khẩu mới giúp thầy nhé.'); document.getElementById('recPass').focus(); return; } /*kiemKhach1038*/
-        if (pass.length < 8) { sayRecNear(document.getElementById('recPass'), errMsg('password_min_8')); document.getElementById('recPass').focus(); return; }
+        /*kiemKhach1743: kiem ca ba o mot luot, bao du moi o sai ngay duoi o do (ho kiemKhach1532)*/
+        var loiRecEmail = !email ? 'Con ghi email của con giúp thầy nhé.' : (!emailOk(email) ? errMsg('email') : '');
+        var loiRecCode = !code ? 'Con ghi mã khôi phục giúp thầy nhé.' : '';
+        var loiRecPass = !pass ? 'Con ghi mật khẩu mới giúp thầy nhé.' : (pass.length < 8 ? errMsg('password_min_8') : '');
+        [['recEmail', 'recoverMsgEmail', loiRecEmail], ['recCode', 'recoverMsgCode', loiRecCode], ['recPass', 'recoverMsgPass', loiRecPass]].forEach(function (r) {
+          var m = document.getElementById(r[1]); if (m) { m.textContent = r[2]; m.style.fontWeight = '700'; }
+          var f = document.getElementById(r[0]); if (f) { if (r[2]) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); }
+        });
+        if (loiRecEmail || loiRecCode || loiRecPass) { document.getElementById(loiRecEmail ? 'recEmail' : (loiRecCode ? 'recCode' : 'recPass')).focus(); return; }
         sayRec('Thầy đang khôi phục tài khoản cho con…');
         api('/auth/recover', { method: 'POST', auth: false, body: { email: email, recoveryCode: code, newPassword: pass } })
           .then(function (d) { return afterAuth(d, 'login'); })
