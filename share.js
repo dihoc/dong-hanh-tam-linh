@@ -1,3 +1,4 @@
+/* share1117: tieu de muc ro !important, du 4 nut deu hang */
 /* chanTrang2246: khoi chia se du 4 nut Facebook/Zalo/TikTok/Sao chep, hai hang deu cao, khong trong o */
 /* banB2005: nut TikTok muc xanh tiep he mau giay, khong den lac tong; khoi chia se nen kem o CSS tung trang.
    Nut chia se lon o moi ket qua (thay phe 13:51 19/12/2026 khong thay nut
@@ -31,13 +32,13 @@
       navigator.clipboard.writeText(t).then(done, fallback);
     } else fallback();
   }
-  var BTN = "display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;border:0;color:#fff;text-align:center";
+  var BTN = "display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;border:0;color:#fff!important;text-align:center;opacity:1!important";
   window.dhShareBar = function (text) {
     var u = shareUrl();
     var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
     var ue = encodeURIComponent(u);
-    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:16px 0 6px;background:#FFFBF3;border:1px solid #E4D9C4;border-radius:14px;padding:18px;color:#173831">' /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
-      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831">Chia sẻ cho bạn bè cùng xem</div>'
+    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #E4D9C4;border-radius:14px;padding:18px;color:#173831">' /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
+      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">Chia sẻ cho bạn bè cùng xem</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">Chia sẻ Facebook</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</button>'
