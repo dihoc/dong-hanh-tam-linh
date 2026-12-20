@@ -79,7 +79,7 @@
       var copyBtn = bar.querySelector("[data-dh-copy]");
       if (copyBtn) copyBtn.onclick = function () {
         copyText(shareUrl(), function () {
-          if (msg) { msg.textContent = "Đã sao chép link. Con dán gửi bạn bè nhé."; (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
+          if (msg) { msg.textContent = "Đã sao chép link. Con dán gửi bạn bè nhé." + (shareUrl().indexOf("moi=") > -1 ? "" : " Link này chưa kèm mã mời riêng của con; con đăng nhập rồi sao chép lại để nhận điểm khi bạn tham gia nhé."); /*kiemKhach1843*/ (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
         });
       };
       var zl = bar.querySelector("[data-dh-zalo]");
@@ -108,7 +108,7 @@
       var tt = bar.querySelector("[data-dh-tiktok]");
       if (tt) tt.onclick = function () {
         copyText(shareUrl(), function () {
-          if (msg) msg.textContent = "Đã sao chép link. Con dán link vào phần mô tả video TikTok nhé.";
+          if (msg) msg.textContent = "Đã sao chép link. TikTok chưa cho chia sẻ thẳng từ đây: con đăng nhập TikTok, đăng video của con rồi dán link này vào phần mô tả nhé."; /*kiemKhach1843*/
           window.open("https://www.tiktok.com/upload", "_blank", "noopener");
         });
       };

@@ -6,7 +6,7 @@ var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Qu
 var CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
 var MENH=["Kim","Thủy","Hỏa","Thổ","Mộc"];
 function canChiNam(y){return CAN[(y+6)%10]+" "+CHI[(y+8)%12];}
-function menhNam(y){var c=(y+6)%10,ch=(y+8)%12;var a=[1,1,2,2,3,3,4,4,5,5][c];var b=[0,0,1,1,2,2,3,3,4,4,5,5][ch];var s=a+b;while(s>5)s-=5;return MENH[s-1];}
+function menhNam(y){var c=(y+6)%10,ch=(y+8)%12;var a=[1,1,2,2,3,3,4,4,5,5][c];var b=[0,0,1,1,2,2,0,0,1,1,2,2][ch]/*kiemKhach1837*/;var s=a+b;while(s>5)s-=5;return MENH[s-1];}
 function tuoiMu(y){return 2027-y+1;}
 var SAO=["La Hầu","Thổ Tú","Thủy Diệu","Thái Bạch","Thái Dương","Vân Hán","Kế Đô","Thái Âm","Mộc Đức"];
 function saoHan(y,nam){var t=nam-y+1;return SAO[(t-10)%9<0?(t-10)%9+9:(t-10)%9];}
@@ -28,7 +28,7 @@ function khung(mo,than){return "<p>Thầy vuốt chòm râu bạc, trầm ngâm 
 function show(id,html){var el=document.getElementById(id);el.innerHTML=html;el.hidden=false;el.scrollIntoView({behavior:"smooth",block:"start"});}
 function namSinh(id){var v=parseInt(document.getElementById(id).value,10);return(v>=1920&&v<=2027)?v:0;}
 window.dot12={
-van2027:function(){var y=namSinh("ns");if(!y){show("kq","<p>Con ghi năm sinh từ 1920 đến 2027 giúp thầy nhé.</p>");return;}
+van2027:function(){var y=namSinh("ns");if(!y){show("kq","<p>Con ghi năm sinh từ 1920 đến 2027 giúp thầy nhé.</p>");return;}if(y>2009){show("kq","<p>Năm sinh này là của bé. Thầy xem cho bé ở mục <a href=\"tu-vi-cho-con.html\">Hiểu con của con</a>, con sang đó ghi tên bé giúp thầy nhé.</p>");return;}/*kiemKhach1837*/
  var t=tuoiMu(y),sao=saoHan(y,2027),kl=kimLau(t),tt=tamTai(y,2027);
  var than="<h2>Năm 2027 của con</h2><p>Con tuổi "+canChiNam(y)+", mệnh "+menhNam(y)+". Năm 2027 con "+t+" tuổi mụ, sao chiếu mệnh là "+sao+".</p>"
  +(kl?"<p>Năm này con phạm Kim Lâu. Việc cưới hỏi, dựng nhà, con nên cân nhắc kỹ, hoặc mượn tuổi, hoặc chờ năm khác thong thả hơn.</p>":"<p>Năm này con không phạm Kim Lâu. Việc lớn trong nhà con tính được, miễn là chuẩn bị kỹ tiền bạc và giấy tờ.</p>")
@@ -43,7 +43,7 @@ choCon:function(){var y=namSinh("ns");if(!y||y<2010){show("kq","<p>Con ghi năm 
  +"<p>Về nuôi dạy: thầy chỉ nói khí chất và cách đồng hành, không nói chuyện tình cảm hay tiền bạc của trẻ. Con cho bé ngủ đủ, chơi ngoài trời, và giữ lời hứa với bé.</p>"
  +"<p>Mốc gần: trong một tháng tới, con chọn một thói quen nhỏ làm cùng bé mỗi ngày, rồi nhìn xem bé thay đổi ra sao.</p>";
  show("kq",khung("Làm cha mẹ, ai cũng muốn hiểu con mình sớm để thương cho đúng cách.",than));},
-homNay:function(){var y=namSinh("ns");var now=new Date();var am=solar2lunar(now.getDate(),now.getMonth()+1,now.getFullYear());
+homNay:function(){var y=namSinh("ns");var raw=document.getElementById("ns").value.trim();if(raw&&!y){show("kq","<p>Năm sinh con ghi chưa đúng. Con ghi năm từ 1920 đến 2027, hoặc để trống cũng xem được nhé.</p>");return;}/*kiemKhach1837*/var now=new Date();var am=solar2lunar(now.getDate(),now.getMonth()+1,now.getFullYear());
  var day=jd(now.getDate(),now.getMonth()+1,now.getFullYear());
  var nen=["gặp người thân, nói lời hòa nhã","làm việc giấy tờ đã chuẩn bị kỹ","dọn dẹp góc làm việc, bỏ thứ không dùng","học một điều nhỏ, đọc vài trang sách","đi bộ nhẹ, ngủ sớm hơn thường lệ"];
  var kieng=["quyết việc lớn khi đang nóng giận","cho vay tiền chưa rõ căn cứ","nói lời nặng với người trong nhà","thức khuya kéo dài nhiều đêm"];
@@ -55,18 +55,18 @@ homNay:function(){var y=namSinh("ns");var now=new Date();var am=solar2lunar(now.
  +"<p>Cuối ngày con tự hỏi: hôm nay mình đã làm được điều nên làm chưa. Chỉ một điều nhỏ thôi cũng đủ.</p>";
  show("kq",khung("Mỗi sáng mở mắt, con muốn biết hôm nay nên đi hướng nào cho nhẹ lòng.",than));},
 ungNghiem:function(){var y=namSinh("ns");if(!y){show("kq","<p>Con ghi năm sinh giúp thầy nhé.</p>");return;}
- var nam=[y+18,y+25,y+32,y+40].filter(function(n){return n<2027;});
+ var nam=[y+18,y+25,y+32,y+40].filter(function(n){return n<2027;});if(!nam.length){show("kq","<p>Con còn trẻ, chưa tới năm mốc đầu tiên để đối chiếu. Thầy hẹn con khi qua tuổi mười tám, lúc đó lời đối chiếu mới có đời thật để so.</p>");return;}/*kiemKhach1837*/
  var html="<h2>Đối chiếu những năm đã sống</h2><p>Thầy nêu nhận định cho từng năm mốc. Con bấm Đúng hoặc Chưa đúng theo đời thật của con. Thầy giữ kết quả trên máy của con để lần sau luận sát hơn.</p>";
  nam.forEach(function(n){var t=n-y+1;var dau=kimLau(t)?"năm này dễ vướng việc nhà cửa, cưới hỏi hoặc tiền bạc phải tính kỹ":(tamTai(y,n)?"năm này dễ có biến động, đổi việc, đổi chỗ ở hoặc hao tốn bất ngờ":"năm này nhịp sống tương đối đều, có việc mới mở ra");
   html+='<div class="card"><p><strong>Năm '+n+'</strong> (con '+t+' tuổi mụ, sao '+saoHan(y,n)+'): thầy thấy '+dau+'.</p><p><button type="button" class="btn2" onclick="dot12.cham('+n+',1,this)">Đúng với đời con</button> <button type="button" class="btn2" onclick="dot12.cham('+n+',0,this)">Chưa đúng</button></p><p class="cham" aria-live="polite"></p></div>';});
  show("kq",khung("Lời luận chỉ đáng tin khi đối chiếu được với đời thật đã sống của con.",html));},
 cham:function(n,dung,btn){try{var k="dhtl_ung_nghiem";var o=JSON.parse(localStorage.getItem(k)||"{}");o[n]=dung;localStorage.setItem(k,JSON.stringify(o));
  var tong=Object.keys(o).length,dc=Object.keys(o).filter(function(x){return o[x];}).length;
- btn.closest(".card").querySelector(".cham").textContent=(dung?"Thầy ghi nhận: năm "+n+" đúng với đời con.":"Thầy ghi nhận: năm "+n+" chưa đúng, thầy sẽ luận thận trọng hơn.")+" Đến nay con đã đối chiếu "+tong+" năm, đúng "+dc+" năm.";}catch(e){}},
+ var bs=btn.closest(".card").querySelectorAll(".btn2");bs.forEach(function(b){b.style.outline="";b.setAttribute("aria-pressed","false");});btn.style.outline="3px solid #A33E22";btn.setAttribute("aria-pressed","true");/*kiemKhach1837*/btn.closest(".card").querySelector(".cham").textContent=(dung?"Thầy ghi nhận: năm "+n+" đúng với đời con.":"Thầy ghi nhận: năm "+n+" chưa đúng, thầy sẽ luận thận trọng hơn.")+" Đến nay con đã đối chiếu "+tong+" năm, đúng "+dc+" năm.";}catch(e){}},
 checkin:function(){var m=document.querySelector('input[name="cam"]:checked');if(!m){show("kq","<p>Con chọn cảm xúc lúc này giúp thầy nhé.</p>");return;}
- try{var k="dhtl_checkin";var a=JSON.parse(localStorage.getItem(k)||"[]");a.push({d:new Date().toISOString().slice(0,10),m:m.value});localStorage.setItem(k,JSON.stringify(a.slice(-90)));}catch(e){}
- var loi={"vui":"Lòng con đang sáng. Con giữ niềm vui này bằng một việc tốt nhỏ cho người bên cạnh.","buon":"Thầy nghe nỗi buồn của con. Con không cần gồng lên ngay, cứ thở chậm cùng thầy một phút.","lo":"Nỗi lo thường lớn hơn việc thật. Con viết ra điều lo nhất, rồi chỉ xử lý bước nhỏ đầu tiên.","met":"Con mệt rồi. Hôm nay con cho mình nghỉ sớm, việc chưa xong để mai tính tiếp.","yen":"Lòng con đang yên, quý lắm. Con giữ nhịp này và ngủ đủ giấc nhé."}[m.value];
- show("kq",khung("Con dừng lại nhìn vào lòng mình, đó đã là một bước thương mình rồi.","<p>"+loi+"</p><p>Bây giờ con thở cùng thầy: hít vào bốn nhịp, giữ hai nhịp, thở ra sáu nhịp. Làm ba vòng, vai thả lỏng.</p><p><button type=\"button\" class=\"btn\" onclick=\"dot12.tho(this)\">Thở cùng thầy một phút</button></p><p id=\"tho\" aria-live=\"polite\"></p>"));},
+ var lichSu="";try{var k="dhtl_checkin";var a=JSON.parse(localStorage.getItem(k)||"[]");var hom=new Date();var homStr=hom.getFullYear()+"-"+String(hom.getMonth()+1).padStart(2,"0")+"-"+String(hom.getDate()).padStart(2,"0");a=a.filter(function(x){return x.d!==homStr;});a.push({d:homStr,m:m.value});a=a.slice(-90);localStorage.setItem(k,JSON.stringify(a));var tenCam={vui:"vui",yen:"yên",lo:"lo",buon:"buồn",met:"mệt"};lichSu="<p>Những ngày gần đây của con: "+a.slice(-7).map(function(x){var p=x.d.split("-");return p[2]+"/"+p[1]+" "+(tenCam[x.m]||x.m);}).join(" · ")+".</p>";}catch(e){}/*kiemKhach1837*/
+ var loi={"vui":"Lòng con đang sáng. Con giữ niềm vui này bằng một việc tốt nhỏ cho người bên cạnh.","buon":"Thầy nghe nỗi buồn của con. Con không cần gồng lên ngay, cứ thở chậm cùng thầy ba vòng.","lo":"Nỗi lo thường lớn hơn việc thật. Con viết ra điều lo nhất, rồi chỉ xử lý bước nhỏ đầu tiên.","met":"Con mệt rồi. Hôm nay con cho mình nghỉ sớm, việc chưa xong để mai tính tiếp.","yen":"Lòng con đang yên, quý lắm. Con giữ nhịp này và ngủ đủ giấc nhé."}[m.value];
+ show("kq",khung("Con dừng lại nhìn vào lòng mình, đó đã là một bước thương mình rồi.","<p>"+loi+"</p>"+lichSu+"<p>Bây giờ con thở cùng thầy: hít vào bốn nhịp, giữ hai nhịp, thở ra sáu nhịp. Làm ba vòng, vai thả lỏng.</p><p><button type=\"button\" class=\"btn\" onclick=\"dot12.tho(this)\">Thở cùng thầy ba vòng</button></p><p id=\"tho\" aria-live=\"polite\"></p>"));},
 tho:function(btn){btn.disabled=true;var el=document.getElementById("tho");var vong=0;
  function vongTho(){if(vong>=3){el.textContent="Xong rồi con. Lòng con nhẹ hơn một chút chưa?";btn.disabled=false;return;}
   el.textContent="Vòng "+(vong+1)+": hít vào…";setTimeout(function(){el.textContent="Vòng "+(vong+1)+": giữ hơi…";setTimeout(function(){el.textContent="Vòng "+(vong+1)+": thở ra thật chậm…";setTimeout(function(){vong++;vongTho();},6000);},2000);},4000);}

@@ -12,7 +12,8 @@
     (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   gsap.defaults({ ease: "power3.out" });
-  var hero = document.querySelectorAll("main h1, .dh-hero, #xamBox, .stage");
+  /*kiemKhach1830: tieu de h1 ro ngay khi tai, cam mo dan*/
+  var hero = document.querySelectorAll(".dh-hero, #xamBox, .stage");
   if (hero.length) gsap.from(hero, { y: 28, opacity: 0, rotateX: 5, transformPerspective: 900,
     duration: weak ? 0.45 : 0.9, stagger: weak ? 0.05 : 0.12, clearProps: "transform,opacity" });
   var items = document.querySelectorAll("main .card, main .libcard, main .que, main section, main article, main .packCard");
