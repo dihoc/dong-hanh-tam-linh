@@ -149,7 +149,7 @@ async function ask(text){
    body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,queNums:queNums,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
   clearTimeout(timer);
   var d=await r.json().catch(function(){return{};});
-  if(!r.ok||!d.ok||!d.text||d.fallback)throw new Error(d.error==="agent_unavailable"?"busy":"agent"); /*kiemKhach0943: giu nguyen nhan may chu ban*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
+  if(!r.ok||!d.ok||!d.text||d.fallback)throw new Error((d.error==="agent_unavailable"||d.fallback)?"busy":"agent"); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   thread=[{role:"user",text:text},{role:"model",text:d.text}];
   show("<h2>Thầy xem cho con</h2><p class=\"note\">Căn cứ thầy đã nhận: "+esc(lastBasis)+"</p>"+queFigure(d.que)+renderA(d.text)+
    "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé.</p>"+followupHtml(""));
