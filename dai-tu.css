@@ -171,3 +171,6 @@ body:not(.homeApp) footer,body:not(.homeApp) footer.site{margin-top:12px!importa
 .dhShare a,.dhShare button{color:#fff!important;opacity:1!important;min-height:56px!important}
 body.homeApp #langNote{color:#f3dfae!important;opacity:1!important;padding:6px 18px 92px!important;margin:0!important}
 .dh-lang-note{color:#43564d!important;opacity:1!important}
+
+/* kiemKhach1132: dong khai bao cuoi bai dam hon, tuong phan ~7:1 tren giay */
+body:not(.homeApp) footer .ai-note1903{color:#46584e!important}
