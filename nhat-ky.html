@@ -323,19 +323,16 @@ $('saveBtn').onclick=function(){
  $('moods').querySelectorAll('.mood').forEach(function(x){x.setAttribute('aria-pressed','false')});render();
  $('footNote').textContent='';try{document.dispatchEvent(new CustomEvent('dhtl-nhat-ky-doi'))}catch(e){}$('saveNote').textContent='Thầy đã giữ lại dòng này cho con rồi nhé. Vài ngày sau con quay lại đọc, xem lòng con đã nhẹ hơn chưa.'};
 
-$('exportBtn').onclick=function(){
- var khoa=['dhtl_journal','dhtl_guest_history','dhtl_readings','dhtl_fu_pending',
-  'dhtl_birth','dhtl_daily_profile','dhtl_base_profile','dhtl_base_dataset',
-  'dhtl_laso_summary','dhtl_chart_unlocked','dhtl_xam_local'];
+$('exportBtn').onclick=function(){/*kiemKhach1945: nut ghi ban sao nhat ky thi file chi co nhat ky, khong kem ho so sinh/lich su khach; ban sao toan bo o panel du lieu tren may nay*/
  var du={taiVeLuc:new Date().toISOString(),
-  ghiChu:'Bản sao dữ liệu Đồng Hành Tâm Linh lưu trên máy này. Không gồm tài khoản, điểm và lịch sử trên máy chủ.'};
- khoa.forEach(function(k){try{var v=localStorage.getItem(k);
-  du[k]=v==null?null:JSON.parse(v)}catch(e){du[k]=null}});
+  ghiChu:'Bản sao nhật ký Đồng Hành Tâm Linh lưu trên máy này.'};
+ try{var v=localStorage.getItem('dhtl_journal');
+  du.nhatKy=v==null?[]:JSON.parse(v)}catch(e){du.nhatKy=[]}
  var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(du,null,2)],{type:'application/json'}));
- a.download='dong-hanh-tam-linh-du-lieu-tren-may-nay.json';a.click();
+ a.download='dong-hanh-tam-linh-nhat-ky-cua-con.json';a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
- $('footNote').textContent='Thầy đã tải bản sao dữ liệu trên máy này về cho con rồi nhé.'};
+ $('footNote').textContent='Thầy đã tải bản sao nhật ký về cho con rồi nhé. Con giữ file đó ở nơi riêng của con nhé.'};
 $('clearBtn').onclick=function(){
  var p=document.getElementById('duLieuMayNay');
  if(p){p.scrollIntoView({behavior:'smooth',block:'start'});
@@ -346,7 +343,7 @@ document.addEventListener('dhtl-du-lieu-da-xoa',function(){render()});
 render();
 })();
 </script>
-<script src="ui.js?v=20261220kiemKhach1843" data-base="" defer></script>
+<script src="ui.js?v=20261220shareFB1946" data-base="" defer></script>
 <script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script>/*kiemKhach0231: menu day ngoai ngu muc 4 la Hoi thay, khong phai Bai viet*/
 (function(){var L={en:"Ask the teacher",th:"ถามอาจารย์",ko:"선생님께 묻기",ja:"先生に聞く",es:"Preguntar al maestro"};
@@ -368,4 +365,4 @@ try{var d=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null');
  if(d&&(d.t||d.m)){if(d.t)t.value=d.t;
   if(d.m){var b=document.querySelector('#moods .mood[data-mood="'+d.m+'"]');if(b)b.click();}
   var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'Thầy giữ nguyên dòng con viết dở lần trước rồi. Con viết tiếp hoặc bấm Lưu nhật ký nhé.':'Thầy giữ nguyên cảm xúc con đã chọn lần trước rồi. Con viết thêm hoặc bấm Lưu nhật ký nhé.';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}
-})();</script><script src="share.js?v=20261220kiemKhach1843" defer></script></body></html>
+})();</script><script src="share.js?v=20261220shareFB1946" defer></script></body></html>

@@ -39,7 +39,7 @@ if(["en","th","ko","ja","es","fil","fr","pt","hi","zh-tw"].indexOf(seg)>-1)LANG=
 else{try{var _ql=new URLSearchParams(location.search).get("lang");if(_ql&&["vi","en","th","ko","ja","es"].indexOf(_ql)>-1/*kiemKhach0326b*/){LANG=_ql;localStorage.setItem("dhtl_lang",_ql)}else LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
 if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
 var LBL={
- vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",teacher:"Hỏi thầy",login:"Đăng nhập",account:"Tài khoản của con",nav:"Điều hướng chính",top:"Lên đầu trang"},
+ vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",teacher:"Hỏi thầy",login:"Đăng nhập",account:"Tài khoản",nav:"Điều hướng chính",top:"Lên đầu trang"},
  en:{home:"Home",ask:"Readings",chart:"My chart",book:"Articles",teacher:"Ask the teacher",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
  th:{home:"หน้าแรก",ask:"ดูดวง",chart:"ดวงของฉัน",book:"บทความ",teacher:"ถามอาจารย์",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
  ko:{home:"홈",ask:"점보기",chart:"내 차트",book:"글",teacher:"선생님께 묻기",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
@@ -201,7 +201,7 @@ if(window.visualViewport){var vv=window.visualViewport;var chk=function(){if(vv.
 })();
 
 /* Dang ky SW moi trang co ui.js (bai viet tu Google vao cung co offline) */
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function(){});}
+/*shareFB1946: SW moi thi tai lai mot lan, het trang cu trong cache*/if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var _hc=!!navigator.serviceWorker.controller,_rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_rl||!_hc)return;_rl=true;try{if(sessionStorage.getItem('dhtl_sw_reloaded'))return;sessionStorage.setItem('dhtl_sw_reloaded','1');}catch(e){}location.reload();});}
 
 /*kiemKhach0113: trang con co cho chon tieng + dong bao phan chua dich;
   bai viet co khoi chia se, link hoi thay dien san theo bai, link phap ly
@@ -289,7 +289,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="../share.js?v=20261220shareFB1735";sc.defer=true;
+   var sc=document.createElement("script");sc.src="../share.js?v=20261220shareFB1946";sc.defer=true;
    document.body.appendChild(sc);
   }
  }
@@ -379,5 +379,5 @@ ready(function(){
  function go(){if(!document.querySelector("[data-dh-share]"))return;
   if(document.querySelector('script[src*="share.js"]'))return;
   var base=/^\/(baiviet|en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(location.pathname)?"../":"";
-  var sc=document.createElement("script");sc.src=base+"share.js?v=20261220shareFB1735";sc.defer=true;document.body.appendChild(sc);}
+  var sc=document.createElement("script");sc.src=base+"share.js?v=20261220shareFB1946";sc.defer=true;document.body.appendChild(sc);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();

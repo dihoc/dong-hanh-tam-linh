@@ -159,7 +159,7 @@ function bangHtml(q){ /* lucHaoBang1934 */
    +"</td><td>"+esc(r.bTk)+"</td><td>"+esc(r.than6)+"</td><td>"+esc(r.bTu)+"</td><td>"+bar(r.bYang,false)+"</td></tr>"
    +'<tr style="color:#6b5a44;font-size:14px"><td colspan="6">Hào '+r.pos+": "+esc(r.vuong)+(r.sat?" · "+esc(r.sat):"")
    +'</td><td colspan="6">'+esc(r.bVuong)+(r.bSat?" · "+esc(r.bSat):"")+"</td></tr>";}).join("");
- return '<details class="banBSec" style="margin-top:16px"><summary>Bảng an quẻ chi tiết</summary>'
+ return '<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">Bảng an quẻ</h3>' /*lucHaoBangHien1947: hien ro ngay, khong chon muc mo*/
   +'<div style="overflow-x:auto"><div style="min-width:620px;background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:15px;line-height:1.55">'
   +'<p style="margin:2px 0"><b>Thời gian lập quẻ:</b> '+esc(b.thoiGian)+'</p>'
   +'<p style="margin:2px 0"><b>Can Chi:</b> '+esc(b.canChi)+'</p>'
@@ -171,7 +171,7 @@ function bangHtml(q){ /* lucHaoBang1934 */
   +"<th>Lục Thân</th><th>Can Chi</th><th>TK</th><th>Lục Thú</th><th>T/Ư</th><th>Hào</th></tr></thead>"
   +"<tbody>"+rows+"</tbody></table>"
   +'<p class="note">Cột trái là quẻ chủ, cột phải là quẻ biến. Vạch đỏ là hào động. K là tuần không. Dòng nhỏ dưới mỗi hào là vượng suy theo nguyệt lệnh và thần sát Lộc, Mã, Quý, Đào.</p>'
-  +"</div></div></details>";
+  +"</div></div></section>";
 }
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function crisis(t){var raw=t.toLowerCase().replace(/từ từ/g," ").replace(/tu tu(?=\s+(sua|lam|di|an|nghi|hoc|cho|tinh|buoc|noi|ke|viet|doc)\b)/g," ");var s=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)tu tu(\s|$)|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu/.test(s);}
@@ -189,7 +189,7 @@ async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu
   var d=await r.json().catch(function(){return{};});
   if(!r.ok||!d.ok||!d.text||d.fallback)throw new Error(d.error==="crisis"?"crisis":((d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   thread=[{role:"user",text:text},{role:"model",text:d.text}];
-  show("<h2>Thầy xem cho con</h2><p class=\"note\">Căn cứ thầy đã nhận: "+esc(lastBasis)+"</p>"+renderA(d.text)+bangHtml(d.que)+ /* lucHaoBang1934: loi thuong truoc, bang mo them */
+  show("<h2>Thầy xem cho con</h2><p class=\"note\">Căn cứ thầy đã nhận: "+esc(lastBasis)+"</p>"+bangHtml(d.que)+renderA(d.text)+ /*lucHaoBangHien1947 bang truoc luan*/ /* lucHaoBang1934: loi thuong truoc, bang mo them */
    "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé.</p>"+followupHtml(""));
   bindFollowup();bindA();
  }catch(e){
@@ -420,8 +420,8 @@ form.addEventListener("submit",function(e){
 </footer>
 <script>try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email+(a.points?" · "+a.points+" điểm":"")):"Tài khoản của con";}}catch(e){}</script>
 <script src="pwa.js?v=20261219banB2005" defer></script>
-<script src="ui.js?v=20261220kiemKhach1724" data-base="" defer></script>
+<script src="ui.js?v=20261220shareFB1946" data-base="" defer></script>
 
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261220shareFB1735" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261220shareFB1946" defer></script>
 <script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script></body></html>

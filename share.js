@@ -1,3 +1,4 @@
+/* shareFB1946: nut Facebook tinh trong HTML + ensureBar du 4 nut, chong cache cu */
 /* shareFB1735: tu chua du 4 nut Facebook/Zalo/TikTok/Sao chep ke ca khoi cu/cache cu, observer bat khoi chen muon */
 /* share1218: tu bo sung nut Facebook neu khoi cu thieu, chong ban JS cu trong bo nho dem */
 /* share1209: bo nen trang, khoi chia se trong suot lien mach nhu trang, tieu de theo nen trang */
