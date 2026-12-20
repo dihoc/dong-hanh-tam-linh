@@ -234,7 +234,7 @@ go.addEventListener("click",function(){
 });
 })();
 </script>
-<script>/*kiemKhach0033loi: loi bao hien trong man hinh, go tiep thi xoa*/(function(){var msg=document.getElementById("toolMsg"),go=document.getElementById("toolGo"),f=document.getElementById("cardText");if(f)f.addEventListener("input",function(){if(msg)msg.textContent="";});if(go)go.addEventListener("click",function(){setTimeout(function(){if(msg&&msg.textContent.trim())msg.scrollIntoView({behavior:"smooth",block:"center"});},60);});})();</script><script>/*kiemKhach0211: sua du lieu sau khi co luan thi an luan cu, khong de khach tuong la luan cua du lieu moi*/
+<script>/*kiemKhach0033loi: loi bao hien trong man hinh, go tiep thi xoa*/(function(){var msg=document.getElementById("toolMsg"),go=document.getElementById("toolGo"),f=document.getElementById("cardText");if(f)f.addEventListener("input",function(){if(msg)msg.textContent="";});if(go)go.addEventListener("click",function(){setTimeout(function(){/*kiemKhach0814b: thieu cau hoi thi giu o cau hoi trong man hinh*/if(f&&!f.value.trim())return;if(msg&&msg.textContent.trim())msg.scrollIntoView({behavior:"smooth",block:"center"});},60);});})();</script><script>/*kiemKhach0211: sua du lieu sau khi co luan thi an luan cu, khong de khach tuong la luan cua du lieu moi*/
 (function(){var r=document.getElementById("toolResult"),f=document.getElementById("cardText");if(!r||!f)return;
 var note=document.createElement("p");note.id="staleNote0211";note.setAttribute("aria-live","polite");
 note.style.cssText="display:none;font-weight:700;color:#A33E22!important;font-size:17px;line-height:1.55;margin:12px 0";
