@@ -786,6 +786,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
         ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"diem.html\">Vào mục Điểm</a>"
         :"Con đăng nhập giúp thầy nhé, khách mới được tặng 30 điểm để hỏi thêm, hỏi được 3 lượt. <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>";
       if(typeof d.balance==="number"){try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}
+      m.style.scrollMarginTop="16px";requestAnimationFrame(()=>m.scrollIntoView({behavior:"smooth",block:"start"}));/*kiemKhach1238*/
       if(fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;fu.card.scrollIntoView({behavior:"smooth",block:"center"});}
       return;
     }
@@ -813,6 +814,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
     btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
     err.appendChild(btn);
+    err.style.scrollMarginTop="16px";requestAnimationFrame(()=>err.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>err.scrollIntoView({behavior:"smooth",block:"start"}),450);/*kiemKhach1238: loi bao ban/mang tu cuon vao mat khach*/
     if(voice)talkFail("Mạng đang chập chờn, thầy chưa trả lời được.");
     busy=false;return;
   }
