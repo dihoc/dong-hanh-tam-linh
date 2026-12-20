@@ -331,13 +331,14 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
  if(q.bien.phuc)luu.push("Việc qua số này dễ đứng yên, nói nhiều mà chưa chuyển.");
  if(the.khong)luu.push("Chính con lúc này chưa thật yên tâm với số, đừng quyết giữ hay đổi chỉ trong một ngày nóng lòng.");
  if(ung.khong)luu.push("Phía bên ngoài chưa rõ mặt, lời hứa qua số này cần kiểm chứng bằng việc thật.");
+ var scoreReal=thuan.length-luu.length;/*diemMu1200: cau dem khong tinh diem*/
  if(!thuan.length)thuan.push("Số này không có điểm thuận nổi bật, nhưng cũng không xấu hẳn; giá trị nằm ở cách con dùng.");
  if(!luu.length)luu.push("Số này không có điểm yếu lớn; con chỉ cần giữ nhịp đều và giấy tờ rõ ràng.");
  var masked=d.slice(0,3)+"•••"+d.slice(-3);
  /* Nguong ket luan dut khoat (thay lenh 19/12 18:25), diem = thuan - luu:
     >=3 giu lau dai; 1..2 giu dung viec; -2..0 nen doi khi co dip; <=-3 bo so.
     Giong thay manh ro, khong phan chac so phan, khong hu hoa, khong ep mua so moi. */
- var score=thuan.length-luu.length;
+ var score=scoreReal;/*diemMu1200*/
  var level=score>=3?0:score>=1?1:score>=-2?2:3;
  var levelKey=["giu-lau-dai","giu-dung-viec","nen-doi","nen-bo"][level];
  var levelTitle=["Số này rất tốt với con, con nên giữ lại dùng lâu dài.",
@@ -362,7 +363,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose){
  var verdict=levelTitle+" "+levelWhy;
  var nearNote=(q.nearTermHours<=12)
   ?"Con xem đúng lúc ngày đang chuyển nhịp, phần xét theo thời gian còn sát mốc nên kết quả có thể đổi nhẹ sau ít giờ. Con xem lại vào ngày mai sẽ chắc hơn, đừng quyết giữ hay đổi chỉ vì lần xem sát mốc này."
-  :"";
+  :"Kết luận này xét dãy số cùng nhịp ngày con xem, nên xem lại vào ngày khác kết quả có thể khác nhẹ. Thầy khuyên con thử dùng thật hai tuần rồi nhìn kết quả đời thường trước khi quyết giữ hay đổi.";/*diemMu1200*/
  function matPara(name,label){
   var di=dungInfo(q,name);
   if(di.rows.length){
