@@ -87,6 +87,11 @@ window.DHToolReading={
    var q=document.getElementById("toolAsk").value.trim();
    var box=document.getElementById("toolFuBox");
    if(!q){box.innerHTML='<p id="palmMsg">Con viết câu hỏi giúp thầy nhé.</p>';return;}
+   var qn=q.replace(/từ từ/gi,"dan dan").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d"); /* diemMu1200 */
+   if(/(tu tu|tu sat|tu van|muon chet|khong muon song|khong thiet song|ket lieu|treo co|nhay lau|nhay cau|rach tay|cat tay|tu hai|muon bien mat|ket thuc cuoc doi|chan song|giet minh)/.test(qn)){
+    box.innerHTML='<div class="palmLogin"><p>Thầy ở đây với con. Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p></div>';
+    box.scrollIntoView({behavior:"smooth",block:"center"});return;
+   }
    if(!token()){loginBox(q,box);return;}
    box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
    fetch(API+"/me",{headers:{"Authorization":"Bearer "+token()}})
