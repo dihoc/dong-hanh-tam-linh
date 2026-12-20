@@ -315,8 +315,10 @@ function subjectLabelOf(b){
 function computeFrom(b){
  if(!b||!b.day){clearLink();out.innerHTML="<p>Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con.</p>";return false}
  if(b.hourChi==null&&b.hour==null){
-  var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"chưa rõ buổi";
-  return fail("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh thầy đang cân nhắc giữa: "+cand+". Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào.");}
+  var _hc=document.querySelector('[name="hourChi"]');/*kiemKhach1630: chua nho gio thi vien do o gio ngay canh o*/
+  if(_hc){_hc.style.setProperty("outline","3px solid #b3261e","important");_hc.style.setProperty("outline-offset","2px","important");}
+  var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"";
+  return fail(cand?("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh con nhớ được đang ở khoảng: "+cand+". Thầy chưa lập lá số vội, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào."):("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", con chưa nhớ giờ sinh. Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào."));}
  if(b.hour!=null&&(!(b.hour>=0&&b.hour<=23)||!(b.minute>=0&&b.minute<=59)))
   return fail("Giờ sinh đúng phải từ 0 đến 23 giờ, phút từ 0 đến 59. Con kiểm lại giúp thầy nhé.");
  if(b.hour==null&&b.hourChi===1)

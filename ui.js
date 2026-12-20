@@ -88,7 +88,7 @@ function markActive(){
  else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1)key="ask";
  else if(path.indexOf("tu-vi-online.html")>-1)key="chart";
  else if(path.indexOf("hoi-thay.html")>-1)key="teacher";
- else if(path.indexOf("tai-khoan.html")>-1)key="user";
+ else if(path.indexOf("tai-khoan.html")>-1||path.indexOf("diem.html")>-1||path.indexOf("chia-se.html")>-1||path.indexOf("nhat-ky.html")>-1)key="user";/*kiemKhach1643: trang con cua Tai khoan sang muc Tai khoan o menu day*/
  else if(path!=="/"&&path!=="/index.html"&&base==="")key="";
  nav.querySelectorAll("a").forEach(function(a){
   var on=a.dataset.key===key;
@@ -347,6 +347,7 @@ ready(function(){
   if(document.getElementById("dh0434"))return;
   var st=document.createElement("style");st.id="dh0434";
   st.textContent="body .dh-bottomnav{max-width:760px;margin-left:auto;margin-right:auto}"
+   +"body .dh-bottomnav a{justify-content:flex-start!important;padding-top:6px!important}body .dh-bottomnav a span{line-height:1.15}/*senior1646*/"
    +"footer a{display:inline-flex!important;align-items:center;min-height:48px!important;padding:6px 10px}"
    +"footer .dh-lang-row a,footer .dh-lang-row{font-family:'Noto Sans Thai','Leelawadee UI',Thonburi,Tahoma,system-ui,sans-serif}";
   document.head.appendChild(st);}

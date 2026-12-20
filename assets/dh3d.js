@@ -57,7 +57,7 @@ function init(cv, mini) {
   scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.56));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
-  key.shadow.mapSize.set(mini ? 512 : 1280, mini ? 512 : 1280); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
+  key.shadow.mapSize.set(mini ? 512 : (innerWidth<640 ? 896 : 1280), mini ? 512 : (innerWidth<640 ? 896 : 1280)); /* perfGiat1648 mobile shadow nhe */ key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
   key.shadow.radius = 6; scene.add(key);
   const rim = new THREE.DirectionalLight(0xffb36b, mini ? 1.5 : 1.65);
@@ -599,7 +599,7 @@ function init(cv, mini) {
   resize(); let rzT=0; addEventListener("resize", () => { clearTimeout(rzT); rzT=setTimeout(resize,150); });
   if (window.ResizeObserver) new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(resize,180);}).observe(cv); /* xamGiat1920 */
   setTimeout(resize, 350);
-  const applyQuality=()=>{quality.dpr=(mini?[1.5,1.25,1]:isBurner?[1.75,1.35,1]:[2,1.6,1.15])[quality.level];const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
+  const dprCap=quality.dpr;const applyQuality=()=>{quality.dpr=[dprCap,Math.max(1,dprCap*0.8),1][quality.level];/*senior1646*/const shSz=[1280,896,512][quality.level];key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
 
   let visible = true, rafOn = false, frameNo = 0;
   const clock = new THREE.Clock();
@@ -620,7 +620,7 @@ function init(cv, mini) {
     const idleScene = !shakeTarget && shake <= 0.02 && !dragging &&
       !(heroT >= 0 && heroT <= 1) && !(fallT >= 0 && fallT <= 1) &&
       !incenseBusy();
-    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2 || idleScene) ? 42 : 15)) { rafOn = true; requestAnimationFrame(frame); return; }
+    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2) ? 42 : idleScene ? 31 : 15) /* perfGiat1648: idle 24fps->32fps het khuc xoay ong */) { rafOn = true; requestAnimationFrame(frame); return; }
     lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.05), t = clock.elapsedTime;
@@ -757,7 +757,7 @@ function init(cv, mini) {
 }
 
 const _cv = document.getElementById("xamCanvas");
-if (_cv) init(_cv, false);
+if (_cv) { try { init(_cv, false); } catch(e){ _cv.classList.add("xam3d-fail"); document.body.classList.add("xam3d-fail"); } } /*senior1646*/
 const _lu = document.getElementById("luCanvas");
 if (_lu) init(_lu, false);
 document.querySelectorAll("canvas.dh3d-mini").forEach(c => init(c, true));

@@ -464,7 +464,7 @@
         var _pl=document.getElementById('acctPassLabel'); if(_pl)_pl.textContent=m==='login'?'Mật khẩu của con':'Mật khẩu của con (ít nhất 8 ký tự)'; /*kiemKhach1038*/
         var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; var _mp=document.getElementById('accountMsgPass'); if(_mp)_mp.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509+1532: doi che do xoa ca hai loi*/
         var _rb=document.getElementById('acctRecoverBox'); if(_rb)_rb.open=false; var _rm2=document.getElementById('recoverMsg'); if(_rm2)_rm2.textContent=''; /*kiemKhach1610: doi che do dong khoi khoi phuc + xoa loi cu*/
-        var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem'))_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
+        var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem')&&!_pn.getAttribute('data-tu-chia-se'))/*kiemKhach1643: loi ngu canh chia se giu khi doi che do*/_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
       document.getElementById('modeRegister').onclick = function () { setMode('register'); };
@@ -484,6 +484,12 @@
           var _dn = document.getElementById('acctPendingNote');
           if (_dn) { _dn.setAttribute('data-tu-diem', '1'); _dn.hidden = false;
             _dn.textContent = 'Con đăng nhập xong, thầy tặng con 2 điểm hôm nay ngay ở trang này nhé. Chưa có tài khoản, con đăng ký mới được tặng 30 điểm.'; }
+        }
+        /*kiemKhach1643: tu trang Chia se sang gui link thi noi ro ngay*/
+        if (new URLSearchParams(location.search).get('tu') === 'chia-se') {
+          var _cn = document.getElementById('acctPendingNote');
+          if (_cn) { _cn.setAttribute('data-tu-chia-se', '1'); _cn.hidden = false;
+            _cn.textContent = 'Con đăng nhập xong, thầy đưa con về trang Chia sẻ để gửi link bài đăng nhé. Chưa có tài khoản, con đăng ký mới được tặng 30 điểm.'; }
         }
       } catch (e) {}
       document.getElementById('acctSubmit').onclick = function () { /*kiemKhach0643*/ var _rm=document.getElementById('recoverMsg'); if(_rm)_rm.textContent='';

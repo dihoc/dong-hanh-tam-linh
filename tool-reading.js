@@ -53,6 +53,7 @@ window.DHToolReading={
       +'<p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p>'
       +'<a href="tai-khoan.html">Đăng nhập</a>'
       +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':"")
+    +'<p class="palmNote">Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm.</p>'/*kiemKhach1634: gia tren hang chip*/
     +sugs
     +'<label for="toolAsk" style="font-weight:700">Hoặc con tự hỏi thầy</label>'
     +'<textarea id="toolAsk" placeholder="Con viết câu hỏi của con ở đây"></textarea>'
@@ -73,7 +74,7 @@ window.DHToolReading={
    });
    result.querySelectorAll(".palmSug").forEach(function(b){
     b.addEventListener("click",function(){
-     document.getElementById("toolAsk").value=b.textContent.trim();askFlow();
+     var _ta=document.getElementById("toolAsk");_ta.value=b.textContent.trim();_ta.focus();_ta.scrollIntoView({behavior:"smooth",block:"center"});/*kiemKhach1634: chip ghi vao nhap, khong gui ngay*/
     });
    });
    document.getElementById("toolAskBtn").addEventListener("click",askFlow);
