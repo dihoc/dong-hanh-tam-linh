@@ -147,7 +147,7 @@ function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"
 function crisis(t){var raw=t.toLowerCase().replace(/từ từ/g," ").replace(/tu tu(?=\s+(sua|lam|di|an|nghi|hoc|cho|tinh|buoc|noi|ke|viet|doc)\b)/g," ");var s=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)tu tu(\s|$)|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu/.test(s);}
 async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu ba la/giac mo/con so, khach khong phai bam lai*/
  busy=true;btn.disabled=true;btn.textContent="Thầy đang xem cho con…";
- show("<h2>Thầy đang xem cho con</h2><p>Con chờ thầy một chút nhé…</p>");
+ show("<h2>Thầy đang xem cho con</h2><p>Con chờ thầy một chút nhé…</p>");var _prog=setTimeout(function(){if(busy&&box&&!box.hidden)box.innerHTML="<h2>Thầy đang xem kỹ cho con</h2><p>Việc này thầy cần xem kỹ hơn một chút, con chờ thêm ít giây nữa nhé. Phần này miễn phí, con không mất điểm đâu.</p>";},8000);/*kiemKhach1815: cho lau phai co loi bao tien trinh, khong im lang*/
  try{
   var headers={"Content-Type":"application/json"};
   try{var tk=localStorage.getItem("dhtl_session");if(tk)headers.Authorization="Bearer "+tk;}catch(e){}
@@ -163,13 +163,13 @@ async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu
    "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé.</p>"+followupHtml(""));
   bindFollowup();bindA();
  }catch(e){
-  if(!retried&&!(e&&e.message==="crisis")){await new Promise(function(res){setTimeout(res,1500);});return ask(text,true);}/*kiemKhach1108*/
+  if(!retried&&!(e&&e.message==="crisis")){clearTimeout(_prog);show("<h2>Thầy đang thử lại cho con</h2><p>Lượt vừa rồi thầy chưa nhận được, thầy đang xem lại ngay cho con. Con chờ một chút nhé, phần này miễn phí.</p>");/*kiemKhach1815: tu thu lai phai bao ro*/await new Promise(function(res){setTimeout(res,1500);});return ask(text,true);}/*kiemKhach1108*/
   show("<h2>Thầy chưa xem được</h2><p>"+(e&&e.message==="busy"?"Thầy đang bận xem cho nhiều người cùng lúc con ạ. Con chờ ít phút rồi bấm Thử lại giúp thầy nhé, phần này miễn phí.":"Mạng đang chập chờn nên thầy chưa trả lời được.")+" Lời con kể vẫn còn nguyên ở ô phía trên.</p>" /*kiemKhach0943*/+
    "<button class=\"btn\" type=\"button\" id=\"queRetry\">Thử lại</button>");
   var rb=document.getElementById("queRetry");
   if(rb)rb.addEventListener("click",function(){if(!busy)ask(lastText);});
  }
- busy=false;btn.disabled=false;btn.textContent="Nhờ thầy luận quẻ này · Miễn phí";/*lucHaoThat1217*/
+ clearTimeout(_prog);/*kiemKhach1815*/busy=false;btn.disabled=false;btn.textContent="Nhờ thầy luận quẻ này · Miễn phí";/*lucHaoThat1217*/
 }
 
 function renderA(text){
