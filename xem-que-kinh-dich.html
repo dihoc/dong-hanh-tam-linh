@@ -143,35 +143,27 @@ function queFigure(q){
   +'<p class="note">Chấm đỏ là chỗ đang chuyển. Xanh là thuận, đỏ là chỗ cần lưu ý. Ba chặng là nền của việc, lời khuyên cuối thầy còn xét câu hỏi và điều kiện thật của con nên có thể khác màu chặng.</p>';/*kiemKhach1651*/
 }
 
-function bangHtml(q){ /* lucHaoBang1934 */
+function bangHtml(q){ /* bangThuong1959: loi thuong mat khach, phuong phap chay sau */
  if(!q||!q.bang)return queFigure(q);
  var b=q.bang;
  function bar(yang,dong){var c=dong?"#b3261e":"#2b4a8a";
-  return yang?'<span style="display:block;width:34px;height:6px;border-radius:3px;background:'+c+'"></span>'
-   :'<span style="display:flex;gap:6px;width:34px"><i style="flex:1;height:6px;border-radius:3px;background:'+c+'"></i><i style="flex:1;height:6px;border-radius:3px;background:'+c+'"></i></span>';}
- function hexCol(h){return '<div style="flex:1;min-width:0;text-align:center"><div style="font-weight:800;color:#7a2a6b;font-size:17px">'+esc(h.ten.toUpperCase())+'</div>'
-  +'<div style="display:flex;flex-direction:column;gap:5px;align-items:center;margin:8px 0">'+h.lines.slice().reverse().map(function(v){return bar(v===1,false);}).join("")+'</div>'
-  +'<div style="color:#6b5a44;font-size:14px">'+esc(h.ho)+'</div></div>';}
+  return yang?'<span style="display:block;width:44px;height:7px;border-radius:3px;background:'+c+'"></span>'
+   :'<span style="display:flex;gap:8px;width:44px"><i style="flex:1;height:7px;border-radius:3px;background:'+c+'"></i><i style="flex:1;height:7px;border-radius:3px;background:'+c+'"></i></span>';}
+ function col(h,title){return '<div style="flex:1;min-width:0;text-align:center"><div style="font-size:15px;color:#6b5a44">'+title+'</div>'
+  +'<div style="font-weight:800;color:#173831;font-size:19px;margin:2px 0">'+esc(h.ten)+'</div>'
+  +'<div style="display:flex;flex-direction:column;gap:6px;align-items:center;margin:8px 0">'+h.lines.slice().reverse().map(function(v){return bar(v===1,false);}).join("")+'</div></div>';}
+ var names={6:"Dòng trên cùng",5:"Dòng thứ năm",4:"Dòng thứ tư",3:"Dòng thứ ba",2:"Dòng thứ hai",1:"Dòng dưới cùng"};
  var rows=b.rows.slice().reverse().map(function(r){
-  var red=r.dong?' style="color:#b3261e;font-weight:700"':"";
-  return "<tr"+red+"><td>"+bar(r.yang,r.dong)+"</td><td>"+esc(r.tu)+"</td><td>"+esc(r.than)+"</td><td>"+esc(r.canChi)
-   +"</td><td>"+esc(r.phuc)+"</td><td>"+esc(r.tk)+"</td><td>"+esc(r.bThan)+"</td><td>"+esc(r.bCanChi)
-   +"</td><td>"+esc(r.bTk)+"</td><td>"+esc(r.than6)+"</td><td>"+esc(r.bTu)+"</td><td>"+bar(r.bYang,false)+"</td></tr>"
-   +'<tr style="color:#6b5a44;font-size:14px"><td colspan="6">Hào '+r.pos+": "+esc(r.vuong)+(r.sat?" · "+esc(r.sat):"")
-   +'</td><td colspan="6">'+esc(r.bVuong)+(r.bSat?" · "+esc(r.bSat):"")+"</td></tr>";}).join("");
- return '<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">Bảng an quẻ</h3>' /*lucHaoBangHien1947: hien ro ngay, khong chon muc mo*/
-  +'<div style="overflow-x:auto"><div style="min-width:620px;background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:15px;line-height:1.55">'
-  +'<p style="margin:2px 0"><b>Thời gian lập quẻ:</b> '+esc(b.thoiGian)+'</p>'
-  +'<p style="margin:2px 0"><b>Can Chi:</b> '+esc(b.canChi)+'</p>'
-  +'<p style="margin:2px 0"><b>Tiết khí / lệnh:</b> '+esc(b.nhatNguyet)+'</p>'
-  +'<p style="margin:2px 0"><b>Phương pháp lập quẻ:</b> Ba đồng xu sáu lần · Mặt chính của việc: '+esc(b.dungThan)+'</p>'
-  +'<div style="display:flex;gap:16px;margin:14px 0">'+hexCol(b.chu)+hexCol(b.bien)+'</div>'
-  +'<table style="width:100%;border-collapse:collapse;font-size:14.5px"><thead><tr style="text-align:left;border-bottom:2px solid #cbbd8f">'
-  +"<th>Hào</th><th>T/Ư</th><th>Lục Thân</th><th>Can Chi</th><th>Phục thần</th><th>TK</th>"
-  +"<th>Lục Thân</th><th>Can Chi</th><th>TK</th><th>Lục Thú</th><th>T/Ư</th><th>Hào</th></tr></thead>"
-  +"<tbody>"+rows+"</tbody></table>"
-  +'<p class="note">Cột trái là quẻ chủ, cột phải là quẻ biến. Vạch đỏ là hào động. K là tuần không. Dòng nhỏ dưới mỗi hào là vượng suy theo nguyệt lệnh và thần sát Lộc, Mã, Quý, Đào.</p>'
-  +"</div></div></section>";
+  return '<div style="display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid #e5d9b8;font-size:17px">'
+   +bar(r.yang,r.dong)+'<span>'+names[r.pos]+": "+(r.yang?"vạch liền":"vạch đứt")
+   +(r.dong?' — <b style="color:#b3261e">chỗ đang chuyển</b>':"")+"</span></div>";}).join("");
+ return '<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">Thầy đã xem kỹ cho con</h3>'
+  +'<div style="background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:17px;line-height:1.6">'
+  +'<p style="margin:2px 0">Thầy xem cho con lúc '+esc(b.thoiGian)+'.</p>'
+  +'<div style="display:flex;gap:16px;margin:14px 0">'+col(b.chu,"Việc của con lúc này")+col(b.bien,"Hướng việc đi tới")+'</div>'
+  +rows
+  +'<p style="margin:12px 0 2px">Vạch đỏ là chỗ đang chuyển. Thầy dựa vào sáu dòng này cùng câu hỏi của con để luận ở phần dưới.</p>'
+  +"</div></section>";
 }
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function crisis(t){var raw=t.toLowerCase().replace(/từ từ/g," ").replace(/tu tu(?=\s+(sua|lam|di|an|nghi|hoc|cho|tinh|buoc|noi|ke|viet|doc)\b)/g," ");var s=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)tu tu(\s|$)|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu/.test(s);}
@@ -376,7 +368,7 @@ function tossCoins(){
    var c=document.getElementById("coin"+i);
    c.textContent=ngua?"Ngửa":"Sấp";c.className="coin"+(ngua?"":" sap");
   }
-  castVals.push(sum);renderCast();
+  castVals.push(sum);renderCast();window.dhtlBusy=castVals.length<6;/*mattPocock1955*/
   var n=castVals.length;
   var nguaN=faces.filter(Boolean).length;
   document.getElementById("coinMsg").textContent="Lần "+n+": "+nguaN+" mặt ngửa, "+(3-nguaN)+" mặt sấp — "+linePlain(sum)+".";
@@ -420,8 +412,8 @@ form.addEventListener("submit",function(e){
 </footer>
 <script>try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email+(a.points?" · "+a.points+" điểm":"")):"Tài khoản của con";}}catch(e){}</script>
 <script src="pwa.js?v=20261219banB2005" defer></script>
-<script src="ui.js?v=20261220shareFB1946" data-base="" defer></script>
+<script src="ui.js?v=20261220bangThuong1959" data-base="" defer></script>
 
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261220shareFB1946" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261220mattPocock1955" defer></script>
 <script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script></body></html>

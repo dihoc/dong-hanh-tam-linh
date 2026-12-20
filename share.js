@@ -13,7 +13,7 @@
    sang App Store/Google Play ke ca khi da cai Zalo, thay bao 18:26
    19/12/2026). Dien thoai dung navigator.share (bang chia se cua may,
    chon Zalo trong do); may khong co bang chia se thi sao chep link +
-   mo duong chia se chinh thuc button-share.zalo.me/share_external. */
+   sao chep link + bao dan (button-share.zalo.me hong DNS, cam dung). */
 (function () {
   function shareUrl() {
     try {
@@ -59,6 +59,8 @@
     function mk(tag,attrs,text,bg){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.textContent=text;e.style.cssText=BTN+";background:"+bg;return e;}
     if(!bar.querySelector('a[href*="facebook.com/sharer"]'))
       grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),target:"_blank",rel:"noopener"},"Chia sẻ Facebook","#1877f2"),grid.firstChild);
+    /*mattPocock1955: nut Facebook tinh trong HTML phai nhan lai href theo shareUrl() de khong mat ma moi*/
+    var fb=bar.querySelector('a[href*="facebook.com/sharer"]');if(fb)fb.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());
     if(!bar.querySelector("[data-dh-zalo]"))grid.appendChild(mk("button",{type:"button","data-dh-zalo":""},"Chia sẻ Zalo","#0068ff"));
     if(!bar.querySelector("[data-dh-tiktok]"))grid.appendChild(mk("button",{type:"button","data-dh-tiktok":""},"Chia sẻ TikTok","#173831"));
     if(!bar.querySelector("[data-dh-copy]"))grid.appendChild(mk("button",{type:"button","data-dh-copy":""},"Sao chép link","#8c2f22"));
@@ -89,8 +91,6 @@
         var text = "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí";
         try { text = decodeURIComponent(bar.getAttribute("data-dh-text") || "") || text; } catch (e) {}
         function fallback() {
-          var d = "";
-          try { d = btoa(JSON.stringify({ url: url })); } catch (e) {}
           /*kiemKhach2253: button-share.zalo.me hong DNS, khong mo trang chet; sao chep link de con dan vao Zalo*/
           copyText(url, function () {
             if (msg) { msg.textContent = "Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé."; (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; }
