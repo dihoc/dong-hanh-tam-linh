@@ -250,7 +250,7 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
  ORDER.forEach(function(name){
   var pl=name==="Thân"?thanPl:fc.palaces.find(function(p){return p.name===name});
   if(!pl)return;
-  var txt=(name==="Thân"&&pl.name==="Mệnh")?("Thân cư ngay cung Mệnh, nên sao trong cung đã luận ở phần Mệnh phía trên, thầy không lặp lại. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào chính nền Mệnh của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+adviceFor("Thân",ctx)):palaceText(pl,fc,ds,ctx);
+  var txt=(name==="Thân")?("Thân cư cung "+pl.name+", nên sao trong cung thầy luận ở phần "+pl.name+(pl.name==="Mệnh"?" phía trên":" phía dưới")+", không lặp lại ở đây. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào nền cung "+pl.name+" của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+adviceFor("Thân",ctx))/*kiemKhach1340: Than cu cung nao cung khong lap nguyen van phan cung do*/:palaceText(pl,fc,ds,ctx);
   if(ctx.young&&HIDDEN_FOR_CHILD.indexOf(name)>=0){
    html+="<details id=\"ls-"+slug(name)+"\"><summary>"+name+" — thầy để ẩn khi bé còn nhỏ, chạm để mở nếu con thật cần</summary><p>Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.</p></details>";return;}
   html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+" — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+esc(txt)+"</p></section>";});
