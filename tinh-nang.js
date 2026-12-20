@@ -36,7 +36,7 @@ van2027:function(){var y=namSinh("ns");if(!y){show("kq","<p>Con ghi năm sinh t�
  +"<p>Mốc thầy gợi ý: ba tháng đầu năm giữ tiền và giữ sức, giữa năm xem lại việc đang dở, cuối năm mới tính việc lớn tiếp theo. Nếu giữa năm việc của con thuận hẳn, lời này coi như nhẹ đi một nửa.</p>";
  show("kq",khung("Năm mới sắp tới, con muốn biết trước đường đi để lòng đỡ chông chênh, thầy hiểu.",than));},
 choCon:function(){var y=namSinh("ns");if(!y||y<2010){show("kq","<p>Con ghi năm sinh của bé từ 2010 đến 2027 giúp thầy nhé.</p>");return;}
- var ten=document.getElementById("ten").value.trim()||"bé";
+ var ten=document.getElementById("ten").value.trim()||"Bé";/*kiemKhach1918*/
  var khi={"Kim":"rõ ràng, thích quy củ, hợp việc tỉ mỉ","Thủy":"nhạy cảm, giàu tưởng tượng, học qua nghe và kể chuyện","Hỏa":"nhanh nhẹn, nhiệt tình, cần vận động để xả năng lượng","Thổ":"chậm chắc, bền bỉ, học tốt khi có nếp đều","Mộc":"ham khám phá, thương người, học qua trải nghiệm thật"}[menhNam(y)];
  var than="<h2>Về "+esc(ten)+"</h2><p>"+esc(ten)+" tuổi "+canChiNam(y)+", mệnh "+menhNam(y)+". Khí chất nổi bật của con là "+khi+".</p>"
  +"<p>Về học hành: con học tốt nhất khi được khen đúng việc cụ thể và có giờ giấc đều. Ép con so với bạn khác chỉ làm con khép lại.</p>"
@@ -58,7 +58,8 @@ ungNghiem:function(){var y=namSinh("ns");if(!y){show("kq","<p>Con ghi năm sinh 
  var nam=[y+18,y+25,y+32,y+40].filter(function(n){return n<2027;});if(!nam.length){show("kq","<p>Con còn trẻ, chưa tới năm mốc đầu tiên để đối chiếu. Thầy hẹn con khi qua tuổi mười tám, lúc đó lời đối chiếu mới có đời thật để so.</p>");return;}/*kiemKhach1837*/
  var html="<h2>Đối chiếu những năm đã sống</h2><p>Thầy nêu nhận định cho từng năm mốc. Con bấm Đúng hoặc Chưa đúng theo đời thật của con. Thầy giữ kết quả trên máy của con để lần sau luận sát hơn.</p>";
  nam.forEach(function(n){var t=n-y+1;var dau=kimLau(t)?"năm này dễ vướng việc nhà cửa, cưới hỏi hoặc tiền bạc phải tính kỹ":(tamTai(y,n)?"năm này dễ có biến động, đổi việc, đổi chỗ ở hoặc hao tốn bất ngờ":"năm này nhịp sống tương đối đều, có việc mới mở ra");
-  html+='<div class="card"><p><strong>Năm '+n+'</strong> (con '+t+' tuổi mụ, sao '+saoHan(y,n)+'): thầy thấy '+dau+'.</p><p><button type="button" class="btn2" onclick="dot12.cham('+n+',1,this)">Đúng với đời con</button> <button type="button" class="btn2" onclick="dot12.cham('+n+',0,this)">Chưa đúng</button></p><p class="cham" aria-live="polite"></p></div>';});
+  var moc={19:"Năm con bước ra khỏi vòng tay nhà, thầy thấy dấu đổi chỗ ở, đổi việc học hoặc lần đầu tự lo tiền bạc.",26:"Năm con dựng nền nghề nghiệp, thầy thấy dấu một quyết định việc làm để lại hệ quả nhiều năm sau.",33:"Năm con gánh việc nhà và việc ngoài cùng lúc, thầy thấy dấu một khoản chi lớn hoặc một lần đổi hướng công việc.",41:"Năm con nhìn lại đường đã đi, thầy thấy dấu sức khỏe hoặc cha mẹ nhắc con chậm lại và sắp xếp lại."}[t]||"Năm này thầy thấy một dấu đổi hướng rõ trong đời con.";/*kiemKhach1918*/
+  html+='<div class="card"><p><strong>Năm '+n+'</strong> (con '+t+' tuổi mụ, sao '+saoHan(y,n)+'): thầy thấy '+dau+'. '+moc+'</p><p><button type="button" class="btn2" onclick="dot12.cham('+n+',1,this)">Đúng với đời con</button> <button type="button" class="btn2" onclick="dot12.cham('+n+',0,this)">Chưa đúng</button></p><p class="cham" aria-live="polite"></p></div>';});
  show("kq",khung("Lời luận chỉ đáng tin khi đối chiếu được với đời thật đã sống của con.",html));},
 cham:function(n,dung,btn){try{var k="dhtl_ung_nghiem";var o=JSON.parse(localStorage.getItem(k)||"{}");o[n]=dung;localStorage.setItem(k,JSON.stringify(o));
  var tong=Object.keys(o).length,dc=Object.keys(o).filter(function(x){return o[x];}).length;
@@ -72,4 +73,7 @@ tho:function(btn){btn.disabled=true;var el=document.getElementById("tho");var vo
   el.textContent="Vòng "+(vong+1)+": hít vào…";setTimeout(function(){el.textContent="Vòng "+(vong+1)+": giữ hơi…";setTimeout(function(){el.textContent="Vòng "+(vong+1)+": thở ra thật chậm…";setTimeout(function(){vong++;vongTho();},6000);},2000);},4000);}
  vongTho();}
 };
+
+/*kiemKhach1918: mo lai trang check-in thay ngay lich su da luu tren may*/
+try{document.addEventListener("DOMContentLoaded",function(){var kq=document.getElementById("kq");if(!kq||kq.innerHTML.trim())return;var a=JSON.parse(localStorage.getItem("dhtl_checkin")||"[]");if(!a.length)return;var tenCam={vui:"vui",yen:"yên",lo:"lo",buon:"buồn",met:"mệt"};kq.innerHTML="<p>Những ngày gần đây của con: "+a.slice(-7).map(function(x){var p=x.d.split("-");return p[2]+"/"+p[1]+" "+(tenCam[x.m]||x.m);}).join(" · ")+". Thầy vẫn giữ ghi chép trên máy của con.</p>";});}catch(e){}
 })();

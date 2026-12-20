@@ -40,7 +40,7 @@ footer.site p{max-width:860px;margin:8px auto}
 #palmPreview{max-width:100%;border-radius:14px;margin-top:12px}
 @media(max-width:640px){h1{font-size:27px}.authBtn{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
-<link rel="stylesheet" href="ui.css?v=20261218a"><link rel="stylesheet" href="giay.css?v=20261219l"><style>.dhShare>div:first-child{line-height:1.45!important;padding:6px 0 2px}</style><style>/* xemQue1801KinhDich: rieng trang nay, khong cham trang chu/file dung chung */header nav.menu{display:none!important}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow-x:hidden}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none}body.kb .dh-bottomnav{display:none!important}header>a{display:inline-flex;align-items:center;padding:6px 4px}header a{min-height:48px}.authBtn{min-height:48px!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}summary{display:flex;align-items:center;min-height:52px;padding:8px 2px;cursor:pointer}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{font:inherit;font-size:17px;max-width:100%;box-sizing:border-box}img,canvas{max-width:100%}.byline{color:#4f4436!important;font-size:16px}#palmName{overflow-wrap:anywhere}</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="dai-tu.css?v=20261220share1209"><!--daiTu1840--><style>/*banB2001: ra cong cu nhu khach dien thoai - tuong phan footer.site, note 16px, cham>=54, o nhap 17px, khong tran ngang; rieng tung trang, khong cham trang chu/file dung chung*/
+<link rel="stylesheet" href="ui.css?v=20261218a"><link rel="stylesheet" href="giay.css?v=20261219l"><style>.dhShare>div:first-child{line-height:1.45!important;padding:6px 0 2px}</style><style>/* xemQue1801KinhDich: rieng trang nay, khong cham trang chu/file dung chung */header nav.menu{display:none!important}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow-x:hidden}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none}body.kb .dh-bottomnav{display:none!important}header>a{display:inline-flex;align-items:center;padding:6px 4px}header a{min-height:48px}.authBtn{min-height:48px!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}summary{display:flex;align-items:center;min-height:52px;padding:8px 2px;cursor:pointer}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{font:inherit;font-size:17px;max-width:100%;box-sizing:border-box}img,canvas{max-width:100%}.byline{color:#4f4436!important;font-size:16px}#palmName{overflow-wrap:anywhere}</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="dai-tu.css?v=20261220tieuDeDam1926"><!--daiTu1840--><style>/*banB2001: ra cong cu nhu khach dien thoai - tuong phan footer.site, note 16px, cham>=54, o nhap 17px, khong tran ngang; rieng tung trang, khong cham trang chu/file dung chung*/
 html,body{overflow-x:clip}
 [hidden]{display:none!important}
 footer.site{background:transparent!important;color:#43564d!important;border-top:1px solid #E4D9C4;padding:18px 20px 22px}
@@ -143,6 +143,36 @@ function queFigure(q){
   +'<p class="note">Chấm đỏ là chỗ đang chuyển. Xanh là thuận, đỏ là chỗ cần lưu ý. Ba chặng là nền của việc, lời khuyên cuối thầy còn xét câu hỏi và điều kiện thật của con nên có thể khác màu chặng.</p>';/*kiemKhach1651*/
 }
 
+function bangHtml(q){ /* lucHaoBang1934 */
+ if(!q||!q.bang)return queFigure(q);
+ var b=q.bang;
+ function bar(yang,dong){var c=dong?"#b3261e":"#2b4a8a";
+  return yang?'<span style="display:block;width:34px;height:6px;border-radius:3px;background:'+c+'"></span>'
+   :'<span style="display:flex;gap:6px;width:34px"><i style="flex:1;height:6px;border-radius:3px;background:'+c+'"></i><i style="flex:1;height:6px;border-radius:3px;background:'+c+'"></i></span>';}
+ function hexCol(h){return '<div style="flex:1;min-width:0;text-align:center"><div style="font-weight:800;color:#7a2a6b;font-size:17px">'+esc(h.ten.toUpperCase())+'</div>'
+  +'<div style="display:flex;flex-direction:column;gap:5px;align-items:center;margin:8px 0">'+h.lines.slice().reverse().map(function(v){return bar(v===1,false);}).join("")+'</div>'
+  +'<div style="color:#6b5a44;font-size:14px">'+esc(h.ho)+'</div></div>';}
+ var rows=b.rows.slice().reverse().map(function(r){
+  var red=r.dong?' style="color:#b3261e;font-weight:700"':"";
+  return "<tr"+red+"><td>"+bar(r.yang,r.dong)+"</td><td>"+esc(r.tu)+"</td><td>"+esc(r.than)+"</td><td>"+esc(r.canChi)
+   +"</td><td>"+esc(r.phuc)+"</td><td>"+esc(r.tk)+"</td><td>"+esc(r.bThan)+"</td><td>"+esc(r.bCanChi)
+   +"</td><td>"+esc(r.bTk)+"</td><td>"+esc(r.than6)+"</td><td>"+esc(r.bTu)+"</td><td>"+bar(r.bYang,false)+"</td></tr>"
+   +'<tr style="color:#6b5a44;font-size:14px"><td colspan="6">Hào '+r.pos+": "+esc(r.vuong)+(r.sat?" · "+esc(r.sat):"")
+   +'</td><td colspan="6">'+esc(r.bVuong)+(r.bSat?" · "+esc(r.bSat):"")+"</td></tr>";}).join("");
+ return '<details class="banBSec" style="margin-top:16px"><summary>Bảng an quẻ chi tiết</summary>'
+  +'<div style="overflow-x:auto"><div style="min-width:620px;background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:15px;line-height:1.55">'
+  +'<p style="margin:2px 0"><b>Thời gian lập quẻ:</b> '+esc(b.thoiGian)+'</p>'
+  +'<p style="margin:2px 0"><b>Can Chi:</b> '+esc(b.canChi)+'</p>'
+  +'<p style="margin:2px 0"><b>Tiết khí / lệnh:</b> '+esc(b.nhatNguyet)+'</p>'
+  +'<p style="margin:2px 0"><b>Phương pháp lập quẻ:</b> Ba đồng xu sáu lần · Mặt chính của việc: '+esc(b.dungThan)+'</p>'
+  +'<div style="display:flex;gap:16px;margin:14px 0">'+hexCol(b.chu)+hexCol(b.bien)+'</div>'
+  +'<table style="width:100%;border-collapse:collapse;font-size:14.5px"><thead><tr style="text-align:left;border-bottom:2px solid #cbbd8f">'
+  +"<th>Hào</th><th>T/Ư</th><th>Lục Thân</th><th>Can Chi</th><th>Phục thần</th><th>TK</th>"
+  +"<th>Lục Thân</th><th>Can Chi</th><th>TK</th><th>Lục Thú</th><th>T/Ư</th><th>Hào</th></tr></thead>"
+  +"<tbody>"+rows+"</tbody></table>"
+  +'<p class="note">Cột trái là quẻ chủ, cột phải là quẻ biến. Vạch đỏ là hào động. K là tuần không. Dòng nhỏ dưới mỗi hào là vượng suy theo nguyệt lệnh và thần sát Lộc, Mã, Quý, Đào.</p>'
+  +"</div></div></details>";
+}
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function crisis(t){var raw=t.toLowerCase().replace(/từ từ/g," ").replace(/tu tu(?=\s+(sua|lam|di|an|nghi|hoc|cho|tinh|buoc|noi|ke|viet|doc)\b)/g," ");var s=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)tu tu(\s|$)|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu/.test(s);}
 async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu ba la/giac mo/con so, khach khong phai bam lai*/
@@ -159,7 +189,7 @@ async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu
   var d=await r.json().catch(function(){return{};});
   if(!r.ok||!d.ok||!d.text||d.fallback)throw new Error(d.error==="crisis"?"crisis":((d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   thread=[{role:"user",text:text},{role:"model",text:d.text}];
-  show("<h2>Thầy xem cho con</h2><p class=\"note\">Căn cứ thầy đã nhận: "+esc(lastBasis)+"</p>"+queFigure(d.que)+renderA(d.text)+
+  show("<h2>Thầy xem cho con</h2><p class=\"note\">Căn cứ thầy đã nhận: "+esc(lastBasis)+"</p>"+renderA(d.text)+bangHtml(d.que)+ /* lucHaoBang1934: loi thuong truoc, bang mo them */
    "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé.</p>"+followupHtml(""));
   bindFollowup();bindA();
  }catch(e){

@@ -184,3 +184,8 @@ body.homeApp .dhShare [data-dh-share-msg]{color:#f3dfae!important;opacity:1!impo
 body:not(.homeApp) .dhShare>div:first-child{color:#173831!important;opacity:1!important}
 body:not(.homeApp) .dhShare [data-dh-share-msg]{color:#43564d!important;opacity:1!important}
 .dhShare a,.dhShare button{color:#fff!important;opacity:1!important;min-height:56px!important}
+
+/* tieuDeDam1926 (thầy ảnh 20/12 19:25): mọi tiêu đề mục luận xin xăm/công cụ
+   in đậm rõ; font:inherit từng xoá font-weight ở xaSecH nên chốt !important. */
+#xamResult .xaSecH,.palmSec summary,.banBSec summary,.lh-sec summary,
+details.dt-part summary{font-weight:800!important}

@@ -402,7 +402,7 @@ body.xamShowResult #xaBar{display:block}
 #xamResult .xaSec{margin:0 0 10px;background:#fbf9f4;border:1px solid #ddd2bf;border-radius:12px;overflow:hidden;scroll-margin-top:64px;text-align:left}
 #xamResult .xaSec.xaThuan{border-left:6px solid #2e7d4f}
 #xamResult .xaSec.xaLuuy{border-left:6px solid #b03a2a}
-#xamResult .xaSecH{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;padding:14px 16px;font-size:17px;font-weight:700;color:#2b2118;text-align:left;min-height:52px;cursor:pointer;font:inherit}
+#xamResult .xaSecH{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;padding:14px 16px;font:inherit;font-size:18px;font-weight:800;color:#2b2118;text-align:left;min-height:52px;cursor:pointer}/*tieuDeDam1926*/
 #xamResult .xaChev{transition:transform .25s;flex:0 0 auto}
 #xamResult .xaSec.open .xaChev{transform:rotate(180deg)}
 #xamResult .xaSecB{display:none;padding:0 16px 16px}
@@ -469,7 +469,7 @@ html body.homeApp #log .fuBtn{background:#8c2f22!important;color:#fff!important}
 html body.homeApp #log .fuMsg{color:#ffe9b0!important;font-size:16px!important}
 html body.homeApp #log .fuLoginBox div{color:#fff3d6!important}
 </style>
-<link rel="stylesheet" href="giay.css?v=20261219m"><link rel="stylesheet" href="dai-tu.css?v=20261220share1209"><!--daiTu1840 xamCu1850--></head>
+<link rel="stylesheet" href="giay.css?v=20261219m"><link rel="stylesheet" href="dai-tu.css?v=20261220tieuDeDam1926"><!--daiTu1840 xamCu1850--></head>
 <body class="homeApp">
 <main>
 
@@ -1224,7 +1224,7 @@ const XAM_SAC=[["Cửa lớn chỉ mở cho người đi thẳng: việc khởi 
     return {open:XAM_FRAME_LOCAL.gestures[seed%XAM_FRAME_LOCAL.gestures.length]+" "+t,
             close:XAM_FRAME_LOCAL.close[st.hang][Math.floor(seed/6)%6]};
   }
-  function xamLocalReading(st,wish){ const fr=xamFrameLocal(st,wish); /* xamLuanDai1715: du phong may khach du chuan 550-750 tu, 8 muc, bam la xam + loi khan nhu may chu */
+  function xamLocalReading(st,wish){ const fr=xamFrameLocal(st,wish); /* xamLuanDai1715: du phong may khach du chuan 1150-1350 tu xamSau1934, 8 muc, bam la xam + loi khan nhu may chu */
     const w=String(wish||"").trim();
     const viec=w?("việc con khấn hỏi: "+w.slice(0,60)):"thời vận hôm nay của con";
     const soLieu=(w.match(/\d[\d.,/\-]*/g)||[]).slice(0,3).join(", ");
@@ -1266,17 +1266,25 @@ const XAM_SAC=[["Cửa lớn chỉ mở cho người đi thẳng: việc khởi 
     const tranh=st.hang==="thuong"
       ?"Điều cần tránh là tự mãn khi việc đang thuận. Đừng hứa điều quá khả năng, đừng chi tiêu lớn chỉ vì đang vui, tránh tranh hơn thua chuyện nhỏ."
       :"Điều cần tránh là quyết việc lớn lúc lòng đang nóng hoặc đang quá lo. Đừng vay mượn vội, đừng hứa điều chưa chắc làm được, đừng nghe lời đồn rồi đổi hướng liên tục. Tránh thức khuya suy nghĩ vòng quanh và nói lời nặng với người thân khi mệt.";
+
+    const sau1=" Nút thắt của lá này nằm ở điều kiện con chưa nhìn rõ. Điển tích "+st.ten+" kể người tưởng hết đường, nhưng bước ngoặt chỉ đến khi đổi cách đi, gặp đúng người hoặc chờ đúng lúc. Soi vào "+viec+", con cũng đang ở ngưỡng ấy: một câu trả lời thẳng, một giấy tờ rõ hoặc một việc nhỏ dám làm trước "+moc+" sẽ làm thế việc đổi khác.";
+    const sau2=" Trong hai mươi bốn giờ tới, dấu hiệu đầu tiên thường rất nhỏ: một tin nhắn, một người nhắc lại chuyện cũ, hoặc chính con chợt thấy chỗ mình bỏ sót. Đừng xem nhẹ nó. Tới "+moc+", có xác nhận cụ thể thì nhịp đang mở thật; chỉ có lời nói miệng thì đó là dấu hiệu chờ thêm, không phải thất bại.";
+    const sau3=" Quanh việc này thường có ba vai: người đỡ con bằng thông tin hay cơ hội, người làm con chậm lại vì chưa rõ ý, và người giữ quyền quyết cuối cùng. Con nhận đúng sự giúp đỡ, hỏi thẳng người mập mờ một câu duy nhất, và chỉ chốt khi người quyết nói rõ điều kiện. Tiền chưa có giấy tờ thì chưa tính là của mình.";
+    const sau4=" Điều chưa nói ra mới là phần nặng nhất trong nhà và tình cảm. Con càng giấu để người thân khỏi lo, người kia càng đoán sai ý. Hãy nói ngắn mà thật: điều con cần, điều người kia sợ, rồi chốt một việc nhỏ cả hai làm được trong tuần này. Đừng thử lòng bằng im lặng; mập mờ kéo dài cũng là một câu trả lời.";
+    const sau5=" Cơ thể con cũng đang gửi tín hiệu: ngủ không sâu, vai gáy nặng, ăn không ngon hay bồn chồn vào một giờ cố định. Thầy không đoán bệnh từ lá xăm, nhưng ba ngày tới con giữ giờ ngủ, ăn đủ bữa, đi lại chậm hơn và đừng quyết việc lớn lúc đêm khuya. Khó chịu kéo dài thì đi khám cho yên tâm.";
+    const caoTrao=" Cao trào nằm ở lựa chọn hôm nay và ngày mai. Một đường là chờ trong mơ hồ, hy vọng người khác tự hiểu. Đường còn lại là chủ động một bước nhỏ mà rõ: hỏi một câu, gửi một giấy tờ, hẹn một mốc, nói thẳng điều mình cần. Lá xăm nghiêng về đường thứ hai, làm bình tĩnh và giữ bằng chứng. Tới "+moc+", có xác nhận thì đi tiếp, chưa có thì đổi cách hỏi.";
+    const sau7=" Bẫy lớn nhất là quyết lúc cảm xúc dâng cao nhất: quá vui hứa quá tay, quá lo bỏ cuộc ngay trước lúc điều kiện sắp lộ, quá giận nói câu hỏng một mối quan hệ còn cứu được. Trước quyết định lớn con tự hỏi: giấy tờ rõ chưa, người quyết nói thẳng chưa, sáng mai còn thấy đúng không. Thiếu một điều, chậm lại một nhịp để rõ."; /* xamSau1934 */
     return fr.open+"\n\nLời xăm nói gì\nLá xăm số "+st.so+" "+st.ten+", hạng "+st.hangTen+", chủ đề "+st.chuDe+". Cốt lõi riêng của lá này: "+sac[0]+" "+st.tich
       +" Thơ xăm nhắc con: "+st.tho.join(", ").toLowerCase()+"."
-      + " " + nhanDinh
-      +"\nThời vận hôm nay\n"+nhip
-      +"\nCông việc và tiền bạc\n"+tienRieng+" "+tien
-      +"\nGia đạo và tình cảm\n"+sac[3]+" "+sac[4]+" "+gia
-      +"\nSức khoẻ và đi lại\n"+sac[5]+" "+suc
-      +"\nViệc nên làm hôm nay\n"+nen+" "+dauHieu
-      +"\nĐiều cần tránh\n"+tranh
+      + " " + nhanDinh+sau1
+      +"\nThời vận hôm nay\n"+nhip+sau2
+      +"\nCông việc và tiền bạc\n"+tienRieng+" "+tien+sau3
+      +"\nGia đạo và tình cảm\n"+sac[3]+" "+sac[4]+" "+gia+sau4
+      +"\nSức khoẻ và đi lại\n"+sac[5]+" "+suc+sau5
+      +"\nViệc nên làm hôm nay\n"+nen+" "+dauHieu+caoTrao
+      +"\nĐiều cần tránh\n"+tranh+sau7
       +"\nThầy dặn con\n"+fr.close
-      +"\nThầy hỏi con\nVề việc con vừa khấn, điều gì đang làm lòng con nặng nhất lúc này? Con kể thầy nghe, thầy gỡ cùng con từng chút một nhé."; }
+      +"\nThầy hỏi con\nTrong việc con vừa khấn, ai là người đang giữ quyền quyết cuối cùng, và con đã nghe người ấy nói thẳng điều kiện của họ chưa? Con kể thầy nghe đúng chỗ ấy, thầy gỡ cùng con bước tiếp theo nhé."; }
   function xamLocalRand(n){ const lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);
     do{crypto.getRandomValues(a);}while(a[0]>=lim); return a[0]%n; }
   function xamLocalDraw(wish){
