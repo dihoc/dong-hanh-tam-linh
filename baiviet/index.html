@@ -201,7 +201,8 @@ function applyFilter(keepLimit){/*kiemKhach0543: tu co dau khop dung dau, cum du
   const okTopic=curTopic==='Tất cả'||c.dataset.topic===curTopic;
   const txt=c.textContent.toLowerCase(),ntxt=norm(txt);
   const title=(c.querySelector('h2')?c.querySelector('h2').textContent:'').toLowerCase(),ntitle=norm(title);
-  const okQ=!raw||raw.split(/\s+/).every(w=>w!==norm(w)?txt.includes(w):ntxt.includes(w));
+   const nwords=' '+ntxt.replace(/[^a-z0-9]+/g,' ')+' ';/*kiemKhach1013: tu khong dau khop tron tu, 'ngu' khong khop 'nguoi'*/
+  const okQ=!raw||raw.split(/\s+/).every(w=>w!==norm(w)?txt.includes(w):nwords.includes(' '+w+' '));
   let score=0;
   if(raw){if(title.includes(raw))score+=100;else if(ntitle.includes(q))score+=60;
    raw.split(/\s+/).forEach(w=>{if(title.includes(w))score+=10;else if(ntitle.includes(norm(w)))score+=4});}
@@ -224,7 +225,9 @@ function bvShowMore(){bvLimit+=24;applyFilter(true);}
 function filterTopic(btn){curTopic=btn.dataset.filter;/*kiemKhach0310: hang Nha o chi o Tat ca/Phong thuy*/var nr=document.getElementById('nhaORow');var showNha=(curTopic==='Tất cả'||curTopic==='Phong thủy');if(nr)nr.style.display=showNha?'':'none';var nl=document.getElementById('nhaOLead');if(nl)nl.style.display=showNha?'':'none';/*kiemKhach0417 giu nguyen o tim khi doi chu de*/
  document.querySelectorAll('.fbtn[data-filter]').forEach(b=>{b.classList.toggle('on',b===btn);b.setAttribute('aria-pressed',b===btn?'true':'false')});
  document.querySelectorAll('.fbtn[data-nha]').forEach(b=>{b.classList.remove('on');b.removeAttribute('aria-pressed')});applyFilter()}
-document.addEventListener('DOMContentLoaded',applyFilter);
+ /*kiemKhach1013: dem lai so bai tren nut loc tu data-topic, khong ghi cung troi theo thoi gian*/
+ function bvRecount(){var cards=[...document.querySelectorAll('article.card')];document.querySelectorAll('.fbtn[data-filter]').forEach(function(b){var t=b.dataset.filter;var n=t==='Tất cả'?cards.length:cards.filter(function(c){return c.dataset.topic===t}).length;b.textContent=t+' ('+n+')';});}
+ document.addEventListener('DOMContentLoaded',function(){bvRecount();applyFilter();});
 </script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('siteMenu');
