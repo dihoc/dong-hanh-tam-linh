@@ -1,3 +1,4 @@
+/* share1218: tu bo sung nut Facebook neu khoi cu thieu, chong ban JS cu trong bo nho dem */
 /* share1209: bo nen trang, khoi chia se trong suot lien mach nhu trang, tieu de theo nen trang */
 /* share1117: tieu de muc ro !important, du 4 nut deu hang */
 /* chanTrang2246: khoi chia se du 4 nut Facebook/Zalo/TikTok/Sao chep, hai hang deu cao, khong trong o */
@@ -54,6 +55,11 @@
     var bars = root.querySelectorAll ? root.querySelectorAll(".dhShare") : [];
     Array.prototype.forEach.call(bars, function (bar) {
       if (bar.getAttribute("data-bound")) return;
+      /*share1218: khoi cu thieu Facebook thi chen ngay dau luoi*/
+      if(!bar.querySelector('a[href*="facebook.com/sharer"]')){
+        var grid=bar.querySelector('div[style*="grid"]');
+        if(grid){var a=document.createElement("a");a.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());a.target="_blank";a.rel="noopener";a.textContent="Chia sẻ Facebook";a.style.cssText=BTN+";background:#1877f2";grid.insertBefore(a,grid.firstChild);}
+      }
       bar.setAttribute("data-bound", "1");
       var msg = bar.querySelector("[data-dh-share-msg]");
       var copyBtn = bar.querySelector("[data-dh-copy]");
