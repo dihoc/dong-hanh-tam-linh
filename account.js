@@ -272,6 +272,12 @@
     var el = document.getElementById('accountMsg');
     if (el) { el.textContent = text; el.style.fontWeight = '700'; el.scrollIntoView({ block: 'center' }); }
   }
+  /*kiemKhach0917: loi bao ngay duoi o sai, loi email khong nam duoi o mat khau*/
+  function sayNear(field, text) {
+    var el = document.getElementById('accountMsg');
+    if (el && field && field.parentNode) field.parentNode.insertBefore(el, field.nextSibling);
+    say(text);
+  }
   /*kiemKhach0148: loi khoi phuc hien ngay duoi nut khoi phuc, khong nhay ve dau trang*/
   function sayRec(text) {
     var el = document.getElementById('recoverMsg');
@@ -434,7 +440,7 @@
           m === 'login' ? 'Đăng nhập' : 'Đăng ký mới · nhận 30 điểm';
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
         var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509: doi che do xoa loi + vien do cu*/
-        var _pn=document.getElementById('acctPendingNote'); if(_pn)_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do*/
+        var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem'))_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
       document.getElementById('modeRegister').onclick = function () { setMode('register'); };
@@ -449,12 +455,19 @@
           document.getElementById('acctPendingNote').hidden = false;
         var dang = new URLSearchParams(location.search).get('dang');
         if (dang === 'ky') setMode('register');
+        /*kiemKhach0917: tu muc Diem sang nhan diem danh thi noi ro ngay*/
+        if (new URLSearchParams(location.search).get('tu') === 'diem') {
+          var _dn = document.getElementById('acctPendingNote');
+          if (_dn) { _dn.setAttribute('data-tu-diem', '1'); _dn.hidden = false;
+            _dn.textContent = 'Con đăng nhập xong, thầy tặng con 2 điểm hôm nay ngay ở trang này nhé. Chưa có tài khoản, con đăng ký mới được tặng 30 điểm.'; }
+        }
       } catch (e) {}
       document.getElementById('acctSubmit').onclick = function () { /*kiemKhach0643*/ var _rm=document.getElementById('recoverMsg'); if(_rm)_rm.textContent='';
         var btn = this;
         var email = emailEl.value.trim(), pass = passEl.value;
-        if (!emailOk(email)) { say(errMsg('email')); emailEl.focus(); return; }
-        if (!pass || pass.length < 8) { say(errMsg('password_min_8')); passEl.focus(); return; }
+        if (!email) { sayNear(emailEl, 'Con ghi email của con giúp thầy nhé.'); emailEl.focus(); return; } /*kiemKhach0917: email trong noi chua ghi*/
+        if (!emailOk(email)) { sayNear(emailEl, errMsg('email')); emailEl.focus(); return; }
+        if (!pass || pass.length < 8) { sayNear(passEl, errMsg('password_min_8')); passEl.focus(); return; }
         btn.disabled = true;
         say(mode === 'login' ? 'Thầy đang đăng nhập cho con…' : 'Thầy đang tạo tài khoản cho con…');
         var refReg = null;
