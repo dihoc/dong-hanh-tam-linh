@@ -398,8 +398,8 @@
         '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: con@example.com">' +
         '<label for="acctPass">Mật khẩu của con (ít nhất 8 ký tự)</label>' +
         '<input type="password" id="acctPass" autocomplete="current-password" minlength="8">' +
+        '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' + /*kiemKhach0753: loi bao ngay duoi o mat khau, tren nut gui, gan o sai*/
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
-        '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' + /*kiemKhach0017: loi bao ngay duoi nut gui, khong nam duoi muc quen mat khau*/
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
         '<p class="note">Con xem phần đầu miễn phí, không cần tài khoản. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' +
         '<details><summary>Con quên mật khẩu?</summary>' +
@@ -434,6 +434,7 @@
           m === 'login' ? 'Đăng nhập' : 'Đăng ký mới · nhận 30 điểm';
         passEl.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
         var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509: doi che do xoa loi + vien do cu*/
+        var _pn=document.getElementById('acctPendingNote'); if(_pn)_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
       document.getElementById('modeRegister').onclick = function () { setMode('register'); };
