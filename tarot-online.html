@@ -202,7 +202,7 @@ var ny=document.getElementById("numYear");
 if(ny)ny.addEventListener("input",function(){ny.value=ny.value.replace(/\D/g,"").slice(0,4);});
 go.addEventListener("click",function(){
  if(go.disabled)return;
- if(window.__deckSel&&window.__deckSel().length<3){var _q=document.getElementById("cardText");msg.textContent=(_q&&!_q.value.trim())?"Con kể việc đang băn khoăn vào ô trên, rồi chạm chọn đủ ba lá bài úp nhé.":"Con chạm chọn đủ ba lá bài úp ở trên nhé.";/*kiemKhach0529: nhac du buoc thieu*/((_q&&!_q.value.trim())?_q:document.getElementById("deckGrid")).scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach0814: thieu cau hoi cuon ve o hoi*/
+ if(window.__deckSel&&window.__deckSel().length<3){var _q=document.getElementById("cardText");msg.textContent=(_q&&!_q.value.trim())?"Con kể việc đang băn khoăn vào ô trên, rồi chạm chọn đủ ba lá bài úp nhé.":"Con chạm chọn đủ ba lá bài úp ở trên nhé.";/*kiemKhach0529: nhac du buoc thieu*/if(_q&&!_q.value.trim()&&_q.parentNode)_q.parentNode.insertBefore(msg,_q.nextSibling);/*kiemKhach0943c: loi bao ngay duoi o hoi, khong nam ngoai man duoi nut*/((_q&&!_q.value.trim())?_q:document.getElementById("deckGrid")).scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach0814: thieu cau hoi cuon ve o hoi*/
  var p=payload(),label=go.textContent;
  /*kiemKhach0943: form trong bao ngay tai cho, khong hien trang thai cho roi moi bao loi*/
  if(KIND==="dream"&&!p.text){msg.textContent="Con kể giấc mơ của con vào ô trên giúp thầy nhé, chỉ vài câu là được.";document.getElementById("dreamText").scrollIntoView({behavior:"smooth",block:"center"});return;}
