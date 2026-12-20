@@ -823,6 +823,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   else if(fu){addFollowupCard(fu.queNums,fu);
     requestAnimationFrame(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}));
     setTimeout(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}),450);}
+  else{/*kiemKhach0903: tra loi moi tu cuon vao mat khach, khong nam duoi o ke*/replyEl.style.scrollMarginTop="16px";requestAnimationFrame(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}),450);}
   if(voice&&talkOn)setTalkStatus("Thầy đang trả lời con…");
   busy=false;
   if(voice&&!talkOn){/* khách đã dừng: không phát tiếng nữa */}
