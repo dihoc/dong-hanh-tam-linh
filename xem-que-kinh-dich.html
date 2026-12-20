@@ -92,7 +92,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <a class="skip" href="#noi-dung">Tới nội dung chính</a>
 <main id="noi-dung" tabindex="-1">
 <h1>Việc nhiều phía, cần xem kỹ</h1>
-<p>Con kể một việc dính nhiều người, nhiều phía, rồi ghi hai dãy số gắn với riêng con. Thầy xem kỹ từng phía cho con: phía con, phía bên kia, tiền bạc và thời điểm, rồi thầy nói thẳng con nên xử lý phía nào trước. Phần đầu con đọc miễn phí. Hỏi thầy thêm mỗi lượt 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.</p><!--kiemKhach0033gia--><p>Ví dụ hợp với phần này: con có nên góp vốn làm ăn chung lâu dài không, chuyện nhà cửa nên gỡ phía nào trước. Việc chỉ cần quyết nhanh trong hôm nay hoặc tuần này, con sang <a href="xem-que-mai-hoa.html">phần quyết sớm</a>, thầy trả một lời khuyên thẳng ngay.</p>
+<p>Con kể một việc dính nhiều người, nhiều phía, rồi tự gieo ba đồng xu sáu lần ngay tại đây. Thầy xem kỹ từng phía cho con: phía con, phía bên kia, tiền bạc và thời điểm, rồi thầy nói thẳng con nên xử lý phía nào trước. Phần đầu con đọc miễn phí. Hỏi thầy thêm mỗi lượt 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.</p><!--lucHaoThat1217--><!--kiemKhach0033gia--><p>Ví dụ hợp với phần này: con có nên góp vốn làm ăn chung lâu dài không, chuyện nhà cửa nên gỡ phía nào trước. Việc chỉ cần quyết nhanh trong hôm nay hoặc tuần này, con sang <a href="xem-que-mai-hoa.html">phần quyết sớm</a>, thầy trả một lời khuyên thẳng ngay.</p>
 
 <button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'Ẩn báo cáo mẫu':'Xem báo cáo mẫu'" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">Xem báo cáo mẫu</button>
 <section id="samplePanel" hidden aria-label="Báo cáo mẫu rút gọn" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">Báo cáo mẫu rút gọn — Việc nhiều phía, cần xem kỹ</h2><p><i>Đây là mẫu minh họa để con xem trước cách thầy viết, không phải kết quả của con. Xem mẫu không trừ điểm. Bản thật dựa trên dữ kiện của chính con và dài, kỹ hơn bản mẫu này.</i></p><p><b>Câu hỏi mẫu:</b> “Con có nên góp vốn làm ăn chung lâu dài với người bạn này không ạ?”</p><p><b>Nói thẳng:</b> Việc này làm chung được, nhưng chưa nên góp tiền trước khi rõ phần việc của từng người.</p><p><b>Phía con:</b> Con mạnh ở khâu giữ khách và sổ sách. <b>Phía bên kia:</b> bạn con nhanh việc nhưng hay quyết vội khi tiền về chậm.</p><p><b>Tiền bạc và thời điểm:</b> Ba tháng đầu hợp thử nhỏ, chưa hợp vay thêm để mở rộng.</p><p><b>Xử lý phía nào trước:</b> Ghi rõ ai giữ tiền, ai quyết chi khoản lớn, và nếu dừng thì chia thế nào — xong phần giấy tờ này rồi mới tính chuyện góp vốn.</p></section>
@@ -100,27 +100,35 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <form id="queForm" data-kind="Kinh Dịch">
 <label for="qText">Con đang băn khoăn điều gì?</label>
 <textarea id="qText" placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea><p class="note" id="qErr" aria-live="polite" style="color:#b3261e!important;font-weight:600"></p><!--kiemKhach2313--><p class="note">Con chỉ kể phần cần cho việc này thôi nhé. Con đừng ghi mật khẩu, số giấy tờ, địa chỉ chi tiết hay số của người khác vào đây.</p>
-<label for="qNum1">Hai dãy số của riêng con là gì?</label>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Số thứ nhất<input id="qNum1" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="Số thứ nhất" placeholder="Ví dụ: 7" style="width:100%;box-sizing:border-box"></label><label>Số thứ hai<input id="qNum2" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Số thứ hai" placeholder="Ví dụ: 12" style="width:100%;box-sizing:border-box"></label></div>
-<p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" checked style="width:32px;height:32px;flex:0 0 auto"><!--kiemKhach2200: mac dinh khong gui ho so ngay sinh-->Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi đi để soạn lời luận cho con. Thầy mặc định không gửi kèm hồ sơ ngày sinh của con. Con muốn thầy xem kèm lá số thì bỏ dấu ở ô trên giúp thầy nhé. Hai dãy số con ghi ở ô trên cũng gửi kèm để thầy xem cho con, con không cần ghi lại trong lời kể. Con không muốn dùng số thật của con thì con ghi hai dãy số khác gắn với việc này cũng được.</p>
-<p class="note">Phần đầu con đọc miễn phí. Hỏi thầy thêm mỗi lượt 10 điểm.</p><button class="btn" type="submit">Nhờ thầy xem giúp con · Miễn phí</button>
+<div id="coinBox"><!--lucHaoThat1217: nghi thuc gieo 3 dong xu 6 lan that-->
+<style>#coinRow{display:flex;gap:14px;justify-content:center;margin:16px 0}.coin{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d98b,#c9a227 70%);border:3px solid #8a6d1f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#4a3808;box-shadow:0 3px 8px rgba(0,0,0,.25)}.coin.sap{background:radial-gradient(circle at 35% 30%,#e8e0cc,#b8a888 70%);color:#5a4a28}.coin.toss{animation:coinFlip .65s ease}@keyframes coinFlip{0%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-34px) rotateX(540deg)}100%{transform:translateY(0) rotateX(1080deg)}}@media(prefers-reduced-motion:reduce){.coin.toss{animation:none}}#castLines{max-width:300px;margin:12px auto}#castLines .cl{margin:6px 0;position:relative}#castLines .bar{display:block;height:9px;border-radius:4px;background:#2b2118}#castLines .split{display:flex;gap:10px}#castLines .split i{flex:1;height:9px;border-radius:4px;background:#2b2118}#castLines .mv .bar,#castLines .mv .split i{background:#b3261e}#castLines .dot{position:absolute;right:-18px;top:-4px;color:#b3261e;font-size:15px}</style>
+<p style="font-weight:700;margin:16px 0 4px">Con gieo ba đồng xu, sáu lần</p>
+<p class="note">Con nghĩ về đúng một việc đang hỏi, rồi bấm gieo từng lần. Mỗi lần ba đồng xu cho một vạch, sáu vạch thành quẻ của con. Chấm đỏ là chỗ đang chuyển. Một việc một quẻ con nhé.</p>
+<div id="coinRow" aria-hidden="true"><div class="coin" id="coin0">?</div><div class="coin" id="coin1">?</div><div class="coin" id="coin2">?</div></div>
+<p class="note" id="coinMsg" aria-live="polite" style="text-align:center;font-weight:700">Con bấm nút dưới để gieo lần thứ nhất.</p>
+<div id="castLines" aria-live="polite"></div>
+<button class="btn" type="button" id="tossBtn" style="background:#8a6d1f">Gieo đồng xu · Lần 1/6</button>
+<button type="button" id="castReset" hidden style="display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;border-radius:12px;border:1.5px solid #A33E22;background:#fffdf6;color:#A33E22;font:inherit;font-weight:700;cursor:pointer">Gieo lại từ đầu cho việc khác</button>
+</div>
+<p class="note" id="queNote" aria-live="polite"></p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" checked style="width:32px;height:32px;flex:0 0 auto"><!--kiemKhach2200: mac dinh khong gui ho so ngay sinh-->Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi đi để soạn lời luận cho con. Thầy mặc định không gửi kèm hồ sơ ngày sinh của con. Con muốn thầy xem kèm lá số thì bỏ dấu ở ô trên giúp thầy nhé. Kết quả sáu lần gieo của con gửi kèm để thầy luận đúng quẻ ấy.</p>
+<p class="note">Phần đầu con đọc miễn phí. Hỏi thầy thêm mỗi lượt 10 điểm.</p><button class="btn" type="submit" id="castSubmit" disabled style="opacity:.55">Gieo đủ 6 lần rồi thầy luận · Miễn phí</button><!--lucHaoThat1217-->
 </form></div>
 <div class="card" id="queResult" hidden aria-live="polite"></div><div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 <script>
 (function(){
 var form=document.getElementById("queForm");
-var qEl=document.getElementById("qText"),n1=document.getElementById("qNum1"),n2=document.getElementById("qNum2");
+var qEl=document.getElementById("qText");var castVals=[],tossing=false,castDone=false;/*lucHaoThat1217*/
 var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
 var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,lastMethod="",lastBasis="";
 function say(msg,focusEl){/*kiemKhach2313: loi hien canh o sai*/var qe=document.getElementById("qErr");if(qe)qe.textContent=(focusEl===qEl&&msg)?msg:"";if(note){note.textContent=(focusEl===qEl?"":msg);if(focusEl!==qEl&&msg){note.style.setProperty("color","#b3261e","important");note.style.fontWeight="700";}else{note.style.removeProperty("color");note.style.fontWeight="";}/*kiemKhach1108b: .note co color !important, inline thuong khong thang*/}/*kiemKhach1108: loi bao mau do ro, khong xanh xam nhu ghi chu*//*kiemKhach2313c*/if(focusEl)focusEl.focus();if(msg&&note)setTimeout(function(){note.scrollIntoView({behavior:"smooth",block:"center"});},60);}
-function stale(){if(!box.hidden){box.hidden=true;say("Con vừa sửa dữ kiện, thầy đã ẩn kết quả cũ để con khỏi nhầm. Con bấm xem lại nhé.");}}[qEl,n1,n2].forEach(function(el){el.addEventListener("input",stale)});function show(html){box.hidden=false;box.innerHTML=html;box.scrollIntoView({behavior:"smooth",block:"start"});}
+function stale(){if(!box.hidden){box.hidden=true;say("Con vừa sửa dữ kiện, thầy đã ẩn kết quả cũ để con khỏi nhầm. Con bấm xem lại nhé.");}}[qEl].forEach(function(el){el.addEventListener("input",function(){stale();if(castDone)resetCast("Con vừa đổi câu hỏi, thầy đã xoá quẻ cũ. Con gieo lại cho việc mới nhé.");});});/*lucHaoThat1217*/function show(html){box.hidden=false;box.innerHTML=html;box.scrollIntoView({behavior:"smooth",block:"start"});}
 
 function queFigure(q){
  if(!q||!q.chu)return "";
  function col(h){
   var green=h.tone==="thuan";
   var lines=h.lines.slice().reverse().map(function(v,i){
-   var pos=6-i, mv=(h===q.chu&&pos===q.moving);
+   var pos=6-i, mv=(h===q.chu&&((q.movings&&q.movings.indexOf(pos)>=0)||pos===q.moving));/*lucHaoThat1217*/
    var bar=v?'<span style="display:block;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></span>'
      :'<span style="display:flex;gap:8px"><i style="flex:1;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></i><i style="flex:1;height:7px;border-radius:3px;background:'+(mv?"#b3261e":"#2b2118")+'"></i></span>';
    return '<div style="position:relative;margin:5px 0">'+bar+(mv?'<span style="position:absolute;right:-13px;top:-3px;color:#b3261e;font-size:13px">●</span>':"")+'</div>';
@@ -130,7 +138,7 @@ function queFigure(q){
    +'<div style="padding-right:12px">'+lines+'</div>'
    +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"Thuận":"Lưu ý")+'</div></div>';
  }
- return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Ba chặng quá khứ hiện tại tương lai">'
+ return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Quẻ của con, bên trong và hướng sau">'/*lucHaoThat1217*/
   +col(q.chu)+col(q.ho)+col(q.bien)+'</div>'
   +'<p class="note">Chấm đỏ là chỗ đang chuyển. Xanh là thuận, đỏ là chỗ cần lưu ý.</p>';
 }
@@ -146,7 +154,7 @@ async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu
   var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){} var nb=document.getElementById("noBirth");if(nb&&nb.checked)birth=null;
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
-   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,queNums:queNums,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
+   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,cast:castVals,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
   clearTimeout(timer);
   var d=await r.json().catch(function(){return{};});
   if(!r.ok||!d.ok||!d.text||d.fallback)throw new Error(d.error==="crisis"?"crisis":((d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
@@ -161,7 +169,7 @@ async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu
   var rb=document.getElementById("queRetry");
   if(rb)rb.addEventListener("click",function(){if(!busy)ask(lastText);});
  }
- busy=false;btn.disabled=false;btn.textContent="Nhờ thầy xem giúp con · Miễn phí";
+ busy=false;btn.disabled=false;btn.textContent="Nhờ thầy luận quẻ này · Miễn phí";/*lucHaoThat1217*/
 }
 
 function renderA(text){
@@ -270,7 +278,7 @@ async function doSendFu(q){
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
-   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,queNums:queNums,method:lastMethod,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
+   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,cast:castVals,method:lastMethod,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
   clearTimeout(timer);
   var d=await r.json().catch(function(){return{};});
   if(r.status===409||d.error==="insufficient"){
@@ -303,22 +311,68 @@ async function doSendFu(q){
  fuBusy=false;
  var b2=document.getElementById("fuBtn");if(b2){b2.disabled=false;b2.textContent="Hỏi thầy thêm · 10 điểm";}
 }
+/*lucHaoThat1217: gieo xu that, mat ngua=3 mat sap=2, 6/9 dong, 7/8 tinh*/
+function linePlain(v){return v===9?"vạch liền đang chuyển":v===7?"vạch liền yên":v===8?"vạch đứt yên":"vạch đứt đang chuyển";}
+function renderCast(){
+ var boxL=document.getElementById("castLines");if(!boxL)return;
+ var html="";
+ for(var i=castVals.length-1;i>=0;i--){var v=castVals[i],yang=(v===7||v===9),mv=(v===6||v===9);
+  html+='<div class="cl'+(mv?" mv":"")+'">'+(yang?'<span class="bar"></span>':'<span class="split"><i></i><i></i></span>')+(mv?'<span class="dot">●</span>':"")+"</div>";}
+ boxL.innerHTML=html;
+}
+function resetCast(msg){
+ castVals=[];castDone=false;renderCast();
+ [0,1,2].forEach(function(i){var c=document.getElementById("coin"+i);c.textContent="?";c.className="coin";});
+ var tb=document.getElementById("tossBtn");tb.hidden=false;tb.disabled=false;tb.textContent="Gieo đồng xu · Lần 1/6";
+ document.getElementById("castReset").hidden=true;
+ var sb=document.getElementById("castSubmit");sb.disabled=true;sb.style.opacity=".55";sb.textContent="Gieo đủ 6 lần rồi thầy luận · Miễn phí";
+ document.getElementById("coinMsg").textContent=msg||"Con bấm nút dưới để gieo lần thứ nhất.";
+}
+function tossCoins(){
+ if(tossing||castVals.length>=6)return;
+ var q=qEl.value.trim();
+ if(!q){say("Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi gieo cho đúng việc ấy.",qEl);return;}
+ if(crisis(q)){show("<h2>Thầy ở đây với con</h2><p>Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con đừng ở một mình lúc này.</p>");return;}
+ tossing=true;
+ var tb=document.getElementById("tossBtn");tb.disabled=true;
+ var faces=[];
+ for(var i=0;i<3;i++){var c=document.getElementById("coin"+i);c.classList.remove("toss");void c.offsetWidth;c.classList.add("toss");}
+ setTimeout(function(){
+  var sum=0;
+  for(var i=0;i<3;i++){
+   var r=new Uint32Array(1);crypto.getRandomValues(r);
+   var ngua=(r[0]%2===0);faces.push(ngua);sum+=ngua?3:2;
+   var c=document.getElementById("coin"+i);
+   c.textContent=ngua?"Ngửa":"Sấp";c.className="coin"+(ngua?"":" sap");
+  }
+  castVals.push(sum);renderCast();
+  var n=castVals.length;
+  var nguaN=faces.filter(Boolean).length;
+  document.getElementById("coinMsg").textContent="Lần "+n+": "+nguaN+" mặt ngửa, "+(3-nguaN)+" mặt sấp — "+linePlain(sum)+".";
+  tossing=false;
+  if(n<6){tb.disabled=false;tb.textContent="Gieo đồng xu · Lần "+(n+1)+"/6";}
+  else{
+   castDone=true;tb.hidden=true;
+   document.getElementById("castReset").hidden=false;
+   var sb=document.getElementById("castSubmit");sb.disabled=false;sb.style.opacity="1";sb.textContent="Nhờ thầy luận quẻ này · Miễn phí";
+   document.getElementById("coinMsg").textContent="Đủ sáu vạch rồi con. Con bấm nút dưới, thầy luận quẻ này cho con.";
+   sb.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+ },680);
+}
+document.getElementById("tossBtn").addEventListener("click",tossCoins);
+document.getElementById("castReset").addEventListener("click",function(){resetCast();box.hidden=true;});
 form.addEventListener("submit",function(e){
  e.preventDefault();
  if(busy)return;
- var q=qEl.value.trim(),a=n1.value.trim(),b=n2.value.trim();
- if(!q){say("Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi thầy xem ngay cho con.",qEl);return;}
+ var q=qEl.value.trim();
+ if(!q){say("Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi gieo cho đúng việc ấy.",qEl);return;}
  if(crisis(q)){show("<h2>Thầy ở đây với con</h2><p>Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con đừng ở một mình lúc này.</p>");return;}
- function numErr(v,ten){if(!v)return "";if(/^[0-9]+[.,][0-9]*$/.test(v))return ten+" con ghi là số thập phân, thầy chỉ nhận số nguyên thôi con ạ, ví dụ 7. Thầy giữ nguyên số con ghi, chưa tự sửa đâu.";if(!/^[0-9]+$/.test(v))return ten+" chỉ gồm chữ số thôi con ạ, ví dụ 7. Thầy giữ nguyên số con ghi, chưa tự sửa đâu.";if(v.length>12)return ten+" dài quá 12 chữ số con ạ, con ghi ngắn lại giúp thầy nhé. Thầy giữ nguyên số con ghi, chưa tự cắt bớt đâu.";return "";}
- var ea=numErr(a,"Số thứ nhất");if(ea){say(ea,n1);return;}var eb=numErr(b,"Số thứ hai");if(eb){say(eb,n2);return;}
- if(a&&!b){say("Con ghi thêm số thứ hai giúp thầy nhé, rồi thầy xem ngay cho con.",n2);return;}
- if(!a&&b){say("Con ghi thêm số thứ nhất giúp thầy nhé, rồi thầy xem ngay cho con.",n1);return;}
+ if(castVals.length!==6){say("Con gieo đủ sáu lần giúp thầy nhé, còn "+(6-castVals.length)+" lần nữa.");document.getElementById("tossBtn").focus();return;}/*lucHaoThat1217*/
  say("");
- var kind=form.getAttribute("data-kind")||"xem quẻ";
- lastMethod=kind;queNums=(a&&b)?[a,b]:null;pendingRef=null;
- lastBasis="việc con đã kể: \u201c"+q+"\u201d"+((a&&b)?"; hai số con ghi là "+a+" và "+b:"; con không ghi hai số nên thầy xem theo lúc con hỏi")+"; lúc con hỏi là "+new Date().toLocaleString("vi-VN")+". Thầy chỉ dùng đúng mấy dữ kiện này, con thấy sai chỗ nào thì con sửa rồi xem lại nhé";
- lastText="Thầy xem giúp con một việc ạ: "+q+
-  (a&&b?". Hai số con ghi là "+a+" và "+b+".":" . Con chưa ghi hai số, thầy xem giúp con theo lúc này.")+" Thầy xem kỹ từng phía giúp con: phía con, phía bên kia, tiền bạc và thời điểm, rồi nói thẳng con nên xử lý phía nào trước, không nước đôi nhé. Thầy mở đầu phần luận bằng một câu khuyên dứt khoát bắt đầu bằng Thầy khuyên con, rồi mới luận từng mục.";
+ lastMethod=form.getAttribute("data-kind")||"xem quẻ";queNums=null;pendingRef=null;
+ lastBasis="việc con đã kể: \u201c"+q+"\u201d; sáu lần gieo của con từ dưới lên là "+castVals.map(linePlain).join(", ")+"; lúc con gieo là "+new Date().toLocaleString("vi-VN")+". Thầy chỉ dùng đúng mấy dữ kiện này, con thấy sai chỗ nào thì con sửa rồi gieo lại cho việc mới nhé";
+ lastText="Thầy xem giúp con một việc ạ: "+q+". Con vừa tự gieo ba đồng xu sáu lần cho đúng việc này, thầy luận quẻ ấy kỹ từng phía giúp con: phía con, phía bên kia, tiền bạc và thời điểm, rồi nói thẳng con nên xử lý phía nào trước, không nước đôi nhé.";
  ask(lastText);
 });
 })();
