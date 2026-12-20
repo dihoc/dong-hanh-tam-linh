@@ -1,3 +1,4 @@
+/* share1209: bo nen trang, khoi chia se trong suot lien mach nhu trang, tieu de theo nen trang */
 /* share1117: tieu de muc ro !important, du 4 nut deu hang */
 /* chanTrang2246: khoi chia se du 4 nut Facebook/Zalo/TikTok/Sao chep, hai hang deu cao, khong trong o */
 /* banB2005: nut TikTok muc xanh tiep he mau giay, khong den lac tong; khoi chia se nen kem o CSS tung trang.
@@ -37,15 +38,15 @@
     var u = shareUrl();
     var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
     var ue = encodeURIComponent(u);
-    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #E4D9C4;border-radius:14px;padding:18px;color:#173831">' /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
-      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">Chia sẻ cho bạn bè cùng xem</div>'
+    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:12px 0 4px;background:transparent;border:0;padding:4px 0;color:inherit">' /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
+      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:inherit!important;opacity:1!important">Chia sẻ cho bạn bè cùng xem</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">Chia sẻ Facebook</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">Chia sẻ Zalo</button>'
       + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#173831">Chia sẻ TikTok</button>'
       + '<button type="button" data-dh-copy style="' + BTN + ';background:#8c2f22">Sao chép link</button>'
       + '</div>'
-      + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:#43564d"></div>'
+      + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:inherit;opacity:.92"></div>'
       + '</div>';
   };
   window.dhShareBind = function (root) {
