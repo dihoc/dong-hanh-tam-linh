@@ -99,3 +99,13 @@ body:not(.homeApp) .dhShare a,body:not(.homeApp) .dhShare button{min-height:56px
 
 /* kiemKhach1132: dong khai bao cuoi bai dam hon, tuong phan ~7:1 tren giay */
 body:not(.homeApp) footer .ai-note1903{color:#46584e!important}
+
+/* share1209 (thay lenh 20/12 12:09): bo nen trang khoi chia se, nen
+   trong suot lien mach nhu trang; tieu de kem tren son mai trang chu,
+   muc tren giay trang con/bai viet; du 4 nut deu hang. */
+.dhShare{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important}
+body.homeApp .dhShare>div:first-child{color:#f3dfae!important;opacity:1!important}
+body.homeApp .dhShare [data-dh-share-msg]{color:#f3dfae!important;opacity:1!important}
+body:not(.homeApp) .dhShare>div:first-child{color:#173831!important;opacity:1!important}
+body:not(.homeApp) .dhShare [data-dh-share-msg]{color:#43564d!important;opacity:1!important}
+.dhShare a,.dhShare button{color:#fff!important;opacity:1!important;min-height:56px!important}
