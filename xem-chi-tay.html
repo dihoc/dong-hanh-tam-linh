@@ -334,4 +334,4 @@ try{
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile");if(!need||!go)return;
 function capNhat(){need.textContent=go.disabled?"Con chỉ cần chọn ảnh bàn tay giúp thầy nhé, xong nút xem ở trên sẽ mở cho con bấm. Hai ô tay và nam hay nữ con trả lời thêm nếu muốn, không bắt buộc.":"Ảnh của con sẵn sàng rồi. Con bấm nút xem ở trên giúp thầy nhé.";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled"]});
-if(f)f.addEventListener("change",function(){setTimeout(capNhat,300);});capNhat();})();</script></body></html>
+if(f)f.addEventListener("change",function(){setTimeout(capNhat,300);});capNhat();})();</script><style>/*kiemKhach1238b*/body:not(.homeApp) main section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}</style></body></html>
