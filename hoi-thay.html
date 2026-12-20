@@ -738,7 +738,7 @@ window.DHTL_GUEST_REFRESH=renderGuestBox;
 async function ask(text,isRetry,voice,autoRetried,fu){
   loadLazyMedia();
   if(busy)return false;busy=true;if(!isRetry)turns++;
-  if(!isRetry){addMsg("user",text);history.push({role:"user",text});saveGuest();}
+  if(!isRetry){try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}addMsg("user",text);history.push({role:"user",text});saveGuest();}/*kiemKhach1340*/
   if(isCrisis(text)){
     $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");saveGuest();
     const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
@@ -810,6 +810,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       if(m)m.textContent="Mạng đang chập chờn, thầy chưa nhận được xác nhận nên chưa biết lượt này đã trừ điểm hay chưa. Con bấm đúng nút hỏi thêm này để thử lại nhé, thầy vẫn dùng cùng mã lượt để hệ thống đối chiếu, tránh trừ hai lần cho cùng một lượt.";
       fu.card.scrollIntoView({behavior:"smooth",block:"center"});busy=false;return;}
     if(serverBusy&&!autoRetried&&!voice){busy=false;setTimeout(()=>ask(text,true,voice,true,fu),1500);return;}/*kiemKhach1148: tu thu lai mot lan*/
+    if(!fu&&!voice){try{sessionStorage.setItem("dhtl_pending_retry",text);}catch(e){}}/*kiemKhach1340: giu cau cho thu lai qua lan tai trang*/
     const err=addMsg("model",serverBusy?"Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.":"Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
     btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
@@ -819,6 +820,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     busy=false;return;
   }
   if(!voice)setState("answer");
+  try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}/*kiemKhach1340*/
   const replyEl=addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
   if(fu&&fu.card)fu.card.remove();
   if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
@@ -1699,6 +1701,7 @@ $("wipeBtn").onclick=async()=>{
   $("authDlg").close();
   addMsg("model","Chào con thân mến. Thầy đã quên hết chuyện cũ như con dặn. Hôm nay lòng con thế nào?");
 };
+function restorePendingRetry(){/*kiemKhach1340: tai lai trang van thay loi bao ban + nut Thu lai cho cau chua duoc tra loi*/try{const p=sessionStorage.getItem("dhtl_pending_retry");if(!p)return;const last=[...history].reverse().find(h=>h.role==="user");if(!last||last.text!==p){sessionStorage.removeItem("dhtl_pending_retry");return;}const err=addMsg("model","Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.");const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";btn.onclick=()=>{err.remove();ask(p,true,false,false,null);};err.appendChild(btn);}catch(e){}}
 async function loadHistory(justLoggedIn){
   if(!token)return false;
   try{
@@ -1721,13 +1724,13 @@ async function loadHistory(justLoggedIn){
   authUi();renderSubjectCard();renderGuestBox();
   const fillHoi=()=>{try{const q=new URLSearchParams(location.search).get("hoi");
     if(q&&!input.value){input.value=q.slice(0,300);input.scrollIntoView({block:"center"});}}catch(e){}};
-  if(token&&await loadHistory(false)){fillHoi();return;}
+  if(token&&await loadHistory(false)){restorePendingRetry();fillHoi();return;}
   try{
     const g=guestNoSave()?[]:JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
     if(Array.isArray(g)&&g.length){
       history=g;g.forEach(m=>addMsg(m.role,m.text,true));
       addMsg("model","Chào con thân mến, con quay lại rồi. Hôm nay lòng con thế nào?");
-      fillHoi();return;
+      restorePendingRetry();fillHoi();return;
     }
   }catch(e){}
   addMsg("model","Chào con thân mến. Con hãy kể ra những điều trong lòng, thầy đang lắng nghe đây.");
