@@ -99,7 +99,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <div class="card">
 <form id="queForm" data-kind="Mai Hoa">
 <label for="qText">Con đang băn khoăn điều gì?</label>
-<textarea id="qText" placeholder="Kể ngắn gọn thôi con, ví dụ: Con có nên nhận công việc mới này không ạ?"></textarea><p class="note" id="qErr" aria-live="polite" style="color:#b3261e!important;font-weight:600"></p><!--kiemKhach2313--><p class="note">Con chỉ kể phần cần cho việc này thôi nhé. Con đừng ghi mật khẩu, số giấy tờ, địa chỉ chi tiết hay số của người khác vào đây.</p>
+<textarea id="qText" placeholder="Kể việc của con cho thầy nghe: việc gì, ai liên quan, hạn nào con phải quyết, con đang phân vân giữa lựa chọn nào. Ví dụ: Sếp mời con sang việc mới lương 18 triệu, hạn trả lời cuối tuần này, con phân vân ở lại hay đi ạ?"></textarea><p class="note" id="qErr" aria-live="polite" style="color:#b3261e!important;font-weight:600"></p><!--kiemKhach2313--><p class="note">Con chỉ kể phần cần cho việc này thôi nhé. Con đừng ghi mật khẩu, số giấy tờ, địa chỉ chi tiết hay số của người khác vào đây.</p>
 <label for="qNum1">Hai số con vừa nghĩ trong đầu là gì?</label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Số thứ nhất<input id="qNum1" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="Số thứ nhất" placeholder="Ví dụ: 7" style="width:100%;box-sizing:border-box"></label><label>Số thứ hai<input id="qNum2" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Số thứ hai" placeholder="Ví dụ: 12" style="width:100%;box-sizing:border-box"></label></div>
 <p class="note" id="queNote" aria-live="polite">Chưa nghĩ ra số cũng không sao, thầy xem theo lúc này cho con.</p><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="noBirth" checked style="width:32px;height:32px;flex:0 0 auto"><!--kiemKhach2200: mac dinh khong gui ho so ngay sinh-->Không gửi hồ sơ ngày sinh kèm theo</label><p class="note">Khi con bấm xem, câu hỏi của con được gửi đi để soạn lời luận cho con. Thầy mặc định không gửi kèm hồ sơ ngày sinh của con. Con muốn thầy xem kèm lá số thì bỏ dấu ở ô trên giúp thầy nhé. Hai số con ghi ở ô trên cũng gửi kèm để thầy xem cho con.</p>
@@ -156,7 +156,7 @@ async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu
   bindFollowup();bindA();
  }catch(e){
   if(!retried&&!(e&&e.message==="crisis")){clearTimeout(_prog);show("<h2>Thầy đang thử lại cho con</h2><p>Lượt vừa rồi thầy chưa nhận được, thầy đang xem lại ngay cho con. Con chờ một chút nhé, phần này miễn phí.</p>");/*kiemKhach1815: tu thu lai phai bao ro*/await new Promise(function(res){setTimeout(res,1500);});return ask(text,true);}/*kiemKhach1108*/
-  show("<h2>Thầy chưa xem được</h2><p>"+(e&&e.message==="busy"?"Thầy đang bận xem cho nhiều người cùng lúc con ạ. Con chờ ít phút rồi bấm Thử lại giúp thầy nhé, phần này miễn phí.":"Mạng đang chập chờn nên thầy chưa trả lời được.")+" Lời con kể vẫn còn nguyên ở ô phía trên.</p>" /*kiemKhach0943*/+
+  show("<h2>Thầy chưa xem được</h2><p>"+(e&&e.message==="busy"?"Thầy đang bận xem cho nhiều người cùng lúc con ạ. Con chờ ít phút rồi bấm Thử lại giúp thầy nhé, phần này miễn phí.":"Mạng đang chập chờn nên thầy chưa trả lời được.")+" Lời con kể vẫn còn nguyên ở ô phía trên. Hai con số của con vẫn còn nguyên, con đừng đổi số hay gieo lại; bấm Thử lại là thầy luận đúng quẻ này. Thầy ở đây, mình gỡ tiếp cùng con nhé.</p>" /*luanDemBan1*/ /*kiemKhach0943*/+
    "<button class=\"btn\" type=\"button\" id=\"queRetry\">Thử lại</button>");
   var rb=document.getElementById("queRetry");
   if(rb)rb.addEventListener("click",function(){if(!busy)ask(lastText);});
@@ -320,7 +320,7 @@ form.addEventListener("submit",function(e){
  lastMethod=kind;queNums=(a&&b)?[a,b]:null;pendingRef=null;
  lastBasis="việc con đã kể: \u201c"+q+"\u201d"+((a&&b)?"; hai số con ghi là "+a+" và "+b:"; con không ghi hai số nên thầy xem theo lúc con hỏi")+"; lúc con hỏi là "+new Date().toLocaleString("vi-VN")+". Thầy chỉ dùng đúng mấy dữ kiện này, con thấy sai chỗ nào thì con sửa rồi xem lại nhé";
  lastText="Thầy xem giúp con một việc ạ: "+q+
-  (a&&b?". Hai số con ghi là "+a+" và "+b+".":" . Con chưa ghi hai số, thầy xem giúp con theo lúc này.")+" Thầy trả lời ngay bằng lời thường, nói thẳng con nên làm gì trước, không nước đôi nhé. Thầy mở đầu phần luận bằng một câu khuyên dứt khoát bắt đầu bằng Thầy khuyên con, rồi mới luận từng mục.";
+  (a&&b?". Hai số con ghi là "+a+" và "+b+".":" . Con chưa ghi hai số, thầy xem giúp con theo lúc này.");/*qt73bb: chi gui viec + hai so, loi dan o may luan*/
  ask(lastText);
 });
 })();
