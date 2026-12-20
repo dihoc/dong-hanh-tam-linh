@@ -228,6 +228,11 @@ if (cat) {
   cat.querySelectorAll("[data-catalogue-card]").forEach(function (el) {
     addSample(el, el.getAttribute("data-catalogue-card"), "cat");
   });
+  /*kiemKhach1038: tu trang Diem sang xem mau thi mo ngay mau dau tien*/
+  if (new URLSearchParams(location.search).get("mau") === "1") {
+    var _mb = cat.querySelector("[data-sample-btn]");
+    if (_mb) { _mb.click(); _mb.scrollIntoView({block: "center"}); }
+  }
 }
 /* The that cua account.js: gia phan tang + nut mau + chu diem moi */
 var lastPrice = null;
