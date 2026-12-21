@@ -89,7 +89,7 @@ footer.site a{color:#6b5310;display:inline-flex;align-items:center;min-height:48
 <button type="button" data-loc="ha" aria-pressed="false">Hạ · 18 quẻ</button>
 </div>
 <p id="dem" aria-live="polite">Thầy đang bày đủ 100 quẻ cho con xem nhé.</p>
-<p id="trong">Thầy chưa thấy quẻ nào khớp chữ con gõ. Con xoá bớt chữ, hoặc xoá hết để xem lại đủ 100 quẻ nhé.</p>
+<p id="trong" aria-live="polite"><!--kiemKhach1428-->Thầy chưa thấy quẻ nào khớp chữ con gõ. Con xoá bớt chữ, hoặc xoá hết để xem lại đủ 100 quẻ nhé.</p>
 </div>
 <div id="danh-sach">
 <article class="que hang-thuong" id="que-1" data-so="1" data-hang="thuong" data-tim="que so 1 chung ly thanh dao hang thuong khai thien tich dia tac luong duyen cat nhat luong thoi van vat toan nhuoc dac thu thiem phi tieu kha nhan hanh trung chinh de vuong tuyen">
@@ -3116,7 +3116,7 @@ var input=document.getElementById("o-tim"),dem=document.getElementById("dem"),tr
 var cards=Array.prototype.slice.call(document.querySelectorAll(".que"));
 var loc="";
 function apDung(){
-  var q=norm(input.value.trim());
+  var q=norm(input.value.trim()).replace(/[^a-z0-9\s]/g," ").replace(/([a-z])(\d)/g,"$1 $2").replace(/(\d)([a-z])/g,"$1 $2");/*kiemKhach1428*/
   var toks=q.split(/\s+/).filter(function(w){return w.length>0;});
   var shown=0;
   cards.forEach(function(card){
@@ -3146,12 +3146,15 @@ document.querySelectorAll(".loc button").forEach(function(btn){
 document.querySelectorAll(".copy").forEach(function(btn){
   btn.addEventListener("click",function(){
     var text=btn.getAttribute("data-copy")||"";
-    function xong(){var cu=btn.textContent;btn.textContent="Đã chép rồi con nhé";setTimeout(function(){btn.textContent=cu;},2200);}
+    var goc=btn.getAttribute("data-goc1428")||btn.textContent;btn.setAttribute("data-goc1428",goc);btn.setAttribute("aria-live","polite");/*kiemKhach1428*/
+    function bao(msg){btn.textContent=msg;clearTimeout(btn._hen1428);btn._hen1428=setTimeout(function(){btn.textContent=goc;},2600);}
+    function xong(){bao("Đã chép rồi con nhé");}
     function duPhong(){
-      var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
-      document.body.appendChild(ta);ta.select();
-      try{document.execCommand("copy");xong();}catch(e){btn.textContent="Con chép tay giúp thầy nhé";}
+      var ta=document.createElement("textarea");ta.value=text;ta.readOnly=true;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}
+      var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}
       document.body.removeChild(ta);
+      if(ok)xong();else bao("Chưa chép được, con chép tay giúp thầy nhé");
     }
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(xong,duPhong);}
     else duPhong();

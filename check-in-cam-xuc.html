@@ -9,7 +9,7 @@
 <p class="lienket"><a href="hoi-thay.html">Hỏi thầy thêm về việc của con · Lượt đầu miễn phí, hỏi thêm 10 điểm</a> · <a href="xem-que.html">Xem các cách xem khác</a></p>
 <div data-dh-share="Nhìn lại lòng con — Đồng Hành Tâm Linh"></div>
 <footer><p><a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a></p><p style="font-size:12px;opacity:.75">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer><!--kiemKhach2051--></main>
-<script src="ui.js?v=20261221kiemKhach1420" defer></script><script src="dai-tu.js?v=20261221kiemKhach1420" defer></script><script src="tinh-nang.js?v=20261221kiemKhach1400" defer></script><script src="share.js?v=20261221kiemKhach1420" defer></script>
+<script src="ui.js?v=20261221kiemKhach1420" defer></script><script src="dai-tu.js?v=20261221kiemKhach1420" defer></script><script src="tinh-nang.js?v=20261221kiemKhach1446" defer></script><script src="share.js?v=20261221kiemKhach1420" defer></script>
 <script>/*docx19p3-checkin*/
 function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
  var raw=(s||'').toLowerCase();
@@ -46,8 +46,10 @@ function p3Checkin(){
  if(p3NguyCap(ghi)){pv.hidden=true;kq.hidden=true;cr.hidden=false;p3AnBanThem();
   cr.scrollIntoView({behavior:'smooth',block:'center'});return;}
  cr.hidden=true;p3HienBanThem();
- if(!m){kq.innerHTML='<p style="color:#B3261E;font-weight:700">Con chọn cảm xúc lúc này giúp thầy nhé.</p>';
-  kq.hidden=false;kq.scrollIntoView({behavior:'smooth',block:'start'});return;}
+ if(!m){kq.innerHTML='<p style="color:#B3261E;font-weight:700">Con chọn cảm xúc lúc này giúp thầy nhé.</p>';/*kiemKhach1432: vien do ca nhom cam xuc + focus, chon lai thi doi() xoa loi*/
+  kq.hidden=false;kq.dataset.err='1';delete kq.dataset.done;
+  document.querySelectorAll('input[name="cam"]').forEach(function(r){r.style.outline='3px solid #B3261E';r.setAttribute('aria-invalid','true');});
+  var _r0=document.querySelector('input[name="cam"]');if(_r0){_r0.scrollIntoView({behavior:'smooth',block:'center'});try{_r0.focus({preventScroll:true});}catch(e){_r0.focus();}}return;}
  var mode=p3Mode();
  if(mode==='rieng'){pv.hidden=true;if(window.dot12&&dot12.checkin)dot12.checkin();return;}
  if(mode==='khongluu'){pv.hidden=true;
@@ -76,4 +78,11 @@ function p3XoaCheckin(btn){
  btn.dataset.sure='';btn.textContent='Xoá ghi chép cảm xúc trên máy này';
  var kq=document.getElementById('kq');
  kq.innerHTML=_ok?'<p>Thầy đã xoá ghi chép cảm xúc trên máy của con rồi.</p>':'<p style="color:#B3261E;font-weight:700">Thầy chưa xoá được ghi chép trên máy này con ạ. Con thử lại sau ít phút giúp thầy nhé.</p>';kq.hidden=false;}
+</script>
+<script>/*kiemKhach1432: sua chu/cam xuc/che do thi an hop xem truoc doan gui cu, sua het khung hoang thi an hop 115 + hien lai gia/chia se*/
+(function(){var pv=document.getElementById('p3Preview'),cr=document.getElementById('p3Crisis'),ghi=document.getElementById('ghiChu');
+function doi1432(){if(pv&&!pv.hidden)pv.hidden=true;
+ if(cr&&!cr.hidden&&ghi&&!p3NguyCap(ghi.value)){cr.hidden=true;p3HienBanThem();}}
+if(ghi)ghi.addEventListener('input',doi1432);
+document.querySelectorAll('input[name="cam"],input[name="p3mode"]').forEach(function(r){r.addEventListener('change',doi1432);});})();
 </script></body></html>

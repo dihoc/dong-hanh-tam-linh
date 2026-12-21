@@ -39,6 +39,8 @@ function pack(){try{var l=localStorage.getItem("dhtl_lang")||"vi";return (window
 function tr(x){var p=pack();return p&&p.map&&p.map[x]?p.map[x]:x}
 function tpl(k,vi,vars){var p=pack();var t=p&&p.tpl&&p.tpl[k]?p.tpl[k]:vi;if(vars)Object.keys(vars).forEach(function(x){t=t.split("{"+x+"}").join(vars[x])});return t}
 function trLabel(x){var m=String(x||"").match(/^khoảng tuổi (\d+)–(\d+)$/);if(m)return tpl("ageRange","khoảng tuổi {a}–{b}",{a:m[1],b:m[2]});return tr(x)}
+/*kiemKhach1440: moi moc "bay gio" cua nen la so theo gio Viet Nam nhu thanh ngay am/may chu, khong theo mui gio may khach*/
+function vnNow1440(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=+x.value});return new Date(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second)}catch(e){return new Date()}}
 function parseDob(t){t=String(t||"").trim();var d,mo,y,m;
  if(m=t.match(/^(\d{4})[\/\-. ](\d{1,2})[\/\-. ](\d{1,2})$/)){y=+m[1];mo=+m[2];d=+m[3]}
  else if(m=t.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{4}|\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=y>30?1900:2000}
@@ -46,7 +48,8 @@ function parseDob(t){t=String(t||"").trim();var d,mo,y,m;
  else if(m=t.match(/^(\d{2})(\d{2})(\d{2})$/)){d=+m[1];mo=+m[2];y=+m[3];y+=y>30?1900:2000}
  else return null;
  var dt=new Date(y,mo-1,d);
- if(y<1900||y>2100||mo<1||mo>12||d<1||dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;
+ var _vn1440=vnNow1440();
+ if(y<1900||mo<1||mo>12||d<1||dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d||dt>new Date(_vn1440.getFullYear(),_vn1440.getMonth(),_vn1440.getDate()))return null;/*kiemKhach1440: ngay sinh tuong lai khong lap nen*/
  return{d:d,mo:mo,y:y}}
 function fmtDob(b){return (b.d<10?"0":"")+b.d+"/"+(b.mo<10?"0":"")+b.mo+"/"+b.y}
 function pillarName(p){return p?CAN[p.can]+" "+CHI[p.chi]:null}
@@ -67,7 +70,7 @@ function lifeStage(age){
  if(age<63)return"lúc thu về và buông bớt: sức khoẻ, gia đình và lòng yên lên trước";
  return"lúc nghỉ ngơi và truyền lại: nhẹ nhàng, biết ơn, chăm lo cho người và lòng mình"}
 function computeRaw(profile,when){
- when=when||new Date();
+ when=when||vnNow1440();/*kiemKhach1440*/
  var b=parseDob(profile&&profile.dob);if(!b)return null;
  if(typeof solarToLunar!=="function"||typeof fourPillars!=="function")return null;
  var hourChi=profile.hourChi?+profile.hourChi:null;
@@ -144,7 +147,7 @@ function node(level,key,label,element,me,extra){
   relation:element?relation(element,me):null};
  if(extra)Object.keys(extra).forEach(function(k){n[k]=extra[k]});return n}
 function buildTree(ds,when){
- when=when||new Date();var me=ds.dayMaster.element,c=ds.current;
+ when=when||vnNow1440();var me=ds.dayMaster.element,c=ds.current;/*kiemKhach1440*/
  var lun=solarToLunar(when.getDate(),when.getMonth()+1,when.getFullYear());
  var fpToday=fourPillars(when.getDate(),when.getMonth()+1,when.getFullYear(),
   Math.floor(((when.getHours()+1)%24)/2)+1);
@@ -224,7 +227,7 @@ function palaceIndexAtChi(menh,chi){return ((chi-menh)%12+12)%12} /* cung đi th
 function tamHopGroup(chi){return chi%4} /* Dần(2) Ngọ(6) Tuất(10)->2; Thân8 Tý0 Thìn4->0; Tỵ5 Dậu9 Sửu1->1; Hợi11 Mão3 Mùi7->3 */
 function buildChart(ds,when){
  if(!ds.chart||!ds.profile.hourChi)return null;
- when=when||new Date();
+ when=when||vnNow1440();/*kiemKhach1440*/
  var menh=ds.chart.menhChi,zw=ziweiChi(ds.chart.cuc,ds.lunarBirth.day);
  var tf=((4-zw)%12+12)%12; /* Thiên Phủ đối xứng Tử Vi qua trục Dần-Thân */
  var stars={};
@@ -389,7 +392,7 @@ function loadProfile(){
  return null}
 function loadDataset(){
  try{var d=JSON.parse(localStorage.getItem("dhtl_base_dataset")||"null");
-  var today=new Date();var dayKey=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate()+"-"+today.getHours();
+  var today=vnNow1440();var dayKey=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate()+"-"+today.getHours();/*kiemKhach1440: khoa dataset theo ngay/gio Viet Nam*/
   if(d&&(d.version===2||d.version===3)&&d.tree&&d.fullChart&&d.fullChart.version===3){
    if(d.dhtlDatasetDay===dayKey)return d;
    var p0=d.profile||loadProfile();if(p0){var fresh=compute(p0);if(fresh){fresh.dhtlDatasetDay=dayKey;saveDataset(fresh);return fresh}}

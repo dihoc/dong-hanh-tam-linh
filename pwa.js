@@ -8,7 +8,7 @@
   var STR = {
     vi: {
       title: 'Con cài Đồng Hành về điện thoại nhé',
-      body: 'Lần sau con chạm một cái là vào được ngay. Máy mất mạng, con vẫn mở được trang đã xem.',
+      body: 'Lần sau con chạm một cái là vào được ngay. Thầy vẫn ở đây chờ con mỗi ngày.',
       install: 'Con muốn cài app',
       later: 'Để sau nhé',
       foot: 'Cài app về điện thoại',
@@ -29,7 +29,7 @@
     },
     en: {
       title: 'Keep Đồng Hành on your phone',
-      body: 'Next time, one tap brings you straight here. Pages you have opened still work without a connection.',
+      body: 'Next time, one tap brings you straight here. The teacher is here waiting for you every day.',
       install: 'Install the app',
       later: 'Maybe later',
       foot: 'Install the app',
@@ -50,7 +50,7 @@
     },
     th: {
       title: 'เก็บ Đồng Hành ไว้ในมือถือของคุณนะ',
-      body: 'ครั้งหน้าแตะครั้งเดียวก็เข้ามาได้เลย หน้าที่เคยเปิดยังดูได้แม้ไม่มีเน็ต',
+      body: 'ครั้งหน้าแตะครั้งเดียวก็เข้ามาได้เลย ครูรอคุณอยู่ที่นี่ทุกวัน',
       install: 'ติดตั้งแอป',
       later: 'ไว้ทีหลังนะ',
       foot: 'ติดตั้งแอป',
@@ -71,7 +71,7 @@
     },
     ko: {
       title: 'Đồng Hành을 휴대폰에 담아 두세요',
-      body: '다음에는 한 번만 눌러도 바로 들어올 수 있어요. 열어 본 페이지는 인터넷이 없어도 볼 수 있어요.',
+      body: '다음에는 한 번만 눌러도 바로 들어올 수 있어요. 선생님이 매일 여기서 기다리고 있어요.',
       install: '앱 설치하기',
       later: '나중에 할게요',
       foot: '앱 설치하기',
@@ -92,7 +92,7 @@
     },
     ja: {
       title: 'Đồng Hànhをスマホに入れておきませんか',
-      body: '次からはワンタップで開けます。開いたことのあるページは、ネットがなくても見られます。',
+      body: '次からはワンタップで開けます。先生は毎日ここで待っています。',
       install: 'アプリを入れる',
       later: 'あとでね',
       foot: 'アプリを入れる',
@@ -113,7 +113,7 @@
     },
     es: {
       title: 'Guarda Đồng Hành en tu teléfono',
-      body: 'La próxima vez entrarás con un solo toque. Las páginas que ya abriste se pueden ver sin conexión.',
+      body: 'La próxima vez entrarás con un solo toque. El maestro te espera aquí cada día.',
       install: 'Instalar la app',
       later: 'Mejor luego',
       foot: 'Instalar la app',
@@ -131,14 +131,125 @@
       ],
       inApp: 'Estás viendo esta página dentro de otra aplicación. Abre lll.vn en Safari o Chrome primero, y luego terminamos de instalarla juntos.',
       done: 'Listo. Toca el icono de la flor de loto en tu pantalla cuando quieras volver.'
+    }    ,
+    fil: {
+      title: 'Ilagay ang Đồng Hành sa telepono mo',
+      body: 'Sa susunod, isang pindot lang ay makakapasok ka na. Naghihintay dito ang guro araw-araw.',
+      install: 'I-install ang app',
+      later: 'Mamaya na lang',
+      foot: 'I-install ang app',
+      howTitle: 'Ganito mo i-install',
+      close: 'Naiintindihan ko na',
+      ios: [
+        'Pindutin ang Share sa ibaba ng screen. Mukha itong parisukat na may arrow pataas.',
+        'Mag-scroll pababa nang kaunti at pindutin ang “Add to Home Screen”.',
+        'Pindutin ang “Add” sa kanang itaas. Lalabas ang icon ng lotus sa screen mo.'
+      ],
+      android: [
+        'Pindutin ang tatlong tuldok sa kanang itaas ng Chrome.',
+        'Pindutin ang “Install app”. Kung wala ito, pindutin ang “Add to Home screen”.',
+        'Pindutin ang “Install” para kumpirmahin. Lalabas ang icon ng lotus sa screen mo.'
+      ],
+      inApp: 'Binubuksan mo ang pahina sa loob ng ibang app. Buksan muna ang lll.vn sa Safari o Chrome, tapos sabay nating tapusin ang pag-install.',
+      done: 'Tapos na. Pindutin ang icon ng lotus sa screen mo tuwing gusto mong bumalik.'
+    },
+    fr: {
+      title: 'Gardez Đồng Hành sur votre téléphone',
+      body: 'La prochaine fois, un seul toucher suffit pour revenir ici. Le maître vous attend ici chaque jour.',
+      install: "Installer l'application",
+      later: 'Plus tard',
+      foot: "Installer l'application",
+      howTitle: "Voici comment l'installer",
+      close: "J'ai compris",
+      ios: [
+        "Touchez le bouton Partager en bas de l'écran. C'est un carré avec une flèche vers le haut.",
+        'Faites défiler un peu vers le bas et touchez « Sur l’écran d’accueil ».',
+        "Touchez « Ajouter » en haut à droite. L'icône de lotus apparaîtra sur votre écran."
+      ],
+      android: [
+        'Touchez les trois points en haut à droite de Chrome.',
+        "Touchez « Installer l'application ». Si vous ne le voyez pas, touchez « Ajouter à l'écran d'accueil ».",
+        "Touchez « Installer » pour confirmer. L'icône de lotus apparaîtra sur votre écran."
+      ],
+      inApp: "Vous voyez cette page dans une autre application. Ouvrez d'abord lll.vn dans Safari ou Chrome, puis nous finirons l'installation ensemble.",
+      done: "C'est fait. Touchez l'icône de lotus sur votre écran quand vous voulez revenir."
+    },
+    hi: {
+      title: 'Đồng Hành को अपने फोन पर रखें',
+      body: 'अगली बार एक स्पर्श से आप सीधे यहाँ आ जाएँगे। गुरु हर दिन यहाँ आपकी प्रतीक्षा करते हैं।',
+      install: 'ऐप इंस्टॉल करें',
+      later: 'बाद में',
+      foot: 'ऐप इंस्टॉल करें',
+      howTitle: 'इसे ऐसे इंस्टॉल करें',
+      close: 'समझ गया',
+      ios: [
+        'स्क्रीन के नीचे Share बटन दबाएँ। यह ऊपर की ओर तीर वाला एक चौकोर चिह्न है।',
+        'थोड़ा नीचे जाएँ और “Add to Home Screen” दबाएँ।',
+        'ऊपर दाएँ “Add” दबाएँ। कमल का चिह्न आपकी स्क्रीन पर आ जाएगा।'
+      ],
+      android: [
+        'Chrome के ऊपर दाएँ तीन बिंदु दबाएँ।',
+        '“Install app” दबाएँ। न दिखे तो “Add to Home screen” दबाएँ।',
+        'पुष्टि के लिए “Install” दबाएँ। कमल का चिह्न आपकी स्क्रीन पर आ जाएगा।'
+      ],
+      inApp: 'आप यह पृष्ठ किसी दूसरे ऐप के अंदर देख रहे हैं। पहले lll.vn को Safari या Chrome में खोलें, फिर हम साथ मिलकर इंस्टॉल पूरा करेंगे।',
+      done: 'हो गया। जब भी वापस आना हो, स्क्रीन पर कमल के चिह्न को दबाएँ।'
+    },
+    pt: {
+      title: 'Mantenha o Đồng Hành no seu telefone',
+      body: 'Da próxima vez, um toque traz você direto para cá. O mestre espera por você aqui todos os dias.',
+      install: 'Instalar o aplicativo',
+      later: 'Depois',
+      foot: 'Instalar o aplicativo',
+      howTitle: 'Veja como instalar',
+      close: 'Entendi',
+      ios: [
+        'Toque no botão Compartilhar na parte inferior da tela. É um quadrado com uma seta para cima.',
+        'Role um pouco para baixo e toque em “Adicionar à Tela de Início”.',
+        'Toque em “Adicionar” no canto superior direito. O ícone de lótus ficará na sua tela.'
+      ],
+      android: [
+        'Toque nos três pontos no canto superior direito do Chrome.',
+        'Toque em “Instalar aplicativo”. Se não vir, toque em “Adicionar à tela inicial”.',
+        'Toque em “Instalar” para confirmar. O ícone de lótus ficará na sua tela.'
+      ],
+      inApp: 'Você está vendo esta página dentro de outro aplicativo. Abra lll.vn no Safari ou no Chrome primeiro e depois terminamos a instalação juntos.',
+      done: 'Pronto. Toque no ícone de lótus na sua tela quando quiser voltar.'
+    },
+    'zh-tw': {
+      title: '把 Đồng Hành 放在您的手機上',
+      body: '下次只要輕點一下就能直接回到這裡。老師每天都在這裡等您。',
+      install: '安裝應用程式',
+      later: '稍後再說',
+      foot: '安裝應用程式',
+      howTitle: '安裝步驟如下',
+      close: '我明白了',
+      ios: [
+        '點按畫面下方的「分享」按鈕，它是一個帶向上箭頭的方框。',
+        '稍微向下捲動，點按「加入主畫面」。',
+        '點按右上角的「新增」，蓮花圖示就會出現在您的畫面上。'
+      ],
+      android: [
+        '點按 Chrome 右上角的三個點。',
+        '點按「安裝應用程式」，如果沒看到就點按「加到主畫面」。',
+        '點按「安裝」確認，蓮花圖示就會出現在您的畫面上。'
+      ],
+      inApp: '您正在另一個應用程式裡看這個頁面。請先用 Safari 或 Chrome 開啟 lll.vn，我們再一起完成安裝。',
+      done: '完成了。想回來的時候，點按畫面上的蓮花圖示即可。'
     }
   };
 
-  function lang() {
-    var l = '';
-    try { l = localStorage.getItem('dhtl_lang') || ''; } catch (e) {}
-    if (!l) l = (document.documentElement.lang || 'vi').slice(0, 2);
-    return STR[l] ? l : 'vi';
+  function lang() { /*kiemKhach1425: ?lang= truoc, tieng luu hong khong keo ve tieng Viet*/
+    var cand = [];
+    try { cand.push(new URLSearchParams(location.search).get('lang') || ''); } catch (e) {}
+    cand.push(document.documentElement.lang || '');
+    try { cand.push(localStorage.getItem('dhtl_lang') || ''); } catch (e) {}
+    for (var i = 0; i < cand.length; i++) {
+      var l = String(cand[i] || '').toLowerCase();
+      if (STR[l]) return l;
+      if (STR[l.slice(0, 2)]) return l.slice(0, 2);
+    }
+    return 'vi';
   }
   var t = STR[lang()];
 
@@ -150,10 +261,15 @@
     window.navigator.standalone === true;
 
   var deferred = null;
+  var t0 = Date.now(); /*kiemKhach1425: hop cai app chi hien sau 25 giay*/
+  function scheduleBanner() {
+    var wait = 25000 - (Date.now() - t0);
+    if (wait <= 0) showBanner(); else setTimeout(showBanner, wait);
+  }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
-    showBanner();
+    scheduleBanner();
   });
   window.addEventListener('appinstalled', function () {
     deferred = null;
@@ -195,7 +311,8 @@
     '#dhtl-how button,#dhtl-install .go{color:#fff!important}';
   document.head.appendChild(css);
 
-  function toast(msg) {
+  function toast(msg) { /*kiemKhach1425: khong trung id toast*/
+    var old = document.getElementById('dhtl-toast'); if (old) old.remove();
     var el = document.createElement('div');
     el.id = 'dhtl-toast';
     el.setAttribute('role', 'status');
@@ -232,8 +349,9 @@
   });
 
   function startInstall() {
-    if (deferred) {
-      deferred.prompt();
+    if (deferred) { /*kiemKhach1425: prompt loi thi chi tung buoc*/
+      try { var pr = deferred.prompt(); if (pr && pr.catch) pr.catch(function () { showHow(); }); }
+      catch (e) { showHow(); return; }
       deferred.userChoice.then(function (choice) {
         if (choice && choice.outcome === 'accepted') hideBanner();
         deferred = null;
@@ -251,7 +369,7 @@
   function dismissedRecently() {
     try {
       var at = parseInt(localStorage.getItem('dhtl_install_later') || '0', 10);
-      return at && (Date.now() - at) < 7 * 24 * 3600 * 1000;
+      return at && at <= Date.now() && (Date.now() - at) < 7 * 24 * 3600 * 1000; /*kiemKhach1425*/
     } catch (e) { return false; }
   }
 
@@ -291,7 +409,7 @@
     /* iPhone không tự mời cài, nên thầy nhẹ nhàng mời sau vài giây.
        Android chờ trình duyệt sẵn sàng (beforeinstallprompt) hoặc mời luôn
        để khách bấm vào là thấy từng bước. */
-    if (!standalone) setTimeout(showBanner, 25000);
+    if (!standalone) scheduleBanner(); /*kiemKhach1425*/
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

@@ -441,4 +441,12 @@ function p3ChuyenChoThay(doan,baoEl){
    note.textContent='Thầy giữ riêng giúp con rồi. Đoạn này chưa gửi đi đâu cả.';};
  };
 })();
+</script>
+<script>/*kiemKhach1432: sua chu/cam xuc/che do thi an hop xem truoc doan gui cu, sua het khung hoang thi an hop 115 + hien lai chia se*/
+(function(){var pv=document.getElementById('p3Preview'),cr=document.getElementById('crisisBox'),txt=document.getElementById('jText');
+function doi1432(){if(pv&&!pv.hidden)pv.hidden=true;
+ if(cr&&!cr.hidden&&txt&&!p3NguyCap(txt.value)){cr.hidden=true;var sh=document.querySelector('[data-dh-share]');if(sh)sh.style.display='';}}
+if(txt)txt.addEventListener('input',doi1432);
+document.querySelectorAll('input[name="p3mode"]').forEach(function(r){r.addEventListener('change',doi1432);});
+document.querySelectorAll('#moods .mood').forEach(function(b){b.addEventListener('click',doi1432);});})();
 </script></body></html>
