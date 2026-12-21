@@ -69,6 +69,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <label>Ngày, giờ con cần tránh<input id="ngayTranh" type="text" maxlength="200" placeholder="Ví dụ: tránh cuối tuần, tránh buổi tối" style="width:100%;min-height:52px;box-sizing:border-box"></label>
 <label>Năm sinh của người chính trong việc này, chỉ cần năm<input id="ngayNamSinh" type="text" inputmode="numeric" placeholder="Ví dụ: 1990" style="width:100%;min-height:52px;box-sizing:border-box"></label>
 <label>Việc liên quan nhà ở thì hướng cửa chính nhà con là hướng nào<input id="ngayHuong" type="text" maxlength="200" placeholder="Ví dụ: cửa chính hướng đông nam, nhà lệch nên ranh còn hướng nam" style="width:100%;min-height:52px;box-sizing:border-box"></label>
+<label>Việc con đang cân nhắc, nếu có hai lựa chọn thì con kể cả hai (không bắt buộc)<textarea id="ngayKe" maxlength="600" rows="4" placeholder="Ví dụ: con phân vân khai trương ngày A để kịp khách hay ngày B chờ người nhà về phụ, vốn và tiền thuê của con là…" style="width:100%;min-height:96px;box-sizing:border-box"></textarea></label><!--khachThuLuan2118-->
 <div id="crisisBox1935" role="alert" hidden style="border:2px solid #8c2415;border-radius:12px;padding:14px;margin:12px 0;background:#fff3ef;line-height:1.6;color:#2b2118"><p style="margin:0 0 8px"><b>Thầy ở đây với con.</b> Việc này quan trọng hơn một ngày tốt. Con gọi ngay <b>115</b> để được giúp lúc này, hoặc gọi một người thân con tin cậy và ở cạnh người ấy.</p><p style="margin:0">Con không phải chịu một mình. Khi con đã an toàn hơn, thầy vẫn ở đây nghe con kể.</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">Con gọi cấp cứu 115 ngay nhé</a></div><!--kiemKhach1935-->
 <p class="note" id="ngayMsg" aria-live="polite"></p>
 <button type="button" class="btn" id="ngayGo" style="min-height:56px">Soạn lời kể để con kiểm lại · Không trừ điểm</button>
@@ -76,7 +77,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <h3>Thầy sẽ dựa vào mấy điều con vừa ghi này</h3><p id="ngayBasis"></p>
 <h3>Lời con sẽ gửi thầy</h3><p id="ngayText"></p>
 <p class="note">Con đọc lại cho đúng rồi mới bấm nút dưới. Thầy chưa tự gửi gì đâu, và bước soạn lời này không trừ điểm của con. Lượt đầu con hỏi thầy miễn phí, con chưa cần đăng nhập. Hỏi thầy thêm mỗi lượt 10 điểm, giá ghi rõ trước khi con gửi.</p>
-<a class="btn" id="ngaySend" href="hoi-thay.html" style="display:flex;align-items:center;justify-content:center;min-height:56px">Sang hỏi thầy với lời kể này · Lượt đầu miễn phí, hỏi thêm 10 điểm</a><!--kiemKhach1233--><!--kiemKhach0211b: bo khoi chia se them, trang da co mot khoi chia se san--></div>
+<a class="btn" id="ngaySend" href="hoi-thay.html" style="display:flex;align-items:center;justify-content:center;min-height:56px">Sang hỏi thầy với lời kể này · Lượt đầu miễn phí, hỏi thêm 10 điểm</a><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--khachThuLuan2118--><!--kiemKhach1233--><!--kiemKhach0211b: bo khoi chia se them, trang da co mot khoi chia se san--></div>
 </section>
 <script>/*queNgay1850 chon ngay du du kien, hai phuong an, tach tin nguong voi lich thuc te*/
 (function(){
@@ -89,7 +90,7 @@ if($("ngayTu")&&!$("ngayTu").value)$("ngayTu").value=vnToday1400();/*kiemKhach14
 if($("ngayDen")&&!$("ngayDen").value)$("ngayDen").value=vnPlus1400(7);/*kiemKhach1400*/
 function loi(msg,el){/*kiemKhach2243: loi chi hien canh o sai, khong trung duoi nut*/var m=$("ngayMsg");if(m)m.textContent="";/*kiemKhach2118: loi hien ngay canh o sai, khach thay ly do tai cho*/var e=document.getElementById("ngayLoiTaiCho");if(!e){e=document.createElement("p");e.id="ngayLoiTaiCho";e.setAttribute("role","alert");e.style.cssText="color:#A33E22!important;font-weight:700;font-size:17px;line-height:1.55;margin:8px 0 0"}if(el&&el.parentNode){el.parentNode.insertBefore(e,el.nextSibling);e.textContent=msg;el.style.setProperty("outline","3px solid #A33E22","important");el.setAttribute("aria-invalid","true");/*kiemKhach1557 kiemKhach1400*/try{el.focus({preventScroll:true})}catch(_){el.focus()}e.dataset.for1935=el.id||"";/*kiemKhach1935: loi bao thuoc ve dung o sai*/e.scrollIntoView({behavior:"smooth",block:"center"});}return null}
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}/*kiemKhach1935: chuan khung hoang chung dhCrisis1140*/
-function ngayCrisis1935(){return ["ngayViecKhac","ngayNoi","ngayTranh","ngayHuong"].some(function(id){var el=$(id);return el&&dhCrisis1140(el.value);});}/*kiemKhach1935*/
+function ngayCrisis1935(){return ["ngayViecKhac","ngayNoi","ngayTranh","ngayHuong","ngayKe"]/*khachThuLuan2118*/.some(function(id){var el=$(id);return el&&dhCrisis1140(el.value);});}/*kiemKhach1935*/
 function ngayCrisisShow1935(on){var b=$("crisisBox1935");if(b)b.hidden=!on;document.querySelectorAll("[data-dh-share],.dhShare").forEach(function(el){el.style.display=on?"none":"";});if(on){$("ngayPreview").hidden=true;if(b)b.scrollIntoView({behavior:"smooth",block:"center"});}}/*kiemKhach1935: khung hoang an xem truoc + chia se, het khung hoang khoi phuc*/
 function compose(){
  var viec=$("ngayViec").value,khac=viec==="Việc khác"?$("ngayViecKhac").value.trim():"",noi=$("ngayNoi").value.trim();
@@ -97,7 +98,7 @@ function compose(){
  var lich=document.querySelector('input[name="ngayLich"]:checked');lich=lich?lich.value:"duong";if(lich==="am"){am=$("ngayAm").value.trim();nhuan=$("ngayNhuan").checked;}
  if(ngayCrisis1935()){ngayCrisisShow1935(true);return null;}/*kiemKhach1935: khung hoang truoc moi loi trong/sai, khong soan loi ke*/
  var khongHan=$("ngayKhongHan").checked,han=khongHan?"":$("ngayHan").value,/*kiemKhach1559: o han an thi khong lay gia tri cu*/tranh=$("ngayTranh").value.trim();
- var nam=$("ngayNamSinh").value.trim(),huong=$("ngayHuong").value.trim();
+ var nam=$("ngayNamSinh").value.trim(),huong=$("ngayHuong").value.trim(),ke=$("ngayKe")?$("ngayKe").value.trim():"";/*khachThuLuan2118*/
  if(viec==="Việc khác"&&!khac)return loi("Con ghi rõ việc con định làm giúp thầy nhé, rồi thầy mới chọn ngày đúng việc được.",$("ngayViecKhac"));
  if(tu&&den&&den<tu)return loi("Ngày cuối con ghi đang trước ngày bắt đầu. Thầy giữ nguyên như con ghi, con kiểm lại hai ô ngày giúp thầy nhé.",$("ngayDen"));/*kiemKhach2328*/
  if(!noi)return loi("Con ghi nơi diễn ra giúp thầy nhé, chỉ cần tỉnh thành thôi, con đừng ghi địa chỉ chi tiết.",$("ngayNoi"));
@@ -125,7 +126,7 @@ function compose(){
   +(am?" Ngày âm lịch con đang nhắm: "+am+(nhuan?", thuộc tháng nhuận":"")+".":" Con chưa nhắm ngày âm lịch nào.")
   +(han?" Hạn bắt buộc phải xong trước "+vn(han)+".":(khongHan?" Con không có hạn bắt buộc.":""))
   +(tranh?" Con cần tránh: "+tranh+".":"")+(nam?" Năm sinh của người chính: "+nam+".":"")
-  +(huong?" Hướng cửa chính: "+huong+".":"");
+  +(huong?" Hướng cửa chính: "+huong+".":"")+(ke?" Việc con đang cân nhắc: "+ke:"");/*khachThuLuan2118*/
  var q="Thầy xem ngày giúp con ạ. "+basis /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
   +" Thầy cho con hai lựa chọn ngày trong khoảng con làm được, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng nhé."+(han?" Cả hai lựa chọn đều phải trước hạn bắt buộc "+vn(han)+" giúp con nhé.":"");/*kiemKhach1559*/
  return {basis:basis,q:q};
@@ -140,7 +141,7 @@ $("ngayGo").onclick=function(){
  $("ngayMsg").style.removeProperty("color");$("ngayMsg").textContent="Thầy soạn xong lời kể ở ngay dưới đây, con đọc lại giúp thầy nhé.";/*kiemKhach1559*//*kiemKhach2328*/$("ngayPreview").hidden=false;$("ngayPreview").style.display="block";
  $("ngayPreview").scrollIntoView({behavior:"smooth",block:"start"});
 };
-["ngayViec","ngayViecKhac","ngayNoi","ngayTu","ngayDen","ngayAm","ngayNhuan","ngayHan","ngayKhongHan","ngayTranh","ngayNamSinh","ngayHuong"].forEach(function(id){
+["ngayViec","ngayViecKhac","ngayNoi","ngayTu","ngayDen","ngayAm","ngayNhuan","ngayHan","ngayKhongHan","ngayTranh","ngayNamSinh","ngayHuong","ngayKe"]/*khachThuLuan2118*/.forEach(function(id){
  var el=$(id);if(el)el.addEventListener("input",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;var _e=document.getElementById("ngayLoiTaiCho");if(_e&&_e.dataset.for1935===el.id)_e.textContent="";/*kiemKhach1935: go o khac khong xoa loi bao o con sai*/el.style.removeProperty("outline");el.removeAttribute("aria-invalid");/*kiemKhach1557 kiemKhach1400*/toggleNgay();if(!ngayCrisis1935())ngayCrisisShow1935(false);/*kiemKhach1935: sua chu het khung hoang an hop 115 + khoi phuc chia se*/});});
 document.querySelectorAll('input[name="ngayLich"]').forEach(function(el){
  el.addEventListener("change",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;var _e2=document.getElementById("ngayLoiTaiCho");if(_e2&&_e2.dataset.for1935===el.id)_e2.textContent="";/*kiemKhach1935*/el.style.removeProperty("outline");el.removeAttribute("aria-invalid");/*kiemKhach1400: chon ngay tren lich chi ban change cung xoa loi*/toggleNgay();});});

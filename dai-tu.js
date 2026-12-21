@@ -54,13 +54,13 @@ if(/tu-vi-online\.html$/.test(path)){
     h1.parentNode.insertBefore(st,h1.nextSibling);}
 }
 /* bài viết: hỏi tiếp đúng ngữ cảnh cuối bài */
-if(/\/baiviet\/.+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*kiemKhach0727: 404 khong chen khoi bai viet*/
-  var art=document.querySelector("article")||document.querySelector("main");
+if(/\/baiviet\/(?!index\.html$).+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*kiemKhach0727: 404 khong chen khoi bai viet*//*kiemKhach2122: danh muc baiviet/index.html khong chen hop cuoi bai vao the card dau tien*/
+  var art=document.querySelector("article:not(.card)")||document.querySelector("main");/*kiemKhach2122*/
   if(art){var title=(document.querySelector("h1")||{}).textContent||"bài này";
     var box=el('<section class="dt-card"><h2>Điều cần nhớ</h2>'+
       '<p>Con đọc xong mà còn vướng, cứ hỏi thầy tiếp đúng việc trong bài. Lượt đầu miễn phí, hỏi thêm 10 điểm.</p>'+
       '<p><a class="btn" href="../hoi-thay.html?hoi='+encodeURIComponent("Thầy ơi, con vừa đọc bài "+title.trim()+", con muốn hỏi thêm ạ")+
-      '" style="display:inline-flex;align-items:center;padding:0 22px;background:#A33E22;color:#fff;text-decoration:none">Hỏi thầy về bài này</a></p></section>');
+      '" style="display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;background:#A33E22;color:#fff;text-decoration:none">Hỏi thầy về bài này · Lượt đầu miễn phí, hỏi thêm 10 điểm</a></p></section>');/*kiemKhach2122: gia ghi tren chinh nut*/
     art.appendChild(box);}
 }
 })();
