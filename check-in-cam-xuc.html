@@ -9,7 +9,7 @@
 <p class="lienket"><a href="hoi-thay.html">Hỏi thầy thêm về việc của con · Lượt đầu miễn phí, hỏi thêm 10 điểm</a> · <a href="xem-que.html">Xem các cách xem khác</a></p>
 <div data-dh-share="Nhìn lại lòng con — Đồng Hành Tâm Linh"></div>
 <footer><p><a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a></p><p style="font-size:12px;opacity:.75">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer><!--kiemKhach2051--></main>
-<script src="ui.js?v=20261221kiemKhach2113" defer></script><script src="dai-tu.js?v=20261221hoiThemTaiCho2205" defer></script><script src="tinh-nang.js?v=20261221khachThuLuan2158" defer></script><script src="share.js?v=20261221kiemKhach2130" defer></script>
+<script src="ui.js?v=20261221tachVietAnh2245" defer></script><script src="dai-tu.js?v=20261221kiemKhach2258" defer></script><script src="tinh-nang.js?v=20261221khachThuLuan2238" defer></script><script src="share.js?v=20261221kiemKhach2130" defer></script>
 <script>/*docx19p3-checkin*/
 function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
  var raw=(s||'').toLowerCase();
@@ -88,7 +88,9 @@ function p3XoaCheckin(btn){
 <script>/*kiemKhach1432: sua chu/cam xuc/che do thi an hop xem truoc doan gui cu, sua het khung hoang thi an hop 115 + hien lai gia/chia se*/
 (function(){var pv=document.getElementById('p3Preview'),cr=document.getElementById('p3Crisis'),ghi=document.getElementById('ghiChu');
 function doi1432(){if(pv&&!pv.hidden)pv.hidden=true;
- if(cr&&!cr.hidden&&ghi&&!p3NguyCap(ghi.value)){cr.hidden=true;p3HienBanThem();}}
+ /*kiemKhach2250: go khung hoang hien hop 115 + an gia/chia se/ket qua ngay, sua an toan khoi phuc*/
+ if(cr&&ghi&&p3NguyCap(ghi.value)){var _was=cr.hidden;cr.hidden=false;var _kq=document.getElementById('kq');if(_kq){_kq.hidden=true;delete _kq.dataset.done;delete _kq.dataset.err;}p3AnBanThem();if(_was)cr.scrollIntoView({behavior:'smooth',block:'center'});}
+ else if(cr&&!cr.hidden&&ghi&&!p3NguyCap(ghi.value)){cr.hidden=true;p3HienBanThem();}}
 if(ghi)ghi.addEventListener('input',doi1432);
 document.querySelectorAll('input[name="cam"],input[name="p3mode"]').forEach(function(r){r.addEventListener('change',doi1432);});})();
 </script></body></html>

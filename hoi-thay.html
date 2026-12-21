@@ -641,7 +641,7 @@ function cleanHist1615(a){/*kiemKhach1615: loc lich su sai kieu + go cau khung h
  if(!Array.isArray(a))return[];
  return a.filter(m=>m&&typeof m.text==="string"&&m.text.trim()&&(m.role==="user"||m.role==="model")&&!isCrisis(m.text))
   .map(m=>({role:m.role,text:m.text.slice(0,4000)}));}
-$("crisisOk").onclick=()=>{$("crisis").style.display="none";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
+$("crisisOk").onclick=()=>{delete $("crisis").dataset.typing2258;/*kiemKhach2258*/$("crisis").style.display="none";var _sh=document.querySelector("[data-dh-share]");if(_sh)_sh.style.display="";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
 
 const FALLBACK=[
  "Thầy nghe con đây. Điều gì đang làm lòng con nặng nhất lúc này?",
@@ -1109,6 +1109,7 @@ $("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim
   if(busy){setTalkStatus("Thầy đang trả lời, con chờ thầy một chút nhé.");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
 document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;/*kiemKhach0211: chip chi ghi san vao o ke, con doc lai roi tu bam Gui, khong gui ngay de mat nhap dang go*/var m=$("composerMsg");/*kiemKhach0211b: dang go do thi giu nguyen nhap, khong ghi de im lang*/if(input.value.trim()&&input.value.trim()!==b.textContent.trim()){if(m){m.style.color="#A33E22";m.textContent="Con đang ghi dở trong ô kể nên thầy giữ nguyên lời của con, chưa ghi đè ý gợi ý. Con gửi lời đang ghi, hoặc xoá hết rồi chọn lại ý gợi ý nhé.";}}else{input.value=b.textContent.trim();input.dispatchEvent(new Event("input",{bubbles:true}));if(m){m.style.color="#173831";m.textContent="Thầy ghi sẵn ý này vào ô kể rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Lượt đầu miễn phí.";var _t=m.textContent;setTimeout(function(){if(m.textContent===_t)m.textContent="";},6000);}/*kiemKhach0003: loi bao chip tu tat sau 6 giay, khong che chu*/}input.focus();input.scrollIntoView({behavior:"smooth",block:"center"});});
+input.addEventListener("input",()=>{/*kiemKhach2258: go khung hoang hien hop 115 + an goi y/chia se ngay, sua an toan khoi phuc*/var cr=$("crisis");if(!cr)return;var sh=document.querySelector("[data-dh-share]");var ch=$("chips");if(isCrisis(input.value)){var was=cr.style.display!=="block";if(cr.dataset.typing2258!=="1"){cr.dataset.typing2258="1";cr.dataset.chips2258=(ch&&ch.style.display!=="none")?"1":"";}cr.style.display="block";if(sh)sh.style.display="none";if(ch)ch.style.display="none";if(was)cr.scrollIntoView({behavior:"smooth",block:"center"});}else if(cr.dataset.typing2258==="1"){delete cr.dataset.typing2258;cr.style.display="none";if(sh)sh.style.display="";if(ch&&cr.dataset.chips2258==="1")ch.style.display="";delete cr.dataset.chips2258;}});
 input.addEventListener("input",()=>{/*kiemKhach1615: giu nhap ke do trong phien, khung hoang/khong luu thi xoa*/
   try{const v=input.value;if(v.trim()&&!guestNoSave()&&!isCrisis(v))sessionStorage.setItem("dhtl_draft_composer1615",v.slice(0,2000));
    else sessionStorage.removeItem("dhtl_draft_composer1615");}catch(e){}
@@ -1835,5 +1836,5 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach2130" defer></script>
-<script src="dai-tu.js?v=20261221kiemToi2300" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body>
+<script src="dai-tu.js?v=20261221kiemKhach2258" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body>
 </html>

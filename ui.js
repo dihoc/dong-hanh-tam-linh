@@ -35,31 +35,22 @@ var ICONS={
 /* Trang ngoại ngữ theo đường dẫn; trang chủ theo tiếng khách đã chọn */
 var LANG=(document.documentElement.lang||"vi").toLowerCase();
 var seg=location.pathname.split("/")[1];
-if(["en","th","ko","ja","es","fil","fr","pt","hi","zh-tw"].indexOf(seg)>-1)LANG=seg;
-else{try{var _ql=new URLSearchParams(location.search).get("lang");if(_ql&&["vi","en","th","ko","ja","es","fil","fr","hi","pt","zh-tw"].indexOf(_ql)>-1/*kiemKhach0955*//*kiemKhach0326b*/){LANG=_ql;localStorage.setItem("dhtl_lang",_ql)}else LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
-LANG=String(LANG||"vi").toLowerCase();if(["vi","en","th","ko","ja","es","fil","fr","hi","pt","zh-tw"].indexOf(LANG)<0)LANG="vi";/*kiemKhach1420: tieng luu hong/hoa khong keo menu/link sang tieng khac*/
+if(seg==="en")LANG="en";/*enKiem2256*/
+else{try{var _ql=new URLSearchParams(location.search).get("lang");if(_ql&&["vi","en"].indexOf(_ql)>-1/*kiemKhach0955*//*kiemKhach0326b*/){LANG=_ql;localStorage.setItem("dhtl_lang",_ql)}else LANG="vi"}catch(e){}}
+LANG=String(LANG||"vi").toLowerCase();if(["vi","en"].indexOf(LANG)<0)LANG="vi";/*kiemKhach1420: tieng luu hong/hoa khong keo menu/link sang tieng khac*/
 if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
 var LBL={
  vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",teacher:"Hỏi thầy",login:"Đăng nhập",account:"Tài khoản của con" /*bangThuong1959*/,nav:"Điều hướng chính",top:"Lên đầu trang"},
- en:{home:"Home",ask:"Readings",chart:"My chart",book:"Articles",teacher:"Ask the teacher",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"},
- th:{home:"หน้าแรก",ask:"ดูดวง",chart:"ดวงของฉัน",book:"บทความ",teacher:"ถามอาจารย์",login:"เข้าสู่ระบบ",account:"บัญชีของคุณ",nav:"เมนูหลัก",top:"กลับขึ้นด้านบน"},
- ko:{home:"홈",ask:"점보기",chart:"내 차트",book:"글",teacher:"선생님께 묻기",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
- ja:{home:"ホーム",ask:"占い",chart:"私の星図",book:"記事",teacher:"先生に聞く",login:"ログイン",account:"あなたのアカウント",nav:"メインメニュー",top:"トップへ戻る"},
- es:{home:"Inicio",ask:"Lecturas",chart:"Mi carta",book:"Artículos",teacher:"Preguntar al maestro",login:"Iniciar sesión",account:"Tu cuenta",nav:"Navegación principal",top:"Volver arriba"},
- fil:{home:"Simula",ask:"Pagbasa",chart:"Aking tsart"/*kiemKhach0955*/,book:"Mga artikulo",teacher:"Magtanong",login:"Mag-log in",account:"Iyong account",nav:"Pangunahing nabigasyon",top:"Bumalik sa itaas"},
- fr:{home:"Accueil",ask:"Tirages",chart:"Mon thème",book:"Articles",teacher:"Demander",login:"Se connecter",account:"Votre compte",nav:"Navigation principale",top:"Retour en haut"},
- pt:{home:"Início",ask:"Leituras",chart:"Meu mapa",book:"Artigos",teacher:"Perguntar",login:"Entrar",account:"Sua conta",nav:"Navegação principal",top:"Voltar ao topo"},
- hi:{home:"होम",ask:"पठन",chart:"मेरी कुंडली",book:"लेख",teacher:"गुरु से पूछें",login:"लॉग इन",account:"आपका खाता",nav:"मुख्य नेविगेशन",top:"ऊपर जाएं"},
- "zh-tw":{home:"首頁",ask:"占卜",chart:"我的星盤",book:"文章",teacher:"問老師",login:"登入",account:"您的帳戶",nav:"主要導覽",top:"回到頂部"}
+ en:{home:"Home",ask:"Readings",chart:"My chart",book:"Articles",teacher:"Ask the teacher",login:"Log in",account:"Your account",nav:"Main navigation",top:"Back to top"}
 };
 var T=LBL[LANG]||LBL.vi;
 var loggedIn=false;
 try{loggedIn=!!localStorage.getItem("dhtl_session")&&!!JSON.parse(localStorage.getItem("dhtl_account")||"null")}catch(e){}
 /* Trang ngoại ngữ: giữ tiếng đã chọn khi về trang chủ hỏi việc/lá số/tài khoản */
 /* 5 tiếng live giữ tiếng; trang chờ dẫn bản English như nút đăng nhập */
-var q=LANG==="vi"?"":("?lang="+((["en","th","ko","ja","es"].indexOf(LANG)>-1)?LANG:"en"));
+var q=LANG==="vi"?"":("?lang="+((["en"].indexOf(LANG)>-1)?LANG:"en"));
 var ITEMS=[
- {key:"home",label:T.home,href:base+"./",icon:ICONS.home},
+ {key:"home",label:T.home,href:base+"./"+q,icon:ICONS.home},/*kiemKhach2225*/
  {key:"ask",label:T.ask,href:base+"xem-que.html"+q,icon:ICONS.ask},
  {key:"chart",label:T.chart,href:base+"tu-vi-online.html"+q,icon:ICONS.chart},
  {key:"teacher",label:T.teacher,href:base+"hoi-thay.html"+q,icon:ICONS.mic},/*kiemKhach0326: menu day muc 4 Hoi thay moi tieng*/
@@ -211,8 +202,10 @@ if(window.visualViewport){var vv=window.visualViewport;var chk=function(){if(vv.
 (function(){"use strict";
 var path=location.pathname;
 if(path==="/"||path==="/index.html")return;
-var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("dhtl_lang")||"vi"}catch(e){}
-if(["vi","en","th","ko","ja","es","fil","fr","hi","pt","zh-tw"].indexOf(lang)<0)lang="vi";/*kiemKhach0955*/
+var seg2225=path.split("/")[1];var isLangHome=/^\/en\/(index\.html)?$/.test(path);/*kiemKhach2225*/
+var lang="vi";try{lang=(["en"].indexOf(seg2225)>-1?seg2225:null)||new URLSearchParams(location.search).get("lang")||"vi"}catch(e){}
+if(["vi","en"].indexOf(lang)<0)lang="vi";/*kiemKhach0955*/
+var linkLang=["en"].indexOf(lang)>-1?lang:"en";/*kiemKhach2225: tieng cho dan ban English nhu nut CTA*/
 var NOTE={en:"Some parts of this page are still in Vietnamese. The teacher is translating them gradually.",
  th:"บางส่วนของหน้านี้ยังเป็นภาษาเวียดนาม ครูกำลังแปลให้ทีละน้อย",
  ko:"이 페이지의 일부는 아직 베트남어입니다. 선생님이 조금씩 번역하고 있습니다.",
@@ -223,11 +216,10 @@ var NOTE={en:"Some parts of this page are still in Vietnamese. The teacher is tr
  hi:"इस पृष्ठ के कुछ भाग अभी वियतनामी में हैं। गुरु इन्हें धीरे-धीरे अनुवाद कर रहे हैं।",
  pt:"Algumas partes desta página ainda estão em vietnamita. O mestre está a traduzi-las pouco a pouco.",
  "zh-tw":"本頁部分內容仍為越南文，老師正在逐步翻譯。"};/*kiemKhach0955*/
-var LANGS=[["vi","Tiếng Việt"],["en","English"],["th","ไทย"],["ko","한국어"],["ja","日本語"],["es","Español"],["fil","Filipino","/fil/"],["fr","Français","/fr/"],["hi","हिन्दी","/hi/"],["pt","Português","/pt/"],["zh-tw","繁體中文","/zh-tw/"]];/*kiemKhach0955*/
 function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
 ready(function(){
  var main=document.querySelector("main")||document.body;
- if(lang!=="vi"&&NOTE[lang]&&!document.querySelector(".dh-lang-note")){
+ if(lang!=="vi"&&!isLangHome&&NOTE[lang]&&!document.querySelector(".dh-lang-note")){/*kiemKhach2225*/
   var n=document.createElement("p");n.className="dh-lang-note";n.textContent=NOTE[lang];
   n.style.cssText="background:#FFF6E3;color:#173831;border:1px solid #E4D9C4;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.55;margin:12px auto;max-width:760px";
   main.insertBefore(n,main.firstChild);
@@ -241,22 +233,8 @@ ready(function(){
   if(T){var key=(/^\/baiviet\/[^/]+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title))?"article":path.replace(/^\//,"").replace(/\.html$/,"").replace(/\/$/,"");
    if(T[key])document.title=T[key]+" — Đồng Hành Tâm Linh";}
  }
- if(lang!=="vi"){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href")||"";if(/^(https?:|mailto:|tel:|#)/.test(h)||h.indexOf("lang=")>-1)return;if(/(\.html|\/|^\.\/$|^\.\.\/$)/.test(h))a.setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"lang="+lang);});}/*kiemKhach0113c*/
- var foot=document.querySelector("footer");
- if(foot&&!document.querySelector(".dh-lang-row")){
-  var row=document.createElement("nav");row.className="dh-lang-row";row.setAttribute("aria-label","Language");
-  row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0";
-  LANGS.forEach(function(L){
-   var a=document.createElement("a");a.textContent=L[1];
-   a.href=L[2]||(path+(L[0]==="vi"?"":"?lang="+L[0]));/*kiemKhach0955*/
-   a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 14px;border:1px solid #cbbd93;border-radius:999px;color:#173831;background:#fff;font-size:16px;font-weight:700;text-decoration:none"+(L[0]===lang?";background:#173831;color:#FFFBF3":"");
-   a.addEventListener("click",function(){try{localStorage.setItem("dhtl_lang",L[0])}catch(e){}});
-   row.appendChild(a);
-  });
-  foot.appendChild(row);
-  /*kiemKhach0839: an nav ma tieng tinh, tranh hai menu chon tieng trung nhau*/
-  foot.querySelectorAll("nav").forEach(function(n){if(n!==row&&n.querySelector("a[hreflang]"))n.style.display="none";});
- }
+ if(lang!=="vi"){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href")||"";if(/^(https?:|mailto:|tel:|#)/.test(h)||h.indexOf("lang=")>-1)return;if(/(\.html|\/|^\.\/$|^\.\.\/$)/.test(h))a.setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"lang="+linkLang);});}/*kiemKhach0113c kiemKhach2225*/
+ /*tachVietAnh2245: khong hang chon tieng, Viet/Anh tach rieng*/
  /* Bai viet: chia se + hoi san + phap ly chan bai */
  if(/^\/baiviet\/[^/]+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*kiemKhach0543b: 404 khong chen chia se bai viet*/
   var h1=document.querySelector("h1");
@@ -337,12 +315,11 @@ ready(function(){
   if(/^\/baiviet\//.test(path)){/*kiemKhach0417b bai viet: an thanh tren + nav chan cu*/
    var nf=foot.querySelector("nav.foot");if(nf)nf.style.display="none";
    var hs=document.querySelector("header.site");if(hs)hs.style.display="none";}
-  var base=(/\/baiviet\//.test(path)||/^\/(en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(path))?"../":"";/*kiemKhach0955*/
-  var lang="";try{var q=new URLSearchParams(location.search).get("lang");
-   if(q&&q!=="vi")lang="?lang="+q;}catch(e){}
+  var base=(/\/baiviet\//.test(path)||/^\/en\//.test(path))?"../":"";/*kiemKhach0955*/
   /*kiemKhach0839: nhan bo ba phap ly theo tieng khach, ke ca trang /en/ /ja/ khong co ?lang=*/
   var seg=path.split("/")[1];var tl=seg;
   try{var tq=new URLSearchParams(location.search).get("lang");if(tq)tl=tq;}catch(e){}
+  var lang=(["en"].indexOf(tl)>-1)?("?lang="+tl):"";/*kiemKhach2225*/
   var TL={en:["Articles","About","Privacy","Terms","Refunds"],th:["บทความ","เกี่ยวกับเรา","ความเป็นส่วนตัว","เงื่อนไข","การคืนแต้ม"],ko:["글","소개","개인정보","이용 약관","환불"],ja:["記事","私たちについて","プライバシー","利用規約","返金"],es:["Artículos","Nosotros","Privacidad","Términos","Reembolsos"],fil:["Mga artikulo","Tungkol sa amin","Pagkapribado","Mga tuntunin","Refund ng puntos"],fr:["Articles","À propos","Confidentialité","Conditions","Remboursement"],hi:["लेख","हमारे बारे में","गोपनीयता","शर्तें","अंक वापसी"],pt:["Artigos","Sobre nós","Privacidade","Termos","Reembolso"],"zh-tw":["文章","關於我們","隱私","條款","點數退款"]}[tl]||["Bài viết","Giới thiệu","Riêng tư","Điều khoản","Hoàn tiền"];/*kiemKhach0955*/
   var trio=[[base+"baiviet/",TL[0]],[base+"gioi-thieu.html",TL[1]],
             [base+"chinh-sach-rieng-tu.html",TL[2]],
@@ -386,15 +363,15 @@ ready(function(){
 (function(){if(location.pathname==="/"||location.pathname==="/index.html")return;
  function go(){if(!document.querySelector("[data-dh-share]"))return;
   if(document.querySelector('script[src*="share.js"]'))return;
-  var base=/^\/(baiviet|en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(location.pathname)?"../":"";
+  var base=/^\/(baiviet|en)\//.test(location.pathname)?"../":"";
   var sc=document.createElement("script");sc.src=base+"share.js?v=20261221kiemKhach2130"/*pdfKetQua1625*/;sc.defer=true;document.body.appendChild(sc);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 
 /*lll1213: lll = Lang nghe Luan giai Long an, chan trang trang con, trang chu nguyen*/
 (function(){if(location.pathname==="/"||location.pathname==="/index.html")return;
  function fix(){var foot=document.querySelector("footer");if(!foot||foot.querySelector(".dh-lll1213"))return;
-  var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("dhtl_lang")||"vi"}catch(e){}
-  if(lang!=="vi")return;
+  var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||"vi"}catch(e){}
+  if(lang!=="vi"||["en"].indexOf(location.pathname.split("/")[1])>-1)return;/*kiemKhach2225*/
   var d=document.createElement("p");d.className="dh-lll1213";
   d.textContent="lll.vn — Lắng nghe · Luận giải · Lòng an";
   d.style.cssText="font-weight:700;font-size:16px;margin:10px 0 2px;color:inherit";
@@ -403,7 +380,7 @@ ready(function(){
 
 /*ngayAm1240: trang con hien ngay am tren dau, bam xem chi tiet ngay, trang chu nguyen*/
 (function(){if(location.pathname!=="/xem-que.html")return;/*lichAmXemQue1531: lich am chi o muc Xem que*/
- var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("dhtl_lang")||"vi"}catch(e){}
+ var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||"vi"}catch(e){}
  if(lang!=="vi")return;
  function jd(dd,mm,yy){var a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;return dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045}
  function nm(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;var J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;var C=0.1734*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr)-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(2*Mp*dr)-0.0004*Math.sin(3*Mp*dr)+0.0104*Math.sin(2*F*dr)-0.0051*Math.sin((M+Mp)*dr)-0.0074*Math.sin((M-Mp)*dr)+0.0004*Math.sin((2*F+M)*dr)-0.0004*Math.sin((2*F-M)*dr)-0.0006*Math.sin((2*F+Mp)*dr)+0.0010*Math.sin((2*F-Mp)*dr)+0.0005*Math.sin((2*Mp+M)*dr);var dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return J+C-dt}

@@ -114,20 +114,60 @@ function lapBan(dt){ /* dt: Date giờ Việt Nam (đã quy đổi múi giờ �
 var MON_Y={Khai:'cửa mở, việc thông, hợp khởi sự và gặp người quyết',Hưu:'cửa nghỉ, hợp chờ, dưỡng sức, gặp gỡ nhẹ',Sinh:'cửa sinh tài, hợp làm ăn, cầu tài, khởi việc có lợi',Thương:'cửa thương tổn, dễ va chạm, tranh cãi, hợp đòi nợ nhưng kỵ ký kết vội',Đỗ:'cửa đóng, việc tắc, hợp giữ kín, phòng thủ',Cảnh:'cửa cảnh, hợp trình bày, thi cử, giấy tờ nhưng dễ phô trương quá mức',Tử:'cửa tử, việc ngưng trệ, kỵ khởi sự lớn',Kinh:'cửa kinh sợ, dễ lo lắng, thị phi, hợp kiện tụng đòi quyền'};
 var SAO_Y={'Thiên Bồng':'sao mạo hiểm, liều và biến động','Thiên Nhuế':'sao bệnh tật, trì trệ, cần chăm gốc','Thiên Xung':'sao xung động, nhanh, hợp hành động dứt khoát','Thiên Phụ':'sao văn thư, học hành, người đỡ','Thiên Cầm':'sao trung chính, giữ trục','Thiên Tâm':'sao y dược, mưu trí, người quyết sáng','Thiên Trụ':'sao phá hoại, miệng lưỡi, tranh chấp','Thiên Nhậm':'sao gánh vác, bền bỉ, tài lộc chậm chắc','Thiên Anh':'sao hỏa, danh tiếng, nóng vội'};
 var THAN_Y={'Trực Phù':'thần chủ việc, nơi quyền quyết tụ lại','Đằng Xà':'thần dây dưa, việc dễ vòng vo khó dứt','Thái Âm':'thần ẩn, hợp làm kín, nhờ người sau màn','Lục Hợp':'thần hòa hợp, hợp đàm phán, ký kết, mai mối','Bạch Hổ':'thần cứng rắn, dễ va chạm quyền lực','Huyền Vũ':'thần mờ ám, coi chừng lời hứa thiếu giấy tờ','Cửu Địa':'thần giữ, hợp thủ, tích lũy, chờ thời','Cửu Thiên':'thần bay cao, hợp mở rộng, đi xa, phô trương'};
-function luan(b,viec){
- var phu=b.cung[b.trucPhuCung],su=b.cung[b.trucSuCung];
+function luan(b,viec){ /* khachThuLuan1824 */
  var ngay=b.cung[b.canNgayCung],gio=b.cung[b.canGioCung];
- var cat=b.trucSu==='Sinh'||b.trucSu==='Khai'||b.trucSu==='Hưu';
- var hung=b.trucSu==='Tử'||b.trucSu==='Kinh';
- var cungTxt=function(c){var o=b.cung[c];return 'cung '+c+' ('+CUNG[c]+'), '+o.mon+' môn, '+o.sao+', thần '+o.than+(o.cach?', cách '+o.cach:'');};
+ var HANH={1:'Thủy',2:'Thổ',3:'Mộc',4:'Mộc',6:'Kim',7:'Kim',8:'Thổ',9:'Hỏa'};
+ var KHAC={'Mộc':'Thổ','Thổ':'Thủy','Thủy':'Hỏa','Hỏa':'Kim','Kim':'Mộc'};
+ var diem=0;
+ if(b.trucSu==='Sinh'||b.trucSu==='Khai'||b.trucSu==='Hưu')diem+=2;
+ if(b.trucSu==='Tử'||b.trucSu==='Kinh')diem-=2;
+ if(gio.mon==='Sinh'||gio.mon==='Khai'||gio.mon==='Hưu')diem+=1;
+ if(gio.mon==='Tử'||gio.mon==='Kinh'||gio.mon==='Thương')diem-=1;
+ var hCon=HANH[b.canNgayCung],hViec=HANH[b.canGioCung];
+ if(hCon&&hViec&&KHAC[hCon]===hViec)diem+=1;
+ if(hCon&&hViec&&KHAC[hViec]===hCon)diem-=1;
+ var v=String(viec||'');
+ var ab=/đường\s*A/i.test(v)&&/đường\s*B/i.test(v);
+ var han=(v.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/)||[])[0]||'';
+ var so=function(re){var m=v.match(re);return m?parseFloat(String(m[1]).replace(',','.')):null;};
+ var danh=so(/dành(?: được)?\s*([\d.,]+)\s*triệu/i);
+ var gop=so(/góp\s*([\d.,]+)\s*triệu/i);
+ var chia=so(/chia\s*([\d.,]+)\s*triệu/i);
+ var chi=so(/chi cố định\s*([\d.,]+)\s*triệu/i);
+ var fmt=function(n){return (Math.round(n*10)/10).toString().replace('.',',');};
+ var tinh=[];
+ if(danh!==null&&gop!==null&&danh>=gop){
+  tinh.push('góp '+fmt(gop)+' triệu thì con còn lại '+fmt(danh-gop)+' triệu');
+  if(chi) tinh.push('khoản chi cố định '+fmt(chi)+' triệu mỗi tháng con kể thì phần còn lại đủ khoảng '+fmt((danh-gop)/chi)+' tháng');
+ }
+ if(gop!==null&&chia) tinh.push('lời hứa chia '+fmt(chia)+' triệu mỗi tháng thì khoảng '+fmt(gop/chia)+' tháng mới hoàn đủ số tiền góp, chưa tính rủi ro');
+ var cua=function(mon){return {'Sinh':'cửa tiền và sự sinh sôi','Khai':'cửa mở việc, gặp người quyết','Hưu':'cửa nghỉ, hợp chờ và dưỡng sức','Thương':'cửa buôn bán nhưng dễ va chạm phần của ai','Đỗ':'cửa đóng, việc dễ tắc','Cảnh':'cửa trình bày, dễ nói cho đẹp hơn số thật','Tử':'cửa ngưng trệ, kỵ chốt việc lớn','Kinh':'cửa lo lắng, cần nói rõ và kiểm tra giấy tờ'}[mon]||'một cửa cần con kiểm chứng bằng việc thật';};
  var p=[];
- p.push('Kết luận trước (bàn này không chắc 100%, thầy luận tối đa theo thế bàn): việc '+(viec?'“'+viec+'”':'con hỏi')+' '+(cat?'có đường đi, nhưng chỉ đi được khi con chốt điều kiện kiểm chứng trước lúc gật đầu':hung?'chưa nên chốt việc lớn lúc này, điểm tắc phải gỡ trước đã':'ở thế giằng co, được hay không nằm ở điều kiện con đặt ra, không nằm ở lời hứa của bên kia')+'. Trực Phù '+b.trucPhu+' lạc '+cungTxt(b.trucPhuCung)+'; Trực Sử '+b.trucSu+' môn lạc '+cungTxt(b.trucSuCung)+'.');
- p.push('Phía con: can ngày '+b.canNgay+' nằm '+cungTxt(b.canNgayCung)+' — '+MON_Y[ngay.mon]+'; '+SAO_Y[ngay.sao]+'; '+THAN_Y[ngay.than]+'. Đây là thế của chính con trong việc này, con mạnh hay yếu ở đúng điểm ấy, đừng lấy cảm xúc nhất thời thay cho thế bàn.');
- p.push('Phía việc và bên kia: can giờ '+b.canGio+(b.canGio==='Giáp'?' ẩn theo '+b.anNghi:'')+' nằm '+cungTxt(b.canGioCung)+' — '+MON_Y[gio.mon]+'; '+SAO_Y[gio.sao]+'. Trực Sử '+b.trucSu+' môn cho nhịp việc: '+MON_Y[su.mon]+'.');
- p.push('Điểm nút của bàn: cách cục tại cung Trực Phù là '+(phu.cach||'không tên riêng')+', tại cung Trực Sử là '+(su.cach||'không tên riêng')+', tại cung can ngày là '+(ngay.cach||'không tên riêng')+'. Ba cách ấy là ba dấu thầy dựa vào, con đối chiếu với việc thật: dấu nào không khớp thực tế thì nói lại với thầy, bàn lập lại theo giờ hỏi mới chứ không ép việc theo bàn.');
- p.push('Thời điểm: tiết '+b.tiet+', '+b.nguyen+' nguyên, '+(b.duong?'Dương':'Âm')+' Độn '+b.cuc+' cục, tuần thủ '+b.tuanThu+' ẩn '+b.anNghi+'. Không vong giờ '+b.khongVong.gio+': cam kết rơi vào hai chi ấy dễ hứa mà chưa thành, con cần văn bản hoặc mốc kiểm chứng cụ thể, không nhận lời nói miệng.');
- p.push('Việc con làm tiếp: một, viết điều kiện được–chưa được thành con số và ngày hẹn do chính con đặt; hai, hỏi thẳng người giữ quyền quyết cuối và hạn họ trả lời; ba, chỉ tiến khi cam kết kiểm chứng được xuất hiện, chưa có thì lùi một nhịp giữ thế. Dấu hiệu luận đúng: bên kia đưa được cam kết có mốc; dấu hiệu luận sai: mọi thứ thông ngay không cần điều kiện, khi ấy con báo lại để thầy xem lại bàn.');
- p.push('Thầy hỏi con một điều: trong việc này, người giữ quyền quyết cuối là ai, và họ đã hứa điều gì có thể kiểm chứng được?');
+ if(ab){
+  var chonA=diem>=2;
+  p.push('Thầy chốt: con chọn đường '+(chonA?'A':'B')+' trước. '+(chonA
+   ?'Thế bàn nghiêng về phía việc có đường đi, nhưng con chỉ gật đầu khi giấy tờ và số liệu kiểm chứng được đã nằm trong tay con'+(han?' trước ngày '+han:'')+'. Điều duy nhất làm thầy đổi chốt: tới hạn ấy mà phía bên kia chưa đưa được giấy tờ, số liệu rõ ràng thì con quay về đường B, không gia hạn bằng lời hứa miệng.'
+   :'Thế bàn chưa sáng cho việc dồn tiền lúc này, con giữ tiền và giữ quyền quyết trước. Điều duy nhất làm thầy đổi chốt: phía bên kia đưa được giấy tờ và số liệu kiểm chứng được'+(han?' trước ngày '+han:'')+', ghi rõ phần của con và cách rút ra khi việc không như hứa, khi ấy con mới xét lại đường A.'));
+ }else{
+  p.push('Kết luận trước (bàn này không chắc 100%, thầy luận tối đa theo thế bàn): '+(diem>=2
+   ?'việc con hỏi có đường đi, nhưng con chỉ tiến khi điều kiện kiểm chứng được đã rõ trước lúc gật đầu.'
+   :diem<=-2?'việc con hỏi chưa nên chốt lớn lúc này, điểm tắc phải gỡ trước đã.'
+   :'việc con hỏi ở thế giằng co, được hay không nằm ở điều kiện con đặt ra, không nằm ở lời hứa của bên kia.'));
+ }
+ if(tinh.length) p.push('Thầy tính bằng đúng số con kể: '+tinh.join('; ')+'. Con nhìn ba con số ấy trước khi nghe bất kỳ lời hứa nào, vì đó là phần con thật sự đặt lên bàn.');
+ p.push('Phía con đang ở '+cua(ngay.mon)+'. '+(KHAC[hCon]===hViec
+  ?'Thế của con chủ động hơn phía việc, con giữ được quyền quyết nếu con không để ai thúc ép.'
+  :KHAC[hViec]===hCon?'Phía việc đang ép thế của con, con càng phải giữ tiền, giữ giấy tờ và không trả lời khi đang bị thúc.'
+  :'Thế của con và phía việc ngang nhau, bên nào có giấy tờ rõ hơn thì bên ấy giữ quyền quyết.'));
+ p.push('Phía việc và bên kia đang ở '+cua(gio.mon)+'. Nhịp việc lúc này là '+cua(b.trucSu)+', nên con quay về giấy tờ, con số và ngày hẹn cụ thể, không quyết chỉ bằng cảm xúc hay lời trình bày.');
+ p.push('Việc con làm tiếp'+(han?' trước ngày '+han:'')+': một, yêu cầu phía bên kia đưa giấy tờ và số liệu kiểm tra được, ghi rõ phần của con; hai, viết điều kiện được và chưa được thành con số của chính con; ba, chưa đủ hai điều trên thì con giữ phương án hiện tại, không dồn hết tiền vào một phía.');
+ p.push('Dấu hiệu luận đúng: '+(ab&&diem<2
+   ?'tới '+(han?'ngày '+han:'hạn con đặt')+' phía bên kia vẫn chưa đưa được giấy tờ, số liệu rõ ràng, hoặc cứ thúc con trả lời trước khi con kịp kiểm tra.'
+   :'phía bên kia đưa được cam kết có giấy tờ, con số và ngày hẹn rõ ràng đúng như đã hứa.')
+  +' Dấu hiệu luận sai: '+(ab&&diem<2
+   ?'phía bên kia đưa đủ giấy tờ, số liệu minh bạch và giữ đúng mọi mốc đã hẹn ngay từ đầu, khi ấy con báo lại để thầy xem lại bàn.'
+   :'mọi thứ thông ngay không cần điều kiện, hoặc giấy tờ đưa ra mập mờ khác hẳn lời hứa, khi ấy con báo lại để thầy xem lại bàn.'));
+ p.push('Thầy hỏi con một điều: trong việc này, người giữ quyền quyết cuối là ai, và họ đã hứa điều gì có thể kiểm chứng được bằng giấy tờ?');
  return p;}
 root.KyMon={lapBan:lapBan,luan:luan,CUNG:CUNG};
 if(typeof module!=='undefined')module.exports=root.KyMon;
