@@ -27,11 +27,13 @@ function init(cv, mini) {
     3D chi lop phu sau ong (z1, opacity .9, khong bat cham), sang hay
     den deu khong che duoc ong. v=true: canvas den/loi -> an canvas;
     v=false: canvas sang -> hien canvas sau ong. Ong khong bao gio an.*/
-  const fbShow = v => { if (!isTube) return; _fbShown = true;
-    if (_fb) { _fb.style.display = "flex"; _fb.style.opacity = "1";
-      _fb.style.visibility = "visible"; _fb.style.zIndex = "5"; }
+  /*canhChinh0734: ong tro xoa khoi khung dau, khong bao gio hien lai;
+    canh chinh altarStill hien ngay, 3D sang thi phu len, den/loi thi
+    an canvas de altarStill van la canh chinh, khong den trong*/
+  const fbShow = v => { if (!isTube) return; _fbShown = false;
+    if (_fb) { _fb.style.display = "none"; }
     cv.style.zIndex = "1"; cv.style.pointerEvents = "none";
-    cv.style.opacity = v ? "0" : "0.9";
+    cv.style.opacity = v ? "0" : "0.95";
     document.body.classList.toggle("xam3d-on", !v);
     document.body.classList.toggle("xam3d-fail", v); };
   /*ongSang0721: doc diem anh that ngay sau render (cung luot, buffer chua bi xoa).

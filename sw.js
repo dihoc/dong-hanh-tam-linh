@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy con. Việc nạp điểm và tài khoản
    vẫn cần mạng, thầy không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-runtime-v2'; /*swMangTruoc0733 cache moi, xoa sach ban cu*/ /*kiemKhach0730 zh-tw gia hien hanh + chia se*/ /*kiemKhach0720 share.js het vong lap observer*/ /*ongDuPhong0717 ep ban moi khi cache thieu marker*/ /*tocDo0659 cache on dinh, khong xoa ban da luu*/ /*banThoChinh0730*/
+var CACHE = 'dong-hanh-runtime-v3'; /*swMangTruoc0733+canhChinh0734 cache moi, xoa sach ban cu*/ /*kiemKhach0730 zh-tw gia hien hanh + chia se*/ /*kiemKhach0720 share.js het vong lap observer*/ /*ongDuPhong0717 ep ban moi khi cache thieu marker*/ /*tocDo0659 cache on dinh, khong xoa ban da luu*/ /*banThoChinh0730*/
 var CORE = ['/xem-que.html', '/tu-vi-online.html', '/hoi-thay.html', '/offline.html', '/giay.css?v=20261219m', '/dai-tu.css?v=20261220tieuDeDam1926', '/dai-tu.js?v=20261219xamCu1850', '/ui.css?v=20261218a', '/ui.js', '/share.js', '/logo.svg', '/manifest.webmanifest']; /*tocDo0659*/
 
 self.addEventListener('install', function (e) {
