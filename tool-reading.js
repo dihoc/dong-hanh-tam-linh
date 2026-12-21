@@ -111,8 +111,9 @@ window.DHToolReading={
    ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");
    if(!token()){loginBox(q,box);return;}
    box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
-   fetch(API+"/me",{headers:{"Authorization":"Bearer "+token()}})
-   .then(function(r){return r.json();})
+   var _cm1328=new AbortController();var _tm1328=setTimeout(function(){_cm1328.abort();},10000);/*kiemKhach1328*/
+   fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+token()}})
+   .then(function(r){clearTimeout(_tm1328);return r.json();})
    .then(function(d){
     if(!d||!d.ok||!d.user){loginBox(q,box);return;}
     var bal=d.user.points;
@@ -132,7 +133,7 @@ window.DHToolReading={
     });
     document.getElementById("toolSend").addEventListener("click",function(){sendAsk(q);});
    })
-   .catch(function(){
+   .catch(function(){clearTimeout(_tm1328);
     box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';
    });
   }
@@ -144,10 +145,11 @@ window.DHToolReading={
    box.innerHTML='<p class="palmNote">Thầy đang nghĩ cho con…</p>';
    var hist=[{role:"user",text:opts.contextText||"Con vừa nhờ thầy xem giúp con."},
     {role:"model",text:readingText()},{role:"user",text:q}];
-   fetch(API+"/agent",{method:"POST",
+   var _ca1328=new AbortController();var _ta1328=setTimeout(function(){_ca1328.abort();},35000);/*kiemKhach1328: hoi them cho 35s, thu lai cung ma*/
+   fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+token()},
     body:JSON.stringify({history:hist,followupRef:fuRef})})
-   .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
+   .then(function(r){clearTimeout(_ta1328);return r.json().then(function(d){return{s:r.status,d:d};});})
    .then(function(x){
     fuBusy=false;
     if(x.d&&x.d.ok&&x.d.text){
@@ -168,7 +170,7 @@ window.DHToolReading={
     }
     box.innerHTML='<p id="palmMsg">Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
    })
-   .catch(function(){
+   .catch(function(){clearTimeout(_ta1328);
     fuBusy=false;
     box.innerHTML='<p id="palmMsg">Mạng đang chậm con ạ. Con bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';
    });

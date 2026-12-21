@@ -16,6 +16,16 @@
   var ORDERS_KEY = 'dhtl_orders';
   var BROWSER_TOKEN_KEY = 'dhtl_browser_token';
 
+  function vnToday1345() { /*kiemKhach1345: ngay hom nay theo gio Viet Nam nhu may chu*/
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()), o = {};
+      p.forEach(function (x) { o[x.type] = x.value; });
+      return o.year + '-' + o.month + '-' + o.day;
+    } catch (e) {
+      var n = new Date();
+      return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+    }
+  }
   /* ---------- helpers thuần (test được bằng node) ---------- */
   function emailOk(e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e || '').trim()); }
   function planSpend(local, server, n) {
@@ -132,7 +142,9 @@
     var headers = { 'Content-Type': 'application/json' };
     var s = session();
     if (s && opts.auth !== false) headers.Authorization = 'Bearer ' + s.token;
+    var _c1338 = new AbortController(); setTimeout(function () { _c1338.abort(); }, 20000); /*kiemKhach1338: han cho mang, treo khong khoa nut vinh vien*/
     return fetch(API + path, {
+      signal: _c1338.signal,
       method: opts.method || 'GET',
       headers: headers,
       body: opts.body ? JSON.stringify(opts.body) : undefined,
@@ -637,9 +649,7 @@
           setServerBalance(d.balance);
           document.getElementById('acctPoints').textContent = d.balance + ' điểm';
         }
-        var today = new Date();
-        var key = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) +
-          '-' + ('0' + today.getDate()).slice(-2);
+        var key = vnToday1345(); /*kiemKhach1345*/
         if ((d.days || []).indexOf(key) >= 0) done();
       }).catch(function () {});
       btn.onclick = function () {
@@ -754,7 +764,7 @@
       document.getElementById('profBirthPick').onclick = function () {
         var iso = checkDate(false);
         if (iso) cal.value = iso;
-        cal.max = new Date().toISOString().slice(0, 10);
+        cal.max = vnToday1345(); /*kiemKhach1345*/
         if (cal.showPicker) { try { cal.showPicker(); return; } catch (e) {} }
         cal.style.cssText = 'width:100%;box-sizing:border-box;margin-top:8px';
         cal.focus(); cal.click();
@@ -776,7 +786,8 @@
         }
         try { fill(JSON.parse(localStorage.getItem('dhtl_birth') || 'null')); } catch (e) {}
         var tk = ''; try { tk = localStorage.getItem(SESSION_KEY) || ''; } catch (e) {}
-        if (tk) fetch(API + '/agent/birth', { headers: { Authorization: 'Bearer ' + tk } })
+        var _cb1338 = new AbortController(); setTimeout(function () { _cb1338.abort(); }, 10000); /*kiemKhach1338*/
+        if (tk) fetch(API + '/agent/birth', { signal: _cb1338.signal, headers: { Authorization: 'Bearer ' + tk } })
           .then(function (r) { return r.json(); }).then(function (d) { if (d && d.birth) fill(d.birth); }).catch(function () {});
         var unk = document.getElementById('profHourUnknown');
         unk.addEventListener('change', function () {
@@ -810,7 +821,8 @@
               hour_confidence: unknown ? 'khong_nho' : 'exact', candidates: [], events: '' };
             try { localStorage.setItem('dhtl_birth', JSON.stringify(birth)); } catch (e) {}
             var tk2 = ''; try { tk2 = localStorage.getItem(SESSION_KEY) || ''; } catch (e) {}
-            return fetch(API + '/agent/birth', { method: 'POST',
+            var _cp1338 = new AbortController(); setTimeout(function () { _cp1338.abort(); }, 15000); /*kiemKhach1338*/
+            return fetch(API + '/agent/birth', { method: 'POST', signal: _cp1338.signal,
               headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk2 },
               body: JSON.stringify(birth) }).then(function () { return d; });
           })

@@ -272,7 +272,7 @@ async function sendFu(q){
  fuSay("Thầy đang xem điểm của con…");
  var bal=null;
  try{
-  var r=await fetch("https://api.lll.vn/me",{headers:{"Authorization":"Bearer "+tk}});
+  var r=await fetch("https://api.lll.vn/me",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338-me*/,headers:{"Authorization":"Bearer "+tk}});
   var d=await r.json().catch(function(){return null;});
   if(d&&d.ok&&d.user&&typeof d.user.points==="number")bal=d.user.points;
  }catch(e){}

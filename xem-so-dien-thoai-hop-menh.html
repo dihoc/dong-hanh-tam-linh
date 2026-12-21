@@ -478,7 +478,7 @@ function sdtRestoreOpened(d){
  if(m[d]&&m[d].content&&m[d].content.length>20){sdtRenderOpened(d,m[d].content,0,m[d].balance);return true}
  var tk=null;try{tk=localStorage.getItem("dhtl_session")}catch(e){}
  if(!tk)return false;
- fetch("https://api.lll.vn/cards",{headers:{"Authorization":"Bearer "+tk}})
+ fetch("https://api.lll.vn/cards",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338*/,headers:{"Authorization":"Bearer "+tk}})
   .then(function(r){return r.json()}).then(function(j){
    if(!j||!j.ok||confirmed!==d)return;
    var hit=(j.unlocked||[]).filter(function(u){return u.card==="sodienthoai"&&u.period==="sdt-"+d&&u.content&&u.content.length>20})[0];
@@ -558,7 +558,7 @@ cbtn.onclick=async function(){
  cmsg.textContent="Thầy đang xem điểm của con…";
  var bal=null;
  try{
-  var rr=await fetch("https://api.lll.vn/me",{headers:{"Authorization":"Bearer "+token0}});
+  var rr=await fetch("https://api.lll.vn/me",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338-me*/,headers:{"Authorization":"Bearer "+token0}});
   var dd=await rr.json().catch(function(){return null;});
   if(dd&&dd.ok&&dd.user&&typeof dd.user.points==="number")bal=dd.user.points;
  }catch(e){}

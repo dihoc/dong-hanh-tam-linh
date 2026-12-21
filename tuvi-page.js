@@ -549,7 +549,7 @@ var b=fromPrefill()||fromQuery();
 if(!b){try{b=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}}
 if(b){fillForm(b);computeFrom(b)}
 else{var token="";try{token=localStorage.getItem("dhtl_session")||""}catch(e){}
- if(token)fetch("https://api.lll.vn/agent/birth",{headers:{Authorization:"Bearer "+token}})
+ if(token)fetch("https://api.lll.vn/agent/birth",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338*/,headers:{Authorization:"Bearer "+token}})
   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var bb=fromBirth(d.birth);fillForm(bb);computeFrom(bb)})
   .catch(function(){computeFrom(null)});
  else computeFrom(null)}

@@ -143,7 +143,8 @@ function render(){
 }
 function syncCheckin(){
  var t=tok();if(!t){render();return}
- fetch('https://api.lll.vn/wallet/checkin',{headers:{'Authorization':'Bearer '+t}})
+ var _cs1338=new AbortController();setTimeout(function(){_cs1338.abort();},15000);/*kiemKhach1338*/
+ fetch('https://api.lll.vn/wallet/checkin',{signal:_cs1338.signal,headers:{'Authorization':'Bearer '+t}})
  .then(function(r){return r.json()}).then(function(d){
   if(d&&d.ok){serverBalance=d.balance;serverDays={};(d.days||[]).forEach(function(x){serverDays[x]=1});
    try{var a=accountInfo()||{};a.points=d.balance;localStorage.setItem('dhtl_account',JSON.stringify(a))}catch(e){}}
@@ -154,7 +155,8 @@ document.getElementById('checkinBtn').onclick=function(){
  var t=tok(),btn=this,msg=document.getElementById('checkinThanks');
  if(!t){location.href='tai-khoan.html?dang=nhap&tu=diem';return}/*kiemKhach0917: bao ro sang nhan diem danh*/
  btn.disabled=true;msg.textContent='Thầy đang cộng điểm danh cho con…';
- fetch('https://api.lll.vn/wallet/checkin',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:'{}'})
+ var _cc1338=new AbortController();setTimeout(function(){_cc1338.abort();},20000);/*kiemKhach1338: het han mo khoa nut diem danh*/
+ fetch('https://api.lll.vn/wallet/checkin',{method:'POST',signal:_cc1338.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:'{}'})
  .then(function(r){return r.json()}).then(function(d){
   if(d&&d.ok){serverBalance=d.balance;serverDays={};(d.days||[]).forEach(function(x){serverDays[x]=1});
    try{var a=accountInfo()||{};a.points=d.balance;localStorage.setItem('dhtl_account',JSON.stringify(a))}catch(e){}
@@ -173,12 +175,17 @@ document.querySelectorAll('[data-pay-pack]').forEach(function(btn){btn.onclick=a
  var packs=document.querySelectorAll('[data-pay-pack]');packs.forEach(function(b){b.disabled=true});/*kiemKhach1318: khoa ca hai goi, bam goi kia khong tao don QR thu hai*/
  msg.textContent='Thầy đang tạo mã QR cho con…';msg.scrollIntoView({behavior:'smooth',block:'center'});
  try{
-  var token=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
-  var r=await fetch('https://api.lll.vn/order',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({amount:btn.dataset.payPack,token:token})});
+  var _pend1338=null;try{_pend1338=JSON.parse(localStorage.getItem('dhtl_pay_pending')||'null')}catch(e){}/*kiemKhach1338: thu lai dung token cu, khong tao don trung*/
+  var token=(_pend1338&&_pend1338.amount===btn.dataset.payPack&&_pend1338.token)?_pend1338.token:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
+  try{localStorage.setItem('dhtl_pay_pending',JSON.stringify({amount:btn.dataset.payPack,token:token}))}catch(e){}
+  var _co1338=new AbortController();setTimeout(function(){_co1338.abort();},25000);
+  var r=await fetch('https://api.lll.vn/order',{method:'POST',signal:_co1338.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({amount:btn.dataset.payPack,token:token})});
   var o=await r.json(); if(!o.ok) throw new Error(o.message||'Chưa tạo được đơn nạp.');
   localStorage.setItem('dhtl_pay_order',JSON.stringify({code:o.code,token:token}));
-  r=await fetch('https://api.lll.vn/payos/create',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({code:o.code})});
+  var _cq1338=new AbortController();setTimeout(function(){_cq1338.abort();},25000);/*kiemKhach1338*/
+  r=await fetch('https://api.lll.vn/payos/create',{method:'POST',signal:_cq1338.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({code:o.code})});
   var p=await r.json(); if(!p.ok||!p.checkoutUrl) throw new Error('Chưa tạo được mã QR payOS.');
+  try{localStorage.removeItem('dhtl_pay_pending')}catch(e){}/*kiemKhach1338*/
   location.href=p.checkoutUrl;
  }catch(e){msg.textContent='Thầy chưa tạo được mã QR lúc này con ạ. Con chưa bị trừ tiền đâu nhé. Con thử lại sau ít phút giúp thầy nhé.';/*kiemKhach1318: khong in loi tho tieng Anh ra mat khach*/packs.forEach(function(b){b.disabled=false});msg.scrollIntoView({behavior:'smooth',block:'center'})}
 }});

@@ -67,7 +67,7 @@ footer.site p{max-width:860px;margin:8px auto}
 #palmAsk{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:14px;border:1.5px solid #cbbd8f;border-radius:12px;background:#fffdf6;min-height:64px;color:#2b2118}
 .palmAns{background:#fffdf6;border:1px solid #eadfce;border-radius:12px;padding:18px;margin:12px 0}
 .palmAns p{color:#2b2118!important;font-size:18px;line-height:1.75;white-space:pre-wrap}
-#palmMsg{font-size:17px;line-height:1.6;color:#8c2f22;font-weight:700}
+#palmMsg,.palmMsg1345{font-size:17px;line-height:1.6;color:#8c2f22;font-weight:700}
 </style><style>/*banB2001: ra cong cu nhu khach dien thoai - tuong phan footer.site, note 16px, cham>=54, o nhap 17px, khong tran ngang; rieng tung trang, khong cham trang chu/file dung chung*/
 html,body{overflow-x:clip}
 [hidden]{display:none!important}
@@ -254,7 +254,7 @@ function renderReading(){
   if(_pa){_pa.style.removeProperty("border");_pa.removeAttribute("aria-invalid");}
   if(confirmQ!==null&&_pa&&_pa.value.trim()!==confirmQ){confirmQ=null;
    if(_box)_box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';}
-  else if(_box&&_box.querySelector("#palmMsg"))_box.innerHTML="";}
+  else if(_box&&_box.querySelector("#palmMsg,.palmMsg1345"))_box.innerHTML="";}
  result.querySelectorAll(".palmSug").forEach(function(b){
   b.addEventListener("click",function(){
    var _pa=document.getElementById("palmAsk");_pa.value=b.textContent.trim();askEdited1140();_pa.focus();_pa.scrollIntoView({behavior:"smooth",block:"center"});/*kiemKhach1634: chip ghi vao nhap, khong gui ngay*/
@@ -279,7 +279,7 @@ function askFlow(){
  var ta=document.getElementById("palmAsk"),q=ta.value.trim();
  var box=document.getElementById("palmFuBox");confirmQ=null;
  if(dhCrisis1140(q)){box.innerHTML='<div class="palmLogin"><p>Thầy ở đây với con. Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p></div>';box.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1140*/
- if(q.split(/\s+/).filter(Boolean).length<4){box.innerHTML='<p id="palmMsg">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con viết câu hỏi giúp thầy nhé.")+'</p>';ta.style.setProperty("border","3px solid #A33E22","important");ta.setAttribute("aria-invalid","true");ta.focus({preventScroll:true});ta.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ if(q.split(/\s+/).filter(Boolean).length<4){box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con viết câu hỏi giúp thầy nhé.")+'</p>';ta.style.setProperty("border","3px solid #A33E22","important");ta.setAttribute("aria-invalid","true");ta.focus({preventScroll:true});ta.scrollIntoView({behavior:"smooth",block:"center"});return;}
  ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");
  if(!token()){loginBox(q);return}
  box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
@@ -302,7 +302,7 @@ function askFlow(){
   });
   document.getElementById("palmSend").addEventListener("click",function(){sendAsk(q)});
  })
- .catch(function(){clearTimeout(_tm1328);box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>'});
+ .catch(function(){clearTimeout(_tm1328);box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>'});
 }
 function sendAsk(q){
  if(fuBusy)return;fuBusy=true;
@@ -329,10 +329,10 @@ function sendAsk(q){
   }
   if(x.s===401){loginBox(q);return}
   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<div class="palmLogin"><p>Con đang còn '+x.d.balance+' điểm, chưa đủ một lượt hỏi thêm. Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return}
-  box.innerHTML='<p id="palmMsg">Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
+  box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
  })
  .catch(function(){clearTimeout(_ta1328);fuBusy=false;
-  box.innerHTML='<p id="palmMsg">Mạng đang chậm con ạ. Con bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>'});
+  box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Mạng đang chậm con ạ. Con bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>'});
 }
 try{
  var saved=sessionStorage.getItem("dhtl_palm_reading");

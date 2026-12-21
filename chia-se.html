@@ -123,8 +123,8 @@ function shareCode(){/*kiemKhach2253: khong tu che ma moi phia may khach, chi ma
 function inviteLink(){return server?'https://lll.vn/?moi='+encodeURIComponent(server.code)+'&chu-de=chung#hoi':'https://lll.vn/'}
 function sessionTok(){try{return localStorage.getItem('dhtl_session')}catch(e){return null}}
 function accountInfo(){try{return JSON.parse(localStorage.getItem('dhtl_account')||'null')}catch(e){return null}}
-function apiCall(path,body){var tok=sessionTok();
- return fetch('https://api.lll.vn'+path,{method:body?'POST':'GET',
+function apiCall(path,body){var tok=sessionTok();var _c1338=new AbortController();setTimeout(function(){_c1338.abort();},15000);/*kiemKhach1338: han cho mang*/
+ return fetch('https://api.lll.vn'+path,{method:body?'POST':'GET',signal:_c1338.signal,
   headers:Object.assign({'Content-Type':'application/json'},tok?{'Authorization':'Bearer '+tok}:{}),
   body:body?JSON.stringify(body):undefined}).then(function(r){return r.json()})}
 function render(){
