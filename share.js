@@ -272,6 +272,10 @@
     if(line)lines.push(line);
     return lines;
   }
+  function dhRoundRect0636(ctx,x,y,w,h,r){/*videoGhi0636: Safari cu khong co roundRect, thieu la vo vong ve*/
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);return;}
+    ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  }
   function dhDrawVideo0537(ctx,scenes,elapsed,total,T){
     var W=720,H=1280;
     var g=ctx.createLinearGradient(0,0,0,H);
@@ -309,7 +313,7 @@
       var label=sc.label.length>34?sc.label.slice(0,33)+"…":sc.label;
       var lw=Math.min(620,ctx.measureText(label).width+56);
       ctx.fillStyle="rgba(163,62,34,.92)";
-      ctx.beginPath();ctx.roundRect((W-lw)/2,190,lw,58,29);ctx.fill();
+      dhRoundRect0636(ctx,(W-lw)/2,190,lw,58,29);ctx.fill();
       ctx.fillStyle="#fff7e8";ctx.fillText(label,W/2,229);
     }
     /* chu chinh lon giua man */
@@ -326,7 +330,7 @@
     ctx.font="800 34px system-ui,sans-serif";
     var slines=dhWrapLines0537(ctx,sub,600).slice(-2);
     ctx.fillStyle="rgba(0,0,0,.55)";
-    ctx.beginPath();ctx.roundRect(40,H-250,W-80,54+slines.length*46,18);ctx.fill();
+    dhRoundRect0636(ctx,40,H-250,W-80,54+slines.length*46,18);ctx.fill();
     ctx.fillStyle="#ffffff";
     slines.forEach(function(ln,k){ctx.fillText(ln,W/2,H-196+k*46);});
     ctx.fillStyle="#f3dfae";ctx.font="800 30px system-ui,sans-serif";
@@ -343,12 +347,36 @@
     var src=dhReadingEl2130();
     if(!src){say(T.none);return;}
     if(!window.MediaRecorder||!document.createElement("canvas").captureStream){say(T.fail);return;}
-    if(!window.confirm(T.confirm))return;
     if(btn&&btn.disabled)return;
+    /*videoGhi0636: mo tieng ngay trong cu bam cua khach. Tao AudioContext sau
+      khi tai giong xong thi Safari giu no o trang thai dung, duong tieng chen
+      vao lam may ghi ra tep rong roi bao hong nhu anh thay 06:35 22/12.*/
+    var actx0=null;
+    try{actx0=new (window.AudioContext||window.webkitAudioContext)();if(actx0.resume)actx0.resume();}catch(e){actx0=null;}
+    if(!window.confirm(T.confirm)){if(actx0&&actx0.close)actx0.close();return;}
     if(btn)btn.disabled=true;
     var scenes=dhVideoScenes0537(src,T);
+    if(!scenes.length){if(btn)btn.disabled=false;if(actx0&&actx0.close)actx0.close();say(T.none);return;}
     var script=scenes.map(function(s){return s.text;}).join(" ");/*videoChiLuan0600: loi doc dung nguyen canh luan, khong intro/outro*/
     say(T.making+"0%");
+    /*videoGhi0636: khung hinh phai nam trong trang khi ghi — Safari khong
+      cap hinh tu khung roi khoi trang, ghi xong ra tep rong. Khach thay
+      luon canh dang lam ngay duoi nut.*/
+    var cv=document.createElement("canvas");cv.width=720;cv.height=1280;
+    cv.style.cssText="display:block;width:100%;max-height:440px;border-radius:12px;background:#000;margin-top:10px";
+    var liveBox=null;
+    if(msg&&msg.parentNode){
+      var oldLive=msg.parentNode.querySelector("[data-dh-video-live]");if(oldLive)oldLive.remove();
+      liveBox=document.createElement("div");liveBox.setAttribute("data-dh-video-live","");
+      liveBox.appendChild(cv);msg.parentNode.insertBefore(liveBox,msg.nextSibling);
+    }
+    var ctx=cv.getContext("2d");
+    var scenesTotal=0;scenes.forEach(function(s){scenesTotal+=Math.max(2.6,Math.min(6,s.text.length/22));});
+    var total=scenesTotal;
+    dhDrawVideo0537(ctx,scenes,0,total,T);
+    var stream=cv.captureStream(30);
+    var vtrack=stream.getVideoTracks?stream.getVideoTracks()[0]:null;
+    function dropLive(){if(liveBox&&liveBox.parentNode)liveBox.remove();liveBox=null;}
     /* giong doc: thu may luan, hong thi video chu (khong chan xuat) */
     var audioP=Promise.resolve(null);
     try{
@@ -360,41 +388,53 @@
         .catch(function(){clearTimeout(timer);return null;});
     }catch(e){}
     audioP.then(function(audioBlob){
-      var cv=document.createElement("canvas");cv.width=720;cv.height=1280;
-      var ctx=cv.getContext("2d");
-      var stream=cv.captureStream(30);
-      var actx=null,source=null,total=0;
-      scenes.forEach(function(s){total+=Math.max(2.6,Math.min(6,s.text.length/22));});
-      function startRec(){
-        var mime=["video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]
-          .filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})[0];
-        if(!mime){if(btn)btn.disabled=false;say(T.fail);return;}
-        var rec,chunks=[],finished=false,watchdog=null;
-        try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});}
-        catch(e){if(btn)btn.disabled=false;say(T.fail);return;}
+      var source=null;
+      /*videoGhi0636: ghi co tieng ra tep rong thi tu ghi lai chi hinh, khong
+        bao hong; dinh dang nao may ghi tu choi thi thu dinh dang ke tiep va
+        thu khong ep toc do, khong dung im o loi dau tien.*/
+      function startRec(withAudio){
+        var candidates=["video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]
+          .filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}});
+        candidates.push("");
+        var rec=null,mime="";
+        for(var ci=0;ci<candidates.length&&!rec;ci++){
+          var m=candidates[ci];
+          try{rec=new MediaRecorder(stream,m?{mimeType:m,videoBitsPerSecond:2500000}:undefined);mime=m;}
+          catch(e){try{rec=new MediaRecorder(stream,m?{mimeType:m}:undefined);mime=m;}catch(e2){rec=null;}}
+        }
+        if(!rec){
+          if(withAudio){dropAudio();total=scenesTotal;say(T.making+"0%");startRec(false);return;}
+          dropLive();if(btn)btn.disabled=false;say(T.fail);return;
+        }
+        mime=rec.mimeType||mime||"video/mp4";
+        var chunks=[],finished=false,watchdog=null;
         rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
-        rec.onerror=function(){if(!finished)finishVideo();};
-        /*xuatVideo0544: iPhone dung 100% — share/download sau ghi dai khong con
-          cu bam cua khach nen Safari chan/im; hien nut bam tay, watchdog neu
-          onstop khong ve thi dung chunks da ghi, khong dung im vo han.*/
+        rec.onerror=function(){finishVideo(false);};
+        function dropAudio(){
+          try{stream.getAudioTracks().forEach(function(tr){stream.removeTrack(tr);try{tr.stop();}catch(e){}});}catch(e){}
+        }
+        /*xuatVideo0544: xong hien nut bam tay, watchdog neu onstop khong ve
+          thi dung phan da ghi, khong dung im vo han.*/
         function finishVideo(retry){
           if(finished)return;
           var blob=new Blob(chunks,{type:mime});
-          /*xuatVideo0550: Safari co the giao chunk cuoi cham sau onstop/watchdog;
-            chua co du lieu thi cho them mot nhip, khong bao hong oan/dung 100%*/
+          /*xuatVideo0550: Safari giao phan cuoi cham; cho them mot nhip*/
           if(!blob.size&&!retry){setTimeout(function(){finishVideo(true);},1800);return;}
           finished=true;
           if(watchdog)clearTimeout(watchdog);
+          if(!blob.size){
+            if(withAudio){dropAudio();total=scenesTotal;say(T.making+"0%");startRec(false);return;}
+            dropLive();if(btn)btn.disabled=false;say(T.fail);return;
+          }
+          dropLive();
           if(btn)btn.disabled=false;
-          if(!blob.size){say(T.fail);return;}
           var name="lll-vn-video-luan."+(mime.indexOf("mp4")>=0?"mp4":"webm");
           var file=null;
           try{file=new File([blob],name,{type:mime});}catch(e){}
           say(T.done);
           if(!msg||!msg.parentNode)return;
           var old=msg.parentNode.querySelector("[data-dh-video-done]");if(old)old.remove();
-          /*xuatVideo0550: hien video xem truoc ngay tai cho — khach thay video that,
-            bam phat duoc, roi moi chia se/luu; khong con dung im o 100%*/
+          /*xuatVideo0550: hien video xem truoc ngay tai cho + nut chia se/luu*/
           var box=document.createElement("div");box.setAttribute("data-dh-video-done","");
           box.style.cssText="margin-top:10px";
           var prev=document.createElement("video");
@@ -425,35 +465,48 @@
           msg.parentNode.insertBefore(box,msg.nextSibling);
           box.scrollIntoView({behavior:"smooth",block:"center"});
         }
-        rec.onstop=finishVideo;
-        rec.start(500);
-        if(source){try{source.start();}catch(e){}}
+        rec.onstop=function(){finishVideo(false);};
+        dhDrawVideo0537(ctx,scenes,0,total,T);
+        if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
+        try{rec.start();}catch(e){finishVideo(true);return;}
+        if(withAudio&&source){try{source.start();}catch(e){}}
         var t0=performance.now(),lastPct=-1;
         (function frame(now){
+          if(finished)return;
           var el=(now-t0)/1000;
           dhDrawVideo0537(ctx,scenes,Math.min(el,total),total,T);
+          if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
           var pct=Math.min(100,Math.round(el/total*100));
           if(pct!==lastPct){lastPct=pct;say(T.making+pct+"%");}
           if(el<total)requestAnimationFrame(frame);
           else{
             try{if(rec.requestData)rec.requestData();}catch(e){}
-            try{rec.stop();}catch(e){finishVideo();}
-            watchdog=setTimeout(finishVideo,3000);
+            setTimeout(function(){
+              try{if(rec.state!=="inactive")rec.stop();else finishVideo(false);}catch(e){finishVideo(false);}
+              watchdog=setTimeout(function(){finishVideo(false);},4000);
+            },350);
           }
         })(t0);
       }
-      if(audioBlob&&window.AudioContext){
-        actx=new AudioContext();
-        audioBlob.arrayBuffer().then(function(buf){return actx.decodeAudioData(buf);})
+      if(audioBlob&&actx0){
+        audioBlob.arrayBuffer().then(function(buf){return actx0.decodeAudioData(buf);})
         .then(function(decoded){
-          total=Math.max(12,Math.min(75,decoded.duration+2.5));
-          var dest=actx.createMediaStreamDestination();
-          source=actx.createBufferSource();source.buffer=decoded;
-          source.connect(dest);
-          dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});
-          startRec();
-        }).catch(function(){startRec();});
-      }else startRec();
+          var resumed=actx0.resume?actx0.resume():Promise.resolve();
+          return Promise.race([resumed,new Promise(function(r){setTimeout(r,1200);})]).then(function(){
+            /*videoGhi0636: tieng chua chay that thi bo tieng, ghi hinh thoi*/
+            if(actx0.state!=="running"){total=scenesTotal;startRec(false);return;}
+            total=Math.max(12,Math.min(75,decoded.duration+2.5));
+            var dest=actx0.createMediaStreamDestination();
+            source=actx0.createBufferSource();source.buffer=decoded;
+            source.connect(dest);
+            dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});
+            startRec(true);
+          });
+        }).catch(function(){total=scenesTotal;startRec(false);});
+      }else{
+        if(actx0&&actx0.close)actx0.close();
+        startRec(false);
+      }
     });
   }
   window.dhExportVideo=dhExportVideo;
@@ -529,7 +582,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto);
   else auto();
   /*shareFB1735: khoi chia se chen sau (ket qua xin xam/bai viet) cung du 4 nut*/
-  try{new MutationObserver(function(){auto();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+  try{new MutationObserver(function(){auto();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","data-done"]});/*khachThuLuan0618: luan an (hidden/data-done doi) thi go nut PDF/video, khong de nut treo*/}catch(e){}
   /*kiemKhach1844: doi/dang xuat o tab khac thi lam moi href Facebook ngay, khong doi tai lai trang*/
   try{window.addEventListener("storage",function(e){if(e.key==="dhtl_session"||e.key==="dhtl_invite_code"||e.key==="dhtl_account")auto();});}catch(e){}
   var dhShareTicks=0;var dhShareTimer=setInterval(function(){auto();if(++dhShareTicks>20)clearInterval(dhShareTimer);},500);
