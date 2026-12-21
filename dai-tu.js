@@ -66,7 +66,9 @@ if(/\/baiviet\/.+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)
 })();
 
 /*napNgang2055: nut nap nho ngang hang tieu de (thay 20:55 21/12)*/
-(function(){var nap=document.querySelector(".dh-nap-trong");if(!nap)return;
+/*napNgang2112: nap cung hang tieu de that, bo ban trung, ghi chu khong chen vao hang*/
+(function(){var naps=document.querySelectorAll(".dh-nap-trong");if(!naps.length)return;
+var nap=naps[0];for(var i=1;i<naps.length;i++)naps[i].remove();
 var h1=document.querySelector("main h1");if(!h1||!h1.parentNode)return;
 var row=document.createElement("div");row.className="dh-tieu-de-nap";
 h1.parentNode.insertBefore(row,h1);row.appendChild(h1);row.appendChild(nap);})();
@@ -76,5 +78,5 @@ if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-l
  if(st){var note=document.createElement("p");note.className="dh-luu-sinh";
  note.textContent="Ngày giờ sinh con nhập được lưu trên máy này; khi con đăng nhập, thầy lưu trong tài khoản của con để lần sau khỏi nhập lại.";
  note.style.cssText="margin:10px 0;font-size:15.5px;line-height:1.55;color:#5A4A3A";
- st.parentNode.insertBefore(note,st.nextSibling);}}
+ var anchor=(st.parentNode&&st.parentNode.classList&&st.parentNode.classList.contains("dh-tieu-de-nap"))?st.parentNode:st;anchor.parentNode.insertBefore(note,anchor.nextSibling);/*napNgang2112*/}}
 
