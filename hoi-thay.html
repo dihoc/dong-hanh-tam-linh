@@ -250,7 +250,7 @@ body.homeApp main{max-width:760px!important;width:100%!important;margin:0 auto!i
   </div>
 
   <form class="composer" id="form">
-    <textarea id="input" rows="1" placeholder="Kể một việc của con, ví dụ: tháng tới con có xin được việc không?" aria-label="Kể cho thầy nghe"></textarea>
+    <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Kể một việc của con, ví dụ: tháng tới con có xin được việc không?" aria-label="Kể cho thầy nghe"></textarea>
     <button class="big" id="send" type="submit" aria-label="Gửi" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Gửi</button>
   </form>
   <p id="composerMsg" aria-live="polite"></p>
@@ -622,6 +622,10 @@ function isCrisis(t){const raw=t.toLowerCase();
   if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;
   if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;
   return ["tu sat","lam hai minh","lam dau minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc tat ca","ket thuc cuoc doi","chan song","giet minh"].some(w=>s.includes(w));}
+function cleanHist1615(a){/*kiemKhach1615: loc lich su sai kieu + go cau khung hoang da luu cu*/
+ if(!Array.isArray(a))return[];
+ return a.filter(m=>m&&typeof m.text==="string"&&m.text.trim()&&(m.role==="user"||m.role==="model")&&!isCrisis(m.text))
+  .map(m=>({role:m.role,text:m.text.slice(0,4000)}));}
 $("crisisOk").onclick=()=>{$("crisis").style.display="none";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
 
 const FALLBACK=[
@@ -748,15 +752,16 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   try{$("chips").style.display="none";}catch(e){}/*kiemKhach0445: da vao viec thi an chip bat dau, ke ca vao tu ?hoi=*/
   loadLazyMedia();
   if(busy)return false;busy=true;if(!isRetry)turns++;
-  if(!isRetry){try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}addMsg("user",text);history.push({role:"user",text});saveGuest();}/*kiemKhach1340*/
-  if(isCrisis(text)){
-    $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");saveGuest();
+  if(!isRetry){try{sessionStorage.removeItem("dhtl_pending_retry");sessionStorage.removeItem("dhtl_draft_composer1615");}catch(e){}addMsg("user",text);}/*kiemKhach1615: chua push/luu truoc khi kiem khung hoang*/
+  if(isCrisis(text)){/*kiemKhach1615: khung hoang khong luu vao lich su may/tai khoan*/
+    $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");
     const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
-    addMsg("model",reply);history.push({role:"model",text:reply});
+    addMsg("model",reply);
     if(voice)stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
     speak(reply);
     busy=false;return;
   }
+  if(!isRetry){history.push({role:"user",text});saveGuest();}/*kiemKhach1615*/
   setState(/(xem|gieo|quẻ|hai số)/i.test(text)&&/\d+\D+\d+/.test(text)?"casting":"thinking");
   $("send").disabled=true;
   const wait=addMsg("model","");
@@ -963,7 +968,7 @@ function addFollowupCard(queNums,prevFu){
    +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
    +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
    +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
-   +'<textarea class="fuText" rows="2" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
+   +'<textarea class="fuText" rows="2" maxlength="1200" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<div class="fuConfirm" hidden style="background:#fffdf6;color:#2b2118;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin-bottom:8px">'
    +'<div style="font-weight:800;font-size:17px;margin-bottom:6px;color:#2b2118">Con xem lại trước khi gửi nhé</div>'
@@ -1076,7 +1081,10 @@ $("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim
   if(busy){setTalkStatus("Thầy đang trả lời, con chờ thầy một chút nhé.");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
 document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;/*kiemKhach0211: chip chi ghi san vao o ke, con doc lai roi tu bam Gui, khong gui ngay de mat nhap dang go*/var m=$("composerMsg");/*kiemKhach0211b: dang go do thi giu nguyen nhap, khong ghi de im lang*/if(input.value.trim()&&input.value.trim()!==b.textContent.trim()){if(m){m.style.color="#A33E22";m.textContent="Con đang ghi dở trong ô kể nên thầy giữ nguyên lời của con, chưa ghi đè ý gợi ý. Con gửi lời đang ghi, hoặc xoá hết rồi chọn lại ý gợi ý nhé.";}}else{input.value=b.textContent.trim();input.dispatchEvent(new Event("input",{bubbles:true}));if(m){m.style.color="#173831";m.textContent="Thầy ghi sẵn ý này vào ô kể rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Lượt đầu miễn phí.";var _t=m.textContent;setTimeout(function(){if(m.textContent===_t)m.textContent="";},6000);}/*kiemKhach0003: loi bao chip tu tat sau 6 giay, khong che chu*/}input.focus();input.scrollIntoView({behavior:"smooth",block:"center"});});
-input.addEventListener("input",()=>{var m=$("composerMsg");if(m)m.textContent="";input.style.removeProperty("border");input.removeAttribute("aria-invalid");/*kiemKhach0905*//*kiemKhach0434: go tiep hoac xoa het deu xoa loi bao cu*/input.style.height="auto";input.style.height=Math.min(input.scrollHeight,130)+"px";
+input.addEventListener("input",()=>{/*kiemKhach1615: giu nhap ke do trong phien, khung hoang/khong luu thi xoa*/
+  try{const v=input.value;if(v.trim()&&!guestNoSave()&&!isCrisis(v))sessionStorage.setItem("dhtl_draft_composer1615",v.slice(0,2000));
+   else sessionStorage.removeItem("dhtl_draft_composer1615");}catch(e){}
+  var m=$("composerMsg");if(m)m.textContent="";input.style.removeProperty("border");input.removeAttribute("aria-invalid");/*kiemKhach0905*//*kiemKhach0434: go tiep hoac xoa het deu xoa loi bao cu*/input.style.height="auto";input.style.height=Math.min(input.scrollHeight,130)+"px";
   if(!talkOn&&!busy&&input.value.trim())setState("listening");});
 input.addEventListener("blur",()=>{if(!talkOn&&!busy&&state==="listening"&&!input.value.trim())setState("greeting");});
 
@@ -1733,9 +1741,10 @@ async function loadHistory(justLoggedIn){
     if(!r.ok)return false;
     const d=await r.json();
     if(d.ok&&Array.isArray(d.messages)&&d.messages.length){
-      const guest=justLoggedIn?history.filter(h=>!d.messages.some(m=>m.text===h.text)):[];
-      log.innerHTML="";history=d.messages.map(m=>({role:m.role,text:m.text})).concat(guest);
-      d.messages.forEach(m=>addMsg(m.role,m.text,true));
+      const msgs=cleanHist1615(d.messages);/*kiemKhach1615*/
+      const guest=justLoggedIn?cleanHist1615(history).filter(h=>!msgs.some(m=>m.text===h.text)):[];
+      log.innerHTML="";history=msgs.concat(guest);
+      msgs.forEach(m=>addMsg(m.role,m.text,true));
       guest.forEach(m=>addMsg(m.role,m.text));
       addMsg("model","Chào con thân mến, con quay lại rồi. Thầy vẫn nhớ chuyện của con. Hôm nay lòng con thế nào?");
       return true;
@@ -1749,7 +1758,10 @@ async function loadHistory(justLoggedIn){
   const fillHoi=()=>{try{const sp=new URLSearchParams(location.search);let q=sp.get("hoi");
     /*kiemKhach1025: nhap tu trang cong cu qua sessionStorage, khong qua URL, doc xong xoa*/
     try{const d=sessionStorage.getItem("dhtl_draft_hoi");if(d){sessionStorage.removeItem("dhtl_draft_hoi");q=d;}}catch(e){}
-    if(q&&!input.value){input.value=q.slice(0,1200);input.scrollIntoView({block:"center"});}
+    if(!q){try{q=sessionStorage.getItem("dhtl_draft_composer1615")||"";}catch(e){}}/*kiemKhach1615: khoi phuc nhap ke do*/
+    if(q&&!input.value){input.value=q.slice(0,2000);input.dispatchEvent(new Event("input",{bubbles:true}));
+     var mm=$("composerMsg");if(mm){mm.style.color="#173831";mm.textContent="Thầy giữ lại đoạn con đang kể dở ở đây. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Thầy chưa gửi gì và chưa trừ điểm đâu.";}
+     input.scrollIntoView({block:"center"});}
     /*docx19-p1: hỏi tiếp từ bảng tra — chỉ hiện dòng xác nhận ngữ cảnh để con
       sửa/xác nhận; KHÔNG tự gửi, KHÔNG tự trừ điểm, lời khấn không vào URL.*/
     const bo=sp.get("bo"),so=sp.get("so");
@@ -1759,9 +1771,10 @@ async function loadHistory(justLoggedIn){
     }}catch(e){}};
   if(token&&await loadHistory(false)){restorePendingRetry();fillHoi();return;}
   try{
-    const g=guestNoSave()?[]:JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
-    if(Array.isArray(g)&&g.length){
-      history=g;g.forEach(m=>addMsg(m.role,m.text,true));
+    const g=cleanHist1615(guestNoSave()?[]:JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]"));/*kiemKhach1615*/
+    if(g.length){
+      history=g;try{localStorage.setItem("dhtl_guest_history",JSON.stringify(g.slice(-40)));}catch(e){}
+      g.forEach(m=>addMsg(m.role,m.text,true));
       addMsg("model","Chào con thân mến, con quay lại rồi. Hôm nay lòng con thế nào?");
       try{$("chips").style.display="none";}catch(e){}/*kiemKhach0445: co lich su cu thi khong moi chon y bat dau*/
       restorePendingRetry();fillHoi();return;
@@ -1791,6 +1804,6 @@ async function loadHistory(justLoggedIn){
   <a href="hoi-thay.html" id="navAsk" class="dh-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hỏi thầy</span></a>
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach1420" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221pdfKetQua1625" defer></script>
 <script src="dai-tu.js?v=20261221kiemKhach1420" defer></script><!--napNhieuNoi1144--><a href="diem.html#nap-diem" style="position:fixed;right:14px;bottom:86px;z-index:60;background:#A33E22;color:#FFF6E3;font-weight:800;padding:14px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:17px">Nạp điểm</a></body>
 </html>

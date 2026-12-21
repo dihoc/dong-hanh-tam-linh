@@ -303,8 +303,9 @@ function lunarToSolar(d,m,y,leap){var base=new Date(y-1,11,1);
 var form=document.getElementById("lsForm");
 var askBtn=document.getElementById("askBtn");
 var staleNote=document.getElementById("staleNote");
-var filling=false,lastSnapshot=null;
+var filling=false,lastSnapshot=null,userTouched1600=false;/*kiemKhach1600: khach da go/lap thi ho so ve cham khong de len*/
 function pad2(n){return ("0"+n).slice(-2)}
+function vnToday1600(){/*kiemKhach1600: hom nay theo gio Viet Nam, khong theo mui gio may khach*/try{var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return{y:+o.year,m:+o.month,d:+o.day};}catch(e){var n=new Date();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()};}}function vnFuture1600(y,m,d){var t=vnToday1600();return (y*10000+m*100+d)>(t.y*10000+t.m*100+t.d);}
 function fmtDate(d){return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear()}
 function chiFromHour(h){return Math.floor(((h+1)%24)/2)+1}
 function shareBox(show){var b=document.querySelector("[data-dh-share]");if(b){b.style.display=show?"":"none";var m=b.querySelector("[data-dh-share-msg]");if(m)m.textContent="";}}/*kiemKhach0620: xoa loi bao chia se cu khi an/hien lai*/
@@ -364,7 +365,7 @@ function computeFrom(b){
    (b.hour>=0&&b.hour<=23)?"minuteExact":"hourExact");/*kiemKhach1005*/
  if(b.hour==null&&b.hourChi===1)
   return fail("Giờ Tý có hai đầu ngày khác nhau: 23:00–23:59 thầy tính ngày lập sang hôm sau, còn 00:00–00:59 thầy tính đúng ngày con ghi. Con ghi rõ giờ đúng là 23 giờ hay 0 giờ ở ô Giờ sinh đúng giúp thầy, thầy chưa lập khi chưa rõ điều này.","hourExact");/*kiemKhach1005*/
- if(!Number.isInteger(b.day)||!Number.isInteger(b.month)||!Number.isInteger(b.year)||b.day<1||b.day>31||b.month<1||b.month>12||b.year<1900||b.year>new Date().getFullYear())
+ if(!Number.isInteger(b.day)||!Number.isInteger(b.month)||!Number.isInteger(b.year)||b.day<1||b.day>31||b.month<1||b.month>12||b.year<1900||b.year>vnToday1600().y)/*kiemKhach1600*/
   return fail("Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.",
    (b.day<1||b.day>31)?"day":((b.month<1||b.month>12)?"month":"year"));/*kiemKhach1005*/
  if(b.gender!=="nam"&&b.gender!=="nu")
@@ -375,8 +376,8 @@ function computeFrom(b){
    msg=mx?("Tháng "+b.month+" nhuận năm "+b.year+" chỉ có "+mx+" ngày con ạ, con kiểm lại ngày sinh giúp thầy nhé."):("Năm "+b.year+" không có tháng "+b.month+" nhuận con ạ, con kiểm lại giúp thầy nhé.");}
   return fail(msg,"day");/*kiemKhach1005*/}
  var chk=new Date(sol.y,sol.mo-1,sol.d);
- if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date()){
-  if(chk>new Date()&&chk.getDate()===sol.d&&chk.getMonth()===sol.mo-1&&chk.getFullYear()===sol.y)return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa tới.","day");/*kiemKhach0249*/
+ if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||vnFuture1600(sol.y,sol.mo,sol.d)){/*kiemKhach1600*/
+  if(vnFuture1600(sol.y,sol.mo,sol.d)&&chk.getDate()===sol.d/*kiemKhach1600*/&&chk.getMonth()===sol.mo-1&&chk.getFullYear()===sol.y)return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa tới.","day");/*kiemKhach0249*/
   return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.","day");/*kiemKhach1005*/}
  /* Quy doi mui gio noi sinh ve gio Viet Nam (UTC+7) */
  var tzKnown=b.tzOffset!=null&&b.tzOffset!=="";
@@ -397,7 +398,7 @@ function computeFrom(b){
  var dob=fmtDate(eff);
  var ds=B.compute({dob:dob,hourChi:hourChi,gender:b.gender});
  if(!ds||!ds.fullChart)return fail("Thầy chưa lập được lá số từ dữ kiện này, con kiểm lại ngày giờ giúp thầy nhé.");
- var now=new Date(),age=now.getFullYear()-sol.y-((now.getMonth()+1<sol.mo||(now.getMonth()+1===sol.mo&&now.getDate()<sol.d))?1:0);
+ var _vt1600=vnToday1600(),age=_vt1600.y-sol.y-((_vt1600.m<sol.mo||(_vt1600.m===sol.mo&&_vt1600.d<sol.d))?1:0);/*kiemKhach1600: tuoi theo ngay Viet Nam*/
  var subject=b.subject||"self",label=subjectLabelOf(b);
  var young=age<18;
  var who=subject==="self"?"con":label;
@@ -432,12 +433,23 @@ function computeFrom(b){
   vnHour:vnHour,vnMinute:vnMinute,chartDate:fmtDate(eff),basis:basis,summary:summary,
   createdAt:Date.now()};
  lastSnapshot=snapshot;
+ var _saveOk1600=true;/*kiemKhach1600: luu nen hong khong im lang, doc lai doi chieu*/
  try{
-  sessionStorage.setItem("dhtl_laso_snapshot",JSON.stringify(snapshot));
+  var _snap1600=JSON.stringify(snapshot);
+  sessionStorage.setItem("dhtl_laso_snapshot",_snap1600);
   sessionStorage.setItem("dhtl_laso_summary",summary);
   sessionStorage.removeItem("dhtl_subject_confirmed");
   sessionStorage.removeItem("dhtl_subject_removed");
- }catch(e){}
+  if(sessionStorage.getItem("dhtl_laso_snapshot")!==_snap1600||sessionStorage.getItem("dhtl_laso_summary")!==summary)_saveOk1600=false;
+ }catch(e){_saveOk1600=false;}
+ var _note1600=document.getElementById("lsSaveNote1600");
+ if(!_saveOk1600&&askBtn){
+  if(!_note1600){_note1600=document.createElement("p");_note1600.id="lsSaveNote1600";_note1600.setAttribute("aria-live","polite");
+   _note1600.style.cssText="background:#fdf3e7;border:1.5px solid #c98a5a;border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;color:#8c2f22;line-height:1.55";
+   askBtn.parentNode.insertBefore(_note1600,askBtn.nextSibling);}
+  _note1600.textContent="Máy này đang không cho thầy giữ nền lá số vừa lập. Con bấm Hỏi thầy thì kể lại giúp thầy ngày giờ sinh ở trên nhé, để thầy không lẫn sang người khác.";
+  _note1600.hidden=false;
+ }else if(_note1600)_note1600.hidden=true;
  if(askBtn){askBtn.style.display="flex";askBtn.textContent=(subject==="self"?"Hỏi thầy về lá số này":"Hỏi thầy về lá số của "+label)+" · lượt đầu miễn phí, hỏi thêm 10 điểm";}/*kiemKhach0328*/
  return true;}
 function fillForm(b){
@@ -523,8 +535,8 @@ if(form){
    out.style.display="none";
    if(staleNote){staleNote.hidden=false;staleNote.scrollIntoView({block:"nearest"});}
   }};
- form.addEventListener("input",function(e){clearBad(e);onEdit();});/*kiemKhach1005 kiemKhach1215*/
- form.addEventListener("change",function(e){clearBad(e);onEdit();});/*kiemKhach1215*/
+ form.addEventListener("input",function(e){if(!filling)userTouched1600=true;/*kiemKhach1600*/clearBad(e);onEdit();});/*kiemKhach1005 kiemKhach1215*/
+ form.addEventListener("change",function(e){if(!filling)userTouched1600=true;/*kiemKhach1600*/clearBad(e);onEdit();});/*kiemKhach1215*/
  if(form.hourExact)form.hourExact.addEventListener("input",function(){
   var v=String(form.hourExact.value).trim();
   if(v!==""&&+v>=0&&+v<=23)sel.value=String(chiFromHour(+v));});
@@ -535,7 +547,7 @@ if(form){
   if(sel.value==="1"&&form.hourExact&&String(form.hourExact.value).trim()===""){
    form.hourExact.focus();
   }});
- form.addEventListener("submit",function(e){e.preventDefault();window.__lsSubmitted=true;/*kiemKhach1005*/
+ form.addEventListener("submit",function(e){e.preventDefault();window.__lsSubmitted=true;userTouched1600=true;/*kiemKhach1005 kiemKhach1600*/
   var b=formData();
   if(b.hour!=null&&form.hourChi)form.hourChi.value=String(chiFromHour(b.hour));
   if(b.subject!=="self"&&!b.subjectLabel){
@@ -550,7 +562,7 @@ if(!b){try{b=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}c
 if(b){fillForm(b);computeFrom(b)}
 else{var token="";try{token=localStorage.getItem("dhtl_session")||""}catch(e){}
  if(token)fetch("https://api.lll.vn/agent/birth",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338*/,headers:{Authorization:"Bearer "+token}})
-  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var bb=fromBirth(d.birth);fillForm(bb);computeFrom(bb)})
-  .catch(function(){computeFrom(null)});
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(userTouched1600)return;/*kiemKhach1600: khach da tu ghi/lap, khong de ho so cu len*/var bb=fromBirth(d&&d.birth);fillForm(bb);computeFrom(bb)})
+  .catch(function(){if(!userTouched1600)computeFrom(null);/*kiemKhach1600: loi tai ho so khong xoa la so khach vua lap*/});
  else computeFrom(null)}
 })();

@@ -858,7 +858,24 @@ function isCrisis(t){const raw=t.toLowerCase();
   const s=raw.replace(/từ từ/gi,"dan dan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;
   return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","tu hai","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(w=>s.includes(w));}
-$("crisisOk").onclick=()=>{$("crisis").style.display="none";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
+function cleanHist1624(a){/*kiemKhach1624: loc lich su sai kieu + go cau khung hoang da luu cu*/
+ if(!Array.isArray(a))return[];
+ return a.filter(m=>m&&typeof m.text==="string"&&m.text.trim()&&(m.role==="user"||m.role==="model")&&!isCrisis(m.text))
+  .map(m=>({role:m.role,text:m.text.slice(0,4000)}));}
+let crisisHidden1624=[],crisisXamOpen1624=false;
+function showCrisis1624(){/*kiemKhach1624: hop 115 truoc goi y, an ket qua/goi y cu, lich su sach*/
+ history=cleanHist1624(history);saveGuest();
+ crisisXamOpen1624=document.body.classList.contains("xamOpen");
+ document.body.classList.remove("xamOpen");
+ crisisHidden1624=[];
+ document.querySelectorAll("#chips,#xamResult,.fuSugg,.fuBtn,.fuText,.fuLoginBox").forEach(el=>{
+  if(el.style.display!=="none"){crisisHidden1624.push([el,el.style.display,el.hidden]);el.style.display="none";el.hidden=true;}});
+ const c=$("crisis");c.style.display="block";c.scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");}
+function hideCrisis1624(){/*kiemKhach1624: da on hon thi khoi phuc dung phan da an*/
+ $("crisis").style.display="none";
+ crisisHidden1624.forEach(([el,d,h])=>{el.style.display=d;el.hidden=h;});crisisHidden1624=[];
+ if(crisisXamOpen1624)document.body.classList.add("xamOpen");crisisXamOpen1624=false;}
+$("crisisOk").onclick=()=>{hideCrisis1624();setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
 
 const FALLBACK=[
  "Thầy nghe con đây. Điều gì đang làm lòng con nặng nhất lúc này?",
@@ -878,15 +895,16 @@ function prefetchFiller(){
 async function ask(text,isRetry,voice,autoRetried,fu){
   loadLazyMedia();
   if(busy)return false;busy=true;if(!isRetry)turns++;
-  if(!isRetry){addMsg("user",text);history.push({role:"user",text});saveGuest();}
-  if(isCrisis(text)){
-    $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");saveGuest();
+  if(!isRetry)addMsg("user",text);/*kiemKhach1624: chua push/luu truoc khi kiem khung hoang*/
+  if(isCrisis(text)){/*kiemKhach1624: khung hoang khong luu, khong gui vong luan thuong*/
+    showCrisis1624();
     const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
-    addMsg("model",reply);history.push({role:"model",text:reply});
+    addMsg("model",reply);
     if(voice)stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
     speak(reply);
     busy=false;return;
   }
+  if(!isRetry){history.push({role:"user",text});saveGuest();}/*kiemKhach1624*/
   setState(/(xem|gieo|quẻ|hai số)/i.test(text)&&/\d+\D+\d+/.test(text)?"casting":"thinking");
   $("send").disabled=true;
   const wait=addMsg("model","");
@@ -904,7 +922,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     const tk=token||localStorage.getItem("dhtl_session")||"";
     if(tk)headers.Authorization="Bearer "+tk;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
-      body:JSON.stringify({history:history.slice(voice?-8:-20),voice:!!voice,
+      body:JSON.stringify({history:cleanHist1624(history).slice(voice?-8:-20),voice:!!voice,/*kiemKhach1624*/
         ...(fu?{followupRef:fu.ref,queNums:fu.queNums}:{}),
         birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
     clearTimeout(timer);
@@ -1241,6 +1259,9 @@ const XAM_SAC=[["Cửa lớn chỉ mở cho người đi thẳng: việc khởi 
       :st.hang==="trung"
       ?"Nhận định của thầy: "+viec+" chưa quyết được hôm nay vì còn thiếu đúng một điều kiện, và điều kiện ấy sẽ lộ diện từ nay tới "+moc+" dưới dạng một tin nhắn, một người liên quan lên tiếng, hoặc một giấy tờ còn thiếu."+(soLieu?" Con nhắc tới "+soLieu+" — thầy lấy đúng chi tiết đó làm mốc soi, không nói vòng quanh.":"")
       :"Nhận định của thầy: "+viec+" chưa nên quyết việc lớn trước "+moc+"; trước mốc đó việc đúng nhất là giữ sức, giữ giấy tờ và chỉ xử lý phần nhỏ chắc chắn."+(soLieu?" Con nhắc tới "+soLieu+" — con số/mốc đó là điểm thầy dặn con theo dõi sát nhất.":"");
+    const chotAB1622=/\bA\b[\s\S]*\bB\b/.test(w)?(st.hang==="thuong"
+      ?" Thầy chốt: con chọn đường A, nhưng chỉ giao khi giấy tờ và mốc trả ghi rõ trước ngày con phải trả lời; thiếu giấy tờ thì chốt này tự đổi sang đường B. "
+      :" Thầy chốt: con chọn đường B trước. Đường A chỉ mở lại khi trước mốc "+moc+" có xác nhận bằng văn bản và con vẫn giữ đủ ba tháng khoản trả cố định; chưa đủ hai điều ấy thì không đổi chốt vì nể nang. "):""; /* khachThuLuan1622 */
     const dauHieu=st.hang==="thuong"
       ?"Dấu hiệu luận đúng: trước "+moc+" có một xác nhận cụ thể đến với con và việc tiến thêm một bước nhìn thấy được. Dấu hiệu luận sai: chỉ có lời hứa miệng, không giấy tờ, không mốc hẹn — gặp vậy con hoãn quyết định lớn và hỏi lại thầy."
       :st.hang==="trung"
@@ -1282,7 +1303,7 @@ const XAM_SAC=[["Cửa lớn chỉ mở cho người đi thẳng: việc khởi 
     const sau7=" Bẫy lớn nhất là quyết lúc cảm xúc dâng cao nhất: quá vui hứa quá tay, quá lo bỏ cuộc ngay trước lúc điều kiện sắp lộ, quá giận nói câu hỏng một mối quan hệ còn cứu được. Trước quyết định lớn con tự hỏi: giấy tờ rõ chưa, người quyết nói thẳng chưa, sáng mai còn thấy đúng không. Thiếu một điều, chậm lại một nhịp để rõ."; /* xamSau1934 */
     return fr.open+"\n\nLời xăm nói gì\nLá xăm số "+st.so+" "+st.ten+", hạng "+st.hangTen+", chủ đề "+st.chuDe+". Cốt lõi riêng của lá này: "+sac[0]+" "+st.tich
       +" Thơ xăm nhắc con: "+st.tho.join(", ").toLowerCase()+"."
-      + " " + nhanDinh+sau1
+      + " " + nhanDinh+chotAB1622+sau1
       +"\nThời vận hôm nay\n"+nhip+sau2
       +"\nCông việc và tiền bạc\n"+tienRieng+" "+tien+sau3
       +"\nGia đạo và tình cảm\n"+sac[3]+" "+sac[4]+" "+gia+sau4
@@ -1422,7 +1443,8 @@ function addFollowupCard(queNums,prevFu){
    +'<textarea class="fuText" rows="2" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
-  const savePending=q=>{try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"index.html",ts:Date.now()}));}catch(e){}};
+  const savePending=q=>{try{if(isCrisis(q||""))localStorage.removeItem("dhtl_fu_pending");/*kiemKhach1624: khong giu cau khung hoang*/
+ else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"index.html",ts:Date.now()}));}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
     if(pd&&pd.page==="index.html"&&pd.q&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;
@@ -1454,7 +1476,8 @@ function addFollowupCard(queNums,prevFu){
   log.scrollTop=log.scrollHeight;
   return card;
 }
-function saveGuest(){if(!token)try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}}
+function saveGuest(){history=cleanHist1624(history);/*kiemKhach1624: luu tru phia khach chi ban sach*/
+ if(!token)try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}}
 
 $("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t)return;
   if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("Thầy đọc chữ con gõ đây.");}
@@ -1888,6 +1911,10 @@ function liveFinalizeTurn(){
   const u=liveIn.trim(),m=liveOut.trim();liveIn="";liveOut="";
   $("talkLive").textContent="";
   if(!u&&!m)return;
+  if(isCrisis(u)){/*kiemKhach1624: live khung hoang khong luu/gui*/
+    showCrisis1624();addMsg("user",u);
+    addMsg("model","Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");
+    turns++;return;}
   if(u){addMsg("user",u);history.push({role:"user",text:u});}
   if(m){addMsg("model",m);history.push({role:"model",text:m});lastSpoken=m;}
   turns++;saveGuest();
@@ -1900,11 +1927,10 @@ function liveCrisis(){
   if(liveCrisisDone)return;liveCrisisDone=true;
   const u=liveIn.trim();
   stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
-  $("crisis").style.display="block";
-  $("crisis").scrollIntoView({behavior:"smooth",block:"center"});
-  if(u){addMsg("user",u);history.push({role:"user",text:u});}
+  showCrisis1624();/*kiemKhach1624*/
+  if(u)addMsg("user",u);
   const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
-  addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
+  addMsg("model",reply);
   speak(reply);
 }
 async function startLive(gen){
@@ -2107,9 +2133,10 @@ async function loadHistory(justLoggedIn){
     if(!r.ok)return false;
     const d=await r.json();
     if(d.ok&&Array.isArray(d.messages)&&d.messages.length){
-      const guest=justLoggedIn?history.filter(h=>!d.messages.some(m=>m.text===h.text)):[];
-      log.innerHTML="";history=d.messages.map(m=>({role:m.role,text:m.text})).concat(guest);
-      d.messages.forEach(m=>addMsg(m.role,m.text,true));
+      const msgs=cleanHist1624(d.messages);/*kiemKhach1624*/
+      const guest=justLoggedIn?cleanHist1624(history).filter(h=>!msgs.some(m=>m.text===h.text)):[];
+      log.innerHTML="";history=msgs.concat(guest);
+      msgs.forEach(m=>addMsg(m.role,m.text,true));
       guest.forEach(m=>addMsg(m.role,m.text));
       addMsg("model","Chào con thân mến, con quay lại rồi. Thầy vẫn nhớ chuyện của mình. Hôm nay lòng con thế nào?");
       return true;
@@ -2125,15 +2152,16 @@ async function loadHistory(justLoggedIn){
       if(q){location.replace("hoi-thay.html?hoi="+encodeURIComponent(q.slice(0,300)));return;}}catch(e){}
     if(token){try{const r=await fetch(API+"/agent/history",{headers:{Authorization:"Bearer "+token}});
       const d=await r.json().catch(()=>null);
-      if(d&&d.ok&&Array.isArray(d.messages))history=d.messages.map(m=>({role:m.role,text:m.text}));}catch(e){}}
-    else{try{const g=JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
-      if(Array.isArray(g))history=g;}catch(e){}}
+      if(d&&d.ok&&Array.isArray(d.messages))history=cleanHist1624(d.messages);}catch(e){}}/*kiemKhach1624*/
+    else{try{const g=cleanHist1624(JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]"));
+      history=g;localStorage.setItem("dhtl_guest_history",JSON.stringify(g.slice(-40)));}catch(e){}}
     return;
   }
   if(token&&await loadHistory(false))return;
   try{
-    const g=JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]");
-    if(Array.isArray(g)&&g.length){
+    const g=cleanHist1624(JSON.parse(localStorage.getItem("dhtl_guest_history")||"[]"));/*kiemKhach1624*/
+    try{localStorage.setItem("dhtl_guest_history",JSON.stringify(g.slice(-40)));}catch(e){}
+    if(g.length){
       history=g;g.forEach(m=>addMsg(m.role,m.text,true));
       addMsg("model","Chào con thân mến, con quay lại rồi. Hôm nay lòng con thế nào?");
       return;
