@@ -312,11 +312,32 @@ function clearLink(){
  lastSnapshot=null;
  try{sessionStorage.removeItem("dhtl_laso_snapshot");sessionStorage.removeItem("dhtl_laso_summary");sessionStorage.removeItem("dhtl_subject_confirmed");}catch(e){}
  if(askBtn)askBtn.style.display="none";}
-function fail(msg){
+function markBad(names){/*kiemKhach1005: vien do o sai, go tiep xoa vien*/
+ if(!form||!names)return null;
+ var first=null;
+ (Array.isArray(names)?names:[names]).forEach(function(n){
+  var el=form[n];if(!el)return;
+  var els=el.length&&!el.tagName?Array.prototype.slice.call(el):[el];
+  els.forEach(function(e){
+   var box=e.type==="radio"?(e.closest(".seg")||e):e;
+   box.style.setProperty("outline","3px solid #b3261e","important");
+   box.style.setProperty("outline-offset","2px","important");
+   e.setAttribute("aria-invalid","true");
+   if(!first)first=e;});});
+ return first;}
+function clearBad(){if(!form)return;
+ form.querySelectorAll("[aria-invalid]").forEach(function(e){
+  e.removeAttribute("aria-invalid");
+  var box=e.type==="radio"?(e.closest(".seg")||e):e;
+  box.style.removeProperty("outline");box.style.removeProperty("outline-offset");});}
+function fail(msg,field){
  clearLink();shareBox(false);/*kiemKhach0434*/
  if(staleNote)staleNote.hidden=true;
  out.style.display="";
  out.innerHTML="<p>"+esc(msg)+"</p>";
+ var el=window.__lsSubmitted?markBad(field):null;/*kiemKhach1005: tai trang lan dau khong vien do/nhay con tro*/
+ if(el){el.focus({preventScroll:true});
+  el.scrollIntoView({block:"center"});}
  return false;}
 function subjectLabelOf(b){
  var lab=(b.subjectLabel||"").trim();
@@ -324,29 +345,32 @@ function subjectLabelOf(b){
  if(b.subject==="other")return lab||"người thân của con";
  return "con";}
 function computeFrom(b){
- if(!b||!b.day){clearLink();out.innerHTML="<p>Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con.</p>";return false}
+ if(!b||!b.day){var _miss=!b?"day":(!b.day?"day":(!b.month?"month":"year"));/*kiemKhach1005*/
+  return fail("Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con.",_miss);}
  if(b.hourChi==null&&b.hour==null){
   var _hc=document.querySelector('[name="hourChi"]');/*kiemKhach1630: chua nho gio thi vien do o gio ngay canh o*/
   if(_hc){_hc.style.setProperty("outline","3px solid #b3261e","important");_hc.style.setProperty("outline-offset","2px","important");}
   var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"";
   return fail(cand?("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh con nhớ được đang ở khoảng: "+cand+". Thầy chưa lập lá số vội, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào."):("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", con chưa nhớ giờ sinh. Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào."));}
  if(b.hour!=null&&(!(b.hour>=0&&b.hour<=23)||!(b.minute>=0&&b.minute<=59)))
-  return fail("Giờ sinh đúng phải từ 0 đến 23 giờ, phút từ 0 đến 59. Con kiểm lại giúp thầy nhé.");
+  return fail("Giờ sinh đúng phải từ 0 đến 23 giờ, phút từ 0 đến 59. Con kiểm lại giúp thầy nhé.",
+   (b.hour>=0&&b.hour<=23)?"minuteExact":"hourExact");/*kiemKhach1005*/
  if(b.hour==null&&b.hourChi===1)
-  return fail("Giờ Tý có hai đầu ngày khác nhau: 23:00–23:59 thầy tính ngày lập sang hôm sau, còn 00:00–00:59 thầy tính đúng ngày con ghi. Con ghi rõ giờ đúng là 23 giờ hay 0 giờ ở ô Giờ sinh đúng giúp thầy, thầy chưa lập khi chưa rõ điều này.");
+  return fail("Giờ Tý có hai đầu ngày khác nhau: 23:00–23:59 thầy tính ngày lập sang hôm sau, còn 00:00–00:59 thầy tính đúng ngày con ghi. Con ghi rõ giờ đúng là 23 giờ hay 0 giờ ở ô Giờ sinh đúng giúp thầy, thầy chưa lập khi chưa rõ điều này.","hourExact");/*kiemKhach1005*/
  if(!Number.isInteger(b.day)||!Number.isInteger(b.month)||!Number.isInteger(b.year)||b.day<1||b.day>31||b.month<1||b.month>12||b.year<1900||b.year>new Date().getFullYear())
-  return fail("Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.");
+  return fail("Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.",
+   (b.day<1||b.day>31)?"day":((b.month<1||b.month>12)?"month":"year"));/*kiemKhach1005*/
  if(b.gender!=="nam"&&b.gender!=="nu")
-  return fail("Con chọn giúp thầy Nam hay Nữ ở trên nhé, vì lá số nam và nữ đi khác nhau. Thầy chưa lập lá số khi chưa rõ điều này.");
+  return fail("Con chọn giúp thầy Nam hay Nữ ở trên nhé, vì lá số nam và nữ đi khác nhau. Thầy chưa lập lá số khi chưa rõ điều này.","gender");/*kiemKhach1005*/
  var sol=b.calendar==="lunar"?lunarToSolar(b.day,b.month,b.year,b.leap):{d:b.day,mo:b.month,y:b.year};
  if(!sol){var msg="Ngày âm con cho thầy chưa khớp lịch, con kiểm lại giúp thầy nhé.";
   if(b.leap){var mx=0;for(var i=0;i<500;i++){var t=new Date(b.year-1,11,1);t=new Date(t.getTime()+i*864e5);var l=solarToLunar(t.getDate(),t.getMonth()+1,t.getFullYear());if(l.year===b.year&&l.month===b.month&&l.leap&&l.day>mx)mx=l.day;}
    msg=mx?("Tháng "+b.month+" nhuận năm "+b.year+" chỉ có "+mx+" ngày con ạ, con kiểm lại ngày sinh giúp thầy nhé."):("Năm "+b.year+" không có tháng "+b.month+" nhuận con ạ, con kiểm lại giúp thầy nhé.");}
-  return fail(msg);}
+  return fail(msg,"day");/*kiemKhach1005*/}
  var chk=new Date(sol.y,sol.mo-1,sol.d);
- if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date())
-  if(chk>new Date()&&chk.getDate()===sol.d&&chk.getMonth()===sol.mo-1&&chk.getFullYear()===sol.y)return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa tới.");/*kiemKhach0249*/
-  return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.");
+ if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||chk>new Date()){
+  if(chk>new Date()&&chk.getDate()===sol.d&&chk.getMonth()===sol.mo-1&&chk.getFullYear()===sol.y)return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa tới.","day");/*kiemKhach0249*/
+  return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.","day");/*kiemKhach1005*/}
  /* Quy doi mui gio noi sinh ve gio Viet Nam (UTC+7) */
  var tzKnown=b.tzOffset!=null&&b.tzOffset!=="";
  var tz=tzKnown?+b.tzOffset:7;
@@ -492,8 +516,8 @@ if(form){
    out.style.display="none";
    if(staleNote){staleNote.hidden=false;staleNote.scrollIntoView({block:"nearest"});}
   }};
- form.addEventListener("input",onEdit);
- form.addEventListener("change",onEdit);
+ form.addEventListener("input",function(){clearBad();onEdit();});/*kiemKhach1005*/
+ form.addEventListener("change",function(){clearBad();onEdit();});
  if(form.hourExact)form.hourExact.addEventListener("input",function(){
   var v=String(form.hourExact.value).trim();
   if(v!==""&&+v>=0&&+v<=23)sel.value=String(chiFromHour(+v));});
@@ -504,12 +528,11 @@ if(form){
   if(sel.value==="1"&&form.hourExact&&String(form.hourExact.value).trim()===""){
    form.hourExact.focus();
   }});
- form.addEventListener("submit",function(e){e.preventDefault();
+ form.addEventListener("submit",function(e){e.preventDefault();window.__lsSubmitted=true;/*kiemKhach1005*/
   var b=formData();
   if(b.hour!=null&&form.hourChi)form.hourChi.value=String(chiFromHour(b.hour));
   if(b.subject!=="self"&&!b.subjectLabel){
-   fail("Con cho thầy biết thầy gọi người này là gì nhé, ví dụ bé Lan hoặc mẹ, để thầy không lẫn với người khác.");
-   if(form.subjectLabel)form.subjectLabel.focus();
+   fail("Con cho thầy biết thầy gọi người này là gì nhé, ví dụ bé Lan hoặc mẹ, để thầy không lẫn với người khác.","subjectLabel");/*kiemKhach1005*/
    return;}
   computeFrom(b);
   var giam=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
