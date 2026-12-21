@@ -21,7 +21,7 @@
 .la-day{min-height:64px;border:1.5px solid #E5D5B8;background:#FFFBF3;border-radius:12px;color:#173831;cursor:pointer;padding:6px 2px;font:inherit}
 .la-day b{font-size:20px;display:block}.la-day span{font-size:14px;color:#7A4A21}
 .la-day.today{border-color:#A33E22;border-width:3px}.la-day.sel{background:#A33E22;color:#FFF6E3}.la-day.sel span{color:#FFE3A8}
-.la-day.out{opacity:.38}.la-day.ram span{color:#A33E22;font-weight:800}
+.la-day.out{opacity:.62}/*kiemKhach1555: ngay ngoai thang du tuong phan*/.la-day.ram span{color:#A33E22;font-weight:800}
 .la-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .la-fact{background:#FFF6E3;border-radius:14px;padding:14px}.la-fact small{display:block;color:#7A4A21;font-weight:800}.la-fact strong{font-size:19px}
 .la-hours{display:flex;flex-wrap:wrap;gap:8px}.la-hours span{background:#173831;color:#FFF6E3;border-radius:999px;padding:9px 13px;font-weight:700}
@@ -80,7 +80,7 @@ function render(){document.getElementById("laMonth").textContent="Tháng "+cur.m
   if(k<start){d=prev-start+k+1;m=cur.m-1;out=true}else if(k>=start+days){d=k-start-days+1;m=cur.m+1;out=true}else d=k-start+1;
   if(m<1){m=12;y--}if(m>12){m=1;y++}
   var lun=toLunar(d,m,y),today=d===now.getDate()&&m===now.getMonth()+1&&y===now.getFullYear(),isSel=d===sel.d&&m===sel.m&&y===sel.y;
-  h+="<button type='button' class='la-day"+(out?" out":"")+(today?" today":"")+(isSel?" sel":"")+(lun.day===15||lun.day===1?" ram":"")+"' data-d='"+d+"' data-m='"+m+"' data-y='"+y+"' aria-label='Ngày "+d+" tháng "+m+", âm lịch "+lun.day+" tháng "+lun.month+"'><b>"+d+"</b><span>"+(lun.day===1?"1/"+lun.month:lun.day)+"</span></button>"}
+  h+="<button type='button' class='la-day"+(out?" out":"")+(today?" today":"")+(isSel?" sel":"")+(lun.day===15||lun.day===1?" ram":"")+"' data-d='"+d+"' data-m='"+m+"' data-y='"+y+"' aria-pressed='"+(isSel?"true":"false")+"' aria-label='Ngày "+d+" tháng "+m+", âm lịch "+lun.day+" tháng "+lun.month+(lun.leap?" nhuận":"")+(today?", hôm nay":"")+"'><b>"+d+"</b><span>"+(lun.day===1?"1/"+lun.month+(lun.leap?" nhuận":""):lun.day)+"</span></button>"}
  document.getElementById("laGrid").innerHTML=h;
  document.querySelectorAll(".la-day").forEach(function(b){b.onclick=function(){sel={d:+b.dataset.d,m:+b.dataset.m,y:+b.dataset.y};cur={m:sel.m,y:sel.y};render();detail();document.getElementById("laDetail").scrollIntoView({behavior:"smooth",block:"start"})}})}
 document.getElementById("laPrev").onclick=function(){cur.m--;if(cur.m<1){cur.m=12;cur.y--}render()};

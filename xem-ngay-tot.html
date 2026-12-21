@@ -91,7 +91,7 @@ function compose(){
  var viec=$("ngayViec").value,khac=viec==="Việc khác"?$("ngayViecKhac").value.trim():"",noi=$("ngayNoi").value.trim();
  var tu=$("ngayTu").value,den=$("ngayDen").value,am="",nhuan=false;
  var lich=document.querySelector('input[name="ngayLich"]:checked');lich=lich?lich.value:"duong";if(lich==="am"){am=$("ngayAm").value.trim();nhuan=$("ngayNhuan").checked;}
- var han=$("ngayHan").value,khongHan=$("ngayKhongHan").checked,tranh=$("ngayTranh").value.trim();
+ var khongHan=$("ngayKhongHan").checked,han=khongHan?"":$("ngayHan").value,/*kiemKhach1559: o han an thi khong lay gia tri cu*/tranh=$("ngayTranh").value.trim();
  var nam=$("ngayNamSinh").value.trim(),huong=$("ngayHuong").value.trim();
  if(viec==="Việc khác"&&!khac)return loi("Con ghi rõ việc con định làm giúp thầy nhé, rồi thầy mới chọn ngày đúng việc được.",$("ngayViecKhac"));
  if(tu&&den&&den<tu)return loi("Ngày cuối con ghi đang trước ngày bắt đầu. Thầy giữ nguyên như con ghi, con kiểm lại hai ô ngày giúp thầy nhé.",$("ngayDen"));/*kiemKhach2328*/
@@ -104,10 +104,11 @@ function compose(){
  if(den<tu)return loi("Ngày cuối con ghi đang trước ngày bắt đầu. Thầy giữ nguyên như con ghi, con kiểm lại hai ô ngày giúp thầy nhé.",$("ngayDen"));
  if(lich==="am"&&!am)return loi("Con ghi ngày âm lịch con đang nhắm giúp thầy nhé, ghi ngày/tháng/năm, ví dụ 15/08/2026.",$("ngayAm"));
  if(am&&!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(am))return loi("Ngày âm lịch con ghi chưa đúng dạng ngày/tháng/năm. Thầy giữ nguyên như con ghi, con sửa lại giúp thầy nhé, ví dụ 15/08/2026.",$("ngayAm"));
- if(am){var p=am.split("/");if(+p[0]<1||+p[0]>30||+p[1]<1||+p[1]>12)return loi("Ngày âm lịch con ghi chưa có thật, ngày âm chỉ từ 1 đến 30 và tháng từ 1 đến 12. Con kiểm lại giúp thầy nhé.",$("ngayAm"));}
+ if(am){var p=am.split("/");if(+p[0]<1||+p[0]>30||+p[1]<1||+p[1]>12)return loi("Ngày âm lịch con ghi chưa có thật, ngày âm chỉ từ 1 đến 30 và tháng từ 1 đến 12. Con kiểm lại giúp thầy nhé.",$("ngayAm"));var _namAm1559=+p[2],_namNay1559=+vnToday1400().slice(0,4);if(_namAm1559<_namNay1559-1||_namAm1559>_namNay1559+3)return loi("Năm âm lịch con ghi đang ở quá xa so với năm nay, thầy chưa chọn ngày theo năm đó được. Con nhắm ngày sắp tới thì kiểm lại năm giúp thầy nhé.",$("ngayAm"));/*kiemKhach1559*/}
  if(nhuan&&!am)return loi("Con đã đánh dấu tháng nhuận mà chưa ghi ngày âm lịch. Con ghi ngày âm giúp thầy, hoặc bỏ dấu tháng nhuận nếu con chưa nhắm ngày âm nào.",$("ngayAm"));
+ if(!han&&!khongHan&&$("ngayHan").validity&&$("ngayHan").validity.badInput)return loi("Hạn bắt buộc con ghi chưa có thật, ví dụ tháng hai không có ngày 31. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayHan"));/*kiemKhach1559*/
  if(han&&khongHan)return loi("Con vừa ghi hạn bắt buộc vừa đánh dấu không có hạn. Con giữ lại một ý đúng với việc của con giúp thầy nhé, thầy chưa tự bỏ ý nào đâu.",$("ngayHan"));
- if(han&&han<tu)return loi("Hạn bắt buộc con ghi đang trước khoảng ngày con làm được. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayHan"));
+ if(han&&han<=tu)return loi("Hạn bắt buộc con ghi đang trùng hoặc trước ngày bắt đầu, mà việc phải xong trước hạn nên không còn ngày nào thầy chọn được. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayHan"));/*kiemKhach1559*/
  if(nam&&!/^(19|20)\d{2}$/.test(nam))return loi("Năm sinh con ghi chỉ cần bốn chữ số thôi, ví dụ 1990. Thầy giữ nguyên như con ghi, con sửa lại giúp thầy nhé.",$("ngayNamSinh"));
  if(nam&&+nam>+vnToday1400().slice(0,4))/*kiemKhach1400*/return loi("Năm sinh con ghi đang ở tương lai, người chính chưa sinh nên thầy chưa chọn ngày theo năm đó được. Thầy giữ nguyên như con ghi, con kiểm lại năm sinh giúp thầy nhé.",$("ngayNamSinh"));/*kiemKhach0800*/
  var viecTxt=viec==="Việc khác"?khac:viec;
@@ -117,17 +118,17 @@ function compose(){
   +(tranh?" Con cần tránh: "+tranh+".":"")+(nam?" Năm sinh của người chính: "+nam+".":"")
   +(huong?" Hướng cửa chính: "+huong+".":"");
  var q="Thầy xem ngày giúp con ạ. "+basis /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
-  +" Thầy cho con hai lựa chọn ngày trong khoảng con làm được, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng nhé.";
+  +" Thầy cho con hai lựa chọn ngày trong khoảng con làm được, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng nhé."+(han?" Cả hai lựa chọn đều phải trước hạn bắt buộc "+vn(han)+" giúp con nhé.":"");/*kiemKhach1559*/
  return {basis:basis,q:q};
 }
 $("ngayGo").onclick=function(){
  var r=compose();if(!r){$("ngayPreview").hidden=true;return}
  $("ngayMsg").textContent="";var _e=document.getElementById("ngayLoiTaiCho");if(_e)_e.textContent="";
  $("ngayBasis").textContent=r.basis;
- $("ngayText").textContent="Thầy xem ngày giúp con ạ. "+r.basis+" Thầy cho con hai lựa chọn ngày trong khoảng con làm được, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng nhé.";/*kiemKhach1906: ban xem truoc khong lo chi dan noi bo, loi gui day du van o link*/
+ $("ngayText").textContent=r.q;/*kiemKhach1559: xem truoc dung loi ke se gui*/
  $("ngaySend").href="hoi-thay.html";/*kiemKhach1025: loi ke qua sessionStorage, khong lo tren URL*/
- $("ngaySend").onclick=function(){try{sessionStorage.setItem("dhtl_draft_hoi",r.q)}catch(e){}};
- $("ngayMsg").textContent="Thầy soạn xong lời kể ở ngay dưới đây, con đọc lại giúp thầy nhé.";/*kiemKhach2328*/$("ngayPreview").hidden=false;$("ngayPreview").style.display="block";
+ $("ngaySend").onclick=function(ev1559){try{sessionStorage.setItem("dhtl_draft_hoi",r.q);if(sessionStorage.getItem("dhtl_draft_hoi")!==r.q)throw new Error("luu hong")}catch(e){ev1559.preventDefault();var _m1559=$("ngayMsg");_m1559.style.color="#A33E22";_m1559.textContent="Máy của con chưa giữ được lời kể để mang sang trang Hỏi thầy, thầy chưa gửi gì và chưa trừ điểm của con đâu. Con sao chép đoạn lời kể ở dưới đây, rồi bấm Hỏi thầy ở menu dưới cùng và dán vào giúp thầy nhé.";_m1559.scrollIntoView({behavior:"smooth",block:"center"});}};/*kiemKhach1559*/
+ $("ngayMsg").style.removeProperty("color");$("ngayMsg").textContent="Thầy soạn xong lời kể ở ngay dưới đây, con đọc lại giúp thầy nhé.";/*kiemKhach1559*//*kiemKhach2328*/$("ngayPreview").hidden=false;$("ngayPreview").style.display="block";
  $("ngayPreview").scrollIntoView({behavior:"smooth",block:"start"});
 };
 ["ngayViec","ngayViecKhac","ngayNoi","ngayTu","ngayDen","ngayAm","ngayNhuan","ngayHan","ngayKhongHan","ngayTranh","ngayNamSinh","ngayHuong"].forEach(function(id){
