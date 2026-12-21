@@ -23,9 +23,15 @@ function init(cv, mini) {
   /*ongDuPhong0717: chi an ong du phong sau khung 3D dau tien ve xong;
     3D loi/treo giua chung thi ong inline van hien, khong den trong*/
   const _fb = document.getElementById("xamTubeWrap"); let _fbShown = true;
-  const fbShow = v => { if (!isTube || _fbShown === v) return; _fbShown = v;
-    if (_fb) _fb.style.display = v ? "flex" : "none";
-    cv.style.opacity = v ? "0" : "1";
+  /*ongLuonHien0724: tat han an ong du phong - ong LUON hien z5,
+    3D chi lop phu sau ong (z1, opacity .9, khong bat cham), sang hay
+    den deu khong che duoc ong. v=true: canvas den/loi -> an canvas;
+    v=false: canvas sang -> hien canvas sau ong. Ong khong bao gio an.*/
+  const fbShow = v => { if (!isTube) return; _fbShown = true;
+    if (_fb) { _fb.style.display = "flex"; _fb.style.opacity = "1";
+      _fb.style.visibility = "visible"; _fb.style.zIndex = "5"; }
+    cv.style.zIndex = "1"; cv.style.pointerEvents = "none";
+    cv.style.opacity = v ? "0" : "0.9";
     document.body.classList.toggle("xam3d-on", !v);
     document.body.classList.toggle("xam3d-fail", v); };
   /*ongSang0721: doc diem anh that ngay sau render (cung luot, buffer chua bi xoa).
@@ -779,7 +785,7 @@ function init(cv, mini) {
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : (quality.level === 2 || idleScene) ? 6 : 3) === 1))
       renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
-    if (_fbShown || frameNo % 90 === 0) fbSync(); /*ongSang0721 chi an du phong khi canvas sang that*/
+    if (frameNo % 90 === 0) fbSync(); /*ongLuonHien0724: canvas den thi an canvas, ong van hien*/
     const busy = !reduced || shakeTarget || shake > 0.01 ||
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1);
     if (busy && visible && !document.hidden && !ctxLost) { rafOn = true; requestAnimationFrame(frame); }
