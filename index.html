@@ -469,6 +469,11 @@ html body.homeApp #log .fuText::placeholder{color:#d8bd8d!important}
 html body.homeApp #log .fuBtn{background:#8c2f22!important;color:#fff!important}
 html body.homeApp #log .fuMsg{color:#ffe9b0!important;font-size:16px!important}
 html body.homeApp #log .fuLoginBox div{color:#fff3d6!important}
+/*cuonLuan0802 21/12 08:02 thay khong xem duoc luan: giay.css khoa body.homeApp height:100dvh, the luan duoi man hinh cuon khong toi. Khi ket qua hien, trang cuon tu nhien nhu trang thuong.*/
+html:has(body.homeApp.xamShowResult){height:auto!important;overflow-y:auto!important}
+html body.homeApp.xamShowResult{position:static!important;height:auto!important;min-height:100svh!important;overflow-y:visible!important;overflow-x:hidden!important;overscroll-behavior:auto!important}
+html body.homeApp.xamShowResult main{flex:none!important;height:auto!important;min-height:0!important;overflow:visible!important}
+html body.homeApp.xamShowResult #xamBox{height:auto!important;min-height:0!important;overflow:visible!important}
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219m"><link rel="stylesheet" href="dai-tu.css?v=20261220tieuDeDam1926"><!--daiTu1840 xamCu1850--><link rel="modulepreload" href="assets/dh3d.js?v=20261221banTho3DGoc0755"><link rel="modulepreload" href="assets/vendor/three.module.min.js"><!--banTho3DGoc0755--></head>
 <body class="homeApp">
@@ -1059,9 +1064,9 @@ let fuPendingRef=null;
   function lockScroll(){ if(document.body.classList.contains("xamLock"))return;
     xamLockY=window.scrollY; document.body.classList.add("xamLock");
     document.body.style.top=(-xamLockY)+"px"; }
-  function unlockScroll(){ if(!document.body.classList.contains("xamLock"))return;
-    document.body.classList.remove("xamLock"); document.body.style.top="";
-    window.scrollTo(0,xamLockY); }
+  function unlockScroll(){ const was=document.body.classList.contains("xamLock");
+    document.body.classList.remove("xamLock"); document.body.style.top=""; /*cuonLuan0802*/
+    if(was)window.scrollTo(0,xamLockY); }
   function stickOverlay(st){ let o=$("xamStick");
     if(!o){ o=document.createElement("div"); o.id="xamStick"; document.body.appendChild(o); }
     o.hidden=false;
@@ -1178,7 +1183,7 @@ let fuPendingRef=null;
   }
   function openReading(d){ /* xamNoKeo1740: thay lenh 19/12 17:40 bo gieo keo cho gon buoc - rut que xong mo luan ngay duoi the, khong nut xac nhan nua. */
     if(d.reading){ show(d,!!d.already); return; }
-    xamPhase="show"; unlockScroll(); hideStick(); document.body.classList.add("xamOpen");
+    xamPhase="show"; unlockScroll(); hideStick(); document.body.classList.add("xamOpen"); document.body.classList.add("xamShowResult"); /*cuonLuan0802*/
     showStickCard(d.stick);
     res.insertAdjacentHTML("beforeend",'<div class="xamReadWait" id="xamReadWait"><b>Lời luận của thầy</b><br>Quẻ của con đây rồi. Thầy đang mở trọn lời luận ngay tại khung này, ngay dưới thẻ quẻ của con.</div>');
     btn.hidden=true;
