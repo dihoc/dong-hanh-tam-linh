@@ -201,6 +201,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var hop=document.getElementById('dlDanhSach'),bao=document.getElementById('dlBao');
 var xacNhan=document.getElementById('dlXacNhan');
+var choXoa1658=null;/*kiemKhach1658: chi xoa dung phan khach da xem xac nhan*/
 function ve(){
  var _tv=document.getElementById('dlTaiVe');if(_tv)_tv.disabled=!NHOM.some(coDuLieu);/*kiemKhach1618: trong thi khong tai file null*/
  hop.innerHTML=NHOM.map(function(n){
@@ -218,10 +219,11 @@ document.getElementById('dlTaiVe').onclick=function(){
  var du={taiVeLuc:new Date().toISOString(),
   ghiChu:'Bản sao dữ liệu Đồng Hành Tâm Linh lưu trên máy này. Không gồm tài khoản, điểm và lịch sử thầy giữ riêng.'};/*kiemKhach0643*/
  NHOM.forEach(function(n){du[n.id]={ten:n.ten,duLieu:giaTri(n)}});
- var a=document.createElement('a');
+ try{var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(du,null,2)],{type:'application/json'}));
  a.download='dong-hanh-tam-linh-du-lieu-tren-may-nay.json';a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);}catch(e){/*kiemKhach1658: tai hong bao that*/
+ bao.textContent='Thầy chưa tải được bản sao về máy của con con ạ. Dữ liệu của con vẫn còn nguyên trên máy này, con thử lại sau ít phút giúp thầy nhé.';return}
  bao.textContent='Thầy đã tải bản sao về máy của con rồi nhé. Con giữ file đó ở nơi riêng của con nhé.'};
 document.getElementById('dlXoaChon').onclick=function(){
  var chon=daChon();
@@ -229,12 +231,14 @@ document.getElementById('dlXoaChon').onclick=function(){
  document.getElementById('dlXacNhanChu').textContent='Thầy sẽ xoá trên máy này: '+
   chon.map(function(n){return n.ten.toLowerCase()}).join('; ')+
   '. Điểm và tài khoản của con vẫn còn nguyên.';/*kiemKhach0643*/
+ choXoa1658=chon.map(function(n){return n.id});/*kiemKhach1658*/
  xacNhan.hidden=false;
  xacNhan.scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('dlThoi').onclick=function(){
- xacNhan.hidden=true;bao.textContent='Thầy giữ lại nguyên như cũ giúp con nhé.'};
+ choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;bao.textContent='Thầy giữ lại nguyên như cũ giúp con nhé.'};
 document.getElementById('dlXoaThat').onclick=function(){
- var chon=daChon();if(!chon.length){xacNhan.hidden=true;return}
+ var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
+ choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='Con chọn phần muốn xoá rồi xem lại xác nhận giúp thầy nhé. Thầy chưa xoá gì đâu.';return}
  var _sot=0;chon.forEach(function(n){n.khoa.forEach(function(k){
   try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}})});/*kiemKhach1618: xoa hong khong bao da xoa*/
  xacNhan.hidden=true;ve();capNhatNutXoa();
@@ -246,7 +250,10 @@ function capNhatNutXoa(){var b=document.getElementById('dlXoaChon');var n=daChon
  b.style.setProperty('background',n?'#A33E22':'#e8dcc4','important');
  b.style.setProperty('color',n?'#fff':'#5d5041','important');
  b.style.setProperty('cursor',n?'pointer':'default','important');}
- hop.addEventListener('change',capNhatNutXoa);/*kiemKhach0509*/
+ hop.addEventListener('change',function(){capNhatNutXoa();
+  if(choXoa1658&&!xacNhan.hidden){var ids=daChon().map(function(n){return n.id});
+   if(ids.join(',')!==choXoa1658.join(',')){choXoa1658=null;xacNhan.hidden=true;
+    bao.textContent='Con vừa đổi phần chọn nên thầy chưa xoá gì đâu. Con bấm “Xoá phần con đã chọn” để xem lại trước khi xoá nhé.'}}});/*kiemKhach1658: doi chon thi xac nhan cu het hieu luc*/
  ve();capNhatNutXoa();
  document.addEventListener('dhtl-nhat-ky-doi',function(){ve();capNhatNutXoa()});/*kiemKhach0017: luu/xoa dong thi muc du lieu ve lai ngay*/
 })();

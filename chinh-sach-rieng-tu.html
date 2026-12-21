@@ -88,7 +88,7 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 <p>Phần này chỉ xoá dữ liệu lưu trên máy này. Điểm và tài khoản của con nằm trên máy chủ, xoá ở đây không đụng tới điểm hay tài khoản của con. Lịch sử trò chuyện trong tài khoản con xoá riêng ở trang <a href="tai-khoan.html">Tài khoản của con</a>.</p>
 <div id="dlDanhSach"></div>
 <button class="btn" id="dlTaiVe" type="button" style="background:#fffdf6;color:#8c2f22;border:1.5px solid #8c2f22">Tải bản sao dữ liệu trên máy này</button>
-<button class="btn" id="dlXoaChon" type="button">Xoá phần con đã chọn</button>
+<button class="btn" id="dlXoaChon" type="button" disabled>Con chọn phần muốn xoá trước nhé</button><!--kiemKhach1658: chua chon thi nut tat nhu ban Nhat ky-->
 <div id="dlXacNhan" hidden style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
 <b>Con xem lại trước khi xoá nhé.</b>
 <p id="dlXacNhanChu"></p>
@@ -103,8 +103,8 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 (function(){
 "use strict";
 var NHOM=[
- {id:'nhatky',ten:'Nhật ký của con',khoa:['dhtl_journal'],
-  mo:function(v){var n=dem(v.dhtl_journal);return n?n+' dòng nhật ký':'Chưa có dòng nhật ký nào'}},
+ {id:'nhatky',ten:'Nhật ký của con',khoa:['dhtl_journal','dhtl_journal_draft','dhtl_checkin'],/*kiemKhach1658: ban Rieng tu thieu nhap/check-in nhu ban Nhat ky*/
+  mo:function(v){var n=dem(v.dhtl_journal),p=[];if(n)p.push(n+' dòng nhật ký');if(v.dhtl_journal_draft)p.push('một dòng con viết dở chưa lưu');if(dem(v.dhtl_checkin))p.push(dem(v.dhtl_checkin)+' ngày ghi cảm xúc');return p.length?p.join(', '):'Chưa có dòng nhật ký nào'}},
  {id:'trochuyen',ten:'Hội thoại và điều con đã kể trên máy này',khoa:['dhtl_guest_history','dhtl_readings','dhtl_fu_pending'],
   mo:function(v){var p=[];var g=dem(v.dhtl_guest_history),r=dem(v.dhtl_readings);
    if(g)p.push(g+' lượt trò chuyện khi chưa đăng nhập');
@@ -124,14 +124,16 @@ var NHOM=[
 function doc(k){try{var s=localStorage.getItem(k);if(s==null)return null;
  try{return JSON.parse(s)}catch(e){return s}}catch(e){return null}}
 function dem(v){return Array.isArray(v)?v.length:0}
-function co(v){for(var k in v)if(v[k]!=null&&v[k]!=='')return true;return false}
+function co(v){for(var k in v){var x=v[k];if(x!=null&&x!==''&&!(Array.isArray(x)&&!x.length)&&!(typeof x==='object'&&!Object.keys(x).length))return true}return false}/*kiemKhach1658: mang/doi tuong rong la chua co du lieu*/
 function giaTri(nhom){var v={};nhom.khoa.forEach(function(k){v[k]=doc(k)});return v}
 function coDuLieu(nhom){return co(giaTri(nhom))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var hop=document.getElementById('dlDanhSach'),bao=document.getElementById('dlBao');
 var xacNhan=document.getElementById('dlXacNhan');
+var choXoa1658=null;/*kiemKhach1658: chi xoa dung phan khach da xem xac nhan*/
 function ve(){
+ var _tv=document.getElementById('dlTaiVe');if(_tv)_tv.disabled=!NHOM.some(coDuLieu);/*kiemKhach1658: trong thi khong tai file null*/
  hop.innerHTML=NHOM.map(function(n){
   var v=giaTri(n),coDl=co(v);
   return '<label style="display:flex;gap:12px;align-items:flex-start;min-height:56px;padding:14px 2px;border-bottom:1px solid #eee3c8;cursor:pointer">'+
@@ -143,13 +145,15 @@ function daChon(){var ids=[];
  hop.querySelectorAll('[data-dl-nhom]:checked').forEach(function(c){ids.push(c.getAttribute('data-dl-nhom'))});
  return NHOM.filter(function(n){return ids.indexOf(n.id)>=0})}
 document.getElementById('dlTaiVe').onclick=function(){
+ if(!NHOM.some(coDuLieu)){bao.textContent='Máy này chưa giữ phần dữ liệu nào để tải bản sao con ạ.';return}/*kiemKhach1658*/
  var du={taiVeLuc:new Date().toISOString(),
   ghiChu:'Bản sao dữ liệu Đồng Hành Tâm Linh lưu trên máy này. Không gồm tài khoản, điểm và lịch sử trên máy chủ.'};
  NHOM.forEach(function(n){du[n.id]={ten:n.ten,duLieu:giaTri(n)}});
- var a=document.createElement('a');
+ try{var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(du,null,2)],{type:'application/json'}));
  a.download='dong-hanh-tam-linh-du-lieu-tren-may-nay.json';a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);}catch(e){/*kiemKhach1658: tai hong bao that*/
+ bao.textContent='Thầy chưa tải được bản sao về máy của con con ạ. Dữ liệu của con vẫn còn nguyên trên máy này, con thử lại sau ít phút giúp thầy nhé.';return}
  bao.textContent='Thầy đã tải bản sao về máy của con rồi nhé. Con giữ file đó ở nơi riêng của con nhé.'};
 document.getElementById('dlXoaChon').onclick=function(){
  var chon=daChon();
@@ -157,18 +161,29 @@ document.getElementById('dlXoaChon').onclick=function(){
  document.getElementById('dlXacNhanChu').textContent='Thầy sẽ xoá trên máy này: '+
   chon.map(function(n){return n.ten.toLowerCase()}).join('; ')+
   '. Điểm và tài khoản của con trên máy chủ vẫn còn nguyên.';
+ choXoa1658=chon.map(function(n){return n.id});/*kiemKhach1658*/
  xacNhan.hidden=false;
  xacNhan.scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('dlThoi').onclick=function(){
- xacNhan.hidden=true;bao.textContent='Thầy giữ lại nguyên như cũ giúp con nhé.'};
+ choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;bao.textContent='Thầy giữ lại nguyên như cũ giúp con nhé.'};
 document.getElementById('dlXoaThat').onclick=function(){
- var chon=daChon();if(!chon.length){xacNhan.hidden=true;return}
- chon.forEach(function(n){n.khoa.forEach(function(k){
-  try{localStorage.removeItem(k)}catch(e){}})});
- xacNhan.hidden=true;ve();
- bao.textContent='Thầy đã xoá xong phần con chọn trên máy này rồi nhé. Con mở lại trang cũng không thấy phần đó nữa. Điểm và tài khoản của con vẫn còn nguyên.';
+ var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
+ choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='Con chọn phần muốn xoá rồi xem lại xác nhận giúp thầy nhé. Thầy chưa xoá gì đâu.';return}
+ var _sot=0;chon.forEach(function(n){n.khoa.forEach(function(k){
+  try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}})});/*kiemKhach1658: xoa hong khong bao da xoa*/
+ xacNhan.hidden=true;ve();capNhatNutXoa1658();
+ bao.textContent=_sot?'Thầy chưa xoá hết được trên máy này con ạ, một phần vẫn còn nguyên. Con thử lại sau ít phút giúp thầy nhé. Điểm và tài khoản của con vẫn còn nguyên.':'Thầy đã xoá xong phần con chọn trên máy này rồi nhé. Con mở lại trang cũng không thấy phần đó nữa. Điểm và tài khoản của con vẫn còn nguyên.';
  try{document.dispatchEvent(new CustomEvent('dhtl-du-lieu-da-xoa'))}catch(e){}};
-ve();
+function capNhatNutXoa1658(){var b=document.getElementById('dlXoaChon');var n=daChon().length;
+ b.disabled=!n;b.textContent=n?'Xoá phần con đã chọn':'Con chọn phần muốn xoá trước nhé';
+ b.style.setProperty('background',n?'#A33E22':'#e8dcc4','important');
+ b.style.setProperty('color',n?'#fff':'#5d5041','important');
+ b.style.setProperty('cursor',n?'pointer':'default','important');}/*kiemKhach1658*/
+hop.addEventListener('change',function(){capNhatNutXoa1658();
+ if(choXoa1658&&!xacNhan.hidden){var ids=daChon().map(function(n){return n.id});
+  if(ids.join(',')!==choXoa1658.join(',')){choXoa1658=null;xacNhan.hidden=true;
+   bao.textContent='Con vừa đổi phần chọn nên thầy chưa xoá gì đâu. Con bấm “Xoá phần con đã chọn” để xem lại trước khi xoá nhé.'}}});/*kiemKhach1658: doi chon thi xac nhan cu het hieu luc*/
+ve();capNhatNutXoa1658();
 })();
 </script>
 <h2>Trẻ em và an toàn</h2><p>Dịch vụ hướng tới người trưởng thành.</p>

@@ -175,7 +175,7 @@ function adv(el,next,len){el.addEventListener('input',function(){el.value=el.val
 adv(d,m,2);adv(m,y,2);adv(y,null,4);
 var cal=document.getElementById('lsCal');
 document.getElementById('lsPick').onclick=function(){cal.max=(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return o.year+'-'+o.month+'-'+o.day}catch(e){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}})();/*kiemKhach1345: ngay toi da theo gio Viet Nam, khong theo UTC*/if(cal.showPicker){try{cal.showPicker();return;}catch(e){}}cal.style.cssText='display:block;width:100%;box-sizing:border-box;height:56px;margin:8px 0;font-size:17px';cal.focus();cal.click();};
-cal.onchange=function(){if(!cal.value)return;var p=cal.value.split('-');d.value=+p[2];m.value=+p[1];y.value=p[0];f.calendar[0].checked=true;if(f.leap)f.leap.checked=false;f.calendar[0].dispatchEvent(new Event("change"));msg.style.color='#2e5b23';msg.textContent='Ngày sinh của con: '+p[2]+'/'+p[1]+'/'+p[0]+'.';};
+cal.onchange=function(){if(!cal.value)return;var p=cal.value.split('-');d.value=+p[2];m.value=+p[1];y.value=p[0];f.calendar[0].checked=true;if(f.leap)f.leap.checked=false;f.calendar[0].dispatchEvent(new Event("change",{bubbles:true}));d.dispatchEvent(new Event("input",{bubbles:true}));/*kiemKhach1647: chon ngay tren lich cung an la so cu nhu go tay*/msg.style.color='#2e5b23';msg.textContent='Ngày sinh của con: '+p[2]+'/'+p[1]+'/'+p[0]+'.';};
 f.addEventListener('submit',function(e){var dd=+d.value,mm=+m.value,yy=+y.value;/*kiemKhach0558*/
 if(!d.value||!m.value||!y.value)return;/*thieu o: nhuong hop bao du thieu kiemKhach0903*/
 if(f.calendar[0].checked){var dt=new Date(yy,mm-1,dd);
@@ -235,7 +235,7 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 <footer><nav aria-label="Pháp lý" style="display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center"><!--qt73co--><a href="baiviet/index.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Bài viết</a><a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a><a href="chinh-sach-rieng-tu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Riêng tư</a><a href="dieu-khoan.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Điều khoản</a><a href="hoan-tien.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Hoàn tiền</a></nav><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
-<script src="ui.js?v=20261221pdfKetQua1625" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261221kiemKhach1440"></script><script src="tuvi-page.js?v=20261221kiemKhach1600"></script>
+<script src="ui.js?v=20261221pdfKetQua1625" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261221kiemKhach1440"></script><script src="tuvi-page.js?v=20261221kiemKhach1647"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221pdfKetQua1625" defer></script>
 <!-- laSo1832 --><script src="dai-tu.js?v=20261221kiemKhach1420" defer></script><script>/*kiemKhach2018: loi bao thieu du kien bang tieng Viet tai cho, khong de trinh duyet bao tieng Anh*/
 (function(){var f=document.getElementById('lsForm');if(!f)return;
@@ -283,7 +283,7 @@ if(typeof document!=="undefined")(function(){
   if(!f.day.value||!f.month.value||!f.year.value||!f.gender.value)return;/*thieu muc khac: guard cu bao du mot lan*/
   var fromV=fromEl&&fromEl.value.trim()!==""?+fromEl.value:null;
   var toV=toEl&&toEl.value.trim()!==""?+toEl.value:null;
-  var unsure=!!(cb&&cb.checked)||(fromV!=null&&toV!=null);
+  var unsure=!!(cb&&cb.checked);/*kiemKhach1647: khoang gio an con gia tri cu khong chan/ghi de gio dung*/
   var tzUnknown=!!(f.tzOffset&&f.tzOffset.value==="");
   if(!unsure&&!tzUnknown)return;
   var chk=p2TuViCheck({unsure:unsure,from:fromV,to:toV,tzUnknown:tzUnknown});

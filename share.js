@@ -65,16 +65,16 @@
    "zh-tw":{title:"分享給朋友一起看",copy:"已複製連結，貼上傳給朋友吧。",invite:" 此連結尚未附上您的專屬邀請碼；登入後再複製一次，朋友加入時您就能得到點數。",zalo:"已複製連結。如果 Zalo 沒有開到正確位置，請把連結貼到對話裡。",pick:"請在分享選單中選擇 Zalo。",tiktok:"已複製連結。TikTok 目前無法直接從這裡分享：請登入 TikTok，發布您的影片，再把此連結貼到說明欄。",fb:"分享到 Facebook",zl:"分享到 Zalo",tt:"分享到 TikTok",cp:"複製連結"},/*kiemKhach0955*/
   };
   var DH_PDF={vi:"Xuất PDF kết quả luận",en:"Export reading as PDF",th:"ส่งออกผลเป็น PDF",ko:"결과를 PDF로 내보내기",ja:"結果をPDFで保存",es:"Exportar resultado en PDF",fil:"I-export ang resulta bilang PDF",fr:"Exporter le résultat en PDF",hi:"परिणाम PDF में निकालें",pt:"Exportar resultado em PDF","zh-tw":"將結果匯出為 PDF"};/*xuatPdf1214*/
-  var DH_PDF_PAGE={vi:"Xuất PDF trang này",en:"Export this page as PDF",th:"ส่งออกหน้านี้เป็น PDF",ko:"이 페이지를 PDF로 내보내기",ja:"このページをPDFで保存",es:"Exportar esta página en PDF",fil:"I-export ang pahinang ito bilang PDF",fr:"Exporter cette page en PDF",hi:"इस पृष्ठ को PDF में निकालें",pt:"Exportar esta página em PDF","zh-tw":"將此頁匯出為 PDF"};/*kiemKhach1246: khoi chia se tinh chua co ket qua luan thi ghi trang nay*/
+  /*pdfKetQua1625: thay 16:25 21/12 — chi xuat PDF khi co ket qua luan, trang thuong khong gan nut PDF*/
   function dhT(){return DH_T[dhLang()]||DH_T.vi;}
   var BTN = "display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;border:0;color:#fff!important;text-align:center;opacity:1!important";
-  window.dhShareBar = function (text, pagePdf) {
+  window.dhShareBar = function (text, withPdf) {/*pdfKetQua1625: withPdf=false la khoi tinh trang thuong, khong nut PDF*/
     var u = shareUrl();
     var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
     var ue = encodeURIComponent(u);
-    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831">' /*kiemKhach0832: khoi chia se tu mang the kem chu muc, tieu de khong tang hinh tren nen toi*/ /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
+    return '<div class="dhShare"' + (withPdf === false ? '' : ' data-dh-result="1"') + ' data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831">' /*kiemKhach0832: khoi chia se tu mang the kem chu muc, tieu de khong tang hinh tren nen toi*/ /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
       + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">' + dhT().title + '</div>' /*kiemKhach0128: tieu de + nhan nut chia se theo tieng trang, ke ca khoi tinh trong HTML*/
-      + '<button type="button" data-dh-pdf style="'+BTN+';background:#A33E22;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(pagePdf?(DH_PDF_PAGE[dhLang()]||DH_PDF_PAGE.vi):(DH_PDF[dhLang()]||DH_PDF.vi))+'</button>'/*xuatPdf1214: nut PDF de thay tren khoi chia se moi ket qua*/
+      + (withPdf === false ? '' : '<button type="button" data-dh-pdf style="'+BTN+';background:#A33E22;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(DH_PDF[dhLang()]||DH_PDF.vi)+'</button>')/*pdfKetQua1625: nut PDF chi o ket qua luan*/
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">' + dhT().zl + '</button>'
@@ -85,6 +85,20 @@
       + '</div>';
   };
 
+  /*pdfKetQua1625: ket qua luan that dang hien + co chu moi co nut PDF; mau (samplePanel) khong tinh*/
+  function dhHasReading1625(){
+    var sels=["#toolResult","#palmResult","#queResult","#sdtResult","#sdtComboResult","#laSoOut","#ket","#kq[data-done]","#ngayPreview","#log","#xamResult",".tk-open"];
+    for(var i=0;i<sels.length;i++){var els=document.querySelectorAll(sels[i]);
+      for(var j=0;j<els.length;j++){var e=els[j];
+        if(e.closest("#samplePanel"))continue;
+        var t=(e.textContent||"").replace(/\s+/g," ").trim();
+        if(t.length<100)continue;
+        var cs=window.getComputedStyle?getComputedStyle(e):null;
+        if(e.hidden||(cs&&(cs.display==="none"||cs.visibility==="hidden")))continue;
+        if(e.offsetParent===null&&cs&&cs.position!=="fixed")continue;
+        return true;}}
+    return false;
+  }
   /*shareFB1735*/
   function ensureBar(bar){
     if(!bar.getAttribute("data-dh-cream")){bar.setAttribute("data-dh-cream","1");bar.style.background="#FFFBF3";bar.style.color="#173831";bar.style.border="1px solid #e8dcc4";bar.style.borderRadius="14px";bar.style.padding="14px 12px";} /*kiemKhach0832: khoi tinh trong HTML cung the kem chu muc*/
@@ -94,7 +108,11 @@
       grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),target:"_blank",rel:"noopener"},dhT().fb,"#1877f2"),grid.firstChild);
     /*mattPocock1955: nut Facebook tinh trong HTML phai nhan lai href theo shareUrl() de khong mat ma moi*/
     var fb=bar.querySelector('a[href*="facebook.com/sharer"]');/*kiemKhach0720: chi ghi khi that doi, ghi vo dieu kien kich MutationObserver lap vo han sap trang*/if(fb){var _fu="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());if(fb.href!==_fu)fb.href=_fu;}
-    if(!bar.querySelector("[data-dh-pdf]")){var _pp=!!bar.closest("[data-dh-share]");var pb=mk("button",{type:"button","data-dh-pdf":""},_pp?(DH_PDF_PAGE[dhLang()]||DH_PDF_PAGE.vi):(DH_PDF[dhLang()]||DH_PDF.vi),"#A33E22");/*kiemKhach1246*/pb.style.width="100%";pb.style.minHeight="60px";pb.style.fontSize="18px";pb.style.marginBottom="10px";bar.insertBefore(pb,grid);}/*xuatPdf1214*/
+    var _staticBar=!!bar.closest("[data-dh-share]");/*pdfKetQua1625*/
+    var _wantPdf=!_staticBar||dhHasReading1625();/*pdfKetQua1625: trang thuong/khoi tinh chua co ket qua thi khong nut PDF*/
+    var _pdfBtn=bar.querySelector("[data-dh-pdf]");
+    if(_wantPdf&&!_pdfBtn){var pb=mk("button",{type:"button","data-dh-pdf":""},DH_PDF[dhLang()]||DH_PDF.vi,"#A33E22");pb.style.width="100%";pb.style.minHeight="60px";pb.style.fontSize="18px";pb.style.marginBottom="10px";pb.onclick=dhExportPdf;bar.insertBefore(pb,grid);}
+    else if(!_wantPdf&&_pdfBtn){_pdfBtn.remove();}/*pdfKetQua1625: ket qua an/rong thi go nut, khong de nut trang thuong*/
     if(!bar.querySelector("[data-dh-zalo]"))grid.appendChild(mk("button",{type:"button","data-dh-zalo":""},dhT().zl,"#0068ff"));
     if(!bar.querySelector("[data-dh-tiktok]"))grid.appendChild(mk("button",{type:"button","data-dh-tiktok":""},dhT().tt,"#173831"));
     if(!bar.querySelector("[data-dh-copy]"))grid.appendChild(mk("button",{type:"button","data-dh-copy":""},dhT().cp,"#8c2f22"));
@@ -181,7 +199,7 @@
       /* tuongPhan2227: bo tieu de trung khi trang da co h2 cung chu */
       var sib = el.previousElementSibling;
       if (sib && /^H[12]$/.test(sib.tagName) && sib.textContent.trim() === "Chia sẻ cho bạn bè cùng xem") sib.remove();
-      if (!el.innerHTML) el.innerHTML = window.dhShareBar(el.getAttribute("data-dh-share") || "", true);/*kiemKhach1246*/
+      if (!el.innerHTML) el.innerHTML = window.dhShareBar(el.getAttribute("data-dh-share") || "", false);/*pdfKetQua1625: khoi tinh khong nut PDF, co ket qua ensureBar moi gan*/
     });
     window.dhShareBind(document);
   }

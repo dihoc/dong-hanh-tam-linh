@@ -457,11 +457,13 @@ var comboBusy=false;
    luu tren may theo tung so; mo lai trang tu khoi phuc bai da mo tu
    may hoac tu kho the may chu (GET /cards, khong tru), phan hoi tra
    tien ve muon/du khach da cham cho khac van hien nguyen bai. */
+function esc1632(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}/*kiemKhach1632: loi may chu escape truoc khi chen HTML*/
 function sdtStore(k){try{var v=JSON.parse(localStorage.getItem(k)||"{}");return (v&&typeof v==="object"&&!Array.isArray(v))?v:{}}catch(e){return{}}}/*kiemKhach1519*/
 function sdtSave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function sdtRef(d){var m=sdtStore("dhtl_sdt_ref");if(typeof m[d]!=="string"||!m[d]){/*kiemKhach1519*/m[d]="sdt-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e9).toString(36);sdtSave("dhtl_sdt_ref",m)}return m[d]}
 function sdtMask(d){return d.slice(0,3)+"\u2022\u2022\u2022"+d.slice(-3)}
 function sdtRenderOpened(d,content,charged,balance){
+ balance=(typeof balance==="number"&&Number.isFinite(balance)&&balance>=0)?Math.floor(balance):null;/*kiemKhach1632: so du sai kieu khong in NaN*/
  comboOpenedFor=d;combo.hidden=false;
  var m=sdtStore("dhtl_sdt_opened");m[d]={content:content,balance:(typeof balance==="number"?balance:null)};sdtSave("dhtl_sdt_opened",m);
  cres.innerHTML="<div class=\"banBSum\"><p><b>Thầy xem kỹ cho riêng con</b></p><p>Số "+sdtMask(d)+" đi cùng ngày giờ sinh của con.</p></div>"
@@ -478,10 +480,11 @@ function sdtRestoreOpened(d){
  if(m[d]&&typeof m[d].content==="string"&&m[d].content.length>20){/*kiemKhach1519*/sdtRenderOpened(d,m[d].content,0,m[d].balance);return true}
  var tk=null;try{tk=localStorage.getItem("dhtl_session")}catch(e){}
  if(!tk)return false;
+ var pur1632=confirmedPurpose;/*kiemKhach1632: khoi phuc muon chi cho dung so+muc dich luc gui*/
  fetch("https://api.lll.vn/cards",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338*/,headers:{"Authorization":"Bearer "+tk}})
   .then(function(r){return r.json()}).then(function(j){
-   if(!j||!j.ok||confirmed!==d)return;
-   var hit=(j.unlocked||[]).filter(function(u){return u.card==="sodienthoai"&&u.period==="sdt-"+d&&u.content&&u.content.length>20})[0];
+   if(!j||!j.ok||confirmed!==d||confirmedPurpose!==pur1632||digits()!==d)return;/*kiemKhach1632*/
+   var hit=(Array.isArray(j.unlocked)?j.unlocked:[]).filter(function(u){return u&&u.card==="sodienthoai"&&u.period==="sdt-"+d&&typeof u.content==="string"&&u.content.trim().length>20})[0];/*kiemKhach1632*/
    if(hit)sdtRenderOpened(d,hit.content,0,j.balance);
   }).catch(function(){});
  return false;
@@ -544,7 +547,7 @@ btn.onclick=function(){
 };
 var comboConfirmedFor="";var comboOpenedFor="";
 cbtn.onclick=async function(){
- if(comboBusy)return;/*kiemKhach1519*/
+ if(comboBusy){cmsg.textContent="Thầy đang mở phần xem kỹ của lượt trước cho con, con chờ thầy một chút nhé. Thầy chưa trừ thêm điểm đâu.";cmsg.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1632: dang mo do bam nut phai co loi bao, khong im lang*/
  var d0=digits();
  if(!confirmed||d0!==confirmed||((purSel||{}).value||"lienlac")!==confirmedPurpose){
   cmsg.textContent="Con bấm xem miễn phí với số này trước giúp thầy nhé, rồi thầy mới mở phần xem kỹ cho đúng số đó.";
@@ -563,7 +566,7 @@ cbtn.onclick=async function(){
  try{
   var rr=await fetch("https://api.lll.vn/me",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338-me*/,headers:{"Authorization":"Bearer "+token0}});
   var dd=await rr.json().catch(function(){return null;});
-  if(dd&&dd.ok&&dd.user&&typeof dd.user.points==="number")bal=dd.user.points;
+  if(dd&&dd.ok&&dd.user&&typeof dd.user.points==="number"&&Number.isFinite(dd.user.points)&&dd.user.points>=0)bal=Math.floor(dd.user.points);/*kiemKhach1632: so du NaN/am khong vao hop xac nhan tru 10 diem*/
  }catch(e){}
  /*kiemKhach1519: khong lay so du cu trong may, chi so du that tu /me*/
  if(seq1519!==comboSeq||digits()!==d0||confirmed!==d0||((purSel||{}).value||"lienlac")!==pur1519)return;/*kiemKhach1519: nhap da doi, bo hop xac nhan cu*/
@@ -577,7 +580,7 @@ cbtn.onclick=async function(){
  if(ed)ed.onclick=function(){comboConfirmedFor="";cmsg.textContent="";inp.focus();inp.scrollIntoView({behavior:"smooth",block:"center"});};
 };
 async function openCombo(){
- var d=digits();
+ var d=digits();var pur1632=confirmedPurpose;/*kiemKhach1632: chup muc dich luc gui*/
  if(!confirmed||d!==confirmed||((purSel||{}).value||"lienlac")!==confirmedPurpose){
   cmsg.textContent="Con bấm xem miễn phí với số này trước giúp thầy nhé, rồi thầy mới mở phần xem kỹ cho đúng số đó. Thầy chưa trừ điểm đâu.";
   cmsg.scrollIntoView({block:"center"});return;
@@ -588,10 +591,11 @@ async function openCombo(){
   cmsg.innerHTML='<div class="lh-login"><b>Đăng nhập để hỏi thêm</b><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Số của con vẫn còn nguyên ở đây, thầy chưa trừ điểm đâu. Đăng nhập xong con quay lại trang này, bấm xem miễn phí rồi mở xem kỹ nhé.</p><a class="btn" href="tai-khoan.html">Đăng nhập</a><a class="btn" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
   cmsg.scrollIntoView({block:"center"});return;
  }
- if(comboBusy)return;comboBusy=true;
+ if(comboBusy){cmsg.textContent="Thầy đang mở phần xem kỹ của lượt trước cho con, con chờ thầy một chút nhé. Thầy chưa trừ thêm điểm đâu.";cmsg.scrollIntoView({behavior:"smooth",block:"center"});return;}comboBusy=true;/*kiemKhach1632*/
  var ref=sdtRef(d);
  cbtn.disabled=true;cbtn.textContent="Thầy đang xem kỹ cho riêng con với số này…";
  function failCard(html){
+  if(digits()!==d||confirmed!==d||confirmedPurpose!==pur1632){/*kiemKhach1632: loi ve muon khong de len luong so moi*/msg.dataset.stale="1";msg.style.removeProperty("color");msg.textContent="Lượt mở phần xem kỹ của số "+sdtMask(d)+" chưa xong con ạ. Con ghi lại đúng số đó, bấm xem miễn phí rồi mở lại giúp thầy nhé, hệ thống dùng đúng mã của lượt cũ nên không trừ trùng đâu.";msg.scrollIntoView({behavior:"smooth",block:"center"});return;}
   cmsg.innerHTML='<div class="banBConfirm">'+html
    +'<button type="button" class="go" id="sdtComboRetry">Thử lại cùng lượt · không trừ trùng</button></div>';
   var rb=document.getElementById("sdtComboRetry");
@@ -607,22 +611,24 @@ async function openCombo(){
     try{
      r=await fetch("https://api.lll.vn/cards/unlock",{method:"POST",signal:ctrl.signal,
       headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
-      body:JSON.stringify({card:"sodienthoai",phone:d,purpose:confirmedPurpose,ref:ref})});
+      body:JSON.stringify({card:"sodienthoai",phone:d,purpose:pur1632,ref:ref})});/*kiemKhach1632*/
     }finally{clearTimeout(timer);}
     j=await r.json().catch(function(){return null;});
    }catch(e){j=null;r=null;}
-   if(j&&j.ok&&j.content&&String(j.content).length>20){
-    /* Bai da co (da tru hoac da mo truoc): hien nguyen bai bat ke
-       khach da cham cho khac trong luc cho, khong bo bai da tra tien. */
-    sdtRenderOpened(d,String(j.content),j.charged,j.balance);
+   if(j&&j.ok&&typeof j.content==="string"&&j.content.trim().length>20){/*kiemKhach1632: bai sai kieu khong hien [object Object]*/
+    if(digits()!==d||confirmed!==d||confirmedPurpose!==pur1632){/*kiemKhach1632: bai da tra tien ve muon thi giu tren may + bao ghi lai dung so, khong hien duoi so/muc dich moi*/
+     var _m1632=sdtStore("dhtl_sdt_opened");_m1632[d]={content:j.content,balance:(typeof j.balance==="number"&&Number.isFinite(j.balance)&&j.balance>=0?Math.floor(j.balance):null)};sdtSave("dhtl_sdt_opened",_m1632);
+     msg.dataset.stale="1";msg.style.removeProperty("color");msg.textContent="Phần xem kỹ của số "+sdtMask(d)+" đã mở xong, thầy đã giữ lại cho con rồi. Con ghi lại đúng số đó rồi bấm xem miễn phí, phần đã mở hiện lại, không trừ thêm điểm đâu.";
+     msg.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    sdtRenderOpened(d,j.content,j.charged,j.balance);
     return;
    }
-   if(j&&!j.ok&&j.message){
+   if(j&&!j.ok&&typeof j.message==="string"&&j.message){/*kiemKhach1632*/
     /* May chu tra loi ro rang truoc khi tru: noi ro chua tru. */
     var extra=(j.error==="needs_birth"||j.error==="needs_hour")
      ?'<p>Con ghi hồ sơ ngày giờ sinh ở <a href="tai-khoan.html">trang Tài khoản của con</a> rồi quay lại mở nhé, số của con vẫn còn nguyên ở đây.</p>':"";
-    failCard("<p><b>Thầy chưa mở được phần xem kỹ.</b></p><p>"+j.message+"</p>"
-     +"<p>Chưa trừ điểm của con đâu"+(typeof j.balance==="number"?(", con đang còn "+j.balance+" điểm"):"")+".</p>"+extra);
+    failCard("<p><b>Thầy chưa mở được phần xem kỹ.</b></p><p>"+esc1632(j.message)+"</p>"/*kiemKhach1632*/
+     +"<p>Chưa trừ điểm của con đâu"+((typeof j.balance==="number"&&Number.isFinite(j.balance)&&j.balance>=0)?(", con đang còn "+Math.floor(j.balance)+" điểm"):"")/*kiemKhach1632*/+".</p>"+extra);
     return;
    }
    if(attempt===0){cmsg.textContent="Thầy đang kiểm tra lại lượt mở này cho con, con chờ thầy một chút nhé…";
