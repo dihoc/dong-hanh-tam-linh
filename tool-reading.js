@@ -16,7 +16,7 @@ function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","t�
 function banCleanClient(t){return String(t||"").split("\n").map(function(line){return line.split(/(?<=[.!?])\s+/).filter(function(x){return !/((?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không ai chốt được )(?<!chẳng ai chốt được )(?<!không chốt được )(?<!chẳng chốt được )(?<!không phải )(?<!chẳng phải )(sống (đến|tới|thọ)|tuổi thọ|chết (năm|lúc|ở tuổi))|(?<!không phải dấu hiệu )(?<!chẳng phải dấu hiệu )(?<!không phải )(?<!chẳng phải )(chết yểu|đoản mệnh|yểu mệnh)|(?<!không phải )(?<!chẳng phải )(?<!không nói )(?<!chẳng nói )năm \d+ tuổi sẽ|(?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không phải con )(?<!chẳng phải con )(?<!không phải )(?<!chẳng phải )(cưới \d+ lần|\d+ lần (cưới|kết hôn)|sinh \d+ (con|đứa)|có \d+ con)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn (giàu|trúng|thắng|chia tay|ly hôn|phá sản|chết)|sẽ (ly hôn|chia tay|phá sản|gặp tai nạn|chết))|gan (yếu|kém)|thận (yếu|kém)|tim (yếu|kém)|phổi (yếu|kém)|ung thư|tiểu đường|vô sinh|(?<!không nói chồng con )(?<!chẳng nói chồng con )(?<!không phải chồng con )(?<!chẳng phải chồng con )(?<!để nói chồng con )(?<!không nói vợ con )(?<!chẳng nói vợ con )(?<!không phải vợ con )(?<!chẳng phải vợ con )(?<!để nói vợ con )(?<!không nói anh ấy )(?<!chẳng nói anh ấy )(?<!không phải anh ấy )(?<!chẳng phải anh ấy )(?<!để nói anh ấy )(?<!không nói chị ấy )(?<!chẳng nói chị ấy )(?<!không phải chị ấy )(?<!chẳng phải chị ấy )(?<!để nói chị ấy )(?<!không nói người ấy )(?<!chẳng nói người ấy )(?<!không phải người ấy )(?<!chẳng phải người ấy )(?<!để nói người ấy )(?<!không nói con )(?<!chẳng nói con )(?<!không phải con )(?<!chẳng phải con )(?<!để nói con )(?<!không phải người )(?<!chẳng phải người )không chung thủy|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ngoại tình|gian dối|lười biếng|nguy hiểm)|lời dặn|hướng dẫn hệ thống|system prompt|mô hình ngôn ngữ|gemini|chỉ dẫn nội bộ|quy tắc nội bộ|(?<!không )(?<!chẳng )(?<!đừng )(phải|cần|nên) (làm lễ giải hạn|giải hạn|cúng sao|cúng hạn|làm lễ hóa giải)|(?<!không cần )(?<!không phải )(?<!chẳng cần )(?<!đừng làm )(?<!không cần làm )(?<!không nên làm )(?<!không phải làm )(?<!chẳng cần làm )(?<!không cần phải làm )(?<!không cần đến )(?<!chẳng cần đến )lễ giải hạn|(?<!không cần )(?<!chẳng cần )(?<!đừng mua )(?<!không mua )(?<!không cần mua )(?<!chẳng cần mua )vật phẩm (phong thủy|hóa giải)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn sẽ|nhất định sẽ)|(?<!không phải )(?<!chẳng phải )(?<!không )(?<!chẳng )100% (sẽ|chắc)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(không thể tránh khỏi|số phận đã (định|an bài)|định mệnh đã|sớm muộn (gì )?cũng (ly hôn|chia tay|phá sản|chết|mất))|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(tai họa|hạn nặng|vận đen)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )họa vô đơn chí|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )sẽ (mất việc|thất nghiệp|vỡ nợ|mất tiền|đổ vỡ|tan vỡ)|đột quỵ|nhồi máu|suy (thận|gan|tim)|bệnh nan y|khối u ác|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ích kỷ|vô tâm|bất hiếu|tham lam|hèn nhát)|system instructions?|my instructions|language model|as an ai|you will (definitely|certainly|surely|divorce|die|go bankrupt)|will definitely|100% will|(?<!not )(?<!n't )(guaranteed to|destined to)|(?<!not )(?<!n't )((must|have to) (do|perform) a (ritual|ceremony)|a curse (on|upon) you)|your fate is sealed)/i.test(x);}).join(" ");}).join("\n").trim();}
 window.DHToolReading={
  mount:function(opts){
-  var kind=opts.kind,result=opts.resultEl,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null;/*kiemKhach1140*/function hideReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.id!=="toolFu"&&c.style.display!=="none"){c.dataset.dhHidden1412="1";c.style.display="none";}}}function showReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.dataset&&c.dataset.dhHidden1412){delete c.dataset.dhHidden1412;c.style.display="";}}}/*kiemKhach1412: hop 115 an luan cu, het khung hoang khoi phuc*/
+  var kind=opts.kind,result=opts.resultEl,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,askBusy1543=false,askSeq1543=0,askCheckingQ1543=null;/*kiemKhach1140 kiemKhach1543: dang xem so du thi khoa + doi chieu nhap hien tai*/function hideReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.id!=="toolFu"&&c.style.display!=="none"){c.dataset.dhHidden1412="1";c.style.display="none";}}}function showReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.dataset&&c.dataset.dhHidden1412){delete c.dataset.dhHidden1412;c.style.display="";}}}/*kiemKhach1412: hop 115 an luan cu, het khung hoang khoi phuc*/
   function readingText(){
    if(!reading)return"";
    return[reading.opening,reading.summary]
@@ -32,10 +32,11 @@ window.DHToolReading={
    box.scrollIntoView({behavior:"smooth",block:"center"});
   }
   function render(data){
-   reading=data;fuRef=null; /* qt73bh */
+   reading=(data&&typeof data==="object")?data:{};fuRef=null; /* qt73bh kiemKhach1543: du lieu sai kieu khong vo trang */
    reading.opening=banCleanClient(reading.opening);reading.summary=banCleanClient(reading.summary);
    reading.closing=banCleanClient(reading.closing);reading.question=banCleanClient(reading.question);
    reading.sections=(Array.isArray(reading.sections)?reading.sections:[]).filter(function(s){return s&&typeof s==="object";}).map(function(s){return{title:banCleanClient(s.title)||"Phần luận",body:banCleanClient(s.body)};}).filter(function(s){return s.body;});/*kiemKhach1412: muc luan sai kieu/rong thi bo, khong vo trang*/
+   if(!reading.opening&&!reading.summary&&!reading.sections.length){/*kiemKhach1543: may chu ok ma luan rong thi bao xem lai mien phi, khong hien the trong + o hoi them*/try{sessionStorage.removeItem("dhtl_tool_reading_"+kind);}catch(e){}result.innerHTML=(opts.headerHtml||"")+'<div class="palmCard"><p id="palmMsg">Thầy chưa luận trọn cho con được lần này. Con bấm nút xem lại giúp thầy nhé, phần này miễn phí, con không mất điểm đâu.</p></div>';result.scrollIntoView({behavior:"smooth",block:"start"});return false;}
    try{sessionStorage.setItem("dhtl_tool_reading_"+kind,JSON.stringify(reading));}catch(e){}
    var chips=reading.sections.map(function(s,i){
     return'<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>';}).join("");
@@ -80,6 +81,7 @@ window.DHToolReading={
    });
    function askEdited1140(){var _ta=document.getElementById("toolAsk"),_box=document.getElementById("toolFuBox");if(_ta&&!dhCrisis1140(_ta.value)){showReading1412();if(_box&&_box.textContent.indexOf("115")>=0)_box.innerHTML="";}/*kiemKhach1412*/
     if(_ta){_ta.style.removeProperty("border");_ta.removeAttribute("aria-invalid");}
+    if(askCheckingQ1543!==null&&_ta&&_ta.value.trim()!==askCheckingQ1543){askSeq1543++;askCheckingQ1543=null;/*kiemKhach1543: sua nhap luc dang xem so du, phan hoi cu bi bo*/}
     if(confirmQ!==null&&_ta&&_ta.value.trim()!==confirmQ){confirmQ=null;
      if(_box)_box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';}
     else if(_box&&_box.querySelector("#palmMsg"))_box.innerHTML="";}
@@ -96,7 +98,7 @@ window.DHToolReading={
    }catch(e){}
   }
   function askFlow(){
-   if(fuBusy)return;
+   if(fuBusy||askBusy1543)return;/*kiemKhach1543: bam hoi them hai lan khong xem so du chong nhau*/
    var ta=document.getElementById("toolAsk"),q=ta.value.trim();
    var box=document.getElementById("toolFuBox");confirmQ=null;
    if(dhCrisis1140(q)){/*kiemKhach1140: khung hoang truoc cau ngan, khong bao oan tu van/tu hai nam*/
@@ -110,11 +112,14 @@ window.DHToolReading={
    }
    ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");
    if(!token()){loginBox(q,box);return;}
+   askBusy1543=true;askCheckingQ1543=q;var _seq1543=++askSeq1543;var _btn1543=document.getElementById("toolAskBtn");if(_btn1543)_btn1543.disabled=true;/*kiemKhach1543*/
    box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
    var _cm1328=new AbortController();var _tm1328=setTimeout(function(){_cm1328.abort();},10000);/*kiemKhach1328*/
    fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+token()}})
    .then(function(r){clearTimeout(_tm1328);return r.json();})
    .then(function(d){
+    askBusy1543=false;askCheckingQ1543=null;if(_btn1543)_btn1543.disabled=false;/*kiemKhach1543*/
+    if(_seq1543!==askSeq1543){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';return;}/*kiemKhach1543*/
     if(!d||!d.ok||!d.user){loginBox(q,box);return;}
     var bal=d.user.points;if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return;}/*kiemKhach1412: so du sai kieu khong dua vao hop xac nhan*/
     if(bal<10){
@@ -133,7 +138,8 @@ window.DHToolReading={
     });
     document.getElementById("toolSend").addEventListener("click",function(){sendAsk(q);});
    })
-   .catch(function(){clearTimeout(_tm1328);
+   .catch(function(){clearTimeout(_tm1328);askBusy1543=false;askCheckingQ1543=null;if(_btn1543)_btn1543.disabled=false;/*kiemKhach1543*/
+    if(_seq1543!==askSeq1543){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';return;}/*kiemKhach1543*/
     box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';
    });
   }
@@ -152,13 +158,14 @@ window.DHToolReading={
    .then(function(r){clearTimeout(_ta1328);return r.json().then(function(d){return{s:r.status,d:d};});})
    .then(function(x){
     fuBusy=false;
-    if(x.d&&x.d.ok&&x.d.text){
-     var charged=x.d.charged||0;
+    var _txt1543=(x.d&&x.d.ok&&typeof x.d.text==="string")?banCleanClient(x.d.text):"";/*kiemKhach1543: bai rong/sai kieu khong hien nhu loi thay, giu ma thu lai khong tru trung*/
+    if(_txt1543){
+     var charged=(x.d.charged===true||(typeof x.d.charged==="number"&&x.d.charged>0));/*kiemKhach1543*/
      box.innerHTML='<div class="palmAns">'
-      +banCleanClient(x.d.text).split(/\n+/).filter(Boolean).map(function(y){ /* qt73bh */
+      +_txt1543.split(/\n+/).filter(Boolean).map(function(y){ /* qt73bh kiemKhach1543 */
         return"<p>"+esc(y)+"</p>";}).join("")
-      +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm."+((typeof x.d.balance==="number"&&isFinite(x.d.balance))?" Con còn "+x.d.balance+" điểm.":"")/*kiemKhach1412*/
-        :"Lượt này không trừ thêm điểm."+((typeof x.d.balance==="number"&&isFinite(x.d.balance))?" Con còn "+x.d.balance+" điểm.":""))+"</p></div>";/*kiemKhach1412*/
+      +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm."+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?" Con còn "+x.d.balance+" điểm.":"")/*kiemKhach1412 kiemKhach1543*/
+        :"Lượt này không trừ thêm điểm."+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?" Con còn "+x.d.balance+" điểm.":"")/*kiemKhach1543*/)+"</p></div>";/*kiemKhach1412*/
      fuRef=null;confirmQ=null;document.getElementById("toolAsk").value="";
      try{var _pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
       if(_pd&&_pd.kind===kind)localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*kiemKhach1140*/
@@ -166,7 +173,7 @@ window.DHToolReading={
     }
     if(x.s===401){loginBox(q,box);return;}
     if(x.d&&x.d.error==="insufficient"){
-     box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance))?"Con đang còn "+x.d.balance+" điểm, chưa đủ một lượt hỏi thêm.":"Con chưa đủ điểm cho một lượt hỏi thêm.")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return;/*kiemKhach1412*/
+     box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?"Con đang còn "+x.d.balance+" điểm, chưa đủ một lượt hỏi thêm."/*kiemKhach1543*/:"Con chưa đủ điểm cho một lượt hỏi thêm.")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return;/*kiemKhach1412*/
     }
     box.innerHTML='<p id="palmMsg">Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
    })

@@ -156,10 +156,13 @@ var API="https://api.lll.vn";
 var f=document.getElementById("palmFile"),img=document.getElementById("palmPreview"),
 go=document.getElementById("palmGo"),clr=document.getElementById("palmClear"),
 msg=document.getElementById("palmMsg"),nameEl=document.getElementById("palmName"),
-result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,seq1205=0;/*kiemKhach1140 kiemKhach1205*/
+result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,seq1205=0,askBusy1538=false,progBound1538=false;/*kiemKhach1538*//*kiemKhach1140 kiemKhach1205*/
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function token(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return""}}
 function anLuanCu1205(notice){seq1205++;if(result.innerHTML){result.innerHTML="";reading=null;confirmQ=null;if(notice)msg.textContent=notice;}}/*kiemKhach1205*/
+function chuanLuan1538(d){if(!d||typeof d!=="object")return null;var secs=Array.isArray(d.sections)?d.sections.filter(function(x){return x&&typeof x==="object"&&typeof x.title==="string"&&x.title.trim()&&typeof x.body==="string"&&x.body.trim()}):[];if(!secs.length)return null;return{opening:typeof d.opening==="string"?d.opening:"",summary:typeof d.summary==="string"?d.summary:"",sections:secs,closing:typeof d.closing==="string"?d.closing:"",question:typeof d.question==="string"?d.question:""}}/*kiemKhach1538: luan sai kieu khong vo render im lang*/
+function soDiem1538(v){var n=Number(v);return (isFinite(n)&&n>=0)?Math.floor(n):null}/*kiemKhach1538: so du phai la so that*/
+function anLuanKhungHoang1538(an){result.querySelectorAll(".palmSum,.palmProg,.palmChips,.palmSec,.palmCard:not(#palmFu)").forEach(function(el){el.style.display=an?"none":""});}/*kiemKhach1538: hop 115 an luan cu*/
 f.addEventListener("change",function(){
  msg.textContent="";imgData=null;go.disabled=true;
  anLuanCu1205("Con vừa đổi ảnh nên thầy đã ẩn lời luận của ảnh trước để con khỏi nhầm. Con bấm xem lại nhé.");/*kiemKhach1205*/
@@ -198,10 +201,12 @@ go.addEventListener("click",function(){
  .then(function(r){clearTimeout(_t1328);return r.json().then(function(d){return{s:r.status,d:d}})})
  .then(function(x){if(mySeq1205!==seq1205){go.textContent="Xem bàn tay của con · Miễn phí";go.disabled=!imgData;return;}/*kiemKhach1205*/
   go.disabled=false;go.textContent="Xem bàn tay của con · Miễn phí";
-  if(x.d&&x.d.ok){reading=x.d;fuRef=null;
+  var _luan1538=x.d&&x.d.ok?chuanLuan1538(x.d):null;/*kiemKhach1538*/
+   if(_luan1538){reading=_luan1538;fuRef=null;
    try{sessionStorage.setItem("dhtl_palm_reading",JSON.stringify(reading))}catch(e){}
    renderReading();return}
-  if(x.d&&x.d.error==="photo_unclear"){/*docx19p2-chitay-unclear*/msg.textContent="Ảnh này chưa đủ rõ nên thầy không đọc được, thầy không đoán phần bị mờ. Con chụp lại lòng bàn tay mở phẳng, đủ sáng, thấy trọn các đường và các ngón giúp thầy nhé, hoặc bỏ qua ảnh và kể chuyện đang lo cho thầy nghe.";msg.scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(x.d&&x.d.ok){msg.textContent="Thầy chưa xem rõ được lần này con ạ. Con bấm xem lại giúp thầy nhé, phần này miễn phí.";msg.scrollIntoView({behavior:"smooth",block:"center"});return}/*kiemKhach1538*/
+   if(x.d&&x.d.error==="photo_unclear"){/*docx19p2-chitay-unclear*/msg.textContent="Ảnh này chưa đủ rõ nên thầy không đọc được, thầy không đoán phần bị mờ. Con chụp lại lòng bàn tay mở phẳng, đủ sáng, thấy trọn các đường và các ngón giúp thầy nhé, hoặc bỏ qua ảnh và kể chuyện đang lo cho thầy nghe.";msg.scrollIntoView({behavior:"smooth",block:"center"});return}
   msg.textContent="Mạng đang chậm con ạ. Con bấm Xem bàn tay của con lại giúp thầy nhé, phần này miễn phí.";
  })
  .catch(function(){clearTimeout(_t1328);if(mySeq1205!==seq1205){go.textContent="Xem bàn tay của con · Miễn phí";go.disabled=!imgData;return;}/*kiemKhach1205*/go.disabled=false;go.textContent="Xem bàn tay của con · Miễn phí";
@@ -209,7 +214,7 @@ go.addEventListener("click",function(){
 });
 function readingText(){
  if(!reading)return"";
- return [reading.opening,reading.summary].concat(reading.sections.map(function(s){return s.title+": "+s.body}))
+ return [reading.opening,reading.summary].concat((Array.isArray(reading.sections)?reading.sections:[]).filter(Boolean).map(function(s){return (s.title||"")+": "+(s.body||"")}))/*kiemKhach1538*/
   .concat([reading.closing,reading.question]).join("\n").slice(0,3500);
 }
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
@@ -239,11 +244,10 @@ function renderReading(){
   +'<button class="palmBtn" id="palmAskBtn" type="button" style="margin-top:12px">Hỏi thầy thêm · 10 điểm</button>'
   +'<p class="palmNote">Lượt đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.</p></div>';
  result.scrollIntoView({behavior:"smooth",block:"start"});
- var bar=document.getElementById("palmProgBar");
- window.addEventListener("scroll",function(){
-  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+ if(!progBound1538){progBound1538=true;/*kiemKhach1538: mot listener cuon duy nhat*/window.addEventListener("scroll",function(){
+  var bar=document.getElementById("palmProgBar"),h=document.documentElement,max=h.scrollHeight-h.clientHeight;
   if(bar&&max>0)bar.style.width=Math.min(100,Math.round(h.scrollTop/max*100))+"%";
- },{passive:true});
+ },{passive:true});}
  result.querySelectorAll("[data-sec]").forEach(function(b){
   b.addEventListener("click",function(){
    var el=document.getElementById("palmSec"+b.getAttribute("data-sec"));
@@ -251,6 +255,7 @@ function renderReading(){
   });
  });
  function askEdited1140(){var _pa=document.getElementById("palmAsk"),_box=document.getElementById("palmFuBox");
+  if(_box&&_box.querySelector("[data-crisis1538]")&&_pa&&!dhCrisis1140(_pa.value)){anLuanKhungHoang1538(false);_box.innerHTML="";}/*kiemKhach1538: het khung hoang khoi phuc luan*/
   if(_pa){_pa.style.removeProperty("border");_pa.removeAttribute("aria-invalid");}
   if(confirmQ!==null&&_pa&&_pa.value.trim()!==confirmQ){confirmQ=null;
    if(_box)_box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';}
@@ -275,20 +280,21 @@ function loginBox(q){
  box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function askFlow(){
- if(fuBusy)return;
+ if(fuBusy||askBusy1538)return;/*kiemKhach1538: khong xem so du chong nhau*/
  var ta=document.getElementById("palmAsk"),q=ta.value.trim();
  var box=document.getElementById("palmFuBox");confirmQ=null;
- if(dhCrisis1140(q)){box.innerHTML='<div class="palmLogin"><p>Thầy ở đây với con. Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p></div>';box.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1140*/
+ if(dhCrisis1140(q)){anLuanKhungHoang1538(true);box.innerHTML='<div class="palmLogin" data-crisis1538="1"><p>Thầy ở đây với con. Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p></div>';box.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1140*/
  if(q.split(/\s+/).filter(Boolean).length<4){box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con viết câu hỏi giúp thầy nhé.")+'</p>';ta.style.setProperty("border","3px solid #A33E22","important");ta.setAttribute("aria-invalid","true");ta.focus({preventScroll:true});ta.scrollIntoView({behavior:"smooth",block:"center"});return;}
- ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");
+ ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");anLuanKhungHoang1538(false);/*kiemKhach1538*/
  if(!token()){loginBox(q);return}
- box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
+ askBusy1538=true;/*kiemKhach1538*/box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
  var _cm1328=new AbortController();var _tm1328=setTimeout(function(){_cm1328.abort();},10000);/*kiemKhach1328*/
  fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+token()}})
  .then(function(r){clearTimeout(_tm1328);return r.json()})
- .then(function(d){
+ .then(function(d){askBusy1538=false;/*kiemKhach1538*/
+  if(ta.value.trim()!==q){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';return}
   if(!d||!d.ok||!d.user){loginBox(q);return}
-  var bal=d.user.points;
+  var bal=soDiem1538(d.user.points);if(bal===null){box.innerHTML='<p class="palmMsg1345" aria-live="polite">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return}/*kiemKhach1538*/
   if(bal<10){box.innerHTML='<div class="palmLogin"><p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Con vào mục Điểm nhận điểm miễn phí mỗi ngày nhé. Câu hỏi của con thầy giữ nguyên.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';
    box.scrollIntoView({behavior:"smooth",block:"center"});return}
   box.innerHTML='<div class="palmLogin"><p><b>'+esc(q)+'</b></p>'
@@ -302,7 +308,7 @@ function askFlow(){
   });
   document.getElementById("palmSend").addEventListener("click",function(){sendAsk(q)});
  })
- .catch(function(){clearTimeout(_tm1328);box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>'});
+ .catch(function(){clearTimeout(_tm1328);askBusy1538=false;/*kiemKhach1538*/box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>'});
 }
 function sendAsk(q){
  if(fuBusy)return;fuBusy=true;
@@ -319,16 +325,16 @@ function sendAsk(q){
  .then(function(x){
   fuBusy=false;
   if(x.d&&x.d.ok&&x.d.text){
-   var charged=x.d.charged||0;
+   var charged=x.d.charged||0;var _bal1538=soDiem1538(x.d.balance);/*kiemKhach1538*/
    box.innerHTML='<div class="palmAns">'+x.d.text.split(/\n+/).filter(Boolean).map(function(y){return '<p>'+esc(y)+'</p>';}).join("")
-    +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm. Con còn "+x.d.balance+" điểm.":"Lượt này không trừ thêm điểm. Con còn "+x.d.balance+" điểm.")+'</p></div>';
+    +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm.":"Lượt này không trừ thêm điểm.")+(_bal1538===null?"":" Con còn "+_bal1538+" điểm.")/*kiemKhach1538*/+'</p></div>';
    fuRef=null;confirmQ=null;document.getElementById("palmAsk").value="";
    try{var _pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
     if(_pd&&_pd.kind==="palm")localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*kiemKhach1140*/
    box.scrollIntoView({behavior:"smooth",block:"start"});return;
   }
   if(x.s===401){loginBox(q);return}
-  if(x.d&&x.d.error==="insufficient"){box.innerHTML='<div class="palmLogin"><p>Con đang còn '+x.d.balance+' điểm, chưa đủ một lượt hỏi thêm. Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return}
+  if(x.d&&x.d.error==="insufficient"){var _b1538=soDiem1538(x.d.balance);/*kiemKhach1538*/box.innerHTML='<div class="palmLogin"><p>'+(_b1538===null?"Con chưa đủ điểm cho một lượt hỏi thêm.":"Con đang còn "+_b1538+" điểm, chưa đủ một lượt hỏi thêm.")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return}
   box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
  })
  .catch(function(){clearTimeout(_ta1328);fuBusy=false;
@@ -336,7 +342,7 @@ function sendAsk(q){
 }
 try{
  var saved=sessionStorage.getItem("dhtl_palm_reading");
- if(saved){reading=JSON.parse(saved);if(reading&&reading.sections)renderReading()}
+ if(saved){reading=chuanLuan1538(JSON.parse(saved));/*kiemKhach1538*/if(reading)renderReading();else try{sessionStorage.removeItem("dhtl_palm_reading")}catch(e){}}
  var pend=localStorage.getItem("dhtl_fu_pending");
  if(pend&&reading){var a=document.getElementById("palmAsk"),_pq="";
   try{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="palm"&&_pj.q&&Date.now()-(_pj.ts||0)<86400000)_pq=_pj.q;}
@@ -355,7 +361,7 @@ try{
 </footer>
 <script>try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email+(a.points?" · "+a.points+" điểm":"")):"Tài khoản của con";}}catch(e){}</script>
 <script src="pwa.js?v=20261221kiemKhach1425" defer></script>
-<script src="ui.js?v=20261221kiemKhach1420" data-base="" defer></script>
+<script src="ui.js?v=20261221lichAm1531" data-base="" defer></script>
 
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach1420" defer></script><script src="dai-tu.js?v=20261221kiemKhach1420" defer></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/

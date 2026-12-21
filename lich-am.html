@@ -1,0 +1,95 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lịch âm hôm nay — ngày âm, can chi, giờ tốt | Đồng Hành Tâm Linh</title>
+<meta name="description" content="Xem lịch âm hôm nay và từng ngày: ngày tháng năm âm lịch, can chi, tiết khí, giờ tốt, màu hợp, hướng xuất hành và tuổi cần lưu ý.">
+<link rel="canonical" href="https://lll.vn/lich-am.html"><link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Lịch âm hôm nay — Đồng Hành Tâm Linh"><meta property="og:description" content="Ngày âm, can chi, tiết khí, giờ tốt và hướng xuất hành từng ngày."><meta property="og:image" content="https://api.lll.vn/og.png"><meta property="og:url" content="https://lll.vn/lich-am.html">
+<link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219l"><link rel="stylesheet" href="dai-tu.css?v=20261221kiemKhach1306">
+<style>
+.la-hero{position:relative;border-radius:20px;overflow:hidden;margin:14px 0 18px;background:#170f0a;color:#FFF6E3}
+.la-hero img{width:100%;height:300px;object-fit:cover;display:block;opacity:.82}
+.la-hero .cap{position:absolute;inset:auto 0 0;padding:52px 20px 18px;background:linear-gradient(transparent,rgba(10,6,3,.92))}
+.la-hero h1{color:#FFF6E3!important;margin:0 0 6px;font-size:34px}.la-hero p{margin:0;font-size:18px}
+.la-today{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.la-big{background:#173831;color:#FFF6E3;border-radius:18px;padding:18px;text-align:center}
+.la-big b{font-size:56px;line-height:1;display:block}.la-big span{font-size:17px}
+.la-card{background:#fff;border:1.5px solid #E5D5B8;border-radius:18px;padding:18px;margin:14px 0;color:#173831}
+.la-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.la-nav button{min-width:52px;min-height:52px;border-radius:14px;border:1.5px solid #C9A86A;background:#FFF6E3;color:#173831;font-size:24px;font-weight:800;cursor:pointer}
+.la-nav h2{margin:0;font-size:24px;text-align:center}
+.la-week,.la-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.la-week div{text-align:center;font-weight:800;color:#7A4A21;padding:6px 0}
+.la-day{min-height:64px;border:1.5px solid #E5D5B8;background:#FFFBF3;border-radius:12px;color:#173831;cursor:pointer;padding:6px 2px;font:inherit}
+.la-day b{font-size:20px;display:block}.la-day span{font-size:14px;color:#7A4A21}
+.la-day.today{border-color:#A33E22;border-width:3px}.la-day.sel{background:#A33E22;color:#FFF6E3}.la-day.sel span{color:#FFE3A8}
+.la-day.out{opacity:.38}.la-day.ram span{color:#A33E22;font-weight:800}
+.la-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.la-fact{background:#FFF6E3;border-radius:14px;padding:14px}.la-fact small{display:block;color:#7A4A21;font-weight:800}.la-fact strong{font-size:19px}
+.la-hours{display:flex;flex-wrap:wrap;gap:8px}.la-hours span{background:#173831;color:#FFF6E3;border-radius:999px;padding:9px 13px;font-weight:700}
+.la-seasons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.la-seasons figure{margin:0;border-radius:16px;overflow:hidden;background:#170f0a;color:#FFF6E3}
+.la-seasons img{width:100%;height:150px;object-fit:cover;display:block}.la-seasons figcaption{padding:12px 14px;font-size:17px}
+.la-cta{display:block;text-align:center;background:#A33E22;color:#FFF6E3!important;font-weight:800;font-size:19px;padding:17px;border-radius:16px;text-decoration:none;margin:14px 0}
+@media(max-width:560px){.la-hero img{height:230px}.la-today,.la-facts{grid-template-columns:1fr 1fr}.la-day{min-height:58px}.la-big b{font-size:44px}}
+</style></head><body>
+<main id="noi-dung">
+<section class="la-hero"><img src="assets/ban-tho-chinh.webp" alt="Bàn thờ ấm cúng với ống xăm và lư hương"><div class="cap"><h1>Lịch âm</h1><p>lll.vn — Lắng nghe · Luận giải · Lòng an</p></div></section>
+<p>Lượt đầu con đọc miễn phí. Hỏi thầy thêm mỗi lượt 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.</p>
+<div class="la-today"><div class="la-big"><span id="laThu">Hôm nay</span><b id="laDuong">—</b><span id="laDuongTxt"></span></div>
+<div class="la-big" style="background:#A33E22"><span>Âm lịch</span><b id="laAm">—</b><span id="laAmTxt"></span></div></div>
+<section class="la-card" aria-label="Lịch tháng"><div class="la-nav"><button id="laPrev" aria-label="Tháng trước">‹</button><h2 id="laMonth"></h2><button id="laNext" aria-label="Tháng sau">›</button></div>
+<div class="la-week"><div>Hai</div><div>Ba</div><div>Tư</div><div>Năm</div><div>Sáu</div><div>Bảy</div><div>CN</div></div><div class="la-grid" id="laGrid"></div>
+<p style="margin:12px 0 0">Số nhỏ là ngày âm. Con bấm một ngày để xem chi tiết ngày đó.</p></section>
+<section class="la-card" id="laDetail" aria-live="polite"></section>
+<a class="la-cta" href="hoi-thay.html">Hỏi thầy về ngày của con · Lượt đầu miễn phí, hỏi thêm 10 điểm</a>
+<section class="la-card"><h2>Bốn mùa trong năm</h2><div class="la-seasons">
+<figure><img src="assets/xam/1.webp" alt="Hình minh họa mùa xuân" loading="lazy"><figcaption><strong>Xuân</strong> — khởi đầu, gieo việc mới.</figcaption></figure>
+<figure><img src="assets/xam/25.webp" alt="Hình minh họa mùa hạ" loading="lazy"><figcaption><strong>Hạ</strong> — nuôi việc đang lớn.</figcaption></figure>
+<figure><img src="assets/xam/50.webp" alt="Hình minh họa mùa thu" loading="lazy"><figcaption><strong>Thu</strong> — thu kết quả, giữ phần chắc.</figcaption></figure>
+<figure><img src="assets/xam/75.webp" alt="Hình minh họa mùa đông" loading="lazy"><figcaption><strong>Đông</strong> — nghỉ, giữ sức, chờ thời.</figcaption></figure>
+</div></section>
+<section class="la-card"><h2>Con đọc lịch này thế nào?</h2><p>Ngày âm giúp con nhớ rằm, mùng một và ngày giỗ trong nhà. Giờ tốt, màu hợp và hướng xuất hành là gợi ý tham khảo để con sắp xếp việc nhẹ nhàng hơn.</p><p>Việc quan trọng con vẫn cân nhắc kỹ, hỏi người trong nhà và xem điều kiện thật của mình trước khi quyết.</p></section>
+<div data-dh-share></div>
+</main>
+<footer class="site"><p>lll.vn — Lắng nghe · Luận giải · Lòng an</p><p><a href="bai-viet.html">Bài viết</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p><p style="font-size:12px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
+<script>
+/*lichAm1533: chuyen trang lich am*/
+function jd(dd,mm,yy){var a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;return dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045}
+function nm(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;var J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;var C=0.1734*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr)-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(2*Mp*dr)-0.0004*Math.sin(3*Mp*dr)+0.0104*Math.sin(2*F*dr)-0.0051*Math.sin((M+Mp)*dr)-0.0074*Math.sin((M-Mp)*dr)+0.0004*Math.sin((2*F+M)*dr)-0.0004*Math.sin((2*F-M)*dr)-0.0006*Math.sin((2*F+Mp)*dr)+0.0010*Math.sin((2*F-Mp)*dr)+0.0005*Math.sin((2*Mp+M)*dr);var dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return J+C-dt}
+function sl(j){var T=(j-2451545)/36525,T2=T*T,dr=Math.PI/180;var M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;var L0=280.46645+36000.76983*T+0.0003032*T2;var DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(M*dr)+(0.019993-0.000101*T)*Math.sin(2*M*dr)+0.000290*Math.sin(3*M*dr);var L=(L0+DL)*dr;L-=Math.PI*2*Math.floor(L/(Math.PI*2));return Math.floor(L/Math.PI*6)}
+function nmd(k){return Math.floor(nm(k)+0.5+7/24)}function sld(j){return sl(j-0.5-7/24)}
+function m11(yy){var off=jd(31,12,yy)-2415021,k=Math.floor(off/29.530588853),n=nmd(k);if(sld(n)>=9)n=nmd(k-1);return n}
+function leapOff(a11){var k=Math.floor((a11-2415021.076998695)/29.530588853+0.5),last=0,i=1,arc=sld(nmd(k+i));do{last=arc;i++;arc=sld(nmd(k+i))}while(arc!==last&&i<14);return i-1}
+function toLunar(dd,mm,yy){var dn=jd(dd,mm,yy),k=Math.floor((dn-2415021.076998695)/29.530588853),ms=nmd(k+1);if(ms>dn)ms=nmd(k);var a11=m11(yy),b11=a11,ly;if(a11>=ms){ly=yy;a11=m11(yy-1)}else{ly=yy+1;b11=m11(yy+1)}var ld=dn-ms+1,diff=Math.floor((ms-a11)/29),leap=false,lm=diff+11;if(b11-a11>365){var ldf=leapOff(a11);if(diff>=ldf){lm=diff+10;if(diff===ldf)leap=true}}if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return{day:ld,month:lm,year:ly,leap:leap}}
+var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"],CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Ho_Chi_Minh"}));
+var cur={y:now.getFullYear(),m:now.getMonth()+1},sel={d:now.getDate(),m:now.getMonth()+1,y:now.getFullYear()};
+function info(d,m,y){var lun=toLunar(d,m,y),yi=((lun.year-4)%60+60)%60,di=((jd(d,m,y)-11)%60+60)%60;
+ var tiet=[[1,5,"Tiểu hàn"],[1,20,"Đại hàn"],[2,4,"Lập xuân"],[2,19,"Vũ thủy"],[3,5,"Kinh trập"],[3,20,"Xuân phân"],[4,4,"Thanh minh"],[4,20,"Cốc vũ"],[5,5,"Lập hạ"],[5,21,"Tiểu mãn"],[6,5,"Mang chủng"],[6,21,"Hạ chí"],[7,7,"Tiểu thử"],[7,22,"Đại thử"],[8,7,"Lập thu"],[8,23,"Xử thử"],[9,7,"Bạch lộ"],[9,23,"Thu phân"],[10,8,"Hàn lộ"],[10,23,"Sương giáng"],[11,7,"Lập đông"],[11,22,"Tiểu tuyết"],[12,7,"Đại tuyết"],[12,21,"Đông chí"]],tk="Đông chí";
+ tiet.forEach(function(t){if(m>t[0]||(m===t[0]&&d>=t[1]))tk=t[2]});
+ var gio=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]][di%12%6];
+ var hanh=[["Mộc","xanh lá","3, 8"],["Mộc","xanh lá","3, 8"],["Hỏa","đỏ","2, 7"],["Hỏa","đỏ","2, 7"],["Thổ","vàng, nâu","5, 0"],["Thổ","vàng, nâu","5, 0"],["Kim","trắng","4, 9"],["Kim","trắng","4, 9"],["Thủy","đen, xanh dương","1, 6"],["Thủy","đen, xanh dương","1, 6"]][di%10];
+ return{lun:lun,year:CAN[yi%10]+" "+CHI[yi%12],day:CAN[di%10]+" "+CHI[di%12],month:CAN[([2,4,6,8,0][yi%10%5]+lun.month-1)%10]+" "+CHI[(lun.month+1)%12],tiet:tk,gio:gio,hanh:hanh,huong:["Đông Bắc","Tây Bắc","Tây Nam","Chính Nam","Đông Nam","Đông Bắc","Tây Bắc","Tây Nam","Chính Nam","Đông Nam"][di%10],xung:CHI[(di%12+6)%12]}}
+function detail(){var i=info(sel.d,sel.m,sel.y),thu=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"][new Date(sel.y,sel.m-1,sel.d).getDay()];
+ document.getElementById("laDetail").innerHTML="<h2>"+thu+" "+sel.d+"/"+sel.m+"/"+sel.y+"</h2><p>Âm lịch <strong>"+i.lun.day+" tháng "+i.lun.month+(i.lun.leap?" nhuận":"")+", năm "+i.year+"</strong>"+(i.lun.day===15?" · <strong>Ngày rằm</strong>":i.lun.day===1?" · <strong>Mùng một</strong>":"")+"</p>"
+ +"<div class='la-facts'><div class='la-fact'><small>Ngày</small><strong>"+i.day+"</strong></div><div class='la-fact'><small>Tháng âm</small><strong>"+i.month+"</strong></div><div class='la-fact'><small>Tiết khí</small><strong>"+i.tiet+"</strong></div><div class='la-fact'><small>Hướng xuất hành</small><strong>"+i.huong+"</strong></div><div class='la-fact'><small>Màu hợp</small><strong>"+i.hanh[1]+"</strong></div><div class='la-fact'><small>Số may mắn</small><strong>"+i.hanh[2]+"</strong></div></div>"
+ +"<h3>Giờ tốt trong ngày</h3><div class='la-hours'>"+i.gio.map(function(c){var s=(c*2+23)%24;return "<span>"+CHI[c]+" "+s+"h–"+((s+2)%24)+"h</span>"}).join("")+"</div>"
+ +"<p>Tuổi cần lưu ý: <strong>"+i.xung+"</strong>. Con sắp việc quan trọng vào giờ tốt, để phần còn lại thong thả.</p>"}
+function render(){document.getElementById("laMonth").textContent="Tháng "+cur.m+" năm "+cur.y;
+ var first=new Date(cur.y,cur.m-1,1),start=(first.getDay()+6)%7,days=new Date(cur.y,cur.m,0).getDate(),prev=new Date(cur.y,cur.m-1,0).getDate(),h="";
+ for(var k=0;k<42;k++){var d,m=cur.m,y=cur.y,out=false;
+  if(k<start){d=prev-start+k+1;m=cur.m-1;out=true}else if(k>=start+days){d=k-start-days+1;m=cur.m+1;out=true}else d=k-start+1;
+  if(m<1){m=12;y--}if(m>12){m=1;y++}
+  var lun=toLunar(d,m,y),today=d===now.getDate()&&m===now.getMonth()+1&&y===now.getFullYear(),isSel=d===sel.d&&m===sel.m&&y===sel.y;
+  h+="<button type='button' class='la-day"+(out?" out":"")+(today?" today":"")+(isSel?" sel":"")+(lun.day===15||lun.day===1?" ram":"")+"' data-d='"+d+"' data-m='"+m+"' data-y='"+y+"' aria-label='Ngày "+d+" tháng "+m+", âm lịch "+lun.day+" tháng "+lun.month+"'><b>"+d+"</b><span>"+(lun.day===1?"1/"+lun.month:lun.day)+"</span></button>"}
+ document.getElementById("laGrid").innerHTML=h;
+ document.querySelectorAll(".la-day").forEach(function(b){b.onclick=function(){sel={d:+b.dataset.d,m:+b.dataset.m,y:+b.dataset.y};cur={m:sel.m,y:sel.y};render();detail();document.getElementById("laDetail").scrollIntoView({behavior:"smooth",block:"start"})}})}
+document.getElementById("laPrev").onclick=function(){cur.m--;if(cur.m<1){cur.m=12;cur.y--}render()};
+document.getElementById("laNext").onclick=function(){cur.m++;if(cur.m>12){cur.m=1;cur.y++}render()};
+var ti=info(sel.d,sel.m,sel.y);
+document.getElementById("laThu").textContent=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"][now.getDay()];
+document.getElementById("laDuong").textContent=sel.d;document.getElementById("laDuongTxt").textContent="Tháng "+sel.m+" năm "+sel.y;
+document.getElementById("laAm").textContent=ti.lun.day+"/"+ti.lun.month;document.getElementById("laAmTxt").textContent="Năm "+ti.year+" · Ngày "+ti.day;
+render();detail();
+</script>
+<script src="pwa.js?v=20261221kiemKhach1425" defer></script><script src="ui.js?v=20261221lichAm1531" data-base="" defer></script><script src="share.js?v=20261221kiemKhach1420" defer></script><script src="dai-tu.js?v=20261221kiemKhach1420" defer></script>
+</body></html>

@@ -401,8 +401,7 @@ ready(function(){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();})();
 
 /*ngayAm1240: trang con hien ngay am tren dau, bam xem chi tiet ngay, trang chu nguyen*/
-(function(){if(location.pathname==="/"||location.pathname==="/index.html")return;
- if(/^\/(en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(location.pathname))return;
+(function(){if(location.pathname!=="/xem-que.html")return;/*lichAmXemQue1531: lich am chi o muc Xem que*/
  var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("dhtl_lang")||"vi"}catch(e){}
  if(lang!=="vi")return;
  function jd(dd,mm,yy){var a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;return dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045}
@@ -429,10 +428,10 @@ ready(function(){
   var hanh=[["Mộc","xanh lá","3, 8"],["Mộc","xanh lá","3, 8"],["Hỏa","đỏ","2, 7"],["Hỏa","đỏ","2, 7"],["Thổ","vàng, nâu","5, 0"],["Thổ","vàng, nâu","5, 0"],["Kim","trắng","4, 9"],["Kim","trắng","4, 9"],["Thủy","đen, xanh dương","1, 6"],["Thủy","đen, xanh dương","1, 6"]][dCan];
   var huong=["Đông Bắc","Tây Bắc","Tây Nam","Chính Nam","Đông Nam","Đông Bắc","Tây Bắc","Tây Nam","Chính Nam","Đông Nam"][dCan];
   var wrap=document.createElement("div");wrap.className="dh-ngayAm1240";
-  wrap.style.cssText="max-width:860px;margin:10px auto 14px;padding:0 14px;box-sizing:border-box";
+  wrap.style.cssText="margin:14px 0;box-sizing:border-box";wrap.setAttribute("aria-label","Lịch âm hôm nay");
   var btn=document.createElement("button");btn.type="button";btn.setAttribute("aria-expanded","false");
   btn.style.cssText="width:100%;min-height:56px;border:1.5px solid #C9A86A;background:#FFF6E3;color:#173831;border-radius:14px;font-size:17px;font-weight:700;padding:10px 14px;cursor:pointer;text-align:center;line-height:1.45";
-  btn.textContent="Hôm nay "+thu+" "+dd+"/"+mm+" · Âm lịch "+lun.day+"/"+lun.month+(lun.leap?" nhuận":"")+" "+CAN[yCan]+" "+CHI[yChi]+" · Ngày "+CAN[dCan]+" "+CHI[dChi]+" — bấm xem chi tiết ngày";
+  btn.textContent="Lịch âm hôm nay · "+thu+" "+dd+"/"+mm+" · Âm lịch "+lun.day+"/"+lun.month+(lun.leap?" nhuận":"")+" "+CAN[yCan]+" "+CHI[yChi]+" · Ngày "+CAN[dCan]+" "+CHI[dChi]+" — bấm xem chi tiết ngày";
   var panel=document.createElement("div");panel.hidden=true;
   panel.style.cssText="background:#FFFBF3;border:1.5px solid #C9A86A;border-radius:14px;margin-top:8px;padding:16px 18px;color:#173831;font-size:17px;line-height:1.65;text-align:left";
   panel.innerHTML="<p style='margin:0 0 8px'><strong>"+thu+" "+dd+" tháng "+mm+" năm "+yy+"</strong> · Âm lịch <strong>"+lun.day+" tháng "+lun.month+(lun.leap?" nhuận":"")+", năm "+CAN[yCan]+" "+CHI[yChi]+"</strong></p>"
@@ -442,7 +441,8 @@ ready(function(){
    +"<p style='margin:0'>Tuổi cần lưu ý hôm nay: "+CHI[(dChi+6)%12]+". Đây là thông tin lịch tham khảo, việc quan trọng con vẫn cân nhắc kỹ trước khi quyết.</p>";
   btn.onclick=function(){panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",panel.hidden?"false":"true")};
   wrap.appendChild(btn);wrap.appendChild(panel);
-  var main=document.querySelector("main");
-  if(main)main.insertBefore(wrap,main.firstChild);else document.body.insertBefore(wrap,document.body.firstChild);
+  var intro=document.getElementById("xqIntro");
+  if(intro&&intro.parentNode)intro.parentNode.insertBefore(wrap,intro.nextSibling);
+  else{var main=document.querySelector("main");if(main)main.insertBefore(wrap,main.firstChild)}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();/*ngayAm1240*/
