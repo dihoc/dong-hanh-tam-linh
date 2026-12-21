@@ -81,6 +81,7 @@ if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-l
  var anchor=(st.parentNode&&st.parentNode.classList&&st.parentNode.classList.contains("dh-tieu-de-nap"))?st.parentNode:st;anchor.parentNode.insertBefore(note,anchor.nextSibling);/*napNgang2112*/}}
 
 
+/*kiemToi2300: neo nap dung #nap-diem*/
 /*hoiThemTaiCho2152: thay 21:52 21/12 - hoi them giu nguyen mach tai cho, khong nhay sang trang Hoi thay, ket qua cu o tren de xem lai*/
 (function(){
 "use strict";
@@ -136,7 +137,7 @@ document.addEventListener("click",function(ev){
    if(!d||!d.ok||!d.user){box.innerHTML='<p>Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return;}
    var bal=d.user.points;
    if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p>Thầy chưa xem được điểm của con, chưa trừ điểm đâu.</p>';return;}
-   if(bal<10){box.innerHTML='<p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Câu hỏi thầy giữ nguyên tại đây.</p><p><a href="diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Nạp điểm</a></p>';return;}
+   if(bal<10){box.innerHTML='<p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Câu hỏi thầy giữ nguyên tại đây.</p><p><a href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Nạp điểm</a></p>';return;}
    box.innerHTML='<p><b>'+esc(q)+'</b></p><p>Lượt này trừ 10 điểm. Con đang còn '+bal+' điểm, gửi xong con còn '+(bal-10)+' điểm. Chưa bấm Gửi là chưa trừ điểm.</p>'
     +'<button type="button" id="dhHoiThemSend" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#173831;color:#fff;border:0;border-radius:12px;cursor:pointer">Gửi hỏi thầy</button>'
     +'<button type="button" id="dhHoiThemEdit" style="width:100%;min-height:52px;font-size:17px;font-weight:700;background:#fff;color:#173831;border:2px solid #173831;border-radius:12px;cursor:pointer;margin-top:10px">Sửa câu hỏi</button>';
@@ -164,7 +165,7 @@ document.addEventListener("click",function(ev){
     mach.lastElementChild.scrollIntoView({behavior:"smooth",block:"start"});return;
    }
    if(x.s===401){box.innerHTML='<p>Con đăng nhập lại giúp thầy nhé, câu hỏi thầy giữ nguyên tại đây, chưa trừ điểm đâu.</p>';return;}
-   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>Con chưa đủ điểm cho một lượt hỏi thêm. Câu hỏi thầy giữ nguyên tại đây.</p><p><a href="diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Nạp điểm</a></p>';return;}
+   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>Con chưa đủ điểm cho một lượt hỏi thêm. Câu hỏi thầy giữ nguyên tại đây.</p><p><a href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Nạp điểm</a></p>';return;}
    box.innerHTML='<p>Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';
   }).catch(function(){busy=false;box.innerHTML='<p>Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';});
  }
