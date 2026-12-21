@@ -1139,7 +1139,7 @@ let fuPendingRef=null;
     h+='<div class="xaSum"><h3>Thầy tóm tắt cho con</h3><p>'+escX(sum)+'</p></div>';
     h+='<nav class="xaChips" aria-label="Mục lục lời luận">'+secs.map((p,k)=>'<button type="button" class="xaChip" data-xa="'+k+'">'+escX(p.short)+'</button>').join("")+'</nav>';
     h+=secs.map((p,k)=>((dan&&k===secs.length-1)?'<div class="xaFrame"><b>Thầy dặn con.</b> '+escX(dan.body)+'</div>':"")
-      +'<section class="xaSec '+p.cls+(k<2?" open":"")+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="'+(k<2)+'"><span>'+(p.i>0?(p.i)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">'+(k<2?"Thu lại":"Mở đọc")+'</span> /*khachThuLuan0006*/</button><div class="xaSecB">'
+      +'<section class="xaSec '+p.cls+(k<2?" open":"")+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="'+(k<2)+'"><span>'+(p.i>0?(p.i)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">'+(k<2?"Thu lại":"Mở đọc")+'</span></button><div class="xaSecB">'
       +p.body.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>'<p>'+escX(x.trim())+'</p>').join("")+'</div></section>').join("");
     h+='<p class="xaAi">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. Lời xăm không thay lời khuyên của bác sĩ, luật sư hay người làm tài chính.</p>';
     return h;
