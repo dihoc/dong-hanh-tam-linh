@@ -167,32 +167,41 @@ main>.reassure,#laSoBox .reassure{font-size:17px;line-height:1.6;color:#4a3f30!i
 <label>Tháng<input name="month" autocomplete="bday-month" enterkeyhint="next" type="text" inputmode="numeric" maxlength="2" aria-required="true" placeholder="--"></label>
 <label>Năm<input name="year" autocomplete="bday-year" enterkeyhint="done" type="text" inputmode="numeric" maxlength="4" aria-required="true" placeholder="----"></label>
 </div>
-<p class="reassure">Con gõ ngày đủ 2 số, thầy tự chuyển sang tháng rồi năm giúp con. Con muốn chọn trên lịch thì bấm nút dưới đây.</p><button type="button" id="lsPick">Chọn ngày trên lịch</button>
-<input type="date" id="lsCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+<p class="reassure">Con gõ ngày đủ 2 số, thầy tự chuyển sang tháng rồi năm giúp con. Trước hết con chọn ngày sinh của con là âm lịch hay dương lịch nhé.</p>
+<div class="seg" role="radiogroup" aria-label="Loại lịch ngày sinh" style="margin:8px 0">
+<label style="order:2"><input type="radio" name="calendar" value="solar" checked><span>Dương lịch</span></label>
+<label style="order:1"><input type="radio" name="calendar" value="lunar"><span>Âm lịch</span></label>
+</div>
+<label id="lsCalRow" style="display:block;margin:8px 0 0;font-size:16px;font-weight:700">Hoặc bấm vào ô lịch dương này để chọn ngày<input type="date" id="lsCal" aria-label="Chọn ngày sinh dương lịch" style="display:block;width:100%;min-height:52px;box-sizing:border-box;font-size:17px;margin-top:6px;padding:10px 12px"></label><!--amDuong2136-->
 <p id="lsDateMsg" aria-live="polite" style="min-height:24px;font-weight:700"></p>
 <script>window.__lsFuture1600=function(yy,mm,dd){/*kiemKhach1600: ngay tuong lai theo gio Viet Nam*/try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return (yy*10000+mm*100+dd)>(+o.year*10000+ +o.month*100+ +o.day);}catch(e){return new Date(yy,mm-1,dd)>new Date();}};</script><script>(function(){var f=document.getElementById('lsForm'),d=f.day,m=f.month,y=f.year,msg=document.getElementById('lsDateMsg');
 function adv(el,next,len){el.addEventListener('input',function(){el.value=el.value.replace(/\D/g,'').slice(0,len);msg.textContent='';el.style.removeProperty('outline');el.style.removeProperty('outline-offset');el.removeAttribute('aria-invalid');/*kiemKhach1005*/if(el.value.length===len&&next)next.focus();});}
 adv(d,m,2);adv(m,y,2);adv(y,null,4);
 var cal=document.getElementById('lsCal');
-document.getElementById('lsPick').onclick=function(){cal.max=(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return o.year+'-'+o.month+'-'+o.day}catch(e){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}})();/*kiemKhach1345: ngay toi da theo gio Viet Nam, khong theo UTC*/if(cal.showPicker){try{cal.showPicker();return;}catch(e){}}cal.style.cssText='display:block;width:100%;box-sizing:border-box;height:56px;margin:8px 0;font-size:17px';cal.focus();cal.click();};
-cal.onchange=function(){if(!cal.value)return;var p=cal.value.split('-');d.value=+p[2];m.value=+p[1];y.value=p[0];f.calendar[0].checked=true;if(f.leap)f.leap.checked=false;f.calendar[0].dispatchEvent(new Event("change",{bubbles:true}));d.dispatchEvent(new Event("input",{bubbles:true}));/*kiemKhach1647: chon ngay tren lich cung an la so cu nhu go tay*/msg.style.color='#2e5b23';msg.textContent='Ngày sinh của con: '+p[2]+'/'+p[1]+'/'+p[0]+'.';};
+cal.max=(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return o.year+'-'+o.month+'-'+o.day}catch(e){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}})();/*amDuong2136 o lich duong hien that cham truc tiep, khong showPicker o an; huy chon giu nguyen*/
+cal.onchange=function(){if(!cal.value)return;var p=cal.value.split('-');d.value=+p[2];m.value=+p[1];y.value=p[0];f.calendar[0].checked=true;if(f.leap)f.leap.checked=false;f.calendar[0].dispatchEvent(new Event("change",{bubbles:true}));d.dispatchEvent(new Event("input",{bubbles:true}));/*kiemKhach1647*/
+var both='dương lịch '+p[2]+'/'+p[1]+'/'+p[0];
+if(typeof solarToLunar==='function'){var l=solarToLunar(+p[2],+p[1],+p[0]);both+=', tức âm lịch '+('0'+l.day).slice(-2)+'/'+('0'+l.month).slice(-2)+'/'+l.year+(l.leap?' nhuận':'');}
+msg.style.color='#2e5b23';msg.textContent='Ngày sinh của con: '+both+'.';};
 f.addEventListener('submit',function(e){var dd=+d.value,mm=+m.value,yy=+y.value;/*kiemKhach0558*/
 if(!d.value||!m.value||!y.value)return;/*thieu o: nhuong hop bao du thieu kiemKhach0903*/
 if(f.calendar[0].checked){var dt=new Date(yy,mm-1,dd);
 if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||__lsFuture1600(yy,mm,dd)/*kiemKhach1600*/){e.preventDefault();e.stopImmediatePropagation();msg.style.color='#8c2f22';msg.textContent=yy<1900?'Năm sinh con ghi trước năm 1900, thầy chưa lập được lá số từ năm đó con ạ. Con kiểm lại năm sinh giúp thầy nhé.':(__lsFuture1600(yy,mm,dd)/*kiemKhach1600*/&&dt.getFullYear()===yy&&dt.getMonth()===mm-1&&dt.getDate()===dd)?'Ngày sinh con ghi đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại ngày, tháng và năm sinh giúp thầy nhé.':'Ngày sinh con ghi chưa có thật trên lịch. Con kiểm lại ngày, tháng và năm sinh giúp thầy nhé.';[d,m,y].forEach(function(e){e.style.setProperty('outline','3px solid #b3261e','important');e.style.setProperty('outline-offset','2px','important');e.setAttribute('aria-invalid','true');});/*kiemKhach1005*/d.focus();d.scrollIntoView({block:'center'});}}},true);})();</script>
 <div class="segRow">
-<div class="segGroup"><p>Con sinh theo lịch nào?</p><div class="seg" role="radiogroup" aria-label="Loại lịch">
-<label><input type="radio" name="calendar" value="solar" checked><span>Dương lịch</span></label>
-<label><input type="radio" name="calendar" value="lunar"><span>Âm lịch</span></label>
-</div></div>
-<div class="segGroup"><p>Giới tính của người xem lá số</p><div class="seg" role="radiogroup" aria-label="Giới tính">
+<div class="segGroup"><!--amDuong2136 loai lich da chon o tren ngay sinh--><p>Giới tính của người xem lá số</p><div class="seg" role="radiogroup" aria-label="Giới tính">
 <label><input type="radio" name="gender" value="nam" aria-required="true"><span>Nam</span></label>
 <label><input type="radio" name="gender" value="nu"><span>Nữ</span></label>
 </div></div>
 </div>
 <label id="leapRow" style="display:none;align-items:center;gap:10px;min-height:52px;margin-top:10px;font-size:17px;font-weight:700"><input type="checkbox" name="leap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>
 <p class="reassure" id="leapNote" style="display:none;text-align:left">Năm có tháng nhuận thì có hai tháng cùng số, ví dụ tháng 6 rồi tháng 6 nhuận. Con sinh tháng nhuận thì đánh dấu ô trên giúp thầy. Thầy tính rõ: sinh ngày 1 đến 15 tháng nhuận, thầy tính theo tháng đó; từ ngày 16, thầy tính theo tháng kế tiếp.</p>
-<script>(function(){var f=document.getElementById('lsForm');function sync(){var lunar=f.calendar[1].checked;document.getElementById('leapRow').style.display=lunar?'flex':'none';document.getElementById('leapNote').style.display=lunar?'block':'none';if(!lunar)f.leap.checked=false;}f.calendar.forEach(function(r){r.addEventListener('change',sync)});sync();})();</script>
+<script>(function(){var f=document.getElementById('lsForm');function sync(){var lunar=f.calendar[1].checked;document.getElementById('leapRow').style.display=lunar?'flex':'none';document.getElementById('leapNote').style.display=lunar?'block':'none';var row=document.getElementById('lsCalRow');if(row)row.style.display=lunar?'none':'block';if(!lunar)f.leap.checked=false;/*amDuong2136*/
+var dd=+f.day.value,mm=+f.month.value,yy=+f.year.value,msg=document.getElementById('lsDateMsg');
+if(dd&&mm&&yy&&typeof solarToLunar==='function'){function pad(n){return ('0'+n).slice(-2)}
+if(lunar){var found=null;for(var k=0;k<500;k++){var dt=new Date(yy-1,11,1+k);var l=solarToLunar(dt.getDate(),dt.getMonth()+1,dt.getFullYear());if(l.day===dd&&l.month===mm&&l.year===yy&&!!l.leap===!!(f.leap&&f.leap.checked)){found=dt;break}}
+msg.style.color=found?'#2e5b23':'#8c2f22';msg.textContent=found?('Ngày sinh của con: âm lịch '+pad(dd)+'/'+pad(mm)+'/'+yy+((f.leap&&f.leap.checked)?' nhuận':'')+', tức dương lịch '+pad(found.getDate())+'/'+pad(found.getMonth()+1)+'/'+found.getFullYear()+'. Con kiểm lại giúp thầy, đúng rồi mới bấm lập lá số nhé.'):'Ngày âm lịch này chưa có thật con ạ, có thể tháng đó chỉ có 29 ngày hoặc năm đó không có tháng nhuận như con đánh dấu. Con kiểm lại giúp thầy nhé.';}
+else{var l2=solarToLunar(dd,mm,yy);msg.style.color='#2e5b23';msg.textContent='Ngày sinh của con: dương lịch '+pad(dd)+'/'+pad(mm)+'/'+yy+', tức âm lịch '+pad(l2.day)+'/'+pad(l2.month)+'/'+l2.year+(l2.leap?' nhuận':'')+'.';}}}
+f.calendar.forEach(function(r){r.addEventListener('change',sync)});if(f.leap)f.leap.addEventListener('change',sync);sync();})();</script>
 <div class="hourRow"><label>Giờ sinh theo khoảng<select name="hourChi"></select></label></div>
 <div class="dmy" style="grid-template-columns:1fr 1fr;margin-top:10px">
 <label>Giờ đúng (0–23)<input name="hourExact" type="text" inputmode="numeric" maxlength="2" placeholder="--"></label>
@@ -258,7 +267,7 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 </main>
 <footer><nav aria-label="Pháp lý" style="display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center"><!--qt73co--><a href="baiviet/index.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Bài viết</a><a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a><a href="chinh-sach-rieng-tu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Riêng tư</a><a href="dieu-khoan.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Điều khoản</a><a href="hoan-tien.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Hoàn tiền</a></nav><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
 <script src="ui.js?v=20261221kiemKhach2113" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261221khachThuLuan1900"></script><script src="tuvi-page.js?v=20261221kiemKhach2058"></script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach1844" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach2130" defer></script>
 <!-- laSo1832 --><script src="dai-tu.js?v=20261221kiemKhach2122" defer></script><script>/*kiemKhach2018: loi bao thieu du kien bang tieng Viet tai cho, khong de trinh duyet bao tieng Anh*/
 (function(){var f=document.getElementById('lsForm');if(!f)return;
 var loi={day:'Con ghi ngày sinh giúp thầy nhé.',month:'Con ghi tháng sinh giúp thầy nhé.',year:'Con ghi năm sinh giúp thầy nhé.',gender:'Con chọn Nam hoặc Nữ giúp thầy nhé.'};

@@ -86,7 +86,8 @@
   };
 
   /*pdfKetQua1625: ket qua luan that dang hien + co chu moi co nut PDF; mau (samplePanel) khong tinh*/
-  function dhHasReading1625(){
+  /*kiemKhach2130: tra ve chinh khoi ket qua de xuat PDF dung khoi do, khong chep nguyen main*/
+  function dhReadingEl2130(){
     var sels=["#toolResult","#palmResult","#queResult","#sdtResult","#sdtComboResult","#laSoOut","#ket","#kq[data-done]","#ngayPreview","#log","#xamResult",".tk-open"];
     for(var i=0;i<sels.length;i++){var els=document.querySelectorAll(sels[i]);
       for(var j=0;j<els.length;j++){var e=els[j];
@@ -96,9 +97,10 @@
         var cs=window.getComputedStyle?getComputedStyle(e):null;
         if(e.hidden||(cs&&(cs.display==="none"||cs.visibility==="hidden")))continue;
         if(e.offsetParent===null&&cs&&cs.position!=="fixed")continue;
-        return true;}}
-    return false;
+        return e;}}
+    return null;
   }
+  function dhHasReading1625(){return !!dhReadingEl2130();}
   /*shareFB1735*/
   function ensureBar(bar){
     if(!bar.getAttribute("data-dh-cream")){bar.setAttribute("data-dh-cream","1");bar.style.background="#FFFBF3";bar.style.color="#173831";bar.style.border="1px solid #e8dcc4";bar.style.borderRadius="14px";bar.style.padding="14px 12px";} /*kiemKhach0832: khoi tinh trong HTML cung the kem chu muc*/
@@ -125,17 +127,41 @@
     if(!bar.querySelector("[data-dh-share-msg]")){var m=document.createElement("div");m.setAttribute("data-dh-share-msg","");m.setAttribute("aria-live","polite");m.style.cssText="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:#173831;opacity:.92";bar.appendChild(m);}
   }
   /*xuatPdf1214: ban in sach chi ket qua luan, khach luu PDF bang hop in cua may*/
-  function dhExportPdf(){
-    var src=document.querySelector("main")||document.querySelector("article")||document.body;
+  /*kiemKhach2130: chi chep khoi ket qua dang hien; khong co ket qua/popup bi chan thi bao tai cho, cam in ca trang*/
+  var DH_PDF_T2130={
+   vi:{save:"Lưu / In PDF",hint:"Trên điện thoại: bấm nút rồi chọn Lưu vào Tệp hoặc Chia sẻ → In.",none:"Chưa có kết quả luận đang hiện để xuất PDF con nhé. Con xem xong một lượt rồi bấm lại giúp thầy.",blocked:"Máy đang chặn cửa sổ in nên thầy chưa xuất được PDF. Con cho phép mở cửa sổ mới cho trang này rồi bấm lại nhé.",foot:"Kết quả tham khảo, không hứa chắc tương lai. Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. lll.vn"},
+   en:{save:"Save / Print PDF",hint:"On your phone: tap the button, then choose Save to Files or Share → Print.",none:"There is no reading on screen to export yet. Finish a reading first, then tap again.",blocked:"Your device blocked the print window, so the PDF was not made. Allow new windows for this page, then tap again.",foot:"For reflection only; the future is not promised. Drafted with artificial-intelligence support. lll.vn"},
+   th:{save:"บันทึก / พิมพ์ PDF",hint:"บนโทรศัพท์: แตะปุ่ม แล้วเลือกบันทึกลงไฟล์หรือแชร์ → พิมพ์",none:"ยังไม่มีผลคำอ่านบนหน้าจอให้ส่งออก ทำคำอ่านให้เสร็จก่อนแล้วแตะอีกครั้ง",blocked:"เครื่องบล็อกหน้าต่างพิมพ์ จึงยังสร้าง PDF ไม่ได้ อนุญาตหน้าต่างใหม่สำหรับหน้านี้แล้วแตะอีกครั้ง",foot:"เพื่อการใคร่ครวญเท่านั้น ไม่รับประกันอนาคต จัดทำโดยมีปัญญาประดิษฐ์ช่วยร่าง lll.vn"},
+   ko:{save:"PDF 저장 / 인쇄",hint:"휴대폰에서는 버튼을 누른 뒤 파일에 저장 또는 공유 → 인쇄를 선택하세요.",none:"아직 화면에 내보낼 결과가 없습니다. 먼저 결과를 본 뒤 다시 눌러 주세요.",blocked:"인쇄 창이 차단되어 PDF를 만들지 못했습니다. 이 페이지의 새 창을 허용한 뒤 다시 눌러 주세요.",foot:"참고용이며 미래를 약속하지 않습니다. 인공지능의 도움으로 작성되었습니다. lll.vn"},
+   ja:{save:"PDFを保存 / 印刷",hint:"スマートフォンではボタンを押し、ファイルに保存、または共有→プリントを選んでください。",none:"まだ画面に書き出せる結果がありません。まず結果を見てから、もう一度押してください。",blocked:"印刷ウィンドウがブロックされ、PDFを作れませんでした。このページの新しいウィンドウを許可して、もう一度押してください。",foot:"参考用であり、未来を約束するものではありません。人工知能の支援で作成されています。lll.vn"},
+   es:{save:"Guardar / Imprimir PDF",hint:"En el teléfono: toca el botón y elige Guardar en Archivos o Compartir → Imprimir.",none:"Todavía no hay una lectura en pantalla para exportar. Termina una lectura y toca de nuevo.",blocked:"Tu dispositivo bloqueó la ventana de impresión y no se creó el PDF. Permite ventanas nuevas en esta página y toca de nuevo.",foot:"Solo para reflexionar; no promete el futuro. Redactado con apoyo de inteligencia artificial. lll.vn"},
+   fil:{save:"I-save / I-print ang PDF",hint:"Sa telepono: pindutin ang button, pagkatapos ay piliin ang Save to Files o Share → Print.",none:"Wala pang resultang nakikita para i-export. Tapusin muna ang isang reading, pagkatapos ay pindutin ulit.",blocked:"Hinarang ng device ang print window kaya hindi nagawa ang PDF. Payagan ang bagong window para sa page na ito, pagkatapos ay pindutin ulit.",foot:"Para sa pagninilay lamang; hindi nangangako ng hinaharap. Ginawa sa tulong ng artificial intelligence. lll.vn"},
+   fr:{save:"Enregistrer / Imprimer le PDF",hint:"Sur le téléphone : touchez le bouton, puis choisissez Enregistrer dans Fichiers ou Partager → Imprimer.",none:"Il n’y a pas encore de lecture à l’écran à exporter. Terminez d’abord une lecture, puis touchez à nouveau.",blocked:"Votre appareil a bloqué la fenêtre d’impression, le PDF n’a donc pas été créé. Autorisez les nouvelles fenêtres pour cette page, puis touchez à nouveau.",foot:"À titre de réflexion seulement ; l’avenir n’est pas promis. Rédigé avec l’aide de l’intelligence artificielle. lll.vn"},
+   hi:{save:"PDF सहेजें / प्रिंट करें",hint:"फ़ोन पर: बटन दबाएँ, फिर Save to Files या Share → Print चुनें।",none:"अभी स्क्रीन पर निर्यात करने के लिए कोई परिणाम नहीं है। पहले एक परिणाम पूरा करें, फिर दोबारा दबाएँ।",blocked:"आपके डिवाइस ने प्रिंट विंडो रोक दी, इसलिए PDF नहीं बना। इस पेज के लिए नई विंडो की अनुमति दें, फिर दोबारा दबाएँ।",foot:"केवल चिंतन के लिए; भविष्य का वादा नहीं है। कृत्रिम बुद्धिमत्ता की सहायता से तैयार किया गया। lll.vn"},
+   pt:{save:"Guardar / Imprimir PDF",hint:"No telemóvel: toque no botão e escolha Guardar em Ficheiros ou Partilhar → Imprimir.",none:"Ainda não há uma leitura no ecrã para exportar. Conclua primeiro uma leitura e toque novamente.",blocked:"O seu dispositivo bloqueou a janela de impressão, por isso o PDF não foi criado. Permita janelas novas nesta página e toque novamente.",foot:"Apenas para reflexão; não promete o futuro. Redigido com apoio de inteligência artificial. lll.vn"},
+   "zh-tw":{save:"儲存 / 列印 PDF",hint:"在手機上：點按按鈕，然後選擇「儲存到檔案」或「分享 → 列印」。",none:"畫面上還沒有可匯出的結果。請先完成一次解讀，再點按一次。",blocked:"您的裝置封鎖了列印視窗，因此尚未建立 PDF。請允許此頁面開啟新視窗，再點按一次。",foot:"僅供參考反思，不保證未來。由人工智慧協助撰寫。lll.vn"}
+  };
+  function dhPdfMsg2130(ev,text){
+    var btn=ev&&ev.currentTarget?ev.currentTarget:null;
+    var bar=btn&&btn.closest?btn.closest(".dhShare"):null;
+    var msg=bar?bar.querySelector("[data-dh-share-msg]"):null;
+    if(msg){msg.textContent=text;var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});}
+  }
+  function dhExportPdf(ev){
+    var lang=dhLang();var T=DH_PDF_T2130[lang]||DH_PDF_T2130.vi;
+    var src=dhReadingEl2130();
+    if(!src){dhPdfMsg2130(ev,T.none);return;}
     var c=src.cloneNode(true);
-    c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,canvas,video,.dhShare,[data-dh-share],.dt-topbar").forEach(function(e){e.remove();});
+    c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,label,canvas,video,.dhShare,[data-dh-share],.dt-topbar,#samplePanel,.dh-nap-trong,[id$='FuBox'],a[href*='diem.html']").forEach(function(e){e.remove();});
     c.querySelectorAll("details").forEach(function(d){d.open=true;});
     c.querySelectorAll("[hidden]").forEach(function(e){e.remove();});
-    var title=(document.querySelector("h1")||{}).textContent||document.title||"Kết quả luận";
-    var d=new Date(),date=d.toLocaleDateString("vi-VN");
+    var title=((document.querySelector("h1")||{}).textContent||document.title||"Kết quả luận").replace(/\s+/g," ").trim();
+    var escTitle=title.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    var loc={vi:"vi-VN",en:"en-GB",th:"th-TH",ko:"ko-KR",ja:"ja-JP",es:"es-ES",fil:"fil-PH",fr:"fr-FR",hi:"hi-IN",pt:"pt-PT","zh-tw":"zh-TW"}[lang]||"vi-VN";
+    var date=new Date().toLocaleDateString(loc);
     var w=window.open("","_blank");
-    if(!w){window.print();return;}
-    w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>'+title.replace(/</g,"")+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">Lưu / In PDF</button><div>Trên điện thoại: bấm nút rồi chọn Lưu vào Tệp hoặc Chia sẻ → In.</div></div><div class="head"><div class="brand">Đồng Hành Tâm Linh · lll.vn</div><div class="slogan">Lắng nghe · Luận giải · Lòng an</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">Kết quả tham khảo, không hứa chắc tương lai. Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. lll.vn</div></body></html>');
+    if(!w){dhPdfMsg2130(ev,T.blocked);return;}
+    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">'+T.save+'</button><div>'+T.hint+'</div></div><div class="head"><div class="brand">Đồng Hành Tâm Linh · lll.vn</div><div class="slogan">Lắng nghe · Luận giải · Lòng an</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
     w.document.close();
     setTimeout(function(){try{w.focus();w.print();}catch(e){}},600);
   }

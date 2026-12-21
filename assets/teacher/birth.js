@@ -52,23 +52,27 @@ function render(){
     <input id="bMonth" type="text" inputmode="numeric" autocomplete="bday-month" enterkeyhint="next" maxlength="2" placeholder="Tháng" value="${draft.month||""}">
     <input id="bYear" type="text" inputmode="numeric" autocomplete="bday-year" enterkeyhint="done" maxlength="4" placeholder="Năm" value="${draft.year||""}"></div>
     <p class="privacy">Con gõ ngày đủ 2 số, thầy tự chuyển sang tháng rồi năm giúp con.</p>
-    <button type="button" id="bPick" style="min-height:48px;margin:4px 0 8px">Chọn ngày trên lịch</button>
-    <input type="date" id="bCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
-    <label>Ngày trên là lịch nào?</label>${choices([["Dương lịch, như trên giấy tờ"],["Âm lịch"]],"bCal")}
+    <label>Ngày trên là lịch nào?</label>
+    <div role="group" aria-label="Loại lịch ngày sinh" style="display:flex;gap:0;border:1.5px solid #a33e22;border-radius:12px;overflow:hidden;margin:6px 0 10px">
+    <label style="flex:1;order:2;position:relative;margin:0"><input type="radio" name="bCal" value="solar" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer"><span id="bSegSolar" style="display:flex;align-items:center;justify-content:center;min-height:52px;font-size:18px;font-weight:800;background:#173831;color:#fff">Dương lịch</span></label></div>
+    <label style="flex:1;order:1;position:relative;margin:0"><input type="radio" name="bCal" value="lunar" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer"><span id="bSegLunar" style="display:flex;align-items:center;justify-content:center;min-height:52px;font-size:18px;font-weight:800;background:#fff;color:#173831">Âm lịch</span></label>
+    <label id="bCalDateRow" style="display:block;margin:0 0 8px;font-size:16px">Hoặc bấm vào ô lịch dương này để chọn ngày<input type="date" id="bCalDate" aria-label="Chọn ngày sinh dương lịch" style="display:block;width:100%;min-height:52px;box-sizing:border-box;font-size:17px;margin-top:6px;padding:10px 12px"></label>
     <label id="bLeapRow" style="display:none;align-items:center;gap:10px;min-height:52px;font-size:17px"><input type="checkbox" id="bLeap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>
     <label>Con là</label>${choices([["Nam"],["Nữ"]],"bGender")}`;
     const adv=(id,next,len)=>{const el=$(id);el.oninput=()=>{el.value=el.value.replace(/\D/g,"").slice(0,len);if(el.value.length===len&&next)$(next).focus();};};
     adv("bDay","bMonth",2);adv("bMonth","bYear",2);adv("bYear",null,4);
-    $("bPick").onclick=()=>{const c=$("bCal");c.max=vnToday1355();/*kiemKhach1355*/
-      if(c.showPicker){try{c.showPicker();return;}catch(e){}}
-      c.style.cssText="width:100%;box-sizing:border-box;margin:8px 0";c.focus();c.click();};
-    $("bCal").onchange=e=>{if(!e.target.value)return;const p=e.target.value.split("-");
+    /*amDuong2136: o lich duong hien that, cham truc tiep tren iPhone; huy chon giu nguyen*/
+    $("bCalDate").max=vnToday1355();
+    $("bCalDate").onchange=e=>{if(!e.target.value)return;const p=e.target.value.split("-");
       $("bDay").value=+p[2];$("bMonth").value=+p[1];$("bYear").value=p[0];
-      box.querySelectorAll('[name=bCal]')[0].checked=true;msg.textContent="Ngày sinh của con: "+p[2]+"/"+p[1]+"/"+p[0]+".";};
+      const r=box.querySelectorAll('[name=bCal]');r[0].checked=true;r[1].checked=false;syncLeap();/*amDuong2136 duong=[0] nhu cu*/
+      let both="dương lịch "+p[2]+"/"+p[1]+"/"+p[0];
+      if(typeof solarToLunar==="function"){const l=solarToLunar(+p[2],+p[1],+p[0]);both+=", tức âm lịch "+String(l.day).padStart(2,"0")+"/"+String(l.month).padStart(2,"0")+"/"+l.year+(l.leap?" nhuận":"");}
+      msg.style.color="#2e5b23";msg.textContent="Ngày sinh của con: "+both+".";};
     const cal=box.querySelectorAll('[name=bCal]'),gen=box.querySelectorAll('[name=bGender]');
     cal[draft.calendar==="lunar"?1:0].checked=true;
     const leapRow=$("bLeapRow"),leapBox=$("bLeap");leapBox.checked=!!draft.leap;
-    const syncLeap=()=>{leapRow.style.display=cal[1].checked?"flex":"none";if(!cal[1].checked)leapBox.checked=false;};
+    const syncLeap=()=>{const lu=cal[1].checked;leapRow.style.display=lu?"flex":"none";if(!lu)leapBox.checked=false;const row=$("bCalDateRow");if(row)row.style.display=lu?"none":"block";const sl=$("bSegLunar"),ss=$("bSegSolar");if(sl){sl.style.background=lu?"#173831":"#fff";sl.style.color=lu?"#fff":"#173831";}if(ss){ss.style.background=lu?"#fff":"#173831";ss.style.color=lu?"#173831":"#fff";}};/*amDuong2136*/
     cal.forEach(c=>c.onchange=syncLeap);syncLeap();
     if(draft.gender)gen[draft.gender==="nu"?1:0].checked=true;
   }else if(step===2){
@@ -162,6 +166,10 @@ function collect(){
       if(dt.getFullYear()!==draft.year||dt.getMonth()!==draft.month-1||dt.getDate()!==draft.day||dStr1355>vnToday1355()){
         msg.textContent="Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.";markBad1355([$("bDay"),$("bMonth"),$("bYear")]);return false;}}/*kiemKhach1355*/
     draft.calendar=box.querySelectorAll('[name=bCal]')[1].checked?"lunar":"solar";draft.leap=draft.calendar==="lunar"&&$("bLeap").checked?1:0;
+    if(draft.calendar==="lunar"&&typeof solarToLunar==="function"){/*amDuong2136 ngay am phai co that ke ca thang nhuan*/
+      let found=null;for(let k=0;k<500;k++){const dt2=new Date(draft.year-1,11,1+k);const l2=solarToLunar(dt2.getDate(),dt2.getMonth()+1,dt2.getFullYear());
+        if(l2.day===draft.day&&l2.month===draft.month&&l2.year===draft.year&&!!l2.leap===!!draft.leap){found=dt2;break;}}
+      if(!found||found>new Date()){msg.textContent=!found?"Ngày âm lịch này chưa có thật con ạ, có thể tháng đó chỉ có 29 ngày hoặc năm đó không có tháng nhuận như con đánh dấu. Con kiểm lại ngày, tháng, năm âm lịch giúp thầy nhé.":"Ngày sinh con ghi đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.";markBad1355([$("bDay"),$("bMonth"),$("bYear")]);return false;}}
     const g=[...box.querySelectorAll('[name=bGender]')].findIndex(c=>c.checked);
     if(g<0){msg.textContent="Con cho thầy biết con là nam hay nữ nhé.";markBad1355([...box.querySelectorAll('[name=bGender]')]);return false;}/*kiemKhach1355*/
     draft.gender=g===1?"nu":"nam";

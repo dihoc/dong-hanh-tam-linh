@@ -633,10 +633,13 @@
       '<p class="note">Thầy cần ngày giờ sinh để lập lá số cho con. Con gõ liền 8 số cũng được, ví dụ 26021987.</p>' +
       '<label for="profName">Tên của con</label><input type="text" id="profName" autocomplete="name" value="' + esc(profile().name || '') + '" style="width:100%;box-sizing:border-box">' +
       '<label for="profBirth">Ngày sinh của con</label>' +
-      '<div style="display:flex;gap:8px;align-items:stretch"><input type="text" id="profBirth" inputmode="numeric" autocomplete="bday" enterkeyhint="done" maxlength="10" placeholder="26/02/1987" aria-describedby="profBirthHint profBirthMsg" value="' + esc(profile().birthdate ? profile().birthdate.split('-').reverse().join('/') : '') + '" style="flex:1;min-width:0;box-sizing:border-box">' +
-      '<button type="button" class="ghost" id="profBirthPick" style="width:auto;flex:0 0 auto;margin:0">Chọn trên lịch</button></div>' +
-      '<input type="date" id="profBirthCal" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">' +
-      '<p class="note" id="profBirthHint" style="margin:6px 0 0">Con gõ liền 8 số cũng được, thầy tự thêm dấu / giúp con.</p>' +
+      '<div role="group" aria-label="Loại lịch ngày sinh" style="display:flex;gap:0;border:1.5px solid #a33e22;border-radius:12px;overflow:hidden;margin:6px 0 10px">' +
+      '<button type="button" id="profCalLunar" aria-pressed="false" style="flex:1;min-height:52px;font-size:18px;font-weight:800;border:0;cursor:pointer;padding:12px 6px;background:#fff;color:#173831">Âm lịch</button>' +
+      '<button type="button" id="profCalSolar" aria-pressed="true" style="flex:1;min-height:52px;font-size:18px;font-weight:800;border:0;cursor:pointer;padding:12px 6px;background:#173831;color:#fff">Dương lịch</button></div>' +
+      '<input type="text" id="profBirth" inputmode="numeric" autocomplete="bday" enterkeyhint="done" maxlength="10" placeholder="26/02/1987" aria-describedby="profBirthHint profBirthMsg" value="' + esc(profile().birthdate ? profile().birthdate.split('-').reverse().join('/') : '') + '" style="width:100%;min-height:52px;box-sizing:border-box;font-size:18px">' +
+      '<label id="profBirthCalRow" style="display:block;margin:8px 0 0;font-size:16px">Hoặc bấm vào ô lịch dương này để chọn ngày<input type="date" id="profBirthCal" aria-label="Chọn ngày sinh dương lịch" style="display:block;width:100%;min-height:52px;box-sizing:border-box;font-size:17px;margin-top:6px;padding:10px 12px"></label>' +
+      '<label id="profLeapRow" style="display:none;align-items:center;gap:10px;min-height:52px;font-size:17px;font-weight:700"><input type="checkbox" id="profLeap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>' +
+      '<p class="note" id="profBirthHint" style="margin:6px 0 0">Con gõ liền 8 số cũng được, thầy tự thêm dấu / giúp con. Ngày đang ghi là dương lịch.</p>' +
       '<label>Giờ sinh của con</label>' +
       '<div style="display:flex;gap:8px;align-items:center"><input type="text" id="profHour" inputmode="numeric" enterkeyhint="next" maxlength="2" placeholder="Giờ (0–23)" style="flex:1;min-width:0;box-sizing:border-box">' +
       '<input type="text" id="profMinute" inputmode="numeric" enterkeyhint="done" maxlength="2" placeholder="Phút" style="flex:1;min-width:0;box-sizing:border-box"></div>' +
@@ -792,6 +795,44 @@
         if (raw.length > 2) return raw.slice(0, 2) + '/' + raw.slice(2);
         return raw;
       }
+      var calType2136 = 'solar'; /*amDuong2136*/
+      function lunarToSolar2136(d, m, y, leap) {
+        if (typeof solarToLunar !== 'function') return null;
+        for (var k = 0; k < 500; k++) {
+          var dt = new Date(y - 1, 11, 1 + k);
+          var l = solarToLunar(dt.getDate(), dt.getMonth() + 1, dt.getFullYear());
+          if (l.day === d && l.month === m && l.year === y && !!l.leap === !!leap)
+            return { d: dt.getDate(), m: dt.getMonth() + 1, y: dt.getFullYear() };
+        }
+        return null;
+      }
+      function pad2136(n) { return ('0' + n).slice(-2); }
+      function bothText2136(d, m, y) {
+        var entered = pad2136(d) + '/' + pad2136(m) + '/' + y;
+        if (calType2136 === 'lunar') {
+          var s = lunarToSolar2136(d, m, y, document.getElementById('profLeap').checked);
+          return s ? 'âm lịch ' + entered + (document.getElementById('profLeap').checked ? ' nhuận' : '') + ', tức dương lịch ' + pad2136(s.d) + '/' + pad2136(s.m) + '/' + s.y : 'âm lịch ' + entered;
+        }
+        if (typeof solarToLunar === 'function') {
+          var l = solarToLunar(d, m, y);
+          return 'dương lịch ' + entered + ', tức âm lịch ' + pad2136(l.day) + '/' + pad2136(l.month) + '/' + l.year + (l.leap ? ' nhuận' : '');
+        }
+        return 'dương lịch ' + entered;
+      }
+      function setCal2136(type) {
+        calType2136 = type;
+        var lu = document.getElementById('profCalLunar'), so = document.getElementById('profCalSolar');
+        lu.setAttribute('aria-pressed', String(type === 'lunar')); so.setAttribute('aria-pressed', String(type === 'solar'));
+        lu.style.background = type === 'lunar' ? '#173831' : '#fff'; lu.style.color = type === 'lunar' ? '#fff' : '#173831';
+        so.style.background = type === 'solar' ? '#173831' : '#fff'; so.style.color = type === 'solar' ? '#fff' : '#173831';
+        document.getElementById('profBirthCalRow').style.display = type === 'solar' ? 'block' : 'none';
+        document.getElementById('profLeapRow').style.display = type === 'lunar' ? 'flex' : 'none';
+        if (type === 'solar') document.getElementById('profLeap').checked = false;
+        document.getElementById('profBirthHint').textContent = type === 'lunar'
+          ? 'Con ghi ngày âm lịch vào ô trên, gõ liền 8 số cũng được. Thầy quy đổi sang dương lịch và ghi rõ cả hai ngày cho con kiểm, chưa lưu khi con chưa bấm Lưu hồ sơ.'
+          : 'Con gõ liền 8 số cũng được, thầy tự thêm dấu / giúp con. Ngày đang ghi là dương lịch.';
+        checkDate(true);
+      }
       function checkDate(showOk) {
         var raw = inp.value.replace(/\D/g, '');
         if (!raw) { msgEl.textContent = ''; inp.removeAttribute('aria-invalid'); return ''; }
@@ -801,17 +842,32 @@
           inp.setAttribute('aria-invalid', 'true'); return null;
         }
         var d = +raw.slice(0, 2), m = +raw.slice(2, 4), y = +raw.slice(4);
-        var dt = new Date(y, m - 1, d);
-        var now = new Date();
-        if (y < 1900 || dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d || dt > now) {
+        var sol = null, bad = false;
+        if (y < 1900) bad = true;
+        else if (calType2136 === 'lunar') {
+          if (!(d >= 1 && d <= 30 && m >= 1 && m <= 12)) bad = true;
+          else { sol = lunarToSolar2136(d, m, y, document.getElementById('profLeap').checked); if (!sol) bad = true; }
+        } else {
+          var dt = new Date(y, m - 1, d);
+          if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) bad = true;
+          else sol = { d: d, m: m, y: y };
+        }
+        var solIso = sol ? sol.y + '-' + pad2136(sol.m) + '-' + pad2136(sol.d) : '';
+        if (!bad && solIso > vnToday1345()) bad = 'future';
+        if (bad) {
           msgEl.style.color = '#8c2f22';
-          msgEl.textContent = y < 1900 ? 'Năm sinh con ghi trước năm 1900, thầy chưa lập được lá số từ năm đó con ạ. Con kiểm lại năm sinh giúp thầy nhé.' : (dt > now && dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d) ? 'Ngày sinh con ghi đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.' : 'Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.'; /*kiemKhach0249*/
+          msgEl.textContent = y < 1900 ? 'Năm sinh con ghi trước năm 1900, thầy chưa lập được lá số từ năm đó con ạ. Con kiểm lại năm sinh giúp thầy nhé.'
+            : bad === 'future' ? 'Ngày sinh con ghi đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.'
+            : calType2136 === 'lunar' ? 'Ngày âm lịch này chưa có thật con ạ, có thể tháng đó chỉ có 29 ngày hoặc năm đó không có tháng nhuận như con đánh dấu. Con kiểm lại ngày, tháng, năm âm lịch giúp thầy nhé.'
+            : 'Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.';
           inp.setAttribute('aria-invalid', 'true'); return null;
         }
         inp.value = fmtDate(raw);
         inp.removeAttribute('aria-invalid');
-        if (showOk) { msgEl.style.color = '#2e5b23'; msgEl.textContent = 'Ngày sinh của con: ' + inp.value + '. Con bấm lưu hồ sơ nhé.'; }
-        return y + '-' + raw.slice(2, 4) + '-' + raw.slice(0, 2);
+        if (calType2136 === 'solar') cal.value = solIso;
+        cal.max = vnToday1345();
+        if (showOk) { msgEl.style.color = '#2e5b23'; msgEl.textContent = 'Ngày sinh của con: ' + bothText2136(d, m, y) + '. Con bấm lưu hồ sơ nhé.'; }
+        return solIso;
       }
       inp.addEventListener('input', function () {
         var atEnd = inp.selectionStart === inp.value.length;
@@ -821,24 +877,29 @@
         else { msgEl.textContent = ''; inp.removeAttribute('aria-invalid'); }
       });
       inp.addEventListener('blur', function () { checkDate(true); });
-      document.getElementById('profBirthPick').onclick = function () {
-        var iso = checkDate(false);
-        if (iso) cal.value = iso;
-        cal.max = vnToday1345(); /*kiemKhach1345*/
-        if (cal.showPicker) { try { cal.showPicker(); return; } catch (e) {} }
-        cal.style.cssText = 'width:100%;box-sizing:border-box;margin-top:8px';
-        cal.focus(); cal.click();
-      };
+      document.getElementById('profCalLunar').onclick = function () { setCal2136('lunar'); };
+      document.getElementById('profCalSolar').onclick = function () { setCal2136('solar'); };
+      document.getElementById('profLeap').addEventListener('change', function () { checkDate(true); });
+      cal.max = vnToday1345();
       cal.addEventListener('change', function () {
-        if (!cal.value) return;
+        if (!cal.value) return; /* huy chon: giu nguyen du lieu da ghi */
         var p = cal.value.split('-');
+        if (calType2136 !== 'solar') setCal2136('solar');
         inp.value = p[2] + '/' + p[1] + '/' + p[0];
-        checkDate(true); inp.focus();
+        checkDate(true);
       });
+      window.__profCal2136 = { type: function () { return calType2136; }, set: setCal2136,
+        entered: function () { var r = inp.value.replace(/\D/g, ''); return r.length === 8 ? { day: +r.slice(0, 2), month: +r.slice(2, 4), year: +r.slice(4) } : null; },
+        leap: function () { return document.getElementById('profLeap').checked; } };
       /* Nạp sẵn giờ/nơi/giới tính đã lưu để con không phải ghi lại */
       (function () {
         function fill(b) {
           if (!b) return;
+          if (b.calendar === 'lunar' && b.day && b.month && b.year && window.__profCal2136) { /*amDuong2136: ho so am lich hien dung loai lich, khong doi ngay da luu*/
+            inp.value = pad2136(b.day) + '/' + pad2136(b.month) + '/' + b.year;
+            document.getElementById('profLeap').checked = !!b.leap;
+            window.__profCal2136.set('lunar');
+          }
           if (b.hour != null) { document.getElementById('profHour').value = b.hour; document.getElementById('profMinute').value = b.minute || 0; }
           else if (b.day) document.getElementById('profHourUnknown').checked = true;
           if (b.birthplace) document.getElementById('profPlace').value = b.birthplace;
@@ -877,8 +938,9 @@
           .then(function (d) {
             if (!birthdate) return d;
             var p = birthdate.split('-');
-            var birth = { day: +p[2], month: +p[1], year: +p[0], hour: hour, minute: minute,
-              gender: genderEl ? genderEl.value : '', birthplace: place, calendar: 'solar',
+            var ent2136 = window.__profCal2136 ? window.__profCal2136.entered() : null; /*amDuong2136*/
+            var birth = { day: ent2136 ? ent2136.day : +p[2], month: ent2136 ? ent2136.month : +p[1], year: ent2136 ? ent2136.year : +p[0], hour: hour, minute: minute,
+              gender: genderEl ? genderEl.value : '', birthplace: place, calendar: window.__profCal2136 ? window.__profCal2136.type() : 'solar', leap: window.__profCal2136 && window.__profCal2136.leap() ? 1 : 0,
               hour_confidence: unknown ? 'khong_nho' : 'exact', candidates: [], events: '' };
             if (sameTok2020(tk2020)) { try { localStorage.setItem('dhtl_birth', JSON.stringify(birth)); } catch (e) {} } /*kiemKhach2020: ngay sinh nguoi truoc khong ghi de tren may cua tai khoan moi*/
             var tk2 = tk2020 || ''; /*kiemKhach2020: gui ngay sinh bang token luc bam, khong ghi ngay sinh nguoi truoc vao tai khoan moi tren may chu*/
@@ -893,7 +955,8 @@
             if (s3) saveSession(s3.token, d.user.email, d.user.points, d.user);
             btn.disabled = false; btn.textContent = 'Lưu hồ sơ';
             msgEl.style.color = '#2e5b23';
-            msgEl.textContent = 'Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + (birthdate ? '. Ngày sinh: ' + inp.value + (unknown ? '. Con chưa biết giờ sinh nên thầy chưa lập lá số được; con tìm giờ theo hướng dẫn ở trên rồi ghi vào đây giúp thầy nhé.' : ', giờ ' + hour + ' giờ ' + ('0' + minute).slice(-2) + '. Thầy lập lá số cho con được rồi.') : '.');
+            var ent2 = window.__profCal2136 ? window.__profCal2136.entered() : null; /*amDuong2136*/
+            msgEl.textContent = 'Thầy đã lưu hồ sơ của con rồi nhé' + (name ? ', ' + name : '') + (birthdate ? '. Ngày sinh: ' + (ent2 ? bothText2136(ent2.day, ent2.month, ent2.year) : inp.value) + (unknown ? '. Con chưa biết giờ sinh nên thầy chưa lập lá số được; con tìm giờ theo hướng dẫn ở trên rồi ghi vào đây giúp thầy nhé.' : ', giờ ' + hour + ' giờ ' + ('0' + minute).slice(-2) + '. Thầy lập lá số cho con được rồi.') : '.');
             say(msgEl.textContent);
             msgEl.scrollIntoView({ block: 'center' });
           })
@@ -1062,3 +1125,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/*amDuong2136*/
