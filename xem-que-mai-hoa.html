@@ -40,7 +40,7 @@ footer.site p{max-width:860px;margin:8px auto}
 #palmPreview{max-width:100%;border-radius:14px;margin-top:12px}
 @media(max-width:640px){h1{font-size:27px}.authBtn{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
-<link rel="stylesheet" href="ui.css?v=20261218a"><link rel="stylesheet" href="giay.css?v=20261219l"><style>.dhShare>div:first-child{line-height:1.45!important;padding:6px 0 2px}</style><style>/* xemQue1801MaiHoa: rieng trang nay, khong cham trang chu/file dung chung */header nav.menu{display:none!important}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow-x:hidden}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none}body.kb .dh-bottomnav{display:none!important}header>a{display:inline-flex;align-items:center;padding:6px 4px}header a{min-height:48px}.authBtn{min-height:48px!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}summary{display:flex;align-items:center;min-height:52px;padding:8px 2px;cursor:pointer}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{font:inherit;font-size:17px;max-width:100%;box-sizing:border-box}img,canvas{max-width:100%}.byline{color:#4f4436!important;font-size:16px}#palmName{overflow-wrap:anywhere}</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="dai-tu.css?v=20261221raSoatNgoai1652"><!--daiTu1840--><style>/*banB2001: ra cong cu nhu khach dien thoai - tuong phan footer.site, note 16px, cham>=54, o nhap 17px, khong tran ngang; rieng tung trang, khong cham trang chu/file dung chung*/
+<link rel="stylesheet" href="ui.css?v=20261218a"><link rel="stylesheet" href="giay.css?v=20261219l"><style>.dhShare>div:first-child{line-height:1.45!important;padding:6px 0 2px}</style><style>/* xemQue1801MaiHoa: rieng trang nay, khong cham trang chu/file dung chung */header nav.menu{display:none!important}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow-x:hidden}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none}body.kb .dh-bottomnav{display:none!important}header>a{display:inline-flex;align-items:center;padding:6px 4px}header a{min-height:48px}.authBtn{min-height:48px!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}summary{display:flex;align-items:center;min-height:52px;padding:8px 2px;cursor:pointer}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{font:inherit;font-size:17px;max-width:100%;box-sizing:border-box}img,canvas{max-width:100%}.byline{color:#4f4436!important;font-size:16px}#palmName{overflow-wrap:anywhere}</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="dai-tu.css?v=20261221napKhongKhung2056"><!--daiTu1840--><style>/*banB2001: ra cong cu nhu khach dien thoai - tuong phan footer.site, note 16px, cham>=54, o nhap 17px, khong tran ngang; rieng tung trang, khong cham trang chu/file dung chung*/
 html,body{overflow-x:clip}
 [hidden]{display:none!important}
 footer.site{background:transparent!important;color:#43564d!important;border-top:1px solid #E4D9C4;padding:18px 20px 22px}
@@ -111,7 +111,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 var form=document.getElementById("queForm");
 var qEl=document.getElementById("qText"),n1=document.getElementById("qNum1"),n2=document.getElementById("qNum2");
 var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
-var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,fuChecking1549=false,fuConfirmQ=null/*kiemKhach1549*/,lastMethod="",lastBasis="";
+var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,fuChecking1549=false,fuConfirmQ=null,fuConfirmTk2018q=null,pendingTk2018q=null/*kiemKhach1549 kiemKhach2018q*/,lastMethod="",lastBasis="";
 /*docx19p2-maihoa*/
 function p2BasisHtml(){var kind=queNums?"<b>hai số con ghi</b>":"<b>thời điểm con hỏi</b> (con không ghi hai số)";
  return '<p class="note">Căn cứ lập quẻ: '+kind+'. Cùng việc này con mở lại trang, thầy giữ đúng kết quả và căn cứ ban đầu, không tạo quẻ mới.</p>'
@@ -262,6 +262,10 @@ function bindFollowup(){
 function fuSay(html){var m=document.getElementById("fuMsg");if(m){m.innerHTML=html;if(html)m.scrollIntoView({behavior:"smooth",block:"center"});}}
 function fuCrisis1549(on){/*kiemKhach1549: hop 115 an luan cu, sua het khung hoang thi hien lai*/Array.prototype.forEach.call(box.children,function(el){if(el.id==="fuBox")return;if(on){if(el.dataset.crisis1549===undefined)el.dataset.crisis1549=el.style.display||"";el.style.display="none";}else if(el.dataset.crisis1549!==undefined){el.style.display=el.dataset.crisis1549;delete el.dataset.crisis1549;}});}
 
+function fuTk2018qq(){try{return localStorage.getItem("dhtl_session");}catch(e){return null;}}/*kiemKhach2018q*/
+window.addEventListener("storage",function(e){if(e.key!=="dhtl_session")return;/*kiemKhach2018q: doi/dang xuat o tab khac thi bo xac nhan + ma luot cua tai khoan truoc*/
+ if(fuConfirmQ!==null&&fuTk2018qq()!==fuConfirmTk2018q){fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("Tài khoản trên máy vừa đổi nên thầy đã bỏ lượt xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận đúng tài khoản đang đăng nhập nhé, câu hỏi vẫn còn nguyên ở đây.");}
+ if(pendingRef&&fuTk2018qq()!==pendingTk2018q){pendingRef=null;pendingTk2018q=null;}});
 async function sendFu(q){
  if(fuBusy||fuChecking1549)return;/*kiemKhach1549: dang xem so du thi khong mo luot xac nhan chong*/
  if(q.split(/\s+/).filter(Boolean).length<4&&!crisis(q)){var t=document.getElementById("fuText");
@@ -282,6 +286,7 @@ async function sendFu(q){
   bal=(d&&d.ok&&d.user)?soDiem1549(d.user.points):null;
  }catch(e){}
  fuChecking1549=false;/*kiemKhach1549: chi so du that tu /me, hong thi bao chua xem duoc*/
+ if(fuTk2018qq()!==tk){fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("Tài khoản trên máy vừa đổi nên thầy đã bỏ lượt xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận đúng tài khoản đang đăng nhập nhé, câu hỏi vẫn còn nguyên ở đây.");return;}/*kiemKhach2018q: so du tai khoan truoc khong ghi de tai khoan moi*/
  var _tNow=document.getElementById("fuText");
  if(_tNow&&_tNow.value.trim()!==q){fuConfirmQ=null;fuSay("Con vừa sửa câu hỏi nên thầy đã bỏ lượt xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.");return;}/*kiemKhach1549: sua nhap luc xem so du*/
  if(bal===null){fuSay("Thầy chưa xem được điểm của con nên chưa gửi câu hỏi, chưa trừ điểm đâu. Con thử lại giúp thầy nhé, câu hỏi vẫn còn nguyên ở đây.");return;}
@@ -290,9 +295,9 @@ async function sendFu(q){
  fuSay('<div class="banBConfirm"><p><b>'+esc(q)+'</b></p><p>Lượt này trừ 10 điểm. Con đang còn '+bal+' điểm, gửi xong con còn '+(bal-10)+' điểm.</p><button type="button" class="go" id="fuGo">Gửi hỏi thầy</button><button type="button" class="edit" id="fuEdit">Sửa câu hỏi</button><p>Chưa bấm Gửi là chưa trừ điểm.</p></div>');
  var go=document.getElementById("fuGo"),ed=document.getElementById("fuEdit");
  if(ed)ed.addEventListener("click",function(){fuConfirmQ=null;fuSay("");var t=document.getElementById("fuText");if(t){t.value=q;t.focus();t.scrollIntoView({behavior:"smooth",block:"center"});}});
- fuConfirmQ=q;/*kiemKhach1140*/if(go)go.addEventListener("click",function(){doSendFu(q);});
+ fuConfirmQ=q;fuConfirmTk2018q=tk;/*kiemKhach1140 kiemKhach2018q*/if(go)go.addEventListener("click",function(){doSendFu(q,tk);});
 }
-async function doSendFu(q){
+async function doSendFu(q,tkConfirm2018){/*kiemKhach2018q*/
  if(fuBusy)return;var fuSig1721=sig1721();/*kiemKhach1721*/
  if(q.split(/\s+/).filter(Boolean).length<4&&!crisis(q)){var t=document.getElementById("fuText");
   fuSay('<p data-fu-err="1" style="color:#A33E22!important;font-weight:700;line-height:1.6">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.")+"</p>");
@@ -301,8 +306,9 @@ async function doSendFu(q){
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  if(!tk){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}/*kiemKhach1557*/
    fuSay('<span style="display:block;background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:16px;color:#2b2118"><b style="font-size:20px">Đăng nhập để hỏi thêm</b><br>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. Câu hỏi của con thầy đã giữ lại.<br><a href="tai-khoan.html" style="display:inline-block;margin:10px 8px 0 0;background:#8c2f22;color:#fff;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng nhập</a><a href="tai-khoan.html?dang=ky" style="display:inline-block;margin-top:10px;background:#d9a94f;color:#2b2118;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng ký mới · tặng 30 điểm</a></span>');return;}
- if(pendingRef&&pendingQ!==q)pendingRef=null;
- if(!pendingRef){pendingQ=q;pendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
+ if(tkConfirm2018&&tk!==tkConfirm2018){fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("Tài khoản trên máy vừa đổi nên thầy đã bỏ lượt xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận đúng tài khoản đang đăng nhập nhé, câu hỏi vẫn còn nguyên ở đây.");return;}/*kiemKhach2018q: khong tru diem tai khoan moi theo so du da xac nhan cua tai khoan truoc*/
+ if(pendingRef&&(pendingQ!==q||pendingTk2018q!==tk))pendingRef=null;/*kiemKhach2018q: ma luot chi dung lai dung tai khoan*/
+ if(!pendingRef){pendingQ=q;pendingTk2018q=tk;pendingRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
  fuBusy=true;
  var btn=document.getElementById("fuBtn");if(btn){btn.disabled=true;btn.textContent="Thầy đang trả lời con…";}
  fuSay("");
@@ -314,7 +320,8 @@ async function doSendFu(q){
    body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,queNums:queNums,method:lastMethod,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
   clearTimeout(timer);
   var d=await r.json().catch(function(){return{};});
-  if(r.status===409||d.error==="insufficient"){
+  if(fuTk2018qq()!==tk){pendingRef=null;pendingTk2018q=null;fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("Tài khoản trên máy vừa đổi trong lúc thầy trả lời nên thầy không hiện câu trả lời của tài khoản trước ở đây. Nếu lượt này đã trừ điểm thì điểm trừ vào tài khoản đã gửi câu hỏi; con đăng nhập lại tài khoản đó rồi hỏi thầy tiếp nhé.");/*kiemKhach2018q: dap an/so du ve muon lech phien bo qua*/}
+  else if(r.status===409||d.error==="insufficient"){
    if(soDiem1549(d.balance)!==null)saveBalance(d.balance);/*kiemKhach1549*/
    fuSay((soDiem1549(d.balance)!==null?"Con còn "+soDiem1549(d.balance)+" điểm, chưa":"Con chưa")+" đủ 10 điểm cho lượt hỏi này. Con sang <a href=\"diem.html\">trang Điểm</a> nhận điểm miễn phí hoặc nạp thử rồi hỏi thầy tiếp nhé, câu hỏi của con vẫn còn nguyên ở đây.");
    pendingRef=null;
@@ -341,7 +348,7 @@ async function doSendFu(q){
  }catch(e){
   fuSay((e&&e.message==="busy"?'Thầy đang bận xem cho nhiều người cùng lúc con ạ, lượt này thầy chưa trả lời được. ':'Mạng đang chập chờn, thầy chưa nhận được câu trả lời. ')+'Thầy chưa xác nhận được/*kiemKhach1549*/ lượt này đã trừ điểm hay chưa, nên thầy không nói chắc là chưa trừ. Con bấm Thử lại, hệ thống dùng đúng mã lượt cũ để kiểm tra, không tạo lượt mới. <button type="button" id="fuRetry" style="font:inherit;font-weight:700;background:#fffdf6;border:1.5px solid #A33E22;border-radius:10px;color:#A33E22;cursor:pointer;padding:12px 20px;min-height:52px">Thử lại</button>');
   var rb=document.getElementById("fuRetry");
-  if(rb)rb.addEventListener("click",function(){doSendFu(q);});
+  if(rb)rb.addEventListener("click",function(){if(fuTk2018qq()!==tk){pendingRef=null;pendingTk2018q=null;fuSay("Tài khoản trên máy vừa đổi nên thầy đã bỏ lượt xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận đúng tài khoản đang đăng nhập nhé, câu hỏi vẫn còn nguyên ở đây.");return;}doSendFu(q,tk);});/*kiemKhach2018q*/
  }
  fuBusy=false;
  var b2=document.getElementById("fuBtn");if(b2){b2.disabled=false;b2.textContent="Hỏi thầy thêm · 10 điểm";}
@@ -381,8 +388,8 @@ form.addEventListener("submit",function(e){
 </footer>
 <script>try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email+(a.points?" · "+a.points+" điểm":"")):"Tài khoản của con";}}catch(e){}</script>
 <script src="pwa.js?v=20261221kiemKhach1425" defer></script>
-<script src="ui.js?v=20261221pdfKetQua1625" data-base="" defer></script>
+<script src="ui.js?v=20261221kiemKhach1844" data-base="" defer></script>
 
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221pdfKetQua1625" defer></script>
-<script src="dai-tu.js?v=20261221kiemKhach1705" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach0851*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script></body></html>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach1844" defer></script>
+<script src="dai-tu.js?v=20261221napNgang2055" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach0851*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script></body></html>

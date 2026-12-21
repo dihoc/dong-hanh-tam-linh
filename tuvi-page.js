@@ -229,7 +229,84 @@ function cachCucText(fc,ds,ctx,scored){
    else if(a<=5&&b<=5)parts.push("Chặng mười năm và năm nay của con cùng cần chăm: con ưu tiên giữ sức, giữ tiền dự phòng và giấy tờ rõ ràng, hoãn việc mạo hiểm lớn.");}}
  return parts.join(" ");
 }
-function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf(ctx);
+
+function dhCrisis1841(t){ /* khachThuLuan1841: chuan isCrisis kiemKhach0756 */ var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
+function viecSection1841(ctx,scored){ /* khachThuLuan1841 */
+ var viec=String(ctx.viec||"").trim();
+ if(ctx.young||ctx.subject!=="self"||viec.length<10)return "";
+ var low=viec.toLowerCase();
+ function tien(re){var m=low.match(re);if(!m)return null;var v=parseFloat(m[1].replace(",","."));return /tỷ|ty/.test(m[2]||"")?v*1000:v;}
+ var gop=tien(/(?:góp|đầu tư|bỏ|vay|cho vay)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)/);
+ var co=tien(/(?:có|tiết kiệm|dành|đang giữ)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)/);
+ var chi=tien(/chi cố định[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)/);
+ var dates=viec.match(/\d{1,2}\/\d{1,2}\/\d{4}/g),han=dates?dates[dates.length-1]:null;
+ var segA=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1];
+ var segB=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1];
+ var phan=[["Tài Bạch","tiền bạc và cách con giữ tiền"],["Quan Lộc","công việc"],["Mệnh","bản thân con"],["Huynh Đệ","anh chị em và người ngang hàng"]];
+ var diemTB=phan.reduce(function(a,p){return a+(scored[p[0]]||5)},0)/phan.length;
+ var conLai=(co!=null&&gop!=null&&co>gop)?co-gop:null;
+ var duPhong=(conLai!=null&&chi)?conLai/chi:null;
+ var chonB=diemTB<5||(duPhong!=null&&duPhong<6);
+ var duong=chonB?"B":"A",seg=chonB?segB:segA;
+ var txt="Thầy chốt: con chọn đường "+duong+" trước"+(seg?" — "+seg.trim():"")+". ";
+ txt+="Thầy dựa trên nền lá số của con: "+phan.map(function(p){return p[1]+" "+(scored[p[0]]||"–")+"/10"}).join(", ")+". ";
+ if(conLai!=null)txt+="Tính theo số con kể: con có "+co+" triệu, đường A dùng "+gop+" triệu thì còn lại "+conLai+" triệu"+
+   (duPhong!=null?", đủ khoảng "+duPhong.toFixed(1).replace(".",",")+" tháng chi cố định "+chi+" triệu mỗi tháng":"")+". ";
+ txt+=chonB?"Nền việc và người đồng hành trong lá số đang yếu hơn nền tiền, nên con giữ tiền và giữ việc chính trước thì chắc tay hơn. "
+            :"Nền tiền, việc và người đồng hành của con đủ thuận để con đi đường A, miễn là giấy tờ rõ ràng ngay từ đầu. ";
+ txt+="Điều kiện duy nhất để thầy đổi chốt: "+(chonB?
+   "trước "+(han||"hạn con phải trả lời")+" phía bên kia đưa đủ giấy tờ ghi rõ phần vốn, phần lãi lỗ và cách rút vốn, kèm bảng chi phí thật để con kiểm được"
+  :"trước "+(han||"hạn con phải trả lời")+" phía bên kia không đưa được giấy tờ ghi rõ phần vốn, phần lãi lỗ và cách rút vốn")+". ";
+ txt+="Dấu hiệu luận đúng: tới "+(han||"hạn con nêu")+" mà giấy tờ và số liệu vẫn chưa rõ, con giữ nguyên đường "+duong+" thì lòng nhẹ và tiền không bị kẹt. ";
+ txt+="Dấu hiệu luận sai: trước "+(han||"hạn con nêu")+" mọi giấy tờ, số liệu và cam kết đều rõ ràng, kiểm chứng được, khi ấy con cứ đổi đường, thầy không giữ chốt cũ. ";
+ txt+="Việc con làm tiếp: một, xin bản giấy tờ và bảng chi phí bằng văn bản; hai, tự tính lại khoản còn lại sau khi góp và số tháng dự phòng; ba, trả lời dứt khoát trước "+(han||"hạn con đã nêu")+", không để việc treo qua hạn. ";
+ txt+="Thầy hỏi con: điều gì trong việc này con chưa nói ra với ai?";
+ return "<section id=\"ls-viec-can-nhac\"><h3>Việc con đang cân nhắc</h3><p>"+esc(txt)+"</p></section>";
+}
+
+function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
+ if(!ctx||ctx.young||!ds.chart||!fc.daiVans.length)return null;
+ var age=ds.chart.lunarAge,who=whoOf(ctx);
+ var cur=fc.daiVans.find(function(d){return age>=d.fromAge&&age<=d.toAge})||null;
+ var nxt=cur?fc.daiVans[fc.daiVans.indexOf(cur)+1]||null:null;
+ function byChi(chi){return fc.palaces.find(function(p){return p.chi===((chi%12)+12)%12})}
+ function sc(pl){return pl?(scored[pl.name]||5):5}
+ var luuChi=CHI.indexOf(fc.luuNien.chiName);
+ var luuNow=byChi(luuChi),luuNext=byChi(luuChi+1);
+ var start=[8,5,2,11,8,5,2,11,8,5,2,11][((ds.pillars.raw.year.chi%12)+12)%12];
+ function tieuChi(a){return ds.profile.gender==="nu"?(((start-(a-1))%12)+12)%12:((start+a-1)%12)}
+ var tieuNow=ds.profile.gender?byChi(tieuChi(age)):null;
+ var tieuNext=ds.profile.gender?byChi(tieuChi(age+1)):null;
+ var nowScore=sc(luuNow)+(tieuNow?sc(tieuNow):0);
+ var nextScore=sc(luuNext)+(tieuNext?sc(tieuNext):0);
+ var viec=String(ctx.viec||"").trim();
+ var dates=viec.match(/\d{1,2}\/\d{1,2}\/\d{4}/g),han=dates?dates[dates.length-1]:null;
+ var nhip=nextScore-nowScore>=2?"cho":(nowScore-nextScore>=2?"lam":"giu");
+ var txt="";
+ if(cur)txt+="Tuổi âm "+age+", "+who+" đang ở chặng tuổi "+cur.fromAge+"–"+cur.toAge+
+  ", phần "+cur.plain+" nổi bật nhất, nền chặng này "+sc(byChi(cur.chi))+"/10"+
+  (nxt?"; chặng kế tiếp tuổi "+nxt.fromAge+"–"+nxt.toAge+" nổi bật là "+nxt.plain+
+   ", nền "+sc(byChi(nxt.chi))+"/10":"")+". ";
+ txt+="Năm "+fc.luuNien.lunarYear+" nổi bật là "+fc.luuNien.plain+" ("+sc(luuNow)+"/10)"+
+  (tieuNow?", phần việc riêng của năm nay rơi vào "+tieuNow.plain+" ("+sc(tieuNow)+"/10)":"")+
+  ". Năm "+(fc.luuNien.lunarYear+1)+" nổi bật là "+(luuNext?luuNext.plain:"")+" ("+sc(luuNext)+"/10)"+
+  (tieuNext?", phần việc riêng của năm tới rơi vào "+tieuNext.plain+" ("+sc(tieuNext)+"/10)":"")+". ";
+ txt+="Thầy chốt nhịp thời gian: "+(nhip==="cho"
+  ?"việc lớn chưa chuẩn bị kỹ thì để sang năm "+(fc.luuNien.lunarYear+1)+" mới chốt, năm nay "+who+" chuẩn bị giấy tờ, số liệu và tiền dự phòng cho chắc"
+  :(nhip==="lam"
+   ?"việc đã chuẩn bị kỹ thì làm trong năm "+fc.luuNien.lunarYear+", đừng chờ sang năm "+(fc.luuNien.lunarYear+1)+" vì nhịp năm tới chậm hơn"
+   :"giữ nhịp chặng đang ở, việc đã chuẩn bị kỹ thì làm, việc còn mơ hồ thì chưa chốt vội"))+
+  (han?", và trả lời dứt khoát trước "+han+" như hạn "+who+" đã nêu, không để việc treo qua hạn":"")+". ";
+ txt+="Điều kiện duy nhất để thầy đổi nhịp chốt này: giấy tờ và số liệu thật của việc đi ngược hẳn nhịp trên, rõ ràng và kiểm chứng được trước khi "+who+" quyết. ";
+ txt+="Dấu hiệu luận đúng: tới cuối năm "+fc.luuNien.lunarYear+", phần "+fc.luuNien.plain+
+  " là chỗ "+who+" phải chăm nhiều nhất, còn phần "+(luuNext?luuNext.plain:"")+" bắt đầu rõ dần sang năm tới. ";
+ txt+="Dấu hiệu luận sai: năm "+fc.luuNien.lunarYear+" phần "+fc.luuNien.plain+
+  " yên ổn hẳn và cơ hội lớn đến kèm giấy tờ rõ ràng, khi ấy "+who+" cứ nắm cơ hội, thầy không giữ nhịp cũ. ";
+ txt+="Việc làm tiếp: một, đối chiếu một mốc thật đã qua với chặng mười năm tương ứng; hai, ghi rõ việc lớn định chốt vào năm nào kèm số tiền dự phòng; ba, cuối năm "+fc.luuNien.lunarYear+" nhìn lại dấu hiệu trên rồi mới quyết việc của năm tới.";
+ return{cur:cur,txt:txt,nhip:nhip};
+}
+
+function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf(ctx);
  var fc=ds.fullChart,menhChi=ds.chart.menhChi;
  var scored={};fc.palaces.forEach(function(p){scored[p.name]=score(p,fc,menhChi)});
  var thanPl=fc.palaces.find(function(p){return p.isThan});
@@ -241,7 +318,7 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
  if(ds.lunarBirth.leap){var effM=ds.lunarBirth.month+(ds.lunarBirth.day>15?1:0);if(effM>12)effM-=12;
   html+="<p>Sinh tháng "+ds.lunarBirth.month+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng "+ds.lunarBirth.month+", từ ngày 16 an theo tháng kế tiếp. Sinh ngày "+ds.lunarBirth.day+" nên lá số này an theo tháng "+effM+".</p>";}
  html+=gridHTML(ds);
- var tocNames=["Tổng quan"].concat(ctx.young?["Sinh hoạt và sở thích của bé"]:["Nền lá số của con"]).concat(ORDER.filter(function(n){return !(ctx.young&&HIDDEN_FOR_CHILD.indexOf(n)>=0)})).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"]);
+ var tocNames=["Tổng quan"].concat(String(ctx.viec||"").trim().length>=10&&!ctx.young&&ctx.subject==="self"?["Việc con đang cân nhắc"]:[]) /* khachThuLuan1841 */.concat(ctx.young?["Sinh hoạt và sở thích của bé"]:["Nền lá số của con"]).concat(ORDER.filter(function(n){return !(ctx.young&&HIDDEN_FOR_CHILD.indexOf(n)>=0)})).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"]);
  html+="<nav class=\"lsToc\" aria-label=\"Mục lục lá số\"><b>Mục lục:</b> "+
   tocNames.map(function(t){return "<a href=\"#ls-"+slug(t)+"\">"+t+"</a>"}).join(" · ")+"</nav>";
  var rankPool=ctx.young?sorted.filter(function(p){return HIDDEN_FOR_CHILD.indexOf(p.name)<0}):sorted;
@@ -250,6 +327,7 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
   "</b>. Phần cần chăm hơn là <b>"+rankPool.slice(-3).reverse().map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
   "</b>. Điểm chỉ để biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời người. Thầy làm tròn điểm thành số nguyên, vì đây chỉ là mức tham khảo, không phải số đo chính xác."+
   (ctx.young?" Bé còn nhỏ nên thầy không xếp hạng chuyện hôn nhân, tiền bạc và nghề nghiệp cho bé. Thầy xem sinh hoạt, sở thích và cách bé giao tiếp trước.":" Thầy mời con đối chiếu một mốc thật trong đời, như năm đổi việc, năm chuyển nhà hay năm cưới, xem có khớp với chặng mười năm ở dưới không; khớp hay không con cứ nói thẳng khi hỏi thầy, thầy nghiệm lý cùng con chứ không bẻ nghĩa cho thành đúng.")+"</p></section>";
+ html+=viecSection1841(ctx,scored); /* khachThuLuan1841 */
  var ccTxt=cachCucText(fc,ds,ctx,scored);if(ccTxt)html+="<section id=\"ls-cach-cuc\"><h3>Nền lá số của con</h3><p>"+esc(ccTxt)+"</p></section>";
  if(ctx.young){
   html+="<section id=\"ls-sinh-hoat-va-so-thich-cua-be\"><h3>Sinh hoạt và sở thích của bé</h3>"+
@@ -266,14 +344,22 @@ function renderAll(ds,ctx){ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf
    html+="<details id=\"ls-"+slug(name)+"\"><summary>"+name+" — thầy để ẩn khi bé còn nhỏ, chạm để mở nếu con thật cần</summary><p>Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.</p></details>";return;}
   html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+" — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+esc(txt)+"</p></section>";});
  html+="<section id=\"ls-loi-khuyen\"><h3>Lời khuyên của thầy</h3><p>"+(ctx.young?"Người lớn dựa vào phần thuận của bé để nuôi dưỡng, chăm phần yếu bằng thói quen nhỏ đều đặn mỗi ngày.":(ctx.subject==="self"?"Con dựa vào phần thuận để đi, chăm phần yếu bằng thói quen nhỏ đều đặn.":"Dựa vào phần thuận của "+esc(who)+" để đi, chăm phần yếu bằng thói quen nhỏ đều đặn."))+" Lá số là nền để cân nhắc, không thay ai quyết định. Việc cụ thể trước mắt, con quay lại trò chuyện, thầy đối chiếu đúng nền này rồi xem việc nhỏ cùng con.</p></section>";
- html+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><p>Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ đâu nhé.</p><ul>"+
-  fc.daiVans.map(function(d){return "<li><b>Tuổi "+d.fromAge+"–"+d.toAge+"</b>: nổi bật là "+esc(d.plain)+
+ var timing1900v=timing1900(ds,fc,scored,ctx); /* khachThuLuan1900 */
+ html+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><p>Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ đâu nhé.</p>"+
+  (timing1900v?"<p>"+esc(timing1900v.txt)+"</p>":"")+"<ul>"+
+  fc.daiVans.map(function(d){var pl1900=fc.palaces.find(function(p){return p.chi===d.chi});
+   return "<li><b>Tuổi "+d.fromAge+"–"+d.toAge+"</b>"+
+   (timing1900v&&timing1900v.cur===d?" <b>(chặng con đang ở)</b>":"")+
+   ": nổi bật là "+esc(d.plain)+(pl1900?", nền "+(scored[pl1900.name]||"–")+"/10":"")+
    (d.mainStars.length?", với "+esc(d.mainStars.join(", ")):"")+".</li>"}).join("")+"</ul></section>";
  var mo=ds.lunarBirth.month+(ds.lunarBirth.leap&&ds.lunarBirth.day>15?1:0);if(mo>12)mo-=12;
  var dauQuan=((fc.luuNien.chiName?CHI.indexOf(fc.luuNien.chiName):0)-(mo-1)+(ds.profile.hourChi-1))%12;
  dauQuan=((dauQuan%12)+12)%12;
+ var luuNext1900=fc.palaces.find(function(p){return p.chi===(CHI.indexOf(fc.luuNien.chiName)+1)%12}); /* khachThuLuan1900 */
  html+="<section id=\"ls-van-nam-nay-va-12-thang\"><h3>Vận năm nay và 12 tháng</h3><p><b>Năm "+fc.luuNien.lunarYear+
-  "</b>: nổi bật là "+esc(fc.luuNien.plain)+".</p><ul>"+
+  "</b>: nổi bật là "+esc(fc.luuNien.plain)+". <b>Năm "+(fc.luuNien.lunarYear+1)+
+  "</b> để con so nhịp: nổi bật là "+esc(luuNext1900?luuNext1900.plain:"")+
+  ". Thầy chốt nhịp năm nay hay năm tới ở mục Đại vận phía trên, con đọc hai mục cùng nhau nhé.</p><ul>"+
   Array.from({length:12},function(_,i){
    var chi=(dauQuan+i)%12,pl=fc.palaces.find(function(p){return p.chi===chi});
    return "<li>Tháng "+(i+1)+" âm: nổi bật là "+esc(pl?pl.plain:"")+
@@ -353,6 +439,7 @@ function subjectLabelOf(b){
  if(b.subject==="other")return lab||"người thân của con";
  return "con";}
 function computeFrom(b){
+ if(b&&dhCrisis1841(b.viec)){clearLink();shareBox(false);if(staleNote)staleNote.hidden=true;out.style.display="";out.innerHTML="<p><b>Thầy ở đây với con.</b> Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p>";out.scrollIntoView({block:"center"});return false;} /* khachThuLuan1841 */
  if(!b||!b.day){var _miss=!b?"day":(!b.day?"day":(!b.month?"month":"year"));/*kiemKhach1005*/
   return fail("Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con.",_miss);}
  if(b.hourChi==null&&b.hour==null){
@@ -421,7 +508,7 @@ function computeFrom(b){
  else basis+=" Ngày sinh thầy dùng để lập lá số: "+fmtDate(eff)+".";/*kiemKhach0211*/
  basis+=" Âm lịch của ngày lập: "+pad2(ds.lunarBirth.day)+"/"+pad2(ds.lunarBirth.month)+"/"+ds.lunarBirth.year+/*kiemKhach0620*/(ds.lunarBirth.leap?" nhuận":"")+", giờ "+CHI[hourChi-1]+".";
  if(young)basis+=" "+(subject==="self"?"Con":"Bé")+" năm nay khoảng "+age+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.";
- var ctx={subject:subject,label:label,age:age,young:young,basis:basis};
+ var ctx={subject:subject,label:label,age:age,young:young,basis:basis,viec:b.viec||""}; /* khachThuLuan1841 */
  renderAll(ds,ctx);
  out.style.display="";shareBox(true);/*kiemKhach0434*/
  if(staleNote)staleNote.hidden=true;
@@ -439,7 +526,7 @@ function computeFrom(b){
    hourChi:hourChi,birthplace:b.birthplace||"",tzOffset:tzKnown?tz:null},
   originalHour:exact?b.hour:null,originalMinute:exact?(b.minute||0):null,originalHourChi:exact?null:b.hourChi,/*kiemKhach1728*/
   vnHour:vnHour,vnMinute:vnMinute,chartDate:fmtDate(eff),basis:basis,summary:summary,
-  createdAt:Date.now()};
+  viec:b.viec||"",createdAt:Date.now()}; /* khachThuLuan1841: viec chi giu trong phien nay, khong gui di dau */
  lastSnapshot=snapshot;
  var _saveOk1600=true;/*kiemKhach1600: luu nen hong khong im lang, doc lai doi chieu*/
  try{
@@ -515,10 +602,11 @@ function formData(){
   birthplace:form.birthplace?String(form.birthplace.value).trim():"",
   tzOffset:form.tzOffset?(form.tzOffset.value===""?null:+form.tzOffset.value):7,
   subject:form.subject?form.subject.value:"self",
-  subjectLabel:form.subjectLabel?String(form.subjectLabel.value).trim():""};}
+  subjectLabel:form.subjectLabel?String(form.subjectLabel.value).trim():"",
+  viec:form.viecCanNhac?String(form.viecCanNhac.value).trim():""};} /* khachThuLuan1841 */
 function signature(b){
  return [b.subject,(b.subject==="self"?"":b.subjectLabel)/*kiemKhach1647: nhan cu trong o an khong an la so oan*/,b.day,b.month,b.year,b.calendar,b.leap?1:0,b.gender,
-  b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset].join("|");}
+  b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset,b.viec||""].join("|");} /* khachThuLuan1841 */
 if(form){
  var sel=form.hourChi;
  sel.innerHTML="<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){
@@ -535,7 +623,7 @@ if(form){
   var snapSig=signature({subject:lastSnapshot.subject,subjectLabel:lastSnapshot.subject==="self"?"":lastSnapshot.label,
    day:snapBirth.day,month:snapBirth.month,year:snapBirth.year,calendar:snapBirth.calendar,leap:snapBirth.leap,
    gender:snapBirth.gender,hour:lastSnapshot.originalHour,minute:lastSnapshot.originalMinute||0,
-   hourChi:snapBirth.hourChi,birthplace:snapBirth.birthplace,tzOffset:snapBirth.tzOffset});
+   hourChi:snapBirth.hourChi,birthplace:snapBirth.birthplace,tzOffset:snapBirth.tzOffset,viec:lastSnapshot.viec||""}); /* khachThuLuan1841 */
   /* Gio chi trong ban chup la gio sau quy doi; khi so sanh dung gio goc kiemKhach1728 */
   var _origChi1728=lastSnapshot.originalHour!=null?chiFromHour(lastSnapshot.originalHour):(lastSnapshot.originalHourChi!=null?lastSnapshot.originalHourChi:snapBirth.hourChi);
   if(_origChi1728!==snapBirth.hourChi)snapSig=snapSig.replace("|"+snapBirth.hourChi+"|","|"+_origChi1728+"|");
@@ -568,12 +656,36 @@ if(form){
   var giam=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   (staleNote&&!staleNote.hidden?staleNote:out).scrollIntoView({behavior:giam?"auto":"smooth",block:"start"});});}
 shareBox(false);/*kiemKhach0434*/
-var b=fromPrefill()||fromQuery();
-if(!b){try{b=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}}
-if(b){fillForm(b);computeFrom(b)}
-else{var token="";try{token=localStorage.getItem("dhtl_session")||""}catch(e){}
- if(token)fetch("https://api.lll.vn/agent/birth",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338*/,headers:{Authorization:"Bearer "+token}})
-  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(userTouched1600)return;/*kiemKhach1600: khach da tu ghi/lap, khong de ho so cu len*/var bb=fromBirth(d&&d.birth);fillForm(bb);computeFrom(bb)})
-  .catch(function(){if(!userTouched1600)computeFrom(null);/*kiemKhach1600: loi tai ho so khong xoa la so khach vua lap*/});
- else computeFrom(null)}
+/*kiemKhach2058: ho so sinh tu nap gan phien luc tai; doi/dang xuat tai khoan o tab khac thi an ngay sinh + la so tu nap cua nguoi truoc, tai ho so tai khoan hien tai; khach da tu ghi thi giu nguyen*/
+var auto2058=null,sess2058="";try{sess2058=localStorage.getItem("dhtl_session")||""}catch(e){}
+function curSess2058(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return ""}}
+function clearAuto2058(){if(!form)return;filling=true;
+ form.day.value="";form.month.value="";form.year.value="";
+ Array.prototype.forEach.call(form.calendar,function(r){r.checked=(r.value==="solar");});
+ if(form.leap)form.leap.checked=false;
+ Array.prototype.forEach.call(form.gender,function(r){r.checked=false;});
+ if(form.subject)Array.prototype.forEach.call(form.subject,function(r){r.checked=(r.value==="self");});
+ if(form.subjectLabel)form.subjectLabel.value="";
+ if(form.birthplace)form.birthplace.value="";
+ if(form.tzOffset)form.tzOffset.value="7";
+ if(form.hourExact)form.hourExact.value="";
+ if(form.minuteExact)form.minuteExact.value="";
+ form.hourChi.value="";
+ if(form.viecCanNhac)form.viecCanNhac.value="";
+ filling=false;clearLink();shareBox(false);if(staleNote)staleNote.hidden=true;out.style.display="";}
+function loadBirth2058(){var token=curSess2058();sess2058=token;
+ if(!token){var lb=null;try{lb=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}
+  if(lb){auto2058="local";fillForm(lb);computeFrom(lb);}else{auto2058=null;computeFrom(null);}return;}
+ fetch("https://api.lll.vn/agent/birth",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338*/,headers:{Authorization:"Bearer "+token}})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(curSess2058()!==token||userTouched1600)return;/*kiemKhach2058 kiemKhach1600: ho so ve muon lech phien hoac khach da tu ghi thi khong de len*/var bb=fromBirth(d&&d.birth);auto2058=bb?"server":null;fillForm(bb);computeFrom(bb)})
+  .catch(function(){if(curSess2058()===token&&!userTouched1600)computeFrom(null);/*kiemKhach1600: loi tai ho so khong xoa la so khach vua lap*/});}
+window.addEventListener("storage",function(e){if(!e||(e.key!=="dhtl_session"&&e.key!=="dhtl_birth"&&e.key!==null))return;/*kiemKhach2058*/
+ var now=curSess2058();
+ if(userTouched1600){sess2058=now;return;}
+ if(auto2058==="prefill"||auto2058==="query"){sess2058=now;return;}
+ clearAuto2058();auto2058=null;loadBirth2058();});
+var b=fromPrefill();if(b)auto2058="prefill";
+if(!b){b=fromQuery();if(b)auto2058="query";}
+if(!b){try{b=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}if(b)auto2058="local";}
+if(b){fillForm(b);computeFrom(b)}else loadBirth2058();
 })();

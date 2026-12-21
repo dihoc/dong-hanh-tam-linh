@@ -131,7 +131,7 @@ function render(){
  $('copyInviteBtn').style.display=server?'':'none';$('shareCode').textContent=server?server.code:(sessionTok()?(syncFail1516?'Thầy chưa lấy được mã mời lúc này, con bấm vào đây để thử lại nhé':'Thầy đang lấy mã mời của con…'):'Đăng nhập để thầy cấp mã mời');/*kiemkhach1648*/var _sc=$('shareCode');if(!server&&!sessionTok()){_sc.style.cssText='color:#A33E22;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;min-height:48px';_sc.title='Con bấm để đăng nhập nhé';_sc.setAttribute('role','link');_sc.setAttribute('tabindex','0');_sc.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href='tai-khoan.html'}};_sc.onclick=function(){location.href='tai-khoan.html'}/*kiemKhach0643: link that cho ban phim/doc man hinh*/}else if(syncFail1516&&sessionTok()){_sc.style.cssText='color:#A33E22;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;min-height:48px';_sc.setAttribute('role','button');_sc.setAttribute('tabindex','0');_sc.onclick=function(){syncFail1516=false;render();sync()};_sc.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();_sc.onclick()}}}else{_sc.style.cssText='color:#173831';_sc.onclick=null;_sc.onkeydown=null}/*kiemKhach0017: chu dang nhap cap ma moi bam duoc*/
  var a=accountInfo(),ab=$('authBtn');
  if(sessionTok()&&a&&a.email)ab.textContent='Tài khoản của con · '+a.email+(typeof a.points==='number'?' · '+a.points+' điểm':'');
- else if(sessionTok())ab.textContent='Tài khoản của con';
+ else if(sessionTok())ab.textContent='Tài khoản của con';else ab.textContent='Tài khoản của con';/*kiemKhach1818: dang xuat khong de email/diem tai khoan cu tren trang*/
  if(server)$('shareStats').textContent='Tháng này con đã nhận '+server.monthEarned+'/'+server.monthCap+' điểm từ chia sẻ và mời bạn bè. Con đã mời '+server.invitedCredited+' người bạn mới xem xong lượt đầu.'+(server.sharesPending?' Thầy đang xem '+server.sharesPending+' bài của con.':'');
  else if(!sessionTok())$('shareStats').textContent='Con đăng nhập trước khi gửi link nhé, để thầy cộng điểm vào tài khoản của con, đổi máy cũng không mất.';
 }
@@ -213,7 +213,7 @@ if(k==='tagDot'){var b=(T[L]&&T[L].tag)||T.vi.tag;return b+(L==='ja'?'。':'.')}
 return (T[L]&&T[L][k])||T.vi[k]||k};
 function cardText(){var v=$('shareText').value.trim();
  return v||dhCardTxt('calm')}
-function wrap(ctx,text,x,y,maxW,lh){var words=text.split(/\s+/),line='',yy=y;
+function wrap(ctx,text,x,y,maxW,lh){var words=[];text.split(/\s+/).forEach(function(w){while(ctx.measureText(w).width>maxW&&w.length>1){var n=w.length;while(n>1&&ctx.measureText(w.slice(0,n)).width>maxW)n--;words.push(w.slice(0,n));w=w.slice(n)}if(w)words.push(w)});/*kiemKhach1818: tu dai khong dau cach be theo ky tu, khong tran ngang the*/var line='',yy=y;
  words.forEach(function(w){var t=line?line+' '+w:w;
   if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t});
  if(line)ctx.fillText(line,x,yy);return yy}
@@ -226,9 +226,9 @@ function draw(ctx,W,H,t){
  ctx.strokeStyle='#e3d3ae';ctx.lineWidth=3;
  ctx.beginPath();ctx.roundRect(W*0.08,H*0.2,W*0.84,H*0.48,36);ctx.stroke();
  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(W*0.08,H*0.2,W*0.84,H*0.48,36);ctx.fill();
- var lift=Math.sin(t/700)*8;
- ctx.fillStyle='#7c2415';ctx.font='800 '+Math.round(W*0.072)+'px system-ui';
- var y=wrap(ctx,cardText(),W/2,H*0.38+lift,W*0.72,H*0.075);
+ var lift=Math.sin(t/700)*8;var _ct1818=cardText(),_fs1818=_ct1818.length<=40?0.072:(_ct1818.length<=65?0.056:0.046);/*kiemKhach1818: chu dai 90 ky tu thu font, khong tran khoi the de len ma moi*/
+ ctx.fillStyle='#7c2415';ctx.font='800 '+Math.round(W*_fs1818)+'px system-ui';
+ var y=wrap(ctx,_ct1818,W/2,H*(_ct1818.length<=40?0.38:0.33)+lift,W*0.72,H*_fs1818*1.18);
  ctx.fillStyle='#5d5041';ctx.font='500 '+Math.round(W*0.04)+'px system-ui';
  wrap(ctx,dhCardTxt('tagDot'),W/2,y+H*0.09,W*0.72,H*0.052);
  ctx.fillStyle='#2b2118';ctx.font='700 '+Math.round(W*0.042)+'px system-ui';
@@ -280,9 +280,9 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;if(!sessio
  if(!link){badLink();/*kiemKhach2253b: mot loi duy nhat, an ghi chu tinh*/$('shareStats').textContent='';msg.textContent='Con dán link bài đăng của con vào ô trên trước nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}
  if(!pl){badLink();msg.textContent='Đường link này thầy chưa nhận ra là Facebook, TikTok hay YouTube. Con kiểm tra lại giúp thầy nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}/*kiemKhach0231: bao link sai truoc, dang nhap sau*/
  if(!sessionTok()){msg.innerHTML='Con hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để thầy cộng điểm vào tài khoản của con. Đăng nhập xong con gửi lại link này cho thầy.';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
- sb.disabled=true;var linkGui1644=link;/*kiemKhach1644: chup link luc gui, sua link trong luc cho khong gan ket qua cu cho link moi*/msg.textContent='Thầy đang xem bài đăng của con, con chờ thầy một chút nhé…';
- apiCall('/share/claim',{url:/^https?:\/\//i.test(link)?link:'https://'+link})/*kiemKhach1516*/.then(function(d){
-  if(d&&d.ok&&d.status==='credited')msg.textContent='Cảm ơn con đã chia sẻ niềm vui. Thầy đã cộng '+d.points+' điểm vào tài khoản của con rồi nhé. Tháng này con đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.';
+ sb.disabled=true;var linkGui1644=link,tokGui1818=sessionTok();/*kiemKhach1818: chup tai khoan luc gui link*//*kiemKhach1644: chup link luc gui, sua link trong luc cho khong gan ket qua cu cho link moi*/msg.textContent='Thầy đang xem bài đăng của con, con chờ thầy một chút nhé…';
+ apiCall('/share/claim',{url:/^https?:\/\//i.test(link)?link:'https://'+link})/*kiemKhach1516*/.then(function(d){if(sessionTok()!==tokGui1818){sb.disabled=false;server=null;msg.textContent='Tài khoản trên máy vừa đổi, thầy không hiện kết quả của tài khoản trước ở đây. Con kiểm tra trong Tài khoản của con nhé.';render();sync();return}/*kiemKhach1818*/
+  if(d&&d.ok&&d.status==='credited')msg.textContent=(typeof d.points==='number'&&isFinite(d.points)&&d.points>0)?'Cảm ơn con đã chia sẻ niềm vui. Thầy đã cộng '+d.points+' điểm vào tài khoản của con rồi nhé.'+((typeof d.monthEarned==='number'&&isFinite(d.monthEarned)&&typeof d.cap==='number'&&isFinite(d.cap))?' Tháng này con đã nhận '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.':''):'Cảm ơn con đã chia sẻ niềm vui. Thầy đã cộng điểm vào tài khoản của con rồi nhé.';/*kiemKhach1818: so phan hoi sai kieu khong hien undefined/NaN*/
   else if(d&&d.ok&&d.status==='pending')msg.textContent='Thầy đã nhận link của con rồi nhé. Thầy chưa xem tự động được, có thể bài chưa công khai hoặc chưa kèm link mời của con. Thầy sẽ xem tay, thường trong 24 giờ, đạt thì thầy cộng '+(pl==='facebook'?5:30)+' điểm vào tài khoản của con.';
   else if(d&&d.error==='duplicate')msg.textContent='Bài này đã được gửi rồi con ạ, mỗi bài đăng chỉ tính một lần thôi nhé.';
   else if(d&&d.error==='gone')msg.textContent='Thầy mở link này không thấy bài đăng nữa con ạ. Con kiểm tra lại bài còn công khai không giúp thầy nhé.';
@@ -290,7 +290,7 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;if(!sessio
   else msg.textContent='Thầy chưa ghi nhận được link này con ạ. Con thử lại sau ít phút giúp thầy nhé.';
   if($('shareLink').value.trim()!==linkGui1644)msg.textContent='Link con vừa gửi trước đó: '+msg.textContent+' Link đang ghi trong ô thầy chưa gửi giúp con đâu nhé.';/*kiemKhach1644*/
   sb.disabled=false;sync();
- }).catch(function(){sb.disabled=false;msg.textContent='Thầy chưa nối được lúc này con ạ. Con chờ ít phút rồi thử lại giúp thầy nhé.'});
+ }).catch(function(){sb.disabled=false;if(sessionTok()!==tokGui1818){server=null;msg.textContent='Tài khoản trên máy vừa đổi, thầy không hiện kết quả của tài khoản trước ở đây. Con kiểm tra trong Tài khoản của con nhé.';render();sync();return}msg.textContent='Thầy chưa nối được lúc này con ạ. Con chờ ít phút rồi thử lại giúp thầy nhé.'});/*kiemKhach1818*/
 };
 $('copyInviteBtn').onclick=function(){if(!server){$('copyThanks').innerHTML='Con <a href="tai-khoan.html">đăng nhập</a> trước nhé, thầy cấp mã mời riêng rồi con sao chép gửi bạn bè mới được cộng điểm.';$('copyThanks').scrollIntoView({behavior:'smooth',block:'center'});return}
  var done=function(){$('copyThanks').textContent='Đã sao chép. Con gửi cho bạn bè nhé, người ấy xem thử miễn phí, không cần đăng ký.'};
@@ -301,12 +301,13 @@ $('copyInviteBtn').onclick=function(){if(!server){$('copyThanks').innerHTML='Con
  else fallback()};
 ($('menuBtn')||{}).onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false')};
+var tokCu1818=sessionTok();window.addEventListener('storage',function(e){if(e.key&&e.key!=='dhtl_session'&&e.key!=='dhtl_account')return;if(sessionTok()===tokCu1818)return;tokCu1818=sessionTok();server=null;syncFail1516=false;$('copyThanks').textContent='';render();sync()});/*kiemKhach1818: doi/dang xuat o tab khac bo ma moi/email cua tai khoan cu, khong sao chep link moi cua nguoi truoc*/
 render();sync();
 })();
 </script>
-<script src="ui.js?v=20261221pdfKetQua1625" data-base="" defer></script>
+<script src="ui.js?v=20261221kiemKhach1844" data-base="" defer></script>
 <script>(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221pdfKetQua1625" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach1844" defer></script>
 <script>/*kiemKhach0231: menu day ngoai ngu muc 4 la Hoi thay, khong phai Bai viet*/
 (function(){var L={en:"Ask the teacher",th:"ถามอาจารย์",ko:"선생님께 묻기",ja:"先生に聞く",es:"Preguntar al maestro"};
 var lang=new URLSearchParams(location.search).get("lang");if(!lang||!L[lang])return;

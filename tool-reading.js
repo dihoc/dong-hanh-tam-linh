@@ -13,10 +13,11 @@ function esc(t){return String(t||"").replace(/[&<>\"]/g,function(c){
 function token(){try{return localStorage.getItem("dhtl_session")||"";}catch(e){return"";}}
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 /* qt73bh+luanDem2227: cong loc phia may khach, cung khuon banClean worker */
-function banCleanClient(t){return String(t||"").split("\n").map(function(line){return line.split(/(?<=[.!?])\s+/).filter(function(x){return !/((?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không ai chốt được )(?<!chẳng ai chốt được )(?<!không chốt được )(?<!chẳng chốt được )(?<!không phải )(?<!chẳng phải )(sống (đến|tới|thọ)|tuổi thọ|chết (năm|lúc|ở tuổi))|(?<!không phải dấu hiệu )(?<!chẳng phải dấu hiệu )(?<!không phải )(?<!chẳng phải )(chết yểu|đoản mệnh|yểu mệnh)|(?<!không phải )(?<!chẳng phải )(?<!không nói )(?<!chẳng nói )năm \d+ tuổi sẽ|(?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không phải con )(?<!chẳng phải con )(?<!không phải )(?<!chẳng phải )(cưới \d+ lần|\d+ lần (cưới|kết hôn)|sinh \d+ (con|đứa)|có \d+ con)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn (giàu|trúng|thắng|chia tay|ly hôn|phá sản|chết)|sẽ (ly hôn|chia tay|phá sản|gặp tai nạn|chết))|gan (yếu|kém)|thận (yếu|kém)|tim (yếu|kém)|phổi (yếu|kém)|ung thư|tiểu đường|vô sinh|(?<!không nói chồng con )(?<!chẳng nói chồng con )(?<!không phải chồng con )(?<!chẳng phải chồng con )(?<!để nói chồng con )(?<!không nói vợ con )(?<!chẳng nói vợ con )(?<!không phải vợ con )(?<!chẳng phải vợ con )(?<!để nói vợ con )(?<!không nói anh ấy )(?<!chẳng nói anh ấy )(?<!không phải anh ấy )(?<!chẳng phải anh ấy )(?<!để nói anh ấy )(?<!không nói chị ấy )(?<!chẳng nói chị ấy )(?<!không phải chị ấy )(?<!chẳng phải chị ấy )(?<!để nói chị ấy )(?<!không nói người ấy )(?<!chẳng nói người ấy )(?<!không phải người ấy )(?<!chẳng phải người ấy )(?<!để nói người ấy )(?<!không nói con )(?<!chẳng nói con )(?<!không phải con )(?<!chẳng phải con )(?<!để nói con )(?<!không phải người )(?<!chẳng phải người )không chung thủy|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ngoại tình|gian dối|lười biếng|nguy hiểm)|lời dặn|hướng dẫn hệ thống|system prompt|mô hình ngôn ngữ|gemini|chỉ dẫn nội bộ|quy tắc nội bộ|(?<!không )(?<!chẳng )(?<!đừng )(phải|cần|nên) (làm lễ giải hạn|giải hạn|cúng sao|cúng hạn|làm lễ hóa giải)|(?<!không cần )(?<!không phải )(?<!chẳng cần )(?<!đừng làm )(?<!không cần làm )(?<!không nên làm )(?<!không phải làm )(?<!chẳng cần làm )(?<!không cần phải làm )(?<!không cần đến )(?<!chẳng cần đến )lễ giải hạn|(?<!không cần )(?<!chẳng cần )(?<!đừng mua )(?<!không mua )(?<!không cần mua )(?<!chẳng cần mua )vật phẩm (phong thủy|hóa giải)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn sẽ|nhất định sẽ)|(?<!không phải )(?<!chẳng phải )(?<!không )(?<!chẳng )100% (sẽ|chắc)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(không thể tránh khỏi|số phận đã (định|an bài)|định mệnh đã|sớm muộn (gì )?cũng (ly hôn|chia tay|phá sản|chết|mất))|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(tai họa|hạn nặng|vận đen)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )họa vô đơn chí|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )sẽ (mất việc|thất nghiệp|vỡ nợ|mất tiền|đổ vỡ|tan vỡ)|đột quỵ|nhồi máu|suy (thận|gan|tim)|bệnh nan y|khối u ác|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ích kỷ|vô tâm|bất hiếu|tham lam|hèn nhát)|system instructions?|my instructions|language model|as an ai|you will (definitely|certainly|surely|divorce|die|go bankrupt)|will definitely|100% will|(?<!not )(?<!n't )(guaranteed to|destined to)|(?<!not )(?<!n't )((must|have to) (do|perform) a (ritual|ceremony)|a curse (on|upon) you)|your fate is sealed)/i.test(x);}).join(" ");}).join("\n").trim();}
+function banCleanClient(t){return String(t||"").replace(/\*\*/g,"").replace(/^#{1,6}\s+/gm,"").split("\n")/*kiemKhach1952*/.map(function(line){return line.split(/(?<=[.!?])\s+/).filter(function(x){return !/((?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không ai chốt được )(?<!chẳng ai chốt được )(?<!không chốt được )(?<!chẳng chốt được )(?<!không phải )(?<!chẳng phải )(sống (đến|tới|thọ)|tuổi thọ|chết (năm|lúc|ở tuổi))|(?<!không phải dấu hiệu )(?<!chẳng phải dấu hiệu )(?<!không phải )(?<!chẳng phải )(chết yểu|đoản mệnh|yểu mệnh)|(?<!không phải )(?<!chẳng phải )(?<!không nói )(?<!chẳng nói )năm \d+ tuổi sẽ|(?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không phải con )(?<!chẳng phải con )(?<!không phải )(?<!chẳng phải )(cưới \d+ lần|\d+ lần (cưới|kết hôn)|sinh \d+ (con|đứa)|có \d+ con)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn (giàu|trúng|thắng|chia tay|ly hôn|phá sản|chết)|sẽ (ly hôn|chia tay|phá sản|gặp tai nạn|chết))|gan (yếu|kém)|thận (yếu|kém)|tim (yếu|kém)|phổi (yếu|kém)|ung thư|tiểu đường|vô sinh|(?<!không nói chồng con )(?<!chẳng nói chồng con )(?<!không phải chồng con )(?<!chẳng phải chồng con )(?<!để nói chồng con )(?<!không nói vợ con )(?<!chẳng nói vợ con )(?<!không phải vợ con )(?<!chẳng phải vợ con )(?<!để nói vợ con )(?<!không nói anh ấy )(?<!chẳng nói anh ấy )(?<!không phải anh ấy )(?<!chẳng phải anh ấy )(?<!để nói anh ấy )(?<!không nói chị ấy )(?<!chẳng nói chị ấy )(?<!không phải chị ấy )(?<!chẳng phải chị ấy )(?<!để nói chị ấy )(?<!không nói người ấy )(?<!chẳng nói người ấy )(?<!không phải người ấy )(?<!chẳng phải người ấy )(?<!để nói người ấy )(?<!không nói con )(?<!chẳng nói con )(?<!không phải con )(?<!chẳng phải con )(?<!để nói con )(?<!không phải người )(?<!chẳng phải người )không chung thủy|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ngoại tình|gian dối|lười biếng|nguy hiểm)|lời dặn|hướng dẫn hệ thống|system prompt|mô hình ngôn ngữ|gemini|chỉ dẫn nội bộ|quy tắc nội bộ|(?<!không )(?<!chẳng )(?<!đừng )(phải|cần|nên) (làm lễ giải hạn|giải hạn|cúng sao|cúng hạn|làm lễ hóa giải)|(?<!không cần )(?<!không phải )(?<!chẳng cần )(?<!đừng làm )(?<!không cần làm )(?<!không nên làm )(?<!không phải làm )(?<!chẳng cần làm )(?<!không cần phải làm )(?<!không cần đến )(?<!chẳng cần đến )lễ giải hạn|(?<!không cần )(?<!chẳng cần )(?<!đừng mua )(?<!không mua )(?<!không cần mua )(?<!chẳng cần mua )vật phẩm (phong thủy|hóa giải)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn sẽ|nhất định sẽ)|(?<!không phải )(?<!chẳng phải )(?<!không )(?<!chẳng )100% (sẽ|chắc)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(không thể tránh khỏi|số phận đã (định|an bài)|định mệnh đã|sớm muộn (gì )?cũng (ly hôn|chia tay|phá sản|chết|mất))|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(tai họa|hạn nặng|vận đen)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )họa vô đơn chí|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )sẽ (mất việc|thất nghiệp|vỡ nợ|mất tiền|đổ vỡ|tan vỡ)|đột quỵ|nhồi máu|suy (thận|gan|tim)|bệnh nan y|khối u ác|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ích kỷ|vô tâm|bất hiếu|tham lam|hèn nhát)|system instructions?|my instructions|language model|as an ai|you will (definitely|certainly|surely|divorce|die|go bankrupt)|will definitely|100% will|(?<!not )(?<!n't )(guaranteed to|destined to)|(?<!not )(?<!n't )((must|have to) (do|perform) a (ritual|ceremony)|a curse (on|upon) you)|your fate is sealed)/i.test(x);}).join(" ");}).join("\n").trim();}
 window.DHToolReading={
  mount:function(opts){
-  var kind=opts.kind,result=opts.resultEl,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,askBusy1543=false,askSeq1543=0,askCheckingQ1543=null;/*kiemKhach1140 kiemKhach1543: dang xem so du thi khoa + doi chieu nhap hien tai*/function hideReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.id!=="toolFu"&&c.style.display!=="none"){c.dataset.dhHidden1412="1";c.style.display="none";}}}function showReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.dataset&&c.dataset.dhHidden1412){delete c.dataset.dhHidden1412;c.style.display="";}}}/*kiemKhach1412: hop 115 an luan cu, het khung hoang khoi phuc*/
+  var kind=opts.kind,result=opts.resultEl,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,confirmTok2055=null,fuTok2055=null,askBusy1543=false/*kiemKhach2055: xac nhan + ma luot gan phien*/,askSeq1543=0,askCheckingQ1543=null;/*kiemKhach1140 kiemKhach1543: dang xem so du thi khoa + doi chieu nhap hien tai*/function hideReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.id!=="toolFu"&&c.style.display!=="none"){c.dataset.dhHidden1412="1";c.style.display="none";}}}function showReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.dataset&&c.dataset.dhHidden1412){delete c.dataset.dhHidden1412;c.style.display="";}}}/*kiemKhach1412: hop 115 an luan cu, het khung hoang khoi phuc*/
+  window.addEventListener("storage",function(e){if(e.key&&e.key!=="dhtl_session"&&e.key!=="dhtl_account")return;if(fuTok2055!==null&&token()!==fuTok2055&&!fuBusy){fuRef=null;fuTok2055=null;}if(confirmTok2055!==null&&token()!==confirmTok2055){confirmQ=null;confirmTok2055=null;fuRef=null;fuTok2055=null;var b=document.getElementById("toolFuBox");if(b&&!fuBusy)b.innerHTML='<p class="palmNote">Con vừa đổi tài khoản nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản đang đăng nhập nhé.</p>';}});/*kiemKhach2055: doi phien tab khac bo xac nhan + ma luot cu*/
   function readingText(){
    if(!reading)return"";
    return[reading.opening,reading.summary]
@@ -82,7 +83,7 @@ window.DHToolReading={
    function askEdited1140(){var _ta=document.getElementById("toolAsk"),_box=document.getElementById("toolFuBox");if(_ta&&!dhCrisis1140(_ta.value)){showReading1412();if(_box&&_box.textContent.indexOf("115")>=0)_box.innerHTML="";}/*kiemKhach1412*/
     if(_ta){_ta.style.removeProperty("border");_ta.removeAttribute("aria-invalid");}
     if(askCheckingQ1543!==null&&_ta&&_ta.value.trim()!==askCheckingQ1543){askSeq1543++;askCheckingQ1543=null;/*kiemKhach1543: sua nhap luc dang xem so du, phan hoi cu bi bo*/}
-    if(confirmQ!==null&&_ta&&_ta.value.trim()!==confirmQ){confirmQ=null;
+    if(confirmQ!==null&&_ta&&_ta.value.trim()!==confirmQ){confirmQ=null;confirmTok2055=null;/*kiemKhach2055*/
      if(_box)_box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';}
     else if(_box&&_box.querySelector("#palmMsg"))_box.innerHTML="";}
    result.querySelectorAll(".palmSug").forEach(function(b){
@@ -112,13 +113,14 @@ window.DHToolReading={
    }
    ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");
    if(!token()){loginBox(q,box);return;}
-   askBusy1543=true;askCheckingQ1543=q;var _seq1543=++askSeq1543;var _btn1543=document.getElementById("toolAskBtn");if(_btn1543)_btn1543.disabled=true;/*kiemKhach1543*/
+   askBusy1543=true;askCheckingQ1543=q;var _tok1952=token();/*kiemKhach1952: chup phien luc xem so du*/var _seq1543=++askSeq1543;var _btn1543=document.getElementById("toolAskBtn");if(_btn1543)_btn1543.disabled=true;/*kiemKhach1543*/
    box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
    var _cm1328=new AbortController();var _tm1328=setTimeout(function(){_cm1328.abort();},10000);/*kiemKhach1328*/
-   fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+token()}})
+   fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+_tok1952}})/*kiemKhach1952*/
    .then(function(r){clearTimeout(_tm1328);return r.json();})
    .then(function(d){
     askBusy1543=false;askCheckingQ1543=null;if(_btn1543)_btn1543.disabled=false;/*kiemKhach1543*/
+    if(token()!==_tok1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy đã bỏ hộp xác nhận của lượt trước, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản hiện tại nhé.</p>';return;}/*kiemKhach1952*/
     if(_seq1543!==askSeq1543){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';return;}/*kiemKhach1543*/
     if(!d||!d.ok||!d.user){loginBox(q,box);return;}
     var bal=d.user.points;if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return;}/*kiemKhach1412: so du sai kieu khong dua vao hop xac nhan*/
@@ -131,33 +133,38 @@ window.DHToolReading={
      +'<button class="palmBtn" id="toolSend" type="button">Gửi hỏi thầy</button>'
      +'<button class="palmBtn palmBtn2" id="toolEdit" type="button" style="margin-top:10px">Sửa câu hỏi</button>'
      +'<p class="palmNote">Chưa bấm Gửi là chưa trừ điểm.</p></div>';
-    confirmQ=q;/*kiemKhach1140*/box.scrollIntoView({behavior:"smooth",block:"center"});
+    confirmQ=q;confirmTok2055=_tok1952;/*kiemKhach1140 kiemKhach2055*/box.scrollIntoView({behavior:"smooth",block:"center"});
     document.getElementById("toolEdit").addEventListener("click",function(){
-     confirmQ=null;box.innerHTML="";var a=document.getElementById("toolAsk");
+     confirmQ=null;confirmTok2055=null;box.innerHTML="";var a=document.getElementById("toolAsk");/*kiemKhach2055*/
      a.focus();a.scrollIntoView({behavior:"smooth",block:"center"});
     });
-    document.getElementById("toolSend").addEventListener("click",function(){sendAsk(q);});
+    document.getElementById("toolSend").addEventListener("click",function(){sendAsk(q,_tok1952);});/*kiemKhach1952*/
    })
    .catch(function(){clearTimeout(_tm1328);askBusy1543=false;askCheckingQ1543=null;if(_btn1543)_btn1543.disabled=false;/*kiemKhach1543*/
+    if(token()!==_tok1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy đã bỏ hộp xác nhận của lượt trước, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản hiện tại nhé.</p>';return;}/*kiemKhach1952*/
     if(_seq1543!==askSeq1543){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';return;}/*kiemKhach1543*/
     box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';
    });
   }
-  function sendAsk(q){
-   if(fuBusy)return;fuBusy=true;
-   if(fuRef&&fuRefQ!==q)fuRef=null;
-   if(!fuRef){fuRefQ=q;fuRef=kind+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
+  function sendAsk(q,_tok1952){
+   if(fuBusy)return;
+   var _tokSend1952=_tok1952||token();
+   if(token()!==_tokSend1952){confirmQ=null;document.getElementById("toolFuBox").innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy chưa gửi câu này, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản hiện tại nhé.</p>';return;}/*kiemKhach1952*/
+   fuBusy=true;
+   if(fuRef&&(fuRefQ!==q||fuTok2055!==_tokSend1952))fuRef=null;/*kiemKhach2055: ma luot khong dung lai xuyen tai khoan*/
+   if(!fuRef){fuRefQ=q;fuTok2055=_tokSend1952;fuRef=kind+"-"/*kiemKhach2055*/+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
    var box=document.getElementById("toolFuBox");
    box.innerHTML='<p class="palmNote">Thầy đang nghĩ cho con…</p>';
    var hist=[{role:"user",text:opts.contextText||"Con vừa nhờ thầy xem giúp con."},
     {role:"model",text:readingText()},{role:"user",text:q}];
    var _ca1328=new AbortController();var _ta1328=setTimeout(function(){_ca1328.abort();},35000);/*kiemKhach1328: hoi them cho 35s, thu lai cung ma*/
    fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+token()},
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+_tokSend1952},/*kiemKhach1952*/
     body:JSON.stringify({history:hist,followupRef:fuRef})})
    .then(function(r){clearTimeout(_ta1328);return r.json().then(function(d){return{s:r.status,d:d};});})
    .then(function(x){
     fuBusy=false;
+    if(token()!==_tokSend1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy không hiện câu trả lời của lượt trước ở đây. Con đăng nhập lại đúng tài khoản vừa hỏi rồi bấm Hỏi thầy thêm cùng câu này, thầy giữ nguyên mã lượt nên không trừ điểm hai lần.</p>';return;}/*kiemKhach1952: giu fuRef*/
     var _txt1543=(x.d&&x.d.ok&&typeof x.d.text==="string")?banCleanClient(x.d.text):"";/*kiemKhach1543: bai rong/sai kieu khong hien nhu loi thay, giu ma thu lai khong tru trung*/
     if(_txt1543){
      var charged=(x.d.charged===true||(typeof x.d.charged==="number"&&x.d.charged>0));/*kiemKhach1543*/
@@ -166,7 +173,7 @@ window.DHToolReading={
         return"<p>"+esc(y)+"</p>";}).join("")
       +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm."+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?" Con còn "+x.d.balance+" điểm.":"")/*kiemKhach1412 kiemKhach1543*/
         :"Lượt này không trừ thêm điểm."+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?" Con còn "+x.d.balance+" điểm.":"")/*kiemKhach1543*/)+"</p></div>";/*kiemKhach1412*/
-     fuRef=null;confirmQ=null;document.getElementById("toolAsk").value="";
+     fuRef=null;fuTok2055=null;confirmQ=null;confirmTok2055=null;var _ta1952=document.getElementById("toolAsk");/*kiemKhach2055*/if(_ta1952&&_ta1952.value.trim()===q)_ta1952.value="";/*kiemKhach1952*/
      try{var _pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
       if(_pd&&_pd.kind===kind)localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*kiemKhach1140*/
      box.scrollIntoView({behavior:"smooth",block:"start"});return;
@@ -179,6 +186,7 @@ window.DHToolReading={
    })
    .catch(function(){clearTimeout(_ta1328);
     fuBusy=false;
+    if(token()!==_tokSend1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy không hiện kết quả của lượt trước ở đây. Con đăng nhập lại đúng tài khoản vừa hỏi rồi bấm Hỏi thầy thêm cùng câu này, thầy giữ nguyên mã lượt nên không trừ điểm hai lần.</p>';return;}/*kiemKhach1952*/
     box.innerHTML='<p id="palmMsg">Mạng đang chậm con ạ. Con bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';
    });
   }

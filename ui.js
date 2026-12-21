@@ -295,7 +295,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="../share.js?v=20261221pdfKetQua1625"/*pdfKetQua1625*/;sc.defer=true;
+   var sc=document.createElement("script");sc.src="../share.js?v=20261221kiemKhach1844"/*pdfKetQua1625*/;sc.defer=true;
    document.body.appendChild(sc);
   }
  }
@@ -386,7 +386,7 @@ ready(function(){
  function go(){if(!document.querySelector("[data-dh-share]"))return;
   if(document.querySelector('script[src*="share.js"]'))return;
   var base=/^\/(baiviet|en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(location.pathname)?"../":"";
-  var sc=document.createElement("script");sc.src=base+"share.js?v=20261221pdfKetQua1625"/*pdfKetQua1625*/;sc.defer=true;document.body.appendChild(sc);}
+  var sc=document.createElement("script");sc.src=base+"share.js?v=20261221kiemKhach1844"/*pdfKetQua1625*/;sc.defer=true;document.body.appendChild(sc);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 
 /*lll1213: lll = Lang nghe Luan giai Long an, chan trang trang con, trang chu nguyen*/

@@ -237,7 +237,10 @@ html[lang="zh-tw"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):n
 body:not(.homeApp) footer>a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
 
 /*raSoatNgoai1652: nut nap de thay trong luong, menu day mot chieu cao*/
-body:not(.homeApp) .dh-nap-trong{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin:12px 0;padding:10px 22px;border-radius:999px;background:#A33E22;color:#FFF6E3!important;font-size:17px;font-weight:800;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+/*napNgang2055+napKhongKhung2056: nut nap nho ngang tieu de, khong khung nen (thay 20:55 21/12)*/
+body .dh-nap-trong{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:6px 4px;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:#A33E22!important;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;flex:0 0 auto}
+body .dh-tieu-de-nap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body .dh-tieu-de-nap>h1{flex:1 1 auto;min-width:0;margin-top:0!important;margin-bottom:0!important}
 body:not(.homeApp) .dh-bottomnav{box-sizing:border-box!important;height:calc(72px + env(safe-area-inset-bottom))!important;min-height:calc(72px + env(safe-area-inset-bottom))!important;padding:0 4px env(safe-area-inset-bottom)!important;align-items:stretch!important}
 body:not(.homeApp) .dh-bottomnav a{box-sizing:border-box!important;height:72px!important;min-height:72px!important;max-height:72px!important;padding:5px 2px!important;gap:2px!important;font-size:12.5px!important;line-height:1.15!important}
 body:not(.homeApp) .dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 23px!important}

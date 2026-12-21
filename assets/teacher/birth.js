@@ -245,8 +245,13 @@ if(chips){const c=document.createElement("button");c.type="button";
 (async()=>{const token=localStorage.getItem("dhtl_session")||"";if(!token||birth)return;
   try{const r=await fetch1355(API+"/agent/birth",{headers:{Authorization:"Bearer "+token}},10000);/*kiemKhach1355*/
     const d=await r.json().catch(()=>null);
-    if(r.ok&&d&&d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
+    if(r.ok&&d&&d.ok&&d.birth&&(localStorage.getItem("dhtl_session")||"")===token){/*kiemKhach2058: ho so ve muon lech phien khong ghi ngay sinh nguoi truoc len may tai khoan moi*/birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
   }catch(e){}})();
+window.addEventListener("storage",e=>{if(!e||(e.key!=="dhtl_session"&&e.key!=="dhtl_birth"&&e.key!==null))return;/*kiemKhach2058: doi/dang xuat tai khoan o tab khac thi bo ngay sinh nguoi truoc, tai ho so tai khoan hien tai*/
+ try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(_){birth=null;}
+ updateBtn();if(typeof renderDaily==="function")renderDaily();
+ const token2058=localStorage.getItem("dhtl_session")||"";
+ if(token2058&&!birth){fetch1355(API+"/agent/birth",{headers:{Authorization:"Bearer "+token2058}},10000).then(r=>r.json().catch(()=>null).then(d=>({r,d}))).then(({r,d})=>{if(r.ok&&d&&d.ok&&d.birth&&(localStorage.getItem("dhtl_session")||"")===token2058){birth=d.birth;try{localStorage.setItem("dhtl_birth",JSON.stringify(birth));}catch(_){}updateBtn();if(typeof renderDaily==="function")renderDaily();}}).catch(()=>{});}});
 
 /* Thẻ Hôm nay của con — đề xuất mỗi ngày từ ngày giờ sinh */
 const dailyCard=document.createElement("section");dailyCard.id="dailyCard";

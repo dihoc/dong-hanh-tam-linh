@@ -92,7 +92,7 @@
   function saveSession(token, email, points, profile) {
     try { localStorage.setItem(SESSION_KEY, token); localStorage.removeItem('dhtl_token'); } catch (e) {}
     var a = lsGet(ACCOUNT_KEY, {}) || {};
-    if (a.email && email && a.email !== email) { try { localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); } catch (e) {} } /*kiemKhach1644: doi tai khoan khong keo ma moi/token nap cua tai khoan cu*/
+    if (a.email && email && a.email !== email) { try { localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); localStorage.removeItem('dhtl_sdt_opened'); localStorage.removeItem('dhtl_sdt_ref'); localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {} } /*kiemKhach2058: doi tai khoan xoa ngay sinh + lich su khach nguoi truoc tren may*/ /*kiemKhach1644 kiemKhach1812: doi tai khoan khong keo ma moi/token nap/bai xem ky so dien thoai da tra tien cua tai khoan cu*/
     a.email = email; a.points = points;
     if (profile) { a.name = profile.name || ''; a.birthdate = profile.birthdate || '';
       a.provider = profile.provider || 'email'; a.hasGoogle = !!profile.hasGoogle; }
@@ -100,9 +100,11 @@
   }
   function profile() { return lsGet(ACCOUNT_KEY, {}) || {}; }
   function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem('dhtl_token'); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); } catch (e) {} /*kiemKhach1644: dang xuat xoa ma moi + token/don nap cho, tai khoan sau khong dung lai cua tai khoan truoc*/
+    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem('dhtl_token'); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); localStorage.removeItem('dhtl_sdt_opened'); localStorage.removeItem('dhtl_sdt_ref'); localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {} /*kiemKhach2058: xoa phien xoa luon ngay sinh + lich su khach tren may*/ /*kiemKhach1644 kiemKhach1812: dang xuat xoa ma moi + token/don nap cho + bai xem ky so dien thoai da tra tien tren may, nguoi dung may chung sau khong doc duoc bai cua nguoi truoc*/
   }
   function isLoggedIn() { return !!session(); }
+  function tok2020() { return (session() || {}).token || null; } /*kiemKhach2020: chup phien luc bam/tai*/
+  function sameTok2020(t) { return tok2020() === t; } /*kiemKhach2020: phan hoi lech phien bo qua, khong ghi de/xoa phien tai khoan moi*/
   function anonId() {
     var id = null;
     try { id = localStorage.getItem(ANON_KEY); } catch (e) {}
@@ -124,14 +126,15 @@
     lsSet(POINTS_KEY, w);
     if (typeof window.renderPoints === 'function') window.renderPoints();
   }
-  function serverBalance() {
+  function serverBalance() { /*kiemKhach1836: so du sai kieu/am/vo cuc khong hien*/
     if (!isLoggedIn()) return 0;
     var a = lsGet(ACCOUNT_KEY, null);
-    return (a && typeof a.points === 'number') ? a.points : 0;
+    return (a && typeof a.points === 'number' && isFinite(a.points) && a.points >= 0) ? Math.floor(a.points) : 0;
   }
   function setServerBalance(n, email) {
+    if (!isLoggedIn()) return; /*kiemKhach1836: phan hoi muon sau dang xuat khong hoi sinh tai khoan cu tren may*/
     var a = lsGet(ACCOUNT_KEY, null) || {};
-    a.points = Math.max(0, Math.floor(n) || 0);
+    a.points = (typeof n === 'number' && isFinite(n)) ? Math.max(0, Math.floor(n)) : serverBalance(); /*kiemKhach1836*/
     if (email) a.email = email;
     lsSet(ACCOUNT_KEY, a);
     if (typeof window.renderPoints === 'function') window.renderPoints();
@@ -190,8 +193,9 @@
   function spendServer(points) {
     if (!points || points <= 0) return Promise.resolve(true);
     var ref = makeRef('spend');
+    var tok1836 = (session() || {}).token || null; /*kiemKhach1836*/
     return api('/wallet/spend', { method: 'POST', body: { points: points, ref: ref } })
-      .then(function (d) { setServerBalance(d.balance); return true; })
+      .then(function (d) { if (((session() || {}).token || null) === tok1836) setServerBalance(d.balance); return true; }) /*kiemKhach1836: so du tai khoan cu khong ghi de tai khoan moi*/
       .catch(function (err) {
         if (err && err.code === 'insufficient') {
           /* Ví server thật sự thiếu (có thể con vừa dùng ở máy khác):
@@ -206,12 +210,14 @@
       });
   }
   function flushPendingSpends() {
+    var tok1836 = (session() || {}).token || null; /*kiemKhach1836: chup phien luc bat dau gui luot cho*/
     var q = lsGet(PENDING_KEY, []);
     var em=(profile()||{}).email||''; q=q.filter(function(x){return !x.email||x.email===em});
     if (!q.length || !isLoggedIn()) return Promise.resolve();
     var chain = Promise.resolve();
     q.slice().forEach(function (item) {
       chain = chain.then(function () {
+        if (((session() || {}).token || null) !== tok1836) return; /*kiemKhach1836: doi tai khoan giua chung thi dung, khong tru vao tai khoan moi*/
         return api('/wallet/spend', { method: 'POST', body: { points: item.points, ref: item.ref } })
           .then(function () {
             lsSet(PENDING_KEY, lsGet(PENDING_KEY, []).filter(function (x) { return x.ref !== item.ref; }));
@@ -229,16 +235,23 @@
   /* ---------- đồng bộ ví ---------- */
   function syncWallet() {
     if (!isLoggedIn()) { renderAccount(); return Promise.resolve(null); }
+    var tok1836 = (session() || {}).token || null; /*kiemKhach1836: chup phien luc dong bo*/
     return flushPendingSpends()
-      .then(function () { return api('/me'); })
+      .then(function () {
+        if (((session() || {}).token || null) !== tok1836) return null; /*kiemKhach1836*/
+        return api('/me');
+      })
       .then(function (d) {
-        var s2 = session();
-        if (s2) saveSession(s2.token, d.user.email, d.user.points, d.user);
+        if (!d) { renderAccount(); return isLoggedIn() ? syncWallet() : null; } /*kiemKhach1836: phien da doi, dong bo lai dung tai khoan hien tai*/
+        if (((session() || {}).token || null) !== tok1836) { renderAccount(); return isLoggedIn() ? syncWallet() : null; } /*kiemKhach1836: /me tai khoan cu ve muon khong ghi de email/diem tai khoan moi*/
+        if (!d.user || typeof d.user.email !== 'string') { renderAccount(); return null; } /*kiemKhach1836: phan hoi sai kieu khong ghi de*/
+        saveSession(tok1836, d.user.email, d.user.points, d.user);
         setServerBalance(d.user.points, d.user.email);
         renderAccount();
         return d.user;
       })
       .catch(function (err) {
+        if (((session() || {}).token || null) !== tok1836) { renderAccount(); return null; } /*kiemKhach1836: loi/401 cua phien cu khong xoa phien moi*/
         if (err && err.status === 401) {
           clearSession();
           if (typeof window.renderPoints === 'function') window.renderPoints();
@@ -263,8 +276,10 @@
   function loadHistory() {
     var box = document.getElementById('accountHistory');
     if (!box) return Promise.resolve();
+    var tok1836 = (session() || {}).token || null; /*kiemKhach1836: chup phien luc mo lich su*/
     box.innerHTML = '<p class="note">Thầy đang mở lịch sử điểm của con…</p>';
     return api('/wallet/history').then(function (d) {
+      if (((session() || {}).token || null) !== tok1836) return; /*kiemKhach1836: lich su tai khoan cu ve muon khong hien duoi tai khoan moi/dang xuat*/
       var hist = d.history || [];
       setServerBalance(d.points);
       var pts = document.getElementById('acctPoints');
@@ -276,6 +291,7 @@
           (typeof h.balanceAfter === 'number' ? ', còn ' + esc(h.balanceAfter) + ' điểm' : '') + '</li>';
       }).join('') + '</ul>' : '<p class="note">Con chưa có lượt điểm nào.</p>';
     }).catch(function (err) {
+      if (((session() || {}).token || null) !== tok1836) return; /*kiemKhach1836*/
       box.innerHTML = '<p class="note">' + esc(errMsg(err && err.code)) + '</p>';
     });
   }
@@ -672,7 +688,9 @@
     (function () {
       var btn = document.getElementById('acctCheckin');
       function done() { btn.disabled = true; btn.textContent = 'Hôm nay con đã nhận 2 điểm rồi'; }
+      var tk2020 = tok2020(); /*kiemKhach2020*/
       api('/wallet/checkin').then(function (d) {
+        if (!sameTok2020(tk2020)) return; /*kiemKhach2020: so du/trang thai diem danh tai khoan cu khong ghi de tai khoan moi*/
         if (typeof d.balance === 'number' && isFinite(d.balance) && d.balance >= 0) { /*kiemKhach1644*/
           setServerBalance(d.balance);
           document.getElementById('acctPoints').textContent = d.balance + ' điểm';
@@ -681,8 +699,10 @@
         if (Array.isArray(d.days) && d.days.indexOf(key) >= 0) done(); /*kiemKhach1644: days sai kieu khong vo loader*/
       }).catch(function () {});
       btn.onclick = function () {
+        var tk2020 = tok2020(); /*kiemKhach2020*/
         btn.disabled = true; btn.textContent = 'Thầy đang tặng điểm cho con…';
         api('/wallet/checkin', { method: 'POST', body: {} }).then(function (d) {
+          if (!sameTok2020(tk2020)) return; /*kiemKhach2020: diem danh ve muon lech phien khong ghi de so du/bao nham tai khoan moi*/
           if (!d || typeof d.balance !== 'number' || !isFinite(d.balance) || d.balance < 0) { btn.disabled = false; btn.textContent = 'Nhận 2 điểm hôm nay'; say('Thầy chưa cộng được điểm danh lúc này con ạ. Con thử lại sau ít phút nhé.'); return; } /*kiemKhach1644: phan hoi sai kieu khong render undefined*/
           setServerBalance(d.balance);
           document.getElementById('acctPoints').textContent = d.balance + ' điểm';
@@ -690,6 +710,7 @@
           say(d.credited ? 'Thầy tặng con 2 điểm hôm nay nhé. Con đang có ' + d.balance + ' điểm.'
                          : 'Hôm nay con đã điểm danh rồi, thầy không cộng trùng đâu nhé.');
         }).catch(function (err) {
+          if (!sameTok2020(tk2020)) return; /*kiemKhach2020*/
           btn.disabled = false; btn.textContent = 'Nhận 2 điểm hôm nay';
           say(errMsg(err && err.code));
         });
@@ -702,7 +723,9 @@
       var copyBtn = document.getElementById('inviteCopy');
       var code = null;
       copyBtn.disabled = true;
+      var tk2020 = tok2020(); /*kiemKhach2020*/
       api('/referral/me').then(function (d) {
+        if (!sameTok2020(tk2020)) return; /*kiemKhach2020: ma moi/so du tai khoan cu khong hien/ghi de duoi tai khoan moi*/
         if (!d || typeof d.code !== 'string' || !d.code) throw new Error('bad_referral'); /*kiemKhach1644: ma moi sai kieu khong hien undefined*/
         code = d.code;
         codeEl.textContent = code;
@@ -715,6 +738,7 @@
         statsEl.textContent = 'Tháng này con đã nhận ' + so1644(d.monthEarned) + '/' + so1644(d.monthCap) +
           ' điểm từ chia sẻ và mời bạn bè. Con đã mời ' + so1644(d.invitedCredited) + ' người bạn mới.';
       }).catch(function () {
+        if (!sameTok2020(tk2020)) return; /*kiemKhach2020*/
         codeEl.textContent = 'Thầy chưa lấy được mã mời lúc này';
         statsEl.textContent = 'Con tải lại trang sau ít phút giúp thầy nhé.';
       });
@@ -736,17 +760,21 @@
     document.getElementById('acctWipeMemory').onclick = function () {
       if (!window.confirm('Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được.')) return;
       var wbtn1527 = this; wbtn1527.disabled = true; /*kiemKhach1527*/
+      var tk2020 = tok2020(); /*kiemKhach2020*/
       say('Thầy đang xoá điều thầy nhớ về con…');
       api('/agent/history', { method: 'DELETE' }).then(function () {
+        if (!sameTok2020(tk2020)) { wbtn1527.disabled = false; return; } /*kiemKhach2020: xoa ky uc ve muon khong xoa ngay sinh/lich su tren may cua tai khoan moi*/
         try {
           localStorage.removeItem('dhtl_guest_history');
           localStorage.removeItem('dhtl_birth');
         } catch (e) {}
         wbtn1527.disabled = false; say('Thầy đã quên hết chuyện cũ như con dặn rồi nhé.');
-      }).catch(function (err) { wbtn1527.disabled = false; say(errMsg(err && err.code)); }); /*kiemKhach1527*/
+      }).catch(function (err) { wbtn1527.disabled = false; if (sameTok2020(tk2020)) say(errMsg(err && err.code)); }); /*kiemKhach1527 kiemKhach2020*/
     };
     document.getElementById('acctLogout').onclick = function () { this.disabled = true; /*kiemKhach1527*/
+      var tk2020 = tok2020(); /*kiemKhach2020*/
       api('/auth/logout', { method: 'POST', body: {} }).catch(function () {}).then(function () {
+        if (!sameTok2020(tk2020)) { renderAccount(); return; } /*kiemKhach2020: dang xuat tai khoan cu ve muon khong dang xuat tai khoan moi*/
         clearSession();
         try { localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {}
         if (typeof window.renderPoints === 'function') window.renderPoints();
@@ -820,7 +848,7 @@
         var tk = ''; try { tk = localStorage.getItem(SESSION_KEY) || ''; } catch (e) {}
         var _cb1338 = new AbortController(); setTimeout(function () { _cb1338.abort(); }, 10000); /*kiemKhach1338*/
         if (tk) fetch(API + '/agent/birth', { signal: _cb1338.signal, headers: { Authorization: 'Bearer ' + tk } })
-          .then(function (r) { return r.json(); }).then(function (d) { if (d && d.birth) fill(d.birth); }).catch(function () {});
+          .then(function (r) { return r.json(); }).then(function (d) { if (d && d.birth && tok2020() === tk) fill(d.birth); }).catch(function () {}); /*kiemKhach2020: gio/noi/gioi tinh tai khoan cu khong dien vao ho so tai khoan moi*/
         var unk = document.getElementById('profHourUnknown');
         unk.addEventListener('change', function () {
           document.getElementById('profHour').disabled = unk.checked;
@@ -842,6 +870,7 @@
         if (birthdate && !unknown && hourRaw === '') { fail('Con ghi giờ sinh giúp thầy nhé. Chưa biết giờ thì con đánh dấu “Con chưa biết giờ sinh”, thầy sẽ hướng dẫn con tìm, thầy không đoán giờ đâu.', document.getElementById('profHour')); return; }
         var hour = unknown ? null : +hourRaw, minute = unknown ? null : +(minRaw || 0);
         if (birthdate && !unknown && (!(hour >= 0 && hour <= 23) || !(minute >= 0 && minute <= 59))) { var _bad = []; if (!(hour >= 0 && hour <= 23)) _bad.push(document.getElementById('profHour')); if (!(minute >= 0 && minute <= 59)) _bad.push(document.getElementById('profMinute')); fail('Giờ sinh từ 0 đến 23, phút từ 0 đến 59, con kiểm lại giúp thầy nhé.', _bad); return; } /*kiemKhach1015*/
+        var tk2020 = tok2020(); /*kiemKhach2020*/
         btn.disabled = true; btn.textContent = 'Thầy đang lưu cho con…';
         say('Thầy đang lưu hồ sơ cho con…');
         api('/profile', { method: 'POST', body: { name: name, birthdate: birthdate } })
@@ -851,14 +880,15 @@
             var birth = { day: +p[2], month: +p[1], year: +p[0], hour: hour, minute: minute,
               gender: genderEl ? genderEl.value : '', birthplace: place, calendar: 'solar',
               hour_confidence: unknown ? 'khong_nho' : 'exact', candidates: [], events: '' };
-            try { localStorage.setItem('dhtl_birth', JSON.stringify(birth)); } catch (e) {}
-            var tk2 = ''; try { tk2 = localStorage.getItem(SESSION_KEY) || ''; } catch (e) {}
+            if (sameTok2020(tk2020)) { try { localStorage.setItem('dhtl_birth', JSON.stringify(birth)); } catch (e) {} } /*kiemKhach2020: ngay sinh nguoi truoc khong ghi de tren may cua tai khoan moi*/
+            var tk2 = tk2020 || ''; /*kiemKhach2020: gui ngay sinh bang token luc bam, khong ghi ngay sinh nguoi truoc vao tai khoan moi tren may chu*/
             var _cp1338 = new AbortController(); setTimeout(function () { _cp1338.abort(); }, 15000); /*kiemKhach1338*/
             return fetch(API + '/agent/birth', { method: 'POST', signal: _cp1338.signal,
               headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk2 },
               body: JSON.stringify(birth) }).then(function () { return d; });
           })
           .then(function (d) {
+            if (!sameTok2020(tk2020)) { btn.disabled = false; btn.textContent = 'Lưu hồ sơ'; return; } /*kiemKhach2020: khong tron token tai khoan moi voi email/diem tai khoan cu*/
             var s3 = session();
             if (s3) saveSession(s3.token, d.user.email, d.user.points, d.user);
             btn.disabled = false; btn.textContent = 'Lưu hồ sơ';
@@ -868,6 +898,7 @@
             msgEl.scrollIntoView({ block: 'center' });
           })
           .catch(function (err) {
+            if (!sameTok2020(tk2020)) { btn.disabled = false; btn.textContent = 'Lưu hồ sơ'; return; } /*kiemKhach2020*/
             btn.disabled = false; btn.textContent = 'Lưu hồ sơ';
             msgEl.style.color = '#8c2f22';
             msgEl.textContent = errMsg(err && err.code) + ' Con bấm lưu lại giúp thầy nhé.';
@@ -899,10 +930,12 @@
         }).join('');
         box.querySelectorAll('[data-card]').forEach(function (btn) {
           btn.onclick = function () {
+            var tk2020 = tok2020(); /*kiemKhach2020*/
             btn.disabled = true; btn.textContent = 'Thầy đang mở thẻ cho con…';
             msg.textContent = '';
             api('/cards/unlock', { method: 'POST', body: { card: btn.getAttribute('data-card') } })
               .then(function (d) {
+                if (!sameTok2020(tk2020)) return; /*kiemKhach2020: noi dung the/so du tai khoan cu khong hien/ghi de duoi tai khoan moi*/
                 /* sdtMo2020: khong co bai thi khong bao da mo; thu lai
                    cung the khong tru trung (may chu giu theo the). */
                 if (!d || !d.content || String(d.content).length <= 20) throw { code: 'card_empty' };
@@ -917,6 +950,7 @@
                 (openEl || msg).scrollIntoView({ block: 'center' });
               })
               .catch(function (err) {
+                if (!sameTok2020(tk2020)) return; /*kiemKhach2020*/
                 btn.disabled = false; btn.textContent = 'Mở thẻ · 10 điểm';
                 msg.style.color = '#8c2f22';
                 msg.textContent = ((err && err.data && err.data.message) || errMsg(err && err.code)) +
@@ -931,7 +965,9 @@
         });
       }
       render();
+      var tk2020 = tok2020(); /*kiemKhach2020*/
       api('/cards').then(function (d) {
+        if (!sameTok2020(tk2020)) return; /*kiemKhach2020: the da mo cua tai khoan cu khong hien duoi tai khoan moi*/
         (d.unlocked || []).forEach(function (u) { if (!unlocked[u.card]) unlocked[u.card] = u; });
         render();
       }).catch(function () {});
@@ -942,13 +978,16 @@
       if (!oldP) { say('Con ghi mật khẩu hiện tại giúp thầy nhé, thầy cần mật khẩu cũ mới đổi được con ạ.'); markBadAcct(document.getElementById('oldPass')); return; } /*kiemKhach1015*/
       if (!newP || newP.length < 8) { say(errMsg('password_min_8')); markBadAcct(document.getElementById('newPass')); return; } /*kiemKhach1015*/
       var cbtn1527 = this; cbtn1527.disabled = true; /*kiemKhach1527*/
+      var tk2020 = tok2020(); /*kiemKhach2020*/
       say('Thầy đang đổi mật khẩu cho con…');
       api('/auth/change-password', { method: 'POST', body: { password: oldP, newPassword: newP } })
-        .then(function () { cbtn1527.disabled = false; document.getElementById('oldPass').value = ''; document.getElementById('newPass').value = ''; say('Thầy đã đổi mật khẩu cho con rồi nhé. Lần sau con dùng mật khẩu mới để đăng nhập nhé.'); })
-        .catch(function (err) { cbtn1527.disabled = false; say(errMsg(err && err.code)); }); /*kiemKhach1527*/
+        .then(function () { cbtn1527.disabled = false; if (!sameTok2020(tk2020)) return; document.getElementById('oldPass').value = ''; document.getElementById('newPass').value = ''; say('Thầy đã đổi mật khẩu cho con rồi nhé. Lần sau con dùng mật khẩu mới để đăng nhập nhé.'); }) /*kiemKhach2020: doi mat khau ve muon khong xoa o mat khau/bao nham tai khoan moi*/
+        .catch(function (err) { cbtn1527.disabled = false; if (sameTok2020(tk2020)) say(errMsg(err && err.code)); }); /*kiemKhach1527 kiemKhach2020*/
     };
     document.getElementById('acctLogoutAll').onclick = function () { this.disabled = true; /*kiemKhach1527*/
+      var tk2020 = tok2020(); /*kiemKhach2020*/
       api('/auth/logout-all', { method: 'POST', body: {} }).catch(function () {}).then(function () {
+        if (!sameTok2020(tk2020)) { renderAccount(); return; } /*kiemKhach2020: dang xuat moi may cua tai khoan cu ve muon khong dang xuat tai khoan moi*/
         clearSession();
         try { localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {}
         if (typeof window.renderPoints === 'function') window.renderPoints();
@@ -960,17 +999,19 @@
       var confirmText = document.getElementById('delConfirm').value.trim().toUpperCase();
       if (confirmText !== 'XOA') { say(errMsg('confirm')); markBadAcct(document.getElementById('delConfirm')); return; } /*kiemKhach1015*/
       var dbtn1527 = this; dbtn1527.disabled = true; /*kiemKhach1527*/
+      var tk2020 = tok2020(); /*kiemKhach2020*/
       say('Thầy đang xoá tài khoản cho con…');
       api('/auth/delete-account', { method: 'POST',
         body: { confirm: 'XOA', password: document.getElementById('delPass').value } })
         .then(function () {
+          if (!sameTok2020(tk2020)) { renderAccount(); return; } /*kiemKhach2020: xoa tai khoan cu ve muon khong dang xuat/xoa du lieu tren may cua tai khoan moi*/
           clearSession();
           try { localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {}
           if (typeof window.renderPoints === 'function') window.renderPoints();
           renderAccount();
           say('Thầy đã xoá tài khoản của con rồi nhé. Cảm ơn con đã đồng hành cùng thầy.');
         })
-        .catch(function (err) { dbtn1527.disabled = false; say(errMsg(err && err.code)); }); /*kiemKhach1527*/
+        .catch(function (err) { dbtn1527.disabled = false; if (sameTok2020(tk2020)) say(errMsg(err && err.code)); }); /*kiemKhach1527 kiemKhach2020*/
     };
     /*kiemKhach1527: Enter o doi mat khau/xoa tai khoan cung gui duoc*/
     (function () { function en(id, nextId, btnId) { var el = document.getElementById(id); if (!el) return; el.setAttribute('enterkeyhint', btnId ? 'go' : 'next'); el.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; e.preventDefault(); if (btnId) { var b = document.getElementById(btnId); if (b && !b.disabled) b.click(); } else { var n = document.getElementById(nextId); if (n) n.focus(); } }); } en('oldPass', 'newPass'); en('newPass', null, 'acctChangePass'); en('delPass', 'delConfirm'); en('delConfirm', null, 'acctDelete'); })();
@@ -998,7 +1039,8 @@
   };
 
   window.addEventListener('storage', function (e) {
-    if (e.key === SESSION_KEY || e.key === ACCOUNT_KEY) renderAccount();
+    if (e.key === SESSION_KEY) { pendingRecoveryCode = null; renderAccount(); if (isLoggedIn()) syncWallet(); } /*kiemKhach1836: doi/dang xuat o tab khac bo ma khoi phuc tai khoan cu + lay so du dung tai khoan hien tai*/
+    else if (e.key === ACCOUNT_KEY) renderAccount();
   });
   function init() {
     renderAccount();

@@ -307,7 +307,8 @@ function buildChart(ds,when){
  var lunarAge=ds.chart.lunarAge;
  var tieuVan=null;
  if(ds.profile.gender){
-  var tvChi=((2+(ds.profile.gender==="nam"?lunarAge-1:-(lunarAge-1)))%12+12)%12;
+  var tvStart=[8,5,2,11,8,5,2,11,8,5,2,11][((ds.pillars.raw.year.chi%12)+12)%12]; /* khachThuLuan1900: tieu han khoi theo tam hop chi nam sinh, khop tieuHanAges */
+  var tvChi=((tvStart+(ds.profile.gender==="nam"?lunarAge-1:-(lunarAge-1)))%12+12)%12;
   tieuVan={chiName:CHI[tvChi],palace:PALACES[palaceIndexAtChi(menh,tvChi)],
    plain:PALACE_PLAIN[palaceIndexAtChi(menh,tvChi)]}}
  /* Đấu quân: lưu niên nghịch tháng sinh, thuận giờ sinh = tháng giêng lưu nguyệt */

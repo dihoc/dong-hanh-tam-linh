@@ -152,6 +152,10 @@
         if(grid){var a=document.createElement("a");a.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());a.target="_blank";a.rel="noopener";a.textContent=dhT().fb;a.style.cssText=BTN+";background:#1877f2";grid.insertBefore(a,grid.firstChild);}
       }
       bar.setAttribute("data-bound", "1");
+      /*kiemKhach1844: href Facebook cap nhat tuoi ngay luc bam, khong mang ma moi cu sau dang xuat/doi tai khoan*/
+      var _fbA = bar.querySelector('a[href*="facebook.com/sharer"]');
+      if (_fbA && !_fbA.getAttribute("data-fb-fresh")) { _fbA.setAttribute("data-fb-fresh", "1");
+        _fbA.addEventListener("click", function () { var _u = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl()); if (_fbA.href !== _u) _fbA.href = _u; }); }
       var msg = bar.querySelector("[data-dh-share-msg]");
       var pdfBtn = bar.querySelector("[data-dh-pdf]"); if(pdfBtn)pdfBtn.onclick=dhExportPdf;/*xuatPdf1214*/
       var copyBtn = bar.querySelector("[data-dh-copy]");
@@ -207,5 +211,7 @@
   else auto();
   /*shareFB1735: khoi chia se chen sau (ket qua xin xam/bai viet) cung du 4 nut*/
   try{new MutationObserver(function(){auto();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+  /*kiemKhach1844: doi/dang xuat o tab khac thi lam moi href Facebook ngay, khong doi tai lai trang*/
+  try{window.addEventListener("storage",function(e){if(e.key==="dhtl_session"||e.key==="dhtl_invite_code"||e.key==="dhtl_account")auto();});}catch(e){}
   var dhShareTicks=0;var dhShareTimer=setInterval(function(){auto();if(++dhShareTicks>20)clearInterval(dhShareTimer);},500);
 })();

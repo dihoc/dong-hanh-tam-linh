@@ -65,10 +65,11 @@ if(/\/baiviet\/.+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)
 }
 })();
 
-/*raSoatNgoai1652: dua nut nap len sau tieu de, van de thay ma khong che thao tac*/
+/*napNgang2055: nut nap nho ngang hang tieu de (thay 20:55 21/12)*/
 (function(){var nap=document.querySelector(".dh-nap-trong");if(!nap)return;
-var anchor=document.querySelector("main .dt-chips,main .dt-steps,main h1");
-if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(nap,anchor.nextSibling);})();
+var h1=document.querySelector("main h1");if(!h1||!h1.parentNode)return;
+var row=document.createElement("div");row.className="dh-tieu-de-nap";
+h1.parentNode.insertBefore(row,h1);row.appendChild(h1);row.appendChild(nap);})();
 /*raSoatNgoai1652: nhan noi luu ngay gio sinh ngay tren form la so*/
 if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-luu-sinh")){
  var st=document.querySelector("main .dt-steps,main h1");
