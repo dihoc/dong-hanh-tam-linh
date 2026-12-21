@@ -156,7 +156,7 @@ var API="https://api.lll.vn";
 var f=document.getElementById("palmFile"),img=document.getElementById("palmPreview"),
 go=document.getElementById("palmGo"),clr=document.getElementById("palmClear"),
 msg=document.getElementById("palmMsg"),nameEl=document.getElementById("palmName"),
-result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuRefQ="",fuBusy=false;
+result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null;/*kiemKhach1140*/
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function token(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return""}}
 f.addEventListener("change",function(){
@@ -206,6 +206,7 @@ function readingText(){
  return [reading.opening,reading.summary].concat(reading.sections.map(function(s){return s.title+": "+s.body}))
   .concat([reading.closing,reading.question]).join("\n").slice(0,3500);
 }
+function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 function renderReading(){
  var chips=reading.sections.map(function(s,i){return '<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>'}).join("");
  var secs=reading.sections.map(function(s,i){
@@ -243,16 +244,24 @@ function renderReading(){
    if(el){el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}
   });
  });
+ function askEdited1140(){var _pa=document.getElementById("palmAsk"),_box=document.getElementById("palmFuBox");
+  if(_pa){_pa.style.removeProperty("border");_pa.removeAttribute("aria-invalid");}
+  if(confirmQ!==null&&_pa&&_pa.value.trim()!==confirmQ){confirmQ=null;
+   if(_box)_box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';}
+  else if(_box&&_box.querySelector("#palmMsg"))_box.innerHTML="";}
  result.querySelectorAll(".palmSug").forEach(function(b){
   b.addEventListener("click",function(){
-   var _pa=document.getElementById("palmAsk");_pa.value=b.textContent.trim();_pa.focus();_pa.scrollIntoView({behavior:"smooth",block:"center"});/*kiemKhach1634: chip ghi vao nhap, khong gui ngay*/
+   var _pa=document.getElementById("palmAsk");_pa.value=b.textContent.trim();askEdited1140();_pa.focus();_pa.scrollIntoView({behavior:"smooth",block:"center"});/*kiemKhach1634: chip ghi vao nhap, khong gui ngay*/
   });
  });
+ document.getElementById("palmAsk").addEventListener("input",askEdited1140);/*kiemKhach1140*/
  document.getElementById("palmAskBtn").addEventListener("click",askFlow);
 }
 function loginBox(q){
  var box=document.getElementById("palmFuBox");
- try{localStorage.setItem("dhtl_fu_pending",q)}catch(e){}
+ try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"face",ts:Date.now()}));}catch(e){}/*kiemKhach1140*/
+ var old=document.querySelector("#palmFu .palmLogin");
+ if(old){old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
  box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
   +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
   +'<a href="tai-khoan.html">Đăng nhập</a>'
@@ -261,9 +270,11 @@ function loginBox(q){
 }
 function askFlow(){
  if(fuBusy)return;
- var q=document.getElementById("palmAsk").value.trim();
- var box=document.getElementById("palmFuBox");
- if(!q){box.innerHTML='<p id="palmMsg">Con viết câu hỏi giúp thầy nhé.</p>';return}
+ var ta=document.getElementById("palmAsk"),q=ta.value.trim();
+ var box=document.getElementById("palmFuBox");confirmQ=null;
+ if(dhCrisis1140(q)){box.innerHTML='<div class="palmLogin"><p>Thầy ở đây với con. Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p></div>';box.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1140*/
+ if(q.split(/\s+/).filter(Boolean).length<4){box.innerHTML='<p id="palmMsg">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con viết câu hỏi giúp thầy nhé.")+'</p>';ta.style.setProperty("border","3px solid #A33E22","important");ta.setAttribute("aria-invalid","true");ta.focus({preventScroll:true});ta.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");
  if(!token()){loginBox(q);return}
  box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
  fetch(API+"/me",{headers:{"Authorization":"Bearer "+token()}})
@@ -278,9 +289,9 @@ function askFlow(){
    +'<button class="palmBtn" id="palmSend" type="button">Gửi hỏi thầy</button>'
    +'<button class="palmBtn palmBtn2" id="palmEdit" type="button" style="margin-top:10px">Sửa câu hỏi</button>'
    +'<p class="palmNote">Chưa bấm Gửi là chưa trừ điểm.</p></div>';
-  box.scrollIntoView({behavior:"smooth",block:"center"});
+  confirmQ=q;/*kiemKhach1140*/box.scrollIntoView({behavior:"smooth",block:"center"});
   document.getElementById("palmEdit").addEventListener("click",function(){
-   box.innerHTML="";var a=document.getElementById("palmAsk");a.focus();a.scrollIntoView({behavior:"smooth",block:"center"});
+   confirmQ=null;box.innerHTML="";var a=document.getElementById("palmAsk");a.focus();a.scrollIntoView({behavior:"smooth",block:"center"});
   });
   document.getElementById("palmSend").addEventListener("click",function(){sendAsk(q)});
  })
@@ -303,7 +314,9 @@ function sendAsk(q){
    var charged=x.d.charged||0;
    box.innerHTML='<div class="palmAns">'+x.d.text.split(/\n+/).filter(Boolean).map(function(y){return '<p>'+esc(y)+'</p>';}).join("")
     +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm. Con còn "+x.d.balance+" điểm.":"Lượt này không trừ thêm điểm. Con còn "+x.d.balance+" điểm.")+'</p></div>';
-   fuRef=null;document.getElementById("palmAsk").value="";
+   fuRef=null;confirmQ=null;document.getElementById("palmAsk").value="";
+   try{var _pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
+    if(_pd&&_pd.kind==="face")localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*kiemKhach1140*/
    box.scrollIntoView({behavior:"smooth",block:"start"});return;
   }
   if(x.s===401){loginBox(q);return}
@@ -317,7 +330,10 @@ try{
  var saved=sessionStorage.getItem("dhtl_face_reading");
  if(saved){reading=JSON.parse(saved);if(reading&&reading.sections)renderReading()}
  var pend=localStorage.getItem("dhtl_fu_pending");
- if(pend&&reading){var a=document.getElementById("palmAsk");if(a)a.value=pend}
+ if(pend&&reading){var a=document.getElementById("palmAsk"),_pq="";
+  try{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="face"&&_pj.q&&Date.now()-(_pj.ts||0)<86400000)_pq=_pj.q;}
+  catch(e){_pq=pend;}/*kiemKhach1140: cau cho cu dang tho van dung, JSON cua cong cu khac khong in ra*/
+  if(a&&_pq)a.value=_pq}
 }catch(e){}
 })();
 </script>

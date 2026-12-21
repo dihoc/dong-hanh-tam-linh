@@ -86,8 +86,8 @@ try{document.addEventListener("DOMContentLoaded",function(){var kq=document.getE
 
 /*kiemKhach2235-doi: doi thong tin thi an ket qua cu, go tiep thi xoa loi sai*/
 try{document.addEventListener("DOMContentLoaded",function(){
- function doi(){var kq=document.getElementById("kq");if(!kq)return;document.querySelectorAll('[aria-invalid="true"]').forEach(function(o){o.style.outline="";o.removeAttribute("aria-invalid");});/*kiemKhach0945*/
-  if(kq.dataset.err){kq.innerHTML="";kq.hidden=true;delete kq.dataset.err;return;}
+ function doi(e){var kq=document.getElementById("kq");if(!kq)return;var src=e&&e.target;/*kiemKhach1159: chi xoa loi dung o vua sua, go o khac khong xoa vien do/loi bao o con sai*/if(src){var grp=src.name==="cam"?document.querySelectorAll('input[name="cam"]'):[src];grp.forEach(function(o){o.style.outline="";o.removeAttribute("aria-invalid");});}
+  if(kq.dataset.err){if(document.querySelector('[aria-invalid="true"]'))return;kq.innerHTML="";kq.hidden=true;delete kq.dataset.err;return;}
   if(kq.dataset.done){kq.innerHTML="<p>Con vừa đổi thông tin, thầy ẩn lời cũ đi để khỏi lẫn. Con bấm xem lại giúp thầy nhé.</p>";kq.hidden=false;delete kq.dataset.done;}}
  ["ns","ten","ghiChu"].forEach/*kiemKhach2320: go ghi chu cung an loi cu*/(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",doi);});
  document.querySelectorAll('input[name="cam"]').forEach(function(r){r.addEventListener("change",doi);});

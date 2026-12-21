@@ -119,7 +119,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 var form=document.getElementById("queForm");
 var qEl=document.getElementById("qText");var castVals=[],tossing=false,castDone=false;/*lucHaoThat1217*/
 var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
-var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,lastMethod="",lastBasis="";
+var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,fuConfirmQ=null,lastMethod="",lastBasis="";
 /*docx19p2-kinhdich*/
 function p2BasisHtml(){return '<p class="note">Căn cứ ban đầu của việc này: <b>sáu lần gieo của con</b> được giữ nguyên. Cùng việc con mở lại trang, thầy giữ đúng căn cứ này, không gieo lại; việc khác mới gieo quẻ khác.</p>'
  +'<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;min-height:48px">Chi tiết căn cứ thầy đã dùng (con muốn xem mới mở)</summary><p class="note">'+esc(lastBasis)+'</p></details>';}
@@ -247,7 +247,7 @@ function bangClient(){ /*lucHaoFallbackQt73ay: may chu ban van hien bang tu sau 
   rows:castVals.map(function(v,i){return {pos:i+1,yang:lines[i]===1,dong:(v===6||v===9)};})}});
 }
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function crisis(t){var raw=t.toLowerCase().replace(/từ từ/g," ").replace(/tu tu(?=\s+(sua|lam|di|an|nghi|hoc|cho|tinh|buoc|noi|ke|viet|doc)\b)/g," ");var s=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)tu tu(\s|$)|tu hai|muon chet|khong muon song|ket lieu|tu lam hai|nhay lau|uong thuoc ngu/.test(s);}
+function crisis(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu ba la/giac mo/con so, khach khong phai bam lai*/
  busy=true;btn.disabled=true;btn.textContent="Thầy đang xem cho con…";
  show("<h2>Thầy đang xem cho con</h2><p>Con chờ thầy một chút nhé…</p>");var _prog=setTimeout(function(){if(busy&&box&&!box.hidden)box.innerHTML="<h2>Thầy đang xem kỹ cho con</h2><p>Việc này thầy cần xem kỹ hơn một chút, con chờ thêm ít giây nữa nhé. Phần này miễn phí, con không mất điểm đâu.</p>";},8000);/*kiemKhach1815: cho lau phai co loi bao tien trinh, khong im lang*/
@@ -335,14 +335,23 @@ function followupHtml(note){
 function bindFollowup(){
  var btn=document.getElementById("fuBtn");if(!btn)return;
  btn.addEventListener("click",function(){var t=document.getElementById("fuText");sendFu(t?t.value.trim():"");});
+ var _ft=document.getElementById("fuText");
+ function fuEdited1140(){var t=document.getElementById("fuText");
+  if(t){t.style.removeProperty("border");t.removeAttribute("aria-invalid");}
+  if(fuConfirmQ!==null&&t&&t.value.trim()!==fuConfirmQ){fuConfirmQ=null;
+   fuSay("Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.");}
+  else{var m=document.getElementById("fuMsg");if(m&&m.querySelector("[data-fu-err]"))m.innerHTML="";}}
+ if(_ft)_ft.addEventListener("input",fuEdited1140);/*kiemKhach1140*/
  Array.prototype.forEach.call(document.querySelectorAll(".fuSugg"),function(b){
-  b.addEventListener("click",function(){var q=b.getAttribute("data-q");var t=document.getElementById("fuText");if(t){t.value=q;t.focus();t.scrollIntoView({behavior:"smooth",block:"center"});}/*kiemKhach1557 chip ghi vao nhap, khong gui ngay*/});});
+  b.addEventListener("click",function(){var q=b.getAttribute("data-q");var t=document.getElementById("fuText");if(t){t.value=q;fuEdited1140();t.focus();t.scrollIntoView({behavior:"smooth",block:"center"});}/*kiemKhach1557 chip ghi vao nhap, khong gui ngay*/});});
 }
 function fuSay(html){var m=document.getElementById("fuMsg");if(m){m.innerHTML=html;if(html)m.scrollIntoView({behavior:"smooth",block:"center"});}}
 
 async function sendFu(q){
  if(fuBusy)return;
- if(!q){fuSay("Con ghi điều muốn hỏi thêm giúp thầy nhé.");var t=document.getElementById("fuText");if(t)t.focus();return;}
+ if(q.split(/\s+/).filter(Boolean).length<4&&!crisis(q)){var t=document.getElementById("fuText");
+  fuSay('<p data-fu-err="1" style="color:#A33E22!important;font-weight:700;line-height:1.6">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.")+"</p>");
+  if(t){t.style.setProperty("border","3px solid #A33E22","important");t.setAttribute("aria-invalid","true");t.focus({preventScroll:true});t.scrollIntoView({behavior:"smooth",block:"center"});}return;}/*kiemKhach1140*/
  if(crisis(q)){fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  var tEl=document.getElementById("fuText");if(tEl&&tEl.value.trim()!==q)tEl.value=q;
@@ -362,12 +371,14 @@ async function sendFu(q){
  if(bal<10){fuSay("Con đang còn "+bal+" điểm, chưa đủ 10 điểm cho lượt hỏi này. Con nhận điểm miễn phí ở <a href=\"diem.html\">trang Điểm</a> rồi hỏi thầy tiếp nhé, câu hỏi của con vẫn còn nguyên ở đây.");return;}
  fuSay('<div class="banBConfirm"><p><b>'+esc(q)+'</b></p><p>Lượt này trừ 10 điểm. Con đang còn '+bal+' điểm, gửi xong con còn '+(bal-10)+' điểm.</p><button type="button" class="go" id="fuGo">Gửi hỏi thầy</button><button type="button" class="edit" id="fuEdit">Sửa câu hỏi</button><p>Chưa bấm Gửi là chưa trừ điểm.</p></div>');
  var go=document.getElementById("fuGo"),ed=document.getElementById("fuEdit");
- if(ed)ed.addEventListener("click",function(){fuSay("");var t=document.getElementById("fuText");if(t){t.value=q;t.focus();t.scrollIntoView({behavior:"smooth",block:"center"});}});
- if(go)go.addEventListener("click",function(){doSendFu(q);});
+ if(ed)ed.addEventListener("click",function(){fuConfirmQ=null;fuSay("");var t=document.getElementById("fuText");if(t){t.value=q;t.focus();t.scrollIntoView({behavior:"smooth",block:"center"});}});
+ fuConfirmQ=q;/*kiemKhach1140*/if(go)go.addEventListener("click",function(){doSendFu(q);});
 }
 async function doSendFu(q){
  if(fuBusy)return;
- if(!q){fuSay("Con ghi điều muốn hỏi thêm giúp thầy nhé.");var t=document.getElementById("fuText");if(t)t.focus();return;}
+ if(q.split(/\s+/).filter(Boolean).length<4&&!crisis(q)){var t=document.getElementById("fuText");
+  fuSay('<p data-fu-err="1" style="color:#A33E22!important;font-weight:700;line-height:1.6">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.")+"</p>");
+  if(t){t.style.setProperty("border","3px solid #A33E22","important");t.setAttribute("aria-invalid","true");t.focus({preventScroll:true});t.scrollIntoView({behavior:"smooth",block:"center"});}return;}/*kiemKhach1140*/
  if(crisis(q)){fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  if(!tk){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}/*kiemKhach1557*/
@@ -387,7 +398,7 @@ async function doSendFu(q){
   var d=await r.json().catch(function(){return{};});
   if(r.status===409||d.error==="insufficient"){
    if(typeof d.balance==="number")saveBalance(d.balance);
-   fuSay("Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi này. Thầy chưa mở nạp điểm con ạ. Con nhận điểm miễn phí ở <a href=\"diem.html\">trang Điểm</a> rồi hỏi thầy tiếp nhé, câu hỏi của con vẫn còn nguyên ở đây.");
+   fuSay("Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi này. Con sang <a href=\"diem.html\">trang Điểm</a> nhận điểm miễn phí hoặc nạp thử rồi hỏi thầy tiếp nhé, câu hỏi của con vẫn còn nguyên ở đây.");
    pendingRef=null;
   }else if(r.status===401||d.error==="auth_required"){
    fuSay('Phiên đăng nhập của con đã hết. Con <a href="tai-khoan.html">đăng nhập lại</a> giúp thầy nhé, câu hỏi vẫn còn nguyên ở đây.');
@@ -403,7 +414,9 @@ async function doSendFu(q){
    div.innerHTML='<h3 style="margin:18px 0 6px">Con hỏi thêm: '+esc(q)+"</h3>"+paras
     +'<p class="note">'+(d.charged?"Đã trừ 10 điểm. ":"")+(typeof d.balance==="number"?"Con còn "+d.balance+" điểm.":"")+"</p>";
    if(fu)box.insertBefore(div,fu);
-   pendingRef=null;
+   pendingRef=null;fuConfirmQ=null;
+   try{var _pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
+    if(_pd&&_pd.kind==="fu"&&_pd.q===q)localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*kiemKhach1140*/
    if(fu){fu.outerHTML=followupHtml("");bindFollowup();}p2Save();
    div.scrollIntoView({behavior:"smooth",block:"start"});
   }
@@ -500,4 +513,4 @@ form.addEventListener("submit",function(e){
 
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach0832" defer></script>
-<script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script></body></html>
+<script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--napNhieuNoi1144--><a href="diem.html#nap-diem" style="position:fixed;right:14px;bottom:86px;z-index:60;background:#A33E22;color:#FFF6E3;font-weight:800;padding:14px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:17px">Nạp điểm</a></body></html>
