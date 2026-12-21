@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ask the Teacher — Calm Heart Guidance</title>
 <meta name="description" content="Sit down with the Calm Heart teacher and share what is weighing on your heart. The teacher listens, asks one question at a time, and walks with you.">
-<link rel="canonical" href="https://lll.vn/en/hoi-thay.html">
+<link rel="canonical" href="https://lll.vn/en/hoi-thay.html"><!--kiemKhach1222-0655--><link rel="alternate" hreflang="vi" href="https://lll.vn/hoi-thay.html"><link rel="alternate" hreflang="en" href="https://lll.vn/en/hoi-thay.html"><link rel="alternate" hreflang="zh-CN" href="https://lll.vn/cn/hoi-thay.html"><link rel="alternate" hreflang="x-default" href="https://lll.vn/hoi-thay.html">
 <meta property="og:title" content="Ask the Teacher — Calm Heart Guidance">
 <meta property="og:description" content="Sit down with the Calm Heart teacher and share what is weighing on your heart. The teacher listens, asks one question at a time, and walks with you.">
 <meta property="og:type" content="website">
@@ -348,6 +348,7 @@ const mediaLoaded={},mediaLoading={},mediaQueue=[];
 let mediaBusy=false;
 /* Tai tuan tu theo uu tien trang thai dang can: 3 video cung luc (~1,7MB)
    tranh bang thong voi tieng noi; trang thai hien tai nhay len dau hang. */
+let state="",stateSince=0,pendingState=null,pendingTimer=null;/*khachThuLuan0638*/
 function loadMedia(k){
   if(mediaLoaded[k]||mediaLoading[k]||weakNet()||reduceMotion)return;
   if(state===k)mediaQueue.unshift(k);else if(!mediaQueue.includes(k))mediaQueue.push(k);
@@ -408,7 +409,7 @@ function startSlideshow(){
 }
 if("requestIdleCallback" in window)requestIdleCallback(loadStills,{timeout:4000});
 else setTimeout(loadStills,1800);
-let state="",stateSince=0,pendingState=null,pendingTimer=null;
+/*khachThuLuan0638: state khai bao truoc loadMedia o tren*/
 /* Chuyen canh doi that (thay gop y 16:42): crossfade 1,05s chong hai lop,
    chi doi trang thai o diem yen (ranh gioi nhip ~2,4s) sau khi giu toi thieu
    2,6s, khong cat giua cu dong, khong nhay lien tuc. Chen loi/khung hoang
@@ -1008,7 +1009,7 @@ function addFollowupCard(queNums,prevFu){
    +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
    +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
    +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
-   +'<textarea class="fuText" rows="2" maxlength="1200" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
+   +'<textarea class="fuText" rows="2" maxlength="1200" aria-label="Or ask about what worries you most" placeholder="Or ask about what worries you most…" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<div class="fuConfirm" hidden style="background:#fffdf6;color:#2b2118;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin-bottom:8px">'
    +'<div style="font-weight:800;font-size:17px;margin-bottom:6px;color:#2b2118">Con xem lại trước khi gửi nhé</div>'
@@ -1841,7 +1842,7 @@ async function loadHistory(justLoggedIn){
   vv.addEventListener("resize",apply);vv.addEventListener("scroll",apply);apply();
 })();
 </script>
-<script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};</script>
+<script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};/*kiemKhach1222-0605*/function __dhMoHomNay0605(){if(location.hash!=="#todayBtn")return;var d=document.getElementById("viecKhac"),n=document.getElementById("todayBtn"),b=document.getElementById("todayBox");if(d)d.open=true;if(n&&b&&b.hidden)n.click();else if(n)n.scrollIntoView({behavior:"smooth",block:"center"});}window.addEventListener("hashchange",__dhMoHomNay0605);__dhMoHomNay0605();</script>
 <script src="../assets/teacher/lunar.js?v=20261219b"></script><script src="../assets/teacher/birth.js?v=20261221amDuong2136"></script><!--amDuong2136-->
 <script>/*goSw0736 go han SW + xoa cache*/if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}</script>
 <nav class="dh-bottomnav" aria-label="Main navigation">
@@ -1851,6 +1852,6 @@ async function loadHistory(justLoggedIn){
   <a href="/en/hoi-thay.html" id="navAsk" class="dh-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Ask</span></a>
   <a href="/en/tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Account</span></a>
 </nav>
-<script src="../assets/vendor/gsap.min.js" defer></script><script src="../assets/dh-motion.js?v=20261219c" defer></script><script src="../share.js?v=20261222videoChiLuan0644" defer></script>
-<script src="../dai-tu.js?v=20261222tach3TheGioi2212" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="/en/diem.html#nap-diem">Top up</a><!--fixToanBo2121--><!--kiemKhach0359--><!--enWorld-i18n--><script src="../i18n.js?v=20261222tach3TheGioi2212" defer></script><!--kiemKhach1222-0529--></body>
+<script src="../assets/vendor/gsap.min.js" defer></script><script src="../assets/dh-motion.js?v=20261219c" defer></script><script src="../share.js?v=20261222videoCuon0651" defer></script>
+<script src="../dai-tu.js?v=20261222kiemKhach0658" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="/en/diem.html#nap-diem">Top up</a><!--fixToanBo2121--><!--kiemKhach0359--><!--enWorld-i18n--><script src="../i18n.js?v=20261222kiemKhach0613" defer></script><!--kiemKhach1222-0529--></body>
 </html>
