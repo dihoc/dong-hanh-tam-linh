@@ -328,36 +328,59 @@
         var mime=["video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]
           .filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})[0];
         if(!mime){if(btn)btn.disabled=false;say(T.fail);return;}
-        var rec,chunks=[];
+        var rec,chunks=[],finished=false,watchdog=null;
         try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});}
         catch(e){if(btn)btn.disabled=false;say(T.fail);return;}
         rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
-        rec.onerror=function(){if(btn)btn.disabled=false;say(T.fail);};
-        rec.onstop=function(){
+        rec.onerror=function(){if(!finished)finishVideo();};
+        /*xuatVideo0544: iPhone dung 100% — share/download sau ghi dai khong con
+          cu bam cua khach nen Safari chan/im; hien nut bam tay, watchdog neu
+          onstop khong ve thi dung chunks da ghi, khong dung im vo han.*/
+        function finishVideo(){
+          if(finished)return;finished=true;
+          if(watchdog)clearTimeout(watchdog);
           if(btn)btn.disabled=false;
           var blob=new Blob(chunks,{type:mime});
           if(!blob.size){say(T.fail);return;}
           var name="lll-vn-video-luan."+(mime.indexOf("mp4")>=0?"mp4":"webm");
           var file=null;
           try{file=new File([blob],name,{type:mime});}catch(e){}
-          function download(){
-            var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
-            document.body.appendChild(a);a.click();a.remove();
-            setTimeout(function(){URL.revokeObjectURL(a.href);},6000);say(T.done);
-          }
-          if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-            navigator.share({files:[file],title:T.brand,text:T.outro}).then(function(){say(T.done);},download);
-          }else download();
-        };
+          say(T.done);
+          if(!msg||!msg.parentNode)return;
+          var old=msg.parentNode.querySelector("[data-dh-video-done]");if(old)old.remove();
+          var go=document.createElement("button");go.type="button";go.setAttribute("data-dh-video-done","");
+          go.textContent=lang==="en"?"Share / save the video":lang==="zh"?"分享 / 保存视频":"Chia sẻ / lưu video này";
+          go.style.cssText="display:block;width:100%;min-height:60px;margin-top:10px;border:0;border-radius:12px;background:#173831;color:#fff;font-size:18px;font-weight:800;cursor:pointer";
+          go.onclick=function(){
+            if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+              navigator.share({files:[file],title:T.brand,text:T.outro}).then(function(){say(T.done);},function(err){
+                if(err&&err.name==="AbortError")return;
+                var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.target="_blank";a.rel="noopener";
+                document.body.appendChild(a);a.click();a.remove();say(T.done);
+              });
+            }else{
+              var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.target="_blank";a.rel="noopener";
+              document.body.appendChild(a);a.click();a.remove();say(T.done);
+            }
+          };
+          msg.parentNode.insertBefore(go,msg.nextSibling);
+          go.scrollIntoView({behavior:"smooth",block:"center"});
+        }
+        rec.onstop=finishVideo;
         rec.start(500);
         if(source){try{source.start();}catch(e){}}
-        var t0=performance.now();
+        var t0=performance.now(),lastPct=-1;
         (function frame(now){
           var el=(now-t0)/1000;
           dhDrawVideo0537(ctx,scenes,Math.min(el,total),total,T);
-          say(T.making+Math.min(100,Math.round(el/total*100))+"%");
+          var pct=Math.min(100,Math.round(el/total*100));
+          if(pct!==lastPct){lastPct=pct;say(T.making+pct+"%");}
           if(el<total)requestAnimationFrame(frame);
-          else{try{rec.stop();}catch(e){}}
+          else{
+            try{if(rec.requestData)rec.requestData();}catch(e){}
+            try{rec.stop();}catch(e){finishVideo();}
+            watchdog=setTimeout(finishVideo,3000);
+          }
         })(t0);
       }
       if(audioBlob&&window.AudioContext){
