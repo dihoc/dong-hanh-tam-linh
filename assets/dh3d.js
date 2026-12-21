@@ -20,21 +20,29 @@ function init(cv, mini) {
   const mode = cv.dataset.dh3d || (mini ? "mini" : "tube");
   const isAltar = mode === "altar";
   const isBurner = mode === "burner", isTube = mode === "tube" || isAltar;
+  /*ongDuPhong0717: chi an ong du phong sau khung 3D dau tien ve xong;
+    3D loi/treo giua chung thi ong inline van hien, khong den trong*/
+  const _fb = document.getElementById("xamTubeWrap"); let _fbShown = true;
+  const fbShow = v => { if (!isTube || _fbShown === v) return; _fbShown = v;
+    if (_fb) _fb.style.display = v ? "flex" : "none";
+    cv.style.opacity = v ? "0" : "1";
+    document.body.classList.toggle("xam3d-on", !v);
+    document.body.classList.toggle("xam3d-fail", v); };
   const bowlHidden = isTube && !isAltar;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer; /*xam3d1824: iPhone loi WebGL mot lan khong roi du phong vinh vien, thu lai nhe hon*/
   const _isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
   const _tries=mini?[["low-power",false]]:_isIOS?[["low-power",false],["default",false]]:[["high-performance",true],["low-power",false],["default",false]];
   for(const [pp,aa] of _tries){ try{ renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:aa,powerPreference:pp,stencil:false}); if(renderer)break; }catch(e){ renderer=null; } }
-  if(!renderer){ if(isTube)document.body.classList.add("xam3d-fail"); return; }
-  if (isTube) { document.body.classList.add("xam3d-on"); document.body.classList.remove("xam3d-fail"); }
+  if(!renderer){ fbShow(true); return; }
+  /*ongDuPhong0717: chua an du phong o day, cho khung dau tien*/
   let ctxLost = false;
   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ctxLost=true; /*xam3d1824*/
     const ext=renderer.getContext().getExtension("WEBGL_lose_context");
     setTimeout(()=>{ try{ ext&&ext.restoreContext(); }catch(_){} },700);
-    setTimeout(()=>{ if(ctxLost){ if(isTube){document.body.classList.remove("xam3d-on");document.body.classList.add("xam3d-fail");} cv.style.display="none"; } },3500);});
+    setTimeout(()=>{ if(ctxLost){ fbShow(true); cv.style.display="none"; } },3500);});
   cv.addEventListener("webglcontextrestored",()=>{ctxLost=false;cv.style.display="";
-    if (isTube) { document.body.classList.add("xam3d-on"); document.body.classList.remove("xam3d-fail"); }
+    fbShow(true); /*ongDuPhong0717 cho khung ve lai moi an du phong*/
     lastRW=0;lastRH=0;lastRD=0;resize();kick();});
   renderer.shadowMap.enabled = !mini;
   renderer.shadowMap.autoUpdate = false;
@@ -751,16 +759,17 @@ function init(cv, mini) {
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : (quality.level === 2 || idleScene) ? 6 : 3) === 1))
       renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
+    fbShow(false); /*ongDuPhong0717 khung dau tien xong moi an du phong*/
     const busy = !reduced || shakeTarget || shake > 0.01 ||
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1);
     if (busy && visible && !document.hidden && !ctxLost) { rafOn = true; requestAnimationFrame(frame); }
   }
   kick();
-  if (reduced) { renderer.render(scene, camera); }
+  if (reduced) { renderer.render(scene, camera); fbShow(false); }
 }
 
 const _cv = document.getElementById("xamCanvas");
-if (_cv) { try { init(_cv, false); } catch(e){ _cv.classList.add("xam3d-fail"); document.body.classList.add("xam3d-fail"); } } /*senior1646*/
+if (_cv) { try { init(_cv, false); } catch(e){ _cv.classList.add("xam3d-fail"); document.body.classList.add("xam3d-fail"); document.body.classList.remove("xam3d-on"); _cv.style.opacity="0"; const _w=document.getElementById("xamTubeWrap"); if(_w)_w.style.display="flex"; } } /*senior1646 ongDuPhong0717*/
 const _lu = document.getElementById("luCanvas");
 if (_lu) init(_lu, false);
 document.querySelectorAll("canvas.dh3d-mini").forEach(c => init(c, true));
