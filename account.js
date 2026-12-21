@@ -402,6 +402,23 @@
       a.textContent = s ? 'Tài khoản của con' : 'Đăng nhập / Đăng ký';
     });
   }
+  function markBadAcct(els) { /*kiemKhach1015: vien do o sai + dua con tro toi o dau tien*/
+    var first = null;
+    (Array.isArray(els) ? els : [els]).forEach(function (e) {
+      if (!e) return;
+      e.setAttribute('aria-invalid', 'true');
+      e.style.setProperty('outline', '3px solid #b3261e', 'important');
+      e.style.setProperty('outline-offset', '2px', 'important');
+      if (!first) first = e;
+      if (!e.dataset.badClear) { e.dataset.badClear = '1';
+        ['input', 'change'].forEach(function (ev) { e.addEventListener(ev, function () {
+          e.removeAttribute('aria-invalid');
+          e.style.removeProperty('outline'); e.style.removeProperty('outline-offset');
+        }); }); }
+    });
+    if (first) { first.focus({ preventScroll: true }); first.scrollIntoView({ block: 'center' }); }
+    return first;
+  }
   function renderAccount() {
     if (window.dhtlRefreshAuthNav) window.dhtlRefreshAuthNav();
     updateAuthBtn();
@@ -777,11 +794,11 @@
         var minRaw = document.getElementById('profMinute').value.trim();
         var genderEl = document.querySelector('input[name=profGender]:checked');
         var place = document.getElementById('profPlace').value.trim();
-        function fail(t, el) { msgEl.style.color = '#8c2f22'; msgEl.textContent = t; say(t); if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); } }
-        if (birthdate && !genderEl) { fail('Con cho thầy biết con là nam hay nữ nhé, vì lá số nam và nữ đi khác nhau.', null); return; }
+        function fail(t, el) { msgEl.style.color = '#8c2f22'; msgEl.textContent = t; say(t); if (el) markBadAcct(el); } /*kiemKhach1015*/
+        if (birthdate && !genderEl) { fail('Con cho thầy biết con là nam hay nữ nhé, vì lá số nam và nữ đi khác nhau.', Array.prototype.slice.call(document.querySelectorAll('input[name=profGender]'))); return; }
         if (birthdate && !unknown && hourRaw === '') { fail('Con ghi giờ sinh giúp thầy nhé. Chưa biết giờ thì con đánh dấu “Con chưa biết giờ sinh”, thầy sẽ hướng dẫn con tìm, thầy không đoán giờ đâu.', document.getElementById('profHour')); return; }
         var hour = unknown ? null : +hourRaw, minute = unknown ? null : +(minRaw || 0);
-        if (birthdate && !unknown && (!(hour >= 0 && hour <= 23) || !(minute >= 0 && minute <= 59))) { fail('Giờ sinh từ 0 đến 23, phút từ 0 đến 59, con kiểm lại giúp thầy nhé.', document.getElementById('profHour')); return; }
+        if (birthdate && !unknown && (!(hour >= 0 && hour <= 23) || !(minute >= 0 && minute <= 59))) { var _bad = []; if (!(hour >= 0 && hour <= 23)) _bad.push(document.getElementById('profHour')); if (!(minute >= 0 && minute <= 59)) _bad.push(document.getElementById('profMinute')); fail('Giờ sinh từ 0 đến 23, phút từ 0 đến 59, con kiểm lại giúp thầy nhé.', _bad); return; } /*kiemKhach1015*/
         btn.disabled = true; btn.textContent = 'Thầy đang lưu cho con…';
         say('Thầy đang lưu hồ sơ cho con…');
         api('/profile', { method: 'POST', body: { name: name, birthdate: birthdate } })
@@ -878,7 +895,8 @@
     document.getElementById('acctChangePass').onclick = function () {
       var oldP = document.getElementById('oldPass').value;
       var newP = document.getElementById('newPass').value;
-      if (!newP || newP.length < 8) return say(errMsg('password_min_8'));
+      if (!oldP) { say('Con ghi mật khẩu hiện tại giúp thầy nhé, thầy cần mật khẩu cũ mới đổi được con ạ.'); markBadAcct(document.getElementById('oldPass')); return; } /*kiemKhach1015*/
+      if (!newP || newP.length < 8) { say(errMsg('password_min_8')); markBadAcct(document.getElementById('newPass')); return; } /*kiemKhach1015*/
       say('Thầy đang đổi mật khẩu cho con…');
       api('/auth/change-password', { method: 'POST', body: { password: oldP, newPassword: newP } })
         .then(function () { say('Thầy đã đổi mật khẩu cho con rồi nhé. Lần sau con dùng mật khẩu mới để đăng nhập nhé.'); })
@@ -895,7 +913,7 @@
     };
     document.getElementById('acctDelete').onclick = function () {
       var confirmText = document.getElementById('delConfirm').value.trim().toUpperCase();
-      if (confirmText !== 'XOA') return say(errMsg('confirm'));
+      if (confirmText !== 'XOA') { say(errMsg('confirm')); markBadAcct(document.getElementById('delConfirm')); return; } /*kiemKhach1015*/
       say('Thầy đang xoá tài khoản cho con…');
       api('/auth/delete-account', { method: 'POST',
         body: { confirm: 'XOA', password: document.getElementById('delPass').value } })
