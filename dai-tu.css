@@ -210,3 +210,25 @@ body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.l
 /*mobile0812: chan trang/ngon ngu khong bi menu day che, moi kho co menu*/
 @media(max-width:1023px){body:not(.homeApp) footer,body:not(.homeApp) footer.site{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
 .dhShare>div:first-child{opacity:1!important}
+
+/*kiemKhach0826: nhan mo/thu dung tieng trang ngoai ngu*/
+html[lang="en"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"Read more"}
+html[lang="en"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"Close"}
+html[lang="th"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"อ่านต่อ"}
+html[lang="th"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"ปิด"}
+html[lang="ko"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"더 보기"}
+html[lang="ko"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"닫기"}
+html[lang="ja"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"続きを読む"}
+html[lang="ja"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"閉じる"}
+html[lang="es"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"Leer más"}
+html[lang="es"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"Cerrar"}
+html[lang="fil"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"Basahin pa"}
+html[lang="fil"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"Isara"}
+html[lang="fr"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"Lire la suite"}
+html[lang="fr"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"Fermer"}
+html[lang="hi"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"और पढ़ें"}
+html[lang="hi"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"बंद करें"}
+html[lang="pt"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"Ler mais"}
+html[lang="pt"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"Fechar"}
+html[lang="zh-tw"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"閱讀更多"}
+html[lang="zh-tw"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"收起"}

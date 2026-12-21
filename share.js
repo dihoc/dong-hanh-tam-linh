@@ -56,20 +56,21 @@
     var u = shareUrl();
     var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
     var ue = encodeURIComponent(u);
-    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:12px 0 4px;background:transparent;border:0;padding:4px 0;color:inherit">' /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
-      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:inherit!important;opacity:1!important">' + dhT().title + '</div>' /*kiemKhach0128: tieu de + nhan nut chia se theo tieng trang, ke ca khoi tinh trong HTML*/
+    return '<div class="dhShare" data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831">' /*kiemKhach0832: khoi chia se tu mang the kem chu muc, tieu de khong tang hinh tren nen toi*/ /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
+      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">' + dhT().title + '</div>' /*kiemKhach0128: tieu de + nhan nut chia se theo tieng trang, ke ca khoi tinh trong HTML*/
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">' + dhT().zl + '</button>'
       + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#173831">' + dhT().tt + '</button>'
       + '<button type="button" data-dh-copy style="' + BTN + ';background:#8c2f22">' + dhT().cp + '</button>'
       + '</div>'
-      + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:inherit;opacity:.92"></div>'
+      + '<div data-dh-share-msg aria-live="polite" style="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:#173831;opacity:.92"></div>'
       + '</div>';
   };
 
   /*shareFB1735*/
   function ensureBar(bar){
+    if(!bar.getAttribute("data-dh-cream")){bar.setAttribute("data-dh-cream","1");bar.style.background="#FFFBF3";bar.style.color="#173831";bar.style.border="1px solid #e8dcc4";bar.style.borderRadius="14px";bar.style.padding="14px 12px";} /*kiemKhach0832: khoi tinh trong HTML cung the kem chu muc*/
     var grid=bar.querySelector('div[style*="grid"]')||bar;
     function mk(tag,attrs,text,bg){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.textContent=text;e.style.cssText=BTN+";background:"+bg;return e;}
     if(!bar.querySelector('a[href*="facebook.com/sharer"]'))
@@ -85,7 +86,7 @@
     var _tt=bar.querySelector("[data-dh-tiktok]");if(_tt&&_tt.textContent!==_t.tt)_tt.textContent=_t.tt;
     var _cp=bar.querySelector("[data-dh-copy]");if(_cp&&_cp.textContent!==_t.cp)_cp.textContent=_t.cp;
     var _hd=bar.querySelector(":scope > div");if(_hd&&!_hd.querySelector("a,button")&&_hd.textContent!==_t.title)_hd.textContent=_t.title;
-    if(!bar.querySelector("[data-dh-share-msg]")){var m=document.createElement("div");m.setAttribute("data-dh-share-msg","");m.setAttribute("aria-live","polite");m.style.cssText="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:inherit;opacity:.92";bar.appendChild(m);}
+    if(!bar.querySelector("[data-dh-share-msg]")){var m=document.createElement("div");m.setAttribute("data-dh-share-msg","");m.setAttribute("aria-live","polite");m.style.cssText="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:#173831;opacity:.92";bar.appendChild(m);}
   }
   window.dhShareBind = function (root) {
     root = root || document;
