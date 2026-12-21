@@ -1,4 +1,4 @@
-/*goSw0736: service worker tu huy — xoa sach cache, tu go dang ky,
+/*goSw0736 canhDayDu0744: service worker tu huy — xoa sach cache, tu go dang ky,
    tai lai trang mot lan de thoat ban cu (ong tro 2-3 giay).
    Canh ban tho chinh nam inline trong index.html, khong can cache.*/
 self.addEventListener('install', function (e) { self.skipWaiting(); });
