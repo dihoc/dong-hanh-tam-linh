@@ -440,7 +440,7 @@
         '<p class="tk-msg" id="accountMsgPass" aria-live="polite"></p>' + /*kiemKhach1532: loi mat khau co dong rieng duoi o mat khau*/
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
-        '<p class="note">Lượt đầu miễn phí, không cần tài khoản. Hỏi thầy thêm một câu là 10 điểm, thầy ghi rõ trước khi con hỏi. Thầy chưa mở nạp điểm, con dùng điểm tặng trước nhé.</p>' /*kiemKhach0018: gia hoi them ghi ngay tu dau*/ +
+        '<p class="note">Lượt đầu miễn phí, không cần tài khoản. Hỏi thầy thêm một câu là 10 điểm, thầy ghi rõ trước khi con hỏi. Thầy đang mở nạp thử ở trang Điểm, con cũng dùng điểm tặng trước được nhé.</p>' /*kiemKhach1224: mo nap thu roi, khong noi chua mo; kiemKhach0018: gia hoi them ghi ngay tu dau*/ +
         '<details id="acctRecoverBox"><summary>Con quên mật khẩu?</summary>' + /*kiemKhach1610*/
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
         '<p class="note">Nếu con đã mất mã khôi phục, con viết thư cho thầy ở <a href="mailto:hotro@lll.vn" style="display:inline-flex;align-items:center;min-height:48px">hotro@lll.vn</a> nhé.</p>' +
