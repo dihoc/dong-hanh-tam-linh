@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lập bàn Kỳ Môn Độn Giáp — Đồng Hành Tâm Linh</title>
-<meta name="description" content="Lập bàn Kỳ Môn Độn Giáp chuyển bàn sách bổ: bát tự, cửu cung thần môn sao, luận bám bàn theo việc con kể.">
+<title>Lập bàn xem việc của con — Đồng Hành Tâm Linh</title>
+<meta name="description" content="Con kể một việc đang cần quyết, thầy lập bàn theo giờ con hỏi rồi luận bám sát việc ấy: chỗ thuận, chỗ cần tránh, bước nên làm trước.">
 <link rel="canonical" href="https://lll.vn/ky-mon-don-giap.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
-<meta property="og:title" content="Lập bàn Kỳ Môn Độn Giáp — Đồng Hành Tâm Linh">
+<meta property="og:title" content="Lập bàn xem việc của con — Đồng Hành Tâm Linh">
 <meta property="og:url" content="https://lll.vn/ky-mon-don-giap.html"><meta property="og:type" content="website">
 <meta property="og:image" content="https://api.lll.vn/og.png"><meta name="theme-color" content="#fbf9f4">
 <style>body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f2e7;color:#1c2440;margin:0;line-height:1.6;font-size:17px}
@@ -22,16 +22,16 @@ nav.day{position:fixed;left:0;right:0;bottom:0;background:#170f0a;display:flex;j
 nav.day a{color:#f3dfae;text-decoration:none;font-size:13px;text-align:center;padding:6px 4px;min-height:52px;display:flex;align-items:center;justify-content:center;flex:1}/*qt73beKiemKhachMobile*/nav.day a.active{background:#f3dfae;color:#170f0a;font-weight:800;border-radius:12px}/*kiemKhach0851*/
 .cach{font-size:14px;overflow-wrap:anywhere}.luan p{margin:10px 0}
 @media(max-width:480px){.o{min-height:96px;padding:8px 2px;font-size:13px}.o .can{font-size:16px}.o .goc{font-size:11px}.trung{font-size:26px}table{font-size:12px}td,th{padding:4px 2px}.card{padding:12px 8px}}</style></head><body><main>
-<h1>Lập bàn Kỳ Môn Độn Giáp</h1>
-<p>Con kể một việc, thầy lập bàn theo giờ con hỏi rồi luận bám đúng bàn ấy: trực phù, trực sử, cửa, sao, thần và cách cục từng cung.</p>
+<h1>Lập bàn xem việc của con</h1><!--kiemKhach0934-->
+<p>Con kể một việc đang cần quyết, thầy lập bàn theo đúng giờ con hỏi rồi luận bám sát việc ấy: chỗ thuận, chỗ cần tránh và bước con nên làm trước.</p>
 <p><b>Lượt đầu con đọc miễn phí. Hỏi thầy thêm mỗi lượt 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.</b></p><!--kiemKhach0851-->
 <div class="card"><label for="viec">Việc con muốn hỏi</label>
 <textarea id="viec" rows="3" placeholder="Ví dụ: Tháng tới con ký hợp đồng với đối tác mới có nên không?"></textarea><p id="viecMsg" role="alert" style="display:none;color:#8c2415;font-weight:700;margin:8px 0 0"></p><div id="crisisBox" role="alert" style="display:none;border:2px solid #8c2415;border-radius:12px;padding:14px;margin:12px 0;background:#fff3ef;line-height:1.6"><p style="margin:0 0 8px"><b>Thầy ở đây với con.</b> Việc này quan trọng hơn một lá bàn. Con gọi ngay <b>115</b> để được giúp lúc này, hoặc gọi một người thân con tin cậy và ở cạnh người ấy.</p><p style="margin:0">Con không phải chịu một mình. Khi con đã an toàn hơn, thầy vẫn ở đây nghe con kể.</p></div><!--kiemKhach0545-->
 <label for="luc">Thời điểm lập bàn</label><input id="luc" type="datetime-local"><p id="lucMsg" role="alert" style="display:none;color:#8c2415;font-weight:700;margin:8px 0 0"></p><p style="font-size:14px;margin:6px 0 0">Con để trống thì thầy lập theo đúng giờ con bấm nút. Con muốn xem lại một giờ khác thì ghi ngày giờ vào ô trên giúp thầy nhé.</p><!--kiemKhach0851-->
 <button class="btn" id="lap">Lập bàn và luận · Lượt đầu miễn phí</button><!--kiemKhach0851--></div>
 <div id="ket"></div>
-<div data-dh-share="Đồng Hành Tâm Linh — lập bàn Kỳ Môn Độn Giáp miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto 0"></div>
-<p style="font-size:14px">Bàn lập theo phép chuyển bàn, sách bổ; lời luận để con tham khảo, quyết định cuối vẫn là của con.</p><footer style="margin-top:18px;font-size:15px;line-height:2">Đồng hành cùng con trước mỗi quyết định. · <a href="baiviet/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Bài viết</a> · <a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a> · <a href="chinh-sach-rieng-tu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Riêng tư</a> · <a href="dieu-khoan.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Điều khoản</a> · <a href="hoan-tien.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Hoàn tiền</a><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer><!--kiemKhach0625-->
+<div data-dh-share="Đồng Hành Tâm Linh — lập bàn xem việc của con miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto 0"></div>
+<p style="font-size:14px">Lời luận để con tham khảo, quyết định cuối vẫn là của con.</p><footer style="margin-top:18px;font-size:15px;line-height:2">Đồng hành cùng con trước mỗi quyết định. · <a href="baiviet/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Bài viết</a> · <a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a> · <a href="chinh-sach-rieng-tu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Riêng tư</a> · <a href="dieu-khoan.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Điều khoản</a> · <a href="hoan-tien.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Hoàn tiền</a><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer><!--kiemKhach0625-->
 </main>
 <nav class="day"><a href="index.html">Trang chủ</a><a href="xem-que.html" class="active" aria-current="page">Xem quẻ</a><!--kiemKhach0851--><a href="tu-vi-online.html">Lá số</a><a href="hoi-thay.html">Hỏi thầy</a><a href="tai-khoan.html">Tài khoản của con</a></nav>
 <script src="share.js?v=20261221kiemKhach0832"></script>
