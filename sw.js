@@ -1,8 +1,8 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy con. Việc nạp điểm và tài khoản
    vẫn cần mạng, thầy không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-runtime'; /*kiemKhach0730 zh-tw gia hien hanh + chia se*/ /*kiemKhach0720 share.js het vong lap observer*/ /*ongDuPhong0717 ep ban moi khi cache thieu marker*/ /*tocDo0659 cache on dinh, khong xoa ban da luu*/ /*banThoChinh0730*/
-var CORE = ['/', '/xem-que.html', '/tu-vi-online.html', '/hoi-thay.html', '/offline.html', '/giay.css?v=20261219m', '/dai-tu.css?v=20261220tieuDeDam1926', '/dai-tu.js?v=20261219xamCu1850', '/ui.css?v=20261218a', '/ui.js', '/share.js', '/logo.svg', '/manifest.webmanifest']; /*tocDo0659*/
+var CACHE = 'dong-hanh-runtime-v2'; /*swMangTruoc0733 cache moi, xoa sach ban cu*/ /*kiemKhach0730 zh-tw gia hien hanh + chia se*/ /*kiemKhach0720 share.js het vong lap observer*/ /*ongDuPhong0717 ep ban moi khi cache thieu marker*/ /*tocDo0659 cache on dinh, khong xoa ban da luu*/ /*banThoChinh0730*/
+var CORE = ['/xem-que.html', '/tu-vi-online.html', '/hoi-thay.html', '/offline.html', '/giay.css?v=20261219m', '/dai-tu.css?v=20261220tieuDeDam1926', '/dai-tu.js?v=20261219xamCu1850', '/ui.css?v=20261218a', '/ui.js', '/share.js', '/logo.svg', '/manifest.webmanifest']; /*tocDo0659*/
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -15,8 +15,15 @@ self.addEventListener('install', function (e) {
 });
 
 self.addEventListener('activate', function (e) {
+  /*swMangTruoc0733: tu go ban cu — xoa sach moi cache truoc, trang chu
+    khong bao gio nam trong cache nua nen khong con ong tro cu*/
   e.waitUntil(
-    self.clients.claim() /*tocDo0659: giu nguyen cache cu, trang hien ngay*/
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+        .map(function (k) { return caches.delete(k); }));
+    }).then(function () { return caches.open(CACHE); })
+      .then(function (c) { return Promise.all([c.delete('/'), c.delete('/index.html')]); })
+      .then(function () { return self.clients.claim(); })
   );
 });
 
@@ -26,6 +33,20 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; /* api.lll.vn, thời tiết: để mạng lo */
   if (url.pathname.indexOf('thanh-toan') !== -1 || url.pathname.indexOf('tai-khoan') !== -1) return; /* nạp điểm + tài khoản luôn lấy bản mới */
+
+  /*swMangTruoc0733: trang chu LUON mang truoc, khong cache index;
+    canh dh3d cung mang truoc de ep tai ban moi. Mat mang: offline.html.*/
+  var laTrangChu = req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html');
+  if (laTrangChu || url.pathname === '/assets/dh3d.js') {
+    e.respondWith(
+      fetch(url.href, { cache: 'reload', credentials: 'same-origin' })
+        .then(function (res) { if (res && res.ok) return res; throw new Error('bad'); })
+        .catch(function () {
+          return laTrangChu ? caches.match('/offline.html') : caches.match(req, { ignoreSearch: true });
+        })
+    );
+    return;
+  }
 
   /*tocDo0651: hien ban da luu ngay, tai ban moi o nen cho lan mo sau.
      Truoc day HTML/JS/CSS cho mang (no-store/no-cache) moi lan mo trang,
