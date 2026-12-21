@@ -94,8 +94,10 @@ function compose(){
  if(viec==="Việc khác"&&!khac)return loi("Con ghi rõ việc con định làm giúp thầy nhé, rồi thầy mới chọn ngày đúng việc được.",$("ngayViecKhac"));
  if(tu&&den&&den<tu)return loi("Ngày cuối con ghi đang trước ngày bắt đầu. Thầy giữ nguyên như con ghi, con kiểm lại hai ô ngày giúp thầy nhé.",$("ngayDen"));/*kiemKhach2328*/
  if(!noi)return loi("Con ghi nơi diễn ra giúp thầy nhé, chỉ cần tỉnh thành thôi, con đừng ghi địa chỉ chi tiết.",$("ngayNoi"));
+ if(!tu&&$("ngayTu").validity&&$("ngayTu").validity.badInput)return loi("Ngày bắt đầu con ghi chưa có thật, ví dụ tháng hai không có ngày 31. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayTu"));/*kiemKhach1025*/
  if(!tu)return loi("Con chọn ngày bắt đầu của khoảng ngày con làm được giúp thầy nhé.",$("ngayTu"));
  if(tu<iso(new Date()))return loi("Ngày bắt đầu con ghi đã qua rồi. Con chọn từ hôm nay ("+vn(iso(new Date()))+") trở đi giúp thầy nhé, thầy không chọn ngày đã qua cho con được.",$("ngayTu"));/*kiemKhach0214*/
+ if(!den&&$("ngayDen").validity&&$("ngayDen").validity.badInput)return loi("Ngày cuối con ghi chưa có thật, ví dụ tháng hai không có ngày 31. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayDen"));/*kiemKhach1025*/
  if(!den)return loi("Con chọn ngày cuối của khoảng ngày con làm được giúp thầy nhé.",$("ngayDen"));
  if(den<tu)return loi("Ngày cuối con ghi đang trước ngày bắt đầu. Thầy giữ nguyên như con ghi, con kiểm lại hai ô ngày giúp thầy nhé.",$("ngayDen"));
  if(lich==="am"&&!am)return loi("Con ghi ngày âm lịch con đang nhắm giúp thầy nhé, ghi ngày/tháng/năm, ví dụ 15/08/2026.",$("ngayAm"));
@@ -121,7 +123,8 @@ $("ngayGo").onclick=function(){
  $("ngayMsg").textContent="";var _e=document.getElementById("ngayLoiTaiCho");if(_e)_e.textContent="";
  $("ngayBasis").textContent=r.basis;
  $("ngayText").textContent="Thầy xem ngày giúp con ạ. "+r.basis+" Thầy cho con hai lựa chọn ngày trong khoảng con làm được, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng nhé.";/*kiemKhach1906: ban xem truoc khong lo chi dan noi bo, loi gui day du van o link*/
- $("ngaySend").href="hoi-thay.html?hoi="+encodeURIComponent(r.q);
+ $("ngaySend").href="hoi-thay.html";/*kiemKhach1025: loi ke qua sessionStorage, khong lo tren URL*/
+ $("ngaySend").onclick=function(){try{sessionStorage.setItem("dhtl_draft_hoi",r.q)}catch(e){}};
  $("ngayMsg").textContent="Thầy soạn xong lời kể ở ngay dưới đây, con đọc lại giúp thầy nhé.";/*kiemKhach2328*/$("ngayPreview").hidden=false;$("ngayPreview").style.display="block";
  $("ngayPreview").scrollIntoView({behavior:"smooth",block:"start"});
 };

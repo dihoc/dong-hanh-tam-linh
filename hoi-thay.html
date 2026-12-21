@@ -1737,8 +1737,10 @@ async function loadHistory(justLoggedIn){
 }
 (async()=>{
   authUi();renderSubjectCard();renderGuestBox();
-  const fillHoi=()=>{try{const sp=new URLSearchParams(location.search);const q=sp.get("hoi");
-    if(q&&!input.value){input.value=q.slice(0,300);input.scrollIntoView({block:"center"});}
+  const fillHoi=()=>{try{const sp=new URLSearchParams(location.search);let q=sp.get("hoi");
+    /*kiemKhach1025: nhap tu trang cong cu qua sessionStorage, khong qua URL, doc xong xoa*/
+    try{const d=sessionStorage.getItem("dhtl_draft_hoi");if(d){sessionStorage.removeItem("dhtl_draft_hoi");q=d;}}catch(e){}
+    if(q&&!input.value){input.value=q.slice(0,1200);input.scrollIntoView({block:"center"});}
     /*docx19-p1: hỏi tiếp từ bảng tra — chỉ hiện dòng xác nhận ngữ cảnh để con
       sửa/xác nhận; KHÔNG tự gửi, KHÔNG tự trừ điểm, lời khấn không vào URL.*/
     const bo=sp.get("bo"),so=sp.get("so");

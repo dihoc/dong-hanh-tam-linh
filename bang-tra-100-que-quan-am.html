@@ -3111,7 +3111,7 @@ Tra tại: https://lll.vn/bang-tra-100-que-quan-am.html#que-100">Sao chép kết
 <script>
 (function(){
 "use strict";
-function norm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+function norm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}function tronTu(t,w){return new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)").test(t);}/*kiemKhach1040: khop tu tron, tim "an" khong ra ca 100 que*/
 var input=document.getElementById("o-tim"),dem=document.getElementById("dem"),trong=document.getElementById("trong");
 var cards=Array.prototype.slice.call(document.querySelectorAll(".que"));
 var loc="";
@@ -3124,7 +3124,7 @@ function apDung(){
     var tim=card.getAttribute("data-tim")||"";
     var okTim=toks.every(function(w){
       if(/^\d+$/.test(w))return card.getAttribute("data-so")===String(parseInt(w,10));
-      return tim.indexOf(w)>=0;
+      return tronTu(tim,w);
     });
     var ok=okHang&&okTim;
     card.style.display=ok?"":"none";
