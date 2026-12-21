@@ -2,7 +2,6 @@
 <html lang="vi">
 <head>
 <link rel="preconnect" href="https://api.lll.vn" crossorigin>
-<link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Đồng Hành Tâm Linh — Xin xăm mỗi ngày</title>
@@ -1042,7 +1041,7 @@ let fuPendingRef=null;
     catch(e){ throw (e&&e.errors&&e.errors[0])||e||new Error("xam"); }
   }
   function xamWarm(){ try{ fetch(API+"/health",{cache:"no-store",credentials:"omit"}).catch(()=>{}); }catch(e){} }
-  xamWarm();
+  setTimeout(xamWarm,3000); /*tocDo0659 hoan health*/
 
   function xamArt(st){
     /* Anh that chi tiet tung dien tich (thay lenh 14:01 19/12/2026: dung
@@ -2149,7 +2148,7 @@ async function loadHistory(justLoggedIn){
 })();
 </script>
 <script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var hadController=!!navigator.serviceWorker.controller;var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||!hadController)return;reloaded=true;try{if(sessionStorage.getItem('dhtl_sw_reloaded'))return;sessionStorage.setItem('dhtl_sw_reloaded','1');}catch(e){}location.reload();});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}/*tocDo0659 khong reload*/</script>
 <nav class="dh-bottomnav" aria-label="Điều hướng chính">
   <a href="./" class="dh-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Trang chủ</span></a>
   <a href="xem-que.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg><span>Xem quẻ</span></a>
@@ -2157,10 +2156,12 @@ async function loadHistory(justLoggedIn){
   <a href="hoi-thay.html" id="navAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Hỏi thầy</span></a>
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản</span></a>
 </nav>
-<link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<link rel="modulepreload" href="assets/dh3d.js?v=20261220xam3d1824">
-<script type="module" src="assets/dh3d.js?v=20261220xam3d1824"></script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/vendor/confetti.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261220shareFB1735" defer></script><script>/*share1218guard: JS cu trong bo nho dem thieu Facebook thi tu chen*/document.addEventListener('DOMContentLoaded',function(){var o=window.dhShareBar;if(o)window.dhShareBar=function(t){var h=o(t);if(h.indexOf("facebook.com/sharer")===-1){var u=encodeURIComponent(location.origin+location.pathname);h=h.replace(/(<div style="display:grid[^>]*>)/,'$1<a href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font-size:17px;font-weight:800;text-decoration:none;color:#fff!important;background:#1877f2">Chia sẻ Facebook</a>');}return h;};});</script>
+<script>/*tocDo0659: 3D/gsap/confetti/share tai sau khi trang hien, khong chan hien thi*/
+(function(){var done=false;function load(){if(done)return;done=true;
+ import('./assets/dh3d.js?v=20261220xam3d1824').catch(function(){});
+ ['assets/vendor/gsap.min.js','assets/vendor/confetti.min.js','assets/dh-motion.js?v=20261219c','share.js?v=20261220shareFB1735'].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=true;document.body.appendChild(s);});}
+ if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:1500});else setTimeout(load,600);
+ ['pointerdown','keydown'].forEach(function(e){addEventListener(e,load,{once:true,passive:true});});})();</script><script>/*share1218guard: JS cu trong bo nho dem thieu Facebook thi tu chen*/document.addEventListener('DOMContentLoaded',function(){var o=window.dhShareBar;if(o)window.dhShareBar=function(t){var h=o(t);if(h.indexOf("facebook.com/sharer")===-1){var u=encodeURIComponent(location.origin+location.pathname);h=h.replace(/(<div style="display:grid[^>]*>)/,'$1<a href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font-size:17px;font-weight:800;text-decoration:none;color:#fff!important;background:#1877f2">Chia sẻ Facebook</a>');}return h;};});</script>
 <script>/* kiemkhach1618: ?lang= duoc ghi nho, man xin xam chinh theo tieng khach (en/th/ko/ja/es). Loi luan may chu van tieng Viet, ghi ro tren man hinh. */
 (function(){var L=new URLSearchParams(location.search).get("lang");var OK=["en","th","ko","ja","es"];
 try{if(L&&OK.indexOf(L)>-1)localStorage.setItem("dhtl_lang",L);else L=localStorage.getItem("dhtl_lang")}catch(e){}

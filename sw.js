@@ -1,8 +1,8 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy con. Việc nạp điểm và tài khoản
    vẫn cần mạng, thầy không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-v338-tocDo0651'; /*tocDo0651*/
-var CORE = ['/offline.html', '/dai-tu.css?v=20261221kiemKhach0514', '/dai-tu.js?v=20261220kiemKhach1655', '/logo.svg', '/manifest.webmanifest', '/giay.css?v=20261219m', '/ui.css?v=20261218a', '/ui.js?v=20261220mattPocock1955', '/share.js?v=20261220mattPocock1955', 'https://api.lll.vn/icon-192.png'];
+var CACHE = 'dong-hanh-runtime'; /*tocDo0659 cache on dinh, khong xoa ban da luu*/
+var CORE = ['/', '/xem-que.html', '/tu-vi-online.html', '/hoi-thay.html', '/offline.html', '/giay.css?v=20261219m', '/dai-tu.css?v=20261220tieuDeDam1926', '/dai-tu.js?v=20261219xamCu1850', '/ui.css?v=20261218a', '/ui.js', '/share.js', '/logo.svg', '/manifest.webmanifest']; /*tocDo0659*/
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -16,11 +16,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) {
-        return k === CACHE ? null : caches.delete(k);
-      }));
-    }).then(function () { return self.clients.claim(); })
+    self.clients.claim() /*tocDo0659: giu nguyen cache cu, trang hien ngay*/
   );
 });
 
@@ -34,7 +30,7 @@ self.addEventListener('fetch', function (e) {
   /*tocDo0651: hien ban da luu ngay, tai ban moi o nen cho lan mo sau.
      Truoc day HTML/JS/CSS cho mang (no-store/no-cache) moi lan mo trang,
      may chu xa cham ~1 giay moi file nen dien thoai thay rat cham. */
-  if (req.mode === 'navigate' || /\.(html|js|css)$/.test(url.pathname)) {
+  if (req.mode === 'navigate' || /\.(html|js|css)$/.test(url.pathname)) { /*tocDo0659 SWR*/
     e.respondWith(
       caches.open(CACHE).then(function (c) {
         return c.match(req, { ignoreSearch: req.mode === 'navigate' }).then(function (hit) {

@@ -201,7 +201,7 @@ if(window.visualViewport){var vv=window.visualViewport;var chk=function(){if(vv.
 })();
 
 /* Dang ky SW moi trang co ui.js (bai viet tu Google vao cung co offline) */
-/*shareFB1946: SW moi thi tai lai mot lan, het trang cu trong cache*/if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var _hc=!!navigator.serviceWorker.controller,_rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){/*mattPocock1955: trang chu chot nghi thuc khong tai lai; dang thao tac thi hoan*/if(location.pathname==="/"||location.pathname==="/index.html")return;if(_rl||!_hc)return;var ae=document.activeElement;if(window.dhtlBusy||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){setTimeout(function(){navigator.serviceWorker.dispatchEvent(new Event('controllerchange'))},5000);return;}_rl=true;try{var t=+sessionStorage.getItem('dhtl_sw_reloaded')||0;if(Date.now()-t<600000)return;sessionStorage.setItem('dhtl_sw_reloaded',String(Date.now()));}catch(e){}location.reload();});}
+/*tocDo0659: SW moi khong tai lai trang*/if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
 
 /*kiemKhach0113: trang con co cho chon tieng + dong bao phan chua dich;
   bai viet co khoi chia se, link hoi thay dien san theo bai, link phap ly
