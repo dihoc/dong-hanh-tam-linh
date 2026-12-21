@@ -206,3 +206,7 @@ body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.l
 body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::-webkit-details-marker{display:none}
 body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"Mở đọc";flex:0 0 auto;font-size:15px;font-weight:700;color:#A33E22;text-decoration:underline}
 body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"Thu lại"}
+
+/*mobile0812: chan trang/ngon ngu khong bi menu day che, moi kho co menu*/
+@media(max-width:1023px){body:not(.homeApp) footer,body:not(.homeApp) footer.site{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+.dhShare>div:first-child{opacity:1!important}
