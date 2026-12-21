@@ -1,9 +1,9 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fbf9f4"><!--kiemKhach0524-->
 <title>Lịch âm hôm nay — ngày âm, can chi, giờ tốt | Đồng Hành Tâm Linh</title>
 <meta name="description" content="Xem lịch âm hôm nay và từng ngày: ngày tháng năm âm lịch, can chi, tiết khí, giờ tốt, màu hợp, hướng xuất hành và tuổi cần lưu ý.">
-<link rel="canonical" href="https://lll.vn/lich-am.html"><link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://lll.vn/lich-am.html"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><!--kiemKhach0524-->
 <meta property="og:title" content="Lịch âm hôm nay — Đồng Hành Tâm Linh"><meta property="og:description" content="Ngày âm, can chi, tiết khí, giờ tốt và hướng xuất hành từng ngày."><meta property="og:image" content="https://api.lll.vn/og.png"><meta property="og:url" content="https://lll.vn/lich-am.html">
-<link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219l"><link rel="stylesheet" href="dai-tu.css?v=20261221napNgang2112">
+<link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261222kiemKhach0458"><link rel="stylesheet" href="dai-tu.css?v=20261222kiemKhach0427">
 <style>
 .la-hero{position:relative;border-radius:20px;overflow:hidden;margin:14px 0 18px;background:#170f0a;color:#FFF6E3}
 .la-hero img{width:100%;height:300px;object-fit:cover;display:block;opacity:.82}
@@ -58,11 +58,12 @@
 <div><label for="laNgayA">Ngày đường A</label><input type="date" id="laNgayA"></div>
 <div><label for="laNgayB">Ngày đường B</label><input type="date" id="laNgayB"></div>
 </div>
+<p style="margin:8px 0 0">Con chọn ngày theo ngày/tháng/năm nhé.<!--khachThuLuan0503--></p>
 <label for="laNamSinh">Năm sinh của con (không bắt buộc, để thầy đối chiếu tuổi)</label>
 <input type="number" id="laNamSinh" inputmode="numeric" min="1900" placeholder="Ví dụ: 1989">
 <button type="button" class="la-chotbtn" id="laChotBtn">Thầy chốt một ngày cho việc của con · Miễn phí</button>
 <p id="laChotMsg" aria-live="polite"></p>
-<div id="laChotOut" aria-live="polite" hidden></div>
+<div id="laChotOut" aria-live="polite" hidden></div><p id="laNap0503" hidden style="margin:12px 0 0"><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--khachThuLuan0503--></p>
 </section>
 <a class="la-cta" id="laAsk" href="hoi-thay.html"><!--khachThuLuan2138-->Hỏi thầy về ngày của con · Lượt đầu miễn phí, hỏi thêm 10 điểm</a><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--khachThuLuan2138-->
 <section class="la-card"><h2>Bốn mùa trong năm</h2><div class="la-seasons">
@@ -74,7 +75,7 @@
 <section class="la-card"><h2>Con đọc lịch này thế nào?</h2><p>Ngày âm giúp con nhớ rằm, mùng một và ngày giỗ trong nhà. Giờ tốt, màu hợp và hướng xuất hành là gợi ý tham khảo để con sắp xếp việc nhẹ nhàng hơn.</p><p>Việc quan trọng con vẫn cân nhắc kỹ, hỏi người trong nhà và xem điều kiện thật của mình trước khi quyết.</p></section>
 <div data-dh-share></div>
 </main>
-<footer class="site"><p>lll.vn — Lắng nghe · Luận giải · Lòng an</p><p><a href="baiviet/">Bài viết</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p><p style="font-size:12px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
+<footer class="site"><p>lll.vn — Lắng nghe · Luận giải · Lòng an</p><p><a href="baiviet/">Bài viết</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a></p><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p><!--kiemKhach2344--></footer>
 <script>
 /*lichAm1533: chuyen trang lich am*/
 function jd(dd,mm,yy){var a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;return dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045}
@@ -122,7 +123,12 @@ function laMoney2138(t){var s=String(t||"").toLowerCase();
  var danh=grab(/(?:dành|tiết kiệm|có sẵn|đang có)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
  var coc=grab(/(?:đặt cọc|cọc)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/)||grab(/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)[^.]{0,16}?cọc/);
  var thang=grab(/(?:thuê|trả góp|chi cố định)[^.]{0,28}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/)||grab(/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/);
- return{danh:danh,coc:coc,thang:thang};}
+ /*khachThuLuan0503*/var gop=grab(/(?:góp|đầu tư|bỏ vốn)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
+ var chia=grab(/(?:hứa chia|chia|trả lại|hoàn lại)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/);
+ var luong=grab(/lương[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
+ var hanM=s.match(/(?:trả lời trước|hạn[^.]{0,20}?trước|trước ngày|hạn chót)[^0-9]{0,16}(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+ var nguoiM=s.match(/(em gái|anh trai|chị gái|em trai|anh rể|chị dâu|bạn thân|đối tác|chủ nhà|vợ|chồng)/);
+ return{danh:danh,coc:coc,thang:thang,gop:gop,chia:chia,luong:luong,han:hanM?hanM[1]+"/"+hanM[2]+"/"+hanM[3]:null,nguoi:nguoiM?nguoiM[1]:"phía bên kia"};}
 function laScore2138(d,m,y,birthYear){var i=info(d,m,y),wd=new Date(y,m-1,d).getDay(),score=0,why=[];
  var dayHours=i.gio.filter(function(c){var s=(c*2+23)%24;return s>=7&&s<=17;});
  score+=dayHours.length*2;why.push(dayHours.length+" giờ tốt ban ngày ("+dayHours.map(function(c){var s=(c*2+23)%24;return s+"h–"+((s+2)%24)+"h";}).join(", ")+") để con ký và xác nhận trong giờ làm việc");
@@ -141,14 +147,16 @@ function laChot2138(matter,a,b,birthYear){
  var lines=[];
  lines.push("<p><strong>Thầy chốt: con chọn đường "+(pickA?"A":"B")+" trước — "+nm(pick,pa)+".</strong> Ngày "+nm(other,po)+" con để dự phòng.</p>");
  lines.push("<p>Ngày thầy chốt có "+pick.why.join("; ")+". Ngày dự phòng có "+other.why.join("; ")+"."+(A.score===B.score?" Hai ngày ngang nhịp nhau nên thầy chốt ngày sớm hơn để con giữ việc trước hạn, không chờ tới sát hạn mới quyết.":"")+"</p>");
- var mo=laMoney2138(matter);
- if(mo.danh&&mo.coc){var con=mo.danh-mo.coc;
-  lines.push("<p>Tính bằng số con kể: con dành "+laFmt2138(mo.danh)+" triệu, đặt "+laFmt2138(mo.coc)+" triệu thì còn "+laFmt2138(con)+" triệu"+(mo.thang?" — đủ khoảng "+laFmt2138(con/mo.thang)+" tháng khoản "+laFmt2138(mo.thang)+" triệu/tháng con đang phải trả":"")+". Khoản còn lại này con giữ riêng làm dự phòng, không gộp vào tiền đặt.</p>");}
- lines.push("<p>Điều kiện duy nhất làm thầy đổi chốt: trước ngày "+pa.d+"/"+pa.m+"/"+pa.y+", phía bên kia xác nhận bằng văn bản giữ nguyên điều kiện tới ngày "+po.d+"/"+po.m+"/"+po.y+" và giấy tờ con cần đã đủ cả. Thiếu một trong hai, con giữ nguyên đường thầy đã chốt.</p>");
- lines.push("<p>Việc con làm tiếp trước ngày "+pa.d+"/"+pa.m+"/"+pa.y+": giữ văn bản ghi rõ số tiền và điều kiện đã thỏa thuận, đọc kỹ điều khoản mất tiền đặt, và hẹn ký trong một giờ tốt ban ngày của ngày thầy chốt.</p>");
- lines.push("<p>Dấu hiệu luận đúng: trước ngày "+po.d+"/"+po.m+"/"+po.y+", phía bên kia xác nhận đúng số tiền và điều kiện đã nói bằng văn bản, con ký xong trong giờ tốt ban ngày mà không phát sinh khoản mới.</p>");
- lines.push("<p>Dấu hiệu luận sai: phía bên kia đổi số tiền, rút ngắn hạn, hoặc giấy tờ thiếu mà không nói rõ ngày bổ sung. Thấy dấu này, con dừng ký, chưa đặt tiền, và hỏi lại thầy ngay trong ngày.</p>");
- lines.push("<p><strong>Thầy hỏi con:</strong> điều gì trong giấy tờ con chưa đọc kỹ mà nếu sai, con sẽ mất khoản tiền đã đặt?</p>");
+ var mo=laMoney2138(matter);/*khachThuLuan0503*/
+ var khoan=mo.coc||mo.gop,tenKhoan=mo.coc?"đặt cọc":"góp";
+ if(mo.danh&&khoan){var con=mo.danh-khoan;
+  lines.push("<p>Tính bằng số con kể: con dành "+laFmt2138(mo.danh)+" triệu, "+tenKhoan+" "+laFmt2138(khoan)+" triệu ("+laFmt2138(khoan/mo.danh*100)+"% khoản con dành) thì còn "+laFmt2138(con)+" triệu"+(mo.thang?" — đủ khoảng "+laFmt2138(con/mo.thang)+" tháng tiền thuê "+laFmt2138(mo.thang)+" triệu/tháng":"")+(mo.luong&&mo.thang?", lương dư sau tiền thuê khoảng "+laFmt2138(mo.luong-mo.thang)+" triệu/tháng":"")+(mo.gop&&mo.chia?", khoản góp hoàn vốn sau khoảng "+laFmt2138(mo.gop/mo.chia)+" tháng nếu "+mo.nguoi+" chia đúng "+laFmt2138(mo.chia)+" triệu/tháng như đã hứa":"")+". Khoản còn lại này con giữ riêng làm dự phòng, không gộp thêm vào khoản "+tenKhoan+".</p>");}
+ var hanTxt=mo.han||(pa.d+"/"+pa.m+"/"+pa.y);/*khachThuLuan0503*/
+ lines.push("<p>Điều kiện duy nhất làm thầy đổi chốt: trước ngày "+pa.d+"/"+pa.m+"/"+pa.y+", "+mo.nguoi+" xác nhận bằng văn bản giữ nguyên số tiền và điều kiện đã nói tới ngày "+pa.d+"/"+pa.m+"/"+pa.y+", và giấy tờ con cần đã đủ cả. Thiếu một trong hai, con giữ nguyên đường thầy đã chốt.</p>");
+ lines.push("<p>Việc con làm tiếp trước hạn "+hanTxt+": xin "+mo.nguoi+" văn bản ghi rõ"+(khoan?" số tiền "+tenKhoan+" "+laFmt2138(khoan)+" triệu":" số tiền")+" và điều kiện đã thỏa thuận"+(mo.chia?", gồm khoản chia "+laFmt2138(mo.chia)+" triệu/tháng và ngày bắt đầu chia":"")+", đọc kỹ điều khoản rút tiền, và hẹn ký trong một giờ tốt ban ngày của ngày thầy chốt.</p>");
+ lines.push("<p>Dấu hiệu luận đúng: trước hạn "+hanTxt+", "+mo.nguoi+" xác nhận đúng số tiền và điều kiện đã nói bằng văn bản, giấy tờ đủ, và con ký xong ngày "+pa.d+"/"+pa.m+"/"+pa.y+" trong giờ tốt ban ngày mà không phát sinh khoản mới.</p>");
+ lines.push("<p>Dấu hiệu luận sai: "+mo.nguoi+" đổi số tiền, rút ngắn hạn "+hanTxt+", hoặc giấy tờ thiếu mà không nói rõ ngày bổ sung. Thấy dấu này, con dừng ký, chưa chuyển tiền, và hỏi lại thầy ngay trong ngày.</p>");
+ lines.push("<p><strong>Thầy hỏi con:</strong> trước hạn "+hanTxt+", giấy tờ nào của "+mo.nguoi+" con chưa đọc kỹ mà nếu sai, con sẽ khó lấy lại khoản tiền của mình?</p>");
  return lines.join("");}
 function laParseDate2138(v){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;
  var y=+m[1],mo=+m[2],d=+m[3],dt=new Date(y,mo-1,d);
@@ -159,12 +167,12 @@ function laIso2138(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).p
 (function(){
  var ke=document.getElementById("laKe"),out=document.getElementById("laChotOut"),msg=document.getElementById("laChotMsg");
  var dA=document.getElementById("laNgayA"),dB=document.getElementById("laNgayB"),ns=document.getElementById("laNamSinh");
- function stale(){if(!out.hidden){out.hidden=true;out.removeAttribute("data-done");msg.textContent="Con vừa đổi điều đã ghi nên lời chốt cũ không còn khớp nữa. Con bấm Thầy chốt một ngày để thầy chốt lại nhé.";}}
- function crisis(on){document.getElementById("laCrisis2138").hidden=!on;
+ function stale(){var _n=document.getElementById("laNap0503");if(_n)_n.hidden=true;/*khachThuLuan0503*/if(!out.hidden){out.hidden=true;out.removeAttribute("data-done");msg.textContent="Con vừa đổi điều đã ghi nên lời chốt cũ không còn khớp nữa. Con bấm Thầy chốt một ngày để thầy chốt lại nhé.";}}
+ function crisis(on){var _cb0436=document.getElementById("laCrisis2138"),_was0436=!_cb0436.hidden;_cb0436.hidden=!on;/*kiemKhach0436*/
   document.getElementById("laDetail").style.display=on?"none":"";
   document.getElementById("laAsk").style.display=on?"none":"";
   document.querySelectorAll("[data-dh-share],.dhShare").forEach(function(el){el.style.display=on?"none":"";});
-  if(on){out.hidden=true;out.removeAttribute("data-done");document.getElementById("laCrisis2138").scrollIntoView({behavior:"smooth",block:"center"});}}
+  if(on){out.hidden=true;out.removeAttribute("data-done");if(!_was0436)_cb0436.scrollIntoView({behavior:"smooth",block:"center"});}}
  ke.addEventListener("input",function(){stale();crisis(laCrisis2138(ke.value));});
  [dA,dB,ns].forEach(function(el){el.addEventListener("input",function(){el.classList.remove("la-err");el.removeAttribute("aria-invalid");stale();});});
  var plus=new Date(sel.y,sel.m-1,sel.d+2);
@@ -180,7 +188,7 @@ function laIso2138(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).p
   if(a.d===b.d&&a.m===b.m&&a.y===b.y)return bad(dB,"Hai ngày con chọn đang trùng nhau. Con chọn ngày đường B khác ngày đường A giúp thầy nhé.");
   var by=ns.value.trim()?parseInt(ns.value,10):null;
   if(by&&(!/^\d{4}$/.test(ns.value.trim())||by<1900||by>now.getFullYear()))return bad(ns,"Năm sinh con ghi đủ bốn chữ số giúp thầy nhé, ví dụ 1989.");
-  msg.textContent="";out.innerHTML=laChot2138(ke.value.trim(),a,b,by);out.hidden=false;out.dataset.done="1";
+  msg.textContent="";out.innerHTML=laChot2138(ke.value.trim(),a,b,by);out.hidden=false;out.dataset.done="1";document.getElementById("laNap0503").hidden=false;/*khachThuLuan0503*/
   document.getElementById("laDetail").dataset.done="1";
   out.scrollIntoView({behavior:"smooth",block:"start"});};
  document.getElementById("laAsk").addEventListener("click",function(ev){
@@ -196,5 +204,5 @@ function laIso2138(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).p
 })();
 render();detail();
 </script>
-<script src="pwa.js?v=20261221kiemKhach1425" defer></script><script src="ui.js?v=20261221tachVietAnh2245" data-base="" defer></script><script src="share.js?v=20261221khachThuLuan2138" defer></script><script src="dai-tu.js?v=20261221kiemKhach2258" defer></script>
+<script src="pwa.js?v=20261221kiemKhach1425" defer></script><script src="ui.js?v=20261222tach3TheGioi2212" data-base="" defer></script><script src="share.js?v=20261222tach3TheGioi2212" defer></script><script src="dai-tu.js?v=20261222tach3TheGioi2212" defer></script>
 </body></html>

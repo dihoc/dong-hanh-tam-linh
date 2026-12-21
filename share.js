@@ -20,10 +20,9 @@
       /*kiemKhach2253: ma moi chi khi da dang nhap, khach chua dang nhap khong gan ma tu che vao link chia se*/
       var code = localStorage.getItem("dhtl_session") ? localStorage.getItem("dhtl_invite_code") : null;
       /*kiemKhach1013: chia se dung trang dang xem (bai viet/cong cu), bo query de khong lo cau hoi rieng, chi giu ma moi*/
+      /*tach3TheGioi2212: pathname da la the gioi (/ /en/ /cn/), khong gan ?lang=*/
       var u = location.origin + location.pathname;
-      var _lg = new URLSearchParams(location.search).get("lang");/*kiemKhach1420: ban be mo dung tieng trang dang xem*/
       var _qs = [];
-      if (_lg && ["en","th","ko","ja","es","fil","fr","hi","pt","zh-tw"].indexOf(_lg) > -1) _qs.push("lang=" + _lg);
       if (code) _qs.push("moi=" + encodeURIComponent(code));
       return _qs.length ? u + "?" + _qs.join("&") : u;
     } catch (e) { return "https://lll.vn/"; }
@@ -45,12 +44,17 @@
     if (!msg) return;
     msg.textContent = (dhLang() === "vi"
       ? "Máy chưa sao chép được giúp con. Con chép link này gửi bạn bè nhé: "
-      : "Copy did not work on this device. Please copy this link yourself: ") + url;
+      : dhLang() === "zh" ? "这台设备没能复制成功。请你自己复制这个链接："
+      : "Copy did not work on this device. Please copy this link yourself: ") + url;/*tach3TheGioi2212*/
     var r = msg.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight - 96) msg.scrollIntoView({behavior:"smooth",block:"center"});
   }
   /*kiemKhach0024: loi bao chia se theo tieng cua trang, khong tieng Viet tren trang ngoai ngu*/
-  function dhLang(){try{var m=location.pathname.match(/^\/(en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)(\/|$)/);if(m)return m[1];var q=new URLSearchParams(location.search).get("lang");if(q&&DH_T[q])return q;var h=(document.documentElement.lang||"").slice(0,2);if(DH_T[h])return h;}catch(e){}return "vi";}
+  /*tach3TheGioi2212: /en/ -> en, /cn/ -> zh, goc -> vi (?lang= chi du phong o goc)*/
+  function dhLang(){try{var seg=location.pathname.split("/")[1];
+   if(seg==="en")return "en";if(seg==="cn")return "zh";
+   var q=new URLSearchParams(location.search).get("lang");
+   if(q==="en")return "en";if(q==="zh"||q==="zh-tw")return "zh";}catch(e){}return "vi";}
   var DH_T={
    vi:{title:"Chia sẻ cho bạn bè cùng xem",copy:"Đã sao chép link. Con dán gửi bạn bè nhé.",invite:" Link này chưa kèm mã mời riêng của con; con đăng nhập rồi sao chép lại để nhận điểm khi người được mời tham gia nhé.",zalo:"Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé.",pick:"Con chọn Zalo trong bảng chia sẻ nhé.",tiktok:"Đã sao chép link. TikTok chưa cho chia sẻ thẳng từ đây: con đăng nhập TikTok, đăng video của con rồi dán link này vào phần mô tả nhé.",fb:"Chia sẻ Facebook",zl:"Chia sẻ Zalo",tt:"Chia sẻ TikTok",cp:"Sao chép link"},
    en:{title:"Share with your friends",copy:"Link copied. Paste it to send to your friends.",invite:" This link does not carry your own invite code yet; sign in and copy again to earn points when your friend joins.",zalo:"Link copied. If Zalo did not open at the right place, paste the link into your chat.",pick:"Choose Zalo in the share sheet.",tiktok:"Link copied. TikTok does not allow direct sharing from here: sign in to TikTok, post your video, then paste this link into the description.",fb:"Share on Facebook",zl:"Share on Zalo",tt:"Share on TikTok",cp:"Copy link"},
@@ -63,14 +67,16 @@
    hi:{title:"दोस्तों के साथ साझा करें",copy:"लिंक कॉपी हो गया। दोस्तों को भेजने के लिए इसे पेस्ट करें।",invite:" इस लिंक में अभी आपका अपना आमंत्रण कोड नहीं है; साइन इन करके फिर से कॉपी करें ताकि दोस्त के जुड़ने पर आपको अंक मिलें।",zalo:"लिंक कॉपी हो गया। अगर Zalo सही जगह नहीं खुला, तो लिंक को अपनी चैट में पेस्ट करें।",pick:"शेयर शीट में Zalo चुनें।",tiktok:"लिंक कॉपी हो गया। TikTok यहाँ से सीधे शेयर नहीं करने देता: TikTok में साइन इन करें, अपना वीडियो पोस्ट करें, फिर विवरण में यह लिंक पेस्ट करें।",fb:"Facebook पर शेयर करें",zl:"Zalo पर शेयर करें",tt:"TikTok पर शेयर करें",cp:"लिंक कॉपी करें"},
    pt:{title:"Compartilhe com seus amigos",copy:"Link copiado. Cole para enviar aos seus amigos.",invite:" Este link ainda não leva o seu código de convite; entre na conta e copie de novo para ganhar pontos quando seu amigo participar.",zalo:"Link copiado. Se o Zalo não abriu no lugar certo, cole o link na sua conversa.",pick:"Escolha o Zalo na folha de compartilhamento.",tiktok:"Link copiado. O TikTok não permite compartilhar direto daqui: entre no TikTok, poste seu vídeo e cole este link na descrição.",fb:"Compartilhar no Facebook",zl:"Compartilhar no Zalo",tt:"Compartilhar no TikTok",cp:"Copiar link"},
    "zh-tw":{title:"分享給朋友一起看",copy:"已複製連結，貼上傳給朋友吧。",invite:" 此連結尚未附上您的專屬邀請碼；登入後再複製一次，朋友加入時您就能得到點數。",zalo:"已複製連結。如果 Zalo 沒有開到正確位置，請把連結貼到對話裡。",pick:"請在分享選單中選擇 Zalo。",tiktok:"已複製連結。TikTok 目前無法直接從這裡分享：請登入 TikTok，發布您的影片，再把此連結貼到說明欄。",fb:"分享到 Facebook",zl:"分享到 Zalo",tt:"分享到 TikTok",cp:"複製連結"},/*kiemKhach0955*/
+   zh:{title:"分享给朋友一起看",copy:"已复制链接，粘贴发送给朋友吧。",invite:" 此链接尚未附上你的专属邀请码；登录后再复制一次，朋友加入时你就能得到点数。",zalo:"已复制链接。如果 Zalo 没有打开到正确位置，请把链接粘贴到对话里。",pick:"请在分享菜单中选择 Zalo。",tiktok:"已复制链接。TikTok 目前无法直接从这里分享：请登录 TikTok，发布你的视频，再把此链接粘贴到说明栏。",fb:"分享到 Facebook",zl:"分享到 Zalo",tt:"分享到 TikTok",cp:"复制链接"}/*tach3TheGioi2212*/
   };
-  var DH_PDF={vi:"Xuất PDF kết quả luận",en:"Export reading as PDF",th:"ส่งออกผลเป็น PDF",ko:"결과를 PDF로 내보내기",ja:"結果をPDFで保存",es:"Exportar resultado en PDF",fil:"I-export ang resulta bilang PDF",fr:"Exporter le résultat en PDF",hi:"परिणाम PDF में निकालें",pt:"Exportar resultado em PDF","zh-tw":"將結果匯出為 PDF"};/*xuatPdf1214*/
+  var DH_PDF={vi:"Xuất PDF kết quả luận",en:"Export reading as PDF",th:"ส่งออกผลเป็น PDF",ko:"결과를 PDF로 내보내기",ja:"結果をPDFで保存",es:"Exportar resultado en PDF",fil:"I-export ang resulta bilang PDF",fr:"Exporter le résultat en PDF",hi:"परिणाम PDF में निकालें",pt:"Exportar resultado em PDF","zh-tw":"將結果匯出為 PDF",zh:"将结果导出为 PDF"};/*tach3TheGioi2212 xuatPdf1214*/
   /*pdfKetQua1625: thay 16:25 21/12 — chi xuat PDF khi co ket qua luan, trang thuong khong gan nut PDF*/
   function dhT(){return DH_T[dhLang()]||DH_T.vi;}
   var BTN = "display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;border:0;color:#fff!important;text-align:center;opacity:1!important";
   window.dhShareBar = function (text, withPdf) {/*pdfKetQua1625: withPdf=false la khoi tinh trang thuong, khong nut PDF*/
     var u = shareUrl();
-    var q = encodeURIComponent(text || "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí");
+    var _def={vi:"Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí",en:"Calm Heart Guidance — a free reading every day",zh:"同行心灵 — 每天免费求一签"}[dhLang()];/*tach3TheGioi2212*/
+    var q = encodeURIComponent(text || _def);
     var ue = encodeURIComponent(u);
     return '<div class="dhShare"' + (withPdf === false ? '' : ' data-dh-result="1"') + ' data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831">' /*kiemKhach0832: khoi chia se tu mang the kem chu muc, tieu de khong tang hinh tren nen toi*/ /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
       + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">' + dhT().title + '</div>' /*kiemKhach0128: tieu de + nhan nut chia se theo tieng trang, ke ca khoi tinh trong HTML*/
@@ -88,12 +94,13 @@
   /*pdfKetQua1625: ket qua luan that dang hien + co chu moi co nut PDF; mau (samplePanel) khong tinh*/
   /*kiemKhach2130: tra ve chinh khoi ket qua de xuat PDF dung khoi do, khong chep nguyen main*/
   function dhReadingEl2130(){
-    var sels=["#toolResult","#palmResult","#queResult","#sdtResult","#sdtComboResult","#laSoOut","#ket","#kq[data-done]","#ngayPreview","#log","#xamResult",".tk-open","#laDetail[data-done]","#laChotOut[data-done]"/*khachThuLuan2138: PDF lich am chi sau khi khach chon ngay/chot ngay*/];
+    var sels=["#toolResult","#palmResult","#queResult","#sdtResult","#sdtComboResult","#laSoOut","#ket","#kq[data-done]","#log" /*khachThuLuan0438: ban xem truoc loi ke chon ngay chua phai ket qua luan, cam nut PDF*/,"#xamResult",".tk-open","#laDetail[data-done]","#laChotOut[data-done]","#luan2302[data-done]","#luan2342[data-done]"/*khachThuLuan2342: PDF bang tra chi sau khi co luan chot A/B*//*khachThuLuan2302: PDF nhat ky chi sau khi co luan A/B*//*khachThuLuan2138: PDF lich am chi sau khi khach chon ngay/chot ngay*/];
     for(var i=0;i<sels.length;i++){var els=document.querySelectorAll(sels[i]);
       for(var j=0;j<els.length;j++){var e=els[j];
         if(e.closest("#samplePanel"))continue;
         var t=(e.textContent||"").replace(/\s+/g," ").trim();
         if(t.length<100)continue;
+        if(/Thầy đang xem|Thầy đang thử lại|Con chờ thầy/.test(t)&&!/Dấu hiệu luận|Thầy chốt/.test(t))continue;/*khachThuLuan0038: dang cho luan chua phai ket qua, chua nut PDF*/
         var cs=window.getComputedStyle?getComputedStyle(e):null;
         if(e.hidden||(cs&&(cs.display==="none"||cs.visibility==="hidden")))continue;
         if(e.offsetParent===null&&cs&&cs.position!=="fixed")continue;
@@ -104,6 +111,7 @@
   /*shareFB1735*/
   function ensureBar(bar){
     if(!bar.getAttribute("data-dh-cream")){bar.setAttribute("data-dh-cream","1");bar.style.background="#FFFBF3";bar.style.color="#173831";bar.style.border="1px solid #e8dcc4";bar.style.borderRadius="14px";bar.style.padding="14px 12px";} /*kiemKhach0832: khoi tinh trong HTML cung the kem chu muc*/
+    bar.querySelectorAll("div").forEach(function(d){if(!d.querySelector("a,button")&&d.textContent.trim()===dhT().title){d.style.setProperty("color","#173831","important");d.style.setProperty("opacity","1","important");}}); /*khachThuLuan0006: tieu de chia se khong tang hinh tren nen toi trang chu*/
     var grid=bar.querySelector('div[style*="grid"]')||bar;
     function mk(tag,attrs,text,bg){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.textContent=text;e.style.cssText=BTN+";background:"+bg;return e;}
     if(!bar.querySelector('a[href*="facebook.com/sharer"]'))
@@ -139,7 +147,8 @@
    fr:{save:"Enregistrer / Imprimer le PDF",hint:"Sur le téléphone : touchez le bouton, puis choisissez Enregistrer dans Fichiers ou Partager → Imprimer.",none:"Il n’y a pas encore de lecture à l’écran à exporter. Terminez d’abord une lecture, puis touchez à nouveau.",blocked:"Votre appareil a bloqué la fenêtre d’impression, le PDF n’a donc pas été créé. Autorisez les nouvelles fenêtres pour cette page, puis touchez à nouveau.",foot:"À titre de réflexion seulement ; l’avenir n’est pas promis. Rédigé avec l’aide de l’intelligence artificielle. lll.vn"},
    hi:{save:"PDF सहेजें / प्रिंट करें",hint:"फ़ोन पर: बटन दबाएँ, फिर Save to Files या Share → Print चुनें।",none:"अभी स्क्रीन पर निर्यात करने के लिए कोई परिणाम नहीं है। पहले एक परिणाम पूरा करें, फिर दोबारा दबाएँ।",blocked:"आपके डिवाइस ने प्रिंट विंडो रोक दी, इसलिए PDF नहीं बना। इस पेज के लिए नई विंडो की अनुमति दें, फिर दोबारा दबाएँ।",foot:"केवल चिंतन के लिए; भविष्य का वादा नहीं है। कृत्रिम बुद्धिमत्ता की सहायता से तैयार किया गया। lll.vn"},
    pt:{save:"Guardar / Imprimir PDF",hint:"No telemóvel: toque no botão e escolha Guardar em Ficheiros ou Partilhar → Imprimir.",none:"Ainda não há uma leitura no ecrã para exportar. Conclua primeiro uma leitura e toque novamente.",blocked:"O seu dispositivo bloqueou a janela de impressão, por isso o PDF não foi criado. Permita janelas novas nesta página e toque novamente.",foot:"Apenas para reflexão; não promete o futuro. Redigido com apoio de inteligência artificial. lll.vn"},
-   "zh-tw":{save:"儲存 / 列印 PDF",hint:"在手機上：點按按鈕，然後選擇「儲存到檔案」或「分享 → 列印」。",none:"畫面上還沒有可匯出的結果。請先完成一次解讀，再點按一次。",blocked:"您的裝置封鎖了列印視窗，因此尚未建立 PDF。請允許此頁面開啟新視窗，再點按一次。",foot:"僅供參考反思，不保證未來。由人工智慧協助撰寫。lll.vn"}
+   "zh-tw":{save:"儲存 / 列印 PDF",hint:"在手機上：點按按鈕，然後選擇「儲存到檔案」或「分享 → 列印」。",none:"畫面上還沒有可匯出的結果。請先完成一次解讀，再點按一次。",blocked:"您的裝置封鎖了列印視窗，因此尚未建立 PDF。請允許此頁面開啟新視窗，再點按一次。",foot:"僅供參考反思，不保證未來。由人工智慧協助撰寫。lll.vn"},
+   zh:{save:"保存 / 打印 PDF",hint:"在手机上：点按按钮，然后选择“保存到文件”或“分享 → 打印”。",none:"画面上还没有可导出的结果。请先完成一次解读，再点按一次。",blocked:"你的设备拦截了打印窗口，因此尚未生成 PDF。请允许此页面打开新窗口，再点按一次。",foot:"仅供参考反思，不保证未来。由人工智能协助撰写。lll.vn"}/*tach3TheGioi2212*/
   };
   function dhPdfMsg2130(ev,text){
     var btn=ev&&ev.currentTarget?ev.currentTarget:null;
@@ -157,11 +166,11 @@
     c.querySelectorAll("[hidden]").forEach(function(e){e.remove();});
     var title=((document.querySelector("h1")||{}).textContent||document.title||"Kết quả luận").replace(/\s+/g," ").trim();
     var escTitle=title.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    var loc={vi:"vi-VN",en:"en-GB",th:"th-TH",ko:"ko-KR",ja:"ja-JP",es:"es-ES",fil:"fil-PH",fr:"fr-FR",hi:"hi-IN",pt:"pt-PT","zh-tw":"zh-TW"}[lang]||"vi-VN";
+    var loc={vi:"vi-VN",en:"en-GB",th:"th-TH",ko:"ko-KR",ja:"ja-JP",es:"es-ES",fil:"fil-PH",fr:"fr-FR",hi:"hi-IN",pt:"pt-PT","zh-tw":"zh-TW",zh:"zh-CN"}[lang]||"vi-VN";/*tach3TheGioi2212*/
     var date=new Date().toLocaleDateString(loc);
     var w=window.open("","_blank");
     if(!w){dhPdfMsg2130(ev,T.blocked);return;}
-    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">'+T.save+'</button><div>'+T.hint+'</div></div><div class="head"><div class="brand">Đồng Hành Tâm Linh · lll.vn</div><div class="slogan">Lắng nghe · Luận giải · Lòng an</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
+    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">'+T.save+'</button><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Read · Rest at ease":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
     w.document.close();
     setTimeout(function(){try{w.focus();w.print();}catch(e){}},600);
   }
@@ -194,7 +203,7 @@
       var zl = bar.querySelector("[data-dh-zalo]");
       if (zl) zl.onclick = function () {
         var url = shareUrl();
-        var text = "Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí";
+        var text = {vi:"Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí",en:"Calm Heart Guidance — a free reading every day",zh:"同行心灵 — 每天免费求一签"}[dhLang()];/*tach3TheGioi2212*/
         try { text = decodeURIComponent(bar.getAttribute("data-dh-text") || "") || text; } catch (e) {}
         function fallback() {
           /*kiemKhach2253: button-share.zalo.me hong DNS, khong mo trang chet; sao chep link de con dan vao Zalo*/

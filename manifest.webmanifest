@@ -1,7 +1,7 @@
 {
   "name": "Đồng Hành Tâm Linh",
   "short_name": "Đồng Hành",
-  "description": "Đồng hành nhẹ nhàng, giúp bạn vững lòng trước mỗi quyết định.",
+  "description": "Đồng Hành Tâm Linh — Lắng nghe · Luận giải · Lòng an.",
   "lang": "vi-VN",
   "start_url": "/",
   "scope": "/",
@@ -46,8 +46,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Xem Tarot online",
-      "short_name": "Tarot",
+      "name": "Xem ba lá của con",
+      "short_name": "Ba lá",
       "url": "/tarot-online.html?nguon=manifest",
       "icons": [
         {
@@ -58,8 +58,8 @@
       ]
     },
     {
-      "name": "Xem tử vi online",
-      "short_name": "Tử vi",
+      "name": "Lá số của con",
+      "short_name": "Lá số",
       "url": "/tu-vi-online.html?nguon=manifest",
       "icons": [
         {
@@ -70,8 +70,8 @@
       ]
     },
     {
-      "name": "Thần số học online",
-      "short_name": "Thần số",
+      "name": "Con số của con",
+      "short_name": "Con số",
       "url": "/than-so-hoc-online.html?nguon=manifest",
       "icons": [
         {
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "Xem số điện thoại hợp mệnh",
+      "name": "Xem số điện thoại của con",
       "short_name": "Số điện thoại",
       "url": "/xem-so-dien-thoai-hop-menh.html?nguon=manifest",
       "icons": [

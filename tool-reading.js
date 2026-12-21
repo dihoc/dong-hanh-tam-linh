@@ -4,6 +4,13 @@
 (function(){
 "use strict";
 var API="https://api.lll.vn";
+/*tach3TheGioi2212: link o lai the gioi, luan gui may chu zh-tw cho /cn/*/
+var _segTR=location.pathname.split("/")[1];
+var _worldTR=_segTR==="en"?"en":_segTR==="cn"?"zh":"vi";
+var _wprefixTR=_worldTR==="en"?"/en/":_worldTR==="zh"?"/cn/":"/";
+var _serverLangTR=_worldTR==="zh"?"zh-tw":_worldTR;
+if(_worldTR==="vi"){try{var _qTR=new URLSearchParams(location.search).get("lang");
+ if(_qTR==="en")_serverLangTR="en";else if(_qTR==="zh"||_qTR==="zh-tw")_serverLangTR="zh-tw";}catch(e){}}
 var SUGGESTIONS={
  dream:["Hình ảnh nào trong mơ thầy thấy quan trọng nhất?","Giấc mơ này nhắc con điều gì trong tuần này?","Con nên làm gì để ngủ yên hơn?"],
  cards:["Ba lá này, điều gì làm lòng con nặng nhất?","Con nên quyết việc này khi nào thì nhẹ lòng?","Bước nhỏ đầu tiên thầy khuyên con là gì?"],
@@ -28,8 +35,8 @@ window.DHToolReading={
    try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/
    box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
     +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
-    +'<a href="tai-khoan.html">Đăng nhập</a>'
-    +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
+    +'<a href="'+_wprefixTR+'tai-khoan.html">Đăng nhập</a>'
+    +'<a class="alt" href="'+_wprefixTR+'tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
    box.scrollIntoView({behavior:"smooth",block:"center"});
   }
   function render(data){
@@ -59,8 +66,8 @@ window.DHToolReading={
     +'<div class="palmCard" id="toolFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
     +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
       +'<p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p>'
-      +'<a href="tai-khoan.html">Đăng nhập</a>'
-      +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':"")
+      +'<a href="'+_wprefixTR+'tai-khoan.html">Đăng nhập</a>'
+      +'<a class="alt" href="'+_wprefixTR+'tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':"")
     +'<p class="palmNote">Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm.</p>'/*kiemKhach1634: gia tren hang chip*/
     +sugs
     +'<label for="toolAsk" style="font-weight:700">Hoặc con tự hỏi thầy</label>'
@@ -103,10 +110,10 @@ window.DHToolReading={
    var ta=document.getElementById("toolAsk"),q=ta.value.trim();
    var box=document.getElementById("toolFuBox");confirmQ=null;
    if(dhCrisis1140(q)){/*kiemKhach1140: khung hoang truoc cau ngan, khong bao oan tu van/tu hai nam*/
-    hideReading1412();/*kiemKhach1412*/box.innerHTML='<div class="palmLogin"><p>Thầy ở đây với con. Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p></div>';
+    hideReading1412();/*kiemKhach1412*/box.innerHTML='<div class="palmLogin"><p>Thầy ở đây với con. Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">Con gọi cấp cứu 115 ngay nhé</a></div>';/*kiemKhach2329*/
     box.scrollIntoView({behavior:"smooth",block:"center"});return;
    }
-   if(q.split(/\s+/).filter(Boolean).length<4){
+   if(_worldTR==="zh"?q.replace(/\s+/g,"").length<6:q.split(/\s+/).filter(Boolean).length<4){/*tach3TheGioi2212*/
     box.innerHTML='<p id="palmMsg">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con viết câu hỏi giúp thầy nhé.")+'</p>';
     ta.style.setProperty("border","3px solid #A33E22","important");ta.setAttribute("aria-invalid","true");
     ta.focus({preventScroll:true});ta.scrollIntoView({behavior:"smooth",block:"center"});return;
@@ -125,7 +132,7 @@ window.DHToolReading={
     if(!d||!d.ok||!d.user){loginBox(q,box);return;}
     var bal=d.user.points;if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return;}/*kiemKhach1412: so du sai kieu khong dua vao hop xac nhan*/
     if(bal<10){
-     box.innerHTML='<div class="palmLogin"><p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Con vào mục Điểm nhận điểm miễn phí mỗi ngày nhé. Câu hỏi của con thầy giữ nguyên.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';
+     box.innerHTML='<div class="palmLogin"><p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Con vào mục Điểm nhận điểm miễn phí mỗi ngày nhé. Câu hỏi của con thầy giữ nguyên.</p><a href="'+_wprefixTR+'diem.html">Nhận điểm miễn phí</a></div>';
      box.scrollIntoView({behavior:"smooth",block:"center"});return;
     }
     box.innerHTML='<div class="palmLogin"><p><b>'+esc(q)+'</b></p>'
@@ -160,7 +167,7 @@ window.DHToolReading={
    var _ca1328=new AbortController();var _ta1328=setTimeout(function(){_ca1328.abort();},35000);/*kiemKhach1328: hoi them cho 35s, thu lai cung ma*/
    fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+_tokSend1952},/*kiemKhach1952*/
-    body:JSON.stringify({history:hist,followupRef:fuRef})})
+    body:JSON.stringify({history:hist,followupRef:fuRef,lang:_serverLangTR})/*tach3TheGioi2212*/})
    .then(function(r){clearTimeout(_ta1328);return r.json().then(function(d){return{s:r.status,d:d};});})
    .then(function(x){
     fuBusy=false;
@@ -180,7 +187,7 @@ window.DHToolReading={
     }
     if(x.s===401){loginBox(q,box);return;}
     if(x.d&&x.d.error==="insufficient"){
-     box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?"Con đang còn "+x.d.balance+" điểm, chưa đủ một lượt hỏi thêm."/*kiemKhach1543*/:"Con chưa đủ điểm cho một lượt hỏi thêm.")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return;/*kiemKhach1412*/
+     box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?"Con đang còn "+x.d.balance+" điểm, chưa đủ một lượt hỏi thêm."/*kiemKhach1543*/:"Con chưa đủ điểm cho một lượt hỏi thêm.")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="'+_wprefixTR+'diem.html">Nhận điểm miễn phí</a></div>';return;/*kiemKhach1412*/
     }
     box.innerHTML='<p id="palmMsg">Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';/*fixToanBo2121*/
    })
