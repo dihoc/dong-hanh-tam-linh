@@ -96,7 +96,7 @@ document.addEventListener("click",function(ev){
  if(href.indexOf("../")===0)return;
  if(a.closest("nav,footer,.dt-bottomnav,#navAsk"))return;
  var label=(a.textContent||"").trim();
- if(!/hỏi thêm|Hỏi thầy về|Hỏi thầy thêm/i.test(label))return;
+ if(!/hỏi thêm|Hỏi thầy về|Hỏi thầy thêm|Sang hỏi thầy/i.test(label))return;/*hoiThemTaiCho2205*/
  ev.preventDefault();ev.stopPropagation();
  var old=document.getElementById("dhHoiThemTaiCho");
  if(old){old.scrollIntoView({behavior:"smooth",block:"center"});var t0=old.querySelector("textarea");if(t0)t0.focus({preventScroll:true});return;}

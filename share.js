@@ -88,7 +88,7 @@
   /*pdfKetQua1625: ket qua luan that dang hien + co chu moi co nut PDF; mau (samplePanel) khong tinh*/
   /*kiemKhach2130: tra ve chinh khoi ket qua de xuat PDF dung khoi do, khong chep nguyen main*/
   function dhReadingEl2130(){
-    var sels=["#toolResult","#palmResult","#queResult","#sdtResult","#sdtComboResult","#laSoOut","#ket","#kq[data-done]","#ngayPreview","#log","#xamResult",".tk-open"];
+    var sels=["#toolResult","#palmResult","#queResult","#sdtResult","#sdtComboResult","#laSoOut","#ket","#kq[data-done]","#ngayPreview","#log","#xamResult",".tk-open","#laDetail[data-done]","#laChotOut[data-done]"/*khachThuLuan2138: PDF lich am chi sau khi khach chon ngay/chot ngay*/];
     for(var i=0;i<sels.length;i++){var els=document.querySelectorAll(sels[i]);
       for(var j=0;j<els.length;j++){var e=els[j];
         if(e.closest("#samplePanel"))continue;

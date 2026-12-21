@@ -194,8 +194,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}
 body:not(.kb) .composer{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 body.kb .composer{bottom:0!important}
-</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="dai-tu.css?v=20261221napNgang2112"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css may tinh*/body.homeApp{background:#FFFBF3!important}/*khachThuLuan1702 khoi phuc kiemKhach1928*/#log .msg{max-width:100%!important;background:#fff!important;color:#173831!important}</style></head><body class="homeApp">
-<main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Hỏi một việc của con</h1><p class="note" style="font-size:17px;line-height:1.6;color:#173831!important;margin:0 0 12px"><!--motViec1750-->Con kể một việc đang làm con băn khoăn, theo cách của con. Thầy trả lời thẳng việc đó trước, rồi chỉ con một đến ba việc làm được ngay. Lượt đầu miễn phí, hỏi sâu thêm mỗi lượt 10 điểm, đọc lại lời thầy đã trả không trừ điểm. Con đăng ký tài khoản mới được thầy tặng 30 điểm.<!--kiemKhach0905--> Điều con kể được gửi tới dịch vụ AI của Google để soạn câu trả lời; đăng nhập thì cuộc trò chuyện lưu trong tài khoản của con, con xoá được bất cứ lúc nào.</p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
+</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="dai-tu.css?v=20261221napNgang2112"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css may tinh*/body.homeApp{background:#FFFBF3!important}/*khachThuLuan1702 khoi phuc kiemKhach1928*/#log .msg{max-width:100%!important;background:#fff!important;color:#173831!important}<style>/*gonHoiThay2154: man dau gon, video nho, viec chinh truoc*/.stage{max-height:34dvh!important;aspect-ratio:16/10!important}.chipsNote{flex:1 1 100%;font-weight:700;color:#173831}details.gonPhu{margin:14px 0;border-top:1px solid #E4D9C4;padding-top:6px}details.gonPhu>summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:17px;color:#173831;cursor:pointer}#log .msg.old{display:none}#log.showHist .msg.old{display:block}#histBtn{min-height:52px;padding:8px 20px;margin:10px 0 2px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#A33E22;font-size:17px;font-weight:800;cursor:pointer}#histBtn[hidden]{display:none!important}</style></head><body class="homeApp">
+<main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Hỏi một việc của con</h1><p class="note" style="font-size:17px;line-height:1.55;color:#173831!important;margin:0 0 10px"><!--gonHoiThay2154-->Con kể một việc đang băn khoăn. <b>Lượt đầu miễn phí</b>, hỏi sâu thêm mỗi lượt 10 điểm. Điều con kể được gửi tới dịch vụ AI của Google để soạn câu trả lời.</p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
   <section class="stage" aria-label="Vị thầy Đồng Hành">
     <img id="poster" class="still on" src="" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high"><script src="assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
     <img id="stillThreeQuarter" class="still" alt="" aria-hidden="true">
@@ -229,9 +229,10 @@ body.kb .composer{bottom:0!important}
     <button id="crisisOk" type="button">Con đã ổn hơn</button>
   </div>
 
+  <button id="histBtn" type="button" aria-expanded="false" aria-controls="log" hidden>Lịch sử hỏi</button><!--lichSuHoi2155: lich su cu thu sau nut, bam moi xo ra xem-->
   <div id="log" aria-live="polite"></div>
 
-  <div class="chips" id="chips"><span class="chipsNote">Con chọn một ý để bắt đầu nhé, lượt đầu miễn phí:</span>
+  <div class="chips" id="chips"><span class="chipsNote">Chọn một ý, hoặc kể việc của con:</span>
     <button type="button">Tháng tới con có xin được việc không?</button>
     <button type="button">Con đang phân vân có nên đổi việc không</button>
     <button type="button">Việc tiền bạc này con nên quyết thế nào?</button>
@@ -245,6 +246,7 @@ body.kb .composer{bottom:0!important}
   <p id="composerMsg" aria-live="polite"></p>
   <p class="note" id="voiceNote"></p>
   <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
+  <details class="gonPhu" id="viecKhac"><summary>Việc khác: đăng nhập, hôm nay của con, riêng tư</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
     <button id="todayBtn" type="button" aria-expanded="false">Hôm nay của con</button>
@@ -253,6 +255,7 @@ body.kb .composer{bottom:0!important}
   <section id="guestBox" style="background:#fffdf6;border:1px solid #ddd2bf;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
   <p class="note">Điều con kể được gửi tới dịch vụ AI của Google, tên là Gemini, để soạn câu trả lời cho con. Thầy không bán chuyện của con. Con đừng kể mật khẩu hay số giấy tờ quan trọng ở đây nhé. Vị thầy trên trang là trợ lý AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
+  </details>
 </main>
 <footer class="site" style="background:#FFFBF3;color:#3d554a;border-top:1px solid #E4D9C4;padding:14px 16px 18px;margin-top:18px;text-align:center"><!--kiemKhach0108: chan trang phap ly + khai bao AI nhu trang con khac-->
 <p style="margin:0 0 6px"><b>Đồng Hành Tâm Linh</b> — Đồng hành cùng con trước mỗi quyết định.</p>
@@ -449,6 +452,10 @@ if("IntersectionObserver" in window){
     {threshold:0.15}).observe(document.querySelector(".stage"));
 }
 
+/*lichSuHoi2155: nut Lich su hoi chi hien khi co tin cu, bam moi xo/thu*/
+function syncHistBtn(){const b=$("histBtn");if(!b)return;const n=log.querySelectorAll(".msg.old").length;b.hidden=!n;if(!n){log.classList.remove("showHist");b.setAttribute("aria-expanded","false");b.textContent="Lịch sử hỏi";}}
+(function(){const b=$("histBtn");if(!b)return;b.onclick=()=>{const open=log.classList.toggle("showHist");b.setAttribute("aria-expanded",open?"true":"false");b.textContent=open?"Thu lại lịch sử hỏi":"Lịch sử hỏi";if(open)b.scrollIntoView({block:"start"});};
+new MutationObserver(()=>syncHistBtn()).observe(log,{childList:true});})();
 function addMsg(role,text,old){
   const d=document.createElement("div");
   d.className="msg "+(role==="user"?"user":"teacher")+(old?" old":"");
@@ -1828,5 +1835,5 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach2130" defer></script>
-<script src="dai-tu.js?v=20261221hoiThemTaiCho2152" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body>
+<script src="dai-tu.js?v=20261221hoiThemTaiCho2205" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body>
 </html>
