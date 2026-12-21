@@ -21,7 +21,11 @@
       var code = localStorage.getItem("dhtl_session") ? localStorage.getItem("dhtl_invite_code") : null;
       /*kiemKhach1013: chia se dung trang dang xem (bai viet/cong cu), bo query de khong lo cau hoi rieng, chi giu ma moi*/
       var u = location.origin + location.pathname;
-      return code ? u + "?moi=" + encodeURIComponent(code) : u;
+      var _lg = new URLSearchParams(location.search).get("lang");/*kiemKhach1420: ban be mo dung tieng trang dang xem*/
+      var _qs = [];
+      if (_lg && ["en","th","ko","ja","es","fil","fr","hi","pt","zh-tw"].indexOf(_lg) > -1) _qs.push("lang=" + _lg);
+      if (code) _qs.push("moi=" + encodeURIComponent(code));
+      return _qs.length ? u + "?" + _qs.join("&") : u;
     } catch (e) { return "https://lll.vn/"; }
   }
   function copyText(t, done) {
@@ -29,12 +33,21 @@
       var ta = document.createElement("textarea");
       ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      ta.remove(); done();
+      var ok = false;/*kiemKhach1420: sao chep hong bao that, khong bao da sao chep*/
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done(ok);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(done, fallback);
+      navigator.clipboard.writeText(t).then(function(){done(true);}, fallback);
     } else fallback();
+  }
+  function copyFailMsg(msg, url) {/*kiemKhach1420*/
+    if (!msg) return;
+    msg.textContent = (dhLang() === "vi"
+      ? "Máy chưa sao chép được giúp con. Con chép link này gửi bạn bè nhé: "
+      : "Copy did not work on this device. Please copy this link yourself: ") + url;
+    var r = msg.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight - 96) msg.scrollIntoView({behavior:"smooth",block:"center"});
   }
   /*kiemKhach0024: loi bao chia se theo tieng cua trang, khong tieng Viet tren trang ngoai ngu*/
   function dhLang(){try{var m=location.pathname.match(/^\/(en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)(\/|$)/);if(m)return m[1];var q=new URLSearchParams(location.search).get("lang");if(q&&DH_T[q])return q;var h=(document.documentElement.lang||"").slice(0,2);if(DH_T[h])return h;}catch(e){}return "vi";}
@@ -125,7 +138,8 @@
       var pdfBtn = bar.querySelector("[data-dh-pdf]"); if(pdfBtn)pdfBtn.onclick=dhExportPdf;/*xuatPdf1214*/
       var copyBtn = bar.querySelector("[data-dh-copy]");
       if (copyBtn) copyBtn.onclick = function () {
-        copyText(shareUrl(), function () {
+        copyText(shareUrl(), function (ok) {
+          if (!ok) { copyFailMsg(msg, shareUrl()); return; }/*kiemKhach1420*/
           if (msg) { msg.textContent = dhT().copy + (shareUrl().indexOf("moi=") > -1 ? "" : dhT().invite); /*kiemKhach1843*/ (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
         });
       };
@@ -136,7 +150,8 @@
         try { text = decodeURIComponent(bar.getAttribute("data-dh-text") || "") || text; } catch (e) {}
         function fallback() {
           /*kiemKhach2253: button-share.zalo.me hong DNS, khong mo trang chet; sao chep link de con dan vao Zalo*/
-          copyText(url, function () {
+          copyText(url, function (ok) {
+            if (!ok) { copyFailMsg(msg, url); return; }/*kiemKhach1420*/
             if (msg) { msg.textContent = dhT().zalo; (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; }
           });
         }
@@ -152,9 +167,10 @@
       };
       var tt = bar.querySelector("[data-dh-tiktok]");
       if (tt) tt.onclick = function () {
-        copyText(shareUrl(), function () {
+        window.open("https://www.tiktok.com/upload", "_blank", "noopener");/*kiemKhach1420: mo trong cu bam, cho sao chep xong moi mo bi chan popup*/
+        copyText(shareUrl(), function (ok) {
+          if (!ok) { copyFailMsg(msg, shareUrl()); return; }
           if (msg) msg.textContent = dhT().tiktok; /*kiemKhach1843*/
-          window.open("https://www.tiktok.com/upload", "_blank", "noopener");
         });
       };
     });

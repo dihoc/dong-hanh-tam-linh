@@ -4,7 +4,7 @@
 "use strict";
 if(window.__daiTu1840)return;window.__daiTu1840=1;
 var path=location.pathname;
-var inSub=/\/(baiviet|en|th|ko|ja|es)\//.test(path);
+var inSub=/\/(baiviet|en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(path);/*kiemKhach1420: du 10 tieng, link thanh tren dung goc*/
 var root=inSub?"../":"";
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
 /* thanh trên máy tính */
@@ -22,11 +22,12 @@ if(/xem-que\.html$/.test(path)){
     /*kiemKhach2200: tim theo chu trong the viec, co loi bao khi khong thay*/
     var msg=el('<p class="dt-search-msg" aria-live="polite" style="display:none;font-weight:700"></p>');
     s.appendChild(msg);
+    function norm1420(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}/*kiemKhach1420: go khong dau van khop*/
     s.querySelector("input").addEventListener("input",function(e){
-      var q=e.target.value.trim().toLowerCase().replace(/công việc/g,"việc"),shown=0;
-      var toks=q.split(/\s+/).filter(function(w){return w.length>1;});
+      var q=norm1420(e.target.value.trim()).replace(/cong viec/g,"viec"),shown=0;
+      var toks=q.split(/\s+/).filter(function(w){return w.length>0;});/*kiemKhach1420: go 1 chu khong an het the*/
       document.querySelectorAll("main .card").forEach(function(c){
-        var t=(c.textContent||"").toLowerCase();
+        var t=norm1420(c.textContent||"");
         var hit=toks.filter(function(w){return t.indexOf(w)>=0;}).length;
         var ok=!q||hit>=Math.max(1,Math.ceil(toks.length/2)); /*kiemKhach2200b: khop theo tung chu, "cong viec moi" van ra the viec can quyet som*/
         c.style.display=ok?"":"none";if(ok)shown++;
