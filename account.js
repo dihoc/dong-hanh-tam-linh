@@ -92,6 +92,7 @@
   function saveSession(token, email, points, profile) {
     try { localStorage.setItem(SESSION_KEY, token); localStorage.removeItem('dhtl_token'); } catch (e) {}
     var a = lsGet(ACCOUNT_KEY, {}) || {};
+    if (a.email && email && a.email !== email) { try { localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); } catch (e) {} } /*kiemKhach1644: doi tai khoan khong keo ma moi/token nap cua tai khoan cu*/
     a.email = email; a.points = points;
     if (profile) { a.name = profile.name || ''; a.birthdate = profile.birthdate || '';
       a.provider = profile.provider || 'email'; a.hasGoogle = !!profile.hasGoogle; }
@@ -99,7 +100,7 @@
   }
   function profile() { return lsGet(ACCOUNT_KEY, {}) || {}; }
   function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem('dhtl_token'); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); } catch (e) {}
+    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem('dhtl_token'); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); } catch (e) {} /*kiemKhach1644: dang xuat xoa ma moi + token/don nap cho, tai khoan sau khong dung lai cua tai khoan truoc*/
   }
   function isLoggedIn() { return !!session(); }
   function anonId() {
@@ -672,16 +673,17 @@
       var btn = document.getElementById('acctCheckin');
       function done() { btn.disabled = true; btn.textContent = 'Hôm nay con đã nhận 2 điểm rồi'; }
       api('/wallet/checkin').then(function (d) {
-        if (typeof d.balance === 'number') {
+        if (typeof d.balance === 'number' && isFinite(d.balance) && d.balance >= 0) { /*kiemKhach1644*/
           setServerBalance(d.balance);
           document.getElementById('acctPoints').textContent = d.balance + ' điểm';
         }
         var key = vnToday1345(); /*kiemKhach1345*/
-        if ((d.days || []).indexOf(key) >= 0) done();
+        if (Array.isArray(d.days) && d.days.indexOf(key) >= 0) done(); /*kiemKhach1644: days sai kieu khong vo loader*/
       }).catch(function () {});
       btn.onclick = function () {
         btn.disabled = true; btn.textContent = 'Thầy đang tặng điểm cho con…';
         api('/wallet/checkin', { method: 'POST', body: {} }).then(function (d) {
+          if (!d || typeof d.balance !== 'number' || !isFinite(d.balance) || d.balance < 0) { btn.disabled = false; btn.textContent = 'Nhận 2 điểm hôm nay'; say('Thầy chưa cộng được điểm danh lúc này con ạ. Con thử lại sau ít phút nhé.'); return; } /*kiemKhach1644: phan hoi sai kieu khong render undefined*/
           setServerBalance(d.balance);
           document.getElementById('acctPoints').textContent = d.balance + ' điểm';
           done();
@@ -701,15 +703,17 @@
       var code = null;
       copyBtn.disabled = true;
       api('/referral/me').then(function (d) {
+        if (!d || typeof d.code !== 'string' || !d.code) throw new Error('bad_referral'); /*kiemKhach1644: ma moi sai kieu khong hien undefined*/
         code = d.code;
         codeEl.textContent = code;
         copyBtn.disabled = false;
-        if (typeof d.balance === 'number') {
+        if (typeof d.balance === 'number' && isFinite(d.balance) && d.balance >= 0) { /*kiemKhach1644*/
           setServerBalance(d.balance);
           document.getElementById('acctPoints').textContent = d.balance + ' điểm';
         }
-        statsEl.textContent = 'Tháng này con đã nhận ' + d.monthEarned + '/' + d.monthCap +
-          ' điểm từ chia sẻ và mời bạn bè. Con đã mời ' + d.invitedCredited + ' người bạn mới.';
+        var so1644 = function (x) { return (typeof x === 'number' && isFinite(x) && x >= 0) ? x : 0; }; /*kiemKhach1644: thong ke sai kieu khong hien undefined/NaN*/
+        statsEl.textContent = 'Tháng này con đã nhận ' + so1644(d.monthEarned) + '/' + so1644(d.monthCap) +
+          ' điểm từ chia sẻ và mời bạn bè. Con đã mời ' + so1644(d.invitedCredited) + ' người bạn mới.';
       }).catch(function () {
         codeEl.textContent = 'Thầy chưa lấy được mã mời lúc này';
         statsEl.textContent = 'Con tải lại trang sau ít phút giúp thầy nhé.';

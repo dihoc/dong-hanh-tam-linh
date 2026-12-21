@@ -790,7 +790,7 @@ function init(cv, mini) {
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : (quality.level === 2 || idleScene) ? 6 : 3) === 1))
       renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
-    if (frameNo % 90 === 0) fbSync(); /*ongLuonHien0724: canvas den thi an canvas, ong van hien*/
+    if (frameNo === 1 || frameNo % 90 === 0) fbSync(); /*raSoatNgoai1652: khung dau tien go trang thai cho ngay*/ /*ongLuonHien0724: canvas den thi an canvas, ong van hien*/
     const busy = !reduced || shakeTarget || shake > 0.01 ||
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1);
     if (busy && visible && !document.hidden && !ctxLost) { rafOn = true; requestAnimationFrame(frame); }

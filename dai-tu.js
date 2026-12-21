@@ -27,8 +27,8 @@ if(/xem-que\.html$/.test(path)){
       var q=norm1420(e.target.value.trim()).replace(/cong viec/g,"viec"),shown=0;
       var toks=q.split(/\s+/).filter(function(w){return w.length>0;});/*kiemKhach1420: go 1 chu khong an het the*/
       document.querySelectorAll("main .card").forEach(function(c){
-        var t=norm1420(c.textContent||"");
-        var hit=toks.filter(function(w){return t.indexOf(w)>=0;}).length;
+        var t=" "+norm1420(c.textContent||"").replace(/[^a-z0-9]+/g," ")+" ";/*kiemKhach1705: tron tu, "ngu" khong khop "nguoi"*/
+        var hit=toks.filter(function(w){return t.indexOf(" "+w+" ")>=0;}).length;
         var ok=!q||hit>=Math.max(1,Math.ceil(toks.length/2)); /*kiemKhach2200b: khop theo tung chu, "cong viec moi" van ra the viec can quyet som*/
         c.style.display=ok?"":"none";if(ok)shown++;
       });
@@ -64,3 +64,16 @@ if(/\/baiviet\/.+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)
     art.appendChild(box);}
 }
 })();
+
+/*raSoatNgoai1652: dua nut nap len sau tieu de, van de thay ma khong che thao tac*/
+(function(){var nap=document.querySelector(".dh-nap-trong");if(!nap)return;
+var anchor=document.querySelector("main .dt-chips,main .dt-steps,main h1");
+if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(nap,anchor.nextSibling);})();
+/*raSoatNgoai1652: nhan noi luu ngay gio sinh ngay tren form la so*/
+if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-luu-sinh")){
+ var st=document.querySelector("main .dt-steps,main h1");
+ if(st){var note=document.createElement("p");note.className="dh-luu-sinh";
+ note.textContent="Ngày giờ sinh con nhập được lưu trên máy này; khi con đăng nhập, thầy lưu trong tài khoản của con để lần sau khỏi nhập lại.";
+ note.style.cssText="margin:10px 0;font-size:15.5px;line-height:1.55;color:#5A4A3A";
+ st.parentNode.insertBefore(note,st.nextSibling);}}
+
