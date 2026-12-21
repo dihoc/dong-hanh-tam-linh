@@ -51,6 +51,7 @@
    pt:{title:"Compartilhe com seus amigos",copy:"Link copiado. Cole para enviar aos seus amigos.",invite:" Este link ainda não leva o seu código de convite; entre na conta e copie de novo para ganhar pontos quando seu amigo participar.",zalo:"Link copiado. Se o Zalo não abriu no lugar certo, cole o link na sua conversa.",pick:"Escolha o Zalo na folha de compartilhamento.",tiktok:"Link copiado. O TikTok não permite compartilhar direto daqui: entre no TikTok, poste seu vídeo e cole este link na descrição.",fb:"Compartilhar no Facebook",zl:"Compartilhar no Zalo",tt:"Compartilhar no TikTok",cp:"Copiar link"},
    "zh-tw":{title:"分享給朋友一起看",copy:"已複製連結，貼上傳給朋友吧。",invite:" 此連結尚未附上您的專屬邀請碼；登入後再複製一次，朋友加入時您就能得到點數。",zalo:"已複製連結。如果 Zalo 沒有開到正確位置，請把連結貼到對話裡。",pick:"請在分享選單中選擇 Zalo。",tiktok:"已複製連結。TikTok 目前無法直接從這裡分享：請登入 TikTok，發布您的影片，再把此連結貼到說明欄。",fb:"分享到 Facebook",zl:"分享到 Zalo",tt:"分享到 TikTok",cp:"複製連結"},/*kiemKhach0955*/
   };
+  var DH_PDF={vi:"Xuất PDF kết quả luận",en:"Export reading as PDF",th:"ส่งออกผลเป็น PDF",ko:"결과를 PDF로 내보내기",ja:"結果をPDFで保存",es:"Exportar resultado en PDF",fil:"I-export ang resulta bilang PDF",fr:"Exporter le résultat en PDF",hi:"परिणाम PDF में निकालें",pt:"Exportar resultado em PDF","zh-tw":"將結果匯出為 PDF"};/*xuatPdf1214*/
   function dhT(){return DH_T[dhLang()]||DH_T.vi;}
   var BTN = "display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;border:0;color:#fff!important;text-align:center;opacity:1!important";
   window.dhShareBar = function (text) {
@@ -59,6 +60,7 @@
     var ue = encodeURIComponent(u);
     return '<div class="dhShare" data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831">' /*kiemKhach0832: khoi chia se tu mang the kem chu muc, tieu de khong tang hinh tren nen toi*/ /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
       + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">' + dhT().title + '</div>' /*kiemKhach0128: tieu de + nhan nut chia se theo tieng trang, ke ca khoi tinh trong HTML*/
+      + '<button type="button" data-dh-pdf style="'+BTN+';background:#A33E22;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(DH_PDF[dhLang()]||DH_PDF.vi)+'</button>'/*xuatPdf1214: nut PDF de thay tren khoi chia se moi ket qua*/
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">' + dhT().zl + '</button>'
@@ -78,6 +80,7 @@
       grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),target:"_blank",rel:"noopener"},dhT().fb,"#1877f2"),grid.firstChild);
     /*mattPocock1955: nut Facebook tinh trong HTML phai nhan lai href theo shareUrl() de khong mat ma moi*/
     var fb=bar.querySelector('a[href*="facebook.com/sharer"]');/*kiemKhach0720: chi ghi khi that doi, ghi vo dieu kien kich MutationObserver lap vo han sap trang*/if(fb){var _fu="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());if(fb.href!==_fu)fb.href=_fu;}
+    if(!bar.querySelector("[data-dh-pdf]")){var pb=mk("button",{type:"button","data-dh-pdf":""},DH_PDF[dhLang()]||DH_PDF.vi,"#A33E22");pb.style.width="100%";pb.style.minHeight="60px";pb.style.fontSize="18px";pb.style.marginBottom="10px";bar.insertBefore(pb,grid);}/*xuatPdf1214*/
     if(!bar.querySelector("[data-dh-zalo]"))grid.appendChild(mk("button",{type:"button","data-dh-zalo":""},dhT().zl,"#0068ff"));
     if(!bar.querySelector("[data-dh-tiktok]"))grid.appendChild(mk("button",{type:"button","data-dh-tiktok":""},dhT().tt,"#173831"));
     if(!bar.querySelector("[data-dh-copy]"))grid.appendChild(mk("button",{type:"button","data-dh-copy":""},dhT().cp,"#8c2f22"));
@@ -89,6 +92,22 @@
     var _hd=bar.querySelector(":scope > div");if(_hd&&!_hd.querySelector("a,button")&&_hd.textContent!==_t.title)_hd.textContent=_t.title;
     if(!bar.querySelector("[data-dh-share-msg]")){var m=document.createElement("div");m.setAttribute("data-dh-share-msg","");m.setAttribute("aria-live","polite");m.style.cssText="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:#173831;opacity:.92";bar.appendChild(m);}
   }
+  /*xuatPdf1214: ban in sach chi ket qua luan, khach luu PDF bang hop in cua may*/
+  function dhExportPdf(){
+    var src=document.querySelector("main")||document.querySelector("article")||document.body;
+    var c=src.cloneNode(true);
+    c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,canvas,video,.dhShare,[data-dh-share],.dt-topbar").forEach(function(e){e.remove();});
+    c.querySelectorAll("details").forEach(function(d){d.open=true;});
+    c.querySelectorAll("[hidden]").forEach(function(e){e.remove();});
+    var title=(document.querySelector("h1")||{}).textContent||document.title||"Kết quả luận";
+    var d=new Date(),date=d.toLocaleDateString("vi-VN");
+    var w=window.open("","_blank");
+    if(!w){window.print();return;}
+    w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>'+title.replace(/</g,"")+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">Lưu / In PDF</button><div>Trên điện thoại: bấm nút rồi chọn Lưu vào Tệp hoặc Chia sẻ → In.</div></div><div class="head"><div class="brand">Đồng Hành Tâm Linh · lll.vn</div><div class="slogan">Lắng nghe · Luận giải · Lòng an</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">Kết quả tham khảo, không hứa chắc tương lai. Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. lll.vn</div></body></html>');
+    w.document.close();
+    setTimeout(function(){try{w.focus();w.print();}catch(e){}},600);
+  }
+  window.dhExportPdf=dhExportPdf;
   window.dhShareBind = function (root) {
     root = root || document;
     var bars = root.querySelectorAll ? root.querySelectorAll(".dhShare") : [];
@@ -102,6 +121,7 @@
       }
       bar.setAttribute("data-bound", "1");
       var msg = bar.querySelector("[data-dh-share-msg]");
+      var pdfBtn = bar.querySelector("[data-dh-pdf]"); if(pdfBtn)pdfBtn.onclick=dhExportPdf;/*xuatPdf1214*/
       var copyBtn = bar.querySelector("[data-dh-copy]");
       if (copyBtn) copyBtn.onclick = function () {
         copyText(shareUrl(), function () {

@@ -325,8 +325,15 @@ function markBad(names){/*kiemKhach1005: vien do o sai, go tiep xoa vien*/
    e.setAttribute("aria-invalid","true");
    if(!first)first=e;});});
  return first;}
-function clearBad(){if(!form)return;
+function clearBad(ev){/*kiemKhach1215: go o nao chi xoa vien do o do (nhom radio/gio cung ho), o con sai giu vien*/
+ if(!form)return;
+ var t=ev&&ev.target;
  form.querySelectorAll("[aria-invalid]").forEach(function(e){
+  if(t){
+   var same=e===t||(t.name&&e.name===t.name);
+   var hourGroup=["hourExact","minuteExact","hourChi"].indexOf(t.name)>=0&&["hourExact","minuteExact","hourChi"].indexOf(e.name)>=0;
+   if(!same&&!hourGroup)return;
+  }
   e.removeAttribute("aria-invalid");
   var box=e.type==="radio"?(e.closest(".seg")||e):e;
   box.style.removeProperty("outline");box.style.removeProperty("outline-offset");});}
@@ -349,7 +356,7 @@ function computeFrom(b){
   return fail("Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con.",_miss);}
  if(b.hourChi==null&&b.hour==null){
   var _hc=document.querySelector('[name="hourChi"]');/*kiemKhach1630: chua nho gio thi vien do o gio ngay canh o*/
-  if(_hc){_hc.style.setProperty("outline","3px solid #b3261e","important");_hc.style.setProperty("outline-offset","2px","important");}
+  if(_hc){_hc.style.setProperty("outline","3px solid #b3261e","important");_hc.style.setProperty("outline-offset","2px","important");_hc.setAttribute("aria-invalid","true");/*kiemKhach1215*/}
   var cand=b.candidates&&b.candidates.length?b.candidates.join(", "):"";
   return fail(cand?("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", giờ sinh con nhớ được đang ở khoảng: "+cand+". Thầy chưa lập lá số vội, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào."):("Sinh ngày "+b.day+"/"+b.month+"/"+b.year+", con chưa nhớ giờ sinh. Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào."));}
  if(b.hour!=null&&(!(b.hour>=0&&b.hour<=23)||!(b.minute>=0&&b.minute<=59)))
@@ -516,8 +523,8 @@ if(form){
    out.style.display="none";
    if(staleNote){staleNote.hidden=false;staleNote.scrollIntoView({block:"nearest"});}
   }};
- form.addEventListener("input",function(){clearBad();onEdit();});/*kiemKhach1005*/
- form.addEventListener("change",function(){clearBad();onEdit();});
+ form.addEventListener("input",function(e){clearBad(e);onEdit();});/*kiemKhach1005 kiemKhach1215*/
+ form.addEventListener("change",function(e){clearBad(e);onEdit();});/*kiemKhach1215*/
  if(form.hourExact)form.hourExact.addEventListener("input",function(){
   var v=String(form.hourExact.value).trim();
   if(v!==""&&+v>=0&&+v<=23)sel.value=String(chiFromHour(+v));});

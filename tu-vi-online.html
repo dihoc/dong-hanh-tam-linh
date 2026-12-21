@@ -223,7 +223,7 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <option value="-8">Mỹ, phía tây (UTC-8)</option>
 <option value="">Con chưa rõ múi giờ nơi sinh</option>
 </select></label>
-<p class="reassure" style="text-align:left">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số, và thầy ghi rõ giờ gốc cùng giờ đã quy đổi ở phần kết quả. Con chưa rõ múi giờ thì chọn ý cuối, thầy lập theo đúng giờ con ghi, chưa quy đổi, và thầy ghi rõ điều đó để con không hiểu lầm.</p>
+<p class="reassure" style="text-align:left">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số, và thầy ghi rõ giờ gốc cùng giờ đã quy đổi ở phần kết quả. Con chưa rõ múi giờ thì chọn ý cuối, thầy chưa lập lá số vội và không tự đoán múi giờ cho con; con xác minh lại múi giờ nơi sinh rồi lập lại nhé. Sinh ở Việt Nam thì con chọn múi giờ Việt Nam (UTC+7) ở ô trên.<!--kiemKhach1215--></p>
 <p class="reassure" id="chuaBietGio">Chưa biết giờ sinh thì thầy chưa lập lá số được, vì thiếu giờ là thiếu một mốc quan trọng, lập ra sẽ sai. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại lúc đó sáng hay tối, gần bữa cơm nào rồi sang trang Hỏi thầy kể thầy nghe, thầy thu hẹp dần giúp con. </p>
 <button class="bigBtn" type="submit">Lập lá số cho con</button>
 <p class="reassure">Ngày giờ sinh của con chỉ dùng để lập lá số này và được giữ bí mật. Con chưa nhớ giờ sinh thì đừng đoán giờ nhé, thầy chưa lập lá số vội. Con cứ kể thầy nghe những mốc con nhớ được, thầy thu hẹp dần giúp con.</p>
@@ -235,8 +235,8 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 <footer><nav aria-label="Pháp lý" style="display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center"><!--qt73co--><a href="baiviet/index.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Bài viết</a><a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a><a href="chinh-sach-rieng-tu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Riêng tư</a><a href="dieu-khoan.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Điều khoản</a><a href="hoan-tien.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Hoàn tiền</a></nav><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
-<script src="ui.js?v=20261221kiemKhach0551" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261221kiemKhach0328"></script><script src="tuvi-page.js?v=20261221laso1009"></script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach0832" defer></script>
+<script src="ui.js?v=20261221kiemKhach0551" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261221kiemKhach0328"></script><script src="tuvi-page.js?v=20261221kiemKhach1215"></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221xuatPdf1214" defer></script>
 <!-- laSo1832 --><script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script>/*kiemKhach2018: loi bao thieu du kien bang tieng Viet tai cho, khong de trinh duyet bao tieng Anh*/
 (function(){var f=document.getElementById('lsForm');if(!f)return;
 var loi={day:'Con ghi ngày sinh giúp thầy nhé.',month:'Con ghi tháng sinh giúp thầy nhé.',year:'Con ghi năm sinh giúp thầy nhé.',gender:'Con chọn Nam hoặc Nữ giúp thầy nhé.'};
@@ -269,9 +269,14 @@ if(typeof document!=="undefined")(function(){
  var f=document.getElementById("lsForm");if(!f)return;
  var cb=f.querySelector('[name="hourUnsure"]'),range=document.getElementById("p2HourRange");
  var fromEl=f.querySelector('[name="hourFrom"]'),toEl=f.querySelector('[name="hourTo"]');
+ /*kiemKhach1215: loi khoang gio/mui gio vien do dung o + focus; doi khoang gio thi an la so cu*/
+ function bad1215(el){if(!el)return;el.style.setProperty("outline","3px solid #b3261e","important");el.style.setProperty("outline-offset","2px","important");el.setAttribute("aria-invalid","true");}
+ function clear1215(el){if(!el)return;el.style.removeProperty("outline");el.style.removeProperty("outline-offset");el.removeAttribute("aria-invalid");}
+ function stale1215(){var o=document.getElementById("laSoOut");if(o&&o.querySelector(".lsGrid")){o.style.display="none";var sn=document.getElementById("staleNote");if(sn)sn.hidden=false;var a=document.getElementById("askBtn");if(a)a.style.display="none";var sh=document.querySelector("[data-dh-share]");if(sh)sh.style.display="none";}}
+ if(f.tzOffset)f.tzOffset.addEventListener("change",function(){clear1215(f.tzOffset);});
  function syncRange(){if(range)range.hidden=!(cb&&cb.checked);}
- if(cb)cb.addEventListener("change",function(){syncRange();if(cb.checked&&fromEl)fromEl.focus();});
- [fromEl,toEl].forEach(function(el){if(el)el.addEventListener("input",function(){el.value=el.value.replace(/\D/g,"").slice(0,2);});});
+ if(cb)cb.addEventListener("change",function(){syncRange();stale1215();/*kiemKhach1215*/if(cb.checked&&fromEl)fromEl.focus();});
+ [fromEl,toEl].forEach(function(el){if(el)el.addEventListener("input",function(){el.value=el.value.replace(/\D/g,"").slice(0,2);clear1215(el);stale1215();/*kiemKhach1215*/});});
  syncRange();
  document.addEventListener("submit",function(e){
   if(e.target!==f)return;
@@ -297,9 +302,16 @@ if(typeof document!=="undefined")(function(){
   var out=document.getElementById("laSoOut");
   if(out){out.style.display="";out.innerHTML="<h3>Thầy chưa lập lá số vội</h3>"
    +reasons.map(function(r){return "<p>"+r+"</p>";}).join("")
-   +"<p>Con đi tiếp một trong hai đường này nhé: <b>một</b>, xác minh lại giờ sinh hoặc múi giờ nơi sinh (giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh; sinh ở Việt Nam thì chọn lại múi giờ Việt Nam UTC+7 ở ô trên) rồi lập lại; <b>hai</b>, <a href=\"hoi-thay.html\">hỏi thầy chuyện đang lo mà không cần lá số</a>, kể thầy nghe mốc con nhớ được, thầy gỡ việc trước mắt cùng con.</p>";}
+   +"<p>Con đi tiếp một trong hai đường này nhé: <b>một</b>, xác minh lại giờ sinh hoặc múi giờ nơi sinh (giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh; sinh ở Việt Nam thì chọn lại múi giờ Việt Nam UTC+7 ở ô trên) rồi lập lại; <b>hai</b>, <a href=\"hoi-thay.html\">hỏi thầy chuyện đang lo mà không cần lá số · Lượt đầu miễn phí, hỏi thêm 10 điểm</a>, kể thầy nghe mốc con nhớ được, thầy gỡ việc trước mắt cùng con.</p>";}
   var ask=document.getElementById("askBtn");if(ask)ask.style.display="none";
-  if(out)out.scrollIntoView({block:"start"});
+  /*kiemKhach1215: vien do dung o sai, con tro toi o dau tien*/
+  var badEls=[];
+  if(chk.reason==="range-missing"){if(fromV==null||fromV<0||fromV>23)badEls.push(fromEl);if(toV==null||toV<0||toV>24)badEls.push(toEl);}
+  else if(chk.reason)badEls.push(fromEl,toEl);
+  if(tzUnknown)badEls.push(f.tzOffset);
+  badEls.forEach(bad1215);
+  if(badEls.length&&badEls[0]){badEls[0].focus({preventScroll:true});badEls[0].scrollIntoView({block:"center"});}
+  else if(out)out.scrollIntoView({block:"start"});
  },true);
  function decorate(){
   var out=document.getElementById("laSoOut");if(!out)return;
@@ -326,4 +338,4 @@ if(typeof document!=="undefined")(function(){
  if(outEl&&typeof MutationObserver!=="undefined")new MutationObserver(decorate).observe(outEl,{childList:true,subtree:true});
  decorate();
 })();
-</script><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0254--><!--kiemKhach0328--><script>/*kiemKhach0423: doan giai thich chi hien khi la so dang hien*/(function(){var e=document.getElementById('lsExplain'),o=document.getElementById('laSoOut');if(!e||!o)return;function upd(){e.hidden=!o.querySelector('.lsGrid');}new MutationObserver(upd).observe(o,{childList:true,subtree:true});upd();})();</script></body></html>
+</script><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0254--><!--kiemKhach0328--><script>/*kiemKhach0423: doan giai thich chi hien khi la so dang hien*/(function(){var e=document.getElementById('lsExplain'),o=document.getElementById('laSoOut');if(!e||!o)return;function upd(){e.hidden=!o.querySelector('.lsGrid');}new MutationObserver(upd).observe(o,{childList:true,subtree:true});upd();})();</script><!--napNhieuNoi1144--><a href="diem.html#nap-diem" style="position:fixed;right:14px;bottom:86px;z-index:60;background:#A33E22;color:#FFF6E3;font-weight:800;padding:14px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:17px">Nạp điểm</a></body></html>
