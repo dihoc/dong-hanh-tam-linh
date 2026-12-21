@@ -47,7 +47,12 @@ var LESSONS=[
 {id:"dinh-vi-hai-ben",rule:"Việc hai bên (quan hệ, đối tác): cố định ai là khách trước khi xem; đọc diễn biến từng chặng ai đỡ, ai hao sức, ai nắm thế."},
 {id:"che-do-gieo",rule:"Dữ kiện mẫu cho trước thượng/hạ/hào động là chế độ tìm, không suy hào động từ tổng số; nạp ví dụ phải ghi rõ chế độ và kiểm số học bằng máy trước."}
 ];
-function aT(){try{var l=localStorage.getItem("dhtl_lang")||"vi";if(l==="en"&&window.DHTL_AGENT_T&&window.DHTL_AGENT_T[l])/*enKiem2256*/return window.DHTL_AGENT_T[l]}catch(e){}return null}
+/*tach3TheGioi2212: lang tu pathname, khong doc dhtl_lang; goi zh chua co -> null*/
+function aT(){try{var seg=location.pathname.split("/")[1];
+ var l=seg==="en"?"en":seg==="cn"?"zh":"vi";
+ if(l==="vi"){var q=new URLSearchParams(location.search).get("lang");
+  if(q==="en")l="en";else if(q==="zh"||q==="zh-tw")l="zh";}
+ if(window.DHTL_AGENT_T&&window.DHTL_AGENT_T[l])return window.DHTL_AGENT_T[l]}catch(e){}return null}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(s){return (s||"").toLowerCase()}
 function route(text,chosen){

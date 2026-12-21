@@ -35,7 +35,13 @@ var EL_SUPPORT={
 "Kim":"chỗ dựa chắc chắn, giấy tờ rõ ràng và người đáng tin",
 "Thuỷ":"lịch rõ ràng, nề nếp vừa đủ và sự gọn gàng"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function pack(){try{var l=localStorage.getItem("dhtl_lang")||"vi";return (window.DHTL_BASE_T||{})[l]||null}catch(e){return null}}
+/*tach3TheGioi2212: lang tu pathname (/en/ en, /cn/ zh, goc vi + ?lang= du phong),
+  khong doc dhtl_lang; goi dich zh chua co thi tra null (chu Viet goc)*/
+function pack(){try{var seg=location.pathname.split("/")[1];
+ var l=seg==="en"?"en":seg==="cn"?"zh":"vi";
+ if(l==="vi"){var q=new URLSearchParams(location.search).get("lang");
+  if(q==="en")l="en";else if(q==="zh"||q==="zh-tw")l="zh";}
+ return (window.DHTL_BASE_T||{})[l]||null}catch(e){return null}}
 function tr(x){var p=pack();return p&&p.map&&p.map[x]?p.map[x]:x}
 function tpl(k,vi,vars){var p=pack();var t=p&&p.tpl&&p.tpl[k]?p.tpl[k]:vi;if(vars)Object.keys(vars).forEach(function(x){t=t.split("{"+x+"}").join(vars[x])});return t}
 function trLabel(x){var m=String(x||"").match(/^khoảng tuổi (\d+)–(\d+)$/);if(m)return tpl("ageRange","khoảng tuổi {a}–{b}",{a:m[1],b:m[2]});return tr(x)}
