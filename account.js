@@ -350,6 +350,18 @@
     return chain.then(syncWallet).then(function () {
       if (d.recoveryCode) showRecoveryOnce(d.recoveryCode);
       say('Con đăng nhập xong rồi nhé. Con đang có ' + serverBalance() + ' điểm.');
+      /*kiemKhach1450: tu muc nap sang thi ve thang muc nap; co ma khoi phuc thi o lai luu ma, kem link sang nap*/
+      try {
+        if (new URLSearchParams(location.search).get('tu') === 'nap-diem') {
+          if (!d.recoveryCode) { location.href = 'diem.html#nap-diem'; return; }
+          var _rb2 = document.getElementById('recoveryOnce');
+          if (_rb2 && !document.getElementById('napBackLink')) {
+            var _lk = document.createElement('p'); _lk.id = 'napBackLink';
+            _lk.innerHTML = '<a href="diem.html#nap-diem" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px;border-radius:14px;background:#A33E22;color:#fff;font-weight:700;font-size:17px;text-decoration:none">Con lưu mã xong, sang mục Nạp điểm nhé</a>';
+            _rb2.parentNode.insertBefore(_lk, _rb2.nextSibling);
+          }
+        }
+      } catch (e) {}
     });
   }
 
@@ -498,7 +510,7 @@
         var _pl=document.getElementById('acctPassLabel'); if(_pl)_pl.textContent=m==='login'?'Mật khẩu của con':'Mật khẩu của con (ít nhất 8 ký tự)'; /*kiemKhach1038*/
         var _m=document.getElementById('accountMsg'); if(_m)_m.textContent=''; var _mp=document.getElementById('accountMsgPass'); if(_mp)_mp.textContent=''; emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid'); /*kiemKhach0509+1532: doi che do xoa ca hai loi*/
         /*kiemKhach0018: doi che do xoa loi cu, khong bao loi che do truoc khi khach chua bam gui o che do moi*/var _rb=document.getElementById('acctRecoverBox'); if(_rb){_rb.open=false;_rb.hidden=(m!=='login');} /*kiemKhach1945: dang ky moi thi khong co mat khau de quen, an khoi khoi phuc*/ passEl.type='password'; if(passToggle){passToggle.textContent='Hiện mật khẩu';passToggle.setAttribute('aria-pressed','false');} /*kiemKhach1945: doi che do an lai mat khau dang hien ro*/ ['recoverMsg','recoverMsgEmail','recoverMsgCode','recoverMsgPass'].forEach(function(_id){var _e=document.getElementById(_id); if(_e)_e.textContent='';}); ['recEmail','recCode','recPass'].forEach(function(_id){var _e=document.getElementById(_id); if(_e)_e.removeAttribute('aria-invalid');}); /*kiemKhach0018*/ /*kiemKhach1610+1743: doi che do dong khoi khoi phuc + xoa moi loi cu*/
-        var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem')&&!_pn.getAttribute('data-tu-chia-se'))/*kiemKhach1643: loi ngu canh chia se giu khi doi che do*/_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
+        var _pn=document.getElementById('acctPendingNote'); if(_pn&&!_pn.getAttribute('data-tu-diem')&&!_pn.getAttribute('data-tu-chia-se')&&!_pn.getAttribute('data-tu-nap-diem'))/*kiemKhach1450*//*kiemKhach1643: loi ngu canh chia se giu khi doi che do*/_pn.textContent='Thầy giữ nguyên câu hỏi của con rồi. Con '+(m==='login'?'đăng nhập':'đăng ký')+' xong, thầy đưa con quay lại hỏi tiếp ngay nhé.'; /*kiemKhach0753: loi giu cau hoi theo dung che do; kiemKhach0917: tu=diem giu loi nhan diem*/
       }
       document.getElementById('modeLogin').onclick = function () { setMode('login'); };
       document.getElementById('modeRegister').onclick = function () { setMode('register'); };
@@ -518,6 +530,12 @@
           var _dn = document.getElementById('acctPendingNote');
           if (_dn) { _dn.setAttribute('data-tu-diem', '1'); _dn.hidden = false;
             _dn.textContent = 'Con đăng nhập xong, thầy tặng con 2 điểm hôm nay ngay ở trang này nhé. Chưa có tài khoản, con đăng ký mới được tặng 30 điểm.'; }
+        }
+        /*kiemKhach1450: tu muc Nap diem sang thi noi ro ngay*/
+        if (new URLSearchParams(location.search).get('tu') === 'nap-diem') {
+          var _nn = document.getElementById('acctPendingNote');
+          if (_nn) { _nn.setAttribute('data-tu-nap-diem', '1'); _nn.hidden = false;
+            _nn.textContent = 'Con đăng nhập xong, thầy đưa con về đúng mục Nạp điểm để con chọn gói nhé. Chưa có tài khoản, con đăng ký mới được tặng 30 điểm.'; }
         }
         /*kiemKhach1643: tu trang Chia se sang gui link thi noi ro ngay*/
         if (new URLSearchParams(location.search).get('tu') === 'chia-se') {

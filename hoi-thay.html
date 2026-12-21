@@ -171,7 +171,7 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
 .fuText::placeholder{color:#c8ab7d}
 .fuMsg{color:#f0dcb2!important;font-weight:600}
 .fuMsg:not(:empty){background:rgba(217,169,79,.14);border:1px solid rgba(217,169,79,.55);border-radius:10px;padding:10px 12px}
-.fuMsg a{color:#ffd98a;font-weight:800}
+.fuMsg a{color:#A33E22!important;font-weight:800}/*kiemKhach1458: link tren the trang phai dam*/
 </style>
 <link rel="stylesheet" href="giay.css?v=20261219m"><style>/* hoiThay1801: rieng trang Hoi thay, khong cham trang chu/file dung chung */
 html,body{overflow-x:hidden}
@@ -952,9 +952,9 @@ function addFollowupCard(queNums,prevFu){
   const sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
   const needLogin=!token&&!localStorage.getItem("dhtl_session");
   card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
-   +(needLogin?'<div class="fuLoginBox" style="background:linear-gradient(180deg,rgba(217,169,79,.30),rgba(217,169,79,.16));border:2.5px solid #d9a94f;border-radius:14px;padding:18px 16px;margin:4px 0 14px;text-align:center;box-shadow:0 0 0 4px rgba(217,169,79,.14)">'
-   +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#ffe9b0;margin-bottom:8px">Đăng nhập để xem tiếp</div>'
-   +'<div style="font-size:17px;line-height:1.55;color:#fff3d6;margin-bottom:14px">Con đăng nhập hoặc đăng ký giúp thầy nhé. Khách mới được thầy tặng <b style="color:#ffd98a">30 điểm</b>, hỏi thêm được 3 lượt. Câu con đang hỏi thầy giữ nguyên, đăng nhập xong con quay lại hỏi tiếp ngay.</div>'
+   +(needLogin?'<div class="fuLoginBox" style="background:#FFF3D6/*kiemKhach1458: hop tu mang nen kem dac*/;border:2.5px solid #d9a94f;border-radius:14px;padding:18px 16px;margin:4px 0 14px;text-align:center;box-shadow:0 0 0 4px rgba(217,169,79,.14)">'
+   +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#173831;margin-bottom:8px">Đăng nhập để xem tiếp</div><!--kiemKhach1458-->'
+   +'<div style="font-size:17px;line-height:1.55;color:#2b2118;margin-bottom:14px">Con đăng nhập hoặc đăng ký giúp thầy nhé. Khách mới được thầy tặng <b style="color:#A33E22">30 điểm</b><!--kiemKhach1458-->, hỏi thêm được 3 lượt. Câu con đang hỏi thầy giữ nguyên, đăng nhập xong con quay lại hỏi tiếp ngay.</div>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
    +'<a class="fuLoginBtn" href="tai-khoan.html?ve=hoi-thay.html&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Đăng nhập</a>'
    +'<a class="fuLoginBtn" href="tai-khoan.html?ve=hoi-thay.html&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Đăng ký mới · tặng 30 điểm</a>'
@@ -1010,17 +1010,17 @@ function addFollowupCard(queNums,prevFu){
     if(busy){fuMsgEl.textContent="Thầy đang trả lời lượt trước, con chờ thầy một chút nhé.";fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     if(checking)return;
     q=(q||"").trim();
-    if(!q){fuMsgEl.textContent="Con ghi điều muốn hỏi thêm giúp thầy nhé.";fuText.focus();return;}
-    if(isCrisis(q)){ask(q);return;}
+    if(isCrisis(q)){ask(q);return;}/*kiemKhach1458: khung hoang truoc trong/ngan*/
+    if(q.split(/\s+/).filter(Boolean).length<4){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent=q?"Con kể thêm giúp thầy nhé: điều gì trong việc này làm con băn khoăn nhất, kể đủ một câu rồi bấm Hỏi thầy thêm, thầy chưa trừ điểm của con.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.";fuText.style.border="3px solid #b3261e";fuText.setAttribute("aria-invalid","true");fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1458: trong/cau ngan vien do, chua qua xac nhan tru diem*/
     if(!token&&!localStorage.getItem("dhtl_session")){
       savePending(q);
       const lb=card.querySelector(".fuLoginBox");
       fuMsgEl.textContent="Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập hoặc đăng ký ở hộp vàng phía trên nhé, khách mới được tặng 30 điểm.";
       (lb||fuMsgEl).scrollIntoView({behavior:"smooth",block:"center"});return;}
-    checking=true;fuBtn.disabled=true;
+    checking=true;fuBtn.disabled=true;fuText.disabled=true;card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=true);/*kiemKhach1458: khoa nhap luc xem so du*/
     fuMsgEl.textContent="Thầy xem số điểm của con một chút nhé.";
     const balNow=await freshBal();
-    checking=false;fuBtn.disabled=false;
+    checking=false;fuBtn.disabled=false;fuText.disabled=false;card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=false);/*kiemKhach1458*/
     if(balNow===null){
       fuMsgEl.textContent="Thầy chưa xem được số điểm của con lúc này nên chưa gửi câu hỏi, cũng chưa trừ điểm của con. Con bấm Hỏi thầy thêm lại giúp thầy nhé.";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
@@ -1059,8 +1059,12 @@ function addFollowupCard(queNums,prevFu){
     card.scrollIntoView({behavior:"smooth",block:"center"});
     ask(q,false,false,false,{ref,queNums,card});
   };
+  fuText.addEventListener("input",()=>{fuText.style.removeProperty("border");fuText.removeAttribute("aria-invalid");if(fuMsgEl.dataset.stale!=="1")fuMsgEl.textContent="";});/*kiemKhach1458: go tiep xoa loi o hoi them*/
   fuBtn.onclick=()=>send(fuText.value);
-  card.querySelectorAll(".fuSugg").forEach(b=>b.onclick=()=>{fuText.value=b.textContent;send(b.textContent);});
+  card.querySelectorAll(".fuSugg").forEach(b=>b.onclick=()=>{/*kiemKhach1458: chip chi ghi nhap, giu nhap dang go, chua gui chua tru diem*/
+    if(fuText.value.trim()&&fuText.value.trim()!==b.textContent.trim()){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent="Con đang ghi dở trong ô hỏi thêm nên thầy giữ nguyên lời của con, chưa ghi đè ý gợi ý. Con gửi lời đang ghi, hoặc xoá hết rồi chọn lại ý gợi ý nhé.";}
+    else{fuText.value=b.textContent.trim();fuText.dispatchEvent(new Event("input",{bubbles:true}));fuMsgEl.style.color="#173831";fuMsgEl.textContent="Thầy ghi sẵn ý này vào ô hỏi thêm rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Hỏi thầy thêm · 10 điểm nhé.";}
+    fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});});
   log.scrollTop=log.scrollHeight;
   return card;
 }

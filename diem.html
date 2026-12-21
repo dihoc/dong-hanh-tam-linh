@@ -171,7 +171,7 @@ document.getElementById('checkinBtn').onclick=function(){
 };
 document.querySelectorAll('[data-pay-pack]').forEach(function(btn){btn.onclick=async function(){
  var msg=document.getElementById('payMsg'),t=tok();
- if(!t){location.href='tai-khoan.html';return}
+ if(!t){location.href='tai-khoan.html?dang=nhap&tu=nap-diem';return}/*kiemKhach1450: giu ngu canh nap, dang nhap xong ve thang muc nap*/
  var packs=document.querySelectorAll('[data-pay-pack]');packs.forEach(function(b){b.disabled=true});/*kiemKhach1318: khoa ca hai goi, bam goi kia khong tao don QR thu hai*/
  msg.textContent='Thầy đang tạo mã QR cho con…';msg.scrollIntoView({behavior:'smooth',block:'center'});
  try{
