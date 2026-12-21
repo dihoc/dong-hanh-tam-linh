@@ -270,12 +270,13 @@ function platformOf(link){link=(link||'').trim();
  if(/^https?:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(link))return'tiktok';
  if(/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(link))return'youtube';
  return null}
-$('shareLink').addEventListener('input',function(){if(!$('sendLinkBtn').disabled)$('shareCredit').textContent=''});/*kiemKhach2226: sua link thi xoa loi bao cua link cu, khong de doc thanh ket qua link moi*/
+$('shareLink').addEventListener('input',function(){this.removeAttribute('aria-invalid');this.style.removeProperty('border');/*kiemKhach1318: go lai xoa vien do o link*/if(!$('sendLinkBtn').disabled)$('shareCredit').textContent=''});/*kiemKhach2226: sua link thi xoa loi bao cua link cu, khong de doc thanh ket qua link moi*/
 $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;if(!sessionTok()&&$('shareLink').disabled){location.href='tai-khoan.html?dang=nhap&tu=chia-se';return}/*kiemKhach1643: sang dang nhap mang theo ngu canh gui link chia se; kiemKhach1610: khach chua dang nhap bam nut la sang dang nhap*/
  var link=$('shareLink').value.trim(),pl=platformOf(link),msg=$('shareCredit');
  /*kiemKhach2253: mot loi duy nhat va cuon toi loi bao, khong de loi duoi man hinh*/
- if(!link){/*kiemKhach2253b: mot loi duy nhat, an ghi chu tinh*/$('shareStats').textContent='';msg.textContent='Con dán link bài đăng của con vào ô trên trước nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}
- if(!pl){msg.textContent='Đường link này thầy chưa nhận ra là Facebook, TikTok hay YouTube. Con kiểm tra lại giúp thầy nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}/*kiemKhach0231: bao link sai truoc, dang nhap sau*/
+ var badLink=function(){$('shareLink').setAttribute('aria-invalid','true');$('shareLink').style.setProperty('border','3px solid #A33E22','important')};/*kiemKhach1318: link trong/sai vien do dung o nhu moi form*/
+ if(!link){badLink();/*kiemKhach2253b: mot loi duy nhat, an ghi chu tinh*/$('shareStats').textContent='';msg.textContent='Con dán link bài đăng của con vào ô trên trước nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}
+ if(!pl){badLink();msg.textContent='Đường link này thầy chưa nhận ra là Facebook, TikTok hay YouTube. Con kiểm tra lại giúp thầy nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}/*kiemKhach0231: bao link sai truoc, dang nhap sau*/
  if(!sessionTok()){msg.innerHTML='Con hãy <a href="tai-khoan.html">đăng nhập tài khoản</a> trước nhé, để thầy cộng điểm vào tài khoản của con. Đăng nhập xong con gửi lại link này cho thầy.';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
  sb.disabled=true;msg.textContent='Thầy đang xem bài đăng của con, con chờ thầy một chút nhé…';
  apiCall('/share/claim',{url:link}).then(function(d){
@@ -290,9 +291,11 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;if(!sessio
 };
 $('copyInviteBtn').onclick=function(){if(!server){$('copyThanks').innerHTML='Con <a href="tai-khoan.html">đăng nhập</a> trước nhé, thầy cấp mã mời riêng rồi con sao chép gửi bạn bè mới được cộng điểm.';$('copyThanks').scrollIntoView({behavior:'smooth',block:'center'});return}
  var done=function(){$('copyThanks').textContent='Đã sao chép. Con gửi cho bạn bè nhé, người ấy xem thử miễn phí, không cần đăng ký.'};
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inviteLink()).then(done,done);
- else{var ta=document.createElement('textarea');ta.value=inviteLink();document.body.appendChild(ta);
-  ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}};
+ var fallback=function(){var ta=document.createElement('textarea');ta.value=inviteLink();document.body.appendChild(ta);
+  ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
+  if(ok)done();else{$('copyThanks').textContent='Máy của con chưa cho thầy sao chép tự động. Con chạm giữ link mời ở trên để sao chép giúp thầy nhé.';$('copyThanks').scrollIntoView({behavior:'smooth',block:'center'})}};/*kiemKhach1318: sao chep hong khong bao da sao chep*/
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(inviteLink()).then(done,fallback);
+ else fallback()};
 ($('menuBtn')||{}).onclick=function(){var m=$('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false')};
 render();sync();

@@ -232,3 +232,6 @@ html[lang="pt"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(
 html[lang="pt"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"Fechar"}
 html[lang="zh-tw"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)>summary::after{content:"閱讀更多"}
 html[lang="zh-tw"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"收起"}
+
+/*kiemKhach1306: link chan trang truc tiep ngoai nav cung cham 48px*/
+body:not(.homeApp) footer>a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}

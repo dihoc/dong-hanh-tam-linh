@@ -40,7 +40,7 @@ footer.site p{max-width:860px;margin:8px auto}
 #palmPreview{max-width:100%;border-radius:14px;margin-top:12px}
 @media(max-width:640px){h1{font-size:27px}.authBtn{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}#palmClear[hidden],#palmPreview[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219l"><style>/* xemQue1801ChiTay: rieng trang nay, khong cham trang chu/file dung chung */header nav.menu{display:none!important}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow-x:hidden}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none}body.kb .dh-bottomnav{display:none!important}header>a{display:inline-flex;align-items:center;padding:6px 4px}header a{min-height:48px}.authBtn{min-height:48px!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}summary{display:flex;align-items:center;min-height:52px;padding:8px 2px;cursor:pointer}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{font:inherit;font-size:17px;max-width:100%;box-sizing:border-box}img,canvas{max-width:100%}.byline{color:#4f4436!important;font-size:16px}#palmName{overflow-wrap:anywhere}</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="dai-tu.css?v=20261221kiemKhach0826"><!--daiTu1840--><style>/*palm1942: xem ban tay that, khong cham trang chu*/
+<link rel="stylesheet" href="ui.css?v=20261216p"><link rel="stylesheet" href="giay.css?v=20261219l"><style>/* xemQue1801ChiTay: rieng trang nay, khong cham trang chu/file dung chung */header nav.menu{display:none!important}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow-x:hidden}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none}body.kb .dh-bottomnav{display:none!important}header>a{display:inline-flex;align-items:center;padding:6px 4px}header a{min-height:48px}.authBtn{min-height:48px!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}summary{display:flex;align-items:center;min-height:52px;padding:8px 2px;cursor:pointer}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{font:inherit;font-size:17px;max-width:100%;box-sizing:border-box}img,canvas{max-width:100%}.byline{color:#4f4436!important;font-size:16px}#palmName{overflow-wrap:anywhere}</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="dai-tu.css?v=20261221kiemKhach1306"><!--daiTu1840--><style>/*palm1942: xem ban tay that, khong cham trang chu*/
 .palmWrap{max-width:760px;margin:0 auto}
 .palmCard{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(23,56,49,.06)}
 .palmBtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border:0;border-radius:12px;background:#A33E22;color:#fff!important;font-size:19px;font-weight:800;cursor:pointer;padding:14px 18px;box-sizing:border-box;text-decoration:none}
@@ -192,9 +192,10 @@ go.addEventListener("click",function(){
  if(!imgData||go.disabled)return;
  var mySeq1205=++seq1205;/*kiemKhach1205*/
  go.disabled=true;go.textContent="Thầy đang nhìn khuôn mặt con…";msg.textContent="";
- fetch(API+"/agent/face",{method:"POST",headers:{"Content-Type":"application/json"},
+ var _c1328=new AbortController();var _t1328=setTimeout(function(){_c1328.abort();},45000);/*kiemKhach1328: han cho xem anh, mang treo khong khoa nut vinh vien*/
+ fetch(API+"/agent/face",{method:"POST",signal:_c1328.signal,headers:{"Content-Type":"application/json"},
   body:JSON.stringify({image:imgData,mime:"image/jpeg",note:[document.getElementById("palmHand").value,document.getElementById("palmSex").value,"docx19p2: Chỉ phản hồi quan sát chất lượng ảnh và hướng dẫn chụp, giao tiếp; không suy nhân cách, đáng tin, sức khỏe, số phận, thu nhập hay năng lực từ khuôn mặt"].filter(Boolean).join(", ")})})
- .then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})})
+ .then(function(r){clearTimeout(_t1328);return r.json().then(function(d){return{s:r.status,d:d}})})
  .then(function(x){if(mySeq1205!==seq1205){go.textContent="Xem khuôn mặt của con · Miễn phí";go.disabled=!imgData;return;}/*kiemKhach1205*/
   go.disabled=false;go.textContent="Xem khuôn mặt của con · Miễn phí";
   if(x.d&&x.d.ok){reading=x.d;fuRef=null;
@@ -203,7 +204,7 @@ go.addEventListener("click",function(){
   if(x.d&&x.d.error==="photo_unclear"){/*docx19p2-nhantuong-unclear*/msg.textContent="Ảnh này chưa đủ rõ nên thầy không đọc được, thầy không đoán phần bị mờ. Con chụp lại nhìn thẳng, đủ sáng, thấy rõ trán mắt mũi miệng cằm giúp thầy nhé, hoặc bỏ qua ảnh và kể tình huống đang lo cho thầy nghe.";msg.scrollIntoView({behavior:"smooth",block:"center"});return}
   msg.textContent="Mạng đang chậm con ạ. Con bấm Xem khuôn mặt của con lại giúp thầy nhé, phần này miễn phí.";
  })
- .catch(function(){if(mySeq1205!==seq1205){go.textContent="Xem khuôn mặt của con · Miễn phí";go.disabled=!imgData;return;}/*kiemKhach1205*/go.disabled=false;go.textContent="Xem khuôn mặt của con · Miễn phí";
+ .catch(function(){clearTimeout(_t1328);if(mySeq1205!==seq1205){go.textContent="Xem khuôn mặt của con · Miễn phí";go.disabled=!imgData;return;}/*kiemKhach1205*/go.disabled=false;go.textContent="Xem khuôn mặt của con · Miễn phí";
   msg.textContent="Mạng đang chậm con ạ. Con bấm Xem khuôn mặt của con lại giúp thầy nhé, phần này miễn phí."});
 });
 function readingText(){
@@ -282,8 +283,9 @@ function askFlow(){
  ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");
  if(!token()){loginBox(q);return}
  box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
- fetch(API+"/me",{headers:{"Authorization":"Bearer "+token()}})
- .then(function(r){return r.json()})
+ var _cm1328=new AbortController();var _tm1328=setTimeout(function(){_cm1328.abort();},10000);/*kiemKhach1328*/
+ fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+token()}})
+ .then(function(r){clearTimeout(_tm1328);return r.json()})
  .then(function(d){
   if(!d||!d.ok||!d.user){loginBox(q);return}
   var bal=d.user.points;
@@ -300,7 +302,7 @@ function askFlow(){
   });
   document.getElementById("palmSend").addEventListener("click",function(){sendAsk(q)});
  })
- .catch(function(){box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>'});
+ .catch(function(){clearTimeout(_tm1328);box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>'});
 }
 function sendAsk(q){
  if(fuBusy)return;fuBusy=true;
@@ -310,9 +312,10 @@ function sendAsk(q){
  box.innerHTML='<p class="palmNote">Thầy đang nghĩ cho con…</p>';
  var hist=[{role:"user",text:"Con vừa gửi ảnh khuôn mặt nhờ thầy xem."},
   {role:"model",text:readingText()},{role:"user",text:q}];
- fetch(API+"/agent",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token()},
+ var _ca1328=new AbortController();var _ta1328=setTimeout(function(){_ca1328.abort();},35000);/*kiemKhach1328: hoi them cho 35s, het han thu lai cung ma khong tru trung*/
+ fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token()},
   body:JSON.stringify({history:hist,followupRef:fuRef})})
- .then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})})
+ .then(function(r){clearTimeout(_ta1328);return r.json().then(function(d){return{s:r.status,d:d}})})
  .then(function(x){
   fuBusy=false;
   if(x.d&&x.d.ok&&x.d.text){
@@ -328,7 +331,7 @@ function sendAsk(q){
   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<div class="palmLogin"><p>Con đang còn '+x.d.balance+' điểm, chưa đủ một lượt hỏi thêm. Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return}
   box.innerHTML='<p id="palmMsg">Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
  })
- .catch(function(){fuBusy=false;
+ .catch(function(){clearTimeout(_ta1328);fuBusy=false;
   box.innerHTML='<p id="palmMsg">Mạng đang chậm con ạ. Con bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>'});
 }
 try{

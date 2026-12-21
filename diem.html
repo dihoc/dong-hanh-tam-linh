@@ -114,11 +114,12 @@ footer:not(.site) a{color:#8c2f22!important;min-height:48px;display:inline-flex;
 /* Mot vi duy nhat o may chu: diem chao mung, diem danh, chia se, mo the
    deu nam trong tai khoan. May nay khong tu sinh diem nua. */
 var serverDays={},serverBalance=null;
-function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function vnBase(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return new Date(Date.UTC(+o.year,+o.month-1,+o.day,12))}catch(e){var n=new Date();return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),12))}}/*kiemKhach1318: ngay diem danh theo gio Viet Nam nhu may chu, khong theo mui gio may khach*/
+function localDay(d){d=d||vnBase();return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
 function accountInfo(){try{return JSON.parse(localStorage.getItem('dhtl_account')||'null')}catch(e){return null}}
 function tok(){try{return localStorage.getItem('dhtl_session')||localStorage.getItem('dhtl_token')}catch(e){return null}}
-function streakOf(days){var n=0,d=new Date();if(!days[localDay(d)])d.setDate(d.getDate()-1);
- while(days[localDay(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function streakOf(days){var n=0,d=vnBase();if(!days[localDay(d)])d.setUTCDate(d.getUTCDate()-1);
+ while(days[localDay(d)]){n++;d.setUTCDate(d.getUTCDate()-1)}return n}/*kiemKhach1318*/
 function render(){
  var a=accountInfo(),t=tok(),logged=!!t;
  var bal=serverBalance!==null?serverBalance:(a&&typeof a.points==='number'?a.points:0);
@@ -131,8 +132,8 @@ function render(){
  else if(t)ab.textContent='Tài khoản của con';
  var today=localDay(),streak=streakOf(serverDays);
  document.getElementById('streakText').textContent=streak>0?('· chuỗi '+streak+' ngày'):'';
- var labels=['T2','T3','T4','T5','T6','T7','CN'],now=new Date(),dow=(now.getDay()+6)%7,html='';
- for(var i=0;i<7;i++){var d=new Date(now);d.setDate(now.getDate()-dow+i);var key=localDay(d);
+ var labels=['T2','T3','T4','T5','T6','T7','CN'],now=vnBase(),dow=(now.getUTCDay()+6)%7,html='';/*kiemKhach1318*/
+ for(var i=0;i<7;i++){var d=new Date(now);d.setUTCDate(now.getUTCDate()-dow+i);var key=localDay(d);
   html+='<span class="'+(serverDays[key]?'done':'')+(key===today?' today':'')+'"'+(key===today?' aria-label="Hôm nay"':'')+'>'+labels[i]+'</span>'}
  document.getElementById('weekRow').innerHTML=html;
  var btn=document.getElementById('checkinBtn'),done=!!serverDays[today];
@@ -169,7 +170,8 @@ document.getElementById('checkinBtn').onclick=function(){
 document.querySelectorAll('[data-pay-pack]').forEach(function(btn){btn.onclick=async function(){
  var msg=document.getElementById('payMsg'),t=tok();
  if(!t){location.href='tai-khoan.html';return}
- btn.disabled=true;msg.textContent='Thầy đang tạo mã QR cho con…';
+ var packs=document.querySelectorAll('[data-pay-pack]');packs.forEach(function(b){b.disabled=true});/*kiemKhach1318: khoa ca hai goi, bam goi kia khong tao don QR thu hai*/
+ msg.textContent='Thầy đang tạo mã QR cho con…';msg.scrollIntoView({behavior:'smooth',block:'center'});
  try{
   var token=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
   var r=await fetch('https://api.lll.vn/order',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({amount:btn.dataset.payPack,token:token})});
@@ -178,7 +180,7 @@ document.querySelectorAll('[data-pay-pack]').forEach(function(btn){btn.onclick=a
   r=await fetch('https://api.lll.vn/payos/create',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({code:o.code})});
   var p=await r.json(); if(!p.ok||!p.checkoutUrl) throw new Error('Chưa tạo được mã QR payOS.');
   location.href=p.checkoutUrl;
- }catch(e){msg.textContent=e.message+' Con thử lại sau ít phút nhé.';btn.disabled=false}
+ }catch(e){msg.textContent='Thầy chưa tạo được mã QR lúc này con ạ. Con chưa bị trừ tiền đâu nhé. Con thử lại sau ít phút giúp thầy nhé.';/*kiemKhach1318: khong in loi tho tieng Anh ra mat khach*/packs.forEach(function(b){b.disabled=false});msg.scrollIntoView({behavior:'smooth',block:'center'})}
 }});
 render();syncCheckin();
 </script>
