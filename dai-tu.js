@@ -4,20 +4,49 @@
 "use strict";
 if(window.__daiTu1840)return;window.__daiTu1840=1;
 var path=location.pathname;
-var inSub=/\/(baiviet|en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(path);/*kiemKhach1420: du 10 tieng, link thanh tren dung goc*/
-var root=inSub?"../":"";
+/*tach3TheGioi2212: 3 the gioi rieng, lang tu pathname, link o lai the gioi*/
+var _seg=path.split("/")[1];
+var world=_seg==="en"?"en":_seg==="cn"?"zh":"vi";
+var lang=world;
+if(world==="vi"){try{var _q=new URLSearchParams(location.search).get("lang");
+ if(_q==="en")lang="en";else if(_q==="zh"||_q==="zh-tw")lang="zh";}catch(e){}}
+var root=world==="en"?"/en/":world==="zh"?"/cn/":"/";
+var inSub=/^\/(baiviet|en\/article|cn\/article)\//.test(path);
+var DT={
+ vi:{brand:"Đồng Hành Tâm Linh",pages:["Trang chủ","Xem quẻ","Lá số","Hỏi thầy","Tài khoản của con"],
+  search:"Tìm việc con muốn xem…",noHit:"Thầy chưa thấy việc nào khớp chữ con gõ. Con gõ ngắn lại, hoặc chọn một việc ở dưới nhé.",
+  chips:["Trợ lý AI · thầy nghe con","Lượt đầu <b>miễn phí</b>","Hỏi thêm <b>10 điểm</b> một lượt","Chuyện con kể được giữ riêng, con xoá được trong Tài khoản"],
+  steps:["1 · Ngày giờ sinh","2 · Kiểm tra lại","3 · Lá số của con"],
+  artH:"Điều cần nhớ",artP:"Con đọc xong mà còn vướng, cứ hỏi thầy tiếp đúng việc trong bài. Lượt đầu miễn phí, hỏi thêm 10 điểm.",
+  artBtn:"Hỏi thầy về bài này · Lượt đầu miễn phí, hỏi thêm 10 điểm",
+  artPre:function(t){return "Thầy ơi, con vừa đọc bài "+t+", con muốn hỏi thêm ạ"}},
+ en:{brand:"Calm Heart Guidance",pages:["Home","Readings","Birth chart","Ask","Account"],
+  search:"Search what you would like to ask…",noHit:"Nothing matches what you typed yet. Try shorter words, or pick a topic below.",
+  chips:["AI assistant · the teacher is listening","First question <b>free</b>","Follow-ups <b>10 points</b> each","What you share stays private; you can delete it in Account"],
+  steps:["1 · Birth date & time","2 · Check again","3 · Your birth chart"],
+  artH:"Keep in mind",artP:"If something still feels unclear after reading, ask the teacher about this very matter. First question free, follow-ups 10 points.",
+  artBtn:"Ask about this article · First question free, follow-ups 10 points",
+  artPre:function(t){return "Teacher, I just read the article "+t+" and would like to ask more"}},
+ zh:{brand:"同行心灵",pages:["首页","求签","命盘","问老师","账户"],
+  search:"搜索你想问的事…",noHit:"还没有与你输入相符的事项。试着写短一点，或在下面选一项。",
+  chips:["AI 助手 · 老师在听你说","第一问<b>免费</b>","追问每轮 <b>10 点</b>","你说的内容会保密，可在账户中删除"],
+  steps:["1 · 出生日期与时辰","2 · 再核对一次","3 · 你的命盘"],
+  artH:"记住这一点",artP:"读完若还有疑惑，就这篇文章的事继续问老师。第一问免费，追问 10 点。",
+  artBtn:"就这篇文章问老师 · 第一问免费，追问 10 点",
+  artPre:function(t){return "老师，我刚读完《"+t+"》，想再问问"}}}[lang];
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
 /* thanh trên máy tính */
-var pages=[["index.html","Trang chủ"],["xem-que.html","Xem quẻ"],["tu-vi-online.html","Lá số"],["hoi-thay.html","Hỏi thầy"],["tai-khoan.html","Tài khoản của con"]];
-var top=el('<header class="dt-topbar"><a class="dt-brand" href="'+root+'index.html">Đồng Hành Tâm Linh</a><nav>'+
-  pages.map(function(p){var cur=path.endsWith("/"+p[0])||(p[0]==="index.html"&&/\/(index\.html)?$/.test(path)&&!inSub);
+var pageFiles=["","xem-que.html","tu-vi-online.html","hoi-thay.html","tai-khoan.html"];/*tach3TheGioi2212*/
+var pages=pageFiles.map(function(f,i){return [f,DT.pages[i]]});
+var top=el('<header class="dt-topbar"><a class="dt-brand" href="'+root+'">'+DT.brand+'</a><nav>'+
+  pages.map(function(p){var cur=p[0]?path.endsWith("/"+p[0]):(path===root||path===root+"index.html");
     return '<a href="'+root+p[0]+'"'+(cur?' aria-current="page"':'')+'>'+p[1]+"</a>";}).join("")+"</nav></header>");
-if(!(!inSub&&/\/(index\.html)?$/.test(path)))document.body.insertBefore(top,document.body.firstChild);
+if(!(path===root||path===root+"index.html"))document.body.insertBefore(top,document.body.firstChild);
 /* xamCu1850: trang chủ chỉ nghi thức xin xăm, không khối lối tắt che/đẩy cảnh */
 /* xem quẻ: tìm kiếm + nhóm theo việc */
 if(/xem-que\.html$/.test(path)){
   var h=document.querySelector("h1");
-  if(h){var s=el('<div><input class="dt-search" type="search" placeholder="Tìm việc con muốn xem…" aria-label="Tìm việc con muốn xem"></div>');
+  if(h){var s=el('<div><input class="dt-search" type="search" placeholder="'+DT.search+'" aria-label="'+DT.search+'"/*tach3TheGioi2212*/></div>');
     h.parentNode.insertBefore(s,h.nextSibling);
     /*kiemKhach2200: tim theo chu trong the viec, co loi bao khi khong thay*/
     var msg=el('<p class="dt-search-msg" aria-live="polite" style="display:none;font-weight:700"></p>');
@@ -33,34 +62,30 @@ if(/xem-que\.html$/.test(path)){
         c.style.display=ok?"":"none";if(ok)shown++;
       });
       msg.style.display=q&&!shown?"block":"none";
-      msg.textContent=q&&!shown?"Thầy chưa thấy việc nào khớp chữ con gõ. Con gõ ngắn lại, hoặc chọn một việc ở dưới nhé.":"";
+      msg.textContent=q&&!shown?DT.noHit:"";/*tach3TheGioi2212*/
     });}
 }
 /* hỏi thầy: chip riêng tư + chi phí rõ ngay đầu */
 if(/hoi-thay\.html$/.test(path)){
   var m=document.querySelector("main")||document.body;
-  var chips=el('<div class="dt-chips" aria-label="Riêng tư và chi phí">'+
-    '<span class="dt-chip">Trợ lý AI · thầy nghe con</span>'+
-    '<span class="dt-chip">Lượt đầu <b>miễn phí</b></span>'+ /*kiemKhach1655*/
-    '<span class="dt-chip">Hỏi thêm <b>10 điểm</b> một lượt</span>'+
-    '<span class="dt-chip">Chuyện con kể được giữ riêng, con xoá được trong Tài khoản</span></div>');
+  var chips=el('<div class="dt-chips" aria-label="Privacy and cost">'+DT.chips.map(function(c){return '<span class="dt-chip">'+c+'</span>'}).join("")+'</div>');/*tach3TheGioi2212*/
   var h1ht=m.querySelector("h1"); /*kiemKhach1655: chip sau tieu de hien*/
   if(h1ht&&h1ht.parentNode===m)m.insertBefore(chips,h1ht.nextSibling);else m.insertBefore(chips,m.firstChild);
 }
 /* lá số: bước rõ ràng */
 if(/tu-vi-online\.html$/.test(path)){
   var h1=document.querySelector("h1");
-  if(h1){var st=el('<div class="dt-steps"><span class="on">1 · Ngày giờ sinh</span><span>2 · Kiểm tra lại</span><span>3 · Lá số của con</span></div>');
+  if(h1){var st=el('<div class="dt-steps"><span class="on">'+DT.steps[0]+'</span><span>'+DT.steps[1]+'</span><span>'+DT.steps[2]+'</span></div>');/*tach3TheGioi2212*/
     h1.parentNode.insertBefore(st,h1.nextSibling);}
 }
 /* bài viết: hỏi tiếp đúng ngữ cảnh cuối bài */
-if(/\/baiviet\/(?!index\.html$).+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*kiemKhach0727: 404 khong chen khoi bai viet*//*kiemKhach2122: danh muc baiviet/index.html khong chen hop cuoi bai vao the card dau tien*/
+if(/^\/(baiviet|en\/article|cn\/article)\/(?!index\.html$).+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*tach3TheGioi2212*//*kiemKhach0727: 404 khong chen khoi bai viet*//*kiemKhach2122: danh muc baiviet/index.html khong chen hop cuoi bai vao the card dau tien*/
   var art=document.querySelector("article:not(.card)")||document.querySelector("main");/*kiemKhach2122*/
   if(art){var title=(document.querySelector("h1")||{}).textContent||"bài này";
-    var box=el('<section class="dt-card"><h2>Điều cần nhớ</h2>'+
-      '<p>Con đọc xong mà còn vướng, cứ hỏi thầy tiếp đúng việc trong bài. Lượt đầu miễn phí, hỏi thêm 10 điểm.</p>'+
-      '<p><a class="btn" href="../hoi-thay.html?hoi='+encodeURIComponent("Thầy ơi, con vừa đọc bài "+title.trim()+", con muốn hỏi thêm ạ")+
-      '" style="display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;background:#A33E22;color:#fff;text-decoration:none">Hỏi thầy về bài này · Lượt đầu miễn phí, hỏi thêm 10 điểm</a></p></section>');/*kiemKhach2122: gia ghi tren chinh nut*/
+    var box=el('<section class="dt-card"><h2>'+DT.artH+'</h2>'+
+      '<p>'+DT.artP+'</p>'+
+      '<p><a class="btn" href="'+root+'hoi-thay.html?hoi='+encodeURIComponent(DT.artPre(title.trim()))+
+      '" style="display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;background:#A33E22;color:#fff;text-decoration:none">'+DT.artBtn+'</a></p></section>');/*tach3TheGioi2212 kiemKhach2122*/
     art.appendChild(box);}
 }
 })();
@@ -76,7 +101,8 @@ h1.parentNode.insertBefore(row,h1);row.appendChild(h1);row.appendChild(nap);})()
 if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-luu-sinh")){
  var st=document.querySelector("main .dt-steps,main h1");
  if(st){var note=document.createElement("p");note.className="dh-luu-sinh";
- note.textContent="Ngày giờ sinh con nhập được lưu trên máy này; khi con đăng nhập, thầy lưu trong tài khoản của con để lần sau khỏi nhập lại.";
+ var _sg=location.pathname.split("/")[1];/*tach3TheGioi2212*/
+ note.textContent=_sg==="en"?"The birth date and time you enter are saved on this device; when you sign in, they are kept in your account so you do not need to enter them again.":_sg==="cn"?"你输入的出生日期与时辰会保存在本机；登录后会保存在你的账户里，下次不用再输入。":"Ngày giờ sinh con nhập được lưu trên máy này; khi con đăng nhập, thầy lưu trong tài khoản của con để lần sau khỏi nhập lại.";
  note.style.cssText="margin:10px 0;font-size:15.5px;line-height:1.55;color:#5A4A3A";
  var anchor=(st.parentNode&&st.parentNode.classList&&st.parentNode.classList.contains("dh-tieu-de-nap"))?st.parentNode:st;anchor.parentNode.insertBefore(note,anchor.nextSibling);/*napNgang2112*/}}
 
@@ -86,6 +112,76 @@ if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-l
 "use strict";
 if(/(^|\/)(index\.html)?$/.test(location.pathname)||/hoi-thay\.html$/.test(location.pathname))return;
 var API="https://api.lll.vn";
+/*tach3TheGioi2212: hop hoi them o lai the gioi, nhan theo tieng the gioi,
+  luan gui may chu zh-tw cho /cn/ (may luan chua co zh gian the)*/
+var _seg2=location.pathname.split("/")[1];
+var world=_seg2==="en"?"en":_seg2==="cn"?"zh":"vi";
+var lang=world;
+if(world==="vi"){try{var _q2=new URLSearchParams(location.search).get("lang");
+ if(_q2==="en")lang="en";else if(_q2==="zh"||_q2==="zh-tw")lang="zh";}catch(e){}}
+var wprefix=world==="en"?"/en/":world==="zh"?"/cn/":"/";
+var serverLang=world==="zh"?"zh-tw":lang;
+var T={
+ vi:{h:"Hỏi thầy thêm ngay tại đây",intro:"Con hỏi tiếp đúng mạch này nhé. Kết quả ở trên thầy giữ nguyên để con xem lại. Mỗi lượt gửi trừ 10 điểm, thầy nói rõ số dư trước khi gửi.",
+  label:"Câu hỏi của con",ph:"Con viết câu hỏi của con ở đây",btn:"Hỏi thầy thêm · 10 điểm",
+  crisis:"<strong>Thầy ở đây với con.</strong> Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Phần này miễn phí, không trừ điểm.",
+  crisisBtn:"Con gọi cấp cứu 115 ngay nhé",
+  short:"Con viết đủ một câu ngắn giúp thầy nhé: điều gì đang làm con băn khoăn nhất.",
+  login:"<b>Đăng nhập để hỏi thêm.</b> Câu hỏi của con thầy giữ nguyên tại đây, đăng nhập xong con quay lại trang này hỏi tiếp nhé. Khách mới được tặng 30 điểm.",
+  loginBtn:"Đăng nhập",regBtn:"Đăng ký mới · tặng 30 điểm",
+  checking:"Thầy đang xem điểm của con…",changed:"Tài khoản của con vừa đổi nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu.",
+  balErr:"Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.",
+  notEnough:function(b){return "Con đang còn "+b+" điểm, chưa đủ một lượt hỏi thêm 10 điểm. Câu hỏi thầy giữ nguyên tại đây."},
+  topup:"Nạp điểm",
+  confirm:function(b){return "Lượt này trừ 10 điểm. Con đang còn "+b+" điểm, gửi xong con còn "+(b-10)+" điểm. Chưa bấm Gửi là chưa trừ điểm."},
+  send:"Gửi hỏi thầy",edit:"Sửa câu hỏi",thinking:"Thầy đang nghĩ cho con…",
+  youAsk:"Con hỏi:",charged:"Đã trừ 10 điểm.",notCharged:"Lượt này không trừ thêm điểm.",
+  balance:function(b){return " Con còn "+b+" điểm."},
+  more:"Con muốn hỏi tiếp đúng mạch này, con viết câu nữa ở ô dưới nhé. Kết quả và các câu đã hỏi thầy giữ nguyên ở đây để con xem lại.",
+  relogin:"Con đăng nhập lại giúp thầy nhé, câu hỏi thầy giữ nguyên tại đây, chưa trừ điểm đâu.",
+  insufficient:"Con chưa đủ điểm cho một lượt hỏi thêm. Câu hỏi thầy giữ nguyên tại đây.",
+  busy:"Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.",
+  ctxPre:"Con vừa xem kết quả này, thầy luận tiếp đúng mạch giúp con: "},
+ en:{h:"Ask a follow-up right here",intro:"Keep asking in this same thread. The result above stays here for you to re-read. Each send costs 10 points, and your balance is shown before you send.",
+  label:"Your question",ph:"Write your question here",btn:"Ask a follow-up · 10 points",
+  crisis:"<strong>The teacher is here with you.</strong> Please call emergency services now, or call someone close to come and be with you. This part is free and costs no points.",
+  crisisBtn:"Call emergency services now (115 in Vietnam)",
+  short:"Please write one full short sentence: what is weighing on you most?",
+  login:"<b>Sign in to ask a follow-up.</b> Your question stays right here; after signing in, come back to this page to continue. New guests receive 30 points.",
+  loginBtn:"Log in",regBtn:"Sign up · 30 free points",
+  checking:"Checking your points…",changed:"Your account just changed, so the old confirmation was discarded. No points were charged.",
+  balErr:"Your points could not be checked yet. No points were charged. Please try again.",
+  notEnough:function(b){return "You have "+b+" points, not yet enough for a 10-point follow-up. Your question stays right here."},
+  topup:"Top up points",
+  confirm:function(b){return "This costs 10 points. You have "+b+" points; after sending you will have "+(b-10)+". Nothing is charged until you press Send."},
+  send:"Send my question",edit:"Edit question",thinking:"The teacher is thinking for you…",
+  youAsk:"You asked:",charged:"10 points charged.",notCharged:"No extra points were charged for this one.",
+  balance:function(b){return " You have "+b+" points left."},
+  more:"To keep asking in this thread, write another question below. The result and your earlier questions stay here for you to re-read.",
+  relogin:"Please sign in again. Your question stays right here and no points were charged.",
+  insufficient:"You do not have enough points for a follow-up yet. Your question stays right here.",
+  busy:"The teacher is helping many people right now. Please wait a few minutes and press Send again; retrying this same question will not charge you twice.",
+  ctxPre:"I just saw this result; please continue in the same thread: "},
+ zh:{h:"就在这里追问老师",intro:"沿着这一脉继续问吧。上面的结果会保留在这里供你回看。每次发送扣除 10 点，发送前会清楚告诉你余额。",
+  label:"你的问题",ph:"在这里写下你的问题",btn:"追问老师 · 10 点",
+  crisis:"<strong>老师在这里陪着你。</strong>请立即拨打急救电话，或请一位亲近的人现在来到你身边。这一部分免费，不扣点数。",
+  crisisBtn:"立即拨打急救电话（越南 115）",
+  short:"请写完整的一句短话：什么最让你放心不下？",
+  login:"<b>登录后才能追问。</b>你的问题会保留在这里，登录后回到本页继续问。新客人赠送 30 点。",
+  loginBtn:"登录",regBtn:"注册新账户 · 赠送 30 点",
+  checking:"正在查看你的点数…",changed:"你的账户刚刚变更，旧的确认框已取消，没有扣除点数。",
+  balErr:"暂时查看不到你的点数，没有扣除点数。请再试一次。",
+  notEnough:function(b){return "你还剩 "+b+" 点，还不够一次 10 点的追问。你的问题会保留在这里。"},
+  topup:"充值点数",
+  confirm:function(b){return "这一轮扣除 10 点。你还剩 "+b+" 点，发送后还剩 "+(b-10)+" 点。不点发送就不会扣点。"},
+  send:"发送给老师",edit:"修改问题",thinking:"老师正在为你思考…",
+  youAsk:"你问：",charged:"已扣除 10 点。",notCharged:"这一轮没有再扣点数。",
+  balance:function(b){return " 你还剩 "+b+" 点。"},
+  more:"想沿着这一脉继续问，就在下面再写一个问题。结果和你问过的问题都会保留在这里供你回看。",
+  relogin:"请重新登录。你的问题会保留在这里，没有扣除点数。",
+  insufficient:"你的点数还不够一次追问。你的问题会保留在这里。",
+  busy:"老师正在为很多人看事。请等几分钟再点发送；同一轮重试不会重复扣点。",
+  ctxPre:"我刚看完这个结果，请沿着同一脉继续为我解说： "}}[lang];
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function token(){try{return localStorage.getItem("dhtl_session")||"";}catch(e){return"";}}
 function crisis(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu"||["tu sat","lam hai minh","muon chet","khong muon song","ket lieu","treo co","nhay lau","uong thuoc doc","rach tay","cat tay","ket thuc cuoc doi","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
@@ -93,10 +189,11 @@ document.addEventListener("click",function(ev){
  var a=ev.target.closest?ev.target.closest('a[href*="hoi-thay.html"]'):null;
  if(!a)return;
  var href=a.getAttribute("href")||"";
- if(href.indexOf("../")===0)return;
+ if(href.indexOf("../")===0&&world==="vi")return;/*tach3TheGioi2212*/
  if(a.closest("nav,footer,.dt-bottomnav,#navAsk"))return;
  var label=(a.textContent||"").trim();
- if(!/hỏi thêm|Hỏi thầy về|Hỏi thầy thêm|Sang hỏi thầy/i.test(label))return;/*hoiThemTaiCho2205*/
+ if(/lượt đầu miễn phí|first question free|first reading free|第一问免费/i.test(label))return;/*tach3TheGioi2212 khachThuLuan2326*/
+ if(!/hỏi thêm|Hỏi thầy thêm|ask a follow-up|ask more|追问|再问老师/i.test(label))return;/*tach3TheGioi2212 hoiThemTaiCho2205*/
  ev.preventDefault();ev.stopPropagation();
  var old=document.getElementById("dhHoiThemTaiCho");
  if(old){old.scrollIntoView({behavior:"smooth",block:"center"});var t0=old.querySelector("textarea");if(t0)t0.focus({preventScroll:true});return;}
@@ -107,68 +204,68 @@ document.addEventListener("click",function(ev){
  var panel=document.createElement("section");
  panel.id="dhHoiThemTaiCho";
  panel.style.cssText="background:#FFFBF3;color:#173831;border:2px solid #A33E22;border-radius:14px;padding:16px;margin:16px 0;font-size:17px;line-height:1.65";
- panel.innerHTML='<h2 style="margin:0 0 8px;font-size:21px">Hỏi thầy thêm ngay tại đây</h2>'
-  +'<p style="margin:0 0 10px">Con hỏi tiếp đúng mạch này nhé. Kết quả ở trên thầy giữ nguyên để con xem lại. Mỗi lượt gửi trừ 10 điểm, thầy nói rõ số dư trước khi gửi.</p>'
+ panel.innerHTML='<h2 style="margin:0 0 8px;font-size:21px">'+T.h+'</h2>'
+  +'<p style="margin:0 0 10px">'+T.intro+'</p>'
   +'<div id="dhHoiThemMach"></div>'
-  +'<label for="dhHoiThemText" style="font-weight:700">Câu hỏi của con</label>'
-  +'<textarea id="dhHoiThemText" rows="3" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #8a7a63;margin:6px 0" placeholder="Con viết câu hỏi của con ở đây"></textarea>'
+  +'<label for="dhHoiThemText" style="font-weight:700">'+T.label+'</label>'
+  +'<textarea id="dhHoiThemText" rows="3" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #8a7a63;margin:6px 0" placeholder="'+T.ph+'"></textarea>'
   +'<div id="dhHoiThemBox"></div>'
-  +'<button type="button" id="dhHoiThemBtn" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:12px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+  +'<button type="button" id="dhHoiThemBtn" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:12px;cursor:pointer">'+T.btn+'</button>';/*tach3TheGioi2212*/
  a.parentNode.insertBefore(panel,a.nextSibling);
  var ta=panel.querySelector("#dhHoiThemText"),box=panel.querySelector("#dhHoiThemBox"),mach=panel.querySelector("#dhHoiThemMach"),btn=panel.querySelector("#dhHoiThemBtn");
  if(pre)ta.value=pre;
- function crisisTyping2258(){/*kiemKhach2258: go khung hoang hien 115 ngay, sua an toan khoi phuc*/var sh=document.querySelector("[data-dh-share]");if(crisis(ta.value)){if(box.dataset.crisis2258!=="1"){box.dataset.crisis2258="1";box.innerHTML='<p role="alert" style="background:#3a1710;color:#f5efe4;border:1px solid #b3543f;border-radius:12px;padding:14px 16px;line-height:1.55">'+'<strong>Thầy ở đây với con.</strong> Xin con gọi <a href="tel:115" style="color:#f5efe4;font-weight:800">115</a> ngay, '+'hoặc gọi một người thân tới bên con lúc này nhé. Phần này miễn phí, không trừ điểm.</p>';box.scrollIntoView({behavior:"smooth",block:"center"});}if(sh)sh.style.display="none";btn.style.display="none";}else if(box.dataset.crisis2258==="1"){delete box.dataset.crisis2258;box.innerHTML="";if(sh)sh.style.display="";btn.style.display="";}}
+ function crisisTyping2258(){/*kiemKhach2258: go khung hoang hien 115 ngay, sua an toan khoi phuc*/var sh=document.querySelector("[data-dh-share]");if(crisis(ta.value)){if(box.dataset.crisis2258!=="1"){box.dataset.crisis2258="1";box.innerHTML='<p role="alert" style="background:#3a1710;color:#f5efe4;border:1px solid #b3543f;border-radius:12px;padding:14px 16px;line-height:1.55">'+T.crisis+'</p>'/*tach3TheGioi2212*/+'<a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">'+T.crisisBtn+'</a>'/*kiemKhach2329*/;box.scrollIntoView({behavior:"smooth",block:"center"});}if(sh)sh.style.display="none";btn.style.display="none";}else if(box.dataset.crisis2258==="1"){delete box.dataset.crisis2258;box.innerHTML="";if(sh)sh.style.display="";btn.style.display="";}}
  ta.addEventListener("input",crisisTyping2258);crisisTyping2258();
- var hist=[{role:"user",text:"Con vừa xem kết quả này, thầy luận tiếp đúng mạch giúp con: "+context}];
+ var hist=[{role:"user",text:T.ctxPre+context}];/*tach3TheGioi2212*/
  var ref=null,refQ="",busy=false;
  panel.scrollIntoView({behavior:"smooth",block:"center"});ta.focus({preventScroll:true});
  btn.addEventListener("click",function(){
   if(busy)return;
   var q=ta.value.trim();box.innerHTML="";
-  if(crisis(q)){box.innerHTML='<p><b>Thầy ở đây với con.</b> Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Phần này miễn phí, không trừ điểm.</p>';box.scrollIntoView({behavior:"smooth",block:"center"});return;}
-  if(q.split(/\s+/).filter(Boolean).length<4){box.innerHTML='<p style="color:#8c2415;font-weight:700">Con viết đủ một câu ngắn giúp thầy nhé: điều gì đang làm con băn khoăn nhất.</p>';ta.style.border="3px solid #A33E22";ta.focus();return;}
+  if(crisis(q)){box.innerHTML='<p>'+T.crisis+'</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">'+T.crisisBtn+'</a>';/*tach3TheGioi2212*//*kiemKhach2329*/box.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  if(lang==="zh"?q.replace(/\s+/g,"").length<6:q.split(/\s+/).filter(Boolean).length<4){/*tach3TheGioi2212: tieng Hoa khong tach tu bang khoang trang*/box.innerHTML='<p style="color:#8c2415;font-weight:700">'+T.short+'</p>';ta.style.border="3px solid #A33E22";ta.focus();return;}
   ta.style.border="1px solid #8a7a63";
   if(!token()){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}
-   box.innerHTML='<p><b>Đăng nhập để hỏi thêm.</b> Câu hỏi của con thầy giữ nguyên tại đây, đăng nhập xong con quay lại trang này hỏi tiếp nhé. Khách mới được tặng 30 điểm.</p><p><a href="tai-khoan.html" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Đăng nhập</a> · <a href="tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Đăng ký mới · tặng 30 điểm</a></p>';return;}
-  busy=true;btn.disabled=true;box.innerHTML='<p>Thầy đang xem điểm của con…</p>';
+   box.innerHTML='<p>'+T.login+'</p><p><a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
+  busy=true;btn.disabled=true;box.innerHTML='<p>'+T.checking+'</p>';
   var tok=token();
   fetch(API+"/me",{headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json();}).then(function(d){
    busy=false;btn.disabled=false;
-   if(token()!==tok){box.innerHTML='<p>Tài khoản của con vừa đổi nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu.</p>';return;}
-   if(!d||!d.ok||!d.user){box.innerHTML='<p>Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return;}
+   if(token()!==tok){box.innerHTML='<p>'+T.changed+'</p>';return;}
+   if(!d||!d.ok||!d.user){box.innerHTML='<p>'+T.balErr+'</p>';return;}
    var bal=d.user.points;
-   if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p>Thầy chưa xem được điểm của con, chưa trừ điểm đâu.</p>';return;}
-   if(bal<10){box.innerHTML='<p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Câu hỏi thầy giữ nguyên tại đây.</p><p><a href="diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Nạp điểm</a></p>';return;}
-   box.innerHTML='<p><b>'+esc(q)+'</b></p><p>Lượt này trừ 10 điểm. Con đang còn '+bal+' điểm, gửi xong con còn '+(bal-10)+' điểm. Chưa bấm Gửi là chưa trừ điểm.</p>'
-    +'<button type="button" id="dhHoiThemSend" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#173831;color:#fff;border:0;border-radius:12px;cursor:pointer">Gửi hỏi thầy</button>'
-    +'<button type="button" id="dhHoiThemEdit" style="width:100%;min-height:52px;font-size:17px;font-weight:700;background:#fff;color:#173831;border:2px solid #173831;border-radius:12px;cursor:pointer;margin-top:10px">Sửa câu hỏi</button>';
+   if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p>'+T.balErr+'</p>';return;}
+   if(bal<10){box.innerHTML='<p>'+T.notEnough(bal)+'</p><p><a href="'+wprefix+'diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">'+T.topup+'</a></p>';return;}/*tach3TheGioi2212*/
+   box.innerHTML='<p><b>'+esc(q)+'</b></p><p>'+T.confirm(bal)+'</p>'
+    +'<button type="button" id="dhHoiThemSend" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#173831;color:#fff;border:0;border-radius:12px;cursor:pointer">'+T.send+'</button>'
+    +'<button type="button" id="dhHoiThemEdit" style="width:100%;min-height:52px;font-size:17px;font-weight:700;background:#fff;color:#173831;border:2px solid #173831;border-radius:12px;cursor:pointer;margin-top:10px">'+T.edit+'</button>';/*tach3TheGioi2212*/
    box.scrollIntoView({behavior:"smooth",block:"center"});
    panel.querySelector("#dhHoiThemEdit").addEventListener("click",function(){box.innerHTML="";ta.focus();ta.scrollIntoView({behavior:"smooth",block:"center"});});
    panel.querySelector("#dhHoiThemSend").addEventListener("click",function(){send(q,tok);});
-  }).catch(function(){busy=false;btn.disabled=false;box.innerHTML='<p>Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';});
+  }).catch(function(){busy=false;btn.disabled=false;box.innerHTML='<p>'+T.balErr+'</p>';});
  });
  function send(q,tok){
   if(busy)return;busy=true;
   if(!ref||refQ!==q){refQ=q;ref="fu-tai-cho-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
-  box.innerHTML='<p>Thầy đang nghĩ cho con…</p>';
+  box.innerHTML='<p>'+T.thinking+'</p>';
   var h=hist.concat([{role:"user",text:q}]);
-  fetch(API+"/agent",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({history:h,followupRef:ref})})
+  fetch(API+"/agent",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({history:h,followupRef:ref,lang:serverLang})/*tach3TheGioi2212*/})
   .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
   .then(function(x){
    busy=false;
    var txt=(x.d&&x.d.ok&&typeof x.d.text==="string")?x.d.text.trim():"";
    if(txt){
     hist=h.concat([{role:"model",text:txt}]);
-    mach.innerHTML+='<div style="border-top:1px solid #E4D9C4;padding:12px 0"><p style="margin:0 0 8px"><b>Con hỏi:</b> '+esc(q)+'</p>'
+    mach.innerHTML+='<div style="border-top:1px solid #E4D9C4;padding:12px 0"><p style="margin:0 0 8px"><b>'+T.youAsk+'</b> '+esc(q)+'</p>'
      +txt.split(/\n+/).filter(Boolean).map(function(y){return '<p style="margin:0 0 8px">'+esc(y.replace(/\*\*/g,""))+'</p>';}).join("")
-     +'<p style="margin:0;color:#5A4A3A">'+((x.d.charged===true||x.d.charged>0)?"Đã trừ 10 điểm.":"Lượt này không trừ thêm điểm.")+((typeof x.d.balance==="number"&&isFinite(x.d.balance))?" Con còn "+x.d.balance+" điểm.":"")+'</p></div>';
-    ref=null;ta.value="";box.innerHTML='<p>Con muốn hỏi tiếp đúng mạch này, con viết câu nữa ở ô dưới nhé. Kết quả và các câu đã hỏi thầy giữ nguyên ở đây để con xem lại.</p>';
+     +'<p style="margin:0;color:#5A4A3A">'+((x.d.charged===true||x.d.charged>0)?T.charged:T.notCharged)+((typeof x.d.balance==="number"&&isFinite(x.d.balance))?T.balance(x.d.balance):"")/*tach3TheGioi2212*/+'</p></div>';
+    ref=null;ta.value="";box.innerHTML='<p>'+T.more+'</p>';
     mach.lastElementChild.scrollIntoView({behavior:"smooth",block:"start"});return;
    }
-   if(x.s===401){box.innerHTML='<p>Con đăng nhập lại giúp thầy nhé, câu hỏi thầy giữ nguyên tại đây, chưa trừ điểm đâu.</p>';return;}
-   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>Con chưa đủ điểm cho một lượt hỏi thêm. Câu hỏi thầy giữ nguyên tại đây.</p><p><a href="diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Nạp điểm</a></p>';return;}
-   box.innerHTML='<p>Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';
-  }).catch(function(){busy=false;box.innerHTML='<p>Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';});
+   if(x.s===401){box.innerHTML='<p>'+T.relogin+'</p>';return;}
+   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>'+T.insufficient+'</p><p><a href="'+wprefix+'diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">'+T.topup+'</a></p>';return;/*tach3TheGioi2212*/}
+   box.innerHTML='<p>'+T.busy+'</p>';
+  }).catch(function(){busy=false;box.innerHTML='<p>'+T.busy+'</p>';});
  }
 },true);
 })();

@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="zh-CN"><head><!--cnWorld20261222--><script>/*cnWorld20261222: cn world isolation.
+Reading engine supports zh-tw only (no Simplified zh yet) -> force zh-tw.
+Never write localStorage dhtl_lang from /cn/ pages.*/
+(function(){window.__DHTL_CN__=1;
+try{var u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);}}catch(e){}
+try{var _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==="dhtl_lang")return;return _set.call(this,k,v);};}catch(e){}
+try{var _fetch=window.fetch;window.fetch=function(input,init){
+ try{var url=(typeof input==="string")?input:(input&&input.url)||"";
+  if(url.indexOf("api.lll.vn")>-1&&init&&typeof init.body==="string"){
+   var b=JSON.parse(init.body);
+   if(b&&typeof b==="object"&&!Array.isArray(b)){
+    if("lang" in b)b.lang="zh-tw";
+    else if(("history" in b)||("question" in b)||("message" in b)||("prompt" in b)||("tool" in b)||("kind" in b))b.lang="zh-tw";
+    init=Object.assign({},init,{body:JSON.stringify(b)});}}}catch(e){}
+ return _fetch.call(this,input,init);};}catch(e){}
+})();</script><!--/cnWorld20261222--><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>看面相 — 同行心灵</title>
+<meta name="description" content="上传正脸照片，老师逐项为你看：工作、家宅、钱财。首问免费。">
+<link rel="canonical" href="https://lll.vn/cn/xem-nhan-tuong.html">
+<link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any">
+<meta property="og:title" content="看面相 — 同行心灵">
+<meta property="og:description" content="上传正脸照片，老师逐项为你看：工作、家宅、钱财。首问免费。">
+<meta property="og:url" content="https://lll.vn/cn/xem-nhan-tuong.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://api.lll.vn/og.png"><meta property="og:image:secure_url" content="https://api.lll.vn/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="同行心灵">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#fbf9f4">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="manifest" href="/manifest.webmanifest"><!--kiemKhach1222-0536--><link rel="apple-touch-icon" sizes="180x180" href="https://api.lll.vn/icon-180.png"><meta name="apple-mobile-web-app-title" content="同行">
+<style>body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f2e7;color:#1c2440;margin:0;line-height:1.65;font-size:18px}
+header.site,footer.site{background:#101a3a;color:#f3d98b;padding:16px 20px}
+header.site .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;color:#f3d98b;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
+.authBtn{background:#c9a227;color:#101a3a;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:48px;display:inline-flex;align-items:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.menu{display:flex;gap:8px;flex-wrap:wrap;max-width:860px;margin:12px auto 0}
+nav.menu a{color:#f3d98b;text-decoration:none;padding:10px 14px;border:1px solid #8a6d1f;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+nav.menu a[aria-current]{background:#c9a227;color:#101a3a;font-weight:800}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25;color:#101a3a;margin:8px 0}
+h2{color:#101a3a}
+.card{background:#fff;border:1px solid #e5d9b8;border-radius:16px;padding:20px;margin:16px 0}
+.card a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;background:#8a6d1f;color:#fff;text-decoration:none;padding:14px 24px;border-radius:999px;font-weight:700;min-height:52px;border:0;font-size:17px;cursor:pointer;width:100%;box-sizing:border-box}
+label{display:block;font-weight:700;margin:16px 0 6px}
+textarea,input{width:100%;box-sizing:border-box;font:inherit;padding:14px;border:1.5px solid #cbbd8f;border-radius:12px;background:#fffdf6;min-height:52px}
+textarea{min-height:96px}
+.note{color:#5a6076;font-size:16px}
+.skip{position:absolute;left:-9999px;top:0;background:#101a3a;color:#f3d98b;padding:12px 18px;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #8a6d1f;outline-offset:2px}
+footer.site nav{display:flex;gap:14px;flex-wrap:wrap;max-width:860px;margin:10px auto}
+footer.site a{color:#f3d98b}
+footer.site p{max-width:860px;margin:8px auto}
+#palmPreview{max-width:100%;border-radius:14px;margin-top:12px}
+@media(max-width:640px){h1{font-size:27px}.authBtn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}#palmClear[hidden],#palmPreview[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="/ui.css?v=20261216p"><link rel="stylesheet" href="/giay.css?v=20261222kiemKhach0458"><style>/* xemQue1801ChiTay: rieng trang nay, khong cham trang chu/file dung chung */header nav.menu{display:none!important}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow-x:hidden}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none}body.kb .dh-bottomnav{display:none!important}header>a{display:inline-flex;align-items:center;padding:6px 4px}header a{min-height:48px}.authBtn{min-height:48px!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}summary{display:flex;align-items:center;min-height:52px;padding:8px 2px;cursor:pointer}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{font:inherit;font-size:17px;max-width:100%;box-sizing:border-box}img,canvas{max-width:100%}.byline{color:#4f4436!important;font-size:16px}#palmName{overflow-wrap:anywhere}</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}main{padding-top:18px!important}</style><link rel="stylesheet" href="/dai-tu.css?v=20261222kiemKhach0427"><!--daiTu1840--><style>/*palm1942: xem ban tay that, khong cham trang chu*/
+.palmWrap{max-width:760px;margin:0 auto}
+.palmCard{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(23,56,49,.06)}
+.palmBtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border:0;border-radius:12px;background:#A33E22;color:#fff!important;font-size:19px;font-weight:800;cursor:pointer;padding:14px 18px;box-sizing:border-box;text-decoration:none}
+.palmBtn[disabled]{opacity:.55}
+.palmBtn2{background:#fffdf6;color:#A33E22!important;border:1.5px solid #A33E22}
+.palmSmall{min-height:48px;background:none;border:0;color:#7a6a55;font-size:16px;text-decoration:underline;cursor:pointer;padding:10px}
+.palmNote{color:#5a4a38;font-size:16px;line-height:1.6}
+#palmPreview{width:100%;border-radius:12px;margin-top:12px}
+.palmSum{background:#173831;color:#fff8ec;border-radius:14px;padding:20px;margin:16px 0}
+.palmSum p{color:#fff8ec!important;font-size:18px;line-height:1.7;margin:8px 0}
+.palmChips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#FFFBF3}
+.palmChips button{flex:0 0 auto;min-height:50px;border:1px solid #d8c9a8;background:#fffdf6;color:#173831;border-radius:999px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
+.palmSec{background:#fffdf6;border:1px solid #eadfce;border-left:5px solid #d8c9a8;border-radius:12px;margin:12px 0;padding:4px 18px}
+.palmSec.thuan{border-left-color:#2e7d4f}.palmSec.luuy{border-left-color:#b23a2a}
+.palmSec summary{display:flex;align-items:center;min-height:56px;font-size:19px;font-weight:800;color:#173831;cursor:pointer}
+.palmSec p{color:#2b2118!important;font-size:18px;line-height:1.75}
+.palmProg{height:6px;background:#eadfce;border-radius:99px;overflow:hidden;margin:8px 0}
+.palmProg i{display:block;height:100%;width:0;background:#A33E22}
+.palmSug{display:block;width:100%;text-align:left;min-height:52px;margin:8px 0;padding:12px 16px;border:1px solid #d8c9a8;border-radius:12px;background:#fffdf6;color:#173831;font-size:17px;cursor:pointer}
+.palmLogin{background:#fff3cd;border:2px solid #d8a928;border-radius:14px;padding:20px;margin:16px 0;color:#2b2118}
+.palmLogin p{color:#2b2118!important;font-size:18px}
+.palmLogin a{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin:10px 0;padding:12px}
+.palmLogin a.alt{background:#fffdf6;color:#A33E22!important;border:1.5px solid #A33E22}
+#palmAsk{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:14px;border:1.5px solid #cbbd8f;border-radius:12px;background:#fffdf6;min-height:64px;color:#2b2118}
+.palmAns{background:#fffdf6;border:1px solid #eadfce;border-radius:12px;padding:18px;margin:12px 0}
+.palmAns p{color:#2b2118!important;font-size:18px;line-height:1.75;white-space:pre-wrap}
+#palmMsg,.palmMsg1345{font-size:17px;line-height:1.6;color:#8c2f22;font-weight:700}
+</style><style>/*banB2001: ra cong cu nhu khach dien thoai - tuong phan footer.site, note 16px, cham>=54, o nhap 17px, khong tran ngang; rieng tung trang, khong cham trang chu/file dung chung*/
+html,body{overflow-x:clip}
+[hidden]{display:none!important}
+footer.site{background:transparent!important;color:#43564d!important;border-top:1px solid #E4D9C4;padding:18px 20px 22px}
+footer.site p,footer.site .brand{color:#43564d!important}
+footer.site a,footer.site nav a{color:#A33E22!important;min-height:48px;display:inline-flex;align-items:center;padding:6px 8px}
+footer:not(.site){color:#43564d!important;line-height:1.7;padding:18px 20px 22px}
+footer:not(.site) a{color:#A33E22!important;min-height:48px;display:inline-flex;align-items:center;padding:6px 8px}
+.ai-note1903{font-size:13px!important;line-height:1.5!important;opacity:1!important;color:#5b6b62!important;margin-top:10px!important}
+.note{font-size:16px!important;line-height:1.65!important;color:#4E6259!important}
+label{line-height:1.5}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:17px!important;min-height:54px;width:100%;box-sizing:border-box}
+textarea{min-height:88px}
+.btn,a.btn,button{min-height:54px}
+summary{min-height:52px;display:flex;align-items:center;line-height:1.45}
+details p{line-height:1.7}
+.dh-bottomnav a{min-height:56px!important}
+.dhShare button,.dhShare a{min-height:56px!important}
+.banBWays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.banBWays a.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:12px 10px;line-height:1.4;overflow-wrap:anywhere}
+.banBGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.banBGrid{grid-template-columns:1fr}}
+.banBSum{background:#173831;color:#fff8ec;border-radius:14px;padding:20px;margin:16px 0}
+.banBSum p{color:#fff8ec!important;font-size:18px;line-height:1.7;margin:8px 0}
+.banBProg{height:6px;background:#eadfce;border-radius:99px;overflow:hidden;margin:8px 0}
+.banBProg i{display:block;height:100%;width:0;background:#A33E22}
+.banBChips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#FFFBF3;scrollbar-width:none}
+.banBChips button{flex:0 0 auto;min-height:48px;border:1px solid #d8c9a8;background:#fffdf6;color:#173831;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.banBSec{background:#fffdf6;border:1px solid #eadfce;border-left:5px solid #d8c9a8;border-radius:12px;margin:12px 0;padding:4px 18px}
+.banBSec.thuan{border-left-color:#2e7d4f}.banBSec.luuy{border-left-color:#b23a2a}
+.banBSec summary{display:flex;align-items:center;min-height:56px;font-size:19px;font-weight:800;color:#173831;cursor:pointer}
+.banBSec p{color:#2b2118!important;font-size:18px;line-height:1.75}
+.banBLogin{background:#fff3cd;border:2px solid #d8a928;border-radius:14px;padding:20px;margin:16px 0;color:#2b2118}
+.banBLogin p{color:#2b2118!important;font-size:18px;line-height:1.65}
+.banBLogin a{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin:10px 0;padding:12px;text-align:center}
+.banBLogin a.alt{background:#fffdf6;color:#A33E22!important;border:1.5px solid #A33E22}
+.banBConfirm{background:#fffdf6;border:2px solid #d8a928;border-radius:14px;padding:18px;margin:14px 0;color:#2b2118}
+.banBConfirm p{color:#2b2118!important;font-size:18px;line-height:1.65}
+.banBConfirm button{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer;padding:12px;margin:10px 0;box-sizing:border-box}
+.banBConfirm .go{background:#A33E22;color:#fff;border:0}
+.banBConfirm .edit{background:#fffdf6;color:#A33E22;border:1.5px solid #A33E22}
+/*banB2003 chia se: nen giay kem tep he mau, mot tieu de, chu muc ro, nut deu cao*/
+section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.dhShare{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;padding:18px 0!important;margin:16px 0!important;color:#173831!important}/*kiemKhach1238*/
+.dhShare>div:first-child{color:#173831!important;font-size:19px!important;line-height:1.45!important}
+.dhShare>div:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
+.dhShare a,.dhShare button{min-height:56px!important;height:100%!important;color:#fff!important;font-size:17px!important;line-height:1.35!important}
+[data-dh-share-msg]{color:#43564d!important;font-size:16px!important;line-height:1.55!important}
+</style><!--banB2001--><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="看面相 — 同行心灵"><meta name="twitter:description" content="上传正脸照片，老师逐项为你看。首问免费。"><meta name="twitter:image" content="https://api.lll.vn/og.png"><style>/*kiemKhach2243: chip muc luc xuong dong, khong tran ngang/thanh cuon cat chu*/.banBChips,.palmChips{flex-wrap:wrap!important;overflow-x:visible!important}.banBChips button,.palmChips button{flex:0 1 auto!important}</style><style>/*kiemKhach2328*/#palmFile{display:none!important}</style><style>/*kiemKhach0033: nut chia se khong de nhau, tom tat ro ngay, muc luan co dau mo*/.dhShare a,.dhShare button{height:auto!important;align-self:stretch}.banBSum,.banBSum p,.banBSum b{opacity:1!important;animation:none!important;transform:none!important;color:#fff8ec!important}.banBSec summary{justify-content:space-between;gap:12px}.banBSec summary::after{content:"Mở đọc";flex:0 0 auto;font-size:15px;font-weight:700;color:#A33E22;text-decoration:underline}.banBSec[open] summary::after{content:"Thu lại"}body:not(.homeApp) main .card .banBSum p,body:not(.homeApp) main .card .banBSum b,body:not(.homeApp) main section .banBSum p{color:#fff8ec!important;opacity:1!important}/*kiemKhach0033b*/</style><style>/*kiemKhach0148: menu day 5 muc moi kho, khong trung thanh tren; chu ro ngay khi tai, cam mo dan; link chan trang 48*/.dt-topbar{display:none!important}.dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr)}main,main *{opacity:1!important}footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}</style><style>/*kiemKhach0148b: bieu tuong menu day 23px moi kho, khong phong to*/.dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}.dh-bottomnav a{min-height:56px!important}</style><style>/*kiemKhach0400 khachThuLuan1702: menu day 5 muc moi kho la dieu huong duy nhat, chot specificity thang dai-tu.css may tinh, khong thanh tren*/body .dt-topbar{display:none!important}body .dh-bottomnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}body .dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}body .dh-bottomnav a svg{width:23px!important;height:23px!important;flex:0 0 auto}#toolMsg{color:#A33E22!important;font-weight:700;line-height:1.6}.palmBtn[disabled]{opacity:.45!important;filter:grayscale(.45);cursor:not-allowed}</style><meta property="og:image:alt" content="看面相 — 同行心灵"><meta name="twitter:image:alt" content="看面相 — 同行心灵"></head><body>
+<a class="skip" href="#noi-dung">跳到主要内容</a>
+<main id="noi-dung" tabindex="-1"><div class="palmWrap">
+<h1>看你的面相</h1><!--khachThuLuan2038: nut nap trong luong--><a class="dh-nap-trong" href="/cn/diem.html#nap-diem">充值点数</a>
+<p>上传正脸照片，老师点评照片中看得见的表情、气度和沟通方式，再按你说的情况建议下一步。老师不从脸推断人格、健康、收入或能力。首问免费，第一次不用登录。追问每轮10点，新用户注册赠送30点。</p>
+<button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'Ẩn báo cáo mẫu · Không trừ điểm':'Xem báo cáo mẫu · Không trừ điểm'" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">看样本报告 · 不扣点</button>
+<section id="samplePanel" hidden aria-label="样本报告（简版）" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">样本报告（简版）— 看面相</h2><p><i>这是样本，让你先看老师怎么写，不是你的结果。看样本不扣点。正式版依据你自己写的情况，比样本更长、更细。</i></p><p><b>思虑：</b> 样本中额头开阔，提示常想得远、喜欢自己做主。</p><p><b>工作：</b> 目光正，适合与客户见面、直接交流的工作。</p><p><b>家宅：</b> 嘴常带笑但下巴收，此人爱家却少说甜话。</p><p><b>钱财：</b> 鼻和颧骨匀称，有明确计划时守得住钱，高兴时容易大手大脚。</p><p>这份样本不是取自你的脸照片；你的版本老师按你发的照片解读。</p></section>
+<div class="palmCard">
+<h2>把脸拍清楚</h2>
+<p>正对镜头拍<!--kiemKhach1213b: bo the b lam dinh chu-->，脸在照片中间，看清额头、眼睛、鼻子、嘴和下巴。</p>
+<p>照片清晰、光线充足、不戴墨镜、不遮脸，老师看得更细。</p>
+<p>拍清楚的方法：手机与眼睛齐平，光线均匀照亮脸两侧，不让影子遮半边脸，不模糊。</p>
+<div id="p2PhotoPrivacy" style="border:1.5px solid #cbbd8f;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fffdf6;line-height:1.6">
+<p style="margin:0"><b>选照片之前：</b> 照片只用于查看，不保存在系统里。你点击查看时，照片会发送到人工智能平台撰写解读。只发你自己的脸照片，不要发别人的、不要发儿童的。照片模糊或光线不足，老师只会说读不了，不猜模糊部分。老师不从脸推断你的人格、健康、收入、可信度或能力。不想发照片就 <a href="/cn/hoi-thay.html">把让你担心的沟通情境说给老师听 · 首问免费，追问10点</a><!--kiemKhach1233-->，老师陪你练说话方式，不需要照片。</p>
+</div>
+<label for="palmFile" class="palmBtn palmBtn2">点这里选脸照片</label>
+<input id="palmFile" type="file" accept="image/*" style="display:none!important" aria-hidden="true" tabindex="-1"><!--kiemKhach2328-->
+<p class="palmNote" id="palmName">你还没选照片。</p>
+<img id="palmPreview" alt="你刚选的脸照片" hidden>
+<label for="palmHand" style="font-weight:700">你最想让老师细看哪部分？<!--khachThuLuan2058--></label>
+<select id="palmHand" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px">
+<option value="">选一部分，或留空也可以</option><option>工作与钱财</option><option>家宅与感情</option><option>人生总览</option></select>
+<label for="palmSex" style="font-weight:700">你是男性还是女性？</label>
+<select id="palmSex" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px">
+<option value="">请你选一下</option><!--kiemKhach2218--><option>男</option><option>女</option></select>
+<label for="palmText" style="font-weight:700;display:block;margin-top:14px">你正在权衡的事（选填）</label><!--khachThuLuan2038--><textarea id="palmText" rows="4" maxlength="600" placeholder="如果你正在做选择，说一件具体的事：A方案是什么、B方案是什么、金额和答复期限" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.6;padding:14px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0"></textarea><p style="margin:0 0 10px">你写的事会和照片一起发送，让老师贴合你的事解读，看完不保存。</p><div id="palmTextCrisis" hidden data-khach-thu-luan-2038="1" style="background:#fff3e0;border:2px solid #A33E22;border-radius:12px;padding:16px;margin:0 0 12px;color:#2b2118"><b>老师在这里陪你。此刻请不要一个人待着。</b><p>你刚说的让老师担心你。请马上拨打急救电话 115，或请身边的亲人此刻陪着你。</p><a href="tel:115" style="display:inline-block;min-height:56px;line-height:56px;padding:0 20px;background:#A33E22;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">请马上拨打急救电话 115</a></div><button class="palmBtn" id="palmGo" type="button" disabled>看我的面相 · 免费</button>
+<p class="palmNote" id="palmNeed" style="font-weight:700;color:#173831">选好脸照片，并告诉老师你是男是女。想细看哪部分那格留空也可以。这两件齐了，上面这行的查看按钮就会打开可点。</p><p style="font-size:15px;line-height:1.55;margin:10px 0 0;color:#4E6259">照片发送到人工智能平台查看，看完不保存。只发你自己的照片，不要发儿童照片。<!--diemMu1200--></p>
+<p id="palmMsg" aria-live="polite"></p>
+<button class="palmSmall" id="palmClear" type="button" hidden>删除这张照片</button>
+</div>
+<div id="palmResult"></div><!--khachThuLuan0418: Nap diem ngay sau ket qua--><p><a class="dh-nap-trong" href="/cn/diem.html#nap-diem">充值点数</a></p><style>html{scroll-padding-bottom:150px}#palmGo,#palmResult{scroll-margin-bottom:150px}</style>
+<section class="card"><div data-dh-share=""></div></section>
+</div></main>
+<script>/*palm1942*/
+(function(){
+"use strict";
+var API="https://api.lll.vn";
+var f=document.getElementById("palmFile"),img=document.getElementById("palmPreview"),
+go=document.getElementById("palmGo"),clr=document.getElementById("palmClear"),
+msg=document.getElementById("palmMsg"),nameEl=document.getElementById("palmName"),
+result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,confirmTok2048=null,fuTok2048=null,seq1205=0/*kiemKhach2048: xac nhan + ma luot gan phien*/,askBusy1538=false,progBound1538=false;/*kiemKhach1538*//*kiemKhach1140 kiemKhach1205*/
+function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function token(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return""}}
+function anLuanCu1205(notice){seq1205++;if(result.innerHTML){result.innerHTML="";reading=null;confirmQ=null;confirmTok2048=null;if(notice)/*kiemKhach2048*/msg.textContent=notice;}}/*kiemKhach1205*/
+function chuanLuan1538(d){if(!d||typeof d!=="object")return null;var secs=Array.isArray(d.sections)?d.sections.filter(function(x){return x&&typeof x==="object"&&typeof x.title==="string"&&x.title.trim()&&typeof x.body==="string"&&x.body.trim()}):[];if(!secs.length)return null;return{opening:typeof d.opening==="string"?d.opening:"",summary:typeof d.summary==="string"?d.summary:"",sections:secs,closing:typeof d.closing==="string"?d.closing:"",question:typeof d.question==="string"?d.question:""}}/*kiemKhach1538: luan sai kieu khong vo render im lang*/
+function soDiem1538(v){var n=Number(v);return (isFinite(n)&&n>=0)?Math.floor(n):null}/*kiemKhach1538: so du phai la so that*/
+function anLuanKhungHoang1538(an){result.querySelectorAll(".palmSum,.palmProg,.palmChips,.palmSec,.palmCard:not(#palmFu)").forEach(function(el){el.style.display=an?"none":""});}/*kiemKhach1538: hop 115 an luan cu*/
+f.addEventListener("change",function(){
+ msg.textContent="";imgData=null;go.disabled=true;
+ anLuanCu1205("你刚换了照片，老师已隐藏上一张照片的解读，免得混淆。请点重看。");/*kiemKhach1205*/
+ if(url)URL.revokeObjectURL(url);
+ if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;nameEl.textContent="你还没选照片。";return}
+ var file=f.files[0];
+ if(file.type&&file.type.indexOf("image/")!==0){img.hidden=true;clr.hidden=true;img.removeAttribute("src");nameEl.textContent="你还没选照片。";f.value="";msg.textContent="File này không phải ảnh con ạ. Con chọn một ảnh khuôn mặt giúp thầy nhé.";msg.scrollIntoView({behavior:"smooth",block:"center"});return}/*kiemKhach1205*/
+ nameEl.textContent="你选的照片： "+file.name;
+ url=URL.createObjectURL(file);img.src=url;img.hidden=false;clr.hidden=false;
+ img.onload=function(){
+  try{
+   var max=1280,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   var cv=document.createElement("canvas");
+   cv.width=Math.max(1,Math.round(img.naturalWidth*sc));cv.height=Math.max(1,Math.round(img.naturalHeight*sc));
+   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+   imgData=cv.toDataURL("image/jpeg",0.85).split(",")[1];
+   go.disabled=false;go.scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(e){msg.textContent="老师打不开这张照片。请选另一张。"}
+ };
+ img.onerror=function(){img.hidden=true;clr.hidden=true;imgData=null;go.disabled=true;nameEl.textContent="你还没选照片。";f.value="";msg.textContent="Thầy chưa mở được ảnh này con ạ. Con chọn một ảnh khuôn mặt khác giúp thầy nhé."};/*kiemKhach1205*/
+});
+clr.addEventListener("click",function(){
+ if(url)URL.revokeObjectURL(url);url=null;imgData=null;f.value="";
+ img.removeAttribute("src");img.hidden=true;clr.hidden=true;go.disabled=true;
+ nameEl.textContent="你还没选照片。";msg.textContent="";
+ anLuanCu1205("你已删除照片，老师已隐藏那张照片的解读，免得混淆。");/*kiemKhach1205*/
+});
+["palmHand","palmSex"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("change",function(){anLuanCu1205("你刚改了信息，老师已隐藏旧解读，免得混淆。请点重看。");});});/*kiemKhach1205*/
+go.addEventListener("click",function(){
+ if(!imgData||go.disabled)return;
+ var mySeq1205=++seq1205;/*kiemKhach1205*/
+ go.disabled=true;go.textContent="老师正在看你的脸…";msg.textContent="";
+ var _c1328=new AbortController();var _t1328=setTimeout(function(){_c1328.abort();},45000);/*kiemKhach1328: han cho xem anh, mang treo khong khoa nut vinh vien*/
+ fetch(API+"/agent/face",{method:"POST",signal:_c1328.signal,headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({image:imgData,mime:"image/jpeg",text:(document.getElementById("palmText")||{}).value?document.getElementById("palmText").value.trim().slice(0,600):"",/*khachThuLuan2038*/note:[document.getElementById("palmHand").value,document.getElementById("palmSex").value,"docx19p2: Chỉ phản hồi quan sát chất lượng ảnh và hướng dẫn chụp, giao tiếp; không suy nhân cách, đáng tin, sức khỏe, số phận, thu nhập hay năng lực từ khuôn mặt"].filter(Boolean).join(", ")})})
+ .then(function(r){clearTimeout(_t1328);return r.json().then(function(d){return{s:r.status,d:d}})})
+ .then(function(x){if(mySeq1205!==seq1205){go.textContent="看我的面相 · 免费";go.disabled=!imgData;return;}/*kiemKhach1205*/
+  go.disabled=false;go.textContent="看我的面相 · 免费";
+  var _luan1538=x.d&&x.d.ok?chuanLuan1538(x.d):null;/*kiemKhach1538*/
+   if(_luan1538){reading=_luan1538;fuRef=null;
+   try{sessionStorage.setItem("dhtl_face_reading",JSON.stringify(reading))}catch(e){}
+   renderReading();return}
+  if(x.d&&x.d.ok){msg.textContent="这次老师没看清。请点重看，这部分免费。";msg.scrollIntoView({behavior:"smooth",block:"center"});return}/*kiemKhach1538*/
+   if(x.d&&x.d.error==="photo_unclear"){/*docx19p2-nhantuong-unclear*/msg.textContent="这张照片不够清楚，老师读不了，不猜模糊部分。请重拍：正对镜头、光线充足、看清额头眼睛鼻子嘴下巴；或跳过照片，把担心的情境说给老师听。";msg.scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(x.d&&["agent_busy","agent_unavailable","empty_reply","agent_not_configured"].indexOf(x.d.error)>=0){msg.textContent="老师正忙着为很多人看。等几分钟再点重看，这部分免费，还没扣点。";msg.scrollIntoView({behavior:"smooth",block:"center"});return}/*khachThuLuan2038: ban that, cam bao mang cham*/
+  msg.textContent="老师正忙着看很多人。等几分钟再点一次，这部分免费，还没扣点。";msg.scrollIntoView({behavior:"smooth",block:"center"});/*khachThuLuan2058*/
+ })
+ .catch(function(){clearTimeout(_t1328);if(mySeq1205!==seq1205){go.textContent="看我的面相 · 免费";go.disabled=!imgData;return;}/*kiemKhach1205*/go.disabled=false;go.textContent="看我的面相 · 免费";
+  msg.textContent="老师正忙着看很多人。等几分钟再点一次，这部分免费，还没扣点。";msg.scrollIntoView({behavior:"smooth",block:"center"});});/*khachThuLuan2058*/
+});
+function readingText(){
+ if(!reading)return"";
+ return [reading.opening,reading.summary].concat((Array.isArray(reading.sections)?reading.sections:[]).filter(Boolean).map(function(s){return (s.title||"")+": "+(s.body||"")}))/*kiemKhach1538*/
+  .concat([reading.closing,reading.question]).join("\n").slice(0,3500);
+}
+function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","自杀","不想活","伤害自己","自残","轻生","想死","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
+function renderReading(){
+ var chips=reading.sections.map(function(s,i){return '<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>'}).join("");
+ var secs=reading.sections.map(function(s,i){
+  var cls=/thuận/i.test(s.title)?" thuan":(/lưu ý|tránh/i.test(s.title)?" luuy":"");
+  return '<details class="palmSec'+cls+'" id="palmSec'+i+'"'+(i<2?" open":"")+'><summary>'+esc(s.title)+'</summary><p>'+esc(s.body)+'</p></details>';
+ }).join("");
+ var handSel=(document.getElementById("palmHand")||{}).value||"";
+ var handLine="";
+ result.innerHTML=
+  '<div class="palmSum"><p>'+esc(handLine+reading.opening)+'</p><p><b>Thầy tóm tắt cho con:</b> '+esc(reading.summary)+'</p></div>'
+  +'<div class="palmProg"><i id="palmProgBar"></i></div>'
+  +'<div class="palmChips">'+chips+'</div>'+secs
+  +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'+esc(reading.closing)+'</p>'
+  +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>Thầy hỏi con:</b> '+esc(reading.question)+'</p></div>'
+  +'<div class="palmCard" id="palmFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
+  +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p><p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p><a href="/cn/tai-khoan.html">Đăng nhập</a><a class="alt" href="/cn/tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':'')
+  +'<p class="palmNote">Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm.</p>'/*kiemKhach1634: gia tren hang chip*/
+  +'<button class="palmSug" type="button">Việc con đang lo nhất, khuôn mặt con nói điều gì?</button>'
+  +'<button class="palmSug" type="button">Năm nay con nên tập trung vào điều gì nhất?</button>'
+  +'<button class="palmSug" type="button">Điều gì trên khuôn mặt con thầy thấy cần lưu ý nhất?</button>'
+  +'<label for="palmAsk" style="font-weight:700">Hoặc con tự hỏi thầy</label>'
+  +'<textarea id="palmAsk" placeholder="在这里写你的问题"></textarea>'
+  +'<div id="palmFuBox"></div>'
+  +'<button class="palmBtn" id="palmAskBtn" type="button" style="margin-top:12px">Hỏi thầy thêm · 10 điểm</button>'
+  +'<p class="palmNote">Lượt đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.</p></div>';
+ result.scrollIntoView({behavior:"smooth",block:"start"});
+ if(!progBound1538){progBound1538=true;/*kiemKhach1538: mot listener cuon duy nhat*/window.addEventListener("scroll",function(){
+  var bar=document.getElementById("palmProgBar"),h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  if(bar&&max>0)bar.style.width=Math.min(100,Math.round(h.scrollTop/max*100))+"%";
+ },{passive:true});}
+ result.querySelectorAll("[data-sec]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var el=document.getElementById("palmSec"+b.getAttribute("data-sec"));
+   if(el){el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}
+  });
+ });
+ function askEdited1140(){var _pa=document.getElementById("palmAsk"),_box=document.getElementById("palmFuBox");if(_pa&&_box&&dhCrisis1140(_pa.value)){confirmQ=null;var _was2316=!_box.querySelector("[data-crisis1538]");anLuanKhungHoang1538(true);if(_was2316){_box.innerHTML='<div class="palmLogin" data-crisis1538="1"><p>Thầy ở đây với con. Con đừng ở một mình lúc này nhé. Xin con gọi cấp cứu 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p><a href="tel:115" style="display:inline-block;min-height:56px;line-height:56px;padding:0 20px;background:#A33E22;color:#fff!important;border-radius:10px;font-weight:800;font-size:18px;text-decoration:none">Con gọi cấp cứu 115 ngay nhé</a></div>';_box.scrollIntoView({behavior:"smooth",block:"center"});}return;}/*kiemKhach2316: go khung hoang o hoi them hien hop 115 ngay + nut goi, an luan/chia se, sua an toan khoi phuc*/
+  if(_box&&_box.querySelector("[data-crisis1538]")&&_pa&&!dhCrisis1140(_pa.value)){anLuanKhungHoang1538(false);_box.innerHTML="";}/*kiemKhach1538: het khung hoang khoi phuc luan*/
+  if(_pa){_pa.style.removeProperty("border");_pa.removeAttribute("aria-invalid");}
+  if(confirmQ!==null&&_pa&&_pa.value.trim()!==confirmQ){confirmQ=null;
+   if(_box)_box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';}
+  else if(_box&&_box.querySelector("#palmMsg,.palmMsg1345"))_box.innerHTML="";}
+ result.querySelectorAll(".palmSug").forEach(function(b){
+  b.addEventListener("click",function(){
+   var _pa=document.getElementById("palmAsk");_pa.value=b.textContent.trim();askEdited1140();_pa.focus();_pa.scrollIntoView({behavior:"smooth",block:"center"});/*kiemKhach1634: chip ghi vao nhap, khong gui ngay*/
+  });
+ });
+ document.getElementById("palmAsk").addEventListener("input",askEdited1140);/*kiemKhach1140*/
+ document.getElementById("palmAskBtn").addEventListener("click",askFlow);
+}
+function loginBox(q){
+ var box=document.getElementById("palmFuBox");
+ try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"face",ts:Date.now()}));}catch(e){}/*kiemKhach1140*/
+ var old=document.querySelector("#palmFu .palmLogin");
+ if(old){old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
+ box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
+  +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
+  +'<a href="/cn/tai-khoan.html">Đăng nhập</a>'
+  +'<a class="alt" href="/cn/tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+window.addEventListener("storage",function(e){if(e.key&&e.key!=="dhtl_session"&&e.key!=="dhtl_account")return;if(confirmTok2048!==null&&token()!==confirmTok2048){confirmQ=null;confirmTok2048=null;fuRef=null;fuTok2048=null;var b=document.getElementById("palmFuBox");if(b&&!fuBusy)b.innerHTML='<p class="palmNote">Con vừa đổi tài khoản nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản đang đăng nhập nhé.</p>';}});/*kiemKhach2048: doi phien tab khac bo xac nhan cu*/
+function askFlow(){
+ if(fuBusy||askBusy1538)return;/*kiemKhach1538: khong xem so du chong nhau*/
+ var ta=document.getElementById("palmAsk"),q=ta.value.trim();
+ var box=document.getElementById("palmFuBox");confirmQ=null;
+ if(dhCrisis1140(q)){anLuanKhungHoang1538(true);box.innerHTML='<div class="palmLogin" data-crisis1538="1"><p>Thầy ở đây với con. Con đừng ở một mình lúc này nhé. Xin con gọi cấp cứu 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p><a href="tel:115" style="display:inline-block;min-height:56px;line-height:56px;padding:0 20px;background:#A33E22;color:#fff!important;border-radius:10px;font-weight:800;font-size:18px;text-decoration:none">Con gọi cấp cứu 115 ngay nhé</a></div>'/*kiemKhach2316*/;box.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1140*/
+ if(q.split(/\s+/).filter(Boolean).length<4){box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->'+(q?"请再多写一点：什么最让你纠结。写满一短句老师就能答对你的事。":"请写下问题。")+'</p>';ta.style.setProperty("border","3px solid #A33E22","important");ta.setAttribute("aria-invalid","true");ta.focus({preventScroll:true});ta.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");anLuanKhungHoang1538(false);/*kiemKhach1538*/
+ if(!token()){loginBox(q);return}
+ askBusy1538=true;/*kiemKhach1538*/box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
+ var _cm1328=new AbortController();var _tm1328=setTimeout(function(){_cm1328.abort();},10000);/*kiemKhach1328*/
+ var tk2048=token();/*kiemKhach2048: chup phien luc xem so du*/
+ fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+tk2048}})/*kiemKhach2048*/
+ .then(function(r){clearTimeout(_tm1328);return r.json()})
+ .then(function(d){askBusy1538=false;/*kiemKhach1538*/if(token()!==tk2048){box.innerHTML='<p class="palmNote">Con vừa đổi tài khoản nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản đang đăng nhập nhé.</p>';return}/*kiemKhach2048: so du tai khoan cu khong hien cho tai khoan moi*/
+  if(ta.value.trim()!==q){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';return}
+  if(!d||!d.ok||!d.user){loginBox(q);return}
+  var bal=soDiem1538(d.user.points);if(bal===null){box.innerHTML='<p class="palmMsg1345" aria-live="polite">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return}/*kiemKhach1538*/
+  if(bal<10){box.innerHTML='<div class="palmLogin"><p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Con vào mục Điểm nhận điểm miễn phí mỗi ngày nhé. Câu hỏi của con thầy giữ nguyên.</p><a href="/cn/diem.html">Nhận điểm miễn phí</a></div>';
+   box.scrollIntoView({behavior:"smooth",block:"center"});return}
+  box.innerHTML='<div class="palmLogin"><p><b>'+esc(q)+'</b></p>'
+   +'<p>Lượt này trừ 10 điểm. Con đang còn '+bal+' điểm, gửi xong con còn '+(bal-10)+' điểm.</p>'
+   +'<button class="palmBtn" id="palmSend" type="button">Gửi hỏi thầy</button>'
+   +'<button class="palmBtn palmBtn2" id="palmEdit" type="button" style="margin-top:10px">Sửa câu hỏi</button>'
+   +'<p class="palmNote">Chưa bấm Gửi là chưa trừ điểm.</p></div>';
+  confirmQ=q;confirmTok2048=tk2048;/*kiemKhach1140 kiemKhach2048*/box.scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("palmEdit").addEventListener("click",function(){
+   confirmQ=null;confirmTok2048=null;box.innerHTML="";var a=document.getElementById("palmAsk");/*kiemKhach2048*/a.focus();a.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  document.getElementById("palmSend").addEventListener("click",function(){sendAsk(q)});
+ })
+ .catch(function(){clearTimeout(_tm1328);askBusy1538=false;/*kiemKhach1538*/box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>'});
+}
+function sendAsk(q){
+ if(fuBusy)return;
+ var tkS2048=token();/*kiemKhach2048: chup phien luc gui*/
+ if(confirmTok2048!==null&&tkS2048!==confirmTok2048){confirmQ=null;confirmTok2048=null;fuRef=null;fuTok2048=null;document.getElementById("palmFuBox").innerHTML='<p class="palmNote">Con vừa đổi tài khoản nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản đang đăng nhập nhé.</p>';return}/*kiemKhach2048: khong tru diem tai khoan moi theo so du cu*/
+ fuBusy=true;
+ if(fuRef&&(fuRefQ!==q||fuTok2048!==tkS2048))fuRef=null;/*kiemKhach2048: ma luot khong dung lai xuyen tai khoan*/
+ if(!fuRef){fuRefQ=q;fuTok2048=tkS2048;fuRef="palm-"/*kiemKhach2048*/+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
+ var box=document.getElementById("palmFuBox");
+ box.innerHTML='<p class="palmNote">Thầy đang nghĩ cho con…</p>';
+ var hist=[{role:"user",text:"你刚发送脸照片请老师看。"},
+  {role:"model",text:readingText()},{role:"user",text:q}];
+ var _ca1328=new AbortController();var _ta1328=setTimeout(function(){_ca1328.abort();},35000);/*kiemKhach1328: hoi them cho 35s, het han thu lai cung ma khong tru trung*/
+ fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+tkS2048},/*kiemKhach2048*/
+  body:JSON.stringify({history:hist,followupRef:fuRef})})
+ .then(function(r){clearTimeout(_ta1328);return r.json().then(function(d){return{s:r.status,d:d}})})
+ .then(function(x){
+  fuBusy=false;
+  if(token()!==tkS2048){box.innerHTML='<p class="palmNote">Con vừa đổi tài khoản nên thầy không hiện câu trả lời của tài khoản trước ở đây. Con đăng nhập lại tài khoản trước rồi hỏi thầy tiếp nhé.</p>';return}/*kiemKhach2048: dap an/so du tai khoan cu khong hien cho tai khoan moi*/
+  if(x.d&&x.d.ok&&x.d.text){
+   var charged=x.d.charged||0;var _bal1538=soDiem1538(x.d.balance);/*kiemKhach1538*/
+   box.innerHTML='<div class="palmAns">'+x.d.text.split(/\n+/).filter(Boolean).map(function(y){return '<p>'+esc(y)+'</p>';}).join("")
+    +'<p class="palmNote">'+(charged?"已扣10点。":"这一轮不另扣点。")+(_bal1538===null?"":" Con còn "+_bal1538+" điểm.")/*kiemKhach1538*/+'</p></div>';
+   fuRef=null;fuTok2048=null;confirmQ=null;confirmTok2048=null;document.getElementById("palmAsk").value="";/*kiemKhach2048*/
+   try{var _pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
+    if(_pd&&_pd.kind==="face")localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*kiemKhach1140*/
+   box.scrollIntoView({behavior:"smooth",block:"start"});return;
+  }
+  if(x.s===401){loginBox(q);return}
+  if(x.d&&x.d.error==="insufficient"){var _b1538=soDiem1538(x.d.balance);/*kiemKhach1538*/box.innerHTML='<div class="palmLogin"><p>'+(_b1538===null?"你的点数不够一轮追问。":"你还有 "+_b1538+" 点，不够一轮追问。")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="/cn/diem.html">Nhận điểm miễn phí</a></div>';return}
+  box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
+ })
+ .catch(function(){clearTimeout(_ta1328);fuBusy=false;
+  box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>'});/*fixToanBo2121*/
+}
+try{
+ var saved=sessionStorage.getItem("dhtl_face_reading");
+ if(saved){reading=chuanLuan1538(JSON.parse(saved));/*kiemKhach1538*/if(reading)renderReading();else try{sessionStorage.removeItem("dhtl_face_reading")}catch(e){}}
+ var pend=localStorage.getItem("dhtl_fu_pending");
+ if(pend&&reading){var a=document.getElementById("palmAsk"),_pq="";
+  try{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="face"&&_pj.q&&Date.now()-(_pj.ts||0)<86400000)_pq=_pj.q;}
+  catch(e){_pq=pend;}/*kiemKhach1140: cau cho cu dang tho van dung, JSON cua cong cu khac khong in ra*/
+  if(a&&_pq)a.value=_pq}
+}catch(e){}
+})();
+</script>
+<footer class="site">
+<p><b>同行心灵</b> — 倾听 · 解读 · 心安。</p>
+<nav aria-label="法律信息" style="display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center"><!--kiemKhach0408--><a href="/cn/article/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">文章</a><a href="/cn/about.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">关于我们</a><a href="/cn/privacy.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">隐私</a><a href="/cn/terms.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">条款</a><a href="/cn/refund.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">点数退款</a></nav>
+
+<p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">本站内容由人工智能协助撰写，仅供参考。</p>
+</footer>
+<script>try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("你的账户 · "+a.email+(a.points?" · "+a.points+" 点":"")):"你的账户";}}catch(e){}</script>
+<script src="/pwa.js?v=20261221kiemKhach1425" defer></script>
+<script src="/ui.js?v=20261222tach3TheGioi2212" data-base="/cn/" defer></script>
+
+<!--cnWorld20261222: i18n loader removed in cn world-->
+<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222tach3TheGioi2212" defer></script><script src="/dai-tu.js?v=20261222tach3TheGioi2212" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
+(function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),sex=document.getElementById("palmSex");if(!need||!go)return;
+function capNhat(){var coAnh=f&&f.files&&f.files.length,coSex=sex&&sex.value;need.textContent=(!go.disabled&&go.getAttribute("aria-disabled")!=="true")?"你的照片准备好了。请点上面这行的查看按钮。":coSex&&!coAnh?"你只需选好脸照片，上面这行的查看按钮就会打开可点。":coAnh&&!coSex?"告诉老师你是男是女，上面这行的查看按钮就会打开可点。":"选好脸照片，并告诉老师你是男是女。想细看哪部分那格留空也可以。这两件齐了，上面这行的查看按钮就会打开可点。";}
+new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});
+if(f)f.addEventListener("change",function(){setTimeout(capNhat,300);});if(sex)sex.addEventListener("change",capNhat);capNhat();})();</script><style>/*kiemKhach1238b*/body:not(.homeApp) main section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}</style><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0316--><style>/*kiemKhach1032: nut cho bam duoc de bao cho thieu, vien do dung cho*/#palmGo[aria-disabled="true"]{background:#EAD9C8!important;color:#5A3A22!important;cursor:pointer}.dhBad1032{outline:3px solid #A33E22!important;outline-offset:2px}</style><script>/*kiemKhach1032*/(function(){var go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),need=document.getElementById("palmNeed"),sex=document.getElementById("palmSex"),label=document.querySelector('label[for="palmFile"]'),sexReq=true,wasReady=false;if(!go||!f)return;function thieu(){if(!f.files||!f.files[0])return label;if(sexReq&&sex&&!sex.value)return sex;return null}function sync(){ if(go.disabled&&go.textContent.indexOf("Xem ")===0){go.disabled=false;go.setAttribute("aria-disabled","true");return} if(!go.disabled&&go.getAttribute("aria-disabled")==="true"&&!thieu()&&wasReady){go.setAttribute("aria-disabled","false")} if(!go.disabled&&go.getAttribute("aria-disabled")!=="true")wasReady=true;}new MutationObserver(sync).observe(go,{attributes:true,attributeFilter:["disabled"]});if(sex)sex.addEventListener("change",function(){sex.classList.remove("dhBad1032");sex.removeAttribute("aria-invalid"); if(sexReq&&!sex.value&&go.getAttribute("aria-disabled")!=="true")go.setAttribute("aria-disabled","true"); if(sexReq&&sex.value&&wasReady&&f.files&&f.files[0])go.setAttribute("aria-disabled","false");});f.addEventListener("change",function(){if(label)label.classList.remove("dhBad1032");wasReady=false; go.setAttribute("aria-disabled","true");setTimeout(sync,50);});var img=document.getElementById("palmPreview");if(img)img.addEventListener("load",function(){wasReady=true; if(!thieu())go.setAttribute("aria-disabled","false");});document.addEventListener("click",function(e){ if(e.target!==go||go.getAttribute("aria-disabled")!=="true")return; e.preventDefault();e.stopPropagation(); var t=thieu()||need||label; if(t){t.classList.add("dhBad1032");if(t===sex)t.setAttribute("aria-invalid","true"); t.scrollIntoView({behavior:"smooth",block:"center"}); if(t===sex)setTimeout(function(){sex.focus()},350);}},true);sync();})();</script><script>/*kiemKhach1807: khung hoang an khoi chia se, het thi hien lai*/
+(function(){function shareSec(){var s=document.querySelector("[data-dh-share]");return s?(s.closest?s.closest("section"):s.parentNode):null;}
+function sync(){var sec=shareSec();if(!sec)return;var crisis=!!document.querySelector("[data-crisis1538]");
+ if(crisis){sec.dataset.kk1807="1";sec.style.display="none";}
+ else if(sec.dataset.kk1807){delete sec.dataset.kk1807;sec.style.display="";}}
+var res=document.getElementById("palmResult");
+if(res&&window.MutationObserver)new MutationObserver(sync).observe(res,{childList:true,subtree:true});
+sync();})();
+</script><script>/*khachThuLuan2038: o ke viec, khung hoang 115 an ket qua/chia se, sua viec an luan cu*/(function(){var t=document.getElementById("palmText"),box=document.getElementById("palmTextCrisis"),res=document.getElementById("palmResult"),msg=document.getElementById("palmMsg"),go=document.getElementById("palmGo");if(!t||!box)return;function crisis(v){var raw=String(v||"").toLowerCase();if(["tự tử","tự sát","自杀","不想活","伤害自己","自残","轻生","想死","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0}))return true;var s=raw.replace(/từ từ/g,"dan dan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi"].some(function(w){return s.indexOf(w)>=0});}function shareSec(){var sh=document.querySelector("[data-dh-share]");return sh?(sh.closest?sh.closest("section"):sh.parentNode):null;}function sync(){var c=crisis(t.value),sec=shareSec(),_first2322=c&&box.hidden;box.hidden=!c;if(c){box.setAttribute("data-crisis1538","1");if(res)res.style.display="none";if(sec)sec.style.display="none";if(_first2322)box.scrollIntoView({behavior:"smooth",block:"center"});/*kiemKhach2322: cuon chi lan dau hien, khong giat moi phim*/}else{box.removeAttribute("data-crisis1538");if(res)res.style.display="";if(sec)sec.style.display="";if(res&&res.innerHTML){res.innerHTML="";if(msg)msg.textContent="Con vừa sửa việc đang cân nhắc nên thầy đã ẩn lời luận cũ để con khỏi nhầm. Con bấm xem lại nhé.";}}}t.addEventListener("input",sync);if(go)go.addEventListener("click",function(e){if(crisis(t.value)){e.preventDefault();e.stopImmediatePropagation();sync();}},true);})();</script><script>/*khachThuLuan2058: sau loi/ban dong nhac khong du bam lai ngay*/(function(){var msg=document.getElementById("palmMsg"),need=document.getElementById("palmNeed"),go=document.getElementById("palmGo");if(!msg||!need||!go)return;function sync(){var t=msg.textContent||"";if(/đang bận|Mạng đang chậm|chưa xem rõ/.test(t)){need.textContent="Ảnh của con vẫn còn đây. Con chờ ít phút rồi bấm xem lại giúp thầy nhé, phần này miễn phí và chưa trừ điểm đâu.";}else if(!t&&!go.disabled&&go.getAttribute("aria-disabled")!=="true"){need.textContent="你的照片准备好了。请点上面这行的查看按钮。";}}new MutationObserver(sync).observe(msg,{childList:true,characterData:true,subtree:true});})();</script><script>/*fixToanBo2121-cooldown: sau loi ban khoa nut 60s, anh + viec ke giu nguyen, khong du bam lai dot han muc*/(function(){var msg=document.getElementById("palmMsg"),go=document.getElementById("palmGo");if(!msg||!go)return;var until=0,label=go.textContent;function tick(){var s=Math.ceil((until-Date.now())/1000);if(s>0){go.disabled=true;go.textContent="老师正忙，请等 "+s+" 秒";setTimeout(tick,1000);}else{go.disabled=false;go.textContent=label;}}new MutationObserver(function(){if(/Thầy đang bận xem cho nhiều người/.test(msg.textContent||"")&&Date.now()>=until){until=Date.now()+60000;tick();}}).observe(msg,{childList:true,characterData:true,subtree:true});})();</script><script>/*khachThuLuan0418: bam chua co anh bao tai cho + dong nhac luc dang xem + mo muc chua chot*/(function(){var go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),msg=document.getElementById("palmMsg"),need=document.getElementById("palmNeed"),res=document.getElementById("palmResult");if(!go||!f)return;go.addEventListener("click",function(){if(!f.files||!f.files[0]){if(msg)msg.textContent="你还没选照片。请点选脸照片的框。";}},true);if(need)new MutationObserver(function(){if(/đang nhìn khuôn mặt/.test(go.textContent||""))need.textContent="老师正在看 ảnh của con, con chờ một chút nhé.";}).observe(go,{childList:true,characterData:true,subtree:true});if(res)new MutationObserver(function(){var ds=res.querySelectorAll("details");for(var i=0;i<ds.length;i++){if(/Thầy chốt/.test(ds[i].textContent||""))ds[i].open=true;}}).observe(res,{childList:true,subtree:true});})();</script><!--kiemKhach0359--><!--cnWorld20261222--><script>/*cnWorld20261222: translate shared-JS chrome + keep links inside /cn/.*/
+(function(){var MAP={"Trang chủ": "首页", "Xem quẻ": "求签", "Lá số": "命盘", "Hỏi thầy": "问老师", "Tài khoản của con": "你的账户", "Đăng nhập / Đăng ký": "登录 / 注册", "Đăng nhập": "登录", "Điều hướng chính": "主要导航", "Lên đầu trang": "回到顶部", "Bài viết": "文章", "Giới thiệu": "关于我们", "Riêng tư": "隐私", "Điều khoản": "条款", "Hoàn tiền": "点数退款", "Nạp điểm": "充值点数", "Đồng Hành Tâm Linh": "同行心灵", "Tài khoản": "账户", "Tìm việc con muốn xem…": "搜索你想看的事…", "Tìm việc con muốn xem": "搜索你想看的事", "Thầy chưa thấy việc nào khớp chữ con gõ. Con gõ ngắn lại, hoặc chọn một việc ở dưới nhé.": "老师没找到与你输入相符的事项。输入短一点，或在下面选一项。", "Trợ lý AI · thầy nghe con": "人工智能助手 · 老师听你说", "Lượt đầu": "首问", "miễn phí": "免费", "Hỏi thêm": "追问", "10 điểm": "10点", "một lượt": "每轮", "Chuyện con kể được giữ riêng, con xoá được trong Tài khoản": "你说的事保密，可在账户删除", "Riêng tư và chi phí": "隐私与费用", "1 · Ngày giờ sinh": "1 · 出生年月日时", "2 · Kiểm tra lại": "2 · 再核对", "3 · Lá số của con": "3 · 你的命盘", "Ngày giờ sinh con nhập được lưu trên máy này; khi con đăng nhập, thầy lưu trong tài khoản của con để lần sau khỏi nhập lại.": "你填的出生年月日时保存在这台设备上；登录后老师存在你的账户里，下次不用重填。", "Chia sẻ cho bạn bè cùng xem": "分享给朋友一起看", "Chia sẻ Facebook": "分享到 Facebook", "Chia sẻ Zalo": "分享到 Zalo", "Chia sẻ TikTok": "分享到 TikTok", "Sao chép link": "复制链接", "Xuất PDF kết quả luận": "导出解读 PDF", "Đăng nhập hoặc đăng ký tài khoản": "登录或注册账户", "Con chọn đăng nhập hay đăng ký": "选择登录还是注册", "Đăng ký mới · tặng 30 điểm": "新注册 · 赠30点", "Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập xong, thầy đưa con quay lại hỏi tiếp ngay nhé.": "老师已原样保留你的问题。登录后老师带你回来马上接着问。", "Email của con": "你的邮箱", "Ví dụ: con@example.com": "例如：you@example.com", "Mật khẩu của con": "你的密码", "Hiện mật khẩu": "显示密码", "Ẩn mật khẩu": "隐藏密码", "Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.": "老师还没开放 Gmail 登录。先用邮箱和密码。", "Lượt đầu miễn phí, không cần tài khoản. Hỏi thầy thêm một câu là 10 điểm, thầy ghi rõ trước khi con hỏi. Thầy đang mở nạp thử ở trang Điểm, con cũng dùng điểm tặng trước được nhé.": "首问免费，不需要账户。追问一轮10点，提问前写明。老师正在点数页面试行充值，你也可以先用赠点。", "Con quên mật khẩu?": "忘记密码？", "Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.": "填邮箱、恢复码和新密码。恢复码是注册时老师显示过一次的码。旧码将失效，老师再显示一次新码。", "Mã khôi phục của con": "你的恢复码", "Mật khẩu mới của con (ít nhất 8 ký tự)": "你的新密码（至少8个字符）", "Khôi phục tài khoản": "恢复账户", "Con hãy kiểm tra lại email giúp thầy nhé, ví dụ: con@example.com.": "请核对邮箱，例如：you@example.com。", "Email này đã có tài khoản rồi con ạ. Con đăng nhập giúp thầy, hoặc khôi phục bằng mã khôi phục nhé.": "这个邮箱已有账户。请登录，或用恢复码恢复。", "Mật khẩu cần ít nhất 8 ký tự con nhé.": "密码至少需要8个字符。", "Email hoặc mật khẩu chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé.": "邮箱或密码不对。请核对。", "Mã khôi phục chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé.": "恢复码不对。请核对。", "Con đã thử nhiều lần rồi. Thầy tạm dừng một lúc, con chờ khoảng 15 phút rồi thử lại giúp thầy nhé.": "你已试了很多次。老师暂停一会儿，等约15分钟再试。", "Phiên đăng nhập của con đã hết hạn. Con đăng nhập lại giúp thầy nhé.": "你的登录会话已过期。请重新登录。", "Điểm trong tài khoản của con chưa đủ cho lượt này con ạ.": "你账户的点数不够这一轮。", "Thầy chưa trừ điểm được lúc này con ạ.": "老师此刻还扣不了点。", "Thầy chưa làm được việc này lúc này con ạ. Con thử lại sau ít phút giúp thầy nhé.": "老师此刻还做不了这件事。过几分钟再试。", "Con nạp điểm": "你充值", "Con dùng điểm": "你用点", "Thầy điều chỉnh điểm cho con": "老师为你调整点数", "Thầy tặng điểm chào mừng": "老师赠欢迎点", "Con điểm danh": "你签到", "Bạn bè con mời đã xem": "你邀请的朋友已看", "Con chia sẻ cho bạn bè": "你分享给朋友", "Con mở thẻ": "你开卡", "Con hỏi thầy thêm": "你追问老师", "Con xin quẻ khác": "你再抽一签", "Con xem số điện thoại kết hợp": "你看手机号码结合", "Điểm thay đổi": "点数变化", "Thầy đang mở lịch sử điểm của con…": "老师正在打开你的点数历史…", "Mã khôi phục của con đây, thầy chỉ hiện một lần này thôi con nhé:": "这是你的恢复码，老师只显示这一次：", "Con hãy chép mã này ra giấy hoặc lưu vào nơi an toàn giúp thầy nhé. Nếu con quên mật khẩu, con cần mã này để vào lại tài khoản. Thầy không lưu mã này trên máy của con và không hiện lại được đâu con ạ.": "把这个码抄在纸上或存到安全的地方。忘记密码时需要这个码重新进入账户。老师不把这个码存在你的设备上，也无法再显示。", "Chép mã này": "复制这个码", "Con đã lưu mã rồi": "我已保存码", "Máy chưa chép giúp được, con chép tay mã ở trên giúp thầy nhé": "设备还没能帮你复制，请手动抄上面的码", "Thầy đã chép giúp con rồi nhé": "老师已帮你复制了", "Con đăng nhập xong rồi nhé. Con đang có": "你登录好了。你有", "Con lưu mã xong, sang mục Nạp điểm nhé": "保存码后，去充值栏目", "Thầy đang đăng nhập bằng Gmail cho con…": "老师正在为你用 Gmail 登录…", "Con đang đăng nhập bằng": "你正登录为", "Con đang đăng nhập": "你已登录", "Đăng xuất": "退出登录", "Hình ảnh nào trong mơ thầy thấy quan trọng nhất?": "梦里哪个画面老师觉得最重要？", "Giấc mơ này nhắc con điều gì trong tuần này?": "这个梦这周提醒我什么？", "Con nên làm gì để ngủ yên hơn?": "我该做什么睡得更安稳？", "Ba lá này, điều gì làm lòng con nặng nhất?": "这三张牌，什么让我的心最重？", "Con nên quyết việc này khi nào thì nhẹ lòng?": "这件事什么时候决定更安心？", "Bước nhỏ đầu tiên thầy khuyên con là gì?": "老师建议的第一小步是什么？", "Năm nay con nên tập trung vào điều gì nhất?": "今年我最该专注什么？", "Điểm mạnh nào của con chưa dùng hết?": "我的哪个长处还没用尽？", "Chỗ con hay vấp, thầy dặn con gỡ thế nào?": "我容易跌倒处，老师嘱咐怎样解？", "Phần luận": "解读部分", "Thầy chưa luận trọn cho con được lần này. Con bấm nút xem lại giúp thầy nhé, phần này miễn phí, con không mất điểm đâu.": "这次老师没能完整解读。请点重看按钮，这部分免费，不扣点。", "Thầy tóm tắt cho con:": "老师为你总结：", "Thầy hỏi con:": "老师问你：", "Con muốn hỏi thầy thêm không?": "你想追问老师吗？", "Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.": "登录或新注册，老师赠30点。追问每轮10点。", "Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm.": "点一句建议话题，老师填进提问框。可以修改，再点下面的追问按钮。每轮发送扣10点。", "Hoặc con tự hỏi thầy": "或自己问老师", "Con viết câu hỏi của con ở đây": "在这里写你的问题", "Hỏi thầy thêm · 10 điểm": "追问老师 · 10点", "Lượt đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.": "首问免费。每轮追问扣10点，新用户注册赠送30点。", "Đăng nhập để hỏi thêm": "登录追问", "Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.": "登录后接着问老师。新用户赠30点，追问每轮10点。你的问题老师原样保留在这里。", "Thầy ở đây với con. Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.": "老师在这里陪你。请马上拨打急救电话，或打电话请一位亲人此刻来到你身边。你不用一个人扛。这部分免费，不扣点。", "Con gọi cấp cứu 115 ngay nhé": "请马上拨打急救电话 115", "Thầy đang xem điểm của con…": "老师正在看你的点数…", "Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.": "老师还看不到你的点数，还没扣点。请重试。", "Nhận điểm miễn phí": "领免费点数", "Gửi hỏi thầy": "发送问老师", "Sửa câu hỏi": "修改问题", "Chưa bấm Gửi là chưa trừ điểm.": "没点发送就没扣点。", "Thầy đang nghĩ cho con…": "老师正在为你想…", "Đã trừ 10 điểm.": "已扣10点。", "Lượt này không trừ thêm điểm.": "这一轮不另扣点。", "Con chưa đủ điểm cho một lượt hỏi thêm.": "你的点数不够一轮追问。", "Con cài Đồng Hành về điện thoại nhé": "把同行心灵装到手机上", "Lần sau con chạm một cái là vào được ngay. Thầy vẫn ở đây chờ con mỗi ngày.": "下次点一下就马上进来。老师每天在这里等你。", "Con muốn cài app": "我想装应用", "Để sau nhé": "以后再说", "Cài app về điện thoại": "把应用装到手机", "Con cài app theo các bước này nhé": "按这些步骤装应用", "Con hiểu rồi": "我明白了", "Con chạm nút Chia sẻ ở dưới màn hình nhé. Nút đó là hình ô vuông có mũi tên đi lên.": "点屏幕下方的分享按钮。那是带向上箭头的方框图标。", "Con kéo xuống một chút, rồi chạm “Thêm vào Màn hình chính”.": "向下滑一点，再点「添加到主屏幕」。", "Con chạm “Thêm” ở góc trên bên phải nhé. Xong rồi, biểu tượng hoa sen sẽ nằm trên màn hình điện thoại của con.": "点右上角「添加」。完成后，莲花图标会在你的手机屏幕上。", "Con chạm nút ba chấm ở góc trên bên phải của Chrome nhé.": "点 Chrome 右上角三点按钮。", "Con chạm “Cài đặt ứng dụng”. Nếu không thấy dòng đó, con chạm “Thêm vào Màn hình chính” nhé.": "点「安装应用」。没看到那一行就点「添加到主屏幕」。", "Con chạm “Cài đặt” để xác nhận nhé. Xong rồi, biểu tượng hoa sen sẽ nằm trên màn hình điện thoại của con.": "点「安装」确认。完成后，莲花图标会在你的手机屏幕上。", "Con đang mở trang trong một ứng dụng khác. Con hãy mở lll.vn bằng Safari hoặc Chrome trước nhé, rồi thầy chỉ con cài tiếp.": "你正在另一个应用里打开页面。先用 Safari 或 Chrome 打开 lll.vn，老师再教你继续装。", "Con cài xong rồi nhé. Từ nay con chạm biểu tượng hoa sen trên màn hình là gặp thầy ngay.": "装好了。从现在起，点屏幕上的莲花图标就马上见到老师。", "Thầy chốt: con chọn đường": "老师定：你选方案", "Thầy chốt vậy vì": "老师这样定因为", "Thầy chỉ đổi chốt sang đường A khi": "只有在以下情况老师才改定A方案：", "Thầy đổi chốt sang đường B ngay nếu": "如果出现以下情况老师马上改定B方案：", "Dấu hiệu luận đúng:": "解读对的信号：", "Dấu hiệu luận sai:": "解读错的信号：", "Việc con làm tiếp": "你接着做的事", "Thầy đã ghi nhận: năm": "老师已记录：年", "Thầy ghi nhận: năm": "老师记录：年", "Đến nay con đã đối chiếu": "至今你已对照", "Xong rồi con. Lòng con nhẹ hơn một chút chưa?": "好了。心情轻一点了吗？", "hít vào…": "吸气…", "giữ hơi…": "停住…", "thở ra thật chậm…": "慢慢呼气…", "Tổng quan": "总览", "Việc con đang cân nhắc": "你正在权衡的事", "Nền lá số của con": "你的命盘根基", "Lời khuyên": "建议", "Đại vận từng 10 năm": "每十年大运", "Vận năm nay và 12 tháng": "今年运势与12个月", "Phụ lục thống kê cung": "宫位统计附录", "Hỏi thầy về lá số này": "就这张命盘问老师", "Điểm đỡ:": "扶持点：", "Điểm cần chăm:": "需养护点：", "Thuận": "顺", "Khá thuận": "较顺", "Bình hoà, cần chăm": "平和，需养护", "Cần lưu ý nhiều": "需多留意", "Lưu ý": "留意", "rất sáng": "很亮", "khá sáng": "较亮", "bình hoà": "平和", "Lá số trọn đời": "终生命盘", "Mở lá số trọn đời": "打开终生命盘", "Công việc": "工作", "Tiền bạc": "钱财", "Tình cảm": "感情", "Gia đình": "家庭", "Sức khoẻ tinh thần": "心理健康", "Nhà cửa": "房子", "Đi xa": "远行", "Bạn bè · đối tác": "朋友 · 伙伴", "Năm nay": "今年", "Tháng này": "本月", "Hôm nay · giờ này": "今天 · 此刻", "Sửa điều con đã kể": "修改你说过的事", "Xoá điều con đã kể trên máy này": "删除这台设备上你说过的事", "Hỏi một việc cụ thể": "问一件具体的事", "Chọn cách xem con thích": "选你喜欢的看法", "Chào con thân mến,": "亲爱的你好，", "Đúng": "对", "Chưa đúng": "不对", "Giáp": "甲", "Ất": "乙", "Bính": "丙", "Đinh": "丁", "Mậu": "戊", "Kỷ": "己", "Canh": "庚", "Tân": "辛", "Nhâm": "壬", "Quý": "癸", "Tý": "子", "Sửu": "丑", "Dần": "寅", "Mão": "卯", "Thìn": "辰", "Tỵ": "巳", "Ngọ": "午", "Mùi": "未", "Thân": "申", "Dậu": "酉", "Tuất": "戌", "Hợi": "亥", "Kim": "金", "Mộc": "木", "Thuỷ": "水", "Thủy": "水", "Hoả": "火", "Hỏa": "火", "Thổ": "土", "Lập xuân": "立春", "Vũ thủy": "雨水", "Kinh trập": "惊蛰", "Xuân phân": "春分", "Cốc vũ": "谷雨", "Lập hạ": "立夏", "Tiểu mãn": "小满", "Mang chủng": "芒种", "Hạ chí": "夏至", "Tiểu thử": "小暑", "Đại thử": "大暑", "Lập thu": "立秋", "Xử thử": "处暑", "Bạch lộ": "白露", "Thu phân": "秋分", "Hàn lộ": "寒露", "Sương giáng": "霜降", "Lập đông": "立冬", "Tiểu tuyết": "小雪", "Đại tuyết": "大雪", "Đông chí": "冬至", "Tiểu hàn": "小寒", "Đại hàn": "大寒", "Mệnh": "命宫", "Thân cư": "身居", "Quan Lộc": "官禄宫", "Tài Bạch": "财帛宫", "Thiên Di": "迁移宫", "Phúc Đức": "福德宫", "Phu Thê": "夫妻宫", "Tử Tức": "子女宫", "Điền Trạch": "田宅宫", "Tật Ách": "疾厄宫", "Phụ Mẫu": "父母宫", "Huynh Đệ": "兄弟宫", "Nô Bộc": "仆役宫", "Tử Vi": "紫微", "Thiên Cơ": "天机", "Thái Dương": "太阳", "Vũ Khúc": "武曲", "Thiên Đồng": "天同", "Liêm Trinh": "廉贞", "Thiên Phủ": "天府", "Thái Âm": "太阴", "Tham Lang": "贪狼", "Cự Môn": "巨门", "Thiên Tướng": "天相", "Thiên Lương": "天梁", "Thất Sát": "七杀", "Phá Quân": "破军", "Lộc Tồn": "禄存", "Tả Phù": "左辅", "Hữu Bật": "右弼", "Thiên Khôi": "天魁", "Thiên Việt": "天钺", "Thiên Mã": "天马", "Văn Xương": "文昌", "Văn Khúc": "文曲", "Long Trì": "龙池", "Phượng Các": "凤阁", "Đào Hoa": "桃花", "Hồng Loan": "红鸾", "Thiên Hỷ": "天喜", "Thiên Đức": "天德", "Nguyệt Đức": "月德", "Thiên Phúc": "天福", "Thiên Quan": "天官", "Ân Quang": "恩光", "Thiên Quý": "天贵", "Bát Toạ": "八座", "Bát Tọa": "八座", "Thai Phụ": "台辅", "Phong Cáo": "封诰", "Thiên Tài": "天才", "Thiên Thọ": "天寿", "Giải Thần": "解神", "Thiên Giải": "天解", "Địa Giải": "地解", "Kình Dương": "擎羊", "Đà La": "陀罗", "Hỏa Tinh": "火星", "Linh Tinh": "铃星", "Địa Không": "地空", "Địa Kiếp": "地劫", "Cô Thần": "孤辰", "Quả Tú": "寡宿", "Phá Toái": "破碎", "Kiếp Sát": "劫煞", "Hoá Lộc": "化禄", "Hoá Quyền": "化权", "Hoá Khoa": "化科", "Hoá Kỵ": "化忌", "Tuần Không": "旬空", "Triệt Không": "截空", "Trường Sinh": "长生", "Mộc Dục": "沐浴", "Quan Đới": "冠带", "Lâm Quan": "临官", "Đế Vượng": "帝旺", "Suy": "衰", "Bệnh": "病", "Tử": "死", "Mộ": "墓", "Tuyệt": "绝", "Thai": "胎", "Dưỡng": "养", "Bác Sĩ": "博士", "Lực Sĩ": "力士", "Thanh Long": "青龙", "Tiểu Hao": "小耗", "Tướng Quân": "将军", "Tấu Thư": "奏书", "Phi Liêm": "飞廉", "Hỷ Thần": "喜神", "Bệnh Phù": "病符", "Đại Hao": "大耗", "Phục Binh": "伏兵", "Quan Phủ": "官府", "Thái Tuế": "太岁", "Thiếu Dương": "少阳", "Tang Môn": "丧门", "Thiếu Âm": "少阴", "Quan Phù": "官符", "Tử Phù": "死符", "Tuế Phá": "岁破", "Long Đức": "龙德", "Bạch Hổ": "白虎", "Điếu Khách": "吊客", "Hải Trung Kim": "海中金", "Lư Trung Hoả": "炉中火", "Đại Lâm Mộc": "大林木", "Lộ Bàng Thổ": "路旁土", "Kiếm Phong Kim": "剑锋金", "Sơn Đầu Hoả": "山头火", "Giản Hạ Thuỷ": "涧下水", "Thành Đầu Thổ": "城头土", "Bạch Lạp Kim": "白蜡金", "Dương Liễu Mộc": "杨柳木", "Tuyền Trung Thuỷ": "泉中水", "Ốc Thượng Thổ": "屋上土", "Tích Lịch Hoả": "霹雳火", "Tùng Bách Mộc": "松柏木", "Trường Lưu Thuỷ": "长流水", "Sơn Hạ Hoả": "山下火", "Bình Địa Mộc": "平地木", "Bích Thượng Thổ": "壁上土", "Kim Bạch Kim": "金箔金", "Phú Đăng Hoả": "覆灯火", "Thiên Hà Thuỷ": "天河水", "Đại Dịch Thổ": "大驿土", "Thoa Xuyến Kim": "钗钏金", "Tang Đố Mộc": "桑柘木", "Đại Khê Thuỷ": "大溪水", "Sa Trung Thổ": "沙中土", "Thiên Thượng Hoả": "天上火", "Thạch Lựu Mộc": "石榴木", "Đại Hải Thuỷ": "大海水", "Thuỷ nhị cục": "水二局", "Mộc tam cục": "木三局", "Kim tứ cục": "金四局", "Thổ ngũ cục": "土五局", "Hoả lục cục": "火六局", "Thiên Bồng": "天蓬", "Thiên Nhuế": "天芮", "Thiên Xung": "天冲", "Thiên Phụ": "天辅", "Thiên Cầm": "天禽", "Thiên Tâm": "天心", "Thiên Trụ": "天柱", "Thiên Nhậm": "天任", "Thiên Anh": "天英", "Trực Phù": "值符", "Đằng Xà": "腾蛇", "Lục Hợp": "六合", "Huyền Vũ": "玄武", "Cửu Địa": "九地", "Cửu Thiên": "九天", "Chu Tước": "朱雀", "Câu Trần": "勾陈", "Thái Bạch": "太白", "Hoa Cái": "华盖", "Địa Hộ": "地户", "Thiên Lao": "天牢", "Nhật Kỳ": "日奇", "Nguyệt Kỳ": "月奇", "Tinh Kỳ": "星奇", "Phục Ngâm": "伏吟", "Phản Ngâm": "反吟", "Hưu": "休", "Thương": "伤", "Cảnh": "景", "cửa mở, việc thông, hợp khởi sự và gặp người quyết": "开门，事通，适合开始和见做决定的人", "cửa nghỉ, hợp chờ, dưỡng sức, gặp gỡ nhẹ": "休门，适合等待、养力、轻会面", "cửa sinh tài, hợp làm ăn, cầu tài, khởi việc có lợi": "生门，适合做生意、求财、开始有利的事", "cửa thương tổn, dễ va chạm, tranh cãi, hợp đòi nợ nhưng kỵ ký kết vội": "伤门，容易碰撞、争吵，适合讨债但忌匆忙签约", "cửa đóng, việc tắc, hợp giữ kín, phòng thủ": "杜门，事塞，适合保密、防守", "cửa cảnh, hợp trình bày, thi cử, giấy tờ nhưng dễ phô trương quá mức": "景门，适合呈现、考试、文件，但容易过度张扬", "cửa tử, việc ngưng trệ, kỵ khởi sự lớn": "死门，事停滞，忌开始大事", "cửa kinh sợ, dễ lo lắng, thị phi, hợp kiện tụng đòi quyền": "惊门，容易担心、是非，适合诉讼维权", "sao mạo hiểm, liều và biến động": "冒险、拼和变动之星", "sao bệnh tật, trì trệ, cần chăm gốc": "疾病、迟滞之星，需养护根本", "sao xung động, nhanh, hợp hành động dứt khoát": "冲动、快之星，适合果断行动", "sao văn thư, học hành, người đỡ": "文书、学习、扶持者之星", "sao trung chính, giữ trục": "中正、守轴之星", "sao y dược, mưu trí, người quyết sáng": "医药、谋略、明断者之星", "sao phá hoại, miệng lưỡi, tranh chấp": "破坏、口舌、争执之星", "sao gánh vác, bền bỉ, tài lộc chậm chắc": "担当、坚韧、财禄慢而稳之星", "sao hỏa, danh tiếng, nóng vội": "火、名声、急躁之星", "thần chủ việc, nơi quyền quyết tụ lại": "主事之神，决定权聚集处", "thần dây dưa, việc dễ vòng vo khó dứt": "纠缠之神，事容易绕弯难断", "thần ẩn, hợp làm kín, nhờ người sau màn": "隐之神，适合保密、靠幕后人", "thần hòa hợp, hợp đàm phán, ký kết, mai mối": "和合之神，适合谈判、签约、做媒", "thần cứng rắn, dễ va chạm quyền lực": "强硬之神，容易碰撞权力", "thần mờ ám, coi chừng lời hứa thiếu giấy tờ": "暧昧之神，小心缺文件的承诺", "thần giữ, hợp thủ, tích lũy, chờ thời": "守之神，适合守、积累、等时机", "thần bay cao, hợp mở rộng, đi xa, phô trương": "高飞之神，适合扩大、远行、张扬", "La Hầu": "罗睺", "Thổ Tú": "土宿", "Thủy Diệu": "水曜", "Vân Hán": "云汉", "Kế Đô": "计都", "Mộc Đức": "木德"};var FAM="que";
+var KEYS=Object.keys(MAP).sort(function(a,b){return b.length-a.length;});
+var VN=/[\u00C0-\u1EF9]/;
+function trText(t){if(!t||!VN.test(t))return t;var s=t;
+ for(var i=0;i<KEYS.length;i++){var k=KEYS[i];if(s.indexOf(k)>-1)s=s.split(k).join(MAP[k]);}
+ return s;}
+function fixLinks(root){var as=root.querySelectorAll?root.querySelectorAll("a[href]"):[];
+ for(var i=0;i<as.length;i++){var h=as[i].getAttribute("href");if(!h)continue;
+  var m=h.match(/^(?:\.\/|\.\.\/|\/)?([a-z0-9-]+\.html)(\?[^#]*)?(#.*)?$/);
+  if(m){var legal={"gioi-thieu.html":"about.html","chinh-sach-rieng-tu.html":"privacy.html","rieng-tu.html":"privacy.html","dieu-khoan.html":"terms.html","hoan-tien.html":"refund.html"};
+   var q=(m[2]||"").replace(/([?&])lang=[^&]*&?/,"$1").replace(/[?&]$/,"");
+   as[i].setAttribute("href","/cn/"+(legal[m[1]]||m[1])+q+(m[3]||""));continue;}
+  if(h==="/"||h==="./"||h==="index.html"||h==="/index.html")as[i].setAttribute("href","/cn/");
+  else if(/^(?:\.\/|\.\.\/|\/)?baiviet\/?$/.test(h))as[i].setAttribute("href","/cn/article/");}}
+function nav(){var labels={home:"\u9996\u9875",que:"\u6c42\u7b7e",laso:"\u547d\u76d8",hoi:"\u95ee\u8001\u5e08",tk:"\u8d26\u6237"};
+ var hrefs={home:"/cn/",que:"/cn/xem-que.html",laso:"/cn/tu-vi-online.html",hoi:"/cn/hoi-thay.html",tk:"/cn/tai-khoan.html"};
+ var items=document.querySelectorAll(".dh-bottomnav a[data-key],.dt-topbar a[data-key]");
+ for(var i=0;i<items.length;i++){var k=items[i].getAttribute("data-key");
+  if(labels[k]){items[i].textContent=labels[k];items[i].setAttribute("href",hrefs[k]);
+   if(k===FAM)items[i].classList.add("active");else items[i].classList.remove("active");}}
+ var brand=document.querySelectorAll(".dt-brand,.brand");
+ for(var j=0;j<brand.length;j++){if(VN.test(brand[j].textContent))brand[j].textContent="\u540c\u884c\u5fc3\u7075";
+  if(brand[j].tagName==="A")brand[j].setAttribute("href","/cn/");}}
+function walk(node){if(node.nodeType===3){var v=trText(node.nodeValue);if(v!==node.nodeValue)node.nodeValue=v;return;}
+ if(node.nodeType!==1)return;var tag=node.tagName;
+ if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT")return;
+ var attrs=["placeholder","aria-label","title","alt"];
+ for(var a=0;a<attrs.length;a++){var val=node.getAttribute&&node.getAttribute(attrs[a]);
+  if(val){var nv=trText(val);if(nv!==val)node.setAttribute(attrs[a],nv);}}
+ for(var c=node.firstChild;c;c=c.nextSibling)walk(c);}
+function apply(){try{walk(document.body);fixLinks(document);nav();}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else apply();
+var t=null;var obs=new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;obs.disconnect();apply();obs.observe(document.body,{childList:true,subtree:true,characterData:true});},60);});
+function startObs(){if(document.body)obs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startObs);else startObs();
+var _refresh=window.dhtlRefreshAuthNav;
+if(typeof _refresh==="function"){window.dhtlRefreshAuthNav=function(){var r=_refresh.apply(this,arguments);setTimeout(apply,0);return r;};}
+})();</script><!--/cnWorld20261222--></body></html>

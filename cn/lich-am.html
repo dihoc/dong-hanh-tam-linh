@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><head><!--cnWorld20261222--><script>/*cnWorld20261222: cn world isolation.
+Reading engine supports zh-tw only (no Simplified zh yet) -> force zh-tw.
+Never write localStorage dhtl_lang from /cn/ pages.*/
+(function(){window.__DHTL_CN__=1;
+try{var u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);}}catch(e){}
+try{var _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==="dhtl_lang")return;return _set.call(this,k,v);};}catch(e){}
+try{var _fetch=window.fetch;window.fetch=function(input,init){
+ try{var url=(typeof input==="string")?input:(input&&input.url)||"";
+  if(url.indexOf("api.lll.vn")>-1&&init&&typeof init.body==="string"){
+   var b=JSON.parse(init.body);
+   if(b&&typeof b==="object"&&!Array.isArray(b)){
+    if("lang" in b)b.lang="zh-tw";
+    else if(("history" in b)||("question" in b)||("message" in b)||("prompt" in b)||("tool" in b)||("kind" in b))b.lang="zh-tw";
+    init=Object.assign({},init,{body:JSON.stringify(b)});}}}catch(e){}
+ return _fetch.call(this,input,init);};}catch(e){}
+})();</script><!--/cnWorld20261222--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fbf9f4"><!--kiemKhach0524-->
+<title>今日农历黄历 — 农历日期、干支、吉时 | 同行心灵</title>
+<meta name="description" content="看今日和每一天的农历黄历：农历年月日、干支、节气、吉时、合色、出行方向和需留意的生肖。">
+<link rel="canonical" href="https://lll.vn/cn/lich-am.html"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><!--kiemKhach0524-->
+<meta property="og:title" content="今日农历黄历 — 同行心灵"><meta property="og:description" content="每一天的农历日期、干支、节气、吉时和出行方向。"><meta property="og:image" content="https://api.lll.vn/og.png"><meta property="og:url" content="https://lll.vn/cn/lich-am.html">
+<link rel="stylesheet" href="/ui.css?v=20261216p"><link rel="stylesheet" href="/giay.css?v=20261222kiemKhach0458"><link rel="stylesheet" href="/dai-tu.css?v=20261222kiemKhach0427">
+<style>
+.la-hero{position:relative;border-radius:20px;overflow:hidden;margin:14px 0 18px;background:#170f0a;color:#FFF6E3}
+.la-hero img{width:100%;height:300px;object-fit:cover;display:block;opacity:.82}
+.la-hero .cap{position:absolute;inset:auto 0 0;padding:52px 20px 18px;background:linear-gradient(transparent,rgba(10,6,3,.92))}
+.la-hero h1{color:#FFF6E3!important;margin:0 0 6px;font-size:34px}.la-hero p{margin:0;font-size:18px}
+.la-today{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.la-big{background:#173831;color:#FFF6E3;border-radius:18px;padding:18px;text-align:center}
+.la-big b{font-size:56px;line-height:1;display:block}.la-big span{font-size:17px}
+.la-card{background:#fff;border:1.5px solid #E5D5B8;border-radius:18px;padding:18px;margin:14px 0;color:#173831}
+.la-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.la-nav button{min-width:52px;min-height:52px;border-radius:14px;border:1.5px solid #C9A86A;background:#FFF6E3;color:#173831;font-size:24px;font-weight:800;cursor:pointer}
+.la-nav h2{margin:0;font-size:24px;text-align:center}
+.la-week,.la-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.la-week div{text-align:center;font-weight:800;color:#7A4A21;padding:6px 0}
+.la-day{min-height:64px;border:1.5px solid #E5D5B8;background:#FFFBF3;border-radius:12px;color:#173831;cursor:pointer;padding:6px 2px;font:inherit}
+.la-day b{font-size:20px;display:block}.la-day span{font-size:14px;color:#7A4A21}
+.la-day.today{border-color:#A33E22;border-width:3px}.la-day.sel{background:#A33E22;color:#FFF6E3}.la-day.sel span{color:#FFE3A8}
+.la-day.out{background:#F3EAD8;color:#5A4A3A}.la-day.out span{color:#7A4A21}.la-day.out.sel{background:#A33E22;color:#FFF6E3}/*kiemKhach1856: ngay ngoai thang khong mo opacity, chu du tuong phan*/.la-day.ram span{color:#A33E22;font-weight:800}
+.la-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.la-fact{background:#FFF6E3;border-radius:14px;padding:14px}.la-fact small{display:block;color:#7A4A21;font-weight:800}.la-fact strong{font-size:19px}
+.la-hours{display:flex;flex-wrap:wrap;gap:8px}.la-hours span{background:#173831;color:#FFF6E3;border-radius:999px;padding:9px 13px;font-weight:700}
+.la-seasons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.la-seasons figure{margin:0;border-radius:16px;overflow:hidden;background:#170f0a;color:#FFF6E3}
+.la-seasons img{width:100%;height:150px;object-fit:cover;display:block}.la-seasons figcaption{padding:12px 14px;font-size:17px;color:#FFF6E3!important}.la-seasons figcaption strong{color:#F3DFAE!important}/*bonMua1602*/
+.la-cta{display:block;text-align:center;background:#A33E22;color:#FFF6E3!important;font-weight:800;font-size:19px;padding:17px;border-radius:16px;text-decoration:none;margin:14px 0}
+
+/*khachThuLuan2138*/html{scroll-padding-bottom:118px}.la-hero .cap{background:linear-gradient(transparent,rgba(10,6,3,.96) 55%)}.la-hero p{color:#FFF6E3!important;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.la-price{color:#173831;font-weight:700;font-size:17px}.la-ke{width:100%;min-height:96px;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #C9A86A;border-radius:12px;background:#FFFBF3;color:#173831}
+.la-viec label{display:block;font-weight:700;margin:12px 0 6px}.la-viec input{width:100%;min-height:52px;box-sizing:border-box;font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid #C9A86A;border-radius:12px;background:#FFFBF3;color:#173831}
+.la-hai{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.la-hai{grid-template-columns:1fr}}
+.la-chotbtn{width:100%;min-height:60px;margin-top:16px;border:0;border-radius:16px;background:#A33E22;color:#FFF6E3;font:inherit;font-size:19px;font-weight:800;cursor:pointer;padding:14px}
+#laChotOut{margin-top:16px;background:#FFF6E3;border:1.5px solid #E5D5B8;border-radius:14px;padding:16px;line-height:1.7;font-size:17px}
+#laChotMsg{color:#8c2415;font-weight:700;margin:10px 0 0}.la-err{outline:3px solid #A33E22!important}
+@media(max-width:560px){.la-hero img{height:230px}.la-today,.la-facts{grid-template-columns:1fr 1fr}.la-day{min-height:58px}.la-big b{font-size:44px}}
+</style><!--kiemKhach1605--><meta property="og:type" content="website"><meta property="og:site_name" content="同行心灵"><meta property="og:locale" content="zh_CN"><meta property="og:image:secure_url" content="https://api.lll.vn/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="今日农历黄历 — 农历日期、干支、吉时 | 同行心灵"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="今日农历黄历 — 农历日期、干支、吉时 | 同行心灵"><meta name="twitter:description" content="看今日和每一天的农历黄历：农历年月日、干支、节气、吉时、合色、出行方向和需留意的生肖。"><meta name="twitter:image" content="https://api.lll.vn/og.png"><meta name="twitter:image:alt" content="今日农历黄历 — 农历日期、干支、吉时 | 同行心灵"><link rel="apple-touch-icon" href="https://api.lll.vn/icon-180.png"></head><body>
+<main id="noi-dung">
+<section class="la-hero"><img src="/assets/ban-tho-chinh.webp" alt="有签筒和香炉的温馨神龛"><div class="cap"><h1>农历黄历</h1><p>lll.vn — 倾听 · 解读 · 心安</p></div></section>
+<p class="la-price"><!--khachThuLuan2138-->首问免费。追问每轮10点，新用户注册赠送30点。</p>
+<div class="la-today"><div class="la-big"><span id="laThu">今天</span><b id="laDuong">—</b><span id="laDuongTxt"></span></div>
+<div class="la-big" style="background:#A33E22"><span>农历</span><b id="laAm">—</b><span id="laAmTxt"></span></div></div>
+<section class="la-card" aria-label="月历"><div class="la-nav"><button id="laPrev" aria-label="上个月">‹</button><h2 id="laMonth"></h2><button id="laNext" aria-label="下个月">›</button></div>
+<button type="button" id="laToday" style="display:none;width:100%;min-height:52px;margin-top:12px;border:2px solid #A33E22;border-radius:14px;background:#fff;color:#A33E22;font:inherit;font-size:18px;font-weight:800;cursor:pointer">回到今天</button><!--kiemKhach1856--><div class="la-week"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div><div class="la-grid" id="laGrid"></div>
+<p style="margin:12px 0 0">小数字是农历日期。点某一天看那天的详情。</p></section>
+<section class="la-card" id="laDetail" aria-live="polite"></section>
+<section class="la-card la-viec" id="laViecCard"><!--khachThuLuan2138-->
+<h2>你正在权衡的事</h2>
+<p>说说你的事，选两个犹豫的日期，老师在这里先为你定一天。</p>
+<label for="laKe">你正在权衡的事，如果有两个选择就都写下来（选填）</label>
+<textarea class="la-ke" id="laKe" maxlength="600" rows="4" placeholder="例如：我手头有18万元，房东要求押金6万元、租金每月1.2万元；A方案第一天签约留住铺面，B方案等丈夫回来一起看再签，留铺期限到明天结束。"></textarea>
+<div id="laCrisis2138" role="alert" hidden style="border:2px solid #8c2415;border-radius:12px;padding:14px;margin:12px 0;background:#fff3ef;line-height:1.6;color:#2b2118"><p style="margin:0 0 8px"><b>老师在这里陪你。</b> 这件事比一个吉日更重要。请马上拨打 <b>115</b> 寻求帮助，或者打电话给一位你信任的亲人，请他陪在你身边。</p><p style="margin:0">你不用一个人扛。等你安全一些了，老师还在这里听你说。</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">请马上拨打急救电话 115</a></div>
+<div class="la-hai">
+<div><label for="laNgayA">A方案日期</label><input type="date" id="laNgayA"></div>
+<div><label for="laNgayB">B方案日期</label><input type="date" id="laNgayB"></div>
+</div>
+<p style="margin:8px 0 0">按日/月/年选日期。<!--khachThuLuan0503--></p>
+<label for="laNamSinh">你的出生年份（选填，供老师对照年龄）</label>
+<input type="number" id="laNamSinh" inputmode="numeric" min="1900" placeholder="例如：1989">
+<button type="button" class="la-chotbtn" id="laChotBtn">老师为你的事定一天 · 免费</button>
+<p id="laChotMsg" aria-live="polite"></p>
+<div id="laChotOut" aria-live="polite" hidden></div><p id="laNap0503" hidden style="margin:12px 0 0"><a class="dh-nap-trong" href="/cn/diem.html#nap-diem">充值点数</a><!--khachThuLuan0503--></p>
+</section>
+<a class="la-cta" id="laAsk" href="/cn/hoi-thay.html"><!--khachThuLuan2138-->就你的日子问老师 · 首问免费，追问10点</a><a class="dh-nap-trong" href="/cn/diem.html#nap-diem">充值点数</a><!--khachThuLuan2138-->
+<section class="la-card"><h2>一年四季</h2><div class="la-seasons">
+<figure><img src="https://api.lll.vn/xam-img/1.webp" alt="春季插图" loading="lazy"><figcaption><strong>春</strong> — 开始，播下新事。</figcaption></figure>
+<figure><img src="https://api.lll.vn/xam-img/25.webp" alt="夏季插图" loading="lazy"><figcaption><strong>下</strong> — 滋养正在长大的事。</figcaption></figure>
+<figure><img src="https://api.lll.vn/xam-img/50.webp" alt="秋季插图" loading="lazy"><figcaption><strong>秋</strong> — 收结果，守住稳的部分。</figcaption></figure>
+<figure><img src="https://api.lll.vn/xam-img/75.webp" alt="冬季插图" loading="lazy"><figcaption><strong>冬</strong> — 休息，养力，等时机。</figcaption></figure>
+</div></section>
+<section class="la-card"><h2>怎样读这份日历？</h2><p>农历日期帮你记住十五、初一和家里忌日。吉时、合色和出行方向是参考提示，让你把事安排得更轻松。</p><p>重要事仍要仔细权衡、问家人、看自己的真实条件再决定。</p></section>
+<div data-dh-share></div>
+</main>
+<footer class="site"><p>lll.vn — 倾听 · 解读 · 心安</p><p><a href="/cn/article/">文章</a> · <a href="/cn/about.html">关于我们</a> · <a href="/cn/privacy.html">隐私</a> · <a href="/cn/terms.html">条款</a> · <a href="/cn/refund.html">点数退款</a></p><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">本站内容由人工智能协助撰写，仅供参考。</p><!--kiemKhach2344--></footer>
+<script>
+/*lichAm1533: chuyen trang lich am*/
+function jd(dd,mm,yy){var a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;return dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045}
+function nm(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;var J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;var C=0.1734*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr)-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(2*Mp*dr)-0.0004*Math.sin(3*Mp*dr)+0.0104*Math.sin(2*F*dr)-0.0051*Math.sin((M+Mp)*dr)-0.0074*Math.sin((M-Mp)*dr)+0.0004*Math.sin((2*F+M)*dr)-0.0004*Math.sin((2*F-M)*dr)-0.0006*Math.sin((2*F+Mp)*dr)+0.0010*Math.sin((2*F-Mp)*dr)+0.0005*Math.sin((2*Mp+M)*dr);var dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return J+C-dt}
+function sl(j){var T=(j-2451545)/36525,T2=T*T,dr=Math.PI/180;var M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;var L0=280.46645+36000.76983*T+0.0003032*T2;var DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(M*dr)+(0.019993-0.000101*T)*Math.sin(2*M*dr)+0.000290*Math.sin(3*M*dr);var L=(L0+DL)*dr;L-=Math.PI*2*Math.floor(L/(Math.PI*2));return Math.floor(L/Math.PI*6)}
+function nmd(k){return Math.floor(nm(k)+0.5+7/24)}function sld(j){return sl(j-0.5-7/24)}
+function m11(yy){var off=jd(31,12,yy)-2415021,k=Math.floor(off/29.530588853),n=nmd(k);if(sld(n)>=9)n=nmd(k-1);return n}
+function leapOff(a11){var k=Math.floor((a11-2415021.076998695)/29.530588853+0.5),last=0,i=1,arc=sld(nmd(k+i));do{last=arc;i++;arc=sld(nmd(k+i))}while(arc!==last&&i<14);return i-1}
+function toLunar(dd,mm,yy){var dn=jd(dd,mm,yy),k=Math.floor((dn-2415021.076998695)/29.530588853),ms=nmd(k+1);if(ms>dn)ms=nmd(k);var a11=m11(yy),b11=a11,ly;if(a11>=ms){ly=yy;a11=m11(yy-1)}else{ly=yy+1;b11=m11(yy+1)}var ld=dn-ms+1,diff=Math.floor((ms-a11)/29),leap=false,lm=diff+11;if(b11-a11>365){var ldf=leapOff(a11);if(diff>=ldf){lm=diff+10;if(diff===ldf)leap=true}}if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return{day:ld,month:lm,year:ly,leap:leap}}
+var CAN=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"],CHI=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Ho_Chi_Minh"}));
+var cur={y:now.getFullYear(),m:now.getMonth()+1},sel={d:now.getDate(),m:now.getMonth()+1,y:now.getFullYear()};
+function info(d,m,y){var lun=toLunar(d,m,y),yi=((lun.year-4)%60+60)%60,di=((jd(d,m,y)-11)%60+60)%60;
+ /*kiemKhach1856: tiet khi tinh tu kinh do mat troi cuoi ngay gio Viet Nam, bang ngay co dinh sai 1 ngay nhieu nam (Dong chi 2026 o VN la 22/12, Thanh minh 2026 la 5/4)*/ var _tn=["春分","Thanh minh","谷雨","立夏","小满","芒种","夏至","小暑","大暑","立秋","处暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至","小寒","大寒","立春","雨水","惊蛰"],_tj=jd(d,m,y)-0.5+17/24,_tT=(_tj-2451545)/36525,_tT2=_tT*_tT,_tdr=Math.PI/180,_tM=357.52910+35999.05030*_tT-0.0001559*_tT2-0.00000048*_tT*_tT2,_tL0=280.46645+36000.76983*_tT+0.0003032*_tT2,_tDL=(1.914600-0.004817*_tT-0.000014*_tT2)*Math.sin(_tM*_tdr)+(0.019993-0.000101*_tT)*Math.sin(2*_tM*_tdr)+0.000290*Math.sin(3*_tM*_tdr),_tLon=((_tL0+_tDL)%360+360)%360,tk=_tn[Math.floor(_tLon/15)%24];
+ var gio=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]][di%12%6];
+ var hanh=[["木","绿色","3, 8"],["木","绿色","3, 8"],["火","红色","2, 7"],["火","红色","2, 7"],["土","黄色、棕色","5, 0"],["土","黄色、棕色","5, 0"],["金","白色","4, 9"],["金","白色","4, 9"],["水","黑色、蓝色","1, 6"],["水","黑色、蓝色","1, 6"]][di%10];
+ return{lun:lun,year:CAN[yi%10]+" "+CHI[yi%12],day:CAN[di%10]+" "+CHI[di%12],month:CAN[([2,4,6,8,0][yi%10%5]+lun.month-1)%10]+" "+CHI[(lun.month+1)%12],tiet:tk,gio:gio,hanh:hanh,huong:["东北","西北","西南","正南","东南","东北","西北","西南","正南","东南"][di%10],xung:CHI[(di%12+6)%12]}}
+function detail(clicked2138){if(clicked2138)document.getElementById("laDetail").dataset.done="1";/*khachThuLuan2138*/var i=info(sel.d,sel.m,sel.y),thu=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][new Date(sel.y,sel.m-1,sel.d).getDay()];
+ document.getElementById("laDetail").innerHTML="<h2>"+thu+" "+sel.d+"/"+sel.m+"/"+sel.y+"</h2><p>Âm lịch <strong>"+i.lun.day+" 月 "+i.lun.month+(i.lun.leap?"闰":"")+"，年 "+i.year+"</strong>"+(i.lun.day===15?" · <strong>Ngày rằm</strong>":i.lun.day===1?" · <strong>Mùng một</strong>":"")+"</p>"
+ +"<div class='la-facts'><div class='la-fact'><small>日</small><strong>"+i.day+"</strong></div><div class='la-fact'><small>农历月</small><strong>"+i.month+"</strong></div><div class='la-fact'><small>节气</small><strong>"+i.tiet+"</strong></div><div class='la-fact'><small>出行方向</small><strong>"+i.huong+"</strong></div><div class='la-fact'><small>合色</small><strong>"+i.hanh[1]+"</strong></div><div class='la-fact'><small>幸运数字</small><strong>"+i.hanh[2]+"</strong></div></div>"
+ +"<h3>今日吉时</h3><div class='la-hours'>"+i.gio.map(function(c){var s=(c*2+23)%24;return "<span>"+CHI[c]+" "+s+"h–"+((s+2)%24)+"h</span>"}).join("")+"</div>"
+ +"<p>需留意的生肖： <strong>"+i.xung+"</strong>。把重要事安排在吉时，其余从容。</p>"}
+function render(){document.getElementById("laMonth").textContent="月 "+cur.m+" 年 "+cur.y;var _tb=document.getElementById("laToday");if(_tb)_tb.style.display=(cur.m===now.getMonth()+1&&cur.y===now.getFullYear()&&sel.d===now.getDate()&&sel.m===now.getMonth()+1&&sel.y===now.getFullYear())?"none":"block";/*kiemKhach1856*/
+ var first=new Date(cur.y,cur.m-1,1),start=(first.getDay()+6)%7,days=new Date(cur.y,cur.m,0).getDate(),prev=new Date(cur.y,cur.m-1,0).getDate(),h="";
+ for(var k=0;k<42;k++){var d,m=cur.m,y=cur.y,out=false;
+  if(k<start){d=prev-start+k+1;m=cur.m-1;out=true}else if(k>=start+days){d=k-start-days+1;m=cur.m+1;out=true}else d=k-start+1;
+  if(m<1){m=12;y--}if(m>12){m=1;y++}
+  var lun=toLunar(d,m,y),today=d===now.getDate()&&m===now.getMonth()+1&&y===now.getFullYear(),isSel=d===sel.d&&m===sel.m&&y===sel.y;
+  h+="<button type='button' class='la-day"+(out?" out":"")+(today?" today":"")+(isSel?" sel":"")+(lun.day===15||lun.day===1?" ram":"")+"' data-d='"+d+"' data-m='"+m+"' data-y='"+y+"' aria-pressed='"+(isSel?"true":"false")+"' aria-label='日 "+d+" 月 "+m+" 年 "+y+"，农历 "+lun.day+" 月 "+lun.month+(lun.leap?"闰":"")+(today?", hôm nay":"")+"'><b>"+d+"</b><span>"+(lun.day===1?"1/"+lun.month+(lun.leap?"闰":""):lun.day)+"</span></button>"}
+ document.getElementById("laGrid").innerHTML=h;
+ document.querySelectorAll(".la-day").forEach(function(b){b.onclick=function(){sel={d:+b.dataset.d,m:+b.dataset.m,y:+b.dataset.y};cur={m:sel.m,y:sel.y};render();detail(1);var _da=document.getElementById("laNgayA");if(_da)_da.value=laIso2138(sel.d,sel.m,sel.y);/*khachThuLuan2138*/document.getElementById("laDetail").scrollIntoView({behavior:"smooth",block:"start"})}})}
+document.getElementById("laToday").onclick=function(){cur={y:now.getFullYear(),m:now.getMonth()+1};sel={d:now.getDate(),m:now.getMonth()+1,y:now.getFullYear()};render();detail(1)};/*kiemKhach1856 khachThuLuan2138*/
+document.getElementById("laPrev").onclick=function(){cur.m--;if(cur.m<1){cur.m=12;cur.y--}render()};
+document.getElementById("laNext").onclick=function(){cur.m++;if(cur.m>12){cur.m=1;cur.y++}render()};
+var ti=info(sel.d,sel.m,sel.y);
+document.getElementById("laThu").textContent=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][now.getDay()];
+document.getElementById("laDuong").textContent=sel.d;document.getElementById("laDuongTxt").textContent="月 "+sel.m+" 年 "+sel.y;
+document.getElementById("laAm").textContent=ti.lun.day+"/"+ti.lun.month;document.getElementById("laAmTxt").textContent="Năm "+ti.year+" · Ngày "+ti.day;
+
+/*khachThuLuan2138: chot mot ngay tat dinh theo dau hieu ngay + so tien con ke*/
+function laCrisis2138(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","自杀","不想活","伤害自己","自残","轻生","想死","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
+function laFmt2138(n){var s=(Math.round(n*10)/10).toString().replace(".",",");return s.replace(/,0$/,"");}
+function laMoney2138(t){var s=String(t||"").toLowerCase();
+ function grab(re){var m=s.match(re);if(!m)return null;var v=parseFloat(m[1].replace(",","."));return m[2]==="tỷ"?v*1000:v;}
+ var danh=grab(/(?:dành|tiết kiệm|có sẵn|đang có)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
+ var coc=grab(/(?:đặt cọc|cọc)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/)||grab(/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)[^.]{0,16}?cọc/);
+ var thang=grab(/(?:thuê|trả góp|chi cố định)[^.]{0,28}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/)||grab(/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/);
+ /*khachThuLuan0503*/var gop=grab(/(?:góp|đầu tư|bỏ vốn)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
+ var chia=grab(/(?:hứa chia|chia|trả lại|hoàn lại)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/);
+ var luong=grab(/lương[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
+ var hanM=s.match(/(?:trả lời trước|hạn[^.]{0,20}?trước|trước ngày|hạn chót)[^0-9]{0,16}(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+ var nguoiM=s.match(/(em gái|anh trai|chị gái|em trai|anh rể|chị dâu|bạn thân|đối tác|chủ nhà|vợ|chồng)/);
+ return{danh:danh,coc:coc,thang:thang,gop:gop,chia:chia,luong:luong,han:hanM?hanM[1]+"/"+hanM[2]+"/"+hanM[3]:null,nguoi:nguoiM?nguoiM[1]:"phía bên kia"};}
+function laScore2138(d,m,y,birthYear){var i=info(d,m,y),wd=new Date(y,m-1,d).getDay(),score=0,why=[];
+ var dayHours=i.gio.filter(function(c){var s=(c*2+23)%24;return s>=7&&s<=17;});
+ score+=dayHours.length*2;why.push(dayHours.length+" 白天吉时（"+dayHours.map(function(c){var s=(c*2+23)%24;return s+"h–"+((s+2)%24)+"h";}).join(", ")+") để con ký và xác nhận trong giờ làm việc");
+ if(wd===0||wd===6){score-=2;why.push("落在周末，文件和书面确认容易慢");}
+ if(i.lun.day===1||i.lun.day===15){score-=2;why.push(i.lun.day===1?"是农历初一，家事容易挤文件事":"是农历十五，家事容易挤文件事");}
+ if(birthYear){var bchi=((birthYear-4)%12+12)%12,dchi=((jd(d,m,y)-11)%60+60)%60%12;
+  if(CHI[bchi]===i.xung){score-=4;why.push("tuổi "+CHI[bchi]+" 正是这一天需留意的生肖");}
+  var groups=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]];
+  if(groups.some(function(g){return g.indexOf(bchi)>=0&&g.indexOf(dchi)>=0&&bchi!==dchi;})){score+=2;why.push("tuổi "+CHI[bchi]+" 与这一天节奏相合 "+i.day);}}
+ return{info:i,score:score,why:why,dayHours:dayHours};}
+function laChot2138(matter,a,b,birthYear){
+ var A=laScore2138(a.d,a.m,a.y,birthYear),B=laScore2138(b.d,b.m,b.y,birthYear);
+ var pickA=A.score>=B.score,pick=pickA?A:B,other=pickA?B:A,pa=pickA?a:b,po=pickA?b:a;
+ var thu=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+ function nm(x,p){return thu[new Date(p.y,p.m-1,p.d).getDay()]+" "+p.d+"/"+p.m+"/"+p.y+" (âm lịch "+x.info.lun.day+" 月 "+x.info.lun.month+")";}
+ var lines=[];
+ lines.push("<p><strong>老师定：你选方案 "+(pickA?"A":"B")+" trước — "+nm(pick,pa)+".</strong> Ngày "+nm(other,po)+" con để dự phòng.</p>");
+ lines.push("<p>老师定的日子有 "+pick.why.join("; ")+"。备选日子有 "+other.why.join("; ")+"."+(A.score===B.score?" Hai ngày ngang nhịp nhau nên thầy chốt ngày sớm hơn để con giữ việc trước hạn, không chờ tới sát hạn mới quyết.":"")+"</p>");
+ var mo=laMoney2138(matter);/*khachThuLuan0503*/
+ var khoan=mo.coc||mo.gop,tenKhoan=mo.coc?"定金":"góp";
+ if(mo.danh&&khoan){var con=mo.danh-khoan;
+  lines.push("<p>按你说的数字算：你手头有 "+laFmt2138(mo.danh)+" triệu, "+tenKhoan+" "+laFmt2138(khoan)+" triệu ("+laFmt2138(khoan/mo.danh*100)+"% khoản con dành) thì còn "+laFmt2138(con)+" 万元"+(mo.thang?" — đủ khoảng "+laFmt2138(con/mo.thang)+" 个月租金 "+laFmt2138(mo.thang)+" triệu/tháng":"")+(mo.luong&&mo.thang?", lương dư sau tiền thuê khoảng "+laFmt2138(mo.luong-mo.thang)+" triệu/tháng":"")+(mo.gop&&mo.chia?", khoản góp hoàn vốn sau khoảng "+laFmt2138(mo.gop/mo.chia)+" tháng nếu "+mo.nguoi+" chia đúng "+laFmt2138(mo.chia)+" triệu/tháng như đã hứa":"")+". Khoản còn lại này con giữ riêng làm dự phòng, không gộp thêm vào khoản "+tenKhoan+".</p>");}
+ var hanTxt=mo.han||(pa.d+"/"+pa.m+"/"+pa.y);/*khachThuLuan0503*/
+ lines.push("<p>唯一让老师改定案的条件：在此日期前 "+pa.d+"/"+pa.m+"/"+pa.y+", "+mo.nguoi+" xác nhận bằng văn bản giữ nguyên số tiền và điều kiện đã nói tới ngày "+pa.d+"/"+pa.m+"/"+pa.y+", và giấy tờ con cần đã đủ cả. Thiếu một trong hai, con giữ nguyên đường thầy đã chốt.</p>");
+ lines.push("<p>期限前你接着做的事 "+hanTxt+": xin "+mo.nguoi+" 书面写清"+(khoan?" số tiền "+tenKhoan+" "+laFmt2138(khoan)+" 万元":" 金额")+" 和已商定的条件"+(mo.chia?"，包括分成款 "+laFmt2138(mo.chia)+" 万元/月和开始分成日期":"")+", đọc kỹ điều khoản rút tiền, và hẹn ký trong một giờ tốt ban ngày của ngày thầy chốt.</p>");
+ lines.push("<p>解读对的信号：期限前 "+hanTxt+", "+mo.nguoi+" 书面确认所说金额和条件，文件齐全，你在该日签完 "+pa.d+"/"+pa.m+"/"+pa.y+" trong giờ tốt ban ngày mà không phát sinh khoản mới.</p>");
+ lines.push("<p>解读错的信号： "+mo.nguoi+" 改金额、缩短期限 "+hanTxt+"，或文件缺失又不说清补齐日期。看到这个信号，停签、先不转账，当天马上再问老师。</p>");
+ lines.push("<p><strong>老师问你：</strong> trước hạn "+hanTxt+"，的哪份文件 "+mo.nguoi+" 你还没细读、若出错就难以拿回你的钱？</p>");
+ return lines.join("");}
+function laParseDate2138(v){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;
+ var y=+m[1],mo=+m[2],d=+m[3],dt=new Date(y,mo-1,d);
+ if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;return{d:d,m:mo,y:y};}
+function laIso2138(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");}
+
+/*khachThuLuan2138: gan su kien o ke viec*/
+(function(){
+ var ke=document.getElementById("laKe"),out=document.getElementById("laChotOut"),msg=document.getElementById("laChotMsg");
+ var dA=document.getElementById("laNgayA"),dB=document.getElementById("laNgayB"),ns=document.getElementById("laNamSinh");
+ function stale(){var _n=document.getElementById("laNap0503");if(_n)_n.hidden=true;/*khachThuLuan0503*/if(!out.hidden){out.hidden=true;out.removeAttribute("data-done");msg.textContent="你刚改了填的内容，旧定案不再相符。点老师定一天让老师重新定。";}}
+ function crisis(on){var _cb0436=document.getElementById("laCrisis2138"),_was0436=!_cb0436.hidden;_cb0436.hidden=!on;/*kiemKhach0436*/
+  document.getElementById("laDetail").style.display=on?"none":"";
+  document.getElementById("laAsk").style.display=on?"none":"";
+  document.querySelectorAll("[data-dh-share],.dhShare").forEach(function(el){el.style.display=on?"none":"";});
+  if(on){out.hidden=true;out.removeAttribute("data-done");if(!_was0436)_cb0436.scrollIntoView({behavior:"smooth",block:"center"});}}
+ ke.addEventListener("input",function(){stale();crisis(laCrisis2138(ke.value));});
+ [dA,dB,ns].forEach(function(el){el.addEventListener("input",function(){el.classList.remove("la-err");el.removeAttribute("aria-invalid");stale();});});
+ var plus=new Date(sel.y,sel.m-1,sel.d+2);
+ dA.value=laIso2138(sel.d,sel.m,sel.y);dB.value=laIso2138(plus.getDate(),plus.getMonth()+1,plus.getFullYear());
+ document.getElementById("laChotBtn").onclick=function(){
+  if(laCrisis2138(ke.value)){crisis(true);return;}
+  var a=laParseDate2138(dA.value),b=laParseDate2138(dB.value),today={d:now.getDate(),m:now.getMonth()+1,y:now.getFullYear()};
+  function bad(el,text){msg.textContent=text;el.classList.add("la-err");el.setAttribute("aria-invalid","true");el.focus();el.scrollIntoView({behavior:"smooth",block:"center"});}
+  if(!a)return bad(dA,"请选择A方案日期。");
+  if(!b)return bad(dB,"请选择B方案日期。");
+  if(jd(a.d,a.m,a.y)<jd(today.d,today.m,today.y))return bad(dA,"A方案日期已过去。请选择从今天起的日子。");
+  if(jd(b.d,b.m,b.y)<jd(today.d,today.m,today.y))return bad(dB,"B方案日期已过去。请选择从今天起的日子。");
+  if(a.d===b.d&&a.m===b.m&&a.y===b.y)return bad(dB,"你选的两个日期重合。请选择与A方案不同的B方案日期。");
+  var by=ns.value.trim()?parseInt(ns.value,10):null;
+  if(by&&(!/^\d{4}$/.test(ns.value.trim())||by<1900||by>now.getFullYear()))return bad(ns,"出生年份请填满四位数字，例如1989。");
+  msg.textContent="";out.innerHTML=laChot2138(ke.value.trim(),a,b,by);out.hidden=false;out.dataset.done="1";document.getElementById("laNap0503").hidden=false;/*khachThuLuan0503*/
+  document.getElementById("laDetail").dataset.done="1";
+  out.scrollIntoView({behavior:"smooth",block:"start"});};
+ document.getElementById("laAsk").addEventListener("click",function(ev){
+  var i=info(sel.d,sel.m,sel.y);
+  var draft="老师，我正在看农历日期 "+sel.d+"/"+sel.m+"/"+sel.y+" (âm lịch "+i.lun.day+" 月 "+i.lun.month+"，年 "+i.year+", ngày "+i.day+"). "
+   +(ke.value.trim()?"我正在权衡的事： "+ke.value.trim()+" ":"我还没说具体的事。 ")
+   +(!out.hidden?"农历黄历页上的定日结论： "+out.textContent.replace(/\s+/g," ").trim()+" ":"")
+   +"请老师解读我该先定哪个方案、唯一什么条件让老师改定案、什么信号说明解读错了？";
+  try{sessionStorage.setItem("dhtl_draft_hoi",draft);
+   if(sessionStorage.getItem("dhtl_draft_hoi")!==draft)throw new Error("luu hong");}
+  catch(e){ev.preventDefault();msg.textContent="你的设备还没能保留讲述带到问老师页面，老师还没发送什么，也没扣点。复制你在上面框里写的事，再点底部菜单的问老师并粘贴。";
+   msg.scrollIntoView({behavior:"smooth",block:"center"});}});
+})();
+render();detail();
+</script>
+<script src="/pwa.js?v=20261221kiemKhach1425" defer></script><script src="/ui.js?v=20261222tach3TheGioi2212" data-base="/cn/" defer></script><script src="/share.js?v=20261222tach3TheGioi2212" defer></script><script src="/dai-tu.js?v=20261222tach3TheGioi2212" defer></script>
+<!--cnWorld20261222--><script>/*cnWorld20261222: translate shared-JS chrome + keep links inside /cn/.*/
+(function(){var MAP={"Trang chủ": "首页", "Xem quẻ": "求签", "Lá số": "命盘", "Hỏi thầy": "问老师", "Tài khoản của con": "你的账户", "Đăng nhập / Đăng ký": "登录 / 注册", "Đăng nhập": "登录", "Điều hướng chính": "主要导航", "Lên đầu trang": "回到顶部", "Bài viết": "文章", "Giới thiệu": "关于我们", "Riêng tư": "隐私", "Điều khoản": "条款", "Hoàn tiền": "点数退款", "Nạp điểm": "充值点数", "Đồng Hành Tâm Linh": "同行心灵", "Tài khoản": "账户", "Tìm việc con muốn xem…": "搜索你想看的事…", "Tìm việc con muốn xem": "搜索你想看的事", "Thầy chưa thấy việc nào khớp chữ con gõ. Con gõ ngắn lại, hoặc chọn một việc ở dưới nhé.": "老师没找到与你输入相符的事项。输入短一点，或在下面选一项。", "Trợ lý AI · thầy nghe con": "人工智能助手 · 老师听你说", "Lượt đầu": "首问", "miễn phí": "免费", "Hỏi thêm": "追问", "10 điểm": "10点", "một lượt": "每轮", "Chuyện con kể được giữ riêng, con xoá được trong Tài khoản": "你说的事保密，可在账户删除", "Riêng tư và chi phí": "隐私与费用", "1 · Ngày giờ sinh": "1 · 出生年月日时", "2 · Kiểm tra lại": "2 · 再核对", "3 · Lá số của con": "3 · 你的命盘", "Ngày giờ sinh con nhập được lưu trên máy này; khi con đăng nhập, thầy lưu trong tài khoản của con để lần sau khỏi nhập lại.": "你填的出生年月日时保存在这台设备上；登录后老师存在你的账户里，下次不用重填。", "Chia sẻ cho bạn bè cùng xem": "分享给朋友一起看", "Chia sẻ Facebook": "分享到 Facebook", "Chia sẻ Zalo": "分享到 Zalo", "Chia sẻ TikTok": "分享到 TikTok", "Sao chép link": "复制链接", "Xuất PDF kết quả luận": "导出解读 PDF", "Đăng nhập hoặc đăng ký tài khoản": "登录或注册账户", "Con chọn đăng nhập hay đăng ký": "选择登录还是注册", "Đăng ký mới · tặng 30 điểm": "新注册 · 赠30点", "Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập xong, thầy đưa con quay lại hỏi tiếp ngay nhé.": "老师已原样保留你的问题。登录后老师带你回来马上接着问。", "Email của con": "你的邮箱", "Ví dụ: con@example.com": "例如：you@example.com", "Mật khẩu của con": "你的密码", "Hiện mật khẩu": "显示密码", "Ẩn mật khẩu": "隐藏密码", "Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.": "老师还没开放 Gmail 登录。先用邮箱和密码。", "Lượt đầu miễn phí, không cần tài khoản. Hỏi thầy thêm một câu là 10 điểm, thầy ghi rõ trước khi con hỏi. Thầy đang mở nạp thử ở trang Điểm, con cũng dùng điểm tặng trước được nhé.": "首问免费，不需要账户。追问一轮10点，提问前写明。老师正在点数页面试行充值，你也可以先用赠点。", "Con quên mật khẩu?": "忘记密码？", "Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.": "填邮箱、恢复码和新密码。恢复码是注册时老师显示过一次的码。旧码将失效，老师再显示一次新码。", "Mã khôi phục của con": "你的恢复码", "Mật khẩu mới của con (ít nhất 8 ký tự)": "你的新密码（至少8个字符）", "Khôi phục tài khoản": "恢复账户", "Con hãy kiểm tra lại email giúp thầy nhé, ví dụ: con@example.com.": "请核对邮箱，例如：you@example.com。", "Email này đã có tài khoản rồi con ạ. Con đăng nhập giúp thầy, hoặc khôi phục bằng mã khôi phục nhé.": "这个邮箱已有账户。请登录，或用恢复码恢复。", "Mật khẩu cần ít nhất 8 ký tự con nhé.": "密码至少需要8个字符。", "Email hoặc mật khẩu chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé.": "邮箱或密码不对。请核对。", "Mã khôi phục chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé.": "恢复码不对。请核对。", "Con đã thử nhiều lần rồi. Thầy tạm dừng một lúc, con chờ khoảng 15 phút rồi thử lại giúp thầy nhé.": "你已试了很多次。老师暂停一会儿，等约15分钟再试。", "Phiên đăng nhập của con đã hết hạn. Con đăng nhập lại giúp thầy nhé.": "你的登录会话已过期。请重新登录。", "Điểm trong tài khoản của con chưa đủ cho lượt này con ạ.": "你账户的点数不够这一轮。", "Thầy chưa trừ điểm được lúc này con ạ.": "老师此刻还扣不了点。", "Thầy chưa làm được việc này lúc này con ạ. Con thử lại sau ít phút giúp thầy nhé.": "老师此刻还做不了这件事。过几分钟再试。", "Con nạp điểm": "你充值", "Con dùng điểm": "你用点", "Thầy điều chỉnh điểm cho con": "老师为你调整点数", "Thầy tặng điểm chào mừng": "老师赠欢迎点", "Con điểm danh": "你签到", "Bạn bè con mời đã xem": "你邀请的朋友已看", "Con chia sẻ cho bạn bè": "你分享给朋友", "Con mở thẻ": "你开卡", "Con hỏi thầy thêm": "你追问老师", "Con xin quẻ khác": "你再抽一签", "Con xem số điện thoại kết hợp": "你看手机号码结合", "Điểm thay đổi": "点数变化", "Thầy đang mở lịch sử điểm của con…": "老师正在打开你的点数历史…", "Mã khôi phục của con đây, thầy chỉ hiện một lần này thôi con nhé:": "这是你的恢复码，老师只显示这一次：", "Con hãy chép mã này ra giấy hoặc lưu vào nơi an toàn giúp thầy nhé. Nếu con quên mật khẩu, con cần mã này để vào lại tài khoản. Thầy không lưu mã này trên máy của con và không hiện lại được đâu con ạ.": "把这个码抄在纸上或存到安全的地方。忘记密码时需要这个码重新进入账户。老师不把这个码存在你的设备上，也无法再显示。", "Chép mã này": "复制这个码", "Con đã lưu mã rồi": "我已保存码", "Máy chưa chép giúp được, con chép tay mã ở trên giúp thầy nhé": "设备还没能帮你复制，请手动抄上面的码", "Thầy đã chép giúp con rồi nhé": "老师已帮你复制了", "Con đăng nhập xong rồi nhé. Con đang có": "你登录好了。你有", "Con lưu mã xong, sang mục Nạp điểm nhé": "保存码后，去充值栏目", "Thầy đang đăng nhập bằng Gmail cho con…": "老师正在为你用 Gmail 登录…", "Con đang đăng nhập bằng": "你正登录为", "Con đang đăng nhập": "你已登录", "Đăng xuất": "退出登录", "Hình ảnh nào trong mơ thầy thấy quan trọng nhất?": "梦里哪个画面老师觉得最重要？", "Giấc mơ này nhắc con điều gì trong tuần này?": "这个梦这周提醒我什么？", "Con nên làm gì để ngủ yên hơn?": "我该做什么睡得更安稳？", "Ba lá này, điều gì làm lòng con nặng nhất?": "这三张牌，什么让我的心最重？", "Con nên quyết việc này khi nào thì nhẹ lòng?": "这件事什么时候决定更安心？", "Bước nhỏ đầu tiên thầy khuyên con là gì?": "老师建议的第一小步是什么？", "Năm nay con nên tập trung vào điều gì nhất?": "今年我最该专注什么？", "Điểm mạnh nào của con chưa dùng hết?": "我的哪个长处还没用尽？", "Chỗ con hay vấp, thầy dặn con gỡ thế nào?": "我容易跌倒处，老师嘱咐怎样解？", "Phần luận": "解读部分", "Thầy chưa luận trọn cho con được lần này. Con bấm nút xem lại giúp thầy nhé, phần này miễn phí, con không mất điểm đâu.": "这次老师没能完整解读。请点重看按钮，这部分免费，不扣点。", "Thầy tóm tắt cho con:": "老师为你总结：", "Thầy hỏi con:": "老师问你：", "Con muốn hỏi thầy thêm không?": "你想追问老师吗？", "Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.": "登录或新注册，老师赠30点。追问每轮10点。", "Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm.": "点一句建议话题，老师填进提问框。可以修改，再点下面的追问按钮。每轮发送扣10点。", "Hoặc con tự hỏi thầy": "或自己问老师", "Con viết câu hỏi của con ở đây": "在这里写你的问题", "Hỏi thầy thêm · 10 điểm": "追问老师 · 10点", "Lượt đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.": "首问免费。每轮追问扣10点，新用户注册赠送30点。", "Đăng nhập để hỏi thêm": "登录追问", "Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.": "登录后接着问老师。新用户赠30点，追问每轮10点。你的问题老师原样保留在这里。", "Thầy ở đây với con. Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.": "老师在这里陪你。请马上拨打急救电话，或打电话请一位亲人此刻来到你身边。你不用一个人扛。这部分免费，不扣点。", "Con gọi cấp cứu 115 ngay nhé": "请马上拨打急救电话 115", "Thầy đang xem điểm của con…": "老师正在看你的点数…", "Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.": "老师还看不到你的点数，还没扣点。请重试。", "Nhận điểm miễn phí": "领免费点数", "Gửi hỏi thầy": "发送问老师", "Sửa câu hỏi": "修改问题", "Chưa bấm Gửi là chưa trừ điểm.": "没点发送就没扣点。", "Thầy đang nghĩ cho con…": "老师正在为你想…", "Đã trừ 10 điểm.": "已扣10点。", "Lượt này không trừ thêm điểm.": "这一轮不另扣点。", "Con chưa đủ điểm cho một lượt hỏi thêm.": "你的点数不够一轮追问。", "Con cài Đồng Hành về điện thoại nhé": "把同行心灵装到手机上", "Lần sau con chạm một cái là vào được ngay. Thầy vẫn ở đây chờ con mỗi ngày.": "下次点一下就马上进来。老师每天在这里等你。", "Con muốn cài app": "我想装应用", "Để sau nhé": "以后再说", "Cài app về điện thoại": "把应用装到手机", "Con cài app theo các bước này nhé": "按这些步骤装应用", "Con hiểu rồi": "我明白了", "Con chạm nút Chia sẻ ở dưới màn hình nhé. Nút đó là hình ô vuông có mũi tên đi lên.": "点屏幕下方的分享按钮。那是带向上箭头的方框图标。", "Con kéo xuống một chút, rồi chạm “Thêm vào Màn hình chính”.": "向下滑一点，再点「添加到主屏幕」。", "Con chạm “Thêm” ở góc trên bên phải nhé. Xong rồi, biểu tượng hoa sen sẽ nằm trên màn hình điện thoại của con.": "点右上角「添加」。完成后，莲花图标会在你的手机屏幕上。", "Con chạm nút ba chấm ở góc trên bên phải của Chrome nhé.": "点 Chrome 右上角三点按钮。", "Con chạm “Cài đặt ứng dụng”. Nếu không thấy dòng đó, con chạm “Thêm vào Màn hình chính” nhé.": "点「安装应用」。没看到那一行就点「添加到主屏幕」。", "Con chạm “Cài đặt” để xác nhận nhé. Xong rồi, biểu tượng hoa sen sẽ nằm trên màn hình điện thoại của con.": "点「安装」确认。完成后，莲花图标会在你的手机屏幕上。", "Con đang mở trang trong một ứng dụng khác. Con hãy mở lll.vn bằng Safari hoặc Chrome trước nhé, rồi thầy chỉ con cài tiếp.": "你正在另一个应用里打开页面。先用 Safari 或 Chrome 打开 lll.vn，老师再教你继续装。", "Con cài xong rồi nhé. Từ nay con chạm biểu tượng hoa sen trên màn hình là gặp thầy ngay.": "装好了。从现在起，点屏幕上的莲花图标就马上见到老师。", "Thầy chốt: con chọn đường": "老师定：你选方案", "Thầy chốt vậy vì": "老师这样定因为", "Thầy chỉ đổi chốt sang đường A khi": "只有在以下情况老师才改定A方案：", "Thầy đổi chốt sang đường B ngay nếu": "如果出现以下情况老师马上改定B方案：", "Dấu hiệu luận đúng:": "解读对的信号：", "Dấu hiệu luận sai:": "解读错的信号：", "Việc con làm tiếp": "你接着做的事", "Thầy đã ghi nhận: năm": "老师已记录：年", "Thầy ghi nhận: năm": "老师记录：年", "Đến nay con đã đối chiếu": "至今你已对照", "Xong rồi con. Lòng con nhẹ hơn một chút chưa?": "好了。心情轻一点了吗？", "hít vào…": "吸气…", "giữ hơi…": "停住…", "thở ra thật chậm…": "慢慢呼气…", "Tổng quan": "总览", "Việc con đang cân nhắc": "你正在权衡的事", "Nền lá số của con": "你的命盘根基", "Lời khuyên": "建议", "Đại vận từng 10 năm": "每十年大运", "Vận năm nay và 12 tháng": "今年运势与12个月", "Phụ lục thống kê cung": "宫位统计附录", "Hỏi thầy về lá số này": "就这张命盘问老师", "Điểm đỡ:": "扶持点：", "Điểm cần chăm:": "需养护点：", "Thuận": "顺", "Khá thuận": "较顺", "Bình hoà, cần chăm": "平和，需养护", "Cần lưu ý nhiều": "需多留意", "Lưu ý": "留意", "rất sáng": "很亮", "khá sáng": "较亮", "bình hoà": "平和", "Lá số trọn đời": "终生命盘", "Mở lá số trọn đời": "打开终生命盘", "Công việc": "工作", "Tiền bạc": "钱财", "Tình cảm": "感情", "Gia đình": "家庭", "Sức khoẻ tinh thần": "心理健康", "Nhà cửa": "房子", "Đi xa": "远行", "Bạn bè · đối tác": "朋友 · 伙伴", "Năm nay": "今年", "Tháng này": "本月", "Hôm nay · giờ này": "今天 · 此刻", "Sửa điều con đã kể": "修改你说过的事", "Xoá điều con đã kể trên máy này": "删除这台设备上你说过的事", "Hỏi một việc cụ thể": "问一件具体的事", "Chọn cách xem con thích": "选你喜欢的看法", "Chào con thân mến,": "亲爱的你好，", "Đúng": "对", "Chưa đúng": "不对", "Giáp": "甲", "Ất": "乙", "Bính": "丙", "Đinh": "丁", "Mậu": "戊", "Kỷ": "己", "Canh": "庚", "Tân": "辛", "Nhâm": "壬", "Quý": "癸", "Tý": "子", "Sửu": "丑", "Dần": "寅", "Mão": "卯", "Thìn": "辰", "Tỵ": "巳", "Ngọ": "午", "Mùi": "未", "Thân": "申", "Dậu": "酉", "Tuất": "戌", "Hợi": "亥", "Kim": "金", "Mộc": "木", "Thuỷ": "水", "Thủy": "水", "Hoả": "火", "Hỏa": "火", "Thổ": "土", "Lập xuân": "立春", "Vũ thủy": "雨水", "Kinh trập": "惊蛰", "Xuân phân": "春分", "Cốc vũ": "谷雨", "Lập hạ": "立夏", "Tiểu mãn": "小满", "Mang chủng": "芒种", "Hạ chí": "夏至", "Tiểu thử": "小暑", "Đại thử": "大暑", "Lập thu": "立秋", "Xử thử": "处暑", "Bạch lộ": "白露", "Thu phân": "秋分", "Hàn lộ": "寒露", "Sương giáng": "霜降", "Lập đông": "立冬", "Tiểu tuyết": "小雪", "Đại tuyết": "大雪", "Đông chí": "冬至", "Tiểu hàn": "小寒", "Đại hàn": "大寒", "Mệnh": "命宫", "Thân cư": "身居", "Quan Lộc": "官禄宫", "Tài Bạch": "财帛宫", "Thiên Di": "迁移宫", "Phúc Đức": "福德宫", "Phu Thê": "夫妻宫", "Tử Tức": "子女宫", "Điền Trạch": "田宅宫", "Tật Ách": "疾厄宫", "Phụ Mẫu": "父母宫", "Huynh Đệ": "兄弟宫", "Nô Bộc": "仆役宫", "Tử Vi": "紫微", "Thiên Cơ": "天机", "Thái Dương": "太阳", "Vũ Khúc": "武曲", "Thiên Đồng": "天同", "Liêm Trinh": "廉贞", "Thiên Phủ": "天府", "Thái Âm": "太阴", "Tham Lang": "贪狼", "Cự Môn": "巨门", "Thiên Tướng": "天相", "Thiên Lương": "天梁", "Thất Sát": "七杀", "Phá Quân": "破军", "Lộc Tồn": "禄存", "Tả Phù": "左辅", "Hữu Bật": "右弼", "Thiên Khôi": "天魁", "Thiên Việt": "天钺", "Thiên Mã": "天马", "Văn Xương": "文昌", "Văn Khúc": "文曲", "Long Trì": "龙池", "Phượng Các": "凤阁", "Đào Hoa": "桃花", "Hồng Loan": "红鸾", "Thiên Hỷ": "天喜", "Thiên Đức": "天德", "Nguyệt Đức": "月德", "Thiên Phúc": "天福", "Thiên Quan": "天官", "Ân Quang": "恩光", "Thiên Quý": "天贵", "Bát Toạ": "八座", "Bát Tọa": "八座", "Thai Phụ": "台辅", "Phong Cáo": "封诰", "Thiên Tài": "天才", "Thiên Thọ": "天寿", "Giải Thần": "解神", "Thiên Giải": "天解", "Địa Giải": "地解", "Kình Dương": "擎羊", "Đà La": "陀罗", "Hỏa Tinh": "火星", "Linh Tinh": "铃星", "Địa Không": "地空", "Địa Kiếp": "地劫", "Cô Thần": "孤辰", "Quả Tú": "寡宿", "Phá Toái": "破碎", "Kiếp Sát": "劫煞", "Hoá Lộc": "化禄", "Hoá Quyền": "化权", "Hoá Khoa": "化科", "Hoá Kỵ": "化忌", "Tuần Không": "旬空", "Triệt Không": "截空", "Trường Sinh": "长生", "Mộc Dục": "沐浴", "Quan Đới": "冠带", "Lâm Quan": "临官", "Đế Vượng": "帝旺", "Suy": "衰", "Bệnh": "病", "Tử": "死", "Mộ": "墓", "Tuyệt": "绝", "Thai": "胎", "Dưỡng": "养", "Bác Sĩ": "博士", "Lực Sĩ": "力士", "Thanh Long": "青龙", "Tiểu Hao": "小耗", "Tướng Quân": "将军", "Tấu Thư": "奏书", "Phi Liêm": "飞廉", "Hỷ Thần": "喜神", "Bệnh Phù": "病符", "Đại Hao": "大耗", "Phục Binh": "伏兵", "Quan Phủ": "官府", "Thái Tuế": "太岁", "Thiếu Dương": "少阳", "Tang Môn": "丧门", "Thiếu Âm": "少阴", "Quan Phù": "官符", "Tử Phù": "死符", "Tuế Phá": "岁破", "Long Đức": "龙德", "Bạch Hổ": "白虎", "Điếu Khách": "吊客", "Hải Trung Kim": "海中金", "Lư Trung Hoả": "炉中火", "Đại Lâm Mộc": "大林木", "Lộ Bàng Thổ": "路旁土", "Kiếm Phong Kim": "剑锋金", "Sơn Đầu Hoả": "山头火", "Giản Hạ Thuỷ": "涧下水", "Thành Đầu Thổ": "城头土", "Bạch Lạp Kim": "白蜡金", "Dương Liễu Mộc": "杨柳木", "Tuyền Trung Thuỷ": "泉中水", "Ốc Thượng Thổ": "屋上土", "Tích Lịch Hoả": "霹雳火", "Tùng Bách Mộc": "松柏木", "Trường Lưu Thuỷ": "长流水", "Sơn Hạ Hoả": "山下火", "Bình Địa Mộc": "平地木", "Bích Thượng Thổ": "壁上土", "Kim Bạch Kim": "金箔金", "Phú Đăng Hoả": "覆灯火", "Thiên Hà Thuỷ": "天河水", "Đại Dịch Thổ": "大驿土", "Thoa Xuyến Kim": "钗钏金", "Tang Đố Mộc": "桑柘木", "Đại Khê Thuỷ": "大溪水", "Sa Trung Thổ": "沙中土", "Thiên Thượng Hoả": "天上火", "Thạch Lựu Mộc": "石榴木", "Đại Hải Thuỷ": "大海水", "Thuỷ nhị cục": "水二局", "Mộc tam cục": "木三局", "Kim tứ cục": "金四局", "Thổ ngũ cục": "土五局", "Hoả lục cục": "火六局", "Thiên Bồng": "天蓬", "Thiên Nhuế": "天芮", "Thiên Xung": "天冲", "Thiên Phụ": "天辅", "Thiên Cầm": "天禽", "Thiên Tâm": "天心", "Thiên Trụ": "天柱", "Thiên Nhậm": "天任", "Thiên Anh": "天英", "Trực Phù": "值符", "Đằng Xà": "腾蛇", "Lục Hợp": "六合", "Huyền Vũ": "玄武", "Cửu Địa": "九地", "Cửu Thiên": "九天", "Chu Tước": "朱雀", "Câu Trần": "勾陈", "Thái Bạch": "太白", "Hoa Cái": "华盖", "Địa Hộ": "地户", "Thiên Lao": "天牢", "Nhật Kỳ": "日奇", "Nguyệt Kỳ": "月奇", "Tinh Kỳ": "星奇", "Phục Ngâm": "伏吟", "Phản Ngâm": "反吟", "Hưu": "休", "Thương": "伤", "Cảnh": "景", "cửa mở, việc thông, hợp khởi sự và gặp người quyết": "开门，事通，适合开始和见做决定的人", "cửa nghỉ, hợp chờ, dưỡng sức, gặp gỡ nhẹ": "休门，适合等待、养力、轻会面", "cửa sinh tài, hợp làm ăn, cầu tài, khởi việc có lợi": "生门，适合做生意、求财、开始有利的事", "cửa thương tổn, dễ va chạm, tranh cãi, hợp đòi nợ nhưng kỵ ký kết vội": "伤门，容易碰撞、争吵，适合讨债但忌匆忙签约", "cửa đóng, việc tắc, hợp giữ kín, phòng thủ": "杜门，事塞，适合保密、防守", "cửa cảnh, hợp trình bày, thi cử, giấy tờ nhưng dễ phô trương quá mức": "景门，适合呈现、考试、文件，但容易过度张扬", "cửa tử, việc ngưng trệ, kỵ khởi sự lớn": "死门，事停滞，忌开始大事", "cửa kinh sợ, dễ lo lắng, thị phi, hợp kiện tụng đòi quyền": "惊门，容易担心、是非，适合诉讼维权", "sao mạo hiểm, liều và biến động": "冒险、拼和变动之星", "sao bệnh tật, trì trệ, cần chăm gốc": "疾病、迟滞之星，需养护根本", "sao xung động, nhanh, hợp hành động dứt khoát": "冲动、快之星，适合果断行动", "sao văn thư, học hành, người đỡ": "文书、学习、扶持者之星", "sao trung chính, giữ trục": "中正、守轴之星", "sao y dược, mưu trí, người quyết sáng": "医药、谋略、明断者之星", "sao phá hoại, miệng lưỡi, tranh chấp": "破坏、口舌、争执之星", "sao gánh vác, bền bỉ, tài lộc chậm chắc": "担当、坚韧、财禄慢而稳之星", "sao hỏa, danh tiếng, nóng vội": "火、名声、急躁之星", "thần chủ việc, nơi quyền quyết tụ lại": "主事之神，决定权聚集处", "thần dây dưa, việc dễ vòng vo khó dứt": "纠缠之神，事容易绕弯难断", "thần ẩn, hợp làm kín, nhờ người sau màn": "隐之神，适合保密、靠幕后人", "thần hòa hợp, hợp đàm phán, ký kết, mai mối": "和合之神，适合谈判、签约、做媒", "thần cứng rắn, dễ va chạm quyền lực": "强硬之神，容易碰撞权力", "thần mờ ám, coi chừng lời hứa thiếu giấy tờ": "暧昧之神，小心缺文件的承诺", "thần giữ, hợp thủ, tích lũy, chờ thời": "守之神，适合守、积累、等时机", "thần bay cao, hợp mở rộng, đi xa, phô trương": "高飞之神，适合扩大、远行、张扬", "La Hầu": "罗睺", "Thổ Tú": "土宿", "Thủy Diệu": "水曜", "Vân Hán": "云汉", "Kế Đô": "计都", "Mộc Đức": "木德"};var FAM="que";
+var KEYS=Object.keys(MAP).sort(function(a,b){return b.length-a.length;});
+var VN=/[\u00C0-\u1EF9]/;
+function trText(t){if(!t||!VN.test(t))return t;var s=t;
+ for(var i=0;i<KEYS.length;i++){var k=KEYS[i];if(s.indexOf(k)>-1)s=s.split(k).join(MAP[k]);}
+ return s;}
+function fixLinks(root){var as=root.querySelectorAll?root.querySelectorAll("a[href]"):[];
+ for(var i=0;i<as.length;i++){var h=as[i].getAttribute("href");if(!h)continue;
+  var m=h.match(/^(?:\.\/|\.\.\/|\/)?([a-z0-9-]+\.html)(\?[^#]*)?(#.*)?$/);
+  if(m){var legal={"gioi-thieu.html":"about.html","chinh-sach-rieng-tu.html":"privacy.html","rieng-tu.html":"privacy.html","dieu-khoan.html":"terms.html","hoan-tien.html":"refund.html"};
+   var q=(m[2]||"").replace(/([?&])lang=[^&]*&?/,"$1").replace(/[?&]$/,"");
+   as[i].setAttribute("href","/cn/"+(legal[m[1]]||m[1])+q+(m[3]||""));continue;}
+  if(h==="/"||h==="./"||h==="index.html"||h==="/index.html")as[i].setAttribute("href","/cn/");
+  else if(/^(?:\.\/|\.\.\/|\/)?baiviet\/?$/.test(h))as[i].setAttribute("href","/cn/article/");}}
+function nav(){var labels={home:"\u9996\u9875",que:"\u6c42\u7b7e",laso:"\u547d\u76d8",hoi:"\u95ee\u8001\u5e08",tk:"\u8d26\u6237"};
+ var hrefs={home:"/cn/",que:"/cn/xem-que.html",laso:"/cn/tu-vi-online.html",hoi:"/cn/hoi-thay.html",tk:"/cn/tai-khoan.html"};
+ var items=document.querySelectorAll(".dh-bottomnav a[data-key],.dt-topbar a[data-key]");
+ for(var i=0;i<items.length;i++){var k=items[i].getAttribute("data-key");
+  if(labels[k]){items[i].textContent=labels[k];items[i].setAttribute("href",hrefs[k]);
+   if(k===FAM)items[i].classList.add("active");else items[i].classList.remove("active");}}
+ var brand=document.querySelectorAll(".dt-brand,.brand");
+ for(var j=0;j<brand.length;j++){if(VN.test(brand[j].textContent))brand[j].textContent="\u540c\u884c\u5fc3\u7075";
+  if(brand[j].tagName==="A")brand[j].setAttribute("href","/cn/");}}
+function walk(node){if(node.nodeType===3){var v=trText(node.nodeValue);if(v!==node.nodeValue)node.nodeValue=v;return;}
+ if(node.nodeType!==1)return;var tag=node.tagName;
+ if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT")return;
+ var attrs=["placeholder","aria-label","title","alt"];
+ for(var a=0;a<attrs.length;a++){var val=node.getAttribute&&node.getAttribute(attrs[a]);
+  if(val){var nv=trText(val);if(nv!==val)node.setAttribute(attrs[a],nv);}}
+ for(var c=node.firstChild;c;c=c.nextSibling)walk(c);}
+function apply(){try{walk(document.body);fixLinks(document);nav();}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else apply();
+var t=null;var obs=new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;obs.disconnect();apply();obs.observe(document.body,{childList:true,subtree:true,characterData:true});},60);});
+function startObs(){if(document.body)obs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startObs);else startObs();
+var _refresh=window.dhtlRefreshAuthNav;
+if(typeof _refresh==="function"){window.dhtlRefreshAuthNav=function(){var r=_refresh.apply(this,arguments);setTimeout(apply,0);return r;};}
+})();</script><!--/cnWorld20261222--></body></html>
