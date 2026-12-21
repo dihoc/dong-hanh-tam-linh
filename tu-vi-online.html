@@ -211,19 +211,40 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <label class="fld" style="display:flex;margin:10px 0">Nơi sinh (tỉnh, thành hoặc nước) — không bắt buộc<input name="birthplace" type="text" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px"></label>
 <label class="fld" style="display:flex;margin:10px 0">Giờ sinh ở nơi đó theo múi giờ nào?<select name="tzOffset" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin-top:4px">
 <option value="7" selected>Việt Nam, Thái Lan (UTC+7)</option>
-<option value="8">Trung Quốc, Singapore, Malaysia (UTC+8)</option>
+<option value="13">Samoa, Tonga (UTC+13)</option>
+<option value="12">New Zealand giờ mùa đông (UTC+12)</option>
+<option value="11">Úc phía đông giờ mùa hè, đảo Solomon (UTC+11)</option>
+<option value="10">Úc phía đông giờ mùa đông (UTC+10)</option>
+<option value="9.5">Úc miền giữa giờ mùa hè (UTC+9:30)</option>
 <option value="9">Nhật Bản, Hàn Quốc (UTC+9)</option>
-<option value="10">Úc, phía đông (UTC+10)</option>
+<option value="8">Trung Quốc, Singapore, Malaysia (UTC+8)</option>
+<option value="6.5">Myanmar (UTC+6:30)</option>
+<option value="6">Bangladesh (UTC+6)</option>
+<option value="5.75">Nepal (UTC+5:45)</option>
 <option value="5.5">Ấn Độ (UTC+5:30)</option>
-<option value="1">Đức, Pháp, Ba Lan (UTC+1)</option>
-<option value="0">Anh, giờ mùa đông (UTC+0)</option>
-<option value="-5">Mỹ, phía đông (UTC-5)</option>
-<option value="-6">Mỹ, miền giữa (UTC-6)</option>
-<option value="-7">Mỹ, miền núi (UTC-7)</option>
-<option value="-8">Mỹ, phía tây (UTC-8)</option>
-<option value="">Con chưa rõ múi giờ nơi sinh</option>
+<option value="5">Pakistan (UTC+5)</option>
+<option value="4.5">Afghanistan (UTC+4:30)</option>
+<option value="4">Dubai, Azerbaijan (UTC+4)</option>
+<option value="3.5">Iran (UTC+3:30)</option>
+<option value="3">Nga (Moscow), Thổ Nhĩ Kỳ (UTC+3)</option>
+<option value="2">Ai Cập, Nam Phi; Đức, Pháp giờ mùa hè (UTC+2)</option>
+<option value="1">Đức, Pháp, Ba Lan giờ mùa đông (UTC+1)</option>
+<option value="0">Anh giờ mùa đông, Iceland (UTC+0)</option>
+<option value="-1">Quần đảo Azores giờ mùa đông (UTC-1)</option>
+<option value="-2">Đảo Fernando de Noronha, Brazil (UTC-2)</option>
+<option value="-3">Brazil, Argentina (UTC-3)</option>
+<option value="-3.5">Canada Newfoundland giờ mùa đông (UTC-3:30)</option>
+<option value="-4">Canada phía đông, Chile giờ mùa đông (UTC-4)</option>
+<option value="-5">Mỹ phía đông giờ mùa đông (UTC-5)</option>
+<option value="-6">Mỹ miền giữa giờ mùa đông (UTC-6)</option>
+<option value="-7">Mỹ miền núi giờ mùa đông (UTC-7)</option>
+<option value="-8">Mỹ phía tây giờ mùa đông (UTC-8)</option>
+<option value="-9">Alaska giờ mùa đông (UTC-9)</option>
+<option value="-10">Hawaii (UTC-10)</option>
+<option value="-11">Samoa thuộc Mỹ (UTC-11)</option>
+<option value="">Con chưa rõ múi giờ nơi sinh</option><!--kiemKhach1728-->
 </select></label>
-<p class="reassure" style="text-align:left">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số, và thầy ghi rõ giờ gốc cùng giờ đã quy đổi ở phần kết quả. Con chưa rõ múi giờ thì chọn ý cuối, thầy chưa lập lá số vội và không tự đoán múi giờ cho con; con xác minh lại múi giờ nơi sinh rồi lập lại nhé. Sinh ở Việt Nam thì con chọn múi giờ Việt Nam (UTC+7) ở ô trên.<!--kiemKhach1215--></p>
+<p class="reassure" style="text-align:left">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số, và thầy ghi rõ giờ gốc cùng giờ đã quy đổi ở phần kết quả. Con chưa rõ múi giờ thì chọn ý cuối, thầy chưa lập lá số vội và không tự đoán múi giờ cho con; con xác minh lại múi giờ nơi sinh rồi lập lại nhé. Sinh ở Việt Nam thì con chọn múi giờ Việt Nam (UTC+7) ở ô trên. Con chọn múi giờ đúng vào ngày sinh nhé: nơi có giờ mùa hè thì vào mùa hè múi giờ cộng thêm một giờ so với mùa đông.<!--kiemKhach1215--></p>
 <p class="reassure" id="chuaBietGio">Chưa biết giờ sinh thì thầy chưa lập lá số được, vì thiếu giờ là thiếu một mốc quan trọng, lập ra sẽ sai. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại lúc đó sáng hay tối, gần bữa cơm nào rồi sang trang Hỏi thầy kể thầy nghe, thầy thu hẹp dần giúp con. </p>
 <button class="bigBtn" type="submit">Lập lá số cho con</button>
 <p class="reassure">Ngày giờ sinh của con chỉ dùng để lập lá số này và được giữ bí mật. Con chưa nhớ giờ sinh thì đừng đoán giờ nhé, thầy chưa lập lá số vội. Con cứ kể thầy nghe những mốc con nhớ được, thầy thu hẹp dần giúp con.</p>
@@ -235,7 +256,7 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 <div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 <footer><nav aria-label="Pháp lý" style="display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center"><!--qt73co--><a href="baiviet/index.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Bài viết</a><a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a><a href="chinh-sach-rieng-tu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Riêng tư</a><a href="dieu-khoan.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Điều khoản</a><a href="hoan-tien.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Hoàn tiền</a></nav><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
-<script src="ui.js?v=20261221pdfKetQua1625" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261221kiemKhach1440"></script><script src="tuvi-page.js?v=20261221kiemKhach1647"></script>
+<script src="ui.js?v=20261221pdfKetQua1625" defer></script><script src="assets/teacher/lunar.js?v=20261219b"></script><script src="base.js?v=20261221kiemKhach1440"></script><script src="tuvi-page.js?v=20261221kiemKhach1728"></script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221pdfKetQua1625" defer></script>
 <!-- laSo1832 --><script src="dai-tu.js?v=20261221kiemKhach1705" defer></script><script>/*kiemKhach2018: loi bao thieu du kien bang tieng Viet tai cho, khong de trinh duyet bao tieng Anh*/
 (function(){var f=document.getElementById('lsForm');if(!f)return;

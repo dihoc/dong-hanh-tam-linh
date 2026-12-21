@@ -158,8 +158,9 @@ function queFigure(q){
 }
 
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var askSig1721=null;function sig1721(){return JSON.stringify([qEl.value,n1.value,n2.value]);}/*kiemKhach1721: chu ky du kien luc gui, phan hoi muon lech thi khong hien/luu duoi du kien moi*/
 function crisis(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
-async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu ba la/giac mo/con so, khach khong phai bam lai*/
+async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=askSig1721;/*kiemKhach1721*//*kiemKhach1108: loi tam tu thu lai mot lan nhu ba la/giac mo/con so, khach khong phai bam lai*/
  busy=true;btn.disabled=true;btn.textContent="Thầy đang xem cho con…";
  show("<h2>Thầy đang xem cho con</h2><p>Con chờ thầy một chút nhé…</p>");var _prog=setTimeout(function(){if(busy&&box&&!box.hidden)box.innerHTML="<h2>Thầy đang xem kỹ cho con</h2><p>Việc này thầy cần xem kỹ hơn một chút, con chờ thêm ít giây nữa nhé. Phần này miễn phí, con không mất điểm đâu.</p>";},8000);/*kiemKhach1815: cho lau phai co loi bao tien trinh, khong im lang*/
  try{
@@ -172,12 +173,13 @@ async function ask(text,retried){/*kiemKhach1108: loi tam tu thu lai mot lan nhu
   clearTimeout(timer);
   var d=await r.json().catch(function(){return{};});
   if(!r.ok||!d.ok||typeof d.text!=="string"||!d.text.trim()||d.fallback)throw/*kiemKhach1549*/ new Error(d.error==="crisis"?"crisis":((d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
-  thread=[{role:"user",text:text},{role:"model",text:d.text}];
+  if(sig1721()!==mySig1721){show("<h2>Thầy đã nhận bài luận của việc trước</h2><p>Con vừa sửa dữ kiện trong lúc thầy đang xem nên thầy không đặt bài luận cũ dưới dữ kiện mới. Con bấm xem lại cho việc mới nhé, phần này miễn phí.</p>");/*kiemKhach1721*/}else{thread=[{role:"user",text:text},{role:"model",text:d.text}];
   show("<h2>Thầy xem cho con</h2>"+p2BasisHtml()+queFigure(d.que)+renderA(d.text)+p2CheckHtml()+
    "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé.</p>"+followupHtml(""));
-  bindFollowup();bindA();p2BindClear();p2Save();
+  bindFollowup();bindA();p2BindClear();p2Save();}
  }catch(e){
-  if(!retried&&!(e&&e.message==="crisis")){clearTimeout(_prog);show("<h2>Thầy đang thử lại cho con</h2><p>Lượt vừa rồi thầy chưa nhận được, thầy đang xem lại ngay cho con. Con chờ một chút nhé, phần này miễn phí.</p>");/*kiemKhach1815: tu thu lai phai bao ro*/await new Promise(function(res){setTimeout(res,1500);});return ask(text,true);}/*kiemKhach1108*/
+  if(sig1721()!==mySig1721){show("<h2>Thầy đã nhận bài luận của việc trước</h2><p>Con vừa sửa dữ kiện trong lúc thầy đang xem nên thầy không đặt bài luận cũ dưới dữ kiện mới. Con bấm xem lại cho việc mới nhé, phần này miễn phí.</p>");/*kiemKhach1721*/}
+  else if(!retried&&!(e&&e.message==="crisis")){clearTimeout(_prog);show("<h2>Thầy đang thử lại cho con</h2><p>Lượt vừa rồi thầy chưa nhận được, thầy đang xem lại ngay cho con. Con chờ một chút nhé, phần này miễn phí.</p>");/*kiemKhach1815: tu thu lai phai bao ro*/await new Promise(function(res){setTimeout(res,1500);});return ask(text,true);}/*kiemKhach1108*/
   show("<h2>Thầy chưa xem được</h2><p>"+(e&&e.message==="busy"?"Thầy đang bận xem cho nhiều người cùng lúc con ạ. Con chờ ít phút rồi bấm Thử lại giúp thầy nhé, phần này miễn phí.":"Mạng đang chập chờn nên thầy chưa trả lời được.")+" Lời con kể vẫn còn nguyên ở ô phía trên. Hai con số của con vẫn còn nguyên, con đừng đổi số hay gieo lại; bấm Thử lại là thầy luận đúng quẻ này. Thầy ở đây, thầy gỡ tiếp cùng con nhé.</p>" /*luanDemBan1*/ /*kiemKhach0943*/+
    "<button class=\"btn\" type=\"button\" id=\"queRetry\">Thử lại</button>");
   var rb=document.getElementById("queRetry");
@@ -291,7 +293,7 @@ async function sendFu(q){
  fuConfirmQ=q;/*kiemKhach1140*/if(go)go.addEventListener("click",function(){doSendFu(q);});
 }
 async function doSendFu(q){
- if(fuBusy)return;
+ if(fuBusy)return;var fuSig1721=sig1721();/*kiemKhach1721*/
  if(q.split(/\s+/).filter(Boolean).length<4&&!crisis(q)){var t=document.getElementById("fuText");
   fuSay('<p data-fu-err="1" style="color:#A33E22!important;font-weight:700;line-height:1.6">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.")+"</p>");
   if(t){t.style.setProperty("border","3px solid #A33E22","important");t.setAttribute("aria-invalid","true");t.focus({preventScroll:true});t.scrollIntoView({behavior:"smooth",block:"center"});}return;}/*kiemKhach1140*/
@@ -329,11 +331,11 @@ async function doSendFu(q){
    var div=document.createElement("div");
    div.innerHTML='<h3 style="margin:18px 0 6px">Con hỏi thêm: '+esc(q)+"</h3>"+paras
     +'<p class="note">'+(d.charged?"Đã trừ 10 điểm. ":"")+(soDiem1549(d.balance)!==null?"Con còn "+soDiem1549(d.balance)+" điểm.":"")/*kiemKhach1549*/+"</p>";
-   if(fu)box.insertBefore(div,fu);
+   if(sig1721()!==fuSig1721){div.innerHTML+='<p class="note">Con vừa sửa dữ kiện chính trong lúc thầy trả lời, nên thầy giữ câu trả lời này đúng câu hỏi con đã gửi và không lưu nó dưới dữ kiện mới.</p>';box.parentNode.insertBefore(div,box.nextSibling);}else if(fu)box.insertBefore(div,fu);/*kiemKhach1721: bai da tru diem van doc duoc dung cau hoi, khong luu lech du kien*/
    pendingRef=null;fuConfirmQ=null;
    try{var _pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
     if(_pd&&_pd.kind==="fu"&&_pd.q===q)localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*kiemKhach1140*/
-   if(fu){fu.outerHTML=followupHtml("");bindFollowup();}p2Save();
+   if(fu){fu.outerHTML=followupHtml("");bindFollowup();}if(sig1721()===fuSig1721)p2Save();/*kiemKhach1721*/
    div.scrollIntoView({behavior:"smooth",block:"start"});
   }
  }catch(e){

@@ -390,8 +390,12 @@ function computeFrom(b){
   dayShift=Math.floor(total/1440);
   var rem=total-dayShift*1440;
   vnHour=Math.floor(rem/60);vnMinute=rem%60;
- }else{
-  vnHour=((b.hourChi-1)*2+23)%24;vnMinute=0;
+ }else{/*kiemKhach1728: quy doi ca khoang gio noi sinh ve gio VN; khoang quy doi roi vao hai khoang gio thi chua lap, khong doan gio*/
+  var _st1728=((b.hourChi-1)*2+23)%24*60+(7-tz)*60;
+  var _ds1728=Math.floor(_st1728/1440);
+  var _rem1728=_st1728-_ds1728*1440;
+  if(_rem1728%120!==60)return fail("Khoảng giờ sinh con nhớ được, khi thầy quy đổi từ múi giờ nơi sinh về giờ Việt Nam, rơi vào hai khoảng giờ khác nhau nên thầy chưa lập một lá số duy nhất được, vì chọn một trong hai là đoán giờ. Con ghi giờ sinh đúng (giờ và phút) ở ô trên giúp thầy, hoặc hỏi lại người có mặt lúc sinh để thu hẹp khoảng giờ nhé.","hourExact");
+  dayShift=_ds1728;vnHour=Math.floor(_rem1728/60);vnMinute=0;
  }
  var hourChi=chiFromHour(vnHour);
  var vnDate=new Date(sol.y,sol.mo-1,sol.d+dayShift);
@@ -409,9 +413,11 @@ function computeFrom(b){
  var basis="Lá số này thầy lập cho "+who+". Ngày sinh con ghi: "+origDate+". Giờ sinh con ghi: "+origTime+".";
  if(b.birthplace)basis+=" Nơi sinh: "+b.birthplace+".";
  if(!tzKnown)basis+=" Con chưa cho thầy múi giờ nơi sinh, nên thầy lập theo đúng giờ con ghi, chưa quy đổi sang giờ Việt Nam. Sinh ngoài Việt Nam thì con chọn múi giờ rồi lập lại nhé.";
- else if(tz!==7)basis+=" Giờ ở nơi sinh theo UTC"+(tz>=0?"+":"")+tz+", thầy đã quy đổi về giờ Việt Nam là "+pad2(vnHour)+":"+pad2(vnMinute)+" ngày "+fmtDate(vnDate)+".";
+ else if(tz!==7&&exact)basis+=" Giờ ở nơi sinh theo UTC"+(tz>=0?"+":"")+tz+", thầy đã quy đổi về giờ Việt Nam là "+pad2(vnHour)+":"+pad2(vnMinute)+" ngày "+fmtDate(vnDate)+".";/*kiemKhach1728*/
+ else if(tz!==7)basis+=" Khoảng giờ ở nơi sinh theo UTC"+(tz>=0?"+":"")+tz+", thầy đã quy đổi về giờ Việt Nam là khoảng giờ "+CHI[hourChi-1]+" ("+HOUR_RANGES[hourChi-1]+") ngày "+fmtDate(vnDate)+".";/*kiemKhach1728*/
  else basis+=" Giờ sinh theo giờ Việt Nam.";
- if(vnHour>=23)basis+=" Sinh vào 23 giờ nên ngày lập lá số tính sang hôm sau: "+fmtDate(eff)+".";
+ if(exact&&vnHour>=23)basis+=" Sinh vào 23 giờ nên ngày lập lá số tính sang hôm sau: "+fmtDate(eff)+".";/*kiemKhach1728*/
+ else if(!exact&&vnHour===23)basis+=" Khoảng giờ quy đổi bắt đầu từ 23 giờ nên ngày lập lá số tính sang hôm sau: "+fmtDate(eff)+".";/*kiemKhach1728*/
  else basis+=" Ngày sinh thầy dùng để lập lá số: "+fmtDate(eff)+".";/*kiemKhach0211*/
  basis+=" Âm lịch của ngày lập: "+pad2(ds.lunarBirth.day)+"/"+pad2(ds.lunarBirth.month)+"/"+ds.lunarBirth.year+/*kiemKhach0620*/(ds.lunarBirth.leap?" nhuận":"")+", giờ "+CHI[hourChi-1]+".";
  if(young)basis+=" "+(subject==="self"?"Con":"Bé")+" năm nay khoảng "+age+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.";
@@ -431,7 +437,7 @@ function computeFrom(b){
   birth:{day:b.day,month:b.month,year:b.year,calendar:b.calendar||"solar",leap:b.leap?1:0,
    gender:b.gender,hour:exact?b.hour:null,minute:exact?(b.minute||0):null,
    hourChi:hourChi,birthplace:b.birthplace||"",tzOffset:tzKnown?tz:null},
-  originalHour:exact?b.hour:null,originalMinute:exact?(b.minute||0):null,
+  originalHour:exact?b.hour:null,originalMinute:exact?(b.minute||0):null,originalHourChi:exact?null:b.hourChi,/*kiemKhach1728*/
   vnHour:vnHour,vnMinute:vnMinute,chartDate:fmtDate(eff),basis:basis,summary:summary,
   createdAt:Date.now()};
  lastSnapshot=snapshot;
@@ -474,7 +480,7 @@ function fromBirth(b){if(!b||!b.day)return null;
  return{day:+b.day,month:+b.month,year:+b.year,
   hour:(b.hour==null||b.hour==="")?null:+b.hour,
   minute:(b.minute==null||b.minute==="")?0:+b.minute,
-  hourChi:(b.hour==null||b.hour==="")?null:chiFromHour(+b.hour),
+  hourChi:(b.hour==null||b.hour==="")?(b.hourChi==null?null:+b.hourChi):chiFromHour(+b.hour),/*kiemKhach1728*/
   gender:b.gender||null,calendar:b.calendar||"solar",leap:!!b.leap,candidates:b.candidates||[],
   birthplace:b.birthplace||"",tzOffset:("tzOffset" in b?b.tzOffset:7)/*kiemKhach1647: ghi ro chua ro thi giu chua ro, ho so cu thieu truong van VN*/,
   subject:b.subject||"self",subjectLabel:b.subjectLabel||""}}
@@ -530,8 +536,9 @@ if(form){
    day:snapBirth.day,month:snapBirth.month,year:snapBirth.year,calendar:snapBirth.calendar,leap:snapBirth.leap,
    gender:snapBirth.gender,hour:lastSnapshot.originalHour,minute:lastSnapshot.originalMinute||0,
    hourChi:snapBirth.hourChi,birthplace:snapBirth.birthplace,tzOffset:snapBirth.tzOffset});
-  /* Gio chi trong ban chup la gio sau quy doi; khi so sanh dung gio goc */
-  if(lastSnapshot.originalHour!=null)snapSig=snapSig.replace("|"+snapBirth.hourChi+"|","|"+chiFromHour(lastSnapshot.originalHour)+"|");
+  /* Gio chi trong ban chup la gio sau quy doi; khi so sanh dung gio goc kiemKhach1728 */
+  var _origChi1728=lastSnapshot.originalHour!=null?chiFromHour(lastSnapshot.originalHour):(lastSnapshot.originalHourChi!=null?lastSnapshot.originalHourChi:snapBirth.hourChi);
+  if(_origChi1728!==snapBirth.hourChi)snapSig=snapSig.replace("|"+snapBirth.hourChi+"|","|"+_origChi1728+"|");
   if(signature(cur)!==snapSig){
    clearLink();shareBox(false);/*kiemKhach0434*/
    out.style.display="none";

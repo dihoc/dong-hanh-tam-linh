@@ -96,19 +96,40 @@ function render(){
     <label>Giờ sinh ở nơi đó theo múi giờ nào?</label>
     <select id="bTz" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin:4px 0 8px">
       <option value="7">Việt Nam, Thái Lan (UTC+7)</option>
-      <option value="8">Trung Quốc, Singapore, Malaysia (UTC+8)</option>
+      <option value="13">Samoa, Tonga (UTC+13)</option>
+      <option value="12">New Zealand giờ mùa đông (UTC+12)</option>
+      <option value="11">Úc phía đông giờ mùa hè, đảo Solomon (UTC+11)</option>
+      <option value="10">Úc phía đông giờ mùa đông (UTC+10)</option>
+      <option value="9.5">Úc miền giữa giờ mùa hè (UTC+9:30)</option>
       <option value="9">Nhật Bản, Hàn Quốc (UTC+9)</option>
-      <option value="10">Úc, phía đông (UTC+10)</option>
+      <option value="8">Trung Quốc, Singapore, Malaysia (UTC+8)</option>
+      <option value="6.5">Myanmar (UTC+6:30)</option>
+      <option value="6">Bangladesh (UTC+6)</option>
+      <option value="5.75">Nepal (UTC+5:45)</option>
       <option value="5.5">Ấn Độ (UTC+5:30)</option>
-      <option value="1">Đức, Pháp, Ba Lan (UTC+1)</option>
-      <option value="0">Anh, giờ mùa đông (UTC+0)</option>
-      <option value="-5">Mỹ, phía đông (UTC-5)</option>
-      <option value="-6">Mỹ, miền giữa (UTC-6)</option>
-      <option value="-7">Mỹ, miền núi (UTC-7)</option>
-      <option value="-8">Mỹ, phía tây (UTC-8)</option>
+      <option value="5">Pakistan (UTC+5)</option>
+      <option value="4.5">Afghanistan (UTC+4:30)</option>
+      <option value="4">Dubai, Azerbaijan (UTC+4)</option>
+      <option value="3.5">Iran (UTC+3:30)</option>
+      <option value="3">Nga (Moscow), Thổ Nhĩ Kỳ (UTC+3)</option>
+      <option value="2">Ai Cập, Nam Phi; Đức, Pháp giờ mùa hè (UTC+2)</option>
+      <option value="1">Đức, Pháp, Ba Lan giờ mùa đông (UTC+1)</option>
+      <option value="0">Anh giờ mùa đông, Iceland (UTC+0)</option>
+      <option value="-1">Quần đảo Azores giờ mùa đông (UTC-1)</option>
+      <option value="-2">Đảo Fernando de Noronha, Brazil (UTC-2)</option>
+      <option value="-3">Brazil, Argentina (UTC-3)</option>
+      <option value="-3.5">Canada Newfoundland giờ mùa đông (UTC-3:30)</option>
+      <option value="-4">Canada phía đông, Chile giờ mùa đông (UTC-4)</option>
+      <option value="-5">Mỹ phía đông giờ mùa đông (UTC-5)</option>
+      <option value="-6">Mỹ miền giữa giờ mùa đông (UTC-6)</option>
+      <option value="-7">Mỹ miền núi giờ mùa đông (UTC-7)</option>
+      <option value="-8">Mỹ phía tây giờ mùa đông (UTC-8)</option>
+      <option value="-9">Alaska giờ mùa đông (UTC-9)</option>
+      <option value="-10">Hawaii (UTC-10)</option>
+      <option value="-11">Samoa thuộc Mỹ (UTC-11)</option>
       <option value="">Con chưa rõ múi giờ nơi sinh</option>
-    </select>
-    <p class="privacy">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số. Con chưa rõ múi giờ thì chọn ý cuối, thầy lập theo đúng giờ con ghi, chưa quy đổi, và ghi rõ điều đó trong kết quả.</p>
+    </select><!--kiemKhach1728-->
+    <p class="privacy">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số. Con chưa rõ múi giờ thì chọn ý cuối, thầy chưa lập lá số vội và không tự đoán múi giờ cho con. Con chọn múi giờ đúng vào ngày sinh nhé: nơi có giờ mùa hè thì vào mùa hè múi giờ cộng thêm một giờ so với mùa đông.</p>
     <label>Hai, ba sự kiện lớn trong đời con, kèm năm (nếu con nhớ)</label>
     <input id="bEvents" type="text" placeholder="Ví dụ: cưới năm 2015, đổi việc năm 2020" value="${esc(draft.events)}">
     <p class="privacy">Sự kiện lớn giúp thầy đối chiếu khi giờ sinh chưa rõ. Chưa nhớ thì để trống cũng được.</p>

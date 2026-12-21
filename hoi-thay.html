@@ -213,10 +213,9 @@ body.kb .composer{bottom:0!important}
 
 
 
-  <div id="talkBar">
+  <div id="talkBar" hidden aria-hidden="true" style="display:none"><!--kiemKhach1738: video mac dinh, noi truc tiep de app, khong de nut chet mat khach-->
     <button id="talkBtn" type="button">🎙 Nói chuyện với thầy</button>
     <p id="talkStatus" aria-live="polite">Bấm nút rồi nói, thầy nghe và trả lời bằng giọng nói.</p>
-    <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button>
     <p id="talkLive" aria-live="polite"></p>
     <p class="note" style="margin:6px 0 0">Khi con bấm nút nói, tiếng của con được gửi tới Google để nghe thành chữ và soạn câu trả lời. Thầy chỉ nghe khi con bấm nút, con bấm Dừng là thầy dừng nghe ngay.</p>
   </div>
@@ -245,6 +244,7 @@ body.kb .composer{bottom:0!important}
   </form>
   <p id="composerMsg" aria-live="polite"></p>
   <p class="note" id="voiceNote"></p>
+  <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
     <button id="todayBtn" type="button" aria-expanded="false">Hôm nay của con</button>
@@ -929,10 +929,11 @@ let fuPendingRef=null;
     box.addEventListener("pointerleave",()=>{wrap.style.transform="";});
   }
   const navAsk=$("navAsk");
-  if(navAsk)navAsk.addEventListener("click",e=>{
+  if(navAsk)navAsk.addEventListener("click",e=>{/*kiemKhach1738: da o Hoi thay thi ve o ke, khong ve khoi noi da an*/
     e.preventDefault();
-    const tb=$("talkBar"); tb.scrollIntoView({behavior:"smooth",block:"center"});
-    tb.classList.remove("pulse"); void tb.offsetWidth; tb.classList.add("pulse");
+    const chips=$("chips"),form=$("form");
+    const target=(chips&&chips.style.display!=="none")?chips:form;
+    if(target)target.scrollIntoView({behavior:"smooth",block:"center"});
   });
 
 })();
@@ -1134,7 +1135,7 @@ async function startTalk(){
     startLive(talkGen);
   else listen();
 }
-$("talkBtn").onclick=()=>{};/*videoMacDinh1631 chat truc tiep de app*/
+$("talkBtn").onclick=()=>{};/*videoMacDinh1631 chat truc tiep de app kiemKhach1738 khoi noi an han, chi video+chip+o ke*/
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden||!talkOn)return;
   if(talkCtx&&talkCtx.state!=="running")talkCtx.resume().catch(()=>{});
@@ -1781,7 +1782,7 @@ async function loadHistory(justLoggedIn){
 })();
 </script>
 <script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};</script>
-<script src="assets/teacher/birth.js?v=20261221kiemKhach1355"></script>
+<script src="assets/teacher/birth.js?v=20261221kiemKhach1728"></script>
 <script>/*goSw0736 go han SW + xoa cache*/if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}</script>
 <nav class="dh-bottomnav" aria-label="Điều hướng chính">
   <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Trang chủ</span></a>
