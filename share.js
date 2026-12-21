@@ -70,6 +70,7 @@
    zh:{title:"分享给朋友一起看",copy:"已复制链接，粘贴发送给朋友吧。",invite:" 此链接尚未附上你的专属邀请码；登录后再复制一次，朋友加入时你就能得到点数。",zalo:"已复制链接。如果 Zalo 没有打开到正确位置，请把链接粘贴到对话里。",pick:"请在分享菜单中选择 Zalo。",tiktok:"已复制链接。TikTok 目前无法直接从这里分享：请登录 TikTok，发布你的视频，再把此链接粘贴到说明栏。",fb:"分享到 Facebook",zl:"分享到 Zalo",tt:"分享到 TikTok",cp:"复制链接"}/*tach3TheGioi2212*/
   };
   var DH_PDF={vi:"Xuất PDF kết quả luận",en:"Export reading as PDF",th:"ส่งออกผลเป็น PDF",ko:"결과를 PDF로 내보내기",ja:"結果をPDFで保存",es:"Exportar resultado en PDF",fil:"I-export ang resulta bilang PDF",fr:"Exporter le résultat en PDF",hi:"परिणाम PDF में निकालें",pt:"Exportar resultado em PDF","zh-tw":"將結果匯出為 PDF",zh:"将结果导出为 PDF"};/*tach3TheGioi2212 xuatPdf1214*/
+  var DH_VIDEO={vi:"Xuất video đăng Facebook / TikTok",en:"Make a video for Facebook / TikTok",zh:"制作视频发到 Facebook / TikTok"};/*xuatVideo0537*/
   /*pdfKetQua1625: thay 16:25 21/12 — chi xuat PDF khi co ket qua luan, trang thuong khong gan nut PDF*/
   function dhT(){return DH_T[dhLang()]||DH_T.vi;}
   var BTN = "display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;border:0;color:#fff!important;text-align:center;opacity:1!important";
@@ -81,6 +82,7 @@
     return '<div class="dhShare"' + (withPdf === false ? '' : ' data-dh-result="1"') + ' data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831">' /*kiemKhach0832: khoi chia se tu mang the kem chu muc, tieu de khong tang hinh tren nen toi*/ /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
       + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">' + dhT().title + '</div>' /*kiemKhach0128: tieu de + nhan nut chia se theo tieng trang, ke ca khoi tinh trong HTML*/
       + (withPdf === false ? '' : '<button type="button" data-dh-pdf style="'+BTN+';background:#A33E22;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(DH_PDF[dhLang()]||DH_PDF.vi)+'</button>')/*pdfKetQua1625: nut PDF chi o ket qua luan*/
+      + (withPdf === false ? '' : '<button type="button" data-dh-video style="'+BTN+';background:#173831;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(DH_VIDEO[dhLang()]||DH_VIDEO.vi)+'</button>')/*xuatVideo0537: video doc 720x1280 nhu mau thay gui, chi khi co luan that*/
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">' + dhT().zl + '</button>'
@@ -123,6 +125,10 @@
     var _pdfBtn=bar.querySelector("[data-dh-pdf]");
     if(_wantPdf&&!_pdfBtn){var pb=mk("button",{type:"button","data-dh-pdf":""},DH_PDF[dhLang()]||DH_PDF.vi,"#A33E22");pb.style.width="100%";pb.style.minHeight="60px";pb.style.fontSize="18px";pb.style.marginBottom="10px";pb.onclick=dhExportPdf;bar.insertBefore(pb,grid);}
     else if(!_wantPdf&&_pdfBtn){_pdfBtn.remove();}/*pdfKetQua1625: ket qua an/rong thi go nut, khong de nut trang thuong*/
+    var _vidBtn=bar.querySelector("[data-dh-video]");/*xuatVideo0537*/
+    if(_wantPdf&&!_vidBtn){var vb=mk("button",{type:"button","data-dh-video":""},DH_VIDEO[dhLang()]||DH_VIDEO.vi,"#173831");vb.style.width="100%";vb.style.minHeight="60px";vb.style.fontSize="18px";vb.style.marginBottom="10px";vb.onclick=dhExportVideo;bar.insertBefore(vb,grid);}
+    else if(!_wantPdf&&_vidBtn){_vidBtn.remove();}
+    else if(_vidBtn){_vidBtn.onclick=dhExportVideo;if(_vidBtn.textContent!==(DH_VIDEO[dhLang()]||DH_VIDEO.vi))_vidBtn.textContent=DH_VIDEO[dhLang()]||DH_VIDEO.vi;}
     if(!bar.querySelector("[data-dh-zalo]"))grid.appendChild(mk("button",{type:"button","data-dh-zalo":""},dhT().zl,"#0068ff"));
     if(!bar.querySelector("[data-dh-tiktok]"))grid.appendChild(mk("button",{type:"button","data-dh-tiktok":""},dhT().tt,"#173831"));
     if(!bar.querySelector("[data-dh-copy]"))grid.appendChild(mk("button",{type:"button","data-dh-copy":""},dhT().cp,"#8c2f22"));
@@ -175,6 +181,201 @@
     setTimeout(function(){try{w.focus();w.print();}catch(e){}},600);
   }
   window.dhExportPdf=dhExportPdf;
+  /*xuatVideo0537: video doc 720x1280 theo mau thay gui 05:37 22/12 — canh chu lon,
+    phu de duoi sang dan tung chu, giong doc neu may luan tra tieng, khong thi video
+    chu de dang Facebook/TikTok. Chi chay khi co ket qua luan that dang hien. */
+  var DH_VIDEO_T0537={
+   vi:{confirm:"Video sẽ chứa phần chính của lời luận này. Con kiểm tra kỹ, bỏ phần riêng tư trước khi đăng công khai nhé. Thầy làm video dọc để con đăng Facebook hoặc TikTok nhé?",none:"Chưa có kết quả luận đang hiện để làm video con nhé. Con xem xong một lượt rồi bấm lại giúp thầy.",making:"Thầy đang làm video dọc cho con, con giữ trang này mở nhé… ",done:"Video xong rồi con nhé. Con chọn Facebook hoặc TikTok trong bảng chia sẻ, hoặc mở tệp vừa tải về rồi đăng lên nhé.",fail:"Máy của con chưa ghi được video lúc này. Con bấm Xuất PDF để lưu lời luận, hoặc thử lại sau ít phút giúp thầy nhé.",brand:"Đồng Hành Tâm Linh",slogan:"Lắng nghe · Luận giải · Lòng an",intro:"Lời luận của thầy",outro:"Mỗi ngày một quẻ miễn phí tại lll.vn",foot:"Kết quả tham khảo, không hứa chắc tương lai."},
+   en:{confirm:"The video will contain the main points of this reading. Please check it and remove anything private before posting publicly. Make a vertical video for Facebook or TikTok?",none:"There is no reading on screen to make a video from yet. Finish a reading first, then tap again.",making:"Making your vertical video, please keep this page open… ",done:"Your video is ready. Choose Facebook or TikTok in the share sheet, or open the downloaded file and post it.",fail:"This device could not record the video. Export the PDF instead, or try again in a few minutes.",brand:"Calm Heart Guidance",slogan:"Listen · Reflect · Find Peace",intro:"Your reading",outro:"A free reading every day at lll.vn",foot:"For reflection only; the future is not promised."},
+   zh:{confirm:"视频会包含这次解读的要点。公开前请仔细检查，去掉私人内容。制作竖屏视频发到 Facebook 或 TikTok 吗？",none:"画面上还没有可制作视频的解读。请先完成一次解读，再点按一次。",making:"正在制作竖屏视频，请保持此页面打开… ",done:"视频做好了。在分享菜单中选择 Facebook 或 TikTok，或打开下载的文件发布。",fail:"这台设备暂时无法录制视频。请先导出 PDF，或过几分钟再试。",brand:"同行心灵",slogan:"倾听 · 解读 · 心安",intro:"老师的解读",outro:"每天在 lll.vn 免费求一签",foot:"仅供参考反思，不保证未来。"}
+  };
+  function dhVideoScenes0537(src,T){
+    var c=src.cloneNode(true);
+    c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,label,canvas,video,.dhShare,[data-dh-share],#samplePanel,[id$='FuBox']").forEach(function(e){e.remove();});
+    c.querySelectorAll("details").forEach(function(d){d.open=true;});
+    var blocks=[];
+    c.querySelectorAll("h2,h3,h4,p,li").forEach(function(e){
+      var t=(e.textContent||"").replace(/\s+/g," ").trim();
+      if(t.length<25||t.length>420)return;
+      if(/Mở đọc|Thu lại|Hỏi thầy thêm|Nạp điểm|Xuất PDF|Xuất video|Chia sẻ/.test(t))return;
+      blocks.push({head:/^H[234]$/.test(e.tagName),text:t});
+    });
+    if(!blocks.length){
+      var all=(c.textContent||"").replace(/\s+/g," ").trim();
+      all.split(/(?<=[.!?…])\s+/).forEach(function(t){if(t.length>=25)blocks.push({head:false,text:t});});
+    }
+    /* uu tien cau chot/dau hieu/viec lam, roi cau dau cac muc */
+    var scored=blocks.map(function(b,i){
+      var sc=i*-1;
+      if(/Thầy chốt|kết luận|Dấu hiệu|Con nên|Việc con|điều kiện/i.test(b.text))sc+=100;
+      if(b.head)sc+=10;
+      return {b:b,sc:sc,i:i};
+    }).sort(function(a,b){return b.sc-a.sc;}).slice(0,7)
+      .sort(function(a,b){return a.i-b.i;}).map(function(x){return x.b;});
+    var scenes=[{label:T.brand,text:T.intro}];
+    scored.forEach(function(b){
+      var t=b.text;
+      var first=t.split(/(?<=[.!?…])\s+/)[0];
+      if(first.length>=40&&first.length<220)t=first;
+      if(t.length>220)t=t.slice(0,217).replace(/\s+\S*$/,"")+"…";
+      scenes.push({label:b.head?t.slice(0,42):T.intro,text:t});
+    });
+    scenes.push({label:"lll.vn",text:T.outro});
+    return scenes;
+  }
+  function dhWrapLines0537(ctx,text,maxW){
+    var words=String(text).split(/\s+/),lines=[],line="";
+    words.forEach(function(w){
+      var t=line?line+" "+w:w;
+      if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;
+    });
+    if(line)lines.push(line);
+    return lines;
+  }
+  function dhDrawVideo0537(ctx,scenes,elapsed,total,T){
+    var W=720,H=1280;
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#1d130b");g.addColorStop(.55,"#170f0a");g.addColorStop(1,"#241207");
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    /* hat vang mo nhu mau */
+    for(var i=0;i<70;i++){
+      var x=(i*137)%W,y=(i*251+Math.floor(elapsed*12))%H;
+      ctx.globalAlpha=.10+((i*7)%10)/70;ctx.fillStyle="#f3dfae";
+      ctx.beginPath();ctx.arc(x,y,2+(i%3),0,7);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    /* thanh tien trinh */
+    ctx.fillStyle="rgba(243,223,174,.25)";ctx.fillRect(0,0,W,8);
+    ctx.fillStyle="#e8b34b";ctx.fillRect(0,0,W*Math.min(1,elapsed/total),8);
+    ctx.textAlign="center";
+    ctx.fillStyle="#f3dfae";ctx.font="800 34px Georgia,serif";
+    ctx.fillText(T.brand,W/2,86);
+    ctx.fillStyle="#d8c9a3";ctx.font="600 25px system-ui,sans-serif";
+    ctx.fillText(T.slogan,W/2,126);
+    /* canh hien tai theo trong so do dai chu */
+    var weights=scenes.map(function(s){return Math.max(2.6,Math.min(6,s.text.length/22));});
+    var wsum=weights.reduce(function(a,b){return a+b;},0),acc=0,idx=0,local=0,dur=total;
+    for(var j=0;j<scenes.length;j++){
+      var d=total*weights[j]/wsum;
+      if(elapsed<acc+d||j===scenes.length-1){idx=j;local=Math.max(0,elapsed-acc);dur=d;break;}
+      acc+=d;
+    }
+    var sc=scenes[idx],prog=Math.min(1,local/dur);
+    var fade=Math.min(1,local/.35,(dur-local)/.3);
+    ctx.globalAlpha=Math.max(0,fade);
+    /* nhan canh */
+    ctx.font="800 30px system-ui,sans-serif";
+    var label=sc.label.length>34?sc.label.slice(0,33)+"…":sc.label;
+    var lw=Math.min(620,ctx.measureText(label).width+56);
+    ctx.fillStyle="rgba(163,62,34,.92)";
+    ctx.beginPath();ctx.roundRect((W-lw)/2,190,lw,58,29);ctx.fill();
+    ctx.fillStyle="#fff7e8";ctx.fillText(label,W/2,229);
+    /* chu chinh lon giua man */
+    var fs=sc.text.length<=60?58:(sc.text.length<=120?48:40);
+    ctx.font="800 "+fs+"px Georgia,serif";ctx.fillStyle="#fff7e8";
+    var lines=dhWrapLines0537(ctx,sc.text,600);
+    var lh=fs*1.28,y0=640-(lines.length-1)*lh/2;
+    lines.forEach(function(ln,k){ctx.fillText(ln,W/2,y0+k*lh);});
+    ctx.globalAlpha=1;
+    /* phu de duoi: sang dan tung chu nhu mau */
+    var words=sc.text.split(/\s+/);
+    var upto=Math.max(1,Math.ceil(words.length*prog));
+    var sub=words.slice(Math.max(0,upto-9),upto).join(" ");
+    ctx.font="800 34px system-ui,sans-serif";
+    var slines=dhWrapLines0537(ctx,sub,600).slice(-2);
+    ctx.fillStyle="rgba(0,0,0,.55)";
+    ctx.beginPath();ctx.roundRect(40,H-250,W-80,54+slines.length*46,18);ctx.fill();
+    ctx.fillStyle="#ffffff";
+    slines.forEach(function(ln,k){ctx.fillText(ln,W/2,H-196+k*46);});
+    ctx.fillStyle="#f3dfae";ctx.font="800 30px system-ui,sans-serif";
+    ctx.fillText("lll.vn",W/2,H-64);
+    ctx.fillStyle="rgba(255,247,232,.75)";ctx.font="500 21px system-ui,sans-serif";
+    ctx.fillText(T.foot,W/2,H-28);
+  }
+  function dhExportVideo(ev){
+    var lang=dhLang(),T=DH_VIDEO_T0537[lang]||DH_VIDEO_T0537.vi;
+    var btn=ev&&ev.currentTarget?ev.currentTarget:null;
+    var bar=btn&&btn.closest?btn.closest(".dhShare"):null;
+    var msg=bar?bar.querySelector("[data-dh-share-msg]"):null;
+    function say(t){if(msg){msg.textContent=t;var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});}}
+    var src=dhReadingEl2130();
+    if(!src){say(T.none);return;}
+    if(!window.MediaRecorder||!document.createElement("canvas").captureStream){say(T.fail);return;}
+    if(!window.confirm(T.confirm))return;
+    if(btn&&btn.disabled)return;
+    if(btn)btn.disabled=true;
+    var scenes=dhVideoScenes0537(src,T);
+    var script=scenes.slice(1,-1).map(function(s){return s.text;}).join(" ");
+    if(script.length>520)script=script.slice(0,517).replace(/\s+\S*$/,"")+".";
+    say(T.making+"0%");
+    /* giong doc: thu may luan, hong thi video chu (khong chan xuat) */
+    var audioP=Promise.resolve(null);
+    try{
+      var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},15000);
+      audioP=fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl.signal,
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script})})
+        .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
+        .then(function(b){return b&&b.size>2000?b:null;})
+        .catch(function(){clearTimeout(timer);return null;});
+    }catch(e){}
+    audioP.then(function(audioBlob){
+      var cv=document.createElement("canvas");cv.width=720;cv.height=1280;
+      var ctx=cv.getContext("2d");
+      var stream=cv.captureStream(30);
+      var actx=null,source=null,total=0;
+      scenes.forEach(function(s){total+=Math.max(2.6,Math.min(6,s.text.length/22));});
+      function startRec(){
+        var mime=["video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]
+          .filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})[0];
+        if(!mime){if(btn)btn.disabled=false;say(T.fail);return;}
+        var rec,chunks=[];
+        try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});}
+        catch(e){if(btn)btn.disabled=false;say(T.fail);return;}
+        rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+        rec.onerror=function(){if(btn)btn.disabled=false;say(T.fail);};
+        rec.onstop=function(){
+          if(btn)btn.disabled=false;
+          var blob=new Blob(chunks,{type:mime});
+          if(!blob.size){say(T.fail);return;}
+          var name="lll-vn-video-luan."+(mime.indexOf("mp4")>=0?"mp4":"webm");
+          var file=null;
+          try{file=new File([blob],name,{type:mime});}catch(e){}
+          function download(){
+            var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+            document.body.appendChild(a);a.click();a.remove();
+            setTimeout(function(){URL.revokeObjectURL(a.href);},6000);say(T.done);
+          }
+          if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+            navigator.share({files:[file],title:T.brand,text:T.outro}).then(function(){say(T.done);},download);
+          }else download();
+        };
+        rec.start(500);
+        if(source){try{source.start();}catch(e){}}
+        var t0=performance.now();
+        (function frame(now){
+          var el=(now-t0)/1000;
+          dhDrawVideo0537(ctx,scenes,Math.min(el,total),total,T);
+          say(T.making+Math.min(100,Math.round(el/total*100))+"%");
+          if(el<total)requestAnimationFrame(frame);
+          else{try{rec.stop();}catch(e){}}
+        })(t0);
+      }
+      if(audioBlob&&window.AudioContext){
+        actx=new AudioContext();
+        audioBlob.arrayBuffer().then(function(buf){return actx.decodeAudioData(buf);})
+        .then(function(decoded){
+          total=Math.max(12,Math.min(75,decoded.duration+2.5));
+          var dest=actx.createMediaStreamDestination();
+          source=actx.createBufferSource();source.buffer=decoded;
+          source.connect(dest);
+          dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});
+          startRec();
+        }).catch(function(){startRec();});
+      }else startRec();
+    });
+  }
+  window.dhExportVideo=dhExportVideo;
+
   window.dhShareBind = function (root) {
     root = root || document;
     var bars = root.querySelectorAll ? root.querySelectorAll(".dhShare") : [];
@@ -193,6 +394,7 @@
         _fbA.addEventListener("click", function () { var _u = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl()); if (_fbA.href !== _u) _fbA.href = _u; }); }
       var msg = bar.querySelector("[data-dh-share-msg]");
       var pdfBtn = bar.querySelector("[data-dh-pdf]"); if(pdfBtn)pdfBtn.onclick=dhExportPdf;/*xuatPdf1214*/
+      var vidBtn = bar.querySelector("[data-dh-video]"); if(vidBtn)vidBtn.onclick=dhExportVideo;/*xuatVideo0537*/
       var copyBtn = bar.querySelector("[data-dh-copy]");
       if (copyBtn) copyBtn.onclick = function () {
         copyText(shareUrl(), function (ok) {

@@ -404,7 +404,7 @@ body.xamShowResult #xaBar{display:block}
 #xamResult .xaSec.xaThuan{border-left:6px solid #2e7d4f}
 #xamResult .xaSec.xaLuuy{border-left:6px solid #b03a2a}
 #xamResult .xaSecH{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;padding:14px 16px;font:inherit;font-size:18px;font-weight:800;color:#2b2118;text-align:left;min-height:52px;cursor:pointer}/*tieuDeDam1926*/
-#xamResult .xaChev{transition:transform .25s;flex:0 0 auto}
+#xamResult .xaChev{flex:0 0 auto;font-size:15px;font-weight:700;text-decoration:underline} /*khachThuLuan0006*/
 #xamResult .xaSec.open .xaChev{transform:rotate(180deg)}
 #xamResult .xaSecB{display:none;padding:0 16px 16px}
 #xamResult .xaSec.open .xaSecB{display:block}
@@ -1131,7 +1131,7 @@ let fuPendingRef=null;
     const parts=xamSplitReading(reading||"Thầy đang mở lời luận cho con, con chờ một chút rồi bấm hỏi thầy thêm ở dưới nhé.");
     const nen=parts.find(p=>p.i===6);
     const cauNen=nen?nen.body.split(/(?<=[.!?])\s+/)[0]:"";
-    const sum=["Lá xăm số "+st.so+" "+st.ten+", hạng "+st.hangTen+".",st.y||"",st.chuDe?("Chủ đề lá xăm: "+st.chuDe+"."):"",cauNen].filter(Boolean).join(" "); /* xamLuanDai1715 */
+    const sum=["Lá xăm số "+st.so+" "+st.ten+", hạng "+st.hangTen+".",cauNen].filter(Boolean).join(" "); /* xamLuanDai1715 khachThuLuan0006: khong lap y chung*/
     const secs=parts.filter(p=>p.i!==0), dan=parts.find(p=>p.i===0);
     const pre=String(reading||"").split(/\n\s*(?:Lời xăm nói gì|Thầy dặn con)\s*\n/)[0].trim();
     let h='<div id="xaBar" aria-hidden="true"><i></i></div>';
@@ -1139,13 +1139,13 @@ let fuPendingRef=null;
     h+='<div class="xaSum"><h3>Thầy tóm tắt cho con</h3><p>'+escX(sum)+'</p></div>';
     h+='<nav class="xaChips" aria-label="Mục lục lời luận">'+secs.map((p,k)=>'<button type="button" class="xaChip" data-xa="'+k+'">'+escX(p.short)+'</button>').join("")+'</nav>';
     h+=secs.map((p,k)=>((dan&&k===secs.length-1)?'<div class="xaFrame"><b>Thầy dặn con.</b> '+escX(dan.body)+'</div>':"")
-      +'<section class="xaSec '+p.cls+(k<2?" open":"")+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="'+(k<2)+'"><span>'+(p.i>0?(p.i)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">▾</span></button><div class="xaSecB">'
+      +'<section class="xaSec '+p.cls+(k<2?" open":"")+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="'+(k<2)+'"><span>'+(p.i>0?(p.i)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">'+(k<2?"Thu lại":"Mở đọc")+'</span> /*khachThuLuan0006*/</button><div class="xaSecB">'
       +p.body.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>'<p>'+escX(x.trim())+'</p>').join("")+'</div></section>').join("");
     h+='<p class="xaAi">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. Lời xăm không thay lời khuyên của bác sĩ, luật sư hay người làm tài chính.</p>';
     return h;
   }
   function xamLuanABind(){
-    res.querySelectorAll(".xaSecH").forEach(b=>b.onclick=()=>{const sec=b.parentElement;sec.classList.toggle("open");b.setAttribute("aria-expanded",sec.classList.contains("open"));});
+    res.querySelectorAll(".xaSecH").forEach(b=>b.onclick=()=>{const sec=b.parentElement;sec.classList.toggle("open");b.setAttribute("aria-expanded",sec.classList.contains("open"));const ch=b.querySelector(".xaChev");if(ch)ch.textContent=sec.classList.contains("open")?"Thu lại":"Mở đọc";}); /*khachThuLuan0006*/
     res.querySelectorAll(".xaChip").forEach(c=>c.onclick=()=>{const sec=$("xaSec"+c.dataset.xa);if(!sec)return;sec.classList.add("open");const h=sec.querySelector(".xaSecH");if(h)h.setAttribute("aria-expanded","true");sec.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});});
     if(!window.__xaBarBound){window.__xaBarBound=true;let tick=false;
       addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const bar=document.querySelector("#xaBar i");if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?Math.min(100,d.scrollTop/max*100):0)+"%";});},{passive:true});}
@@ -1263,6 +1263,38 @@ let fuPendingRef=null;
     return {open:XAM_FRAME_LOCAL.gestures[seed%XAM_FRAME_LOCAL.gestures.length]+" "+t,
             close:XAM_FRAME_LOCAL.close[st.hang][Math.floor(seed/6)%6]};
   }
+
+  /*khachThuLuan0006: tinh so that con ke + loc cau kho rieng lech viec*/
+  const xamSo0006 = (w) => {
+    const s = " " + String(w||"").toLowerCase() + " ";
+    const num = (re) => { const m = s.match(re); return m ? parseFloat(m[1].replace(",",".")) : 0; };
+    const fmt = (x) => String(Math.round(x*10)/10).replace(".",",");
+    const danh = num(/(?:dành(?: được)?|tiết kiệm|có)\s*([\d.,]+)\s*triệu/);
+    const gop = num(/góp\s*([\d.,]+)\s*triệu/);
+    const chia = num(/chia\s*([\d.,]+)\s*triệu\s*\/\s*tháng/);
+    const coDinh = num(/(?:thuê nhà|chi cố định|trả góp)[^.;]*?([\d.,]+)\s*triệu\s*\/\s*tháng/);
+    const han = (String(w||"").match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
+    const conLai = danh && gop ? danh - gop : 0;
+    const thangDu = conLai > 0 && coDinh ? conLai/coDinh : 0;
+    const hoanVon = gop && chia ? gop/chia : 0;
+    let tinh = "";
+    if (danh && gop) tinh = " Thầy tính ngay số con kể: con dành " + fmt(danh) + " triệu, đường A tốn " + fmt(gop)
+      + " triệu, còn lại " + fmt(conLai) + " triệu"
+      + (thangDu ? ", đủ khoảng " + fmt(thangDu) + " tháng khoản cố định " + fmt(coDinh) + " triệu mỗi tháng" : "")
+      + (hoanVon ? ", và số hứa chia " + fmt(chia) + " triệu mỗi tháng phải khoảng " + fmt(hoanVon) + " tháng mới hoàn vốn" : "") + ".";
+    const chotTien = (thangDu && thangDu < 12) || (hoanVon && hoanVon > 24) ? "B" : "";
+    return { han, tinh, chotTien };
+  };
+  const xamSacClean0006 = (line, w) => {
+    const wish = String(w||"").toLowerCase();
+    return String(line||"").split(/(?<=[.!?])\s+/).filter((cau) => {
+      if (/^Cặp đôi/.test(cau) && !/(người yêu|vợ|chồng|cưới|chia tay|tình cảm)/.test(wish)) return false;
+      if (/^Công ty\/nhóm gặp khủng hoảng/.test(cau) && !/(công ty|nhóm làm|nơi làm)/.test(wish)) return false;
+      return true;
+    }).map((cau) => cau
+      .replace(/^Coi chừng bỏng[^;]*;/, "Thầy không đoán sức khoẻ từ lá xăm; con để ý ăn ngủ và đi lại chậm hơn thường ngày,")
+      .replace(/\bbạn\b(?! bè)/g, "con")).join(" ").trim();
+  };
   function xamLocalReading(st,wish){ const fr=xamFrameLocal(st,wish); /* xamLuanDai1715: du phong may khach du chuan 1150-1350 tu xamSau1934, 8 muc, bam la xam + loi khan nhu may chu */
     const w=String(wish||"").trim();
     const viec=w?("việc con khấn hỏi: "+w.slice(0,60)):"thời vận hôm nay của con";
@@ -1274,21 +1306,24 @@ let fuPendingRef=null;
       :st.hang==="trung"
       ?"Nhận định của thầy: "+viec+" chưa quyết được hôm nay vì còn thiếu đúng một điều kiện, và điều kiện ấy sẽ lộ diện từ nay tới "+moc+" dưới dạng một tin nhắn, một người liên quan lên tiếng, hoặc một giấy tờ còn thiếu."+(soLieu?" Con nhắc tới "+soLieu+" — thầy lấy đúng chi tiết đó làm mốc soi, không nói vòng quanh.":"")
       :"Nhận định của thầy: "+viec+" chưa nên quyết việc lớn trước "+moc+"; trước mốc đó việc đúng nhất là giữ sức, giữ giấy tờ và chỉ xử lý phần nhỏ chắc chắn."+(soLieu?" Con nhắc tới "+soLieu+" — con số/mốc đó là điểm thầy dặn con theo dõi sát nhất.":"");
-    const chotAB1622=/\bA\b[\s\S]*\bB\b/.test(w)?(st.hang==="thuong"
+    const so0006=xamSo0006(w); const mocHan0006=so0006.han||moc;
+    const chotAB1622=/\bA\b[\s\S]*\bB\b/.test(w)?(so0006.chotTien==="B"
+      ?" Thầy chốt: con chọn đường B trước."+so0006.tinh+" Dự phòng dưới mười hai tháng khoản cố định hoặc hoàn vốn quá hai mươi bốn tháng thì chưa dồn tiền. Đường A chỉ mở lại khi trước ngày "+mocHan0006+" phía bên kia đưa giấy tờ ghi rõ số tiền, thời hạn chia và đường rút lui, và số tiền góp giảm xuống mức phần còn lại vẫn đủ mười hai tháng khoản cố định. "
+      :st.hang==="thuong"
       ?" Thầy chốt: con chọn đường A, nhưng chỉ giao khi giấy tờ và mốc trả ghi rõ trước ngày con phải trả lời; thiếu giấy tờ thì chốt này tự đổi sang đường B. "
-      :" Thầy chốt: con chọn đường B trước. Đường A chỉ mở lại khi trước mốc "+moc+" có xác nhận bằng văn bản và con vẫn giữ đủ ba tháng khoản trả cố định; chưa đủ hai điều ấy thì không đổi chốt vì nể nang. "):""; /* khachThuLuan1622 */
+      :" Thầy chốt: con chọn đường B trước."+so0006.tinh+" Đường A chỉ mở lại khi trước ngày "+mocHan0006+" có xác nhận bằng văn bản và con vẫn giữ đủ ba tháng khoản trả cố định; chưa đủ hai điều ấy thì không đổi chốt vì nể nang. "):so0006.tinh; /* khachThuLuan1622 khachThuLuan0006 */
     const dauHieu=st.hang==="thuong"
-      ?"Dấu hiệu luận đúng: trước "+moc+" có một xác nhận cụ thể đến với con và việc tiến thêm một bước nhìn thấy được. Dấu hiệu luận sai: chỉ có lời hứa miệng, không giấy tờ, không mốc hẹn — gặp vậy con hoãn quyết định lớn và hỏi lại thầy."
+      ?"Dấu hiệu luận đúng: trước "+mocHan0006+" có một xác nhận cụ thể đến với con và việc tiến thêm một bước nhìn thấy được. Dấu hiệu luận sai: chỉ có lời hứa miệng, không giấy tờ, không mốc hẹn — gặp vậy con hoãn quyết định lớn và hỏi lại thầy." /*khachThuLuan0006*/
       :st.hang==="trung"
-      ?"Dấu hiệu luận đúng: trước "+moc+" điều kiện còn thiếu tự lộ ra, con sẽ biết rõ mình đang chờ ai, chờ tin gì hoặc chờ giấy gì. Dấu hiệu luận sai: tới "+moc+" vẫn không một tin tức nào mới — khi đó đừng chờ tiếp, con chủ động hỏi thẳng một lần hoặc đổi cách làm."
-      :"Dấu hiệu luận đúng: trước "+moc+" áp lực giảm dần nếu con đi chậm và giữ sức, việc nhỏ xong từng việc. Dấu hiệu luận sai: càng cố quyết nhanh càng rối thêm — gặp vậy con dừng việc lớn ngay, chỉ giữ ăn ngủ và giấy tờ cho yên.";
+      ?"Dấu hiệu luận đúng: trước "+mocHan0006+" điều kiện còn thiếu tự lộ ra, con sẽ biết rõ mình đang chờ ai, chờ tin gì hoặc chờ giấy gì. Dấu hiệu luận sai: tới "+mocHan0006+" vẫn không một tin tức nào mới — khi đó đừng chờ tiếp, con chủ động hỏi thẳng một lần hoặc đổi cách làm." /*khachThuLuan0006*/
+      :"Dấu hiệu luận đúng: trước "+mocHan0006+" áp lực giảm dần nếu con đi chậm và giữ sức, việc nhỏ xong từng việc. Dấu hiệu luận sai: càng cố quyết nhanh càng rối thêm — gặp vậy con dừng việc lớn ngay, chỉ giữ ăn ngủ và giấy tờ cho yên."; /*khachThuLuan0006*/
     const nhip=st.hang==="thuong"
       ?"Nhịp việc đang thuận, có chỗ đỡ, con làm tới đâu chắc tới đó. Thuận thì càng giữ lòng khiêm tốn, đừng khoe khoang hay chủ quan. Việc đã rõ con cứ tiến, việc còn mờ hỏi thêm một người tin cậy rồi mới quyết."
       :st.hang==="trung"
       ?"Nhịp việc đang ở giữa chừng, chưa xấu mà cũng chưa rõ hẳn. Lá xăm nhắc còn thiếu một điều kiện nữa, có thể là một tin chưa tới, một người chưa gặp, hoặc một giấy tờ chưa đủ. Con đừng ép việc phải rõ ngay hôm nay, cứ làm tốt phần trong tay mình và quan sát thêm vài ngày."
       :"Nhịp việc đang còn đoạn khó, chưa tới lúc để quyết việc lớn. Con nghe thầy nói rõ: chưa tới lúc không phải là thất bại, chỉ là thời chưa mở. Hôm nay con giữ sức, giữ giấy tờ cho gọn, tránh vay mượn và hứa hẹn lớn, đừng tự trách mình.";
     const sac=st.sac||XAM_SAC[st.so-1]; /* xamSac1733 */
-    const tienRieng=sac[1]+" Về tiền bạc riêng của lá này: "+sac[2];
+    const tienRieng=xamSacClean0006(sac[1],w)+" Về tiền bạc riêng của lá này: "+xamSacClean0006(sac[2],w); /*khachThuLuan0006*/
     const tien=st.hang==="thuong"
       ?"Công việc có chiều đi lên, con nên nhận phần việc mình làm tốt nhất và làm cho thật chỉn chu. Tiền bạc con ghi rõ từng khoản, để riêng một phần dự phòng trước khi chi tiêu lớn, thỏa thuận với người hợp tác phải rõ bằng giấy tờ."
       :st.hang==="trung"
@@ -1321,8 +1356,8 @@ let fuPendingRef=null;
       + " " + nhanDinh+chotAB1622+sau1
       +"\nThời vận hôm nay\n"+nhip+sau2
       +"\nCông việc và tiền bạc\n"+tienRieng+" "+tien+sau3
-      +"\nGia đạo và tình cảm\n"+sac[3]+" "+sac[4]+" "+gia+sau4
-      +"\nSức khoẻ và đi lại\n"+sac[5]+" "+suc+sau5
+      +"\nGia đạo và tình cảm\n"+[xamSacClean0006(sac[3],w),xamSacClean0006(sac[4],w)].filter(Boolean).join(" ")+" "+gia+sau4 /*khachThuLuan0006*/
+      +"\nSức khoẻ và đi lại\n"+xamSacClean0006(sac[5],w)+" "+suc+sau5 /*khachThuLuan0006*/
       +"\nViệc nên làm hôm nay\n"+nen+" "+dauHieu+caoTrao
       +"\nĐiều cần tránh\n"+tranh+sau7
       +"\nThầy dặn con\n"+fr.close
@@ -2208,7 +2243,7 @@ async function loadHistory(justLoggedIn){
 </nav>
 <script>/*tocDo0659: 3D/gsap/confetti/share tai sau khi trang hien, khong chan hien thi*/
 (function(){var done=false;function load(){if(done)return;done=true;
- ['assets/vendor/gsap.min.js','assets/vendor/confetti.min.js','assets/dh-motion.js?v=20261219c','share.js?v=20261221kiemKhach0720'].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=true;document.body.appendChild(s);});}
+ ['assets/vendor/gsap.min.js','assets/vendor/confetti.min.js','assets/dh-motion.js?v=20261219c','share.js?v=20261222xuatVideo0537'].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=true;document.body.appendChild(s);});}
  import('./assets/dh3d.js?v=20261221raSoatNgoai1652').catch(function(){window.__dh3dImportFail=true;document.body.classList.add('xam3d-fail');}); /*raSoatNgoai1652*/ /*banTho3DGoc0755 3D nap thang, khong hoan*/
  /*tocDo1629: gsap/confetti/share chi can khi co ket qua, tai khi ranh/cham*/
  if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3500});else setTimeout(load,3000);
