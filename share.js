@@ -174,7 +174,7 @@
     var date=new Date().toLocaleDateString(loc);
     var w=window.open("","_blank");
     if(!w){dhPdfMsg2130(ev,T.blocked);return;}
-    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">'+T.save+'</button><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Read · Rest at ease":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
+    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">'+T.save+'</button><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Reflect · Find calm":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
     w.document.close();
     setTimeout(function(){try{w.focus();w.print();}catch(e){}},600);
   }
@@ -183,42 +183,84 @@
     phu de duoi sang dan tung chu, giong doc neu may luan tra tieng, khong thi video
     chu de dang Facebook/TikTok. Chi chay khi co ket qua luan that dang hien. */
   var DH_VIDEO_T0537={
-   vi:{confirm:"Video sẽ chứa phần chính của lời luận này. Con kiểm tra kỹ, bỏ phần riêng tư trước khi đăng công khai nhé. Thầy làm video dọc để con đăng Facebook hoặc TikTok nhé?",none:"Chưa có kết quả luận đang hiện để làm video con nhé. Con xem xong một lượt rồi bấm lại giúp thầy.",making:"Thầy đang làm video dọc cho con, con giữ trang này mở nhé… ",done:"Video xong rồi con nhé. Con chọn Facebook hoặc TikTok trong bảng chia sẻ, hoặc mở tệp vừa tải về rồi đăng lên nhé.",fail:"Máy của con chưa ghi được video lúc này. Con bấm Xuất PDF để lưu lời luận, hoặc thử lại sau ít phút giúp thầy nhé.",brand:"Đồng Hành Tâm Linh",slogan:"Lắng nghe · Luận giải · Lòng an",intro:"Lời luận của thầy",outro:"Mỗi ngày một quẻ miễn phí tại lll.vn",foot:"Kết quả tham khảo, không hứa chắc tương lai."},
-   en:{confirm:"The video will contain the main points of this reading. Please check it and remove anything private before posting publicly. Make a vertical video for Facebook or TikTok?",none:"There is no reading on screen to make a video from yet. Finish a reading first, then tap again.",making:"Making your vertical video, please keep this page open… ",done:"Your video is ready. Choose Facebook or TikTok in the share sheet, or open the downloaded file and post it.",fail:"This device could not record the video. Export the PDF instead, or try again in a few minutes.",brand:"Calm Heart Guidance",slogan:"Listen · Reflect · Find Peace",intro:"Your reading",outro:"A free reading every day at lll.vn",foot:"For reflection only; the future is not promised."},
-   zh:{confirm:"视频会包含这次解读的要点。公开前请仔细检查，去掉私人内容。制作竖屏视频发到 Facebook 或 TikTok 吗？",none:"画面上还没有可制作视频的解读。请先完成一次解读，再点按一次。",making:"正在制作竖屏视频，请保持此页面打开… ",done:"视频做好了。在分享菜单中选择 Facebook 或 TikTok，或打开下载的文件发布。",fail:"这台设备暂时无法录制视频。请先导出 PDF，或过几分钟再试。",brand:"同行心灵",slogan:"倾听 · 解读 · 心安",intro:"老师的解读",outro:"每天在 lll.vn 免费求一签",foot:"仅供参考反思，不保证未来。"}
+   vi:{confirm:"Video chỉ đọc phần luận, không đọc tên quẻ, tóm tắt hay chữ quanh kết quả. Con kiểm tra kỹ, bỏ phần riêng tư trước khi đăng công khai nhé. Thầy làm video dọc để con đăng Facebook hoặc TikTok nhé?",none:"Chưa có kết quả luận đang hiện để làm video con nhé. Con xem xong một lượt rồi bấm lại giúp thầy.",making:"Thầy đang làm video dọc cho con, con giữ trang này mở nhé… ",done:"Video xong rồi con nhé. Con chọn Facebook hoặc TikTok trong bảng chia sẻ, hoặc mở tệp vừa tải về rồi đăng lên nhé.",fail:"Máy của con chưa ghi được video lúc này. Con bấm Xuất PDF để lưu lời luận, hoặc thử lại sau ít phút giúp thầy nhé.",brand:"Đồng Hành Tâm Linh",slogan:"Lắng nghe · Luận giải · Lòng an",intro:"Lời luận của thầy",outro:"Mỗi ngày một quẻ miễn phí tại lll.vn",foot:"Kết quả tham khảo, không hứa chắc tương lai."},
+   en:{confirm:"The video reads only the reading itself, not titles, summaries or text around the result. Please check it and remove anything private before posting publicly. Make a vertical video for Facebook or TikTok?",none:"There is no reading on screen to make a video from yet. Finish a reading first, then tap again.",making:"Making your vertical video, please keep this page open… ",done:"Your video is ready. Choose Facebook or TikTok in the share sheet, or open the downloaded file and post it.",fail:"This device could not record the video. Export the PDF instead, or try again in a few minutes.",brand:"Calm Heart Guidance",slogan:"Listen · Reflect · Find calm",intro:"Your reading",outro:"A free reading every day at lll.vn",foot:"For reflection only; the future is not promised."},
+   zh:{confirm:"视频只朗读解读正文，不读标题、摘要或结果周围的文字。公开前请仔细检查，去掉私人内容。制作竖屏视频发到 Facebook 或 TikTok 吗？",none:"画面上还没有可制作视频的解读。请先完成一次解读，再点按一次。",making:"正在制作竖屏视频，请保持此页面打开… ",done:"视频做好了。在分享菜单中选择 Facebook 或 TikTok，或打开下载的文件发布。",fail:"这台设备暂时无法录制视频。请先导出 PDF，或过几分钟再试。",brand:"同行心灵",slogan:"倾听 · 解读 · 心安",intro:"老师的解读",outro:"每天在 lll.vn 免费求一签",foot:"仅供参考反思，不保证未来。"}
   };
+  /*videoChiLuan0600: thay 05:58 22/12 — video CHI doc phan luan. Cam boc ten
+    que/the que, tom tat, tieu de muc, cau hoi cuoi, khai bao AI, loi dan giao
+    dien, diem/gia, chia se. Lay than bai luan theo dung thu tu, khu trung,
+    cat tron cau; canh hien va loi doc la mot, khong intro/outro doc them. */
+  function dhVideoClean0600(t){
+    return String(t||"").replace(/\*\*/g,"").replace(/^#{1,6}\s+/gm,"")
+      .replace(/^\s*(Thầy mở lời|Thầy dặn con|Thầy tóm tắt cho con|Your reading|老师的解读)\s*[.:]\s*/i,"")
+      .replace(/\s+/g," ").trim();
+  }
+  function dhVideoBad0600(t){
+    return !t||t.length<18
+      ||/trí tuệ nhân tạo hỗ trợ|artificial intelligence|人工智能.*(协助|撰写)|không thay lời khuyên|Kết quả tham khảo|không hứa chắc|for reflection only|future is not promised|仅供参考|不保证未来/i.test(t)
+      ||/Mở đọc|Thu lại|Hỏi thầy thêm|Nạp điểm|Xuất PDF|Xuất video|Chia sẻ|Đăng nhập|đăng ký|chưa trừ điểm|trừ 10 điểm|tặng 30 điểm|mỗi lượt.*điểm|Top up|follow-up.*points|充值|追问.*点/i.test(t)
+      ||/Thầy tóm tắt|Lá xăm số|Xăm số \d|hạng (Thượng|Trung|Hạ)|Ý chung của lá xăm|Điển tích|Thầy hỏi con|Thầy hỏi\s*:/i.test(t)
+      ||/^(Chào con thân mến|Thầy đang|Con chờ thầy|Con bấm|Con chạm|Con viết|Con đăng nhập)/i.test(t)
+      ||/việc con kể không gửi|không gửi đi đâu|luận ngay trên máy này|giữ nguyên ở đây|bấm nút|bấm lại/i.test(t);
+  }
+  function dhVideoSentences0600(texts){
+    var out=[],seen={};
+    texts.forEach(function(text){
+      String(text||"").split(/\n+/).forEach(function(part){
+        part.split(/(?<=[.!?…。！？])\s+/).forEach(function(raw){
+          var t=dhVideoClean0600(raw);
+          if(dhVideoBad0600(t))return;
+          var key=t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+          if(!key||seen[key])return;seen[key]=1;out.push(t);
+        });
+      });
+    });
+    return out;
+  }
   function dhVideoScenes0537(src,T){
     var c=src.cloneNode(true);
-    c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,label,canvas,video,.dhShare,[data-dh-share],#samplePanel,[id$='FuBox']").forEach(function(e){e.remove();});
-    c.querySelectorAll("details").forEach(function(d){d.open=true;});
-    var blocks=[];
-    c.querySelectorAll("h2,h3,h4,p,li").forEach(function(e){
-      var t=(e.textContent||"").replace(/\s+/g," ").trim();
-      if(t.length<25||t.length>420)return;
-      if(/Mở đọc|Thu lại|Hỏi thầy thêm|Nạp điểm|Xuất PDF|Xuất video|Chia sẻ/.test(t))return;
-      blocks.push({head:/^H[234]$/.test(e.tagName),text:t});
+    c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,label,canvas,video,table,summary,.dhShare,[data-dh-share],#samplePanel,.xamCard,.xaSum,.xaAi,.xaChips,.palmSum,.palmChips,.palmProg,.palmLogin,.palmNote,.ai-note1903,.dh-nap-trong,.msg.user,.msg.old,[id$='FuBox']").forEach(function(e){e.remove();});
+    /* bo tron muc cau hoi cuoi: do la cau hoi, khong phai phan luan */
+    c.querySelectorAll(".xaSec,details").forEach(function(sec){
+      var h=sec.querySelector(".xaSecH,summary");
+      if(h&&/Thầy hỏi|老师问|teacher asks/i.test(h.textContent||""))sec.remove();
     });
-    if(!blocks.length){
-      var all=(c.textContent||"").replace(/\s+/g," ").trim();
-      all.split(/(?<=[.!?…])\s+/).forEach(function(t){if(t.length>=25)blocks.push({head:false,text:t});});
+    var texts=[];
+    if(src.id==="log"){
+      var msgs=Array.prototype.slice.call(c.querySelectorAll(".msg.teacher"));
+      for(var i=msgs.length-1;i>=0;i--){
+        var mt=dhVideoClean0600(msgs[i].textContent);
+        if(mt.length>=80&&!dhVideoBad0600(mt)){texts=[mt];break;}
+      }
+    }else{
+      var specific=c.querySelectorAll("#xamReadBox .xaFrame,#xamReadBox .xaSecB p,.palmSec > p,.palmCard > p,.card.luan p,.luan p");
+      if(specific.length){
+        specific.forEach(function(e){texts.push(e.textContent);});
+      }else{
+        c.querySelectorAll("p,li").forEach(function(e){
+          if(e.querySelector("p,li"))return; /* chi la, khong boc trung long nhau */
+          texts.push(e.textContent);
+        });
+      }
     }
-    /* uu tien cau chot/dau hieu/viec lam, roi cau dau cac muc */
-    var scored=blocks.map(function(b,i){
-      var sc=i*-1;
-      if(/Thầy chốt|kết luận|Dấu hiệu|Con nên|Việc con|điều kiện/i.test(b.text))sc+=100;
-      if(b.head)sc+=10;
-      return {b:b,sc:sc,i:i};
-    }).sort(function(a,b){return b.sc-a.sc;}).slice(0,7)
-      .sort(function(a,b){return a.i-b.i;}).map(function(x){return x.b;});
-    var scenes=[{label:T.brand,text:T.intro}];
-    scored.forEach(function(b){
-      var t=b.text;
-      var first=t.split(/(?<=[.!?…])\s+/)[0];
-      if(first.length>=40&&first.length<220)t=first;
-      if(t.length>220)t=t.slice(0,217).replace(/\s+\S*$/,"")+"…";
-      scenes.push({label:b.head?t.slice(0,42):T.intro,text:t});
+    var sentences=dhVideoSentences0600(texts);
+    /* mot mach lien tuc tu dau than luan, tron cau, toi da khoang 560 ky tu */
+    var picked=[],total=0;
+    for(var j=0;j<sentences.length;j++){
+      var t=sentences[j];
+      if(picked.length>=3&&total+t.length>560)break;
+      if(t.length>240)t=t.slice(0,237).replace(/\s+\S*$/,"")+"…";
+      picked.push(t);total+=t.length+1;
+      if(total>=560)break;
+    }
+    /* gom cau thanh canh vua man, khong them canh mo/ket doc ngoai luan */
+    var scenes=[],cur="";
+    picked.forEach(function(t){
+      if(cur&&(cur.length+t.length+1>170)){scenes.push({label:"",text:cur});cur=t;}
+      else cur=cur?cur+" "+t:t;
     });
-    scenes.push({label:"lll.vn",text:T.outro});
+    if(cur)scenes.push({label:"",text:cur});
     return scenes;
   }
   function dhWrapLines0537(ctx,text,maxW){
@@ -261,13 +303,15 @@
     var sc=scenes[idx],prog=Math.min(1,local/dur);
     var fade=Math.min(1,local/.35,(dur-local)/.3);
     ctx.globalAlpha=Math.max(0,fade);
-    /* nhan canh */
-    ctx.font="800 30px system-ui,sans-serif";
-    var label=sc.label.length>34?sc.label.slice(0,33)+"…":sc.label;
-    var lw=Math.min(620,ctx.measureText(label).width+56);
-    ctx.fillStyle="rgba(163,62,34,.92)";
-    ctx.beginPath();ctx.roundRect((W-lw)/2,190,lw,58,29);ctx.fill();
-    ctx.fillStyle="#fff7e8";ctx.fillText(label,W/2,229);
+    /* nhan canh: videoChiLuan0600 canh luan khong nhan, khong chu linh tinh */
+    if(sc.label){
+      ctx.font="800 30px system-ui,sans-serif";
+      var label=sc.label.length>34?sc.label.slice(0,33)+"…":sc.label;
+      var lw=Math.min(620,ctx.measureText(label).width+56);
+      ctx.fillStyle="rgba(163,62,34,.92)";
+      ctx.beginPath();ctx.roundRect((W-lw)/2,190,lw,58,29);ctx.fill();
+      ctx.fillStyle="#fff7e8";ctx.fillText(label,W/2,229);
+    }
     /* chu chinh lon giua man */
     var fs=sc.text.length<=60?58:(sc.text.length<=120?48:40);
     ctx.font="800 "+fs+"px Georgia,serif";ctx.fillStyle="#fff7e8";
@@ -303,8 +347,7 @@
     if(btn&&btn.disabled)return;
     if(btn)btn.disabled=true;
     var scenes=dhVideoScenes0537(src,T);
-    var script=scenes.slice(1,-1).map(function(s){return s.text;}).join(" ");
-    if(script.length>520)script=script.slice(0,517).replace(/\s+\S*$/,"")+".";
+    var script=scenes.map(function(s){return s.text;}).join(" ");/*videoChiLuan0600: loi doc dung nguyen canh luan, khong intro/outro*/
     say(T.making+"0%");
     /* giong doc: thu may luan, hong thi video chu (khong chan xuat) */
     var audioP=Promise.resolve(null);
