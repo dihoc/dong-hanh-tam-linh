@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — dùng được khi mất mạng.
    Trang đã mở sẽ được giữ lại trên máy con. Việc nạp điểm và tài khoản
    vẫn cần mạng, thầy không giữ các việc đó trong bộ nhớ đệm. */
-var CACHE = 'dong-hanh-runtime'; /*ongDuPhong0717 ep ban moi khi cache thieu marker*/ /*tocDo0659 cache on dinh, khong xoa ban da luu*/
+var CACHE = 'dong-hanh-runtime'; /*kiemKhach0720 share.js het vong lap observer*/ /*ongDuPhong0717 ep ban moi khi cache thieu marker*/ /*tocDo0659 cache on dinh, khong xoa ban da luu*/
 var CORE = ['/', '/xem-que.html', '/tu-vi-online.html', '/hoi-thay.html', '/offline.html', '/giay.css?v=20261219m', '/dai-tu.css?v=20261220tieuDeDam1926', '/dai-tu.js?v=20261219xamCu1850', '/ui.css?v=20261218a', '/ui.js', '/share.js', '/logo.svg', '/manifest.webmanifest']; /*tocDo0659*/
 
 self.addEventListener('install', function (e) {
@@ -43,7 +43,7 @@ self.addEventListener('fetch', function (e) {
             ngay lan mo nay, khong tra ban den cu roi cho lan sau*/
           if (req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) {
             return hit.clone().text().then(function (t) {
-              if (t.indexOf('ongDuPhong0717') > -1) { e.waitUntil(fresh.catch(function () {})); return hit; }
+              if (t.indexOf('ongSang0721') > -1) /*ongSang0721 ep ban moi*/ { e.waitUntil(fresh.catch(function () {})); return hit; }
               return fetch(url.href, { cache: 'reload', credentials: 'same-origin' }).then(function (res) {
                 if (res && res.ok) { c.put(req, res.clone()); return res; }
                 return hit;

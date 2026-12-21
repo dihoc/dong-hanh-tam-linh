@@ -28,6 +28,26 @@ function init(cv, mini) {
     cv.style.opacity = v ? "0" : "1";
     document.body.classList.toggle("xam3d-on", !v);
     document.body.classList.toggle("xam3d-fail", v); };
+  /*ongSang0721: doc diem anh that ngay sau render (cung luot, buffer chua bi xoa).
+    Khung den/trong thi KHONG an ong du phong; chi an khi co du diem sang
+    o 3 vung: ong giua + hai den long. Mau nho 16x16 moi vung, re. */
+  const _pxBuf = new Uint8Array(16 * 16 * 4);
+  const canvasBright = () => {
+    try {
+      const gl = renderer.getContext(), W = cv.width, H = cv.height;
+      if (!gl || W < 32 || H < 32) return false;
+      let bright = 0;
+      for (const [fx, fy] of [[0.5, 0.45], [0.2, 0.4], [0.8, 0.4]]) {
+        const x = Math.max(0, Math.min(W - 16, Math.round(W * fx) - 8));
+        const y = Math.max(0, Math.min(H - 16, Math.round(H * fy) - 8));
+        gl.readPixels(x, y, 16, 16, gl.RGBA, gl.UNSIGNED_BYTE, _pxBuf);
+        for (let i = 0; i < _pxBuf.length; i += 4)
+          if (_pxBuf[i + 3] > 16 && _pxBuf[i] + _pxBuf[i + 1] + _pxBuf[i + 2] > 120) bright++;
+      }
+      return bright >= 16;
+    } catch (e) { return false; }
+  };
+  const fbSync = () => fbShow(!canvasBright());
   const bowlHidden = isTube && !isAltar;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer; /*xam3d1824: iPhone loi WebGL mot lan khong roi du phong vinh vien, thu lai nhe hon*/
@@ -759,13 +779,13 @@ function init(cv, mini) {
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : (quality.level === 2 || idleScene) ? 6 : 3) === 1))
       renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
-    fbShow(false); /*ongDuPhong0717 khung dau tien xong moi an du phong*/
+    if (_fbShown || frameNo % 90 === 0) fbSync(); /*ongSang0721 chi an du phong khi canvas sang that*/
     const busy = !reduced || shakeTarget || shake > 0.01 ||
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1);
     if (busy && visible && !document.hidden && !ctxLost) { rafOn = true; requestAnimationFrame(frame); }
   }
   kick();
-  if (reduced) { renderer.render(scene, camera); fbShow(false); }
+  if (reduced) { renderer.render(scene, camera); fbSync(); } /*ongSang0721*/
 }
 
 const _cv = document.getElementById("xamCanvas");
