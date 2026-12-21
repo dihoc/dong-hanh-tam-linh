@@ -148,7 +148,9 @@ dialog button.primary{background:#f5efe4;color:#241b12;font-weight:700}
 #xamBox .xamSub{color:#d8c39a;font-size:16px}
 #xamScene{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(90% 75% at 50% 30%,rgba(217,169,79,.09),transparent 62%),linear-gradient(#2b1a10,#1a110a 72%,#120b07);box-shadow:inset 0 0 0 1px rgba(217,169,79,.28),inset 0 -30px 50px rgba(0,0,0,.5)}
 #xamCanvas{display:block;width:100%;height:340px;touch-action:pan-y}
-body:not(.xam3d-fail) #xamTubeWrap,body:not(.xam3d-fail) #xamGlow,body:not(.xam3d-fail) #xamSmoke{display:none}
+/*banTho0713: du phong hien ngay, 3D len moi an; canvas trong suot toi khi 3D san sang*/
+#xamCanvas{opacity:0;transition:opacity .4s ease}body.xam3d-on #xamCanvas{opacity:1}
+#xamTubeWrap,#xamGlow{z-index:2}
 body.xam3d-fail #xamCanvas{display:none}
 body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{display:none}
 #xamWish{background:rgba(251,249,244,.96);margin-top:14px;min-height:54px}
