@@ -737,6 +737,7 @@ function renderGuestBox(){
   history=[];turns=0;log.innerHTML="";
   try{localStorage.removeItem("dhtl_guest_history");}catch(e){}
   addMsg("model","Chào con thân mến. Thầy đã xoá hội thoại khách trên máy này như con dặn. Hôm nay lòng con thế nào?");
+  try{$("chips").style.display="";}catch(e){}/*kiemKhach1055: xoa hoi thoai xong hien lai chip chon y, khong bat tai lai trang*/
   renderGuestBox();
  };
  box.appendChild(del);
