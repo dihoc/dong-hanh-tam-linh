@@ -248,3 +248,6 @@ body:not(.homeApp){padding-bottom:calc(88px + env(safe-area-inset-bottom))!impor
 body:not(.homeApp) nav[aria-label="Việc của con"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 body:not(.homeApp) nav[aria-label="Việc của con"] a{min-height:52px!important;padding:6px 2px!important;font-size:15px!important;line-height:1.2!important;text-align:center}
 
+/*oNgay0552: o ngay iPhone co be rong toi thieu rieng, cot luoi khong co duoc nen tran khoi the*/
+input[type="date"],input[type="time"],input[type="month"],input[type="week"]{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;-webkit-appearance:none;appearance:none}
+input[type="date"]::-webkit-date-and-time-value{text-align:left}
