@@ -182,12 +182,12 @@ window.DHToolReading={
     if(x.d&&x.d.error==="insufficient"){
      box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?"Con đang còn "+x.d.balance+" điểm, chưa đủ một lượt hỏi thêm."/*kiemKhach1543*/:"Con chưa đủ điểm cho một lượt hỏi thêm.")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return;/*kiemKhach1412*/
     }
-    box.innerHTML='<p id="palmMsg">Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
+    box.innerHTML='<p id="palmMsg">Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';/*fixToanBo2121*/
    })
    .catch(function(){clearTimeout(_ta1328);
     fuBusy=false;
     if(token()!==_tokSend1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy không hiện kết quả của lượt trước ở đây. Con đăng nhập lại đúng tài khoản vừa hỏi rồi bấm Hỏi thầy thêm cùng câu này, thầy giữ nguyên mã lượt nên không trừ điểm hai lần.</p>';return;}/*kiemKhach1952*/
-    box.innerHTML='<p id="palmMsg">Mạng đang chậm con ạ. Con bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';
+    box.innerHTML='<p id="palmMsg">Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';/*fixToanBo2121*/
    });
   }
   return{render:render};

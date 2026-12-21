@@ -80,7 +80,8 @@ function buildBottomNav(){
  document.body.appendChild(nav);
  markActive();
 }
-window.dhtlRefreshAuthNav=function(){try{loggedIn=!!localStorage.getItem("dhtl_session")&&!!JSON.parse(localStorage.getItem("dhtl_account")||"null")}catch(e){loggedIn=false}var a=document.querySelector('.dh-bottomnav a[data-key="user"] span');if(a)a.textContent=T.account/*chanTrang2246*/};
+var GUEST2113={vi:"Đăng nhập / Đăng ký",en:"Log in / Sign up",th:"เข้าสู่ระบบ / สมัครสมาชิก",ko:"로그인 / 회원가입",ja:"ログイン / 新規登録",es:"Iniciar sesión / Registrarse",fil:"Mag-sign in / Mag-sign up",fr:"Se connecter / S'inscrire",pt:"Entrar / Cadastrar-se",hi:"साइन इन / साइन अप करें","zh-tw":"登入 / 註冊"};/*kiemKhach2113: nhan khach theo tieng trang nhu nut tinh trong HTML*/
+window.dhtlRefreshAuthNav=function(){var acc2113=null;try{acc2113=JSON.parse(localStorage.getItem("dhtl_account")||"null");loggedIn=!!localStorage.getItem("dhtl_session")&&!!acc2113}catch(e){loggedIn=false}var a=document.querySelector('.dh-bottomnav a[data-key="user"] span');if(a)a.textContent=T.account/*chanTrang2246*/;var b=document.getElementById("authBtn");if(b){var t2113=loggedIn?(T.account+(acc2113&&acc2113.email?" · "+acc2113.email:"")):(GUEST2113[LANG]||GUEST2113.vi);if(b.textContent!==t2113)b.textContent=t2113;}};/*kiemKhach2113: doi/dang xuat o tab khac khong de email nguoi truoc tren nut tai khoan*/
 window.addEventListener("storage",function(e){if(e.key==="dhtl_session"||e.key==="dhtl_account")window.dhtlRefreshAuthNav()});
 function markActive(){
  var nav=document.querySelector(".dh-bottomnav");if(!nav)return;

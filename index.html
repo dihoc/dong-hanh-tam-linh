@@ -962,13 +962,13 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     if(fu&&fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;
       fu.card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=false);
       const m=fu.card.querySelector(".fuMsg");
-      if(m)m.textContent="Mạng đang chập chờn, thầy chưa trả lời được. Con bấm nút hỏi thêm để thử lại nhé, lượt này chưa trừ thêm điểm.";
+      if(m)m.textContent="Thầy đang bận xem cho nhiều người, thầy chưa trả lời được. Con bấm nút hỏi thêm để thử lại nhé, lượt này chưa trừ thêm điểm.";
       fu.card.scrollIntoView({behavior:"smooth",block:"center"});busy=false;return;}
-    const err=addMsg("model","Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
+    const err=addMsg("model","Thầy đang bận xem cho nhiều người, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
     btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
     err.appendChild(btn);
-    if(voice)talkFail("Mạng đang chập chờn, thầy chưa trả lời được.");
+    if(voice)talkFail("Thầy đang bận xem cho nhiều người, thầy chưa trả lời được.");
     busy=false;return;
   }
   if(!voice)setState("answer");
@@ -1187,13 +1187,13 @@ let fuPendingRef=null;
       const ref=window.xamNewRef;
       try{
         const d=await xamFetch("/agent/xam",{deviceId:dev,newStick:true,ref:ref,wish:$("xamWish").value.trim()},
-          {needAuth:true,timeout:20000,onRetry:()=>{nb.textContent="Mạng chậm, thầy đang thử lại cho con…";}});
+          {needAuth:true,timeout:20000,onRetry:()=>{nb.textContent="Thầy đang bận, thầy đang thử lại cho con…";}});
         if(!d||!d.ok) throw new Error(d&&d.error||"xamnew");
         drawn=d;window.xamNewRef=null;
         if(typeof d.balance==="number")msg.textContent="Đã trừ 10 điểm, con còn "+d.balance+" điểm.";
         heroShow(d,()=>openReading(d),2600);
       }catch(e){ nb.disabled=false; nb.textContent="Xin quẻ khác · 10 điểm";
-        document.querySelector(".xamControls").style.display="block"; msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư và nhận điểm miễn phí nhé.":"Mạng đang chập chờn, con bấm xin quẻ khác lại giúp thầy nhé, thầy giữ nguyên mã lượt này nên không trừ trùng đâu.";
+        document.querySelector(".xamControls").style.display="block"; msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư và nhận điểm miễn phí nhé.":"Thầy đang bận xem cho nhiều người, con chờ ít phút rồi bấm xin quẻ khác lại giúp thầy nhé, thầy giữ nguyên mã lượt này nên không trừ trùng đâu.";
         msg.scrollIntoView({behavior:"smooth",block:"center"}); }
     };
   }
@@ -1342,7 +1342,7 @@ let fuPendingRef=null;
   async function call(checkOnly){
     const d=await xamFetch("/agent/xam",{deviceId:dev,checkOnly:!!checkOnly,
         wish:$("xamWish").value.trim()},
-      {timeout:9000,onRetry:i=>{msg.textContent="Mạng đang chậm, thầy vẫn lắc ống và thử lại cho con (lần "+(i+1)+")…";}});
+      {timeout:9000,onRetry:i=>{msg.textContent="Thầy đang bận, thầy vẫn lắc ống và thử lại cho con (lần "+(i+1)+")…";}});
     if(!d||!d.ok) throw new Error("xam");
     return d;
   }
@@ -1375,7 +1375,7 @@ let fuPendingRef=null;
       wrap.classList.remove("shaking");
       drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
-      msg.textContent="Mạng đang chậm, thầy vẫn lắc ống cho con ngay tại đây. (mã "+String((e&&e.message)||e||"mang").slice(0,24)+")";
+      msg.textContent="Thầy đang bận, thầy vẫn lắc ống cho con ngay tại đây. (mã "+String((e&&e.message)||e||"mang").slice(0,24)+")";
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
       heroShow(d,()=>openReading(d),2600);
     }
@@ -1709,7 +1709,7 @@ async function listenRecord(){
       if(r.ok&&d.ok&&d.text)heard(d.text);
       else if(r.ok&&d.ok)heard("");
       else talkFail("Thầy chưa nghe rõ lời con.");
-    }catch(e){if(talkOn&&gen===talkGen)talkFail("Mạng đang chập chờn, thầy chưa nghe được lời con.");}
+    }catch(e){if(talkOn&&gen===talkGen)talkFail("Thầy đang bận xem cho nhiều người, thầy chưa nghe được lời con.");}
   };
   try{mediaRec.start(250);}catch(e){releaseMic();talkFail("Máy của con chưa ghi âm được.");return;}
   setTimeout(()=>{if(mediaRec===myRec&&myRec.state!=="inactive"){try{myRec.stop();}catch(e){}}},35000); /* hard watchdog outside tick */
@@ -2227,5 +2227,5 @@ function walk(n){if(n.nodeType===3){var v=tr(n.nodeValue);if(v!==n.nodeValue)n.n
 function run(){walk(document.body);if(!document.getElementById("langNote")){var p=document.createElement("p");p.id="langNote";p.textContent=NOTE;p.style.cssText="text-align:center;font-size:15px;line-height:1.55;padding:6px 18px 92px;margin:0;color:#f3dfae" /*share1117*/;document.body.appendChild(p)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(walk);if(m.type==="characterData")walk(m.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-})();</script><script src="dai-tu.js?v=20261219xamCu1850" defer></script></body>
+})();</script><script src="dai-tu.js?v=20261219xamCu1850" defer></script><!--fixToanBo2121--></body>
 </html>

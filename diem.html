@@ -186,7 +186,7 @@ document.querySelectorAll('[data-pay-pack]').forEach(function(btn){btn.onclick=a
   var _co1338=new AbortController();setTimeout(function(){_co1338.abort();},25000);
   var r=await fetch('https://api.lll.vn/order',{method:'POST',signal:_co1338.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({amount:btn.dataset.payPack,token:token})});
   var o=await r.json(); if(tok()!==t){doiTk1820=true;throw new Error('doi tai khoan')}/*kiemKhach1820: doi tai khoan giua chung, khong tao QR don cua nguoi truoc*/ if(!o.ok||!(typeof o.code==='string'&&o.code)) throw new Error('Chưa tạo được đơn nạp.');/*kiemKhach1644: don thieu ma khong sang buoc QR*/
-  localStorage.setItem('dhtl_pay_order',JSON.stringify({code:o.code,token:token,email:email1644}));/*kiemKhach1820: don nap gan email tao don*/
+  localStorage.setItem('dhtl_pay_order',JSON.stringify({code:o.code,token:token,email:email1644,amount:+btn.dataset.payPack,ts:Date.now()}));/*kiemKhach1820 kiemKhach2110: don nap gan email + so tien + moc gio*/
   var _cq1338=new AbortController();setTimeout(function(){_cq1338.abort();},25000);/*kiemKhach1338*/
   r=await fetch('https://api.lll.vn/payos/create',{method:'POST',signal:_cq1338.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({code:o.code})});
   var p=await r.json(); if(tok()!==t){doiTk1820=true;throw new Error('doi tai khoan')}/*kiemKhach1820: khong chuyen sang QR cua tai khoan truoc*/ if(!p.ok||typeof p.checkoutUrl!=='string'||!/^https:\/\//i.test(p.checkoutUrl)) throw new Error('Chưa tạo được mã QR payOS.');/*kiemKhach1644: chi chuyen sang trang thanh toan https*/
@@ -194,10 +194,49 @@ document.querySelectorAll('[data-pay-pack]').forEach(function(btn){btn.onclick=a
   location.href=p.checkoutUrl;
  }catch(e){msg.textContent=doiTk1820?'Tài khoản trên máy vừa đổi nên thầy dừng tạo mã QR của tài khoản trước, con chưa bị trừ tiền đâu nhé. Con kiểm tra đúng tài khoản của con rồi chọn gói lại giúp thầy nhé.':'Thầy chưa tạo được mã QR lúc này con ạ. Con chưa bị trừ tiền đâu nhé. Con thử lại sau ít phút giúp thầy nhé.';/*kiemKhach1820*//*kiemKhach1318: khong in loi tho tieng Anh ra mat khach*/packs.forEach(function(b){b.disabled=false});msg.scrollIntoView({behavior:'smooth',block:'center'})}
 }});
-window.addEventListener('storage',function(e){if(!e.key||e.key==='dhtl_session'||e.key==='dhtl_token'||e.key==='dhtl_account'){serverBalance=null;serverDays={};var _m1820=document.getElementById('checkinThanks');if(_m1820)_m1820.textContent='';render();syncCheckin()}});/*kiemKhach1820: doi/dang xuat o tab khac bo so du/email/chuoi diem danh tai khoan cu*/
-render();syncCheckin();
+window.addEventListener('storage',function(e){if(!e.key||e.key==='dhtl_session'||e.key==='dhtl_token'||e.key==='dhtl_account'){serverBalance=null;serverDays={};var _m1820=document.getElementById('checkinThanks');if(_m1820)_m1820.textContent='';if(window.dungChoNap2110)dungChoNap2110();var _pm2110=document.getElementById('payMsg');if(_pm2110)_pm2110.textContent='';render();syncCheckin()}});/*kiemKhach2110 doi phien dung cho nap + xoa loi bao nap nguoi truoc*/ /*kiemKhach1820: doi/dang xuat o tab khac bo so du/email/chuoi diem danh tai khoan cu*/
+/*kiemKhach2110: quay ve tu payOS thi bao ro dang cho ngan hang, hoi trang thai don that
+   qua /orders/mine toi da 60 giay, diem vao thi bao + lam tuoi so du, huy thi bao chua tru tien.
+   Don cu hon 30 phut bo qua. Khong tu mo nap, khong doi gia. */
+var _payPoll2110=null;
+function dungChoNap2110(){if(_payPoll2110){clearInterval(_payPoll2110);_payPoll2110=null}}
+window.dungChoNap2110=dungChoNap2110;
+function choNapVe2110(){
+ var msg=document.getElementById('payMsg');if(!msg)return;
+ var q;try{q=new URLSearchParams(location.search)}catch(e){q=null}
+ var o=null;try{o=JSON.parse(localStorage.getItem('dhtl_pay_order')||'null')}catch(e){}
+ if(q&&q.get('cancel')==='true'){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
+  msg.textContent='Con vừa huỷ ở bước quét QR nên chưa bị trừ tiền đâu nhé. Khi nào muốn nạp, con chọn gói lại giúp thầy nhé.';
+  msg.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(!o||!o.code||!tok())return;
+ var email=(accountInfo()||{}).email||'';
+ if(o.email&&email&&o.email!==email)return;/*kiemKhach2110: don cua tai khoan khac khong hien*/
+ if(o.ts&&Date.now()-o.ts>30*60*1000){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}return}
+ var diemCho=o.amount?Math.round(+o.amount/1000):0;
+ msg.textContent='Thầy đang chờ ngân hàng báo tiền về cho con'+(diemCho?' ('+diemCho+' điểm)':'')+'… Con đừng quét nạp lại nhé, điểm sẽ tự cộng vào tài khoản của con.';
+ msg.scrollIntoView({behavior:'smooth',block:'center'});
+ var t0=tok(),lan=0;
+ function hoi2110(){
+  if(tok()!==t0){dungChoNap2110();msg.textContent='';return}
+  lan++;
+  fetch('https://api.lll.vn/orders/mine',{headers:{'Authorization':'Bearer '+t0}})
+  .then(function(r){return r.json()}).then(function(d){
+   if(tok()!==t0){dungChoNap2110();msg.textContent='';return}
+   var don=(d&&d.ok&&Array.isArray(d.orders))?d.orders.filter(function(x){return x&&x.code===o.code})[0]:null;
+   if(don&&don.status==='paid'){dungChoNap2110();
+    try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
+    msg.textContent='Ngân hàng đã báo tiền về rồi con ạ. Thầy đã cộng '+(don.points||diemCho)+' điểm vào tài khoản của con nhé.';
+    syncCheckin();return}
+   if(lan>=15){dungChoNap2110();
+    msg.textContent='Thầy chưa thấy ngân hàng báo tiền về con ạ. Con đừng quét nạp lại nhé; con chờ ít phút rồi mở lại trang này, nếu điểm chưa vào con viết cho thầy ở hotro@lll.vn nhé.'}
+  }).catch(function(){if(lan>=15){dungChoNap2110();
+   msg.textContent='Thầy chưa nối được để kiểm tra đơn nạp của con. Con đừng quét nạp lại nhé; con chờ ít phút rồi mở lại trang này giúp thầy nhé.'}});
+ }
+ hoi2110();_payPoll2110=setInterval(hoi2110,4000);
+}
+render();syncCheckin();choNapVe2110();
 </script>
-<script src="ui.js?v=20261221kiemKhach1844" data-base="" defer></script>
+<script src="ui.js?v=20261221kiemKhach2113" data-base="" defer></script>
 <script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach1844" defer></script><script>/*kiemKhach0231: menu day ngoai ngu muc 4 la Hoi thay, khong phai Bai viet*/
 (function(){var L={en:"Ask the teacher",th:"ถามอาจารย์",ko:"선생님께 묻기",ja:"先生に聞く",es:"Preguntar al maestro"};

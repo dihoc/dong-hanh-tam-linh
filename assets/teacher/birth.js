@@ -288,10 +288,12 @@ async function renderDaily(){
       input.value="Thầy nói thêm về hôm nay cho con: con mặc màu gì, giờ nào tốt, nên làm gì và cẩn thận gì?";
       $("form").requestSubmit();};
     dailyCard.appendChild(b);
-  }catch(e){dailyCard.innerHTML='<strong style="font-size:19px">Hôm nay của con</strong><p style="margin:8px 0">Mạng đang chập chờn, thầy chưa xem hôm nay cho con được.</p>';const b3=document.createElement("button");b3.type="button";b3.textContent="Thử lại";b3.className="dailyBtn";b3.onclick=renderDaily;dailyCard.appendChild(b3);}
+  }catch(e){dailyCard.innerHTML='<strong style="font-size:19px">Hôm nay của con</strong><p style="margin:8px 0">Thầy đang bận xem cho nhiều người, thầy chưa xem hôm nay cho con được.</p>';const b3=document.createElement("button");b3.type="button";b3.textContent="Thử lại";b3.className="dailyBtn";b3.onclick=renderDaily;dailyCard.appendChild(b3);}
 }
 renderDaily();
 const _save=save;save=async function(){await _save();renderDaily();};
 
 window.DHTL_BIRTH={get:()=>birth,open:openBirth,daily:renderDaily};
 })();
+
+/*fixToanBo2121*/

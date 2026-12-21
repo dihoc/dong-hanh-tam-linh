@@ -838,16 +838,16 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     if(fu&&fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;
       fu.card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=false);
       const m=fu.card.querySelector(".fuMsg");
-      if(m)m.textContent="Mạng đang chập chờn, thầy chưa nhận được xác nhận nên chưa biết lượt này đã trừ điểm hay chưa. Con bấm đúng nút hỏi thêm này để thử lại nhé, thầy vẫn dùng cùng mã lượt để hệ thống đối chiếu, tránh trừ hai lần cho cùng một lượt.";
+      if(m)m.textContent="Thầy đang bận xem cho nhiều người, thầy chưa nhận được xác nhận nên chưa biết lượt này đã trừ điểm hay chưa. Con bấm đúng nút hỏi thêm này để thử lại nhé, thầy vẫn dùng cùng mã lượt để hệ thống đối chiếu, tránh trừ hai lần cho cùng một lượt.";
       fu.card.scrollIntoView({behavior:"smooth",block:"center"});busy=false;return;}
     if(serverBusy&&!autoRetried&&!voice){busy=false;setTimeout(()=>ask(text,true,voice,true,fu),1500);return;}/*kiemKhach1148: tu thu lai mot lan*/
     if(!fu&&!voice){try{sessionStorage.setItem("dhtl_pending_retry",text);}catch(e){}}/*kiemKhach1340: giu cau cho thu lai qua lan tai trang*/
-    const err=addMsg("model",serverBusy?"Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.":"Mạng đang chập chờn, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
+    const err=addMsg("model",serverBusy?"Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.":"Thầy đang bận xem cho nhiều người, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
     btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
     err.appendChild(btn);
     err.style.scrollMarginTop="16px";requestAnimationFrame(()=>err.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>err.scrollIntoView({behavior:"smooth",block:"start"}),450);/*kiemKhach1238: loi bao ban/mang tu cuon vao mat khach*/
-    if(voice)talkFail("Mạng đang chập chờn, thầy chưa trả lời được.");
+    if(voice)talkFail("Thầy đang bận xem cho nhiều người, thầy chưa trả lời được.");
     busy=false;return;
   }
   if(!voice)setState("answer");
@@ -942,7 +942,7 @@ let fuPendingRef=null;
       setTimeout(()=>openReading(d),700);
     }catch(e){
       wrap.classList.remove("shaking"); btn.disabled=false;
-      msg.textContent="Mạng đang chập chờn, thầy chưa nhận được xác nhận. Con bấm lắc ống lại giúp thầy nhé, hệ thống sẽ đối chiếu lượt hôm nay của con trước khi tính tiếp.";
+      msg.textContent="Thầy đang bận xem cho nhiều người, thầy chưa nhận được xác nhận. Con bấm lắc ống lại giúp thầy nhé, hệ thống sẽ đối chiếu lượt hôm nay của con trước khi tính tiếp.";
     }
   };
   call(true).then(d=>{ if(d.already) show(d,true); }).catch(()=>{});
@@ -1315,7 +1315,7 @@ async function listenRecord(){
       if(r.ok&&d.ok&&d.text)heard(d.text);
       else if(r.ok&&d.ok)heard("");
       else talkFail("Thầy chưa nghe rõ lời con.");
-    }catch(e){if(talkOn&&gen===talkGen)talkFail("Mạng đang chập chờn, thầy chưa nghe được lời con.");}
+    }catch(e){if(talkOn&&gen===talkGen)talkFail("Thầy đang bận xem cho nhiều người, thầy chưa nghe được lời con.");}
   };
   try{mediaRec.start(250);}catch(e){releaseMic();talkFail("Máy của con chưa ghi âm được.");return;}
   setTimeout(()=>{if(mediaRec===myRec&&myRec.state!=="inactive"){try{myRec.stop();}catch(e){}}},35000); /* hard watchdog outside tick */
@@ -1828,5 +1828,5 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach1844" defer></script>
-<script src="dai-tu.js?v=20261221napNgang2112" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a></body>
+<script src="dai-tu.js?v=20261221kiemKhach2122" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body>
 </html>
