@@ -369,7 +369,7 @@ render();
 </script>
 <script src="ui.js?v=20261222loaiTiengAnh0543" data-base="" defer></script>
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="dai-tu.js?v=20261222loaiTiengAnh0543" defer></script><!--loaiTiengAnh0543: menu trang Viet chi tieng Viet--><script>/*kiemKhach1416: nhap nhat ky chua luu tu giu tren may, roi trang quay lai con nguyen chu + cam xuc*/
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="dai-tu.js?v=20261222kiemKhach0658" defer></script><!--loaiTiengAnh0543: menu trang Viet chi tieng Viet--><script>/*kiemKhach1416: nhap nhat ky chua luu tu giu tren may, roi trang quay lai con nguyen chu + cam xuc*/
 (function(){var t=document.getElementById('jText');if(!t)return;
 function luuNhap(){try{var _md0=document.querySelector('input[name="p3mode"]:checked');if((_md0&&_md0.value==='khongluu')||(typeof p3NguyCap==='function'&&p3NguyCap(t.value))){localStorage.removeItem('dhtl_journal_draft');return}/*kiemKhach1618: khong luu/khung hoang thi chon cam xuc cung khong giu nhap*/if(t.value.trim()){var _md=document.getElementById('moods');if(_md)_md.removeAttribute('aria-invalid');t.removeAttribute('aria-invalid');}/*kiemKhach1048*/var m=document.querySelector('#moods .mood[aria-pressed="true"]');
  if(t.value.trim()||m)localStorage.setItem('dhtl_journal_draft',JSON.stringify({t:t.value,m:m?m.getAttribute('data-mood'):''}));
@@ -384,7 +384,7 @@ try{var d=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null');
  if(d&&typeof d==='object'&&(typeof d.t==='string'&&d.t||typeof d.m==='string'&&d.m)){if(typeof d.t==='string')t.value=d.t;/*kiemKhach1618: nhap sai kieu khong chen vao o/selector*/
   if(typeof d.m==='string'){document.querySelectorAll('#moods .mood').forEach(function(b){if(b.getAttribute('data-mood')===d.m)b.click();});}
   var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'Thầy giữ nguyên dòng con viết dở lần trước rồi. Con viết tiếp hoặc bấm '+tenNutNhatKy()+' nhé.':'Thầy giữ nguyên cảm xúc con đã chọn lần trước rồi. Con viết thêm hoặc bấm '+tenNutNhatKy()+' nhé.';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}
-})();</script><script src="tinh-nang.js?v=20261222kiemKhach0436" defer></script><!--khachThuLuan2302--><script src="share.js?v=20261222videoChiLuan0644" defer></script><script>/*docx19p3-nhatky*/
+})();</script><script src="tinh-nang.js?v=20261222khachThuLuan0618" defer></script><!--khachThuLuan2302--><script src="share.js?v=20261222videoCuon0651" defer></script><script>/*docx19p3-nhatky*/
 function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
  var raw=(s||'').toLowerCase();
  if(['tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại']/*kiemKhach1158*/.some(function(w){return raw.indexOf(w)>=0;}))return true;
@@ -464,7 +464,7 @@ function p3ChuyenChoThay(doan,baoEl){/*kiemKhach1618: dung khoa dhtl_draft_hoi H
 </script>
 <script>/*kiemKhach1432: sua chu/cam xuc/che do thi an hop xem truoc doan gui cu, sua het khung hoang thi an hop 115 + hien lai chia se*/
 (function(){var pv=document.getElementById('p3Preview'),cr=document.getElementById('crisisBox'),txt=document.getElementById('jText');
-function doi1432(){if(pv&&!pv.hidden)pv.hidden=true;var _l2302=document.getElementById('luan2302');if(_l2302&&!_l2302.hidden){_l2302.hidden=true;delete _l2302.dataset.done;}/*khachThuLuan2302*/
+function doi1432(){if(pv&&!pv.hidden)pv.hidden=true;var _l2302=document.getElementById('luan2302');if(_l2302&&!_l2302.hidden){_l2302.hidden=true;delete _l2302.dataset.done;var _sn0618=document.getElementById('saveNote');if(_sn0618)_sn0618.textContent='Con vừa đổi thông tin, thầy ẩn lời cũ đi để khỏi lẫn. Con bấm Lưu nhật ký lại giúp thầy nhé.';}/*khachThuLuan2302 khachThuLuan0618: sua chu an luan kem loi bao, khong de cau da giu cu*/
  /*kiemKhach2250: go khung hoang hien hop 115 + an chia se ngay, sua an toan khoi phuc*/
  if(cr&&txt&&p3NguyCap(txt.value)){var _was=cr.hidden;cr.hidden=false;var sh=document.querySelector('[data-dh-share]');if(sh)sh.style.display='none';try{localStorage.removeItem('dhtl_journal_draft')}catch(e){}if(_was)cr.scrollIntoView({behavior:'smooth',block:'center'});}
  else if(cr&&!cr.hidden&&txt&&!p3NguyCap(txt.value)){cr.hidden=true;var sh=document.querySelector('[data-dh-share]');if(sh)sh.style.display='';}}
