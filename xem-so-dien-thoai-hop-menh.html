@@ -507,6 +507,7 @@ if(purSel)purSel.addEventListener("change",function(){
 });
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();btn.click();}});
 inp.addEventListener("input",function(){
+ inp.style.outline="";inp.removeAttribute("aria-invalid");/*kiemKhach1400: go lai xoa vien do*/
  if(digits()!==confirmed){
   if(confirmed||cmsg.textContent||cres.textContent)
    invalidate("Con vừa đổi số, thầy đã xóa kết quả và thông báo cũ để con khỏi nhầm. Con bấm xem lại nhé.");
@@ -518,14 +519,14 @@ btn.onclick=function(){
  if(soChuaDung()){
   invalidate();
   msg.style.setProperty("color","#A33E22","important")/*kiemKhach1108b*/;/*kiemKhach1108: loi bao mau do ro*/msg.textContent="Số này chưa đúng con ạ: trong số có chữ cái hoặc ký tự lạ, thầy không tự sửa số của con đâu. Con ghi lại chỉ gồm chữ số, ví dụ 0901234567, hoặc +84 rồi 9 số sau nhé. Thầy chưa xem từ số chưa đúng.";
-  msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;
+  inp.style.outline="3px solid #B3261E";inp.setAttribute("aria-invalid","true");/*kiemKhach1400: vien do dung o so*/msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;
  }
  if(!/^0[35789]\d{8}$/.test(d)){
   invalidate();
   msg.style.setProperty("color","#A33E22","important")/*kiemKhach1108b*/;msg.textContent="Số này chưa đúng dạng số di động Việt Nam con ạ. Con ghi 10 số bắt đầu bằng 0, ví dụ 0901234567, hoặc ghi +84 rồi 9 số sau. Thầy chưa xem từ số chưa đúng dạng.";
-  msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;
+  inp.style.outline="3px solid #B3261E";inp.setAttribute("aria-invalid","true");/*kiemKhach1400: vien do dung o so*/msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;
  }
- comboSeq++;clearCombo();
+ comboSeq++;clearCombo();inp.style.outline="";inp.removeAttribute("aria-invalid");/*kiemKhach1400*/
  confirmed=d;
  confirmedPurpose=(purSel||{}).value||"lienlac";
  msg.textContent="";

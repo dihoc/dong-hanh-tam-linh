@@ -25,6 +25,20 @@ Con cho thầy từng ý một, thiếu ý nào thầy hỏi ý đó, thầy kh�
 document.body.appendChild(dlg);
 const box=dlg.querySelector("#birthStep"),msg=dlg.querySelector("#birthMsg");
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/*kiemKhach1355: ngay Viet Nam + han cho mang + vien do dung o cho ho so sinh*/
+const vnToday1355=()=>{try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),o={};p.forEach(x=>o[x.type]=x.value);return o.year+"-"+o.month+"-"+o.day;}catch(e){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");}};
+const fetch1355=(url,opt,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(url,Object.assign({},opt,{signal:c.signal})).finally(()=>clearTimeout(t));};
+function markBad1355(els){els=els.filter(Boolean);els.forEach(el=>{el.setAttribute("aria-invalid","true");el.style.outline="3px solid #B3261E";el.style.outlineOffset="1px";const clear=()=>{el.removeAttribute("aria-invalid");el.style.outline="";el.style.outlineOffset="";};el.addEventListener("input",clear,{once:true});el.addEventListener("change",clear,{once:true});});const f=els[0];if(f){f.scrollIntoView({behavior:"smooth",block:"center"});try{f.focus({preventScroll:true});}catch(e){f.focus();}}}
+function stash1355(){try{
+  if(step===1){if($("bDay").value!=="")draft.day=Number($("bDay").value);if($("bMonth").value!=="")draft.month=Number($("bMonth").value);if($("bYear").value!=="")draft.year=Number($("bYear").value);
+    draft.calendar=box.querySelectorAll('[name=bCal]')[1].checked?"lunar":"solar";draft.leap=draft.calendar==="lunar"&&$("bLeap").checked?1:0;
+    const g=[...box.querySelectorAll('[name=bGender]')].findIndex(c=>c.checked);if(g>=0)draft.gender=g===1?"nu":"nam";}
+  else if(step===2){const v=[...box.querySelectorAll('[name=bConf]')].findIndex(c=>c.checked);
+    if(v===0){draft.hour_confidence="exact";draft.hour=$("bHour").value===""?"":Number($("bHour").value);draft.minute=$("bMinute").value===""?0:Number($("bMinute").value);}
+    else if(v>0){const list=v===1?BUOI:MOC,name=v===1?"bBuoi":"bMoc";const i=[...box.querySelectorAll(`[name=${name}]`)].findIndex(c=>c.checked);
+      draft.hour_confidence=v===1?"buoi":"khong_nho";if(i>=0)draft.candidates=list[i][1];}}
+  else{draft.birthplace=$("bPlace").value.trim();draft.events=$("bEvents").value.trim();draft.tzOffset=$("bTz").value===""?null:+$("bTz").value;}
+}catch(e){}}
 function choices(list,name){
   return list.map((c,i)=>`<label style="display:block;background:#fff;border:1px solid #ddd2bf;border-radius:7px;padding:13px 15px;margin:9px 0;font-size:17px;cursor:pointer">
   <input type="radio" name="${name}" value="${i}" style="width:auto;margin-right:10px">${esc(c[0])}</label>`).join("");
@@ -45,7 +59,7 @@ function render(){
     <label>Con là</label>${choices([["Nam"],["Nữ"]],"bGender")}`;
     const adv=(id,next,len)=>{const el=$(id);el.oninput=()=>{el.value=el.value.replace(/\D/g,"").slice(0,len);if(el.value.length===len&&next)$(next).focus();};};
     adv("bDay","bMonth",2);adv("bMonth","bYear",2);adv("bYear",null,4);
-    $("bPick").onclick=()=>{const c=$("bCal");c.max=new Date().toISOString().slice(0,10);
+    $("bPick").onclick=()=>{const c=$("bCal");c.max=vnToday1355();/*kiemKhach1355*/
       if(c.showPicker){try{c.showPicker();return;}catch(e){}}
       c.style.cssText="width:100%;box-sizing:border-box;margin:8px 0";c.focus();c.click();};
     $("bCal").onchange=e=>{if(!e.target.value)return;const p=e.target.value.split("-");
@@ -105,8 +119,8 @@ function render(){
 }
 async function preview(){
   try{
-    const r=await fetch(API+"/agent/birth/compute",{method:"POST",
-      headers:{"Content-Type":"application/json"},body:JSON.stringify(draft)});
+    const r=await fetch1355(API+"/agent/birth/compute",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(draft)},10000);/*kiemKhach1355*/
     const d=await r.json().catch(()=>null);if(!r.ok||!d||!d.ok)return;
     const s=d.summary;
     $("bSummary").innerHTML=`<p class="privacy" style="font-size:16px;color:#2b2118">
@@ -117,27 +131,31 @@ async function preview(){
 function collect(){
   if(step===1){
     draft.day=Number($("bDay").value);draft.month=Number($("bMonth").value);draft.year=Number($("bYear").value);
-    if(!(draft.day>=1&&draft.day<=31&&draft.month>=1&&draft.month<=12&&draft.year>=1900&&draft.year<=2100)){
-      msg.textContent="Con cho thầy đủ ngày, tháng, năm sinh nhé. Ví dụ ngày 26, tháng 2, năm 1987.";return false;}
+    const vnYear1355=Number(vnToday1355().slice(0,4));
+    if(!(draft.day>=1&&draft.day<=31&&draft.month>=1&&draft.month<=12&&draft.year>=1900&&draft.year<=vnYear1355)){
+      msg.textContent="Con cho thầy đủ ngày, tháng, năm sinh nhé. Ví dụ ngày 26, tháng 2, năm 1987.";
+      markBad1355([!(draft.day>=1&&draft.day<=31)&&$("bDay"),!(draft.month>=1&&draft.month<=12)&&$("bMonth"),!(draft.year>=1900&&draft.year<=vnYear1355)&&$("bYear")]);return false;}/*kiemKhach1355*/
     if(box.querySelectorAll('[name=bCal]')[0].checked){
       const dt=new Date(draft.year,draft.month-1,draft.day);
-      if(dt.getFullYear()!==draft.year||dt.getMonth()!==draft.month-1||dt.getDate()!==draft.day||dt>new Date()){
-        msg.textContent="Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.";$("bDay").focus();return false;}}
+      const dStr1355=draft.year+"-"+String(draft.month).padStart(2,"0")+"-"+String(draft.day).padStart(2,"0");
+      if(dt.getFullYear()!==draft.year||dt.getMonth()!==draft.month-1||dt.getDate()!==draft.day||dStr1355>vnToday1355()){
+        msg.textContent="Ngày sinh này chưa đúng con ạ. Con kiểm lại ngày, tháng, năm giúp thầy nhé.";markBad1355([$("bDay"),$("bMonth"),$("bYear")]);return false;}}/*kiemKhach1355*/
     draft.calendar=box.querySelectorAll('[name=bCal]')[1].checked?"lunar":"solar";draft.leap=draft.calendar==="lunar"&&$("bLeap").checked?1:0;
     const g=[...box.querySelectorAll('[name=bGender]')].findIndex(c=>c.checked);
-    if(g<0){msg.textContent="Con cho thầy biết con là nam hay nữ nhé.";return false;}
+    if(g<0){msg.textContent="Con cho thầy biết con là nam hay nữ nhé.";markBad1355([...box.querySelectorAll('[name=bGender]')]);return false;}/*kiemKhach1355*/
     draft.gender=g===1?"nu":"nam";
   }else if(step===2){
     const v=[...box.querySelectorAll('[name=bConf]')].findIndex(c=>c.checked);
     if(v===0){
       draft.hour_confidence="exact";draft.hour=Number($("bHour").value);draft.minute=Number($("bMinute").value||0);
       if($("bHour").value===""||!(draft.hour>=0&&draft.hour<=23&&draft.minute>=0&&draft.minute<=59)){
-        msg.textContent="Giờ sinh từ 0 đến 23, phút từ 0 đến 59, con kiểm lại giúp thầy nhé.";$("bHour").focus();return false;}
+        msg.textContent="Giờ sinh từ 0 đến 23, phút từ 0 đến 59, con kiểm lại giúp thầy nhé.";
+        markBad1355([($("bHour").value===""||!(draft.hour>=0&&draft.hour<=23))&&$("bHour"),!(draft.minute>=0&&draft.minute<=59)&&$("bMinute")]);return false;}/*kiemKhach1355*/
       draft.candidates=[];
     }else{
       const list=v===1?BUOI:MOC,name=v===1?"bBuoi":"bMoc";
       const i=[...box.querySelectorAll(`[name=${name}]`)].findIndex(c=>c.checked);
-      if(i<0){msg.textContent="Con chọn một ý gần nhất, hoặc ý con không nhớ nhé.";return false;}
+      if(i<0){msg.textContent="Con chọn một ý gần nhất, hoặc ý con không nhớ nhé.";markBad1355([...box.querySelectorAll(`[name=${name}]`)]);return false;}/*kiemKhach1355*/
       draft.hour_confidence=v===1?"buoi":"khong_nho";draft.hour=null;draft.minute=null;
       draft.candidates=list[i][1];
     }
@@ -149,22 +167,22 @@ function collect(){
 async function save(){
   /* birth1832: kiem trang thai HTTP that, khong bao da luu khi chua luu duoc */
   birth={...draft};
-  try{localStorage.setItem("dhtl_birth",JSON.stringify(birth));}catch(e){}
+  let localOk1355=true;try{localStorage.setItem("dhtl_birth",JSON.stringify(birth));}catch(e){localOk1355=false;}/*kiemKhach1355*/
   const token=localStorage.getItem("dhtl_session")||"";
   const nextBtn=dlg.querySelector("#birthNext");
   nextBtn.disabled=true;msg.textContent="Thầy đang lưu ngày giờ sinh của con…";
   let summary=null,serverOk=false,serverErr="";
   try{
-    const r=await fetch(API+(token?"/agent/birth":"/agent/birth/compute"),{method:"POST",
+    const r=await fetch1355(API+(token?"/agent/birth":"/agent/birth/compute"),{method:"POST",
       headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
-      body:JSON.stringify(birth)});
+      body:JSON.stringify(birth)},20000);/*kiemKhach1355*/
     const d=await r.json().catch(()=>null);
     if(r.ok&&d&&d.ok){serverOk=true;summary=d.summary||null;}
     else serverErr=(d&&(d.message||d.error))||("mã "+r.status);
-  }catch(e){serverErr="mạng đang chập chờn";}
+  }catch(e){serverErr=(e&&e.name==="AbortError")?"mạng đang chậm, thầy chờ lâu chưa thấy trả lời":"mạng đang chập chờn";}/*kiemKhach1355*/
   nextBtn.disabled=false;
   if(token&&!serverOk){
-    msg.textContent="Thầy giữ tạm ngày giờ sinh trên máy này, nhưng chưa lưu vào tài khoản của con được ("+serverErr+"). Con kiểm mạng rồi bấm Lưu lại giúp thầy nhé, thầy chưa báo là đã lưu đâu.";
+    msg.textContent=(localOk1355?"Thầy giữ tạm ngày giờ sinh trên máy này, nhưng chưa lưu vào tài khoản của con được (":"Máy này không cho thầy giữ tạm, mà thầy cũng chưa lưu vào tài khoản của con được (")+serverErr+"). Con kiểm mạng rồi bấm Lưu lại giúp thầy nhé, thầy chưa báo là đã lưu đâu.";/*kiemKhach1355*/
     nextBtn.textContent="Lưu lại ngày giờ sinh của con";
     updateBtn();
     if(window.DHTL_SUBJECT_REFRESH)DHTL_SUBJECT_REFRESH();
@@ -174,7 +192,7 @@ async function save(){
   dlg.close();updateBtn();
   if(window.DHTL_SUBJECT_REFRESH)DHTL_SUBJECT_REFRESH();
   const log=$("log"),d=document.createElement("div");d.className="msg teacher";
-  const where=token?"Thầy đã lưu ngày giờ sinh của con vào tài khoản.":"Thầy đang giữ ngày giờ sinh của con trên máy này. Con đăng nhập thì thầy lưu vào tài khoản để đổi máy vẫn nhớ.";
+  const where=token?"Thầy đã lưu ngày giờ sinh của con vào tài khoản.":(localOk1355?"Thầy đang giữ ngày giờ sinh của con trên máy này. Con đăng nhập thì thầy lưu vào tài khoản để đổi máy vẫn nhớ.":"Máy này không cho thầy giữ ngày giờ sinh, đóng trang là mất con ạ. Con đăng nhập rồi cho thầy lại ngày giờ sinh để thầy lưu vào tài khoản nhé.");/*kiemKhach1355*/
   const base=summary?where+" Âm lịch "+summary.lunar.day+"/"+summary.lunar.month+"/"+summary.lunar.year+", năm "+summary.canchiYear+(summary.canh?", canh "+summary.canh:"")+". "+summary.confidenceText+".":where;
   d.innerHTML="";
   d.appendChild(document.createTextNode(base+" Từ nay thầy xem giai đoạn đời con dựa trên nền này, không hỏi lại nữa. "));
@@ -188,7 +206,7 @@ async function save(){
   log.appendChild(d);log.scrollTop=log.scrollHeight;
 }
 dlg.querySelector("#birthNext").onclick=()=>{if(!collect())return;if(step<3){step++;render();}else save();};
-dlg.querySelector("#birthBack").onclick=()=>{if(step>1){step--;render();}};
+dlg.querySelector("#birthBack").onclick=()=>{if(step>1){stash1355();step--;render();}};/*kiemKhach1355*/
 dlg.querySelector("#birthClose").onclick=()=>dlg.close();
 function openBirth(){draft=birth?{...birth}:{};step=1;render();dlg.showModal();}
 const btn=document.createElement("button");btn.type="button";btn.id="birthBtn";
@@ -204,7 +222,7 @@ if(chips){const c=document.createElement("button");c.type="button";
   chips.appendChild(c);}
 /* Đã đăng nhập: lấy hồ sơ từ máy chủ nếu máy này chưa có */
 (async()=>{const token=localStorage.getItem("dhtl_session")||"";if(!token||birth)return;
-  try{const r=await fetch(API+"/agent/birth",{headers:{Authorization:"Bearer "+token}});
+  try{const r=await fetch1355(API+"/agent/birth",{headers:{Authorization:"Bearer "+token}},10000);/*kiemKhach1355*/
     const d=await r.json().catch(()=>null);
     if(r.ok&&d&&d.ok&&d.birth){birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
   }catch(e){}})();
@@ -224,9 +242,9 @@ async function renderDaily(){
     b.onclick=openBirth;dailyCard.appendChild(b);return;
   }
   try{
-    const r=await fetch(API+"/agent/daily",{method:"POST",
+    const r=await fetch1355(API+"/agent/daily",{method:"POST",
       headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
-      body:JSON.stringify({birth})});
+      body:JSON.stringify({birth})},15000);/*kiemKhach1355*/
     const d=await r.json().catch(()=>null);if(!r.ok||!d||!d.ok||!d.daily)throw 0;
     const t=d.daily;
     if(t.needsBirth){birth=null;dailyCard.innerHTML='<strong style="font-size:19px">Hôm nay của con</strong><p style="margin:8px 0">Con cho thầy ngày giờ sinh, mỗi ngày thầy nhắc con màu mặc, giờ tốt và điều cẩn thận nhé.</p>';const b2=document.createElement("button");b2.type="button";b2.textContent="Cho thầy dữ kiện sinh";b2.className="dailyBtn";b2.onclick=openBirth;dailyCard.appendChild(b2);return;}

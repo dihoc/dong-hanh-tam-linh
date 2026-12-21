@@ -81,10 +81,12 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 (function(){
 var $=function(id){return document.getElementById(id)};
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function vnToday1400(){try{var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return o.year+"-"+o.month+"-"+o.day}catch(e){return iso(new Date())}}/*kiemKhach1400: hom nay theo gio Viet Nam, khong theo may khach o nuoc ngoai*/
+function vnPlus1400(n){var p=vnToday1400().split("-");return iso(new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n,12)))}
 function vn(v){if(!v)return "";var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
-if($("ngayTu")&&!$("ngayTu").value)$("ngayTu").value=iso(new Date());
-if($("ngayDen")&&!$("ngayDen").value)$("ngayDen").value=iso(new Date(Date.now()+7*864e5));
-function loi(msg,el){/*kiemKhach2243: loi chi hien canh o sai, khong trung duoi nut*/var m=$("ngayMsg");if(m)m.textContent="";/*kiemKhach2118: loi hien ngay canh o sai, khach thay ly do tai cho*/var e=document.getElementById("ngayLoiTaiCho");if(!e){e=document.createElement("p");e.id="ngayLoiTaiCho";e.setAttribute("role","alert");e.style.cssText="color:#A33E22!important;font-weight:700;font-size:17px;line-height:1.55;margin:8px 0 0"}if(el&&el.parentNode){el.parentNode.insertBefore(e,el.nextSibling);e.textContent=msg;el.style.setProperty("outline","3px solid #A33E22","important");/*kiemKhach1557*/try{el.focus({preventScroll:true})}catch(_){el.focus()}e.scrollIntoView({behavior:"smooth",block:"center"});}return null}
+if($("ngayTu")&&!$("ngayTu").value)$("ngayTu").value=vnToday1400();/*kiemKhach1400*/
+if($("ngayDen")&&!$("ngayDen").value)$("ngayDen").value=vnPlus1400(7);/*kiemKhach1400*/
+function loi(msg,el){/*kiemKhach2243: loi chi hien canh o sai, khong trung duoi nut*/var m=$("ngayMsg");if(m)m.textContent="";/*kiemKhach2118: loi hien ngay canh o sai, khach thay ly do tai cho*/var e=document.getElementById("ngayLoiTaiCho");if(!e){e=document.createElement("p");e.id="ngayLoiTaiCho";e.setAttribute("role","alert");e.style.cssText="color:#A33E22!important;font-weight:700;font-size:17px;line-height:1.55;margin:8px 0 0"}if(el&&el.parentNode){el.parentNode.insertBefore(e,el.nextSibling);e.textContent=msg;el.style.setProperty("outline","3px solid #A33E22","important");el.setAttribute("aria-invalid","true");/*kiemKhach1557 kiemKhach1400*/try{el.focus({preventScroll:true})}catch(_){el.focus()}e.scrollIntoView({behavior:"smooth",block:"center"});}return null}
 function compose(){
  var viec=$("ngayViec").value,khac=viec==="Việc khác"?$("ngayViecKhac").value.trim():"",noi=$("ngayNoi").value.trim();
  var tu=$("ngayTu").value,den=$("ngayDen").value,am="",nhuan=false;
@@ -96,7 +98,7 @@ function compose(){
  if(!noi)return loi("Con ghi nơi diễn ra giúp thầy nhé, chỉ cần tỉnh thành thôi, con đừng ghi địa chỉ chi tiết.",$("ngayNoi"));
  if(!tu&&$("ngayTu").validity&&$("ngayTu").validity.badInput)return loi("Ngày bắt đầu con ghi chưa có thật, ví dụ tháng hai không có ngày 31. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayTu"));/*kiemKhach1025*/
  if(!tu)return loi("Con chọn ngày bắt đầu của khoảng ngày con làm được giúp thầy nhé.",$("ngayTu"));
- if(tu<iso(new Date()))return loi("Ngày bắt đầu con ghi đã qua rồi. Con chọn từ hôm nay ("+vn(iso(new Date()))+") trở đi giúp thầy nhé, thầy không chọn ngày đã qua cho con được.",$("ngayTu"));/*kiemKhach0214*/
+ if(tu<vnToday1400())return loi("Ngày bắt đầu con ghi đã qua rồi. Con chọn từ hôm nay ("+vn(vnToday1400())+") trở đi giúp thầy nhé, thầy không chọn ngày đã qua cho con được.",$("ngayTu"));/*kiemKhach1400*//*kiemKhach0214*/
  if(!den&&$("ngayDen").validity&&$("ngayDen").validity.badInput)return loi("Ngày cuối con ghi chưa có thật, ví dụ tháng hai không có ngày 31. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayDen"));/*kiemKhach1025*/
  if(!den)return loi("Con chọn ngày cuối của khoảng ngày con làm được giúp thầy nhé.",$("ngayDen"));
  if(den<tu)return loi("Ngày cuối con ghi đang trước ngày bắt đầu. Thầy giữ nguyên như con ghi, con kiểm lại hai ô ngày giúp thầy nhé.",$("ngayDen"));
@@ -107,7 +109,7 @@ function compose(){
  if(han&&khongHan)return loi("Con vừa ghi hạn bắt buộc vừa đánh dấu không có hạn. Con giữ lại một ý đúng với việc của con giúp thầy nhé, thầy chưa tự bỏ ý nào đâu.",$("ngayHan"));
  if(han&&han<tu)return loi("Hạn bắt buộc con ghi đang trước khoảng ngày con làm được. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayHan"));
  if(nam&&!/^(19|20)\d{2}$/.test(nam))return loi("Năm sinh con ghi chỉ cần bốn chữ số thôi, ví dụ 1990. Thầy giữ nguyên như con ghi, con sửa lại giúp thầy nhé.",$("ngayNamSinh"));
- if(nam&&+nam>new Date().getFullYear())return loi("Năm sinh con ghi đang ở tương lai, người chính chưa sinh nên thầy chưa chọn ngày theo năm đó được. Thầy giữ nguyên như con ghi, con kiểm lại năm sinh giúp thầy nhé.",$("ngayNamSinh"));/*kiemKhach0800*/
+ if(nam&&+nam>+vnToday1400().slice(0,4))/*kiemKhach1400*/return loi("Năm sinh con ghi đang ở tương lai, người chính chưa sinh nên thầy chưa chọn ngày theo năm đó được. Thầy giữ nguyên như con ghi, con kiểm lại năm sinh giúp thầy nhé.",$("ngayNamSinh"));/*kiemKhach0800*/
  var viecTxt=viec==="Việc khác"?khac:viec;
  var basis="Việc: "+viecTxt+". Nơi: "+noi+". Khoảng ngày dương lịch con làm được: từ "+vn(tu)+" đến "+vn(den)+"."
   +(am?" Ngày âm lịch con đang nhắm: "+am+(nhuan?", thuộc tháng nhuận":"")+".":" Con chưa nhắm ngày âm lịch nào.")
@@ -129,9 +131,9 @@ $("ngayGo").onclick=function(){
  $("ngayPreview").scrollIntoView({behavior:"smooth",block:"start"});
 };
 ["ngayViec","ngayViecKhac","ngayNoi","ngayTu","ngayDen","ngayAm","ngayNhuan","ngayHan","ngayKhongHan","ngayTranh","ngayNamSinh","ngayHuong"].forEach(function(id){
- var el=$(id);if(el)el.addEventListener("input",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;var _e=document.getElementById("ngayLoiTaiCho");if(_e)_e.textContent="";el.style.removeProperty("outline");/*kiemKhach1557*/toggleNgay();});});
+ var el=$(id);if(el)el.addEventListener("input",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;var _e=document.getElementById("ngayLoiTaiCho");if(_e)_e.textContent="";el.style.removeProperty("outline");el.removeAttribute("aria-invalid");/*kiemKhach1557 kiemKhach1400*/toggleNgay();});});
 document.querySelectorAll('input[name="ngayLich"]').forEach(function(el){
- el.addEventListener("change",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;toggleNgay();});});
+ el.addEventListener("change",function(){if(!$("ngayPreview").hidden)$("ngayMsg").textContent="Con vừa đổi điều đã ghi nên lời kể cũ không còn khớp nữa. Con bấm Soạn lời kể để thầy soạn lại nhé.";/*kiemKhach0400*/$("ngayPreview").hidden=true;var _e2=document.getElementById("ngayLoiTaiCho");if(_e2)_e2.textContent="";el.style.removeProperty("outline");el.removeAttribute("aria-invalid");/*kiemKhach1400: chon ngay tren lich chi ban change cung xoa loi*/toggleNgay();});});
 function toggleNgay(){
  var khac=$("ngayViec").value==="Việc khác";
  $("ngayViecKhacWrap").hidden=!khac;
