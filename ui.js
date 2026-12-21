@@ -201,7 +201,7 @@ if(window.visualViewport){var vv=window.visualViewport;var chk=function(){if(vv.
 })();
 
 /* Dang ky SW moi trang co ui.js (bai viet tu Google vao cung co offline) */
-/*tocDo0659: SW moi khong tai lai trang*/if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
+/*goSw0736 go han SW + xoa cache*/if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
 
 /*kiemKhach0113: trang con co cho chon tieng + dong bao phan chua dich;
   bai viet co khoi chia se, link hoi thay dien san theo bai, link phap ly
@@ -289,7 +289,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="../share.js?v=20261221kiemKhach0024";sc.defer=true;
+   var sc=document.createElement("script");sc.src="../share.js?v=20261221kiemKhach0720";sc.defer=true;
    document.body.appendChild(sc);
   }
  }
@@ -379,5 +379,5 @@ ready(function(){
  function go(){if(!document.querySelector("[data-dh-share]"))return;
   if(document.querySelector('script[src*="share.js"]'))return;
   var base=/^\/(baiviet|en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(location.pathname)?"../":"";
-  var sc=document.createElement("script");sc.src=base+"share.js?v=20261221kiemKhach0024";sc.defer=true;document.body.appendChild(sc);}
+  var sc=document.createElement("script");sc.src=base+"share.js?v=20261221kiemKhach0720";sc.defer=true;document.body.appendChild(sc);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
