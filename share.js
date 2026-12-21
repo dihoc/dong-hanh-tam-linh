@@ -334,11 +334,15 @@
         /*xuatVideo0544: iPhone dung 100% — share/download sau ghi dai khong con
           cu bam cua khach nen Safari chan/im; hien nut bam tay, watchdog neu
           onstop khong ve thi dung chunks da ghi, khong dung im vo han.*/
-        function finishVideo(){
-          if(finished)return;finished=true;
+        function finishVideo(retry){
+          if(finished)return;
+          var blob=new Blob(chunks,{type:mime});
+          /*xuatVideo0550: Safari co the giao chunk cuoi cham sau onstop/watchdog;
+            chua co du lieu thi cho them mot nhip, khong bao hong oan/dung 100%*/
+          if(!blob.size&&!retry){setTimeout(function(){finishVideo(true);},1800);return;}
+          finished=true;
           if(watchdog)clearTimeout(watchdog);
           if(btn)btn.disabled=false;
-          var blob=new Blob(chunks,{type:mime});
           if(!blob.size){say(T.fail);return;}
           var name="lll-vn-video-luan."+(mime.indexOf("mp4")>=0?"mp4":"webm");
           var file=null;
@@ -346,7 +350,16 @@
           say(T.done);
           if(!msg||!msg.parentNode)return;
           var old=msg.parentNode.querySelector("[data-dh-video-done]");if(old)old.remove();
-          var go=document.createElement("button");go.type="button";go.setAttribute("data-dh-video-done","");
+          /*xuatVideo0550: hien video xem truoc ngay tai cho — khach thay video that,
+            bam phat duoc, roi moi chia se/luu; khong con dung im o 100%*/
+          var box=document.createElement("div");box.setAttribute("data-dh-video-done","");
+          box.style.cssText="margin-top:10px";
+          var prev=document.createElement("video");
+          prev.src=URL.createObjectURL(blob);prev.controls=true;prev.playsInline=true;
+          prev.setAttribute("playsinline","");prev.preload="metadata";
+          prev.style.cssText="display:block;width:100%;max-height:440px;border-radius:12px;background:#000";
+          box.appendChild(prev);
+          var go=document.createElement("button");go.type="button";
           go.textContent=lang==="en"?"Share / save the video":lang==="zh"?"分享 / 保存视频":"Chia sẻ / lưu video này";
           go.style.cssText="display:block;width:100%;min-height:60px;margin-top:10px;border:0;border-radius:12px;background:#173831;color:#fff;font-size:18px;font-weight:800;cursor:pointer";
           go.onclick=function(){
@@ -361,8 +374,13 @@
               document.body.appendChild(a);a.click();a.remove();say(T.done);
             }
           };
-          msg.parentNode.insertBefore(go,msg.nextSibling);
-          go.scrollIntoView({behavior:"smooth",block:"center"});
+          box.appendChild(go);
+          var dl=document.createElement("a");dl.href=prev.src;dl.download=name;
+          dl.textContent=lang==="en"?"Download the video file":lang==="zh"?"下载视频文件":"Tải tệp video về máy";
+          dl.style.cssText="display:block;text-align:center;margin-top:8px;min-height:48px;line-height:48px;color:#f3dfae;font-size:17px;font-weight:700";
+          box.appendChild(dl);
+          msg.parentNode.insertBefore(box,msg.nextSibling);
+          box.scrollIntoView({behavior:"smooth",block:"center"});
         }
         rec.onstop=finishVideo;
         rec.start(500);
