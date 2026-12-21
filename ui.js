@@ -36,7 +36,7 @@ var ICONS={
 var LANG=(document.documentElement.lang||"vi").toLowerCase();
 var seg=location.pathname.split("/")[1];
 if(["en","th","ko","ja","es","fil","fr","pt","hi","zh-tw"].indexOf(seg)>-1)LANG=seg;
-else{try{var _ql=new URLSearchParams(location.search).get("lang");if(_ql&&["vi","en","th","ko","ja","es"].indexOf(_ql)>-1/*kiemKhach0326b*/){LANG=_ql;localStorage.setItem("dhtl_lang",_ql)}else LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
+else{try{var _ql=new URLSearchParams(location.search).get("lang");if(_ql&&["vi","en","th","ko","ja","es","fil","fr","hi","pt","zh-tw"].indexOf(_ql)>-1/*kiemKhach0955*//*kiemKhach0326b*/){LANG=_ql;localStorage.setItem("dhtl_lang",_ql)}else LANG=localStorage.getItem("dhtl_lang")||LANG}catch(e){}}
 if(LANG!=="zh-tw")LANG=LANG.split("-")[0];
 var LBL={
  vi:{home:"Trang chủ",ask:"Xem quẻ",chart:"Lá số",book:"Bài viết",teacher:"Hỏi thầy",login:"Đăng nhập",account:"Tài khoản của con" /*bangThuong1959*/,nav:"Điều hướng chính",top:"Lên đầu trang"},
@@ -45,7 +45,7 @@ var LBL={
  ko:{home:"홈",ask:"점보기",chart:"내 차트",book:"글",teacher:"선생님께 묻기",login:"로그인",account:"내 계정",nav:"주요 메뉴",top:"맨 위로"},
  ja:{home:"ホーム",ask:"占い",chart:"私の星図",book:"記事",teacher:"先生に聞く",login:"ログイン",account:"あなたのアカウント",nav:"メインメニュー",top:"トップへ戻る"},
  es:{home:"Inicio",ask:"Lecturas",chart:"Mi carta",book:"Artículos",teacher:"Preguntar al maestro",login:"Iniciar sesión",account:"Tu cuenta",nav:"Navegación principal",top:"Volver arriba"},
- fil:{home:"Home",ask:"Pagbasa",chart:"Aking chart",book:"Mga artikulo",teacher:"Magtanong",login:"Mag-log in",account:"Iyong account",nav:"Pangunahing nabigasyon",top:"Bumalik sa itaas"},
+ fil:{home:"Simula",ask:"Pagbasa",chart:"Aking tsart"/*kiemKhach0955*/,book:"Mga artikulo",teacher:"Magtanong",login:"Mag-log in",account:"Iyong account",nav:"Pangunahing nabigasyon",top:"Bumalik sa itaas"},
  fr:{home:"Accueil",ask:"Tirages",chart:"Mon thème",book:"Articles",teacher:"Demander",login:"Se connecter",account:"Votre compte",nav:"Navigation principale",top:"Retour en haut"},
  pt:{home:"Início",ask:"Leituras",chart:"Meu mapa",book:"Artigos",teacher:"Perguntar",login:"Entrar",account:"Sua conta",nav:"Navegação principal",top:"Voltar ao topo"},
  hi:{home:"होम",ask:"पठन",chart:"मेरी कुंडली",book:"लेख",teacher:"गुरु से पूछें",login:"लॉग इन",account:"आपका खाता",nav:"मुख्य नेविगेशन",top:"ऊपर जाएं"},
@@ -210,13 +210,18 @@ if(window.visualViewport){var vv=window.visualViewport;var chk=function(){if(vv.
 var path=location.pathname;
 if(path==="/"||path==="/index.html")return;
 var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("dhtl_lang")||"vi"}catch(e){}
-if(["vi","en","th","ko","ja","es"].indexOf(lang)<0)lang="vi";
+if(["vi","en","th","ko","ja","es","fil","fr","hi","pt","zh-tw"].indexOf(lang)<0)lang="vi";/*kiemKhach0955*/
 var NOTE={en:"Some parts of this page are still in Vietnamese. The teacher is translating them gradually.",
  th:"บางส่วนของหน้านี้ยังเป็นภาษาเวียดนาม ครูกำลังแปลให้ทีละน้อย",
  ko:"이 페이지의 일부는 아직 베트남어입니다. 선생님이 조금씩 번역하고 있습니다.",
  ja:"このページの一部はまだベトナム語です。先生が少しずつ翻訳しています。",
- es:"Algunas partes de esta página aún están en vietnamita. El maestro las está traduciendo poco a poco."};
-var LANGS=[["vi","Tiếng Việt"],["en","English"],["th","ไทย"],["ko","한국어"],["ja","日本語"],["es","Español"]];
+ es:"Algunas partes de esta página aún están en vietnamita. El maestro las está traduciendo poco a poco.",
+ fil:"Ang ilang bahagi ng pahinang ito ay nasa Vietnamese pa. Isinasalin ito ng guro nang paunti-unti.",
+ fr:"Certaines parties de cette page sont encore en vietnamien. Le maître les traduit peu à peu.",
+ hi:"इस पृष्ठ के कुछ भाग अभी वियतनामी में हैं। गुरु इन्हें धीरे-धीरे अनुवाद कर रहे हैं।",
+ pt:"Algumas partes desta página ainda estão em vietnamita. O mestre está a traduzi-las pouco a pouco.",
+ "zh-tw":"本頁部分內容仍為越南文，老師正在逐步翻譯。"};/*kiemKhach0955*/
+var LANGS=[["vi","Tiếng Việt"],["en","English"],["th","ไทย"],["ko","한국어"],["ja","日本語"],["es","Español"],["fil","Filipino","/fil/"],["fr","Français","/fr/"],["hi","हिन्दी","/hi/"],["pt","Português","/pt/"],["zh-tw","繁體中文","/zh-tw/"]];/*kiemKhach0955*/
 function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn()}
 ready(function(){
  var main=document.querySelector("main")||document.body;
@@ -241,7 +246,7 @@ ready(function(){
   row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0";
   LANGS.forEach(function(L){
    var a=document.createElement("a");a.textContent=L[1];
-   a.href=path+(L[0]==="vi"?"":"?lang="+L[0]);
+   a.href=L[2]||(path+(L[0]==="vi"?"":"?lang="+L[0]));/*kiemKhach0955*/
    a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 14px;border:1px solid #cbbd93;border-radius:999px;color:#173831;background:#fff;font-size:16px;font-weight:700;text-decoration:none"+(L[0]===lang?";background:#173831;color:#FFFBF3":"");
    a.addEventListener("click",function(){try{localStorage.setItem("dhtl_lang",L[0])}catch(e){}});
    row.appendChild(a);
@@ -330,16 +335,17 @@ ready(function(){
   if(/^\/baiviet\//.test(path)){/*kiemKhach0417b bai viet: an thanh tren + nav chan cu*/
    var nf=foot.querySelector("nav.foot");if(nf)nf.style.display="none";
    var hs=document.querySelector("header.site");if(hs)hs.style.display="none";}
-  var base=(/\/baiviet\//.test(path)||/^\/(en|th|ko|ja|es)\//.test(path))?"../":"";/*kiemKhach0839*/
+  var base=(/\/baiviet\//.test(path)||/^\/(en|th|ko|ja|es|fil|fr|hi|pt|zh-tw)\//.test(path))?"../":"";/*kiemKhach0955*/
   var lang="";try{var q=new URLSearchParams(location.search).get("lang");
    if(q&&q!=="vi")lang="?lang="+q;}catch(e){}
   /*kiemKhach0839: nhan bo ba phap ly theo tieng khach, ke ca trang /en/ /ja/ khong co ?lang=*/
   var seg=path.split("/")[1];var tl=seg;
   try{var tq=new URLSearchParams(location.search).get("lang");if(tq)tl=tq;}catch(e){}
-  var TL={en:["Privacy","Terms","Refunds"],th:["ความเป็นส่วนตัว","เงื่อนไข","การคืนแต้ม"],ko:["개인정보","이용 약관","환불"],ja:["プライバシー","利用規約","返金"],es:["Privacidad","Términos","Reembolsos"]}[tl]||["Riêng tư","Điều khoản","Hoàn tiền"];
-  var trio=[[base+"chinh-sach-rieng-tu.html",TL[0]],
-            [base+"dieu-khoan.html",TL[1]],
-            [base+"hoan-tien.html",TL[2]]];
+  var TL={en:["Articles","About","Privacy","Terms","Refunds"],th:["บทความ","เกี่ยวกับเรา","ความเป็นส่วนตัว","เงื่อนไข","การคืนแต้ม"],ko:["글","소개","개인정보","이용 약관","환불"],ja:["記事","私たちについて","プライバシー","利用規約","返金"],es:["Artículos","Nosotros","Privacidad","Términos","Reembolsos"],fil:["Mga artikulo","Tungkol sa amin","Pagkapribado","Mga tuntunin","Refund ng puntos"],fr:["Articles","À propos","Confidentialité","Conditions","Remboursement"],hi:["लेख","हमारे बारे में","गोपनीयता","शर्तें","अंक वापसी"],pt:["Artigos","Sobre nós","Privacidade","Termos","Reembolso"],"zh-tw":["文章","關於我們","隱私","條款","點數退款"]}[tl]||["Bài viết","Giới thiệu","Riêng tư","Điều khoản","Hoàn tiền"];/*kiemKhach0955*/
+  var trio=[[base+"baiviet/",TL[0]],[base+"gioi-thieu.html",TL[1]],
+            [base+"chinh-sach-rieng-tu.html",TL[2]],
+            [base+"dieu-khoan.html",TL[3]],
+            [base+"hoan-tien.html",TL[4]]];/*kiemKhach0955*/
   /*kiemKhach0839b: hang chon tieng href chua ten trang hien tai, khong tinh la link phap ly*/
   var missing=trio.filter(function(L){var f=L[0].replace("../","");
    return ![].some.call(foot.querySelectorAll("a[href]"),function(a){
