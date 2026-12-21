@@ -465,7 +465,7 @@ function handle(text,val){
   return;
  }
  if(/nap diem|nap tien|thanh toan|mua diem/.test(t)){
-  addMsg("<p>Thầy chưa mở nạp điểm, con chưa phải trả tiền gì đâu. "+
+  addMsg("<p>Thầy đang mở nạp thử, con chỉ trả khi con tự chọn nạp. /*qt73dx*/"+
    "Khi thầy mở thử nghiệm: 1 điểm = 1.000đ, nạp 10.000đ được 10 điểm hoặc 39.000đ được 39 điểm; "+
    "hỏi thêm 10 điểm một câu, luận sâu một việc 39 điểm. Con xem thêm ở <a href=\"diem.html\">trang Điểm</a> nhé.</p>");/*giaNapRule2222*/
   return;

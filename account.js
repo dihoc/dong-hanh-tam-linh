@@ -2,7 +2,7 @@
    19/12/2026 18:31 làm lại trang tài khoản hết). Giọng con/thầy.
    Không lưu mật khẩu, không lưu mã khôi phục: mã khôi phục chỉ hiện
    một lần sau đăng ký/khôi phục. Một ví điểm duy nhất trong tài
-   khoản; chưa mở nạp nên không còn mã đơn/lịch sử đơn trên mặt khách. */
+   khoản; qt73dx/lịch sử đơn trên mặt khách. */
 (function () {
   'use strict';
   var API = 'https://api.lll.vn';
@@ -49,7 +49,7 @@
     too_many_attempts: 'Con đã thử nhiều lần rồi. Thầy tạm dừng một lúc, con chờ khoảng 15 phút rồi thử lại giúp thầy nhé.',
     auth: 'Phiên đăng nhập của con đã hết hạn. Con đăng nhập lại giúp thầy nhé.',
     insufficient: 'Điểm trong tài khoản của con chưa đủ cho lượt này con ạ.',
-    payments_closed: 'Thầy chưa mở nạp điểm con ạ. Con dùng điểm tặng và điểm nhận miễn phí trước nhé.',
+    payments_closed: 'Nạp điểm đang tạm khóa con ạ. Con dùng điểm tặng và điểm nhận miễn phí trước nhé. /*qt73dx*/',
     points_ref: 'Thầy chưa trừ điểm được lúc này con ạ.',
     google_not_configured: 'Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.',
     google_invalid: 'Gmail chưa xác nhận được lần đăng nhập này con ạ. Con thử lại giúp thầy nhé.',
@@ -324,8 +324,10 @@
       '<p><button type="button" class="btn" id="recoveryCopy">Chép mã này</button> ' +
       '<button type="button" class="ghost" id="recoveryDone">Con đã lưu mã rồi</button></p></div>';
     var copy = document.getElementById('recoveryCopy');
-    if (copy) copy.onclick = function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copy.textContent = 'Thầy đã chép giúp con rồi nhé'; });
+    if (copy) copy.onclick = function () { /*kiemKhach1527: chep hong bao that, chon san ma de con chep tay*/
+      function chepTay1527() { copy.textContent = 'Máy chưa chép giúp được, con chép tay mã ở trên giúp thầy nhé'; var c = box.querySelector('.shareCode'); if (c && window.getSelection) { var r = document.createRange(); r.selectNodeContents(c); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { copy.textContent = 'Thầy đã chép giúp con rồi nhé'; }, chepTay1527);
+      else chepTay1527();
     };
     var done = document.getElementById('recoveryDone');
     if (done) done.onclick = function () { pendingRecoveryCode = null; box.hidden = true; box.innerHTML = ''; };
@@ -549,7 +551,7 @@
         var email = emailEl.value.trim(), pass = passEl.value;
         /*kiemKhach1532: kiem ca hai o mot luot, bao du moi o sai ngay duoi o do*/
         var loiEmail = !email ? 'Con ghi email của con giúp thầy nhé.' : (!emailOk(email) ? errMsg('email') : '');
-        var loiPass = !pass ? 'Con ghi mật khẩu của con giúp thầy nhé.' : (pass.length < 8 ? errMsg('password_min_8') : '');
+        var loiPass = !pass ? 'Con ghi mật khẩu của con giúp thầy nhé.' : (mode === 'register' && pass.length < 8 ? errMsg('password_min_8') : ''); /*kiemKhach1527: dang nhap khong chan mat khau ngan, chi dang ky moi doi 8 ky tu*/
         var _me = document.getElementById('accountMsg'); if (_me) _me.textContent = '';
         var _mp2 = document.getElementById('accountMsgPass'); if (_mp2) _mp2.textContent = '';
         emailEl.removeAttribute('aria-invalid'); passEl.removeAttribute('aria-invalid');
@@ -557,6 +559,7 @@
         if (loiPass) sayField(passEl, 'accountMsgPass', loiPass);
         if (loiEmail || loiPass) { (loiEmail ? emailEl : passEl).focus(); return; }
         btn.disabled = true;
+        document.getElementById('modeLogin').disabled = true; document.getElementById('modeRegister').disabled = true; /*kiemKhach1527: dang gui thi khong doi che do giua chung*/
         say(mode === 'login' ? 'Thầy đang đăng nhập cho con…' : 'Thầy đang tạo tài khoản cho con…');
         var refReg = null;
         try { refReg = new URLSearchParams(location.search).get('moi') || localStorage.getItem('dhtl_ref'); } catch (e) {}
@@ -567,6 +570,7 @@
           .then(function (d) { return afterAuth(d, mode === 'login' ? 'login' : 'signup'); })
           .catch(function (err) {
             btn.disabled = false;
+            document.getElementById('modeLogin').disabled = false; document.getElementById('modeRegister').disabled = false; /*kiemKhach1527*/
             say(errMsg(err && err.code));
             if (err && err.code === 'email_taken') setMode('login');
           });
@@ -584,11 +588,16 @@
           var f = document.getElementById(r[0]); if (f) { if (r[2]) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); }
         });
         if (loiRecEmail || loiRecCode || loiRecPass) { document.getElementById(loiRecEmail ? 'recEmail' : (loiRecCode ? 'recCode' : 'recPass')).focus(); return; }
+        var rbtn1527 = this; rbtn1527.disabled = true; /*kiemKhach1527: khoa nut khoi phuc khi dang gui*/
         sayRec('Thầy đang khôi phục tài khoản cho con…');
         api('/auth/recover', { method: 'POST', auth: false, body: { email: email, recoveryCode: code, newPassword: pass } })
           .then(function (d) { return afterAuth(d, 'login'); })
-          .catch(function (err) { sayRec(errMsg(err && err.code)); });
+          .catch(function (err) { rbtn1527.disabled = false; sayRec(errMsg(err && err.code)); }); /*kiemKhach1527*/
       };
+      /*kiemKhach1527: bam Enter tren ban phim dien thoai phai gui duoc, form khong nam trong the form*/
+      function enter1527(id, nextId, btnId) { var el = document.getElementById(id); if (!el) return; el.setAttribute('enterkeyhint', btnId ? 'go' : 'next'); el.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; e.preventDefault(); if (btnId) { var b = document.getElementById(btnId); if (b && !b.disabled) b.click(); } else { var n = document.getElementById(nextId); if (n) n.focus(); } }); }
+      enter1527('acctEmail', 'acctPass'); enter1527('acctPass', null, 'acctSubmit');
+      enter1527('recEmail', 'recCode'); enter1527('recCode', 'recPass'); enter1527('recPass', null, 'acctRecover');
       initGoogle();
       return;
     }
@@ -722,16 +731,17 @@
     })();
     document.getElementById('acctWipeMemory').onclick = function () {
       if (!window.confirm('Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được.')) return;
+      var wbtn1527 = this; wbtn1527.disabled = true; /*kiemKhach1527*/
       say('Thầy đang xoá điều thầy nhớ về con…');
       api('/agent/history', { method: 'DELETE' }).then(function () {
         try {
           localStorage.removeItem('dhtl_guest_history');
           localStorage.removeItem('dhtl_birth');
         } catch (e) {}
-        say('Thầy đã quên hết chuyện cũ như con dặn rồi nhé.');
-      }).catch(function (err) { say(errMsg(err && err.code)); });
+        wbtn1527.disabled = false; say('Thầy đã quên hết chuyện cũ như con dặn rồi nhé.');
+      }).catch(function (err) { wbtn1527.disabled = false; say(errMsg(err && err.code)); }); /*kiemKhach1527*/
     };
-    document.getElementById('acctLogout').onclick = function () {
+    document.getElementById('acctLogout').onclick = function () { this.disabled = true; /*kiemKhach1527*/
       api('/auth/logout', { method: 'POST', body: {} }).catch(function () {}).then(function () {
         clearSession();
         try { localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {}
@@ -927,12 +937,13 @@
       var newP = document.getElementById('newPass').value;
       if (!oldP) { say('Con ghi mật khẩu hiện tại giúp thầy nhé, thầy cần mật khẩu cũ mới đổi được con ạ.'); markBadAcct(document.getElementById('oldPass')); return; } /*kiemKhach1015*/
       if (!newP || newP.length < 8) { say(errMsg('password_min_8')); markBadAcct(document.getElementById('newPass')); return; } /*kiemKhach1015*/
+      var cbtn1527 = this; cbtn1527.disabled = true; /*kiemKhach1527*/
       say('Thầy đang đổi mật khẩu cho con…');
       api('/auth/change-password', { method: 'POST', body: { password: oldP, newPassword: newP } })
-        .then(function () { say('Thầy đã đổi mật khẩu cho con rồi nhé. Lần sau con dùng mật khẩu mới để đăng nhập nhé.'); })
-        .catch(function (err) { say(errMsg(err && err.code)); });
+        .then(function () { cbtn1527.disabled = false; document.getElementById('oldPass').value = ''; document.getElementById('newPass').value = ''; say('Thầy đã đổi mật khẩu cho con rồi nhé. Lần sau con dùng mật khẩu mới để đăng nhập nhé.'); })
+        .catch(function (err) { cbtn1527.disabled = false; say(errMsg(err && err.code)); }); /*kiemKhach1527*/
     };
-    document.getElementById('acctLogoutAll').onclick = function () {
+    document.getElementById('acctLogoutAll').onclick = function () { this.disabled = true; /*kiemKhach1527*/
       api('/auth/logout-all', { method: 'POST', body: {} }).catch(function () {}).then(function () {
         clearSession();
         try { localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {}
@@ -944,6 +955,7 @@
     document.getElementById('acctDelete').onclick = function () {
       var confirmText = document.getElementById('delConfirm').value.trim().toUpperCase();
       if (confirmText !== 'XOA') { say(errMsg('confirm')); markBadAcct(document.getElementById('delConfirm')); return; } /*kiemKhach1015*/
+      var dbtn1527 = this; dbtn1527.disabled = true; /*kiemKhach1527*/
       say('Thầy đang xoá tài khoản cho con…');
       api('/auth/delete-account', { method: 'POST',
         body: { confirm: 'XOA', password: document.getElementById('delPass').value } })
@@ -954,8 +966,10 @@
           renderAccount();
           say('Thầy đã xoá tài khoản của con rồi nhé. Cảm ơn con đã đồng hành cùng thầy.');
         })
-        .catch(function (err) { say(errMsg(err && err.code)); });
+        .catch(function (err) { dbtn1527.disabled = false; say(errMsg(err && err.code)); }); /*kiemKhach1527*/
     };
+    /*kiemKhach1527: Enter o doi mat khau/xoa tai khoan cung gui duoc*/
+    (function () { function en(id, nextId, btnId) { var el = document.getElementById(id); if (!el) return; el.setAttribute('enterkeyhint', btnId ? 'go' : 'next'); el.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; e.preventDefault(); if (btnId) { var b = document.getElementById(btnId); if (b && !b.disabled) b.click(); } else { var n = document.getElementById(nextId); if (n) n.focus(); } }); } en('oldPass', 'newPass'); en('newPass', null, 'acctChangePass'); en('delPass', 'delConfirm'); en('delConfirm', null, 'acctDelete'); })();
     var emailInput = document.getElementById('email');
     if (emailInput && !emailInput.value && s.email) emailInput.value = s.email;
   }
