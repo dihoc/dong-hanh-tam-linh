@@ -80,3 +80,93 @@ if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-l
  note.style.cssText="margin:10px 0;font-size:15.5px;line-height:1.55;color:#5A4A3A";
  var anchor=(st.parentNode&&st.parentNode.classList&&st.parentNode.classList.contains("dh-tieu-de-nap"))?st.parentNode:st;anchor.parentNode.insertBefore(note,anchor.nextSibling);/*napNgang2112*/}}
 
+
+/*hoiThemTaiCho2152: thay 21:52 21/12 - hoi them giu nguyen mach tai cho, khong nhay sang trang Hoi thay, ket qua cu o tren de xem lai*/
+(function(){
+"use strict";
+if(/(^|\/)(index\.html)?$/.test(location.pathname)||/hoi-thay\.html$/.test(location.pathname))return;
+var API="https://api.lll.vn";
+function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function token(){try{return localStorage.getItem("dhtl_session")||"";}catch(e){return"";}}
+function crisis(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu"||["tu sat","lam hai minh","muon chet","khong muon song","ket lieu","treo co","nhay lau","uong thuoc doc","rach tay","cat tay","ket thuc cuoc doi","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
+document.addEventListener("click",function(ev){
+ var a=ev.target.closest?ev.target.closest('a[href*="hoi-thay.html"]'):null;
+ if(!a)return;
+ var href=a.getAttribute("href")||"";
+ if(href.indexOf("../")===0)return;
+ if(a.closest("nav,footer,.dt-bottomnav,#navAsk"))return;
+ var label=(a.textContent||"").trim();
+ if(!/hỏi thêm|Hỏi thầy về|Hỏi thầy thêm/i.test(label))return;
+ ev.preventDefault();ev.stopPropagation();
+ var old=document.getElementById("dhHoiThemTaiCho");
+ if(old){old.scrollIntoView({behavior:"smooth",block:"center"});var t0=old.querySelector("textarea");if(t0)t0.focus({preventScroll:true});return;}
+ var pre="";try{var u=new URL(href,location.href);pre=u.searchParams.get("hoi")||"";}catch(e){}
+ try{var draft=sessionStorage.getItem("dhtl_draft_hoi");if(draft)pre=draft;}catch(e){}
+ var ctxEl=a.closest("section,article,.card,main")||document.body;
+ var context=(ctxEl.innerText||"").replace(/\s+/g," ").slice(0,3000);
+ var panel=document.createElement("section");
+ panel.id="dhHoiThemTaiCho";
+ panel.style.cssText="background:#FFFBF3;color:#173831;border:2px solid #A33E22;border-radius:14px;padding:16px;margin:16px 0;font-size:17px;line-height:1.65";
+ panel.innerHTML='<h2 style="margin:0 0 8px;font-size:21px">Hỏi thầy thêm ngay tại đây</h2>'
+  +'<p style="margin:0 0 10px">Con hỏi tiếp đúng mạch này nhé. Kết quả ở trên thầy giữ nguyên để con xem lại. Mỗi lượt gửi trừ 10 điểm, thầy nói rõ số dư trước khi gửi.</p>'
+  +'<div id="dhHoiThemMach"></div>'
+  +'<label for="dhHoiThemText" style="font-weight:700">Câu hỏi của con</label>'
+  +'<textarea id="dhHoiThemText" rows="3" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #8a7a63;margin:6px 0" placeholder="Con viết câu hỏi của con ở đây"></textarea>'
+  +'<div id="dhHoiThemBox"></div>'
+  +'<button type="button" id="dhHoiThemBtn" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:12px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+ a.parentNode.insertBefore(panel,a.nextSibling);
+ var ta=panel.querySelector("#dhHoiThemText"),box=panel.querySelector("#dhHoiThemBox"),mach=panel.querySelector("#dhHoiThemMach"),btn=panel.querySelector("#dhHoiThemBtn");
+ if(pre)ta.value=pre;
+ var hist=[{role:"user",text:"Con vừa xem kết quả này, thầy luận tiếp đúng mạch giúp con: "+context}];
+ var ref=null,refQ="",busy=false;
+ panel.scrollIntoView({behavior:"smooth",block:"center"});ta.focus({preventScroll:true});
+ btn.addEventListener("click",function(){
+  if(busy)return;
+  var q=ta.value.trim();box.innerHTML="";
+  if(crisis(q)){box.innerHTML='<p><b>Thầy ở đây với con.</b> Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Phần này miễn phí, không trừ điểm.</p>';box.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  if(q.split(/\s+/).filter(Boolean).length<4){box.innerHTML='<p style="color:#8c2415;font-weight:700">Con viết đủ một câu ngắn giúp thầy nhé: điều gì đang làm con băn khoăn nhất.</p>';ta.style.border="3px solid #A33E22";ta.focus();return;}
+  ta.style.border="1px solid #8a7a63";
+  if(!token()){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}
+   box.innerHTML='<p><b>Đăng nhập để hỏi thêm.</b> Câu hỏi của con thầy giữ nguyên tại đây, đăng nhập xong con quay lại trang này hỏi tiếp nhé. Khách mới được tặng 30 điểm.</p><p><a href="tai-khoan.html" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Đăng nhập</a> · <a href="tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Đăng ký mới · tặng 30 điểm</a></p>';return;}
+  busy=true;btn.disabled=true;box.innerHTML='<p>Thầy đang xem điểm của con…</p>';
+  var tok=token();
+  fetch(API+"/me",{headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json();}).then(function(d){
+   busy=false;btn.disabled=false;
+   if(token()!==tok){box.innerHTML='<p>Tài khoản của con vừa đổi nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu.</p>';return;}
+   if(!d||!d.ok||!d.user){box.innerHTML='<p>Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return;}
+   var bal=d.user.points;
+   if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p>Thầy chưa xem được điểm của con, chưa trừ điểm đâu.</p>';return;}
+   if(bal<10){box.innerHTML='<p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Câu hỏi thầy giữ nguyên tại đây.</p><p><a href="diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Nạp điểm</a></p>';return;}
+   box.innerHTML='<p><b>'+esc(q)+'</b></p><p>Lượt này trừ 10 điểm. Con đang còn '+bal+' điểm, gửi xong con còn '+(bal-10)+' điểm. Chưa bấm Gửi là chưa trừ điểm.</p>'
+    +'<button type="button" id="dhHoiThemSend" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#173831;color:#fff;border:0;border-radius:12px;cursor:pointer">Gửi hỏi thầy</button>'
+    +'<button type="button" id="dhHoiThemEdit" style="width:100%;min-height:52px;font-size:17px;font-weight:700;background:#fff;color:#173831;border:2px solid #173831;border-radius:12px;cursor:pointer;margin-top:10px">Sửa câu hỏi</button>';
+   box.scrollIntoView({behavior:"smooth",block:"center"});
+   panel.querySelector("#dhHoiThemEdit").addEventListener("click",function(){box.innerHTML="";ta.focus();ta.scrollIntoView({behavior:"smooth",block:"center"});});
+   panel.querySelector("#dhHoiThemSend").addEventListener("click",function(){send(q,tok);});
+  }).catch(function(){busy=false;btn.disabled=false;box.innerHTML='<p>Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';});
+ });
+ function send(q,tok){
+  if(busy)return;busy=true;
+  if(!ref||refQ!==q){refQ=q;ref="fu-tai-cho-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
+  box.innerHTML='<p>Thầy đang nghĩ cho con…</p>';
+  var h=hist.concat([{role:"user",text:q}]);
+  fetch(API+"/agent",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({history:h,followupRef:ref})})
+  .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
+  .then(function(x){
+   busy=false;
+   var txt=(x.d&&x.d.ok&&typeof x.d.text==="string")?x.d.text.trim():"";
+   if(txt){
+    hist=h.concat([{role:"model",text:txt}]);
+    mach.innerHTML+='<div style="border-top:1px solid #E4D9C4;padding:12px 0"><p style="margin:0 0 8px"><b>Con hỏi:</b> '+esc(q)+'</p>'
+     +txt.split(/\n+/).filter(Boolean).map(function(y){return '<p style="margin:0 0 8px">'+esc(y.replace(/\*\*/g,""))+'</p>';}).join("")
+     +'<p style="margin:0;color:#5A4A3A">'+((x.d.charged===true||x.d.charged>0)?"Đã trừ 10 điểm.":"Lượt này không trừ thêm điểm.")+((typeof x.d.balance==="number"&&isFinite(x.d.balance))?" Con còn "+x.d.balance+" điểm.":"")+'</p></div>';
+    ref=null;ta.value="";box.innerHTML='<p>Con muốn hỏi tiếp đúng mạch này, con viết câu nữa ở ô dưới nhé. Kết quả và các câu đã hỏi thầy giữ nguyên ở đây để con xem lại.</p>';
+    mach.lastElementChild.scrollIntoView({behavior:"smooth",block:"start"});return;
+   }
+   if(x.s===401){box.innerHTML='<p>Con đăng nhập lại giúp thầy nhé, câu hỏi thầy giữ nguyên tại đây, chưa trừ điểm đâu.</p>';return;}
+   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>Con chưa đủ điểm cho một lượt hỏi thêm. Câu hỏi thầy giữ nguyên tại đây.</p><p><a href="diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">Nạp điểm</a></p>';return;}
+   box.innerHTML='<p>Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';
+  }).catch(function(){busy=false;box.innerHTML='<p>Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';});
+ }
+},true);
+})();
