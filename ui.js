@@ -41,9 +41,7 @@ var ICONS={
 var seg=location.pathname.split("/")[1];
 var WORLD=seg==="en"?"en":seg==="cn"?"zh":"vi";
 var LANG=WORLD;
-if(WORLD==="vi"){try{var _ql=new URLSearchParams(location.search).get("lang");
- if(_ql==="en")LANG="en";else if(_ql==="zh"||_ql==="zh-tw")LANG="zh";
- else if(_ql!=="vi"){try{localStorage.removeItem("dhtl_lang")}catch(e){}}}catch(e){}}
+if(WORLD==="vi"){try{localStorage.removeItem("dhtl_lang")}catch(e){}}/*loaiTiengAnh0543: trang Viet chi tieng Viet, bo ?lang= va tieng luu cu*/
 var WPREFIX=WORLD==="en"?"/en/":WORLD==="zh"?"/cn/":"/";
 var WARTICLE=WORLD==="en"?"/en/article/":WORLD==="zh"?"/cn/article/":"/baiviet/";
 window.dhtlWorld={lang:LANG,world:WORLD,prefix:WPREFIX,article:WARTICLE,serverLang:WORLD==="zh"?"zh-tw":LANG};
@@ -216,9 +214,7 @@ if(path==="/"||path==="/index.html")return;
 var seg2225=path.split("/")[1];
 var world=seg2225==="en"?"en":seg2225==="cn"?"zh":"vi";
 var wprefix=world==="en"?"/en/":world==="zh"?"/cn/":"/";
-var lang=world;
-if(world==="vi"){try{var _q=new URLSearchParams(location.search).get("lang");
- if(_q==="en")lang="en";else if(_q==="zh"||_q==="zh-tw")lang="zh";}catch(e){}}
+var lang=world;/*loaiTiengAnh0543*/
 var NOTE={en:"Some parts of this page are still in Vietnamese. The teacher is translating them gradually.",
  th:"บางส่วนของหน้านี้ยังเป็นภาษาเวียดนาม ครูกำลังแปลให้ทีละน้อย",
  ko:"이 페이지의 일부는 아직 베트남어입니다. 선생님이 조금씩 번역하고 있습니다.",
@@ -291,7 +287,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="/share.js?v=20261222xuatVideo0544"/*tach3TheGioi2212*//*pdfKetQua1625*/;sc.defer=true;
+   var sc=document.createElement("script");sc.src="/share.js?v=20261222loaiTiengAnh0543"/*tach3TheGioi2212*//*pdfKetQua1625*/;sc.defer=true;
    document.body.appendChild(sc);
   }
  }
@@ -339,9 +335,7 @@ ready(function(){
   var world=seg==="en"?"en":seg==="cn"?"zh":"vi";
   var wprefix=world==="en"?"/en/":world==="zh"?"/cn/":"/";
   var warticle=world==="en"?"/en/article/":world==="zh"?"/cn/article/":"/baiviet/";
-  var tl=world;
-  if(world==="vi"){try{var tq=new URLSearchParams(location.search).get("lang");
-   if(tq==="en")tl="en";else if(tq==="zh"||tq==="zh-tw")tl="zh";}catch(e){}}
+  var tl=world;/*loaiTiengAnh0543*/
   foot.querySelectorAll("a[href]").forEach(function(a){
    var h=a.getAttribute("href")||"";
    var m=h.match(/(?:^|\/)(gioi-thieu|chinh-sach-rieng-tu|dieu-khoan|hoan-tien)\.html(?:[?#].*)?$/);
@@ -391,14 +385,13 @@ ready(function(){
 (function(){if(location.pathname==="/"||location.pathname==="/index.html")return;
  function go(){if(!document.querySelector("[data-dh-share]"))return;
   if(document.querySelector('script[src*="share.js"]'))return;
-  var sc=document.createElement("script");sc.src="/share.js?v=20261222xuatVideo0544"/*tach3TheGioi2212*/;sc.defer=true;document.body.appendChild(sc);}
+  var sc=document.createElement("script");sc.src="/share.js?v=20261222loaiTiengAnh0543"/*tach3TheGioi2212*/;sc.defer=true;document.body.appendChild(sc);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 
 /*lll1213: lll = Lang nghe Luan giai Long an, chan trang trang con, trang chu nguyen*/
 (function(){if(location.pathname==="/"||location.pathname==="/index.html")return;
  function fix(){var foot=document.querySelector("footer");if(!foot||foot.querySelector(".dh-lll1213")||foot.textContent.indexOf("Lắng nghe · Luận giải · Lòng an")>-1)return;/*kiemKhach0428*/
-  var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||"vi"}catch(e){}
-  if(lang!=="vi"||["en","cn"].indexOf(location.pathname.split("/")[1])>-1)return;/*tach3TheGioi2212*/
+  if(["en","cn"].indexOf(location.pathname.split("/")[1])>-1)return;/*loaiTiengAnh0543*/
   var d=document.createElement("p");d.className="dh-lll1213";
   d.textContent="lll.vn — Lắng nghe · Luận giải · Lòng an";
   d.style.cssText="font-weight:700;font-size:16px;margin:10px 0 2px;color:inherit";
@@ -407,8 +400,7 @@ ready(function(){
 
 /*ngayAm1240: trang con hien ngay am tren dau, bam xem chi tiet ngay, trang chu nguyen*/
 (function(){if(location.pathname!=="/xem-que.html")return;/*lichAmXemQue1531: lich am chi o muc Xem que*/
- var lang="vi";try{lang=new URLSearchParams(location.search).get("lang")||"vi"}catch(e){}
- if(lang!=="vi")return;
+ /*loaiTiengAnh0543: xem-que trang Viet luon tieng Viet*/
  function jd(dd,mm,yy){var a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;return dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045}
  function nm(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;var J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;var C=0.1734*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr)-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(2*Mp*dr)-0.0004*Math.sin(3*Mp*dr)+0.0104*Math.sin(2*F*dr)-0.0051*Math.sin((M+Mp)*dr)-0.0074*Math.sin((M-Mp)*dr)+0.0004*Math.sin((2*F+M)*dr)-0.0004*Math.sin((2*F-M)*dr)-0.0006*Math.sin((2*F+Mp)*dr)+0.0010*Math.sin((2*F-Mp)*dr)+0.0005*Math.sin((2*Mp+M)*dr);var dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return J+C-dt}
  function sl(j){var T=(j-2451545)/36525,T2=T*T,dr=Math.PI/180;var M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;var L0=280.46645+36000.76983*T+0.0003032*T2;var DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(M*dr)+(0.019993-0.000101*T)*Math.sin(2*M*dr)+0.000290*Math.sin(3*M*dr);var L=(L0+DL)*dr;L-=Math.PI*2*Math.floor(L/(Math.PI*2));return Math.floor(L/Math.PI*6)}

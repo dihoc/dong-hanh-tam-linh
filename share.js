@@ -52,9 +52,7 @@
   /*kiemKhach0024: loi bao chia se theo tieng cua trang, khong tieng Viet tren trang ngoai ngu*/
   /*tach3TheGioi2212: /en/ -> en, /cn/ -> zh, goc -> vi (?lang= chi du phong o goc)*/
   function dhLang(){try{var seg=location.pathname.split("/")[1];
-   if(seg==="en")return "en";if(seg==="cn")return "zh";
-   var q=new URLSearchParams(location.search).get("lang");
-   if(q==="en")return "en";if(q==="zh"||q==="zh-tw")return "zh";}catch(e){}return "vi";}
+   if(seg==="en")return "en";if(seg==="cn")return "zh";}catch(e){}return "vi";}/*loaiTiengAnh0543*/
   var DH_T={
    vi:{title:"Chia sẻ cho bạn bè cùng xem",copy:"Đã sao chép link. Con dán gửi bạn bè nhé.",invite:" Link này chưa kèm mã mời riêng của con; con đăng nhập rồi sao chép lại để nhận điểm khi người được mời tham gia nhé.",zalo:"Đã sao chép link. Nếu Zalo chưa mở đúng chỗ gửi, con dán link vào cuộc trò chuyện nhé.",pick:"Con chọn Zalo trong bảng chia sẻ nhé.",tiktok:"Đã sao chép link. TikTok chưa cho chia sẻ thẳng từ đây: con đăng nhập TikTok, đăng video của con rồi dán link này vào phần mô tả nhé.",fb:"Chia sẻ Facebook",zl:"Chia sẻ Zalo",tt:"Chia sẻ TikTok",cp:"Sao chép link"},
    en:{title:"Share with your friends",copy:"Link copied. Paste it to send to your friends.",invite:" This link does not carry your own invite code yet; sign in and copy again to earn points when your friend joins.",zalo:"Link copied. If Zalo did not open at the right place, paste the link into your chat.",pick:"Choose Zalo in the share sheet.",tiktok:"Link copied. TikTok does not allow direct sharing from here: sign in to TikTok, post your video, then paste this link into the description.",fb:"Share on Facebook",zl:"Share on Zalo",tt:"Share on TikTok",cp:"Copy link"},

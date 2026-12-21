@@ -50,8 +50,7 @@ var LESSONS=[
 /*tach3TheGioi2212: lang tu pathname, khong doc dhtl_lang; goi zh chua co -> null*/
 function aT(){try{var seg=location.pathname.split("/")[1];
  var l=seg==="en"?"en":seg==="cn"?"zh":"vi";
- if(l==="vi"){var q=new URLSearchParams(location.search).get("lang");
-  if(q==="en")l="en";else if(q==="zh"||q==="zh-tw")l="zh";}
+ /*loaiTiengAnh0543: goc chi tieng Viet*/
  if(window.DHTL_AGENT_T&&window.DHTL_AGENT_T[l])return window.DHTL_AGENT_T[l]}catch(e){}return null}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(s){return (s||"").toLowerCase()}

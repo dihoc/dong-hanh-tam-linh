@@ -9,8 +9,7 @@ var _segTR=location.pathname.split("/")[1];
 var _worldTR=_segTR==="en"?"en":_segTR==="cn"?"zh":"vi";
 var _wprefixTR=_worldTR==="en"?"/en/":_worldTR==="zh"?"/cn/":"/";
 var _serverLangTR=_worldTR==="zh"?"zh-tw":_worldTR;
-if(_worldTR==="vi"){try{var _qTR=new URLSearchParams(location.search).get("lang");
- if(_qTR==="en")_serverLangTR="en";else if(_qTR==="zh"||_qTR==="zh-tw")_serverLangTR="zh-tw";}catch(e){}}
+/*loaiTiengAnh0543: luan trang Viet gui tieng Viet*/
 var SUGGESTIONS={
  dream:["Hình ảnh nào trong mơ thầy thấy quan trọng nhất?","Giấc mơ này nhắc con điều gì trong tuần này?","Con nên làm gì để ngủ yên hơn?"],
  cards:["Ba lá này, điều gì làm lòng con nặng nhất?","Con nên quyết việc này khi nào thì nhẹ lòng?","Bước nhỏ đầu tiên thầy khuyên con là gì?"],

@@ -239,16 +239,12 @@
     }
   };
 
-  function lang() { /*kiemKhach1425: ?lang= truoc, tieng luu hong khong keo ve tieng Viet*/
-    var cand = [];
-    try { cand.push(new URLSearchParams(location.search).get('lang') || ''); } catch (e) {}
-    cand.push(document.documentElement.lang || '');
-    try { cand.push(localStorage.getItem('dhtl_lang') || ''); } catch (e) {}
-    for (var i = 0; i < cand.length; i++) {
-      var l = String(cand[i] || '').toLowerCase();
-      if (STR[l]) return l;
-      if (STR[l.slice(0, 2)]) return l.slice(0, 2);
-    }
+  function lang() { /*loaiTiengAnh0543: goc chi tieng Viet, /en/ tieng Anh, /cn/ tieng Hoa*/
+    try { var seg = location.pathname.split('/')[1];
+      if (seg === 'en') return 'en';
+      if (seg === 'cn') return STR.zh ? 'zh' : 'vi';
+      try { localStorage.removeItem('dhtl_lang'); } catch (e) {}
+    } catch (e) {}
     return 'vi';
   }
   var t = STR[lang()];

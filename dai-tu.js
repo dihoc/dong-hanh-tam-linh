@@ -7,9 +7,7 @@ var path=location.pathname;
 /*tach3TheGioi2212: 3 the gioi rieng, lang tu pathname, link o lai the gioi*/
 var _seg=path.split("/")[1];
 var world=_seg==="en"?"en":_seg==="cn"?"zh":"vi";
-var lang=world;
-if(world==="vi"){try{var _q=new URLSearchParams(location.search).get("lang");
- if(_q==="en")lang="en";else if(_q==="zh"||_q==="zh-tw")lang="zh";}catch(e){}}
+var lang=world;/*loaiTiengAnh0543*/
 var root=world==="en"?"/en/":world==="zh"?"/cn/":"/";
 var inSub=/^\/(baiviet|en\/article|cn\/article)\//.test(path);
 var DT={
@@ -116,9 +114,7 @@ var API="https://api.lll.vn";
   luan gui may chu zh-tw cho /cn/ (may luan chua co zh gian the)*/
 var _seg2=location.pathname.split("/")[1];
 var world=_seg2==="en"?"en":_seg2==="cn"?"zh":"vi";
-var lang=world;
-if(world==="vi"){try{var _q2=new URLSearchParams(location.search).get("lang");
- if(_q2==="en")lang="en";else if(_q2==="zh"||_q2==="zh-tw")lang="zh";}catch(e){}}
+var lang=world;/*loaiTiengAnh0543*/
 var wprefix=world==="en"?"/en/":world==="zh"?"/cn/":"/";
 var serverLang=world==="zh"?"zh-tw":lang;
 var T={

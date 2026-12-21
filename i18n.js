@@ -99,8 +99,7 @@ var orig=new WeakMap(),origPh=new WeakMap(),origAt=new WeakMap();
   khong doc dhtl_lang (tieng luu cu khong keo trang Viet sang Anh/Hoa)*/
 function cur(){try{var seg=location.pathname.split('/')[1];
  if(seg==='en')return 'en';if(seg==='cn')return 'zh';
- var q=new URLSearchParams(location.search).get('lang');
- if(q==='en')return 'en';if(q==='zh'||q==='zh-tw')return 'zh';}catch(e){}return 'vi'}
+ try{localStorage.removeItem('dhtl_lang')}catch(e){}}catch(e){}return 'vi'}/*loaiTiengAnh0543*/
 /* Cau dong co so do: tu dien khop nguyen van khong bat duoc, dich theo mau.
    Chi dich cau may dem khuon mat + nhan o giua bang la so; ten rieng
    (nap am, sao, cung) giu nguyen tieng Viet nhu ten chuyen nganh. */
