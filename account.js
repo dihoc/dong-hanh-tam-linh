@@ -478,7 +478,7 @@
         if (wait) emailEl.value = wait;
         var _pd = localStorage.getItem('dhtl_fu_pending');
         var _coCauHoi = false;
-        try { var _pj = JSON.parse(_pd || 'null'); _coCauHoi = !!(_pj && _pj.q && String(_pj.q).trim()); }
+        try { var _pj = JSON.parse(_pd || 'null'); _coCauHoi = !!(_pj && _pj.q && String(_pj.q).trim() && (!_pj.ts || Date.now() - _pj.ts < 86400000)); if (_pj && _pj.ts && Date.now() - _pj.ts >= 86400000) localStorage.removeItem('dhtl_fu_pending'); } /*kiemKhach0919: cau hoi cho qua 24h khong con bao giu nguyen, xoa khoi may*/
         catch (e) { _coCauHoi = !!(_pd && _pd.trim()); }
         if (_coCauHoi) /*kiemKhach0509: chi bao giu cau hoi khi that co cau hoi*/
           document.getElementById('acctPendingNote').hidden = false;
@@ -603,7 +603,7 @@
       var back = document.getElementById('acctBack');
       try {
         var pd = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
-        if (pd && (pd.q || pd.page)) {
+        if (pd && (pd.q || pd.page) && (!pd.ts || Date.now() - pd.ts < 86400000)) { /*kiemKhach0919: nut quay lai chi khi cau hoi cho con trong 24h*/
           var page = (pd.page === 'index.html' || pd.page === 'hoi-thay.html') ? pd.page : 'hoi-thay.html';
           back.innerHTML = '<div class="tk-back"><b>Câu hỏi của con thầy vẫn giữ nguyên</b>' +
             '<p>Con quay lại là hỏi tiếp ngay nhé.</p>' +

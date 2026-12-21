@@ -305,15 +305,16 @@ function render(){try{var _co=load('dhtl_journal').length>0;document.getElementB
   try{localStorage.setItem(khoa,JSON.stringify(a))}catch(e){}
   render();$('saveNote').textContent='Con chọn cảm xúc thôi cũng được, viết thêm là tuỳ con. Nhật ký chỉ lưu trên máy này.';$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi nhé.';try{document.dispatchEvent(new CustomEvent('dhtl-nhat-ky-doi'))}catch(e){}/*kiemKhach0017: xoa xong khong con loi bao da luu mau thuan*/}})}
 
+function tenNutNhatKy(){var r=document.querySelector('input[name="p3mode"]:checked');var m=r?r.value:'rieng';return m==='khongluu'?'Viết xong, không lưu lại':(m==='gui'?'Xem trước đoạn gửi cho thầy':'Lưu nhật ký');}/*kiemKhach0919: loi bao goi dung ten nut theo che do, dung khong luu khong bao bam Luu*/
 $('moods').querySelectorAll('.mood').forEach(function(b){b.onclick=function(){
  /*kiemKhach2253: bam lai cam xuc dang chon de bo chon*/
  if(selected===b.getAttribute('data-mood')){selected='';
   $('moods').querySelectorAll('.mood').forEach(function(x){x.setAttribute('aria-pressed','false')});
-  $('saveNote').style.removeProperty('color');$('saveNote').style.removeProperty('font-weight');$('saveNote').textContent='Con chưa chọn cảm xúc cũng không sao, viết vài dòng rồi bấm Lưu nhật ký nhé.';return}
+  $('saveNote').style.removeProperty('color');$('saveNote').style.removeProperty('font-weight');$('saveNote').textContent='Con chưa chọn cảm xúc cũng không sao, viết vài dòng rồi bấm '+tenNutNhatKy()+' nhé.';return}
  selected=b.getAttribute('data-mood');
  $('moods').querySelectorAll('.mood').forEach(function(x){
   x.setAttribute('aria-pressed',x===b?'true':'false')});
- $('saveNote').style.removeProperty('color');$('saveNote').style.removeProperty('font-weight');$('saveNote').textContent='Hôm nay con thấy '+selected.toLowerCase()+'. Con viết thêm vài dòng nếu muốn, rồi bấm Lưu nhật ký nhé.'}});
+ $('saveNote').style.removeProperty('color');$('saveNote').style.removeProperty('font-weight');$('saveNote').textContent='Hôm nay con thấy '+selected.toLowerCase()+'. Con viết thêm vài dòng nếu muốn, rồi bấm '+tenNutNhatKy()+' nhé.'}});
 
 $('saveBtn').onclick=function(){
  var t=$('jText').value.trim();
@@ -365,14 +366,14 @@ function luuNhap(){try{var m=document.querySelector('#moods .mood[aria-pressed="
  else localStorage.removeItem('dhtl_journal_draft');
  /*kiemKhach1532: xoa trang chu thi loi bao giu nhap phai doi ngay, khong bao giu dong viet do tren o trong*/
  var n=document.getElementById('saveNote');
- if(n&&t.value.trim()&&(n.textContent.indexOf('chọn cảm xúc của hôm nay trước')>=0||n.textContent.indexOf('chưa chọn cảm xúc và chưa viết')>=0)){n.style.removeProperty('color');n.style.removeProperty('font-weight');n.textContent='Con viết rồi, bấm Lưu nhật ký khi con sẵn sàng nhé.'}/*kiemKhach2138: go chu thi loi bao trong phai doi ngay*/
- if(n&&n.textContent.indexOf('viết dở')>=0)n.textContent=t.value.trim()?'Thầy giữ nguyên dòng con viết dở lần trước rồi. Con viết tiếp hoặc bấm Lưu nhật ký nhé.':(m?'Thầy giữ nguyên cảm xúc con đã chọn lần trước rồi. Con viết thêm hoặc bấm Lưu nhật ký nhé.':'');}catch(e){}}
+ if(n&&t.value.trim()&&(n.textContent.indexOf('chọn cảm xúc của hôm nay trước')>=0||n.textContent.indexOf('chưa chọn cảm xúc và chưa viết')>=0)){n.style.removeProperty('color');n.style.removeProperty('font-weight');n.textContent='Con viết rồi, bấm '+tenNutNhatKy()+' khi con sẵn sàng nhé.'}/*kiemKhach2138: go chu thi loi bao trong phai doi ngay*/
+ if(n&&n.textContent.indexOf('viết dở')>=0)n.textContent=t.value.trim()?'Thầy giữ nguyên dòng con viết dở lần trước rồi. Con viết tiếp hoặc bấm '+tenNutNhatKy()+' nhé.':(m?'Thầy giữ nguyên cảm xúc con đã chọn lần trước rồi. Con viết thêm hoặc bấm '+tenNutNhatKy()+' nhé.':'');}catch(e){}}
 t.addEventListener('input',luuNhap);
 document.querySelectorAll('#moods .mood').forEach(function(b){b.addEventListener('click',function(){setTimeout(luuNhap,0)});});
 try{var d=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null');
  if(d&&(d.t||d.m)){if(d.t)t.value=d.t;
   if(d.m){var b=document.querySelector('#moods .mood[data-mood="'+d.m+'"]');if(b)b.click();}
-  var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'Thầy giữ nguyên dòng con viết dở lần trước rồi. Con viết tiếp hoặc bấm Lưu nhật ký nhé.':'Thầy giữ nguyên cảm xúc con đã chọn lần trước rồi. Con viết thêm hoặc bấm Lưu nhật ký nhé.';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}
+  var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'Thầy giữ nguyên dòng con viết dở lần trước rồi. Con viết tiếp hoặc bấm '+tenNutNhatKy()+' nhé.':'Thầy giữ nguyên cảm xúc con đã chọn lần trước rồi. Con viết thêm hoặc bấm '+tenNutNhatKy()+' nhé.';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}
 })();</script><script src="share.js?v=20261221kiemKhach0832" defer></script><script>/*docx19p3-nhatky*/
 function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
  var raw=(s||'').toLowerCase();
