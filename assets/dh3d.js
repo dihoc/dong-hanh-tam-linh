@@ -30,10 +30,13 @@ function init(cv, mini) {
   /*canhChinh0734: ong tro xoa khoi khung dau, khong bao gio hien lai;
     canh chinh altarStill hien ngay, 3D sang thi phu len, den/loi thi
     an canvas de altarStill van la canh chinh, khong den trong*/
+  /*banTho3DGoc0755: canh 3D goc la canh chinh duy nhat, canvas luon
+    hien opacity 1, khong cong diem anh, khong anh/hoat hinh tinh.
+    v=true chi ghi trang thai loi, khong an canvas (nen son mai sau).*/
   const fbShow = v => { if (!isTube) return; _fbShown = false;
     if (_fb) { _fb.style.display = "none"; }
     cv.style.zIndex = "1"; cv.style.pointerEvents = "none";
-    cv.style.opacity = v ? "0" : "0.95";
+    cv.style.opacity = "1"; cv.style.display = "";
     document.body.classList.toggle("xam3d-on", !v);
     document.body.classList.toggle("xam3d-fail", v); };
   /*ongSang0721: doc diem anh that ngay sau render (cung luot, buffer chua bi xoa).
@@ -55,7 +58,7 @@ function init(cv, mini) {
       return bright >= 16;
     } catch (e) { return false; }
   };
-  const fbSync = () => fbShow(!canvasBright());
+  const fbSync = () => fbShow(false); /*banTho3DGoc0755 bo cong sang*/
   const bowlHidden = isTube && !isAltar;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer; /*xam3d1824: iPhone loi WebGL mot lan khong roi du phong vinh vien, thu lai nhe hon*/
@@ -68,7 +71,7 @@ function init(cv, mini) {
   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ctxLost=true; /*xam3d1824*/
     const ext=renderer.getContext().getExtension("WEBGL_lose_context");
     setTimeout(()=>{ try{ ext&&ext.restoreContext(); }catch(_){} },700);
-    setTimeout(()=>{ if(ctxLost){ fbShow(true); cv.style.display="none"; } },3500);});
+    setTimeout(()=>{ if(ctxLost){ fbShow(true); } },3500); /*banTho3DGoc0755 khong an canvas*/});
   cv.addEventListener("webglcontextrestored",()=>{ctxLost=false;cv.style.display="";
     fbShow(true); /*ongDuPhong0717 cho khung ve lai moi an du phong*/
     lastRW=0;lastRH=0;lastRD=0;resize();kick();});
