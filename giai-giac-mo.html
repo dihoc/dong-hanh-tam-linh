@@ -134,7 +134,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <script>/*toolReading2104*/
 (function(){"use strict";
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
-var KIND="dream",API="https://api.lll.vn";
+window.__dhCrisis1759=dhCrisis1140;var KIND="dream",API="https://api.lll.vn";
 var go=document.getElementById("toolGo"),msg=document.getElementById("toolMsg"),
 result=document.getElementById("toolResult");
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){
@@ -224,4 +224,25 @@ r.parentNode.insertBefore(note,r);
 function anCu(){if(r.innerHTML.trim()&&r.style.display!=="none"){r.style.display="none";note.style.display="block";}}
 f.addEventListener("input",anCu);
 /*kiemKhach0814: chi hien lai khi luan moi that su ve, xem lai loi thi luan cu van an*/new MutationObserver(function(){if(r.innerHTML.trim()){r.style.display="";note.style.display="none";}}).observe(r,{childList:true});
-})();</script><style>/*kiemKhach1238b*/body:not(.homeApp) main section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}</style><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0328--><script>/*kiemKhach0640: o thieu/sai vien do + aria-invalid, go tiep xoa vien o do*/(function(){var go=document.getElementById('toolGo');if(!go)return;function red(f){if(!f)return;f.style.setProperty('border','3px solid #A33E22','important');f.setAttribute('aria-invalid','true');}function clear(f){if(!f)return;f.style.removeProperty('border');f.style.removeProperty('border-color');f.style.removeProperty('border-width');f.removeAttribute('aria-invalid');}var ids=['dreamText','cardText','numDay','numMonth','numYear'];ids.forEach(function(id){var f=document.getElementById(id);if(f)f.addEventListener('input',function(){clear(f);});});go.addEventListener('click',function(){['dreamText','cardText'].forEach(function(id){var f=document.getElementById(id);if(!f)return;var t=f.value.trim();if(!t||t.split(/\s+/).filter(Boolean).length<4)red(f);else clear(f);});var d=document.getElementById('numDay'),m=document.getElementById('numMonth'),y=document.getElementById('numYear');if(d&&m&&y){var pairs=[[d,d.value.trim()],[m,m.value.trim()],[y,y.value.trim()]];var missing=pairs.some(function(pair){return !pair[1]||parseInt(pair[1],10)===0;});if(missing)pairs.forEach(function(pair){if(!pair[1]||parseInt(pair[1],10)===0)red(pair[0]);else clear(pair[0]);});}});})();</script></body></html>
+})();</script><style>/*kiemKhach1238b*/body:not(.homeApp) main section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}</style><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0328--><script>/*kiemKhach0640: o thieu/sai vien do + aria-invalid, go tiep xoa vien o do*/(function(){var go=document.getElementById('toolGo');if(!go)return;function red(f){if(!f)return;f.style.setProperty('border','3px solid #A33E22','important');f.setAttribute('aria-invalid','true');}function clear(f){if(!f)return;f.style.removeProperty('border');f.style.removeProperty('border-color');f.style.removeProperty('border-width');f.removeAttribute('aria-invalid');}var ids=['dreamText','cardText','numDay','numMonth','numYear'];ids.forEach(function(id){var f=document.getElementById(id);if(f)f.addEventListener('input',function(){clear(f);});});go.addEventListener('click',function(){['dreamText','cardText'].forEach(function(id){var f=document.getElementById(id);if(!f)return;var t=f.value.trim();if(!t||t.split(/\s+/).filter(Boolean).length<4)red(f);else clear(f);});var d=document.getElementById('numDay'),m=document.getElementById('numMonth'),y=document.getElementById('numYear');if(d&&m&&y){var pairs=[[d,d.value.trim()],[m,m.value.trim()],[y,y.value.trim()]];var missing=pairs.some(function(pair){return !pair[1]||parseInt(pair[1],10)===0;});if(missing)pairs.forEach(function(pair){if(!pair[1]||parseInt(pair[1],10)===0)red(pair[0]);else clear(pair[0]);});}});})();</script><script>/*kiemKhach1759: het khung hoang an hop 115 + khoi phuc chia se, o sai focus dung o*/
+(function(){var cr=document.getElementById("toolCrisis"),res=document.getElementById("toolResult"),msg=document.getElementById("toolMsg"),go=document.getElementById("toolGo");
+function shareSec(){var s=document.querySelector("[data-dh-share]");return s?(s.closest?s.closest("section"):s.parentNode):null;}
+function syncShare(){var sec=shareSec();if(!sec||!cr)return;if(!cr.hidden){sec.dataset.kk1759="1";sec.style.display="none";}else if(sec.dataset.kk1759){delete sec.dataset.kk1759;sec.style.display="";}}
+if(cr&&window.MutationObserver)new MutationObserver(syncShare).observe(cr,{attributes:true,attributeFilter:["hidden"]});
+syncShare();
+["dreamText","cardText"].forEach(function(id){var f=document.getElementById(id);if(!f)return;f.addEventListener("input",function(){
+ if(cr&&!cr.hidden&&window.__dhCrisis1759&&!window.__dhCrisis1759(f.value)){cr.hidden=true;
+  var note=document.getElementById("staleNote0211");
+  if(note&&res&&res.innerHTML.trim())note.style.display="block";/*kiemKhach1759: du kien da doi, luan cu van an kem loi bao*/
+ }});});
+if(go)go.addEventListener("click",function(){setTimeout(function(){
+ if(cr&&!cr.hidden)return;/*kiemKhach1759: khung hoang thi hop 115 truoc, khong keo focus ve o ke*/
+ if(!msg||!msg.textContent.trim())return;
+ var ids=["dreamText","cardText","numDay","numMonth","numYear"];
+ for(var i=0;i<ids.length;i++){var f=document.getElementById(ids[i]);if(!f)continue;
+  var t=f.value.trim();
+  var bad=(ids[i]==="dreamText"||ids[i]==="cardText")?(!t||t.split(/\s+/).filter(Boolean).length<4):(!t||parseInt(t,10)===0);
+  if(bad){try{f.focus({preventScroll:true});}catch(e){f.focus();}return;}}
+},80);});
+})();
+</script></body></html>

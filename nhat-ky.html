@@ -300,17 +300,20 @@ function entries(){
   title:String(x.q||'')||'Điều con đã kể',mood:'',topic:topicOf(String(x.q||''))}});/*kiemKhach1618*/
  return j.concat(r).sort(function(a,b){
   return (new Date(b.at).getTime()||0)-(new Date(a.at).getTime()||0)}).slice(0,30)}
-function render(){try{var _co=load('dhtl_journal').length>0;document.getElementById('exportBtn').disabled=!_co;var _ew=document.getElementById('exportWhy');if(_ew)_ew.hidden=_co;}catch(e){}/*kiemKhach0643+1643*/
+function render(){try{var _dr=null;try{_dr=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null')}catch(e){}var _co=load('dhtl_journal').length>0||!!(_dr&&typeof _dr==='object'&&(_dr.t||_dr.m));/*kiemKhach1755: chi co nhap cung tai ban sao duoc*/document.getElementById('exportBtn').disabled=!_co;var _ew=document.getElementById('exportWhy');if(_ew)_ew.hidden=_co;}catch(e){}/*kiemKhach0643+1643*/
  var list=entries(),el=$('entryList');
  if(!list.length){el.innerHTML='<p class="note">Góc nhỏ của con còn trống. Hôm nay con chọn cảm xúc đầu tiên nhé, vài chữ thôi cũng quý.</p>';return}
  el.innerHTML=list.map(function(x){
   var pill=x.mood?'<span class="pill '+(MOOD_CLASS[x.mood]||'peace')+'">'+esc(x.mood)+'</span>':'';
-  var del='<button class="del" type="button" data-del="'+x.kind+':'+x.idx+'">Xoá dòng này</button>';
+  var del='<button class="del" type="button" data-del="'+x.kind+':'+x.idx+'" data-sig="'+encodeURIComponent((x.at||x.date||'')+'|'+x.title)+'">Xoá dòng này</button>';/*kiemKhach1755*/
   return '<div class="entry"><div><b>'+esc(x.title)+'</b><small>'+
    esc(fmtDate(x.at||x.date))+' · '+esc(x.topic)+'</small>'+del+'</div>'+pill+'</div>'}).join('');
  el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){/*kiemKhach0231: xoa hai buoc, cham dau chi hoi lai, cham hai moi xoa han*/if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Con chắc chưa? Bấm lại để xoá hẳn';b.style.setProperty('background','#A33E22','important');b.style.setProperty('color','#fff','important');/*kiemKhach0231b: chu xac nhan kem tren nen son, CSS .del color!important de inline thuong*/var _huy=document.createElement('button');_huy.type='button';_huy.className='del';_huy.textContent='Giữ lại';_huy.style.cssText='min-height:52px;margin-left:8px';b.after(_huy);/*kiemKhach0116: nut huy ro rang canh nut xac nhan xoa*/var _disarm=function(){delete b.dataset.armed;b.textContent='Xoá dòng này';b.style.setProperty('background','transparent','important');b.style.setProperty('color','#A33E22','important');if(_huy.isConnected)_huy.remove()};_huy.onclick=_disarm;setTimeout(function(){if(b.isConnected&&b.dataset.armed)_disarm()},12000);return}/*kiemKhach1532: 12 giay cho khach doc ky nut xoa hai buoc*/
   var p=b.getAttribute('data-del').split(':'),khoa=p[0]==='journal'?'dhtl_journal':'dhtl_readings';
-  var a=load(khoa);a.splice(Number(p[1]),1);
+  var a=load(khoa);var _cur=a[Number(p[1])];if(!_cur||typeof _cur!=='object')_cur={};
+  var _sig=p[0]==='journal'?((_cur.at||_cur.d||'')+'|'+(String(_cur.t||_cur.text||'').trim()||('Hôm nay con thấy '+String(_cur.m||_cur.mood||'').toLowerCase()))):((_cur.d||'')+'|'+(String(_cur.q||'')||'Điều con đã kể'));
+  if(encodeURIComponent(_sig)!==b.getAttribute('data-sig')){render();$('footNote').textContent='Danh sách vừa thay đổi nên thầy chưa xoá dòng nào cả. Con xem lại rồi bấm xoá đúng dòng con muốn nhé.';return}/*kiemKhach1755: danh sach doi thi khong xoa nham dong*/
+  a.splice(Number(p[1]),1);
   var _delOk=true;try{localStorage.setItem(khoa,JSON.stringify(a))}catch(e){_delOk=false}/*kiemKhach1325: xoa hong khong bao da xoa*/
   if(!_delOk){$('footNote').textContent='Thầy chưa xoá được dòng đó trên máy này con ạ. Dòng vẫn còn nguyên, con thử lại sau ít phút giúp thầy nhé.';return}
   render();$('saveNote').textContent='Con chọn cảm xúc thôi cũng được, viết thêm là tuỳ con. Nhật ký chỉ lưu trên máy này.';$('footNote').textContent='Thầy đã xoá dòng đó giúp con rồi nhé.';try{document.dispatchEvent(new CustomEvent('dhtl-nhat-ky-doi'))}catch(e){}/*kiemKhach0017: xoa xong khong con loi bao da luu mau thuan*/}})}
@@ -357,6 +360,7 @@ $('clearBtn').onclick=function(){
  if(p){p.scrollIntoView({behavior:'smooth',block:'start'});
   $('footNote').textContent='Con xem từng phần ở mục dưới rồi chọn phần muốn xoá nhé.'}};
 document.addEventListener('dhtl-du-lieu-da-xoa',function(){render()});
+window.addEventListener('storage',function(e){if(!e.key||['dhtl_journal','dhtl_readings','dhtl_journal_draft'].indexOf(e.key)>=0)render()});/*kiemKhach1755*/
 
 /*banC2001: header/authBtn/menuBtn da go gon1819, render() phai chay ca khi da dang nhap*/
 render();
@@ -465,5 +469,6 @@ function doi1432(){if(pv&&!pv.hidden)pv.hidden=true;
  if(cr&&!cr.hidden&&txt&&!p3NguyCap(txt.value)){cr.hidden=true;var sh=document.querySelector('[data-dh-share]');if(sh)sh.style.display='';}}
 if(txt)txt.addEventListener('input',doi1432);
 document.querySelectorAll('input[name="p3mode"]').forEach(function(r){r.addEventListener('change',doi1432);});
-document.querySelectorAll('#moods .mood').forEach(function(b){b.addEventListener('click',doi1432);});})();
+document.querySelectorAll('#moods .mood').forEach(function(b){b.addEventListener('click',doi1432);});
+if(txt&&cr&&typeof p3NguyCap==='function'&&p3NguyCap(txt.value)){try{localStorage.removeItem('dhtl_journal_draft')}catch(e){}cr.hidden=false;var _sh=document.querySelector('[data-dh-share]');if(_sh)_sh.style.display='none';var _n=document.getElementById('saveNote');if(_n)_n.textContent='Thầy ở đây với con. Con đừng ở một mình lúc này nhé.';cr.scrollIntoView({behavior:'smooth',block:'center'});}/*kiemKhach1755: nhap cu khung hoang thi hop 115 truoc moi goi y*/})();
 </script></body></html>
