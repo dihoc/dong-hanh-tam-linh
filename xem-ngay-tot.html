@@ -105,6 +105,7 @@ function compose(){
  if(han&&khongHan)return loi("Con vừa ghi hạn bắt buộc vừa đánh dấu không có hạn. Con giữ lại một ý đúng với việc của con giúp thầy nhé, thầy chưa tự bỏ ý nào đâu.",$("ngayHan"));
  if(han&&han<tu)return loi("Hạn bắt buộc con ghi đang trước khoảng ngày con làm được. Thầy giữ nguyên như con ghi, con kiểm lại giúp thầy nhé.",$("ngayHan"));
  if(nam&&!/^(19|20)\d{2}$/.test(nam))return loi("Năm sinh con ghi chỉ cần bốn chữ số thôi, ví dụ 1990. Thầy giữ nguyên như con ghi, con sửa lại giúp thầy nhé.",$("ngayNamSinh"));
+ if(nam&&+nam>new Date().getFullYear())return loi("Năm sinh con ghi đang ở tương lai, người chính chưa sinh nên thầy chưa chọn ngày theo năm đó được. Thầy giữ nguyên như con ghi, con kiểm lại năm sinh giúp thầy nhé.",$("ngayNamSinh"));/*kiemKhach0800*/
  var viecTxt=viec==="Việc khác"?khac:viec;
  var basis="Việc: "+viecTxt+". Nơi: "+noi+". Khoảng ngày dương lịch con làm được: từ "+vn(tu)+" đến "+vn(den)+"."
   +(am?" Ngày âm lịch con đang nhắm: "+am+(nhuan?", thuộc tháng nhuận":"")+".":" Con chưa nhắm ngày âm lịch nào.")
@@ -172,4 +173,4 @@ toggleNgay();
   }catch(e){}
 })();
 </script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email):"Tài khoản của con";}}catch(e){}</script><script src="ui.js?v=20261221kiemKhach0551" data-base="" defer></script><script>/* Tai i18n.js theo nhu cau: chi khi khach chon tieng khac */(function(){var LIVE={en:1,th:1,ko:1,ja:1,es:1};var q=new URLSearchParams(location.search).get("lang");var cur="vi";try{cur=localStorage.getItem("dhtl_lang")||"vi"}catch(e){}if(LIVE[q]||LIVE[cur]){var sc=document.createElement("script");sc.src="i18n.js?v=20261216q";document.body.appendChild(sc)}})();</script>
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach0128" defer></script><script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script src="pwa.js?v=20261219banB2005" defer></script><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--></body></html>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261221kiemKhach0720" defer></script><script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script src="pwa.js?v=20261219banB2005" defer></script><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--></body></html>

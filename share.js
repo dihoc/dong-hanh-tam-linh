@@ -75,16 +75,16 @@
     if(!bar.querySelector('a[href*="facebook.com/sharer"]'))
       grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),target:"_blank",rel:"noopener"},dhT().fb,"#1877f2"),grid.firstChild);
     /*mattPocock1955: nut Facebook tinh trong HTML phai nhan lai href theo shareUrl() de khong mat ma moi*/
-    var fb=bar.querySelector('a[href*="facebook.com/sharer"]');if(fb)fb.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());
+    var fb=bar.querySelector('a[href*="facebook.com/sharer"]');/*kiemKhach0720: chi ghi khi that doi, ghi vo dieu kien kich MutationObserver lap vo han sap trang*/if(fb){var _fu="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());if(fb.href!==_fu)fb.href=_fu;}
     if(!bar.querySelector("[data-dh-zalo]"))grid.appendChild(mk("button",{type:"button","data-dh-zalo":""},dhT().zl,"#0068ff"));
     if(!bar.querySelector("[data-dh-tiktok]"))grid.appendChild(mk("button",{type:"button","data-dh-tiktok":""},dhT().tt,"#173831"));
     if(!bar.querySelector("[data-dh-copy]"))grid.appendChild(mk("button",{type:"button","data-dh-copy":""},dhT().cp,"#8c2f22"));
     /*kiemKhach0128: nut tinh trong HTML cung doi nhan theo tieng trang*/
-    var _t=dhT();var _fb=bar.querySelector('a[href*="facebook.com/sharer"]');if(_fb)_fb.textContent=_t.fb;
-    var _zl=bar.querySelector("[data-dh-zalo]");if(_zl)_zl.textContent=_t.zl;
-    var _tt=bar.querySelector("[data-dh-tiktok]");if(_tt)_tt.textContent=_t.tt;
-    var _cp=bar.querySelector("[data-dh-copy]");if(_cp)_cp.textContent=_t.cp;
-    var _hd=bar.querySelector(":scope > div");if(_hd&&!_hd.querySelector("a,button"))_hd.textContent=_t.title;
+    var _t=dhT();var _fb=bar.querySelector('a[href*="facebook.com/sharer"]');if(_fb&&_fb.textContent!==_t.fb)_fb.textContent=_t.fb;
+    var _zl=bar.querySelector("[data-dh-zalo]");if(_zl&&_zl.textContent!==_t.zl)_zl.textContent=_t.zl;
+    var _tt=bar.querySelector("[data-dh-tiktok]");if(_tt&&_tt.textContent!==_t.tt)_tt.textContent=_t.tt;
+    var _cp=bar.querySelector("[data-dh-copy]");if(_cp&&_cp.textContent!==_t.cp)_cp.textContent=_t.cp;
+    var _hd=bar.querySelector(":scope > div");if(_hd&&!_hd.querySelector("a,button")&&_hd.textContent!==_t.title)_hd.textContent=_t.title;
     if(!bar.querySelector("[data-dh-share-msg]")){var m=document.createElement("div");m.setAttribute("data-dh-share-msg","");m.setAttribute("aria-live","polite");m.style.cssText="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:inherit;opacity:.92";bar.appendChild(m);}
   }
   window.dhShareBind = function (root) {

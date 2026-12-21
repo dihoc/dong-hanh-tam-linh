@@ -9,10 +9,14 @@
 <p class="lienket"><a href="hoi-thay.html">Hỏi thầy thêm về việc của con · Lượt đầu miễn phí, hỏi thêm 10 điểm</a> · <a href="xem-que.html">Xem các cách xem khác</a></p>
 <div data-dh-share="Nhìn lại lòng mình — Đồng Hành Tâm Linh"></div>
 <footer><p><a href="gioi-thieu.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Giới thiệu</a></p><p style="font-size:12px;opacity:.75">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer><!--kiemKhach2051--></main>
-<script src="ui.js?v=20261221kiemKhach0551" defer></script><script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script src="tinh-nang.js?v=20261221kiemKhach0635" defer></script><script src="share.js?v=20261221kiemKhach0128" defer></script>
+<script src="ui.js?v=20261221kiemKhach0551" defer></script><script src="dai-tu.js?v=20261220kiemKhach1655" defer></script><script src="tinh-nang.js?v=20261221kiemKhach0635" defer></script><script src="share.js?v=20261221kiemKhach0720" defer></script>
 <script>/*docx19p3-checkin*/
-function p3NguyCap(s){var nd=(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
- return /tu tu|tu hai|tu sat|muon chet|khong muon song|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay|cat tay/.test(nd);}
+function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
+ var raw=(s||'').toLowerCase();
+ if(['tự tử','tự sát','làm hại mình','tự hại mình'].some(function(w){return raw.indexOf(w)>=0;}))return true;
+ var nd=raw.replace(/từ từ/g,'dan dan').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu tu')return true;
+ return /tu hai|tu sat|muon chet|khong muon song|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay|cat tay/.test(nd);}
 function p3Esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function p3ChuyenChoThay(doan,baoEl){
  /* Không đưa chữ riêng vào địa chỉ trang: sao chép để con tự dán, kèm bản tạm trong phiên này. */
@@ -33,13 +37,15 @@ var P3_LOI={vui:'Lòng con đang sáng. Con giữ niềm vui này bằng một v
 function p3Mode(){var r=document.querySelector('input[name="p3mode"]:checked');return r?r.value:'rieng';}
 function p3AnBanThem(){['.gia','.lienket'].forEach(function(s){var e=document.querySelector(s);if(e)e.style.display='none';});
  var sh=document.querySelector('[data-dh-share]');if(sh)sh.style.display='none';}
+function p3HienBanThem(){/*kiemKhach0756*/['.gia','.lienket'].forEach(function(s){var e=document.querySelector(s);if(e)e.style.display='';});
+ var sh=document.querySelector('[data-dh-share]');if(sh)sh.style.display='';}
 function p3Checkin(){
  var m=document.querySelector('input[name="cam"]:checked');
  var ghi=((document.getElementById('ghiChu')||{}).value||'').trim().slice(0,200);
  var pv=document.getElementById('p3Preview'),cr=document.getElementById('p3Crisis'),kq=document.getElementById('kq');
- if(p3NguyCap(ghi)){pv.hidden=true;cr.hidden=false;p3AnBanThem();
+ if(p3NguyCap(ghi)){pv.hidden=true;kq.hidden=true;cr.hidden=false;p3AnBanThem();
   cr.scrollIntoView({behavior:'smooth',block:'center'});return;}
- cr.hidden=true;
+ cr.hidden=true;p3HienBanThem();
  if(!m){kq.innerHTML='<p style="color:#B3261E;font-weight:700">Con chọn cảm xúc lúc này giúp thầy nhé.</p>';
   kq.hidden=false;kq.scrollIntoView({behavior:'smooth',block:'start'});return;}
  var mode=p3Mode();

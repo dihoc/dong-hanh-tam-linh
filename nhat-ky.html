@@ -265,9 +265,12 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function load(key){try{var a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function saveJournal(a){try{localStorage.setItem('dhtl_journal',JSON.stringify(a.slice(0,100)))}catch(e){}}
-function crisisText(t){t=(t||'').toLowerCase();
- var nd=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
- return /tu tu|tu hai|muon chet|khong muon song|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay/.test(nd)}
+function crisisText(t){/*kiemKhach0815: chuan isCrisis Hoi thay, "tu tu" khong bao oan, cung chuan p3NguyCap*/
+ var raw=(t||'').toLowerCase();
+ if(['tự tử','tự sát','làm hại mình','tự hại mình'].some(function(w){return raw.indexOf(w)>=0;}))return true;
+ var nd=raw.replace(/từ từ/g,'dan dan').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu tu')return true;
+ return /tu hai|tu sat|muon chet|khong muon song|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay|cat tay/.test(nd)}
 function topicOf(q){q=(q||'').toLowerCase();
  if(/việc|công việc|hợp đồng|sếp|kinh doanh|làm ăn/.test(q))return'Công việc';
  if(/tình|yêu|người ấy|duyên|cưới|chia tay/.test(q))return'Tình cảm';
@@ -370,9 +373,13 @@ try{var d=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null');
  if(d&&(d.t||d.m)){if(d.t)t.value=d.t;
   if(d.m){var b=document.querySelector('#moods .mood[data-mood="'+d.m+'"]');if(b)b.click();}
   var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'Thầy giữ nguyên dòng con viết dở lần trước rồi. Con viết tiếp hoặc bấm Lưu nhật ký nhé.':'Thầy giữ nguyên cảm xúc con đã chọn lần trước rồi. Con viết thêm hoặc bấm Lưu nhật ký nhé.';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}
-})();</script><script src="share.js?v=20261221kiemKhach0128" defer></script><script>/*docx19p3-nhatky*/
-function p3NguyCap(s){var nd=(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
- return /tu tu|tu hai|tu sat|muon chet|khong muon song|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay|cat tay/.test(nd);}
+})();</script><script src="share.js?v=20261221kiemKhach0720" defer></script><script>/*docx19p3-nhatky*/
+function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
+ var raw=(s||'').toLowerCase();
+ if(['tự tử','tự sát','làm hại mình','tự hại mình'].some(function(w){return raw.indexOf(w)>=0;}))return true;
+ var nd=raw.replace(/từ từ/g,'dan dan').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu tu')return true;
+ return /tu hai|tu sat|muon chet|khong muon song|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay|cat tay/.test(nd);}
 function p3Esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function p3ChuyenChoThay(doan,baoEl){
  /* Không đưa chữ riêng vào địa chỉ trang: sao chép để con tự dán, kèm bản tạm trong phiên này. */
@@ -411,7 +418,7 @@ function p3ChuyenChoThay(doan,baoEl){
  btn.onclick=function(){
   var t=txt.value.trim(),m=mood();
   if(p3NguyCap(t)){nguyCap();return;}
-  crisis.hidden=true;
+  crisis.hidden=true;var sh=document.querySelector('[data-dh-share]');if(sh)sh.style.display='';/*kiemKhach0756*/
   if(mode()==='rieng'){pv.hidden=true;if(goc)goc.call(btn);return;}
   if(!m&&!t){note.textContent='Con chọn cảm xúc của hôm nay trước nhé, hoặc viết vài dòng cũng được.';return;}
   if(mode()==='khongluu'){pv.hidden=true;xoaNhap();txt.value='';
