@@ -278,6 +278,9 @@ body.homeApp .stage img.still.on{animation-name:kenburnsTop}
 :root{--dh-ease:cubic-bezier(.22,.8,.3,1);--dh-shadow:0 14px 34px rgba(43,33,24,.16)}
 main section,main article,main .card,main .libcard{animation:dhRise .55s var(--dh-ease) both}
 @keyframes dhRise{from{opacity:0;transform:translateY(16px)}}
+/*kiemKhach1222-1118: tieu de + the chia se ro ngay khi tai, khong mo dan*/
+main section:has(h1),main article:has(h1),main section:has([data-dh-share]),main article:has([data-dh-share]){animation:none!important}
+
 main .card,main .libcard,main .que,main .packCard{transition:transform .25s var(--dh-ease),box-shadow .25s var(--dh-ease);transform-style:preserve-3d}
 @media (hover:hover){main .card:hover,main .libcard:hover,main .que:hover{transform:translateY(-4px) rotateX(2deg);box-shadow:var(--dh-shadow)}}
 main button,main .btn,main a.btn{transition:transform .16s ease,box-shadow .16s ease}

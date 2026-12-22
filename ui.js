@@ -287,7 +287,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="/share.js?v=20261222loaiTiengAnh0543"/*tach3TheGioi2212*//*pdfKetQua1625*/;sc.defer=true;
+   var sc=document.createElement("script");sc.src="/share.js?v=20261222videoKhongTreo1046"/*kiemKhach1222-1148*//*tach3TheGioi2212*//*pdfKetQua1625*/;sc.defer=true;
    document.body.appendChild(sc);
   }
  }
@@ -343,10 +343,12 @@ ready(function(){
    if(/(?:^|\/)(baiviet|article)\/?(?:[?#].*)?$/.test(h)&&!/^https?:/.test(h))a.setAttribute("href",warticle);
   });
   var TL={en:["Articles","About","Privacy","Terms","Refunds"],th:["บทความ","เกี่ยวกับเรา","ความเป็นส่วนตัว","เงื่อนไข","การคืนแต้ม"],ko:["글","소개","개인정보","이용 약관","환불"],ja:["記事","私たちについて","プライバシー","利用規約","返金"],es:["Artículos","Nosotros","Privacidad","Términos","Reembolsos"],fil:["Mga artikulo","Tungkol sa amin","Pagkapribado","Mga tuntunin","Refund ng puntos"],fr:["Articles","À propos","Confidentialité","Conditions","Remboursement"],hi:["लेख","हमारे बारे में","गोपनीयता","शर्तें","अंक वापसी"],pt:["Artigos","Sobre nós","Privacidade","Termos","Reembolso"],"zh-tw":["文章","關於我們","隱私","條款","點數退款"],zh:["文章","关于我们","隐私","条款","点数退款"]}[tl]/*tach3TheGioi2212*/||["Bài viết","Giới thiệu","Riêng tư","Điều khoản","Hoàn tiền"];/*kiemKhach0955*/
-  var trio=[[warticle,TL[0]],[wprefix+"gioi-thieu.html",TL[1]],
+  var trio=world==="zh"?[[warticle,TL[0]],[wprefix+"about.html",TL[1]],
+            [wprefix+"privacy.html",TL[2]],[wprefix+"terms.html",TL[3]],
+            [wprefix+"refund.html",TL[4]]]:[[warticle,TL[0]],[wprefix+"gioi-thieu.html",TL[1]],
             [wprefix+"chinh-sach-rieng-tu.html",TL[2]],
             [wprefix+"dieu-khoan.html",TL[3]],
-            [wprefix+"hoan-tien.html",TL[4]]];/*tach3TheGioi2212*/
+            [wprefix+"hoan-tien.html",TL[4]]];/*kiemKhach1222-1105*/
   /*kiemKhach0839b: hang chon tieng href chua ten trang hien tai, khong tinh la link phap ly*/
   var missing=trio.filter(function(L){var f=L[0].replace(/\/$/,"").split("/").pop();/*tach3TheGioi2212*/
    return ![].some.call(foot.querySelectorAll("a[href]"),function(a){
@@ -385,7 +387,7 @@ ready(function(){
 (function(){if(location.pathname==="/"||location.pathname==="/index.html")return;
  function go(){if(!document.querySelector("[data-dh-share]"))return;
   if(document.querySelector('script[src*="share.js"]'))return;
-  var sc=document.createElement("script");sc.src="/share.js?v=20261222loaiTiengAnh0543"/*tach3TheGioi2212*/;sc.defer=true;document.body.appendChild(sc);}
+  var sc=document.createElement("script");sc.src="/share.js?v=20261222videoKhongTreo1046"/*kiemKhach1222-1148*//*tach3TheGioi2212*/;sc.defer=true;document.body.appendChild(sc);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 
 /*lll1213: lll = Lang nghe Luan giai Long an, chan trang trang con, trang chu nguyen*/

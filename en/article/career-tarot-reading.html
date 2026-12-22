@@ -3,7 +3,7 @@
 :root{--paper:#FFFBF3;--paper2:#FFF6E3;--ink:#173831;--muted:#4c5d55;--son:#A33E22;--son-dark:#87311a;--line:#E4D9C4;--gold:#c99b4a;--card:#fffdf8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17.5px;line-height:1.75;padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17.5px;line-height:1.75;padding-bottom:calc(92px + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-text-size-adjust:100%}
 ::selection{background:#f3dfae}
 a{color:var(--son)}
 :focus-visible{outline:2px solid var(--son);outline-offset:3px;border-radius:4px}
@@ -20,7 +20,7 @@ a{color:var(--son)}
 .topnav a.ask:hover{background:var(--son-dark)}
 .wrap{max-width:760px;margin:0 auto;padding:26px 20px 8px}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14.5px;color:var(--muted);margin:0 0 22px}
-.crumbs a{color:var(--son);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:4px 2px;font-weight:600}
+.crumbs a{color:var(--son);text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:4px 2px;font-weight:600}
 .crumbs .sep{color:var(--gold)}
 .crumbs [aria-current]{color:var(--muted)}
 .eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--son)}
@@ -99,12 +99,12 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:26px 20px 3
   footer.site{padding:24px 16px 28px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.rel-card{transition:none}}
-</style><!--kiemKhach0532--></head>
+@media(max-width:480px){.brand-name{display:none}.topnav a.ask{white-space:nowrap;padding:8px 12px;font-size:14.5px}}/*kiemKhach1222-1124*/</style><!--kiemKhach0532--></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="topbar"><div class="topbar-in">
-<a class="brand" href="/en/"><img src="/logo.svg" alt="" width="34" height="34">Calm Heart Guidance</a>
-<nav class="topnav" aria-label="Main"><a class="articles" href="/en/article/">Articles</a><a class="ask" href="/en/hoi-thay.html">Ask</a></nav>
+<a class="brand" href="/en/" aria-label="Calm Heart Guidance"><img src="/logo.svg" alt="" width="34" height="34"><span class="brand-name">Calm Heart Guidance</span></a>
+<nav class="topnav" aria-label="Main"><a class="articles" href="/en/article/">Articles</a><a class="ask" href="/en/hoi-thay.html">Ask &middot; First free, then 10 points</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><a href="/en/article/">Articles</a><span class="sep" aria-hidden="true">&rsaquo;</span><span aria-current="page">Career Tarot Reading</span></nav>

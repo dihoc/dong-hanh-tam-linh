@@ -281,12 +281,12 @@
       .sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
     cand.forEach(function(x){
       if(pickedIdx.length>=5)return;
-      if(pickedTotal+sentences[x.i].length+1>380)return;
+      if(pickedTotal+sentences[x.i].length+1>320)return;/*videoTrietDe1146*/
       pickedIdx.push(x.i);pickedTotal+=sentences[x.i].length+1;
     });
-    for(var j=1;j<sentences.length&&pickedTotal<240;j++){
+    for(var j=1;j<sentences.length&&pickedTotal<200;j++){
       if(pickedIdx.indexOf(j)>=0)continue;
-      if(pickedTotal+sentences[j].length+1>380)continue;
+      if(pickedTotal+sentences[j].length+1>320)continue;
       pickedIdx.push(j);pickedTotal+=sentences[j].length+1;
     }
     pickedIdx.sort(function(a,b){return a-b;});
@@ -365,7 +365,7 @@
     }
     ctx.globalAlpha=1;
     }
-    var weights=scenes.map(function(s){return Math.max(2.2,Math.min(4.8,s.text.length/17));});
+    var weights=scenes.map(function(s){return s.dur1146?s.dur1146:Math.max(14,s.text.length)/14;});/*videoTrietDe1146: nhip canh theo dung tieng tung canh*/
     var wsum=weights.reduce(function(a,b){return a+b;},0),acc=0,idx=0,local=0,dur=sceneTotal,starts=[];
     for(var j=0;j<scenes.length;j++){
       var d=sceneTotal*weights[j]/wsum;starts.push(acc);
@@ -554,8 +554,8 @@
     }
     /* Chang giong doc: tien do chay that + so giay da cho, toi da 2 lan goi
        45 giay, hong thi khach chon duong lui, khong dung 0% im lang. */
-    var voiceBlob=null,decoded0706=null,voiceT0=0;
-    function fetchVoice(attempt){
+    var voiceBlob=null,decoded0706=null,voiceT0=0,playRate1146=1;/*videoTrietDe1146*/
+    function fetchVoice(attempt,text1146){
       if(!voiceT0)voiceT0=Date.now();var t0=voiceT0;
       if(tickTimer)clearInterval(tickTimer);
       tickTimer=setInterval(function(){
@@ -567,13 +567,13 @@
       abortCtrl=(window.AbortController?new AbortController():null);
       var timer=setTimeout(function(){if(abortCtrl)abortCtrl.abort();},45000);
       return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:abortCtrl?abortCtrl.signal:undefined,
-        headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script})})
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text1146||script})})
         .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
         .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");return b;})
         .catch(function(err){
           clearTimeout(timer);
           if(cancelled)throw err;
-          if(attempt<1)return new Promise(function(r){setTimeout(r,5000);}).then(function(){if(cancelled||finishedAll)throw err;return fetchVoice(attempt+1);});
+          if(attempt<1)return new Promise(function(r){setTimeout(r,5000);}).then(function(){if(cancelled||finishedAll)throw err;return fetchVoice(attempt+1,text1146);});
           throw err;
         });
     }
@@ -633,22 +633,63 @@
       if(cancelled||finishedAll)return;
       voiceT0=0;
       if(!actx0||!dest0){showChoice();return;}
-      fetchVoice(0).then(function(blob){
-        if(cancelled||finishedAll)return null;
-        voiceBlob=blob;
+      /*videoTrietDe1146: giong dai mot lan hay hong het duong (kiem live
+        11:48 doan 281 ky tu tra 503, cau ngan tra tieng tot). Nay lay giong
+        tung canh ngan, ghep thanh mot ranh tieng lien tuc kem khoang nghi,
+        nhip chu theo dung tieng tung canh — het nhanh, het lech, het cam. */
+      var buffers=[];
+      function nextScene(i){
+        if(cancelled||finishedAll)return Promise.resolve(null);
+        if(i>=scenes.length)return Promise.resolve(buffers);
+        setPct(Math.round(5+30*i/scenes.length));
+        return fetchVoice(0,scenes[i].text).then(function(blob){
+          if(cancelled||finishedAll)return null;
+          if(i===0)voiceBlob=blob;
+          return decodeVoice(blob);
+        }).then(function(decoded){
+          if(!decoded||cancelled||finishedAll)return null;
+          buffers.push(decoded);
+          return nextScene(i+1);
+        });
+      }
+      nextScene(0).then(function(bufs){
+        if(!bufs||cancelled||finishedAll)return;
         if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
+        var gap=.28,rate=actx0.sampleRate,totalSamples=0;
+        bufs.forEach(function(b,i){
+          scenes[i].dur1146=Math.max(2.6,b.duration+gap);
+          totalSamples+=Math.round(scenes[i].dur1146*rate);
+        });
+        var joined=actx0.createBuffer(1,totalSamples,rate),out=joined.getChannelData(0),off=0;
+        bufs.forEach(function(b,i){
+          var d=b.getChannelData(0),n=Math.min(d.length,Math.round(scenes[i].dur1146*rate));
+          out.set(d.subarray(0,n),off);off+=Math.round(scenes[i].dur1146*rate);
+        });
+        decoded0706=joined;playRate1146=1;
+        total=bufs.reduce(function(a,b,i){return a+scenes[i].dur1146;},0)+2.2;
         setPct(35);say(L.voice+"35%");
-        return decodeVoice(blob);
-      }).then(function(decoded){
-        if(!decoded||cancelled||finishedAll)return;
-        decoded0706=decoded;
         var resumed=actx0.resume?actx0.resume():Promise.resolve();
         return Promise.race([resumed,new Promise(function(r){setTimeout(r,2000);})]).then(function(){
           if(cancelled||finishedAll)return;
-          if(actx0.state!=="running"){showChoice();return;}
-          total=Math.max(8,Math.min(65,decoded.duration+2.2));
           if(!canRec){finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();return;}
-          startRec(true,0);
+          if(actx0.state==="running"){startRec(true,0);return;}
+          say(lang==="en"?"Voice ready. Tap the button below to record the video with sound.":lang==="zh"?"声音已准备好。点下方按钮录制带声音的视频。":"Giọng đã sẵn rồi con nhé. Con bấm nút dưới đây để thầy ghi video có tiếng.");
+          if(liveBox){
+            var recBtn=document.createElement("button");recBtn.type="button";
+            recBtn.textContent=lang==="en"?"Record video with sound":lang==="zh"?"录制带声音的视频":"Ghi video có tiếng";
+            recBtn.style.cssText="display:block;width:100%;min-height:60px;margin-top:10px;padding:10px 14px;box-sizing:border-box;border:0;border-radius:12px;background:#A33E22!important;color:#fff!important;font-size:18px;font-weight:800;cursor:pointer";
+            recBtn.onclick=function(){
+              recBtn.disabled=true;
+              var rp=actx0.resume?actx0.resume():Promise.resolve();
+              Promise.race([rp,new Promise(function(r){setTimeout(r,2000);})]).then(function(){
+                if(cancelled||finishedAll)return;
+                if(actx0.state!=="running"){recBtn.disabled=false;say(L.choice);return;}
+                recBtn.remove();startRec(true,0);
+              });
+            };
+            liveBox.insertBefore(recBtn,cv);
+            recBtn.scrollIntoView({behavior:"smooth",block:"center"});
+          }else showChoice();
         });
       }).catch(function(){
         if(cancelled||finishedAll)return;
@@ -672,7 +713,7 @@
       if(cancelled||finishedAll)return;
       if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
       var pool=withAudio
-        ?["video/mp4","video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm",""]
+        ?["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm",""]/*videoTrietDe1146: chot ro ranh tieng AAC, mp4 tran tren Safari ra video khong tieng*/
         :["video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm",""];
       var candidates=pool.filter(function(m){if(!m)return true;try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}});
       if(candIdx>=candidates.length){
@@ -680,8 +721,18 @@
         finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();return;
       }
       var stream;
-      try{stream=cv.captureStream(30);}catch(e){finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();return;}
-      var vtrack=stream.getVideoTracks?stream.getVideoTracks()[0]:null;
+      /*videoTrietDe1146: goc chay nhanh — captureStream(30) ma con goi
+        requestFrame moi rAF (60-120 lan/giay) + interval goi frame lan nua,
+        khung bi day nhanh hon thoi gian that, tep ra ngan va tieng lech/mat.
+        Nay: che do thu cong requestFrame dung 30 khung/giay; may khong ho tro
+        thi captureStream(30) va tuyet doi khong requestFrame them. */
+      try{stream=cv.captureStream(0);}catch(e){stream=null;}
+      var vtrack=stream&&stream.getVideoTracks?stream.getVideoTracks()[0]:null;
+      var manual1146=!!(vtrack&&vtrack.requestFrame);
+      if(!manual1146){
+        try{stream=cv.captureStream(30);}catch(e){finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();return;}
+        vtrack=stream.getVideoTracks?stream.getVideoTracks()[0]:null;
+      }
       if(withAudio&&dest0){
         dest0.stream.getAudioTracks().forEach(function(tr){if(stream.getAudioTracks().indexOf(tr)<0)stream.addTrack(tr);});
         if(!stream.getAudioTracks().length){showChoice();return;}
@@ -703,10 +754,45 @@
       }
       rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
       rec.onerror=function(){if(cancelled||finishedAll)return;if(!chunks.length&&Date.now()-startedAt<3000)failNext();else finishVideo();};
+      var verified1146=false;
       function finishVideo(){
         if(done||cancelled||finishedAll)return;
         var blob=new Blob(chunks,{type:mime});
         if(!blob.size){failNext();return;}
+        /*videoTrietDe1146: kiem tep vua ghi co tieng that + du dai truoc khi
+          bao xong. Cam/ngan thi thu dinh dang ke tiep, het duong thi hien
+          lua chon tai tieng rieng — tuyet doi khong trao video cam nhu da xong. */
+        if(withAudio&&!verified1146){
+          verified1146=true;
+          var verifyDone=false;
+          var verifyTo=setTimeout(function(){if(!verifyDone){verifyDone=true;present1146();}},8000);
+          function present1146(){if(verifyDone&&arguments[0]!=="go")return;verifyDone=true;clearTimeout(verifyTo);finishVideo();}
+          blob.arrayBuffer().then(function(buf){
+            return actx0.decodeAudioData(buf.slice(0));
+          }).then(function(ab){
+            var rms=0,n=0;
+            for(var ch=0;ch<ab.numberOfChannels;ch++){
+              var d=ab.getChannelData(ch),step=Math.max(1,Math.floor(d.length/20000));
+              for(var i=0;i<d.length;i+=step){rms+=d[i]*d[i];n++;}
+            }
+            rms=n?Math.sqrt(rms/n):0;
+            if(rms<0.002||ab.duration<total*0.55){
+              if(verifyDone)return;verifyDone=true;clearTimeout(verifyTo);
+              if(candIdx+1<candidates.length){done=false;failNext();}
+              else showChoice();
+              return;
+            }
+            present1146("go");
+          }).catch(function(){
+            /* May khong giai ma lai duoc tep: chi trao khi tep du lon so voi
+               do dai (hinh+tieng), tep nho bat thuong thi thu dinh dang khac. */
+            if(blob.size<total*45000&&candIdx+1<candidates.length){
+              if(verifyDone)return;verifyDone=true;clearTimeout(verifyTo);done=false;failNext();return;
+            }
+            present1146("go");
+          });
+          return;
+        }
         done=true;finishedAll=true;
         if(frameTimer)clearInterval(frameTimer);
         if(watchdog)clearTimeout(watchdog);
@@ -746,40 +832,45 @@
       rec.onstop=function(){if(!cancelled)finishVideo();};
       try{bgVideo.currentTime=0;var bp2=bgVideo.play();if(bp2&&bp2.catch)bp2.catch(function(){});}catch(e){}
       dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);
-      if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
+      if(manual1146)try{vtrack.requestFrame();}catch(e){}
       var source=null;
       if(withAudio){
         try{
-          source=actx0.createBufferSource();source.buffer=decoded0706;
+          source=actx0.createBufferSource();source.buffer=decoded0706;source.playbackRate.value=playRate1146;/*videoTrietDe1146*/
           source.connect(dest0);
           var pull=actx0.createGain();pull.gain.value=0;
           source.connect(pull);pull.connect(actx0.destination);
         }catch(e){source=null;}
         sourceRef=source;
       }
+      try{if(unlockOsc)unlockOsc.stop();}catch(e){}unlockOsc=null;
       try{rec.start(1000);}catch(e){failNext();return;}
       if(source){try{source.start(actx0.currentTime+0.15);}catch(e){}}
-      var t0=performance.now(),lastPct=-1,stopped=false;
-      function frame(){
+      var t0=performance.now(),lastPct=-1,stopped=false,lastDraw1146=0;
+      function stopRec1146(){
+        if(stopped)return;stopped=true;
+        try{if(rec.requestData)rec.requestData();}catch(e){}
+        setTimeout(function(){
+          try{if(rec.state!=="inactive")rec.stop();else finishVideo();}catch(e){finishVideo();}
+          watchdog=setTimeout(function(){finishVideo();},4000);
+        },350);
+      }
+      function frame(now){
         if(done||cancelled||finishedAll)return;
         var el=(performance.now()-t0)/1000;
-        dhDrawVideo0537(ctx,scenes,Math.min(el,total),total,T,bgVideo);
-        if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
-        var pct=35+Math.min(65,Math.round(el/total*65));
-        if(pct!==lastPct){lastPct=pct;setPct(pct);say(L.rec+pct+"%");}
-        if(el>=total&&!stopped){
-          stopped=true;
-          try{if(rec.requestData)rec.requestData();}catch(e){}
-          setTimeout(function(){
-            try{if(rec.state!=="inactive")rec.stop();else finishVideo();}catch(e){finishVideo();}
-            watchdog=setTimeout(function(){finishVideo();},4000);
-          },350);
+        if(el>=total){dhDrawVideo0537(ctx,scenes,total,total,T,bgVideo);if(manual1146)try{vtrack.requestFrame();}catch(e){}stopRec1146();return;}
+        if(now-lastDraw1146>=33){/*videoTrietDe1146: dung 30 khung/giay*/
+          lastDraw1146=now;
+          dhDrawVideo0537(ctx,scenes,el,total,T,bgVideo);
+          if(manual1146)try{vtrack.requestFrame();}catch(e){}
+          var pct=35+Math.min(65,Math.round(el/total*65));
+          if(pct!==lastPct){lastPct=pct;setPct(pct);say(L.rec+pct+"%");}
         }
       }
-      /* rAF dung khi tab nen: nhip interval du phong giu tien do + dung dung han */
-      frameTimer=setInterval(frame,200);frameTimerRef=frameTimer;
-      (function raf(){if(!done&&!cancelled&&!finishedAll){frame();requestAnimationFrame(raf);}})();
-      frame();
+      /* interval chi canh gio dung han khi tab nen, khong ve/day khung */
+      frameTimer=setInterval(function(){if(!done&&!cancelled&&!finishedAll&&(performance.now()-t0)/1000>=total)stopRec1146();},250);frameTimerRef=frameTimer;
+      (function raf(now){if(!done&&!cancelled&&!finishedAll){frame(now||performance.now());requestAnimationFrame(raf);}})();
+      frame(performance.now());
     }
     if(!canRec){
       /* May khong ghi video truc tiep: van lay tieng + anh de tai ve */
