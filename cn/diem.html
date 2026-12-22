@@ -143,7 +143,7 @@ function streakOf(days){var n=0,d=vnBase();if(!days[localDay(d)])d.setUTCDate(d.
 function render(){
  var a=accountInfo(),t=tok(),logged=!!t;
  var bal=serverBalance!==null?serverBalance:(a&&so1644(a.points)?a.points:0);/*kiemKhach1820: so du tren may sai kieu/am khong hien*/
- document.getElementById('balanceNum').textContent=logged?bal.toLocaleString('vi-VN'):'—';/*kiemKhach1207: chua co tai khoan khong hien so du 0 nhu tai khoan that*/
+ document.getElementById('balanceNum').textContent=logged?bal.toLocaleString('zh-CN') /*kiemKhach1222-1203*/:'—';/*kiemKhach1207: chua co tai khoan khong hien so du 0 nhu tai khoan that*/
  document.getElementById('balanceNote').textContent=logged
   ?'点数在你的账户里，换设备重新登录就原样看到。'
   :'你还没登录。新注册老师赠你30点欢迎点进账户。';
@@ -257,9 +257,9 @@ function choNapVe2110(){
 }
 render();syncCheckin();choNapVe2110();
 </script>
-<script src="/ui.js?v=20261222p0p1ChuyenGia1252" data-base="/cn/" defer></script>
+<script src="/ui.js?v=20261222kiemKhach1222-1153" data-base="/cn/" defer></script>
 <!--cnWorld20261222: i18n loader removed in cn world-->
-<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222p0p1ChuyenGia1252" defer></script><script>/*kiemKhach0231: menu day ngoai ngu muc 4 la Hoi thay, khong phai Bai viet*/
+<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222kiemKhach1222-1324" defer></script><script>/*kiemKhach0231: menu day ngoai ngu muc 4 la Hoi thay, khong phai Bai viet*/
 (function(){var L={en:"Ask the teacher",th:"ถามอาจารย์",ko:"선생님께 묻기",ja:"先生に聞く",es:"Preguntar al maestro"};
 var lang=new URLSearchParams(location.search).get("lang");if(!lang||!L[lang])return;
 function fix(){var a=document.querySelector('.dh-bottomnav a[data-key="book"]');if(!a)return;

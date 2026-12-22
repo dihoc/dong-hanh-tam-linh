@@ -222,7 +222,7 @@ document.addEventListener("click",function(ev){
   if(lang==="zh"?q.replace(/\s+/g,"").length<6:q.split(/\s+/).filter(Boolean).length<4){/*tach3TheGioi2212: tieng Hoa khong tach tu bang khoang trang*/box.innerHTML='<p style="color:#8c2415;font-weight:700">'+T.short+'</p>';ta.style.border="3px solid #A33E22";ta.focus();return;}
   ta.style.border="1px solid #8a7a63";
   if(!token()){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}
-   box.innerHTML='<p>'+T.login+'</p><p><a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
+   box.innerHTML='<p>'+T.login+'</p><p><a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
   busy=true;btn.disabled=true;box.innerHTML='<p>'+T.checking+'</p>';
   var tok=token();
   fetch(API+"/me",{headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json();}).then(function(d){
@@ -231,7 +231,7 @@ document.addEventListener("click",function(ev){
    if(!d||!d.ok||!d.user){box.innerHTML='<p>'+T.balErr+'</p>';return;}
    var bal=d.user.points;
    if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p>'+T.balErr+'</p>';return;}
-   if(bal<10){box.innerHTML='<p>'+T.notEnough(bal)+'</p><p><a href="'+wprefix+'diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">'+T.topup+'</a></p>';return;}/*tach3TheGioi2212*/
+   if(bal<10){box.innerHTML='<p>'+T.notEnough(bal)+'</p><p><a href="'+wprefix+'diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;}/*tach3TheGioi2212*/
    box.innerHTML='<p><b>'+esc(q)+'</b></p><p>'+T.confirm(bal)+'</p>'
     +'<button type="button" id="dhHoiThemSend" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#173831;color:#fff;border:0;border-radius:12px;cursor:pointer">'+T.send+'</button>'
     +'<button type="button" id="dhHoiThemEdit" style="width:100%;min-height:52px;font-size:17px;font-weight:700;background:#fff;color:#173831;border:2px solid #173831;border-radius:12px;cursor:pointer;margin-top:10px">'+T.edit+'</button>';/*tach3TheGioi2212*/
@@ -259,7 +259,7 @@ document.addEventListener("click",function(ev){
     mach.lastElementChild.scrollIntoView({behavior:"smooth",block:"start"});return;
    }
    if(x.s===401){box.innerHTML='<p>'+T.relogin+'</p>';return;}
-   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>'+T.insufficient+'</p><p><a href="'+wprefix+'diem.html#nap" style="display:inline-flex;align-items:center;min-height:52px;font-weight:800">'+T.topup+'</a></p>';return;/*tach3TheGioi2212*/}
+   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>'+T.insufficient+'</p><p><a href="'+wprefix+'diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;/*tach3TheGioi2212*/}
    box.innerHTML='<p>'+T.busy+'</p>';
   }).catch(function(){busy=false;box.innerHTML='<p>'+T.busy+'</p>';});
  }

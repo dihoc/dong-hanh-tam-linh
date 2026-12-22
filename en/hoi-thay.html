@@ -194,7 +194,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .dh-bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:5px 2px;border-radius:14px;text-decoration:none;text-align:center}
 body:not(.kb) .composer{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 body.kb .composer{bottom:0!important}
-</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="../dai-tu.css?v=20261222kiemKhach0427"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css may tinh*/body.homeApp{background:#FFFBF3!important}/*khachThuLuan1702 khoi phuc kiemKhach1928*/#log .msg{max-width:100%!important;background:#fff!important;color:#173831!important}<style>/*gonHoiThay2154: man dau gon, video nho, viec chinh truoc*/.stage{max-height:34dvh!important;aspect-ratio:16/10!important}.chipsNote{flex:1 1 100%;font-weight:700;color:#173831}details.gonPhu{margin:14px 0;border-top:1px solid #E4D9C4;padding-top:6px}details.gonPhu>summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:17px;color:#173831;cursor:pointer}#log .msg.old{display:none}#log.showHist .msg.old{display:block}#histBtn{min-height:52px;padding:8px 20px;margin:10px 0 2px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#A33E22;font-size:17px;font-weight:800;cursor:pointer}#histBtn[hidden]{display:none!important}</style></head><body class="homeApp">
+</style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="../dai-tu.css?v=20261222oNgay0552"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css may tinh*/body.homeApp{background:#FFFBF3!important}/*khachThuLuan1702 khoi phuc kiemKhach1928*/#log .msg{max-width:100%!important;background:#fff!important;color:#173831!important}<style>/*gonHoiThay2154: man dau gon, video nho, viec chinh truoc*/.stage{max-height:34dvh!important;aspect-ratio:16/10!important}.chipsNote{flex:1 1 100%;font-weight:700;color:#173831}details.gonPhu{margin:14px 0;border-top:1px solid #E4D9C4;padding-top:6px}details.gonPhu>summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:17px;color:#173831;cursor:pointer}#log .msg.old{display:none}#log.showHist .msg.old{display:block}#histBtn{min-height:52px;padding:8px 20px;margin:10px 0 2px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#A33E22;font-size:17px;font-weight:800;cursor:pointer}#histBtn[hidden]{display:none!important}</style></head><body class="homeApp">
 <main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Ask about your matter</h1><p class="note" style="font-size:17px;line-height:1.55;color:#173831!important;margin:0 0 10px"><!--gonHoiThay2154-->Tell the teacher one matter that is weighing on you. <b>The first turn is free</b>; each deeper follow-up costs 10 points. What you share is sent to Google's AI service to draft the reply.</p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
   <section class="stage" aria-label="The Calm Heart Guidance teacher">
     <img id="poster" class="still on" src="" alt="An elderly teacher seated in a mountain pavilion" fetchpriority="high"><script src="../assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
@@ -496,10 +496,10 @@ function browserSpeak(text,finish){
   /* Giong nam 20:50: chi dung giong trinh duyet khi chac chan la nam
      (Nam/NamMinh). iPhone mac dinh Linh la nu -> khong dung, tha hien nut
      Nghe thay noi con hon thay doi giong nu. */
-  const vi=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang)&&/nam|minh/i.test(v.name)&&!/hoai|linh|nu/i.test(v.name));
+  const vs1228=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const vi=vs1228.find(v=>/christopher|guy|david|daniel|george|ryan|brian|matthew|james|male/i.test(v.name)&&!/female/i.test(v.name))||vs1228.find(v=>!/zira|samantha|aria|jenny|michelle|female|woman/i.test(v.name));/*kiemKhach1222-1228: giong nam Anh*/
   if(!vi){finish(false);return;}
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang=vi.lang||"vi-VN";u.rate=.9;u.pitch=.85;
+  const u=new SpeechSynthesisUtterance(text);u.voice=vi;u.lang=vi.lang||"en-US";u.rate=.9;u.pitch=.85;/*kiemKhach1222-1228*/
   let called=false;const once=ok=>{if(!called){called=true;finish(ok);}};
   u.onend=()=>once(true);u.onerror=()=>once(false);
   speechSynthesis.speak(u);
@@ -1264,7 +1264,7 @@ function talkFail(msg){
 }
 function listenSR(){
   const gen=talkGen;
-  rec=new SR();rec.lang="vi-VN";rec.interimResults=true;rec.continuous=false;
+  rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=false;/*kiemKhach1222-1228: mic tieng Anh*/
   let finalText="",ended=false;
   rec.onresult=e=>{
     let interim="";
@@ -1852,6 +1852,6 @@ async function loadHistory(justLoggedIn){
   <a href="/en/hoi-thay.html" id="navAsk" class="dh-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Ask</span></a>
   <a href="/en/tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Account</span></a>
 </nav>
-<script src="../assets/vendor/gsap.min.js" defer></script><script src="../assets/dh-motion.js?v=20261219c" defer></script><script src="../share.js?v=20261222p0p1ChuyenGia1252" defer></script>
-<script src="../dai-tu.js?v=20261222kiemKhach1038" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="/en/diem.html#nap-diem">Top up</a><!--fixToanBo2121--><!--kiemKhach0359--><!--enWorld-i18n--><script src="../i18n.js?v=20261222kiemKhach1222-0718" defer></script><!--kiemKhach1222-0529--></body>
+<script src="../assets/vendor/gsap.min.js" defer></script><script src="../assets/dh-motion.js?v=20261219c" defer></script><script src="../share.js?v=20261222kiemKhach1222-1324" defer></script>
+<script src="../dai-tu.js?v=20261222kiemKhach1222-1324" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="/en/diem.html#nap-diem">Top up</a><!--fixToanBo2121--><!--kiemKhach0359--><!--enWorld-i18n--><script src="../i18n.js?v=20261222kiemKhach1222-1303" defer></script><!--kiemKhach1222-0529--></body>
 </html>

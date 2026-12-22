@@ -49,7 +49,7 @@
     too_many_attempts: 'Con đã thử nhiều lần rồi. Thầy tạm dừng một lúc, con chờ khoảng 15 phút rồi thử lại giúp thầy nhé.',
     auth: 'Phiên đăng nhập của con đã hết hạn. Con đăng nhập lại giúp thầy nhé.',
     insufficient: 'Điểm trong tài khoản của con chưa đủ cho lượt này con ạ.',
-    payments_closed: 'Nạp điểm đang tạm khóa con ạ. Con dùng điểm tặng và điểm nhận miễn phí trước nhé. /*qt73dx*/',
+    payments_closed: 'Nạp điểm đang tạm khóa con ạ. Con dùng điểm tặng và điểm nhận miễn phí trước nhé.', /*kiemKhach1222-1213: bo marker lo mat khach*/
     points_ref: 'Thầy chưa trừ điểm được lúc này con ạ.',
     google_not_configured: 'Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.',
     google_invalid: 'Gmail chưa xác nhận được lần đăng nhập này con ạ. Con thử lại giúp thầy nhé.',
@@ -57,10 +57,64 @@
     birthdate: 'Ngày sinh con ghi chưa đúng con ạ. Con kiểm tra lại giúp thầy nhé, ví dụ 26/02/1987.',
     confirm: 'Con gõ chữ XOA để xác nhận xoá tài khoản giúp thầy nhé.'
   };
-  function errMsg(code) {
+  function errMsg(code) { /*kiemKhach1222-1213: loi theo tieng trang*/
+    var l = (typeof pageLang1203 === 'function') ? pageLang1203() : 'vi';
+    if (l === 'en') return {
+      email: 'Please check your email, for example: you@example.com.',
+      email_taken: 'This email already has an account. Please sign in, or recover it with your recovery code.',
+      password_min_8: 'Your password needs at least 8 characters.',
+      bad_credentials: 'That email or password is not right. Please check and try again.',
+      bad_recovery_code: 'That recovery code is not right. Please check and try again.',
+      too_many_attempts: 'You have tried many times. Please wait about 15 minutes, then try again.',
+      auth: 'Your sign-in has expired. Please sign in again.',
+      insufficient: 'You do not have enough points for this yet.',
+      payments_closed: 'Top-ups are paused for now. Please use your welcome and free points first.',
+      points_ref: 'Your points could not be deducted just now.',
+      google_not_configured: 'Gmail sign-in is not open yet. Please use your email and password for now.',
+      google_invalid: 'Gmail could not confirm this sign-in. Please try again.',
+      google_email_unverified: 'Your Gmail address has not been verified by Google.',
+      birthdate: 'That birth date does not look right. Please check it, for example 26/02/1987.',
+      confirm: 'Please type XOA to confirm deleting your account.'
+    }[code] || 'That could not be done just now. Please try again in a few minutes.';
+    if (l === 'cn') return {
+      email: '请检查邮箱，例如：you@example.com。',
+      email_taken: '这个邮箱已有账户。请登录，或用恢复码找回。',
+      password_min_8: '密码至少需要8个字符。',
+      bad_credentials: '邮箱或密码不对，请检查后再试。',
+      bad_recovery_code: '恢复码不对，请检查后再试。',
+      too_many_attempts: '你已试了很多次。请等约15分钟后再试。',
+      auth: '登录已过期，请重新登录。',
+      insufficient: '你的点数还不够这一轮。',
+      payments_closed: '充值暂时关闭。先用赠点和免费点数。',
+      points_ref: '现在还扣不了点数。',
+      google_not_configured: '老师还没开放 Gmail 登录。先用邮箱和密码。',
+      google_invalid: 'Gmail 没能确认这次登录，请再试一次。',
+      google_email_unverified: '你的 Gmail 还没有通过 Google 验证。',
+      birthdate: '出生日期好像不对，请检查，例如 26/02/1987。',
+      confirm: '请输入 XOA 确认删除账户。'
+    }[code] || '现在还没能完成，请过几分钟再试。';
     return ERRORS[code] || 'Thầy chưa làm được việc này lúc này con ạ. Con thử lại sau ít phút giúp thầy nhé.';
   }
+  function pageLang1203() { /*kiemKhach1222-1203: tieng theo duong dan trang*/
+    var p = (typeof location !== 'undefined' && location.pathname) || '';
+    return p.indexOf('/en/') === 0 ? 'en' : (p.indexOf('/cn/') === 0 ? 'cn' : 'vi');
+  }
+  function pageLocale1203() {
+    var l = pageLang1203();
+    return l === 'en' ? 'en-GB' : (l === 'cn' ? 'zh-CN' : 'vi-VN');
+  }
   function reasonLabel(reason) {
+    var l = pageLang1203();
+    if (l === 'en') return { order: 'You topped up points', spend: 'You used points',
+      admin: 'Points adjusted for you', welcome: 'Welcome points', checkin: 'Daily check-in',
+      referral: 'A friend you invited had a reading', share: 'You shared with friends',
+      card: 'You opened a card', followup: 'You asked a follow-up question',
+      xam: 'You drew another stick', phone: 'You had a combined phone-number reading' }[reason] || 'Points changed';
+    if (l === 'cn') return { order: '您充值了点数', spend: '您使用了点数',
+      admin: '为您调整了点数', welcome: '欢迎赠点', checkin: '每日签到',
+      referral: '您邀请的朋友已查看', share: '您分享给了朋友',
+      card: '您开启了卡片', followup: '您追问了一个问题',
+      xam: '您再抽了一签', phone: '您查看了手机号综合解读' }[reason] || '点数变动';
     return { order: 'Con nạp điểm', spend: 'Con dùng điểm', admin: 'Thầy điều chỉnh điểm cho con',
       welcome: 'Thầy tặng điểm chào mừng', checkin: 'Con điểm danh', referral: 'Bạn bè con mời đã xem',
       share: 'Con chia sẻ cho bạn bè', card: 'Con mở thẻ', followup: 'Con hỏi thầy thêm',
@@ -307,25 +361,26 @@
     });
   }
   function fmtDate(iso) {
-    try { return new Date(iso).toLocaleString('vi-VN'); } catch (e) { return String(iso || ''); }
+    try { return new Date(iso).toLocaleString(pageLocale1203()); } catch (e) { return String(iso || ''); } /*kiemKhach1222-1203*/
   }
   function loadHistory() {
     var box = document.getElementById('accountHistory');
     if (!box) return Promise.resolve();
     var tok1836 = (session() || {}).token || null; /*kiemKhach1836: chup phien luc mo lich su*/
-    box.innerHTML = '<p class="note">Thầy đang mở lịch sử điểm của con…</p>';
+    var lang1203 = pageLang1203(); /*kiemKhach1222-1203*/
+    box.innerHTML = '<p class="note">' + (lang1203 === 'en' ? 'Opening your points history…' : (lang1203 === 'cn' ? '正在打开您的点数记录…' : 'Thầy đang mở lịch sử điểm của con…')) + '</p>';
     return api('/wallet/history').then(function (d) {
       if (((session() || {}).token || null) !== tok1836) return; /*kiemKhach1836: lich su tai khoan cu ve muon khong hien duoi tai khoan moi/dang xuat*/
       var hist = d.history || [];
       setServerBalance(d.points);
       var pts = document.getElementById('acctPoints');
-      if (pts) pts.textContent = serverBalance() + ' điểm';
+      if (pts) pts.textContent = serverBalance() + (lang1203 === 'en' ? ' points' : (lang1203 === 'cn' ? ' 点' : ' điểm')); /*kiemKhach1222-1203*/
       box.innerHTML = hist.length ? '<ul class="tk-hist">' + hist.map(function (h) {
         return '<li>' + esc(fmtDate(h.created)) + '<br>' + esc(reasonLabel(h.reason)) +
           ' <span class="' + (h.delta > 0 ? 'tk-plus' : 'tk-minus') + '">' +
-          (h.delta > 0 ? '+' : '') + esc(h.delta) + ' điểm</span>' +
-          (typeof h.balanceAfter === 'number' ? ', còn ' + esc(h.balanceAfter) + ' điểm' : '') + '</li>';
-      }).join('') + '</ul>' : '<p class="note">Con chưa có lượt điểm nào.</p>';
+          (h.delta > 0 ? '+' : '') + esc(h.delta) + (lang1203 === 'en' ? ' points' : (lang1203 === 'cn' ? ' 点' : ' điểm')) + '</span>' + /*kiemKhach1222-1203*/
+          (typeof h.balanceAfter === 'number' ? (lang1203 === 'en' ? ', balance ' : (lang1203 === 'cn' ? '，余额 ' : ', còn ')) + esc(h.balanceAfter) + (lang1203 === 'en' ? ' points' : (lang1203 === 'cn' ? ' 点' : ' điểm')) : '') + '</li>'; /*kiemKhach1222-1203*/
+      }).join('') + '</ul>' : '<p class="note">' + (lang1203 === 'en' ? 'You have no points activity yet.' : (lang1203 === 'cn' ? '您还没有点数记录。' : 'Con chưa có lượt điểm nào.')) + '</p>'; /*kiemKhach1222-1203*/
     }).catch(function (err) {
       if (((session() || {}).token || null) !== tok1836) return; /*kiemKhach1836*/
       box.innerHTML = '<p class="note">' + esc(errMsg(err && err.code)) + '</p>';
@@ -443,7 +498,7 @@
         });
         var btn = document.getElementById('googleBtn');
         if (btn) window.google.accounts.id.renderButton(btn,
-          { theme: 'outline', size: 'large', text: 'continue_with', locale: 'vi', width: 320 });
+          { theme: 'outline', size: 'large', text: 'continue_with', locale: (pageLang1203() === 'en' ? 'en' : (pageLang1203() === 'cn' ? 'zh-CN' : 'vi')), width: 320 } /*kiemKhach1222-1213*/);
       };
       if (window.google && window.google.accounts) start();
       else {
@@ -462,23 +517,27 @@
     var ab = document.getElementById('authBtn');
     if (!ab) return;
     var s = session();
+    var _l1213 = pageLang1203(); /*kiemKhach1222-1213: nut ngoai accountBox theo tieng*/
+    var _acct1213 = _l1213 === 'en' ? 'Your account' : (_l1213 === 'cn' ? '你的账户' : 'Tài khoản của con');
+    var _pts1213 = _l1213 === 'en' ? ' points' : (_l1213 === 'cn' ? ' 点' : ' điểm');
+    var _in1213 = _l1213 === 'en' ? 'Sign in / Create account' : (_l1213 === 'cn' ? '登录 / 新注册' : 'Đăng nhập / Đăng ký');
     if (s && s.email) {
       var pts = serverBalance();
-      ab.textContent = 'Tài khoản của con · ' + s.email + (pts ? ' · ' + pts + ' điểm' : '');
-      ab.title = 'Con đang đăng nhập bằng ' + s.email;
-      ab.setAttribute('aria-label', 'Tài khoản của con, con đang đăng nhập bằng ' + s.email);
+      ab.textContent = _acct1213 + ' · ' + s.email + (pts ? ' · ' + pts + _pts1213 : '');
+      ab.title = (_l1213 === 'en' ? 'You are signed in as ' : (_l1213 === 'cn' ? '你已用此邮箱登录：' : 'Con đang đăng nhập bằng ')) + s.email;
+      ab.setAttribute('aria-label', _acct1213 + (_l1213 === 'en' ? ', you are signed in as ' : (_l1213 === 'cn' ? '，你已用此邮箱登录：' : ', con đang đăng nhập bằng ')) + s.email);
     } else if (s) {
-      ab.textContent = 'Tài khoản của con';
-      ab.title = 'Con đang đăng nhập';
+      ab.textContent = _acct1213;
+      ab.title = _l1213 === 'en' ? 'You are signed in' : (_l1213 === 'cn' ? '你已登录' : 'Con đang đăng nhập');
     } else {
-      ab.textContent = 'Đăng nhập / Đăng ký';
+      ab.textContent = _in1213;
       ab.removeAttribute('title');
-      ab.setAttribute('aria-label', 'Đăng nhập hoặc đăng ký tài khoản');
+      ab.setAttribute('aria-label', _l1213 === 'en' ? 'Sign in or create an account' : (_l1213 === 'cn' ? '登录或新注册账户' : 'Đăng nhập hoặc đăng ký tài khoản'));
     }
     /* Menu xổ + chân trang cũng đổi theo trạng thái đăng nhập */
     Array.prototype.forEach.call(document.querySelectorAll('a[href$="#tai-khoan"],a[href*="tai-khoan.html"]'), function (a) {
       if (a.id === 'authBtn') return;
-      a.textContent = s ? 'Tài khoản của con' : 'Đăng nhập / Đăng ký';
+      a.textContent = s ? _acct1213 : _in1213;
     });
   }
   function markBadAcct(els) { /*kiemKhach1015: vien do o sai + dua con tro toi o dau tien*/
@@ -763,7 +822,7 @@
       var L = napLang0721();
       var custom = document.getElementById('acctPayCustom');
       var preview = document.getElementById('acctPayPreview');
-      function fmt(n) { return n.toLocaleString('vi-VN'); }
+      function fmt(n) { return n.toLocaleString(pageLocale1203()); } /*kiemKhach1222-1203*/
       function amountOf(btn) {
         if (btn.dataset.payPack) return Number(btn.dataset.payPack);
         return Number(String(custom.value || '').replace(/[^0-9]/g, ''));
@@ -861,7 +920,7 @@
       });
     })();
     document.getElementById('acctWipeMemory').onclick = function () {
-      if (!window.confirm('Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được.')) return;
+      if (!window.confirm(pageLang1203() === 'en' ? 'Delete everything remembered about you? This cannot be undone.' : (pageLang1203() === 'cn' ? '删除老师记住的关于你的一切？此操作无法恢复。' : 'Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được.'))) return; /*kiemKhach1222-1213*/
       var wbtn1527 = this; wbtn1527.disabled = true; /*kiemKhach1527*/
       var tk2020 = tok2020(); /*kiemKhach2020*/
       say('Thầy đang xoá điều thầy nhớ về con…');

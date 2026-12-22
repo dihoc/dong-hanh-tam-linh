@@ -103,6 +103,7 @@
         if(e.closest("#samplePanel"))continue;
         var t=(e.textContent||"").replace(/\s+/g," ").trim();
         if(t.length<100)continue;
+        if(e.id==="laSoOut"&&t.length<600)continue;/*kiemKhach1222-1324: chu huong dan la so chua phai luan, cam nut PDF/video*/
         if(/Thầy đang xem|Thầy đang thử lại|Con chờ thầy/.test(t)&&!/Dấu hiệu luận|Thầy chốt/.test(t))continue;/*khachThuLuan0038: dang cho luan chua phai ket qua, chua nut PDF*/
         var cs=window.getComputedStyle?getComputedStyle(e):null;
         if(e.hidden||(cs&&(cs.display==="none"||cs.visibility==="hidden")))continue;

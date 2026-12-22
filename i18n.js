@@ -222,9 +222,12 @@ function build(){
  mo.observe(document.body,{childList:true,subtree:true,characterData:false});
  /* giong doc theo ngon ngu neu trinh duyet co */
  if(window.speechSynthesis&&!speechSynthesis.__dhtlWrap){var origSpeak=speechSynthesis.speak.bind(speechSynthesis);
-  speechSynthesis.speak=function(u){var l=cur();if(LIVE[l]){u.lang=LIVE[l];
-   var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(l)===0});
-   if(vs.length)u.voice=vs[0];}
+  speechSynthesis.speak=function(u){var l=cur();if(LIVE[l]){u.lang=u.lang||LIVE[l];/*kiemKhach1222-1303: khong ghi de giong nam trang da chon*/
+   if(!u.voice){var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(l)===0});
+   var male=l==='zh'?/yunxi|yunjian|kangkang|male/i:/christopher|guy|david|daniel|george|ryan|brian|matthew|james|male/i;
+   var fem=/zira|samantha|aria|jenny|michelle|xiaoxiao|xiaoyi|huihui|yaoyao|female|woman/i;
+   var pick=vs.find(function(v){return male.test(v.name)&&!fem.test(v.name)})||vs.find(function(v){return !fem.test(v.name)});
+   if(pick)u.voice=pick;}}
    origSpeak(u)};
   speechSynthesis.__dhtlWrap=true;}
  if(!window.__dhtlDlgWrap){var oc=window.confirm.bind(window),oa=window.alert.bind(window);
