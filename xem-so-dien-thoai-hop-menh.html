@@ -410,7 +410,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
   +"<p><b>Một việc con tự kiểm:</b> trong 7 ngày tới (hoặc trước hạn con phải trả lời nếu hạn ấy đến trước), con đọc số này thành tiếng cho 5 người nghe, mỗi người nghe một lần, rồi ghi lại bao nhiêu người đọc lại đúng ngay lần đầu. Mốc kiểm là ngày thứ 7 kể từ hôm nay. Mốc tự kiểm đạt khi từ 4 người trở lên đọc đúng ngay lần đầu; mốc chưa đạt khi từ 2 người trở xuống đọc đúng ngay lần đầu, khi ấy con quay lại hỏi thầy trước khi quyết giữ hay đổi chỉ vì dãy số.</p>";
  var sections=[
   ["Kết quả chính",true,/*khachThuLuan2018: khong lap tieu de/viec lam ngay o tom tat, muc nay va ket luan*/
-   "<p>Thầy xét riêng mặt con chọn là <b>"+pur[0]+"</b> trước (mặt ấy đang "+matChon2018+"), rồi nhìn thêm công việc, khách hàng, liên lạc và người đối diện ở các mục dưới. Điểm thuận "+thuan.length+", điểm lưu ý "+luu.length+" là căn cứ của lời khuyên ở đầu trang. Kết quả này nói về dãy số và thời gian con xem, chưa xét ngày giờ sinh của chính con.</p>"
+   "<p>Thầy xét riêng mặt con chọn là <b>"+pur[0]+"</b> trước (mặt ấy đang "+matChon2018+"), rồi nhìn dãy số ở các mục dưới. Điểm thuận "+thuan.length+", điểm lưu ý "+luu.length+" là căn cứ của lời khuyên ở đầu trang. Kết quả này nói về dãy số và thời gian con xem, chưa xét ngày giờ sinh của chính con.</p>"
    ],/*doiC90_2147: khong lap loi khuyen o tom tat + ket qua chinh*/
   ["Thấy gì trên dãy số",true,digitSec2120],/*sdtDoiE2120*/
   ["Dùng cho công việc",true,matPara("Quan Quỷ","Khi dùng cho công việc")/*sdtDoiE2120*/
@@ -432,7 +432,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
    "<p>"+trialPara+"</p>"
    +"<p><b>Nên làm:</b> dùng số cho việc đúng mặt thuận, nói rõ ràng từ đầu, giữ giấy tờ và lời hứa bằng văn bản. <b>Nên chậm:</b> chốt việc lớn hay ký kết bằng số này trước khi con làm xong việc thầy dặn ở trên. <b>Nên tránh:</b> bỏ số đột ngột khi số còn gắn ngân hàng, giấy tờ, người thân.</p>"
    +"<p><b>Kết luận của thầy:</b> "+levelTitle+" "+levelNext+" "+levelRetry+" Phần mở thêm ở dưới xét số này cùng ngày giờ sinh của con.</p>"
-   +"<p><b>Thầy dặn con:</b> "+frameClose+"</p>"
+   +"<p><b>Thầy dặn con:</b> "+String(frameClose).replace(/^Thầy /,"thầy ")+"</p>"
    +"<p><b>Thầy hỏi con:</b> Trước hạn con phải trả lời, phía bên kia đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?</p>"/*khachThuLuan1118*//*khachThuLuan2018: khong hoi lai muc dich khach da chon*/]
  ];
 
@@ -526,8 +526,8 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
   decision2018=decision2018.replace(/\+84(\d{2})\d{4}(\d{3})/g,"0$1•••$2").replace(/\b0(\d{2})\d{4}(\d{3})\b/g,"0$1•••$2");
   var hanQ2120=(story2018.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1];
   if(hanQ2120&&sections.length)sections[sections.length-1][2]=sections[sections.length-1][2].replace("Trước hạn con phải trả lời, phía bên kia đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?","Trước "+hanQ2120+", "+benChot2120+" đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?");
-  sections[sections.length-1][2]="<p><b>Kết luận của thầy:</b> con giữ đường thầy đã chốt ở mục Việc con đang cân nhắc; dãy số hiện tại con dùng đúng việc trong lúc chờ, chưa bỏ số cũ khi khách quen chưa chuyển sang được.</p><p><b>Thầy dặn con:</b> "+frameClose+"</p><p><b>Thầy hỏi con:</b> Trước hạn con phải trả lời, phía bên kia đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?</p>";/*doiC95: khong lap ket luan*/
-  sections[sections.length-1][2]="<p><b>Kết luận của thầy:</b> con giữ đường thầy đã chốt ở mục Việc con đang cân nhắc; dãy số hiện tại con dùng đúng việc trong lúc chờ, chưa bỏ số cũ khi khách quen chưa chuyển sang được.</p><p><b>Thầy dặn con:</b> "+frameClose+"</p><p><b>Thầy hỏi con:</b> Trước "+(hanQ2120||"hạn con phải trả lời")+", "+benChot2120+" đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?</p>";/*doiC95v2: cau hoi neo han+ben kia*/
+  sections[sections.length-1][2]="<p><b>Kết luận của thầy:</b> con giữ đường thầy đã chốt ở mục Việc con đang cân nhắc; dãy số hiện tại con dùng đúng việc trong lúc chờ, chưa bỏ số cũ khi khách quen chưa chuyển sang được.</p><p><b>Thầy dặn con:</b> "+String(frameClose).replace(/^Thầy /,"thầy ")+"</p><p><b>Thầy hỏi con:</b> Trước hạn con phải trả lời, phía bên kia đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?</p>";/*doiC95: khong lap ket luan*/
+  sections[sections.length-1][2]="<p><b>Kết luận của thầy:</b> con giữ đường thầy đã chốt ở mục Việc con đang cân nhắc; dãy số hiện tại con dùng đúng việc trong lúc chờ, chưa bỏ số cũ khi khách quen chưa chuyển sang được.</p><p><b>Thầy dặn con:</b> "+String(frameClose).replace(/^Thầy /,"thầy ")+"</p><p><b>Thầy hỏi con:</b> Trước "+(hanQ2120||"hạn con phải trả lời")+", "+benChot2120+" đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?</p>";/*doiC95v2: cau hoi neo han+ben kia*/
   sections=sections.filter(function(x){return !/^(Trao đổi với khách hàng|Liên lạc, giao tiếp|Người đối diện)$/.test(x[0]);});/*doiC95v5: bo muc mat generic khi co chot tien, giu mat con chon*/
   sections.splice(1,0,["Việc con đang cân nhắc",true,decision2018]);}/*khachThuLuan2018*/
  var chips=sections.map(function(s,i){return "<a class='lh-chip' href='#lh-sec-"+i+"'>"+s[0]+"</a>";}).join("");
