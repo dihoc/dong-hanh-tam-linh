@@ -73,7 +73,7 @@
   var DH_PDF={vi:"Xuất PDF kết quả luận",en:"Export reading as PDF",th:"ส่งออกผลเป็น PDF",ko:"결과를 PDF로 내보내기",ja:"結果をPDFで保存",es:"Exportar resultado en PDF",fil:"I-export ang resulta bilang PDF",fr:"Exporter le résultat en PDF",hi:"परिणाम PDF में निकालें",pt:"Exportar resultado em PDF","zh-tw":"將結果匯出為 PDF",zh:"将结果导出为 PDF"};/*tach3TheGioi2212 xuatPdf1214*/
   var DH_VIDEO={vi:"Xuất video đăng Facebook / TikTok",en:"Make a video for Facebook / TikTok",zh:"制作视频发到 Facebook / TikTok"};/*xuatVideo0537*/
   var DH_PDF_LATEST1543={vi:"Xuất PDF lời luận đã hoàn tất gần nhất",en:"Export most recent completed reading as PDF",zh:"将最近完成的一篇解读导出为 PDF"};/*pdfDuLieu1543 pdfXinXamDuPhong1601: luot dang cho chua phai loi luan moi nhat*/
-  var DH_PDF_ALL1543={vi:"Xuất PDF cả cuộc trò chuyện",en:"Export whole conversation as PDF",zh:"将整个对话导出为 PDF"};
+  var DH_PDF_ALL1543={vi:"Xuất PDF cả cuộc trò chuyện",en:"Export whole conversation as PDF",zh:"将整个对话导出为 PDF"};/*hoanTienPdf1904: tach Luu ban rieng khoi Chia se lien ket, nhac rieng tu truoc nut ca cuoc tro chuyen*/var DH_SAVE_HEAD1904={vi:"Lưu bản riêng",en:"Save your own copy",zh:"保存自己的副本"};var DH_SHARE_HEAD1904={vi:"Chia sẻ liên kết",en:"Share the link",zh:"分享链接"};var DH_PDF_PRIV1904={vi:"Bản cả cuộc trò chuyện có cả điều con đã kể. Con giữ riêng cho mình, đừng gửi cho người khác nếu trong đó có chuyện riêng tư.",en:"The whole-conversation copy includes everything you told me. Keep it for yourself; do not send it to others if it holds private matters.",zh:"整个对话的副本包含你讲述的全部内容。请自己保管；如涉及隐私，不要发给他人。"};
   function dhChatLog1543(){var log=document.getElementById("log");if(!log)return null;return (log.querySelector(".msg.user")&&log.querySelector(".msg.teacher"))?log:null;}
   /*pdfKetQua1625: thay 16:25 21/12 — chi xuat PDF khi co ket qua luan, trang thuong khong gan nut PDF*/
   function dhT(){return DH_T[dhLang()]||DH_T.vi;}
@@ -84,10 +84,12 @@
     var q = encodeURIComponent(text || _def);
     var ue = encodeURIComponent(u);
     return '<div class="dhShare"' + (withPdf === false ? '' : ' data-dh-result="1"') + ' data-dh-text="' + q + '" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831">' /*kiemKhach0832: khoi chia se tu mang the kem chu muc, tieu de khong tang hinh tren nen toi*/ /* tuongPhan2227: khoi chia se tu mang nen kem chu muc, khong phu thuoc nen the chua */
-      + '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">' + dhT().title + '</div>' /*kiemKhach0128: tieu de + nhan nut chia se theo tieng trang, ke ca khoi tinh trong HTML*/
+      + (withPdf === false ? '<div style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">' + dhT().title + '</div>' : '<div data-dh-save-head style="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important">' + (DH_SAVE_HEAD1904[dhLang()]||DH_SAVE_HEAD1904.vi) + '</div>') /*kiemKhach0128 hoanTienPdf1904*/
       + (withPdf === false ? '' : '<button type="button" data-dh-pdf style="'+BTN+';background:#A33E22;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(dhChatLog1543()?(DH_PDF_LATEST1543[dhLang()]||DH_PDF_LATEST1543.vi):(DH_PDF[dhLang()]||DH_PDF.vi))+'</button>')/*pdfKetQua1625 pdfDuLieu1543*/
+      + (withPdf === false || !dhChatLog1543() ? '' : '<p data-dh-pdf-priv style="margin:0 0 10px;font-size:16px;line-height:1.55;color:#173831!important">' + (DH_PDF_PRIV1904[dhLang()]||DH_PDF_PRIV1904.vi) + '</p>')/*hoanTienPdf1904: nhac rieng tu truoc nut ca cuoc*/
       + (withPdf === false || !dhChatLog1543() ? '' : '<button type="button" data-dh-pdf-all style="'+BTN+';background:#fff;color:#A33E22!important;border:2px solid #A33E22;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(DH_PDF_ALL1543[dhLang()]||DH_PDF_ALL1543.vi)+'</button>')/*pdfDuLieu1543: nut rieng xuat ca cuoc tro chuyen*/
       + (withPdf === false ? '' : '<button type="button" data-dh-video style="'+BTN+';background:#173831;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(DH_VIDEO[dhLang()]||DH_VIDEO.vi)+'</button>')/*xuatVideo0537: video doc 720x1280 nhu mau thay gui, chi khi co luan that*/
+      + (withPdf === false ? '' : '<div data-dh-share-head style="font-size:18px;font-weight:800;text-align:center;margin:4px 0 10px;color:#173831!important;opacity:1!important">' + (DH_SHARE_HEAD1904[dhLang()]||DH_SHARE_HEAD1904.vi) + '</div>')/*hoanTienPdf1904*/
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">' + dhT().zl + '</button>'
@@ -138,6 +140,18 @@
     if(_wantPdf&&_chat1543&&!_pdfAllBtn){var ab=mk("button",{type:"button","data-dh-pdf-all":""},DH_PDF_ALL1543[dhLang()]||DH_PDF_ALL1543.vi,"#fff");ab.style.width="100%";ab.style.minHeight="60px";ab.style.fontSize="18px";ab.style.marginBottom="10px";ab.style.setProperty("color","#A33E22","important");ab.style.setProperty("background","#fff","important");ab.style.border="2px solid #A33E22";/*khachThuLuan1638: BTN color:#fff!important de mau do thuong -> chu trang tren nen trang*/ab.onclick=function(ev){dhExportPdf(ev,true);};bar.insertBefore(ab,grid);}
     else if((!_wantPdf||!_chat1543)&&_pdfAllBtn){_pdfAllBtn.remove();}
     else if(_pdfAllBtn){_pdfAllBtn.style.setProperty("color","#A33E22","important");_pdfAllBtn.style.setProperty("background","#fff","important");/*khachThuLuan1638*/_pdfAllBtn.onclick=function(ev){dhExportPdf(ev,true);};var _al1543=DH_PDF_ALL1543[dhLang()]||DH_PDF_ALL1543.vi;if(_pdfAllBtn.textContent!==_al1543)_pdfAllBtn.textContent=_al1543;}
+    /*hoanTienPdf1904: tieu de Luu ban rieng/Chia se lien ket + nhac rieng tu, di cung nut PDF*/
+    var _saveHead=bar.querySelector("[data-dh-save-head]"),_shareHead=bar.querySelector("[data-dh-share-head]"),_pdfPriv=bar.querySelector("[data-dh-pdf-priv]");
+    function _head1904(attr,text){var d=document.createElement("div");d.setAttribute(attr,"");d.textContent=text;d.style.cssText="font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;color:#173831!important;opacity:1!important";return d;}
+    if(_wantPdf&&!_saveHead){_saveHead=_head1904("data-dh-save-head",DH_SAVE_HEAD1904[dhLang()]||DH_SAVE_HEAD1904.vi);bar.insertBefore(_saveHead,bar.firstChild);}
+    else if(!_wantPdf&&_saveHead){_saveHead.remove();_saveHead=null;}
+    else if(_saveHead){var _sh1904=DH_SAVE_HEAD1904[dhLang()]||DH_SAVE_HEAD1904.vi;if(_saveHead.textContent!==_sh1904)_saveHead.textContent=_sh1904;}
+    if(_wantPdf&&!_shareHead){_shareHead=_head1904("data-dh-share-head",DH_SHARE_HEAD1904[dhLang()]||DH_SHARE_HEAD1904.vi);_shareHead.style.marginTop="4px";bar.insertBefore(_shareHead,grid);}
+    else if(!_wantPdf&&_shareHead){_shareHead.remove();_shareHead=null;}
+    else if(_shareHead){var _lh1904=DH_SHARE_HEAD1904[dhLang()]||DH_SHARE_HEAD1904.vi;if(_shareHead.textContent!==_lh1904)_shareHead.textContent=_lh1904;}
+    if(_wantPdf&&_chat1543&&!_pdfPriv){_pdfPriv=document.createElement("p");_pdfPriv.setAttribute("data-dh-pdf-priv","");_pdfPriv.textContent=DH_PDF_PRIV1904[dhLang()]||DH_PDF_PRIV1904.vi;_pdfPriv.style.cssText="margin:0 0 10px;font-size:16px;line-height:1.55;color:#173831!important";var _pa1904=bar.querySelector("[data-dh-pdf-all]");if(_pa1904)bar.insertBefore(_pdfPriv,_pa1904);else bar.insertBefore(_pdfPriv,grid);}
+    else if((!_wantPdf||!_chat1543)&&_pdfPriv){_pdfPriv.remove();_pdfPriv=null;}
+    else if(_pdfPriv){var _pv1904=DH_PDF_PRIV1904[dhLang()]||DH_PDF_PRIV1904.vi;if(_pdfPriv.textContent!==_pv1904)_pdfPriv.textContent=_pv1904;}
     var _vidBtn=bar.querySelector("[data-dh-video]");/*xuatVideo0537*/
     if(_wantPdf&&!_vidBtn){var vb=mk("button",{type:"button","data-dh-video":""},DH_VIDEO[dhLang()]||DH_VIDEO.vi,"#173831");vb.style.width="100%";vb.style.minHeight="60px";vb.style.fontSize="18px";vb.style.marginBottom="10px";vb.onclick=dhExportVideo;bar.insertBefore(vb,grid);}
     else if(!_wantPdf&&_vidBtn){_vidBtn.remove();}
@@ -150,7 +164,7 @@
     var _zl=bar.querySelector("[data-dh-zalo]");if(_zl&&_zl.textContent!==_t.zl)_zl.textContent=_t.zl;
     var _tt=bar.querySelector("[data-dh-tiktok]");if(_tt&&_tt.textContent!==_t.tt)_tt.textContent=_t.tt;
     var _cp=bar.querySelector("[data-dh-copy]");if(_cp&&_cp.textContent!==_t.cp)_cp.textContent=_t.cp;
-    var _hd=bar.querySelector(":scope > div");if(_hd&&!_hd.querySelector("a,button")&&_hd.textContent!==_t.title)_hd.textContent=_t.title;
+    var _hd=bar.querySelector(":scope > div");if(_hd&&!_hd.hasAttribute("data-dh-save-head")&&!_hd.querySelector("a,button")&&_hd.textContent!==_t.title)_hd.textContent=_t.title;/*hoanTienPdf1904*/
     if(!bar.querySelector("[data-dh-share-msg]")){var m=document.createElement("div");m.setAttribute("data-dh-share-msg","");m.setAttribute("aria-live","polite");m.style.cssText="text-align:center;font-size:16px;margin-top:8px;min-height:20px;color:#173831;opacity:.92";bar.appendChild(m);}
   }
   /*xuatPdf1214: ban in sach chi ket qua luan, khach luu PDF bang hop in cua may*/
