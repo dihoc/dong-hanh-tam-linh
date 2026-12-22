@@ -147,7 +147,7 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 <button class="mood" type="button" data-mood="Hy vọng" aria-pressed="false">希望</button>
 <button class="mood" type="button" data-mood="Buồn" aria-pressed="false">难过</button>
 </div>
-<!--docx19p3-modes--><fieldset class="p3Modes"><legend>你想让老师怎样保存这一句？</legend><label><input type="radio" name="p3mode" value="rieng" checked><span><b>只记在这台设备上。</b> 日记只在这台设备上，老师不读、也不发到任何地方。</span></label><label><input type="radio" name="p3mode" value="khongluu"><span><b>只看不保存。</b> 只是写出来让此刻心里轻一点；老师不留草稿、不保存这一句。</span></label><label><input type="radio" name="p3mode" value="gui"><span><b>主动发给老师。</b> 你先预览将要发送的那一段。以前的日记不会自动附上。</span></label></fieldset><textarea id="jText" rows="3" placeholder="今天想说点什么…" aria-label="想写就为今天写几行"></textarea>
+<!--docx19p3-modes--><fieldset class="p3Modes"><legend>你想让老师怎样保存这一句？</legend><label><input type="radio" name="p3mode" value="rieng" checked><span><b>只记在这台设备上。</b> 日记只在这台设备上，老师不读、也不发到任何地方。</span></label><label><input type="radio" name="p3mode" value="khongluu"><span><b>只看不保存。</b> 只是写出来让此刻心里轻一点；老师不留草稿、不保存这一句。</span></label><label><input type="radio" name="p3mode" value="gui"><span><b>主动发给老师。</b> 你先预览将要发送的那一段。以前的日记不会自动附上。</span></label></fieldset><textarea id="jText" maxlength="2000" rows="3" placeholder="今天想说点什么…" aria-label="想写就为今天写几行"></textarea>
 <button class="btn" id="saveBtn" type="button">保存日记</button>
 <p class="note" id="saveNote" aria-live="polite">只选心情也可以，多写随你。日记只保存在这台设备上。换设备就看不到旧日记了。</p>
 <div id="luan2302" hidden style="background:#fffdf6;color:#241a10;border:1px solid #e3d3ae;border-radius:14px;padding:16px;margin:16px 0;font-size:17px;line-height:1.7"></div><!--khachThuLuan2302-->
@@ -405,7 +405,7 @@ try{var d=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null');
  if(d&&typeof d==='object'&&(typeof d.t==='string'&&d.t||typeof d.m==='string'&&d.m)){if(typeof d.t==='string')t.value=d.t;/*kiemKhach1618: nhap sai kieu khong chen vao o/selector*/
   if(typeof d.m==='string'){document.querySelectorAll('#moods .mood').forEach(function(b){if(b.getAttribute('data-mood')===d.m)b.click();});}
   var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'老师原样保留你上次写到一半的那条。继续写或点 '+tenNutNhatKy()+'。':'老师原样保留你上次选的心情。再写一点或点 '+tenNutNhatKy()+'。';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}
-})();</script><script src="/tinh-nang.js?v=20261222kiemKhach0436" defer></script><!--khachThuLuan2302--><script src="/share.js?v=20261222videoCuon0651" defer></script><script>/*docx19p3-nhatky*/
+})();</script><script src="/tinh-nang.js?v=20261222kiemKhach0436" defer></script><!--khachThuLuan2302--><script src="/share.js?v=20261222videoTieng0706" defer></script><script>/*docx19p3-nhatky*/
 function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
  var raw=(s||'').toLowerCase();
  if(['tự tử','tự sát','自杀','不想活','伤害自己','自残','轻生','想死','tự vẫn','làm hại mình','tự hại mình','tự hại']/*kiemKhach1158*/.some(function(w){return raw.indexOf(w)>=0;}))return true;
