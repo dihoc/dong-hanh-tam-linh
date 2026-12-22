@@ -472,6 +472,36 @@ new MutationObserver(()=>syncHistBtn()).observe(log,{childList:true});})();
 
 /*khachThuLuan2115: bo sung tat dinh A/B phia trang khi bai may chu thieu/sai nhan;
   may tinh tien o may, loi thuong, mot cap dau duy nhat neo han + ten ben kia*/
+function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen mau tien/van ban/chot tien*/
+ story=String(story||"");text=String(text||"");
+ if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story))return text;
+ var cleanOnly=/Dấu hiệu luận đúng:\s*x\./.test(text);
+ /* go khoi bo sung mau tien cua may chu + dau cu + moc chung bay ngay/hai tuan khi con da neu han */
+ text=text.split(/\n\n+/).map(function(par){
+  return par.split(/(?<=[.!?])\s+/).filter(function(s){
+   return !/Thầy chốt lại cho rõ|chốt tiền|tiến thêm tiền|không tiến thêm|văn bản đúng điều kiện|phía bên kia xác nhận bằng văn bản|chưa xác nhận bằng văn bản|Dấu hiệu luận (đúng|sai):|ai đỡ, ai cản, ai quyết/i.test(s);
+  }).join(" ");
+ }).filter(function(par){return par.trim();}).join("\n\n");
+ var hanM=story.match(/trước(?: ngày)?\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
+ var han=hanM?hanM[1]:null;
+ if(han&&!/bảy ngày|hai tuần/i.test(story))
+  text=text.replace(/[^.!?\n]*(sau bảy ngày|trong bảy ngày|bảy ngày tới|sau hai tuần|hai tuần con)[^.!?\n]*[.!?]/gi,"");
+ text=text.replace(/Người quyết định (?:việc này )?là [^,.\n]+/g,"Người quyết định việc này là con")
+          .replace(/người quyết là [^,.\n]+/g,"người quyết là con")
+          .replace(/Bài toàn lá nhỏ[^.!?\n]*[.!?]/g,"")
+          .replace(/[ \t]{2,}/g," ").replace(/\n{3,}/g,"\n\n").trim();
+ if(cleanOnly||!han)return text;
+ var ben=(story.match(/(bạn lớp trưởng|lớp trưởng|mẹ|bố|cha|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|sếp|cô giáo|thầy giáo)/i)||[])[1]||"người đang chờ con trả lời";
+ ben=ben.charAt(0).toLowerCase()+ben.slice(1);
+ var chotM=text.match(/chọn đường\s*([AB])|chốt[^.!?\n]*đường\s*([AB])/i);
+ var chot=chotM?(chotM[1]||chotM[2]).toUpperCase():"B";
+ var conLai=chot==="A"?"B":"A";
+ if(!/Thầy chốt/i.test(text))text="Thầy chốt: con chọn đường "+chot+" trước.\n\n"+text;
+ var add="Việc con làm xong trước "+han+": con nhắn "+ben+" xác nhận rõ con chọn đường "+chot+", để "+ben+" chủ động sắp xếp phần việc phía ấy; chưa nhắn thì việc vẫn treo, con đừng để qua hạn mới trả lời."
+  +"\n\nDấu hiệu luận đúng: trước "+han+", "+ben+" xác nhận lại được lịch và phần việc như con đã kể, nên đường "+chot+" đi được. Dấu hiệu luận sai: trước "+han+", "+ben+" báo lịch hoặc điều kiện đã đổi khác hẳn điều con kể, khi ấy thầy đổi chốt sang đường "+conLai+", con quay lại kể thầy nghe dữ kiện mới."
+  +"\n\nĐiều duy nhất làm thầy đổi chốt là dữ kiện mới ấy trước "+han+"; chưa có dữ kiện mới thì con giữ nguyên đường "+chot+".";
+ return text+"\n\n"+add;
+}
 function dhAB2115(story,text,cleanOnly2115){
  story=String(story||""); text=String(text||"");
  text=text.replace(/\/\*[^*]*\*\//g,"").replace(/[ \t]+\n/g,"\n");
@@ -480,7 +510,7 @@ function dhAB2115(story,text,cleanOnly2115){
  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
  var danh=num(/(?:để dành|dành(?: được)?)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
  var gop=num(/(?:góp|đóng|hùn(?: vốn)?|nộp)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
- if(danh===null||gop===null)return text;
+ if(danh===null||gop===null)return dhKhongTien2130(story,text);/*doiD2130*/
  var luong=num(/(lương|thu nhập)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
  var luongNhan=/thu nhập/i.test(story)&&!/lương/i.test(story)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
