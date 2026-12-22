@@ -154,6 +154,23 @@ function clean90(text,story){
  var st=String(story||"");
  x=x.replace(/[^.!?]*(sự cẩn trọng tự nhiên|cơ thể đang cảnh báo|năng lực giữ gìn tài chính|bản năng phòng thủ|tin tưởng người thân|tâm trí con đang bảo vệ|trực giác nhạy bén|khó khăn lớn hơn về sau|rủi ro không thể đo đếm|điểm mù lớn nhất|nỗi lo thực tế|phản ánh nỗi lo)[^.!?]*[.!?]\s*/g,"");/*khachThuLuan0238giacmo: khong gan tam ly qua mo*/
  var _gc0238=(st.split("Việc con đang cân nhắc:").pop()).match(/giấy chứng nhận[^.,;]{0,60}/i);if(_gc0238)x=x.replace(/giấy phép kinh doanh/g,_gc0238[0].split(" và ")[0].trim());/*khachThuLuan0238giacmo: dung ten giay con ke*/
+  /*khachThuLuan0258conso: con so mot cach tinh duy nhat (cong chu so ngay sinh, giu 11/22/33), thang ca nhan kem thang duong lich, khong gan tam ly tu con so*/
+  var _bd0258=st.match(/ngày sinh\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(_bd0258&&/xem con số của con/.test(st)){
+   function _red0258(n){while(n>9&&n!==11&&n!==22&&n!==33){n=String(n).split("").reduce(function(a,c){return a+ +c;},0);}return n;}
+   var _lp0258=_red0258((String(+_bd0258[1])+String(+_bd0258[2])+String(+_bd0258[3])).split("").reduce(function(a,c){return a+ +c;},0));
+   var _now0258=new Date();
+   var _py0258=_red0258(_red0258(+_bd0258[1])+_red0258(+_bd0258[2])+_red0258(_now0258.getFullYear()));
+   var _pm0258=_red0258(_py0258+(_now0258.getMonth()+1));
+   x=x.replace(/số đường đời\s*\d+/g,"số đường đời "+_lp0258)
+    .replace(/đường đời\s*\d+/g,"đường đời "+_lp0258)
+    .replace(/,?\s*và đang ở chặng thứ [^.]*?(?=\.)/g,"")
+    .replace(/chặng thứ [^.]*?(?=\.)/g,"");
+   x=x.split(/\n+/).map(function(par){return par.split(/(?<=[.!?])\s+/).filter(function(sn){
+    if(new RegExp("^Tháng\\s*"+_pm0258+"\\s+này").test(sn.trim())&&_pm0258!==(_now0258.getMonth()+1))return false;
+    if(/bao dung|ôm đồm|trách nhiệm với gia đình|linh hoạt, thích trải nghiệm|dễ làm con phân tâm|nhìn sâu sắc|thích phân tích|tư duy logic|sự cẩn trọng của con|Sự cẩn trọng của con|kỷ luật ngầm|quản lý tài chính cá nhân ổn định|dễ bị ảnh hưởng bởi tình cảm|thiếu kỷ luật|nhắc con phải giữ lời|năm của tiền bạc và quyết định|rất thuận lợi cho việc quản lý tài sản|dễ khiến con mất tiền|tháng của sự hợp tác và chờ đợi|năng lực quan sát|khả năng quan sát|chăm người quên mình|dễ khiến con ôm|cho con sự|mang đến sự|giúp con có cái nhìn/.test(sn))return false;
+    return true;}).join(" ");}).filter(function(par){return par.trim();}).join("\n\n");
+  }
  var ben=(st.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|cậu|mợ|dì|chú|bác)/i)||[])[1];
  if(ben){x=x.replace(/phía bên kia/gi,ben.toLowerCase());
   var _sh90=ben.toLowerCase().split(" ").slice(1).join(" ");
@@ -218,11 +235,11 @@ function model90(kind,story){/*doiA95: dung mo hinh bang du kien con ke theo thu
   var sumAll=String(d)+String(mo)+String(y);var lpRaw=sumAll.split("").reduce(function(a,c){return a+ +c;},0);var lp=red(lpRaw);
   var now=new Date();var pyRaw=red(d)+red(mo)+red(now.getFullYear());var py=red(pyRaw);
   var pmRaw=py+(now.getMonth()+1);var pm=red(pmRaw);
-  var mean={1:"tự quyết và mở đường mới",2:"chờ đủ giấy tờ và đi từng bước",3:"nói rõ điều mình muốn bằng lời dễ hiểu",4:"giữ nền chắc, tiền dự phòng là trước hết",5:"thay đổi chỉ tốt khi còn đường lui",6:"giữ nhà và người thân yên ổn trước",7:"kiểm kỹ một mình trước khi gật đầu",8:"tiền bạc phải rõ số, rõ hạn, rõ giấy",9:"buông điều đã qua hạn, giữ phần còn lại cho nhà",11:"nhạy với dấu hiệu nhỏ, càng phải kiểm bằng việc thật",22:"làm việc lớn bằng nền nhỏ chắc chắn",33:"chăm người khác nhưng không bỏ dự phòng của nhà mình"};
+  var mean={1:"tự quyết và mở đường mới",2:"chờ đủ giấy tờ và đi từng bước",3:"nói rõ điều mình muốn bằng lời dễ hiểu",4:"giữ nền chắc, tiền dự phòng là trước hết",5:"thay đổi chỉ tốt khi còn đường lui",6:"giữ nhà và người thân yên ổn trước",7:"kiểm kỹ một mình trước khi gật đầu",8:"tiền bạc phải rõ số, rõ hạn, rõ giấy",9:"buông điều đã qua hạn, giữ phần còn lại cho nhà",11:"kiểm dấu hiệu nhỏ bằng việc thật trước khi gật đầu",22:"làm việc lớn bằng nền nhỏ chắc chắn",33:"giữ dự phòng của nhà mình trước khi giúp người khác"};
   return "Con số của con tính từng bước từ ngày sinh con ghi "+d+"/"+mo+"/"+y+": cộng các chữ số "+dig(sumAll)+" được "+lpRaw
    +(lp!==lpRaw?", rút gọn tiếp được số đường đời "+lp:" là số đường đời "+lp)+" ("+(mean[lp]||"")+")"
-   +"; năm "+now.getFullYear()+" của con cộng ngày, tháng sinh với năm nay được "+pyRaw+", rút gọn là số "+py+" ("+(mean[py]||"")+")"
-   +"; tháng "+(now.getMonth()+1)+"/"+now.getFullYear()+" này cộng số năm với số tháng được "+pmRaw+", rút gọn là số "+pm+" ("+(mean[pm]||"")+"). Thầy gắn ba con số ấy vào đúng việc con kể: nhịp năm và tháng này hợp với đường nào giữ được dự phòng và giấy tờ rõ ràng, thầy chốt đường ấy ở trên, con số không thay được số tiền thật.";
+   +"; năm "+now.getFullYear()+" của con: số ngày sinh "+red(d)+" cộng số tháng sinh "+red(mo)+" cộng số năm "+now.getFullYear()+" rút gọn "+red(now.getFullYear())+" được "+pyRaw+", rút gọn là số năm của con là "+py+" ("+(mean[py]||"")+")"
+   +"; tháng "+(now.getMonth()+1)+"/"+now.getFullYear()+" này: số năm của con "+py+" cộng tháng dương lịch "+(now.getMonth()+1)+" được "+pmRaw+", rút gọn là số tháng của con là "+pm+" ("+(mean[pm]||"")+"). Thầy gắn ba con số ấy vào đúng việc con kể: nhịp năm và tháng này hợp với đường nào giữ được dự phòng và giấy tờ rõ ràng, thầy chốt đường ấy ở trên, con số không thay được số tiền thật.";
  }
  if(kind==="cards")return "Ba lá soi đúng việc con kể: lá đầu là việc mới bắt đầu, chưa thay được giấy tờ; lá giữa là chỗ còn khuất, giấy tờ và lời hứa chưa ghi rõ; lá cuối nhắc con giữ tiền dự phòng trước khi quyết việc lớn. Ba lá không quyết thay số tiền, thầy chốt theo giấy tờ và hai dấu hiệu ở dưới.";/*doiC95v7: ba la soi giay to*/
  return "";
@@ -511,6 +528,14 @@ function render(data){
      reading.opening=clean90(reading.opening,story2115);reading.summary=clean90(reading.summary,story2115);
      reading.closing=clean90(reading.closing,story2115);
      reading.sections.forEach(function(s){s.title=clean90(s.title,story2115)||s.title;s.body=clean90(s.body,story2115);});
+      if(kind==="numbers"){/*khachThuLuan0258conso: muc trong sau loc gan tam ly thi dien loi kiem duoc, khong gan tinh cach*/
+       var _bd2=story2115.match(/ngày sinh\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+       var _han2=(story2115.match(/trả lời trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||[])[1]||"hạn con nêu";
+       reading.sections.forEach(function(s){
+        if(/điểm mạnh/i.test(s.title)&&s.body.trim().length<40)s.body="Thầy không gán tính cách từ con số. Phần dùng được ngay là số tiền, giấy tờ và hạn con đã kể rõ; con giữ đúng ba thứ ấy để đối chiếu trước "+_han2+", con số chỉ nhắc con kiểm lại, không quyết thay con.";
+        if(/hay vấp/i.test(s.title)&&s.body.trim().length<40)s.body="Chỗ dễ vấp ở việc này là gật đầu trước khi giấy tờ đủ. Mốc kiểm của con là "+_han2+": tới hạn ấy giấy chưa đủ ba mục số tiền, thời hạn và đường rút lui thì con chưa chuyển tiền.";
+        if(/năm nay/i.test(s.title)&&s.body.trim().length<40&&_bd2){var _n2=new Date();s.body="Tháng "+(_n2.getMonth()+1)+"/"+_n2.getFullYear()+" này con dùng để đối chiếu giấy tờ và số tiền đã kể, trước hạn "+_han2+" con trả lời một đường cho rõ ràng.";}
+       });}
      reading.sections=reading.sections.filter(function(s){return s.body&&s.body.trim();});
      var _model95b=model90(kind,story2115);
      if(kind==="cards"&&_cards95b){/*doiC95b: ba la ten that xuoi/nguoc + vi tri, noi tung la vao viec*/
