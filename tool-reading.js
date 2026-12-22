@@ -48,13 +48,15 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
  /* go khoi bo sung mau tien cua may chu + dau cu + moc chung bay ngay/hai tuan khi con da neu han */
  text=text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
-   return !/Thầy chốt lại cho rõ|chốt tiền|tiến thêm tiền|không tiến thêm|văn bản đúng điều kiện|xác nhận bằng văn bản|tin nhắn hoặc văn bản|Dấu hiệu luận (đúng|sai):|ai đỡ, ai cản, ai quyết/i.test(s);
+   return !/Thầy chốt lại cho rõ|chốt tiền|tiến thêm tiền|không tiến thêm|văn bản đúng điều kiện|xác nhận bằng văn bản|tin nhắn hoặc văn bản|Dấu hiệu luận (đúng|sai):|ai đỡ, ai cản, ai quyết/i.test(s)
+   &&!/chi phí|tốn kém|tiết kiệm được|khoản tiền|tiền mặt|vé xe|quà cáp|chi tiêu|đầu tư cho|khóa học ngắn hạn/i.test(s)/*doiD2145*/
+   &&(/đánh giá|tội lỗi|thất vọng/.test(story)||!/sợ mình bị đánh giá|sợ bị đánh giá|cảm giác tội lỗi|nút thắt tâm lý/i.test(s));
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
  var hanM=story.match(/trước(?: ngày)?\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
  var han=hanM?hanM[1]:null;
  if(han&&!/bảy ngày|hai tuần/i.test(story))
-  text=text.replace(/[^.!?\n]*(sau bảy ngày|trong bảy ngày|bảy ngày tới|sau hai tuần|hai tuần con)[^.!?\n]*[.!?]/gi,"");
+  text=text.replace(/[^.!?\n]*(sau bảy ngày|trong bảy ngày|bảy ngày tới|sau hai tuần|hai tuần con)[^.!?\n]*[.!?]/gi,"").replace(/[^.!?\n]*Việc cần làm trong tuần này[^.!?\n]*[.!?]/gi,"");/*doiD2145*/
  text=text.replace(/Người quyết định (?:việc này )?là [^,.\n]+/g,"Người quyết định việc này là con")
           .replace(/người quyết là [^,.\n]+/g,"người quyết là con")
           .replace(/Bài toàn lá nhỏ[^.!?\n]*[.!?]/g,"")
@@ -181,6 +183,10 @@ function render(data){
      reading.opening=clean2115(reading.opening);reading.summary=clean2115(reading.summary);
      reading.closing=clean2115(reading.closing);
      reading.sections.forEach(function(s){s.body=clean2115(s.body);});
+     if(!/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story2115)){/*doiD2145: khong tien thi go muc mau tai chinh/diem thuan, doi ten Gia dao*/
+       var _secs2145=reading.sections.filter(function(s){return !/công việc và tiền bạc|tiền bạc|điểm thuận/i.test(s.title)&&s.body.trim();});
+       if(_secs2145.length)reading.sections=_secs2145;
+       reading.sections.forEach(function(s){if(/gia đạo và tình cảm/i.test(s.title))s.title="Người thân và bạn bè";});}
      var paras2115=fixed2115.split(/\n\n+/).filter(function(p){
        return /^(Thầy tính theo số con kể|Điều duy nhất làm thầy đổi chốt|Việc con làm xong trước|Dấu hiệu luận đúng)/.test(p.trim())
          && all2115.indexOf(p.trim().slice(0,60))<0;});
