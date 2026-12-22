@@ -802,6 +802,16 @@ function dhAB2115(story,text,cleanOnly2115){
      return "Giờ gợi ý cho ngày "+d+"/"+mo+"/"+y+" là "+GIO[h]+" (giờ "+TEN[h]+" hoàng đạo của ngày "+TEN[chi]+")"+(tranh?", tránh buổi tối như con mong muốn":"")+".";
     }catch(e){return m;}});
   }
+  if(typeof pillarDay==="function"){
+   var HD2=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
+   var GIO2=["23:00–01:00","01:00–03:00","03:00–05:00","05:00–07:00","07:00–09:00","09:00–11:00","11:00–13:00","13:00–15:00","15:00–17:00","17:00–19:00","19:00–21:00","21:00–23:00"];
+   var TEN2=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+   var tranh2=/tránh buổi tối|tránh tối/i.test(story);
+   _out95=_out95.replace(/(ngày (\d{1,2})\/(\d{1,2})\/(\d{4})[^\n]*?)giờ gợi ý từ \d{1,2}:\d{2} đến \d{1,2}:\d{2}/g,function(m,pre,d,mo,y){
+    try{var chi=pillarDay(+d,+mo,+y).chi;var ds=HD2[chi%6].filter(function(h){return h>=4&&(!tranh2||h<=8);});
+     var h=ds.length?ds[0]:6;return pre+"giờ gợi ý "+GIO2[h]+" (giờ "+TEN2[h]+" hoàng đạo của ngày "+TEN2[chi]+")";
+    }catch(e){return m;}});
+  }/*khachThuLuan0458b*/
   if(gopNhan==="đặt cọc")return; /* ho coc doiB95 da chot dung, chi sua gio/giay o tren */
   var chotDate=chotB?dateB:dateA, otherDate=chotB?dateA:dateB;
   if(!chotDate)return;
@@ -823,7 +833,10 @@ function dhAB2115(story,text,cleanOnly2115){
    ?"Điều kiện duy nhất để thầy đổi chốt: trước "+dateA+", "+ben+" đưa đủ "+giay+" cho con đọc, khi ấy con mới xét đi sớm ngày "+dateA+"; chưa đủ thì giữ nguyên ngày "+chotDate+", chưa góp trước ngày ấy."
    :"Điều kiện duy nhất để thầy đổi chốt: trước "+chotDate+", "+ben+" chưa đưa đủ "+giay+" cho con đọc thì con chưa góp và lùi sang ngày dự phòng "+duPhong+"; đủ giấy thì giữ nguyên ngày "+chotDate+".";
   var chot="Thầy chốt cho con: con chọn đường "+(chotB?"B":"A")+" trước — "+(chotB?segB:segA).trim().replace(/,?\s*chờ đủ hai giấy trên rồi mới góp/i,"")+". Ngày thầy chọn trước là "+chotDate+(duPhong?", ngày dự phòng là "+duPhong:"")+"; chưa đủ "+giay+" thì con chưa góp "+fmt(gop)+" triệu với "+ben+". "+cond;
-  _out95=_out95.replace(/^Thầy chốt[^\n]*(\n|$)/,chot+"\n");
+  /*khachThuLuan0458b: bo dieu kien/am lich may chu chua kiem chung, chot tran giua bai -> chot day du dau bai*/
+  _out95=_out95.replace(/Điều kiện duy nhất làm thầy đổi chốt[^.\n]*\.\s*/g,"").replace(/\(nhằm ngày [^)]*\)\s*/g,"");
+  if(/^Thầy chốt/.test(_out95))_out95=_out95.replace(/^Thầy chốt[^\n]*(\n|$)/,chot+"\n");
+  else{_out95=_out95.replace(/\n\nThầy chốt[^\n]*(?=\n\n|$)/,"");_out95=chot+"\n\n"+_out95;}
   _out95=_out95.replace(/\n\nĐiều duy nhất làm thầy đổi chốt:[^\n]*(?=\n\n|$)/g,"");
   _out95=_out95.replace(/đi đường B con giữ nguyên [0-9.,]+ triệu và lương dư mỗi tháng vẫn nguyên/,
    chotB&&dateA?"đi đường B con chưa góp ngày "+dateA+", giữ nguyên "+fmt(danh)+" triệu tới khi đủ giấy rồi mới góp "+fmt(gop)+" triệu quanh ngày "+chotDate:"đi đường B con giữ nguyên "+fmt(danh)+" triệu và lương dư mỗi tháng vẫn nguyên");
