@@ -255,9 +255,20 @@ document.getElementById('dlThoi').onclick=function(){
 document.getElementById('dlXoaThat').onclick=function(){
  var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
  choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='请选择想删除的部分，再看一遍确认。老师什么都还没删。';return}
- var _sot=0;chon.forEach(function(n){n.khoa.forEach(function(k){
-  try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}})});/*kiemKhach1618: xoa hong khong bao da xoa*/
+ var _sot=0,_nk1543=false;chon.forEach(function(n){var _sotTruoc=_sot;n.khoa.forEach(function(k){
+  try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});if(n.id==='nhatky'&&_sot===_sotTruoc)_nk1543=true;});/*xoaNhatKy1543 kiemKhach1618: xoa hong khong bao da xoa*/
  xacNhan.hidden=true;ve();capNhatNutXoa();
+if(_nk1543){/*xoaNhatKy1543: xoa nhat ky thi lam trong o soan + cam xuc + ban xem truoc dang mo, chon cam xuc tiep khong luu lai chu cu*/
+ var _jt=document.getElementById('jText');if(_jt){_jt.value='';_jt.removeAttribute('aria-invalid');}
+ var _mp=document.querySelector('#moods .mood[aria-pressed="true"]');if(_mp)_mp.click();
+ document.querySelectorAll('#moods .mood').forEach(function(x){x.setAttribute('aria-pressed','false')});
+ var _pv=document.getElementById('p3Preview');if(_pv){_pv.hidden=true;_pv.innerHTML='';}
+ var _l=document.getElementById('luan2302');if(_l){_l.hidden=true;_l.innerHTML='';delete _l.dataset.done;}try{window.__keText2302=''}catch(e){}
+ var _cr=document.getElementById('crisisBox');if(_cr)_cr.hidden=true;var _sh=document.querySelector('[data-dh-share]');if(_sh)_sh.style.display='';
+ var _md=document.getElementById('moods');if(_md)_md.removeAttribute('aria-invalid');
+ var _fn=document.getElementById('footNote');if(_fn)_fn.textContent='';
+ var _sn=document.getElementById('saveNote');if(_sn){_sn.style.removeProperty('color');_sn.style.removeProperty('font-weight');_sn.textContent='只选心情也可以，多写随你。日记只保存在这台设备上。换设备就看不到旧日记了。';}
+ try{localStorage.removeItem('dhtl_journal_draft')}catch(e){}}
  bao.textContent=_sot?'老师还没能删完这台设备上的全部内容，一部分仍完整保留。过几分钟再试。你的点数和账户完整保留。':'老师已从这台设备删完你选的部分。重新打开页面也看不到那部分了。你的点数和账户完整保留。';
  try{document.dispatchEvent(new CustomEvent('dhtl-du-lieu-da-xoa'))}catch(e){}};
 function capNhatNutXoa(){var b=document.getElementById('dlXoaChon');var n=daChon().length;
