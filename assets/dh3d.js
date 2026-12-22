@@ -11,7 +11,7 @@ function canvasTex(w, h, draw, aniso) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   draw(c.getContext("2d"), w, h);
   const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso || MAX_ANISO;
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso || MAX_ANISO; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; /*banTho3DNet2228*/
   return t;
 }
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -63,7 +63,7 @@ function init(cv, mini) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer; /*xam3d1824: iPhone loi WebGL mot lan khong roi du phong vinh vien, thu lai nhe hon*/
   const _isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
-  const _tries=mini?[["low-power",false]]:_isIOS?[["low-power",false],["default",false]]:[["high-performance",false],["low-power",false],["default",false]] /*tbtSau1338: tat MSAA moi duong, DPR bu lai*/;
+  const _tries=mini?[["low-power",false]]:isAltar?(_isIOS?[["low-power",true],["low-power",false],["default",false]]:[["high-performance",true],["high-performance",false],["low-power",false]]):_isIOS?[["low-power",false],["default",false]]:[["high-performance",false],["low-power",false],["default",false]]; /*banTho3DNet2228: MSAA bat truoc cho ban tho*/
   for(const [pp,aa] of _tries){ try{ renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:aa,powerPreference:pp,stencil:false}); if(renderer)break; }catch(e){ renderer=null; } }
   if(!renderer){ fbShow(true); return; }
   /*ongDuPhong0717: chua an du phong o day, cho khung dau tien*/
@@ -82,7 +82,7 @@ function init(cv, mini) {
   renderer.toneMappingExposure = 0.94;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-  MAX_ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  MAX_ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy()); /*banTho3DNet2228*/
   const scene = new THREE.Scene();
   const _coarseMobile = !mini && innerWidth < 640 && window.matchMedia && matchMedia("(pointer:coarse)").matches; /*tbtTiep1343: dien thoai bo PMREM phong, den chinh du sang, bot tac vu khoi tao + shader*/
   const pmrem = (mini || _coarseMobile) ? null : new THREE.PMREMGenerator(renderer);
@@ -100,7 +100,7 @@ function init(cv, mini) {
   scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.64));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
-  key.shadow.mapSize.set(mini ? 384 : (innerWidth<640 ? 384 : 1024), mini ? 384 : (innerWidth<640 ? 384 : 1024)); /*tbtTiep1343*/ /*tbtSau1338*/ /* perfGiat1648 mobile shadow nhe */ key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
+  key.shadow.mapSize.set(mini ? 384 : 1024, mini ? 384 : 1024); /*banTho3DNet2228*/ /*tbtTiep1343*/ /*tbtSau1338*/ /* perfGiat1648 mobile shadow nhe */ key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
   key.shadow.radius = 6; scene.add(key);
   const rim = new THREE.DirectionalLight(0xffb36b, mini ? 1.5 : 1.65);
@@ -127,14 +127,14 @@ function init(cv, mini) {
   const shadowed = m => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---- cong tron (moon gate) + hao quang sau ---- */
-  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 8, mini ? 44 : 56), gold));
+  const gate = shadowed(new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.16 : 2.42, 0.045, 12, mini ? 44 : 96), gold));
   gate.position.set(0, isAltar ? 1.8 : 1.98, -1.55); root.add(gate);
   const gate2 = new THREE.Mesh(new THREE.TorusGeometry(isAltar ? 2.0 : 2.24, 0.016, 6, mini ? 36 : 36),
     new THREE.MeshStandardMaterial({ color: 0x8c2f22, roughness: 0.4, metalness: 0.3 }));
   gate2.position.copy(gate.position); root.add(gate2);
 
   /* ---- ban tho ---- */
-  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 32 : 36), woodTable));
+  const table = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.3, 0.2, mini ? 32 : 72), woodTable));
   table.position.y = -0.1; root.add(table);
   const tableRim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.035, 8, mini ? 32 : 36), gold));
   tableRim.rotation.x = Math.PI / 2; tableRim.position.y = 0.0; root.add(tableRim);
@@ -177,7 +177,7 @@ function init(cv, mini) {
     new THREE.CylinderGeometry(0.632, 0.632, 0.17, mini ? 28 : 32, 1, true), lacquer));
   redBand.position.y = 0.42; tubeG.add(redBand);
   /* medallion chu Phuc */
-  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 384, isBurner ? 64 : mini ? 256 : 384, (x) => { if (isBurner) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
+  const medTex = canvasTex(isBurner ? 64 : mini ? 256 : 768, isBurner ? 64 : mini ? 256 : 768, (x) => { if (isBurner) return; x.scale(mini ? .5 : 1.5, mini ? .5 : 1.5);
     x.clearRect(0, 0, 512, 512);
     x.beginPath(); x.arc(256, 256, 238, 0, 7); x.fillStyle = "#8c2f22"; x.fill();
     x.lineWidth = 13; x.strokeStyle = "#d9a94f"; x.stroke();
@@ -307,7 +307,7 @@ function init(cv, mini) {
   addEventListener("dhtl-xam-hero", ev => { if (isTube && ev.detail) buildHero(ev.detail); });
 
   /* ---- den long ---- */
-  const lanternTex = canvasTex(mini ? 256 : 512, mini ? 192 : 384, (x, w, h) => { x.scale(mini ? .5 : 1, mini ? .5 : 1); w = 512; h = 384;
+  const lanternTex = canvasTex(mini ? 256 : 1024, mini ? 192 : 768, (x, w, h) => { x.scale(mini ? .5 : 2, mini ? .5 : 2); w = 512; h = 384;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#c0442c"); g.addColorStop(0.5, "#e0583a"); g.addColorStop(1, "#a83a26");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -320,7 +320,7 @@ function init(cv, mini) {
   const lanterns = [];
   const lanStringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 6);
   const lanStringMat = new THREE.MeshBasicMaterial({ color: 0x3a2818 });
-  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 18 : 18, mini ? 12 : 14);
+  const lanBodyGeo = new THREE.SphereGeometry(0.46, mini ? 18 : 32, mini ? 12 : 24);
   const lanBodyMat = new THREE.MeshStandardMaterial({ map: lanternTex, emissive: 0xff5a30,
     emissiveMap: lanternTex, emissiveIntensity: 0.55, roughness: 0.7 });
   const lanCapGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.09, mini ? 10 : 14);
@@ -347,7 +347,7 @@ function init(cv, mini) {
      Lu dong chan/quai/hoa van/tro vom; nhang chan do than huong dau chay,
      nhap la mot cay bay vao cam xuong tro nay nhe, khoi theo tung cay. ---- */
   const bowlG = new THREE.Group(); bowlG.position.set(0, 0, isAltar ? 1.54 : 1.55); bowlG.scale.setScalar(isAltar ? 0.99 : 1.25); root.add(bowlG);
-  const bronzeTex = canvasTex(bowlHidden ? 64 : mini ? 256 : 384, bowlHidden ? 64 : mini ? 128 : 192, (x, w, h) => { if (bowlHidden) return; x.scale(mini ? .5 : .75, mini ? .5 : .75); w = 512; h = 256;
+  const bronzeTex = canvasTex(bowlHidden ? 64 : mini ? 256 : 768, bowlHidden ? 64 : mini ? 128 : 384, (x, w, h) => { if (bowlHidden) return; x.scale(mini ? .5 : 1.5, mini ? .5 : 1.5); w = 512; h = 256;
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#9a743f"); g.addColorStop(0.45, "#7d5a2e");
     g.addColorStop(0.75, "#8f6a38"); g.addColorStop(1, "#5e421f");
@@ -416,7 +416,7 @@ function init(cv, mini) {
     }
     bowlG.add(studs);
   }
-  const luMedTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 192, bowlHidden ? 64 : mini ? 128 : 192, (x) => { if (bowlHidden) return; x.scale(mini ? .5 : .75, mini ? .5 : .75);
+  const luMedTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 384, bowlHidden ? 64 : mini ? 128 : 384, (x) => { if (bowlHidden) return; x.scale(mini ? .5 : 1.5, mini ? .5 : 1.5);
     x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fillStyle = "#6e2418"; x.fill();
     x.lineWidth = 8; x.strokeStyle = "#d9a94f"; x.stroke();
     x.fillStyle = "#f7e8c9"; x.font = "128px Georgia,serif";
@@ -425,7 +425,7 @@ function init(cv, mini) {
   const luMed = new THREE.Mesh(new THREE.CircleGeometry(0.082, mini ? 24 : 20),
     new THREE.MeshStandardMaterial({ map: luMedTex, transparent: true, roughness: 0.5, metalness: 0.25 }));
   luMed.position.set(0, 0.25, 0.416); bowlG.add(luMed);
-  const ashTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 192, bowlHidden ? 64 : mini ? 128 : 192, (x, w, h) => { if (bowlHidden) return; x.scale(mini ? .5 : .75, mini ? .5 : .75); w = 256; h = 256;
+  const ashTex = canvasTex(bowlHidden ? 64 : mini ? 128 : 384, bowlHidden ? 64 : mini ? 128 : 384, (x, w, h) => { if (bowlHidden) return; x.scale(mini ? .5 : 1.5, mini ? .5 : 1.5); w = 256; h = 256;
     x.fillStyle = "#b3a58c"; x.fillRect(0, 0, w, h);
     for (let i = 0, n = mini ? 600 : 1350; i < n; i++) {
       x.fillStyle = rnd() > 0.55 ? "rgba(240,232,214,.5)" : "rgba(90,78,58,.4)";
@@ -619,7 +619,7 @@ function init(cv, mini) {
     tx=dz(Math.max(-1,Math.min(1,ev.gamma/28)));ty=dz(Math.max(-1,Math.min(1,(ev.beta-45)/35)));}},{passive:true});
 
   /* xamMobile1632: dien thoai cam ung man nho cap DPR 1.5 ngay tu dau, giam giat + nhe may */
-  const quality={dpr:Math.min(devicePixelRatio||1,mini?1:isBurner?1.25:((window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<640)?1.15:1.5) /*tbtSau1338*/ /*tbt1325*/),frames:0,slow:0,fast:0,level:0};
+  const quality={dpr:Math.min(devicePixelRatio||1,mini?1:isBurner?1.25:isAltar?3:1.5) /*banTho3DNet2228: DPR that tran 3 cho ban tho*/,frames:0,slow:0,fast:0,level:0};
   let lastRW = 0, lastRH = 0, lastRD = 0;
   function resize() {
     const w = cv.clientWidth || 360, h = cv.clientHeight || 340;
@@ -628,21 +628,22 @@ function init(cv, mini) {
     lastRW = w; lastRH = h; lastRD = dpr;
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
+    cv.dataset.renderDpr = String(dpr); cv.dataset.renderW = String(cv.width); cv.dataset.renderH = String(cv.height); /*banTho3DNet2228*/
     camera.aspect = w / h;
     /* Khung doc dien thoai: camera lui du xa de tron ong + hai den long
        (nua be ngang can thay ~2.75) va ban tho, khong cat hai ben.
        19/12 loi tran man hinh: aspect nho lam canh nho/trong. */
     camera.position.z = isBurner
       ? Math.max(4.4, Math.min(7.2, 7.4 / camera.aspect))
-      : camera.aspect >= 1.04 ? (isAltar ? 8.6 : 7.9)
-      : Math.max(isAltar ? 7.7 : 7.9, Math.min(11.8, (isAltar ? 7.9 : 8.22) / camera.aspect)); /* xamBigScene1501: canh ban tho lon tran man hinh doc */
+      : camera.aspect >= 1.04 ? (isAltar ? 7.7 : 7.9)
+      : Math.max(isAltar ? 6.9 : 7.9, Math.min(11.8, (isAltar ? 7.15 : 8.22) / camera.aspect)); /*banTho3DNet2228: camera gan hon, canh to ra mot ti*/
     camera.updateProjectionMatrix();
     if (reduced) renderer.render(scene, camera);
   }
   resize(); let rzT=0; addEventListener("resize", () => { clearTimeout(rzT); rzT=setTimeout(resize,150); });
   if (window.ResizeObserver) new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(resize,180);}).observe(cv); /* xamGiat1920 */
   setTimeout(resize, 350);
-  const dprCap=quality.dpr;const applyQuality=()=>{quality.dpr=[dprCap,Math.max(1,dprCap*0.8),1][quality.level];/*senior1646*/const shSz=(innerWidth<640?[384,320,256]:[1024,768,512])[quality.level]; /*tbtTiep1343*/ /*tbtSau1338*/ /*tbt1325*/key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
+  const dprCap=quality.dpr;const applyQuality=()=>{quality.dpr=(isAltar?[dprCap,Math.min(2,dprCap),1.5]:[dprCap,Math.max(1,dprCap*0.8),1])[quality.level];/*banTho3DNet2228*/const shSz=(mini?[384,320,256]:[1024,768,512])[quality.level]; /*tbtTiep1343*/ /*tbtSau1338*/ /*tbt1325*/key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
 
   let visible = true, rafOn = false, frameNo = 0, awakeUntil = 0;
   const clock = new THREE.Clock();
