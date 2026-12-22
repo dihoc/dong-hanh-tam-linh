@@ -192,7 +192,7 @@ document.getElementById('checkinBtn').onclick=function(){
  this.setAttribute('aria-expanded',open?'true':'false');
 };
 document.querySelectorAll('[data-pay-pack],[data-pay-custom]').forEach(function(btn){btn.onclick=async function(){/*napTuChon0721*/
- var amt0721=amt0721||String((document.getElementById('payCustom')||{}).value||'').replace(/[^0-9]/g,'');
+ var amt0721=btn.dataset.payPack||String((document.getElementById('payCustom')||{}).value||'').replace(/[^0-9]/g,'');/*napChay0828: nut goi san lay dung so goi, truoc day amt0721 tu tham chieu nen goi san khong chay*/
  if(!/^\d+$/.test(amt0721)||+amt0721<1000||+amt0721%1000!==0){var _m0721=document.getElementById('payMsg');_m0721.textContent='请输入1,000越南盾的倍数，最少1,000越南盾。';var _c0721=document.getElementById('payCustom');if(_c0721){_c0721.setAttribute('aria-invalid','true');_c0721.focus()}return}
  var msg=document.getElementById('payMsg'),t=tok(),doiTk1820=false;/*kiemKhach1820: chup tai khoan luc bam nap*/
  if(!t){location.href='/cn/tai-khoan.html?dang=nhap&tu=nap-diem';return}/*kiemKhach1450: giu ngu canh nap, dang nhap xong ve thang muc nap*/
