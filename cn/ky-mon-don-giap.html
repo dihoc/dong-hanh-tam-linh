@@ -81,9 +81,9 @@ document.getElementById('lap').onclick=function(){
  +'<a class="btn" id="askMore1740" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box" href="/cn/hoi-thay.html?hoi='+encodeURIComponent('老师，我刚排盘看一件事，想追问这件事： ')/*kiemKhach1504: loi ke rieng khong di qua URL*/+'">追问老师这件事 · 每轮10点</a><a class="dh-nap-trong" href="/cn/diem.html#nap-diem">充值点数</a><!--kiemKhach2236--><p id="askMsg1740" role="alert" style="display:none;color:#8c2415;font-weight:700;margin:8px 0 0"></p><!--kiemKhach1740--><p style="font-size:14px;margin:8px 0 0">这一页首问你已免费看。追问老师才扣10点，请先看余额再发送。点数不够就在<a href="/cn/diem.html" style="display:inline-flex;align-items:center;min-height:48px;font-weight:700">点数页充值</a>再回来接着问。</p><!--khachThuLuan1824--></div>'
  +'<div class="card"><h2>老师解读所依据的表</h2><p style="font-size:14px">表里有起盘的专有名称，你不用记。只读上面的解读就够了。</p><!--kiemKhach1212-->'
  +'<p>起盘时间：'+fmt(dt)+'</p>'
- +'<table><tr><th></th><th>年</th><th>月</th><th>日</th><th>时</th></tr>'
- +'<tr><td>八字</td><td>'+b.batTu.nam+'</td><td>'+b.batTu.thang+'</td><td>'+b.batTu.ngay+'</td><td>'+b.batTu.gio+'</td></tr>'
- +'<tr><td>空亡</td><td>'+b.khongVong.nam+'</td><td>'+b.khongVong.thang+'</td><td>'+b.khongVong.ngay+'</td><td>'+b.khongVong.gio+'</td></tr></table>'
+ +'<table><tr><td></td><th scope="col">年</th><th scope="col">月</th><th scope="col">日</th><th scope="col">时</th></tr>'
+ +'<tr><th scope="row">八字</th><td>'+b.batTu.nam+'</td><td>'+b.batTu.thang+'</td><td>'+b.batTu.ngay+'</td><td>'+b.batTu.gio+'</td></tr>'
+ +'<tr><th scope="row">空亡</th><td>'+b.khongVong.nam+'</td><td>'+b.khongVong.thang+'</td><td>'+b.khongVong.ngay+'</td><td>'+b.khongVong.gio+'</td></tr></table>'
  +'<p>节气：'+b.tiet+' · 节气首日：'+fmt(vnWall1740(b.dauTiet))+'<br>元：'+b.nguyen+'元 · 局：'+(b.duong?'阳遁':'阴遁')+['','一','二','三','四','五','六','七','八','九'][b.cuc]+'局<br>'
  +'值符：'+b.trucPhu+' 落宫 '+b.trucPhuCung+' · 值使：'+b.trucSu+'门落宫 '+b.trucSuCung+' · 旬首 '+b.tuanThu+' 隐 '+b.anNghi+'</p>'
  +'<div class="ban">'+cells+'</div><p class="cach">'+cach.join(' · ')+'</p></div>';/*kiemKhach1504*/
