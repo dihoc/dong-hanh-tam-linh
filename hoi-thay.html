@@ -231,10 +231,12 @@ body.kb .composer{bottom:0!important}
     <button type="button">Con chỉ muốn kể</button>
   </div>
 
+  <p id="nhaO2043" hidden style="background:#fffdf6;border:1.5px solid #d9a94f;border-radius:12px;padding:12px 14px;margin:12px 0 8px;color:#2b2118;font-size:16px;line-height:1.6">Con hỏi về nhà ở: con chỉ mô tả hướng cửa chính, năm sinh người ở chính và cách bố trí. Con đừng ghi địa chỉ chi tiết, giấy tờ nhà đất hay số tiền cụ thể nếu không cần nhé.</p><!--xamThieuQueNhaO2043: loi nhac nha o canh o nhap, hien ca khi o mo/dang go-->
   <form class="composer" id="form">
     <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Kể một việc của con, ví dụ: tháng tới con có xin được việc không?" aria-label="Kể cho thầy nghe"></textarea>
     <button class="big" id="send" type="submit" aria-label="Gửi, lượt đầu miễn phí" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Gửi · Lượt đầu miễn phí</button>
   </form>
+  <script>/*xamThieuQueNhaO2043: vao tu the Nha o thi loi nhac o canh o nhap, vi du nha o it du lieu thay vi du xin viec*/(function(){try{var sp=new URLSearchParams(location.search);var q=sp.get('hoi')||'';if(sp.get('chu-de')==='nha-o'||/nhà ở|your home|my home|房子/.test(q)){var n=document.getElementById('nhaO2043');if(n)n.hidden=false;var i=document.getElementById('input');if(i)i.placeholder='Ví dụ: Cửa chính nhà con hướng đông nam, con muốn hỏi cách bố trí phòng khách cho yên ấm.';}}catch(e){}})();</script>
   <p id="composerMsg" aria-live="polite"></p><script>/*khachThuLuan0018: khong bao gio gui native tai lai trang xoa loi ke; o trong bao loi tai cho; script chinh chua san sang thi giu loi ke va tu gui lai khi san sang; o ke tu cao theo chu (thay khachThuLuan2326)*/var __dhForm0018=document.getElementById("form"),__dhInput0018=document.getElementById("input"),__dhCho0018=0;
 function __dhMsg0018(t){var m=document.getElementById("composerMsg");if(m){m.style.color="#A33E22";m.textContent=t;}}
 function __dhGrow0018(){if(!__dhInput0018)return;__dhInput0018.style.height="auto";__dhInput0018.style.height=Math.min(__dhInput0018.scrollHeight,130)+"px";}

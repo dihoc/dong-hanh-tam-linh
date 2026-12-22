@@ -246,10 +246,12 @@ body.kb .composer{bottom:0!important}
     <button type="button">我只想说说</button>
   </div>
 
+  <p id="nhaO2043" hidden style="background:#fffdf6;border:1.5px solid #d9a94f;border-radius:12px;padding:12px 14px;margin:12px 0 8px;color:#2b2118;font-size:16px;line-height:1.6">问房子的事：只说大门朝向、主要居住者的出生年份和家里布局就好。请不要写详细地址、房产证件，不需要时也不要写具体金额。</p><!--xamThieuQueNhaO2043: loi nhac nha o canh o nhap, hien ca khi o mo/dang go-->
   <form class="composer" id="form">
     <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send" placeholder="说一件你的事，例如：下个月我能找到工作吗？" aria-label="说给老师听"></textarea>
     <button class="big" id="send" type="submit" aria-label="发送，首问免费" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">发送 · 首问免费</button>
   </form>
+  <script>/*xamThieuQueNhaO2043: vao tu the Nha o thi loi nhac o canh o nhap, vi du nha o it du lieu thay vi du xin viec*/(function(){try{var sp=new URLSearchParams(location.search);var q=sp.get('hoi')||'';if(sp.get('chu-de')==='nha-o'||/nhà ở|your home|my home|房子/.test(q)){var n=document.getElementById('nhaO2043');if(n)n.hidden=false;var i=document.getElementById('input');if(i)i.placeholder='例如：我家大门朝东南，客厅怎样布置更安稳？';}}catch(e){}})();</script>
   <p id="composerMsg" aria-live="polite"></p><script>/*khachThuLuan0018: khong bao gio gui native tai lai trang xoa loi ke; o trong bao loi tai cho; script chinh chua san sang thi giu loi ke va tu gui lai khi san sang; o ke tu cao theo chu (thay khachThuLuan2326)*/var __dhForm0018=document.getElementById("form"),__dhInput0018=document.getElementById("input"),__dhCho0018=0;
 function __dhMsg0018(t){var m=document.getElementById("composerMsg");if(m){m.style.color="#A33E22";m.textContent=t;}}
 function __dhGrow0018(){if(!__dhInput0018)return;__dhInput0018.style.height="auto";__dhInput0018.style.height=Math.min(__dhInput0018.scrollHeight,130)+"px";}

@@ -478,6 +478,22 @@ let fuPendingRef=null;
      thap nhang khan lac que gieo keo ung moi hien luan + hoi them. */
   function hideResult(){ try{hideStick();}catch(e){} document.body.classList.remove("xamShowResult"); document.body.classList.remove("xamOpen"); res.hidden=true; res.innerHTML=""; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="";xc.style.display="";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=false; }
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  /*xamThieuQueNhaO2043: may chu bao ok ma khong tra que thi truoc day heroShow
+    nem loi d.stick.so, catch goi openReading(drawn) nem tiep, man hinh ket
+    "Thay dang lac ong xam...". Nay kiem que hop le truoc khi hien: so 1-100,
+    ten, hang, tho, tich. Thieu que: dung du phong dung que da rut tren may
+    neu co; khong co thi mo nut Thu lai dung luot nay, khong rut ngau nhien
+    doi que mien phi trong ngay, khong tru diem hai lan (ma ref giu nguyen).*/
+  function xamStickOk2043(st){ return !!(st&&Number.isInteger(+st.so)&&+st.so>=1&&+st.so<=100
+    &&String(st.ten||"").trim()&&String(st.hangTen||"").trim()
+    &&Array.isArray(st.tho)&&st.tho.length&&String(st.tich||"").trim()); }
+  function xamDataOk2043(d){ return !!(d&&d.ok&&xamStickOk2043(d.stick)
+    &&(d.reading==null||typeof d.reading==="string")); }
+  function xamRetryDraw2043(){ drawing=false; xamPhase="ritual"; wrap.classList.remove("shaking");
+    btn.hidden=false; btn.disabled=false; btn.textContent="Thử lại xin quẻ hôm nay · Miễn phí";
+    btn.onclick=()=>drawXam();
+    msg.textContent="Thầy chưa mở được quẻ của con lúc này. Quẻ miễn phí hôm nay của con thầy giữ nguyên, chưa đổi quẻ và không trừ điểm đâu. Con bấm Thử lại giúp thầy nhé.";
+    try{btn.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){} }
   /* xamRetry1444 19/12 14:44 thay: lac khong ra que, mang chap chon.
      Tu thu lai nhieu duong truoc khi bao loi: JSON+phien, roi text/plain
      khong phien (yeu cau don gian, khong kiem tra truoc CORS - trinh duyet
@@ -510,7 +526,8 @@ let fuPendingRef=null;
       }
       fetch(url,init).then(async r=>{
         const d=await r.json().catch(()=>null);
-        if(d&&(d.ok||d.error==="insufficient"||d.error==="auth_required"))done(resolve,d);
+        if(d&&d.ok&&!xamStickOk2043(d.stick))done(reject,new Error("xamThieuQue2043")); /*xamThieuQueNhaO2043*/
+        else if(d&&(d.ok||d.error==="insufficient"||d.error==="auth_required"))done(resolve,d);
         else done(reject,new Error(d&&d.error||("http"+r.status)));
       }).catch(e=>done(reject,e));
     });
@@ -559,7 +576,7 @@ let fuPendingRef=null;
       +'<span class="xsHang">Hạng '+escX(st.hangTen)+'</span>'
       +'<div class="xsTho">'+st.tho.map(escX).join("<br>")+'</div>'; }
   function hideStick(){ const o=$("xamStick"); if(o)o.hidden=true; }
-  function heroShow(d,next,ms){ xamPhase="hero"; hideResult(); stickOverlay(d.stick);
+  function heroShow(d,next,ms){ if(!xamDataOk2043(d)){xamRetryDraw2043();return;} xamPhase="hero"; /*xamThieuQueNhaO2043*/ hideResult(); stickOverlay(d.stick);
     /* xamHero1733 19/12 17:32 thay chup: the que 92 de canh, nut ket
        "dang lac", khong luan duoi. Hen gio buoc tiep truoc, cuon/khoa
        boc try rieng: loi hieu ung khong bao gio chan gieo keo/luan. */
@@ -620,7 +637,7 @@ let fuPendingRef=null;
     if(!window.__xaBarBound){window.__xaBarBound=true;let tick=false;
       addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const bar=document.querySelector("#xaBar i");if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?Math.min(100,d.scrollTop/max*100):0)+"%";});},{passive:true});}
   }
-  function show(d,already){ xamPhase="show"; hideStick(); unlockScroll(); document.body.classList.remove("xamOpen"); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
+  function show(d,already){ if(!xamDataOk2043(d)){xamRetryDraw2043();return;} xamPhase="show"; /*xamThieuQueNhaO2043*/ hideStick(); unlockScroll(); document.body.classList.remove("xamOpen"); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="static";xc.style.display="none";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
     const _p1907=xamSplitReading(d.reading||"");const _cau1907=x=>{const t=String(x||"").trim();const m=t.match(/^[^.!?…]+[.!?…]/);return m?m[0]:t.slice(0,220);};
@@ -695,11 +712,12 @@ let fuPendingRef=null;
         const d=await xamFetch("/agent/xam",{deviceId:dev,newStick:true,ref:ref,wish:$("xamWish").value.trim()},
           {needAuth:true,timeout:20000,onRetry:()=>{nb.textContent="Thầy đang bận, thầy đang thử lại cho con…";}});
         if(!d||!d.ok) throw new Error(d&&d.error||"xamnew");
+        if(!xamDataOk2043(d)) throw new Error("xamThieuQue2043"); /*xamThieuQueNhaO2043: giu ma ref, thu lai khong tru trung*/
         drawn=d;window.xamNewRef=null;
         if(typeof d.balance==="number")msg.textContent="Đã trừ 10 điểm, con còn "+d.balance+" điểm.";
         heroShow(d,()=>openReading(d),2600);
-      }catch(e){ nb.disabled=false; nb.textContent="Xin quẻ khác · 10 điểm";
-        document.querySelector(".xamControls").style.display="block"; msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư và nhận điểm miễn phí nhé.":"Thầy đang bận xem cho nhiều người, con chờ ít phút rồi bấm xin quẻ khác lại giúp thầy nhé, thầy giữ nguyên mã lượt này nên không trừ trùng đâu.";
+      }catch(e){ nb.disabled=false; nb.textContent=e.message==="xamThieuQue2043"?"Thử lại xin quẻ khác · 10 điểm":"Xin quẻ khác · 10 điểm"; /*xamThieuQueNhaO2043*/
+        document.querySelector(".xamControls").style.display="block"; msg.textContent=e.message==="insufficient"?"Điểm của con chưa đủ 10 điểm để xin quẻ khác. Con vào mục Điểm xem số dư và nhận điểm miễn phí nhé.":e.message==="xamThieuQue2043"?"Thầy chưa mở được quẻ khác của con lúc này. Thầy giữ nguyên mã lượt này, con bấm Thử lại giúp thầy nhé, không trừ điểm hai lần đâu.":"Thầy đang bận xem cho nhiều người, con chờ ít phút rồi bấm xin quẻ khác lại giúp thầy nhé, thầy giữ nguyên mã lượt này nên không trừ trùng đâu.";
         msg.scrollIntoView({behavior:"smooth",block:"center"}); }
     };
   }
@@ -710,7 +728,7 @@ let fuPendingRef=null;
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>';
   }
-  function openReading(d){ /* xamNoKeo1740: thay lenh 19/12 17:40 bo gieo keo cho gon buoc - rut que xong mo luan ngay duoi the, khong nut xac nhan nua. */
+  function openReading(d){ if(!xamDataOk2043(d)){xamRetryDraw2043();return;} /*xamThieuQueNhaO2043*/ /* xamNoKeo1740: thay lenh 19/12 17:40 bo gieo keo cho gon buoc - rut que xong mo luan ngay duoi the, khong nut xac nhan nua. */
     if(d.reading){ show(d,!!d.already); return; }
     xamPhase="show"; unlockScroll(); hideStick(); document.body.classList.add("xamOpen"); document.body.classList.add("xamShowResult"); /*cuonLuan0802*/
     showStickCard(d.stick);
@@ -886,6 +904,7 @@ let fuPendingRef=null;
         wish:$("xamWish").value.trim()},
       {timeout:9000,onRetry:i=>{msg.textContent="Thầy đang bận, thầy vẫn lắc ống và thử lại cho con (lần "+(i+1)+")…";}});
     if(!d||!d.ok) throw new Error("xam");
+    if(!xamDataOk2043(d)) throw new Error("xamThieuQue2043"); /*xamThieuQueNhaO2043*/
     return d;
   }
   let drawing=false;
@@ -902,6 +921,7 @@ let fuPendingRef=null;
       const wishNow0718=$("xamWish").value.trim(); /*khachThuLuan0718*/
       const [d]=await Promise.all([localToday?loadXamData().then(()=>xamLocalDraw(wishNow0718)):call(false),
         new Promise(r=>setTimeout(r,900))]);
+      if(!xamDataOk2043(d)) throw new Error("xamThieuQue2043"); /*xamThieuQueNhaO2043*/
       wrap.classList.remove("shaking");
       if(d.already&&wishNow0718&&localToday&&localToday.wish&&wishNow0718!==String(localToday.wish).trim())d.wishIgnored0718=true; /*khachThuLuan0718*/
       drawn=d; drawing=false;
@@ -909,6 +929,14 @@ let fuPendingRef=null;
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
       heroShow(d,()=>openReading(d),2600);
     }catch(e){
+      if(e&&e.message==="xamThieuQue2043"){ /*xamThieuQueNhaO2043*/
+        drawn=null;
+        if(xamLocalState()){ await loadXamData(); const dl=xamLocalDraw($("xamWish").value.trim());
+          if(xamDataOk2043(dl)){ wrap.classList.remove("shaking"); drawn=dl; drawing=false;
+            $("xamFall").classList.add("drop");
+            if(dl.already&&dl.reading){ heroShow(dl,()=>show(dl,true),2600); return; }
+            heroShow(dl,()=>openReading(dl),2600); return; } }
+        xamRetryDraw2043(); return; }
       if(drawn&&xamPhase==="hero"){ /* xamHero1733 */
         drawing=false; wrap.classList.remove("shaking");
         openReading(drawn);
@@ -916,6 +944,7 @@ let fuPendingRef=null;
       /* xamLocal1728: may chu khong cham duoc thi rut ngay tren may con,
          que van hien, khong bao mang chap chon. Ghi ma loi nho de doi chieu. */
       await loadXamData(); /*tocDo1629*/ const d=xamLocalDraw($("xamWish").value.trim());
+      if(!xamDataOk2043(d)){ xamRetryDraw2043(); return; } /*xamThieuQueNhaO2043*/
       wrap.classList.remove("shaking");
       drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
