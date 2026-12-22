@@ -639,7 +639,7 @@ let fuPendingRef=null;
       +'<button type="button" id="xamNewBtn" style="display:block;width:100%;min-height:54px;font:inherit;font-size:17px;font-weight:700;background:transparent;color:#f3dfae;border:1.5px solid #d9a94f;border-radius:10px;cursor:pointer;margin-top:10px">Xin quẻ khác · 10 điểm</button>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Mỗi ngày thầy tặng một quẻ miễn phí, xin lại trong ngày vẫn là quẻ hôm nay. Muốn xin quẻ khác ngay, con dùng 10 điểm, quẻ mới ngẫu nhiên và khác quẻ này.</div>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Con trả lời câu thầy hỏi ở cuối bài, hoặc bấm nút trên để hỏi sâu thêm về quẻ này nhé.</div>'
-      +(window.dhShareBar?window.dhShareBar("Con vừa xin được xăm số "+st.so+" "+st.ten+" hạng "+st.hangTen+" ở Đồng Hành Tâm Linh. Mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:"):"");
+      +(window.dhShareBar?window.dhShareBar("Con vừa xin được xăm số "+st.so+" "+st.ten+" hạng "+st.hangTen+" ở Đồng Hành Tâm Linh. Mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:"):'<div id="xamShareSlot" aria-live="polite" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831;text-align:center;font-size:16px;line-height:1.55">Thầy đang mở phần chia sẻ, lưu PDF và xuất video cho con…</div>'); /*chiaSePdfVideo2034: share.js tai muon khong duoc lam mat khoi*/
     xamLuanABind();
     const _rb1907=$("xamRetryBtn");
     if(_rb1907)_rb1907.onclick=async()=>{ _rb1907.disabled=true; _rb1907.textContent="Thầy đang nối lại cho con…";
@@ -650,6 +650,27 @@ let fuPendingRef=null;
       }catch(e){ if(_m1907)_m1907.textContent="Thầy chưa nối lại được con ạ. Quẻ số "+st.so+" và lời khấn của con vẫn giữ nguyên ở đây, con chờ ít phút rồi bấm thử lại đúng quẻ này nhé."; }
       _rb1907.disabled=false; _rb1907.textContent="Thử lại đúng quẻ này với thầy · Miễn phí"; };
     if(window.dhShareBind)window.dhShareBind(res);
+    /*chiaSePdfVideo2034: khoi chia se/PDF/video phai dung chac chan du share.js tai muon (raDu2018 hoan share toi luc ket qua hien, show() dung khoi cung tick nen dhShareBar chua co -> mat khoi). Tai ngay khi luan hien, loi thi nut thu lai ro, khong mat im lang.*/
+    (function(){var slot=document.getElementById("xamShareSlot");if(!slot)return;
+      var txt="Con vừa xin được xăm số "+st.so+" "+st.ten+" hạng "+st.hangTen+" ở Đồng Hành Tâm Linh. Mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:";
+      function fill(){if(!document.getElementById("xamShareSlot"))return;
+        if(window.dhShareBar){slot.outerHTML=window.dhShareBar(txt);if(window.dhShareBind)window.dhShareBind(res);return true;}
+        return false;}
+      function fail(){var sl=document.getElementById("xamShareSlot");if(!sl)return;
+        sl.innerHTML='Phần chia sẻ, lưu PDF và xuất video chưa mở được con ạ.<button type="button" id="xamShareRetry" style="display:block;width:100%;min-height:54px;margin-top:10px;font:inherit;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px;cursor:pointer">Thử mở lại phần chia sẻ, PDF và video</button>';
+        var b=document.getElementById("xamShareRetry");if(b)b.onclick=function(){b.disabled=true;b.textContent="Thầy đang mở lại cho con…";load(true);};}
+      var tries=0;
+      function load(force){if(fill())return;
+        var old=document.querySelector('script[data-xam-share2034]');
+        if(old&&!force){old.addEventListener("load",function(){if(!fill())fail();});old.addEventListener("error",fail);return;}
+        if(old)old.remove();
+        var sc=document.createElement("script");sc.src="share.js?v=20261222chiaSePdfVideo2034";sc.async=true;sc.setAttribute("data-xam-share2034","1");
+        sc.onload=function(){if(!fill())fail();};
+        sc.onerror=function(){tries++;if(tries<2)setTimeout(function(){load(true);},800);else fail();};
+        document.body.appendChild(sc);}
+      load(false);
+      setTimeout(function(){if(document.getElementById("xamShareSlot")&&!fill())load(true);},4000);
+    })();
     requestAnimationFrame(()=>res.scrollIntoView({behavior:"smooth",block:"start"}));
     setTimeout(()=>{const rb=$("xamReadBox"); if(rb)rb.scrollIntoView({behavior:"smooth",block:"start"});},650);
     msg.textContent=d.wishIgnored0718 /*khachThuLuan0718*/
