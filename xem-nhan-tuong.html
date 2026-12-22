@@ -176,9 +176,9 @@ function danhDauLuanCu1637(){/*chiTayAnhMo1637: xem lai chua co ket qua moi thi 
  note.textContent=txt;result.insertBefore(note,result.firstChild);}
 
 var choose1637=document.getElementById("palmChoose");if(choose1637)choose1637.addEventListener("click",function(){f.click();});/*chiTayAnhMo1637: nut chon anh dung Tab Enter Space*/
-var prepSeq1637=0;msg.dataset.loiAnh1637="Thầy chưa mở được ảnh này con ạ. Con chọn một ảnh khuôn mặt khác giúp thầy nhé.";nameEl.dataset.chuaChon1637=nameEl.textContent;function loiAnh1637(t){/*chuanBiAnh1637: chuan bi anh loi thi mot loi bao ro, xoa anh/file, nut xem khong mo, dong nhac khong noi san sang*/imgData=null;go.dataset.imgReady1637="0";img.hidden=true;clr.hidden=true;img.removeAttribute("src");if(url){URL.revokeObjectURL(url);url=null;}f.value="";nameEl.textContent=nameEl.dataset.chuaChon1637;go.disabled=true;go.setAttribute("aria-disabled","true");msg.textContent=t;if(msg.scrollIntoView)msg.scrollIntoView({behavior:"smooth",block:"center"});}
+var prepSeq1637=0;msg.dataset.loiAnh1637="Thầy chưa mở được ảnh này con ạ. Con chọn một ảnh khuôn mặt khác giúp thầy nhé.";nameEl.dataset.chuaChon1637=nameEl.textContent;function loiAnh1637(t){/*chuanBiAnh1637: chuan bi anh loi thi mot loi bao ro, xoa anh/file, nut xem khong mo, dong nhac khong noi san sang*/imgData=null;go.dataset.imgReady1637="0";img.hidden=true;clr.hidden=true;img.removeAttribute("src");if(url){URL.revokeObjectURL(url);url=null;}f.value="";nameEl.textContent=nameEl.dataset.chuaChon1637;go.disabled=true;go.setAttribute("aria-disabled","true");/*nutDoiAnh1934*/dangCho1846=false;textDaGui1846=null;try{if(_c1846)_c1846.abort();}catch(e){}go.textContent=nhanGo1846;msg.textContent=t;if(msg.scrollIntoView)msg.scrollIntoView({behavior:"smooth",block:"center"});}
 f.addEventListener("change",function(){
- var myPrep1637=++prepSeq1637;go.dataset.imgReady1637="0";msg.textContent="";imgData=null;go.disabled=true;
+ var myPrep1637=++prepSeq1637;go.dataset.imgReady1637="0";msg.textContent="";imgData=null;go.disabled=true;/*nutDoiAnh1934: doi anh luc dang cho thi huy luot cu, nut ve nhan Xem ngay khong ket dang nhin*/dangCho1846=false;textDaGui1846=null;try{if(_c1846)_c1846.abort();}catch(e){}go.textContent=nhanGo1846;go.setAttribute("aria-disabled","true");
  anLuanCu1205("Con vừa đổi ảnh nên thầy đã ẩn lời luận của ảnh trước để con khỏi nhầm. Con bấm xem lại nhé.");/*kiemKhach1205*/
  if(url)URL.revokeObjectURL(url);
  if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;nameEl.textContent="Con chưa chọn ảnh nào.";return}
@@ -197,7 +197,7 @@ f.addEventListener("change",function(){
    cx1637.drawImage(img,0,0,cv.width,cv.height);
    var duLieu1637=cv.toDataURL("image/jpeg",0.85).split(",")[1];
    if(!duLieu1637||duLieu1637.length<20)throw new Error("empty data");
-   imgData=duLieu1637;go.dataset.imgReady1637="1";msg.textContent="";
+   imgData=duLieu1637;go.dataset.imgReady1637="1";msg.textContent="";/*nutDoiAnh1934*/go.textContent=nhanGo1846;go.setAttribute("aria-disabled","false");
    go.disabled=false;go.scrollIntoView({behavior:"smooth",block:"center"});
   }catch(e){if(myPrep1637===prepSeq1637)loiAnh1637("Thầy chưa mở được ảnh này con ạ. Con chọn ảnh khác giúp thầy nhé.")}
  };
@@ -205,11 +205,11 @@ f.addEventListener("change",function(){
 });
 clr.addEventListener("click",function(){
  prepSeq1637++;go.dataset.imgReady1637="0";if(url)URL.revokeObjectURL(url);url=null;imgData=null;f.value="";
- img.removeAttribute("src");img.hidden=true;clr.hidden=true;go.disabled=true;
+ img.removeAttribute("src");img.hidden=true;clr.hidden=true;go.disabled=true;/*nutDoiAnh1934*/dangCho1846=false;textDaGui1846=null;try{if(_c1846)_c1846.abort();}catch(e){}go.textContent=nhanGo1846;go.setAttribute("aria-disabled","true");
  nameEl.textContent="Con chưa chọn ảnh nào.";msg.textContent="";
  anLuanCu1205("Con đã xoá ảnh nên thầy đã ẩn lời luận của ảnh đó để con khỏi nhầm.");/*kiemKhach1205*/
 });
-["palmHand","palmSex"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("change",function(){anLuanCu1205("Con vừa đổi thông tin nên thầy đã ẩn lời luận cũ để con khỏi nhầm. Con bấm xem lại nhé.");});});/*kiemKhach1205*/
+["palmHand","palmSex"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("change",function(){/*nutDoiAnh1934*/dangCho1846=false;textDaGui1846=null;try{if(_c1846)_c1846.abort();}catch(e){}go.textContent=nhanGo1846;go.disabled=!imgData;if(imgData)go.removeAttribute("aria-disabled");anLuanCu1205("Con vừa đổi thông tin nên thầy đã ẩn lời luận cũ để con khỏi nhầm. Con bấm xem lại nhé.");});});/*kiemKhach1205*/
 var _pt1846=document.getElementById("palmText");if(_pt1846)_pt1846.addEventListener("input",function(){/*doiCauHoiAnh1846: doi cau hoi luc dang cho thi huy luot cu nhu doi anh, phan hoi cu khong hien/luu/mo hoi them, giu cau moi cho bam xem lai*/if(!dangCho1846||textDaGui1846===null)return;if(_pt1846.value.trim()===textDaGui1846)return;seq1205++;dangCho1846=false;textDaGui1846=null;try{if(_c1846)_c1846.abort();}catch(e){}reading=null;confirmQ=null;confirmTok2048=null;try{var _k1846=location.pathname.indexOf("nhan-tuong")>=0?"dhtl_face_reading":"dhtl_palm_reading";sessionStorage.removeItem(_k1846);sessionStorage.removeItem(_k1846+"_old1637");}catch(e){}if(result)result.innerHTML="";var _sh1846=document.querySelector("[data-dh-share]"),_sec1846=_sh1846?(_sh1846.closest?_sh1846.closest("section"):_sh1846.parentNode):null;if(_sec1846)_sec1846.style.display="none";go.textContent=nhanGo1846;go.disabled=!imgData;if(imgData)go.removeAttribute("aria-disabled");if(!dhCrisis1140(_pt1846.value)){var _lang1846=location.pathname.indexOf("/en/")===0?"en":(location.pathname.indexOf("/cn/")===0?"cn":"vi");msg.textContent=_lang1846==="en"?"You changed your question, so I set aside the reading that was still on its way for the previous question. Press the see button again when you are ready.":(_lang1846==="cn"?"你改了问题，所以老师先放下上一问还在路上的解读。你准备好后，再按一次查看。":"Con vừa sửa câu hỏi nên thầy đã bỏ lời luận đang chờ của câu trước để con khỏi nhầm. Con bấm xem lại nhé.");}});
 go.addEventListener("click",function(){
  if(!imgData||go.disabled)return;
