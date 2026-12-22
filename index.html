@@ -1109,21 +1109,28 @@ let fuPendingRef=null;
     try{ dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick})); }catch(e){} }
 
   /* xamLuanA1918: tach luan 8 phan hien thi phuong an A */
-  const XA_TITLES=[["Thầy dặn con","Thầy dặn","xaFrameSec"],["Lời xăm nói gì","Lời xăm",""],["Thời vận hôm nay","Thời vận",""],["Công việc và tiền bạc","Công việc",""],["Gia đạo và tình cảm","Gia đạo",""],["Sức khoẻ và đi lại","Sức khoẻ",""],["Việc nên làm hôm nay","Nên làm","xaThuan"],["Điều cần tránh","Cần tránh","xaLuuy"],["Thầy hỏi con","Thầy hỏi",""]];
+  const XA_TITLES=[["Thầy dặn con","Thầy dặn","xaFrameSec",["Lời thầy dặn"]],["Lời xăm nói gì","Lời xăm","",[]],["Thời vận hôm nay","Thời vận","",[]],["Công việc và tiền bạc","Công việc","",[]],["Gia đạo và tình cảm","Gia đạo","",[]],["Sức khoẻ và đi lại","Sức khoẻ","",["Sức khỏe và đi lại","Sức khoẻ","Sức khỏe"]],["Việc nên làm hôm nay","Nên làm","xaThuan",["Việc nên làm"]],["Điều cần tránh","Cần tránh","xaLuuy",["Việc cần tránh"]],["Thầy hỏi con","Thầy hỏi","",["Thầy hỏi"]]]; /*nhapHien0702: tieu de muc cung dong van tach, tung phan dong san nhap moi hien*/
   function xamSplitReading(text){
     const t=String(text||"").trim(); if(!t)return[];
     const hits=[];
     XA_TITLES.forEach((x,i)=>{
-      const re=new RegExp("(^|\\n)\\s*(?:\\d+\\s*[.)]\\s*)?"+x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*:?\\s*(?=\\n|$)","g");
-      let m; while((m=re.exec(t))){ hits.push({i:i,at:m.index+m[1].length,end:m.index+m[0].length}); }
+      [x[0]].concat(x[3]||[]).forEach(tt=>{
+        const re=new RegExp("(^|\\n|[.!?…]\\s+)\\s*(?:#{1,3}\\s*)?(?:\\*\\*)?(?:\\d+\\s*[.)]\\s*)?"+tt.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?:\\*\\*)?(?:\\s*[:：]\\s*|\\s*(?=\\n|$))","g");
+        let m; while((m=re.exec(t))){ hits.push({i:i,at:m.index+m[1].length,end:m.index+m[0].length}); }
+      });
     });
     hits.sort((a,b)=>a.at-b.at);
     const seen=new Set(),uniq=hits.filter(h=>{if(seen.has(h.i))return false;seen.add(h.i);return true;});
-    if(uniq.length<3)return[{i:-1,title:"Lời luận của thầy",short:"Lời luận",cls:"",body:t}];
+    if(uniq.length<3){
+      const paras=t.split(/\n\s*\n|\n/).map(x=>x.trim()).filter(Boolean);
+      const chunks=paras.length>=3?paras:t.split(/(?<=[.!?…])\s+/).reduce((a,c)=>{if(!a.length||a[a.length-1].length>420)a.push(c);else a[a.length-1]+=" "+c;return a;},[]);
+      if(chunks.length>=2)return chunks.map((b,k)=>({i:-1,title:"Phần "+(k+1),short:"Phần "+(k+1),cls:"",body:b}));
+      return[{i:-1,title:"Lời luận của thầy",short:"Lời luận",cls:"",body:t}];
+    }
     const parts=[];
     uniq.forEach((h,k)=>{
       const body=t.slice(h.end,k+1<uniq.length?uniq[k+1].at:t.length).trim();
-      if(body)parts.push({i:h.i,title:XA_TITLES[h.i][0],short:XA_TITLES[h.i][1],cls:XA_TITLES[h.i][2],body:body});
+      if(body)parts.push({i:h.i,at:h.at,title:XA_TITLES[h.i][0],short:XA_TITLES[h.i][1],cls:XA_TITLES[h.i][2],body:body});
     });
     return parts.length?parts:[{i:-1,title:"Lời luận của thầy",short:"Lời luận",cls:"",body:t}];
   }
@@ -1133,13 +1140,14 @@ let fuPendingRef=null;
     const cauNen=nen?nen.body.split(/(?<=[.!?])\s+/)[0]:"";
     const sum=["Lá xăm số "+st.so+" "+st.ten+", hạng "+st.hangTen+".",cauNen].filter(Boolean).join(" "); /* xamLuanDai1715 khachThuLuan0006: khong lap y chung*/
     const secs=parts.filter(p=>p.i!==0), dan=parts.find(p=>p.i===0);
-    const pre=String(reading||"").split(/\n\s*(?:Lời xăm nói gì|Thầy dặn con)\s*\n/)[0].trim();
+    const firstAt=Math.min.apply(null,parts.map(p=>typeof p.at==="number"?p.at:Infinity));
+    const pre=isFinite(firstAt)?String(reading||"").slice(0,firstAt).trim():"";
     let h='<div id="xaBar" aria-hidden="true"><i></i></div>';
     if(pre&&pre.length>20&&!pre.includes("Lời xăm nói gì"))h+='<div class="xaFrame"><b>Thầy mở lời.</b> '+escX(pre)+'</div>';
     h+='<div class="xaSum"><h3>Thầy tóm tắt cho con</h3><p>'+escX(sum)+'</p></div>';
     h+='<nav class="xaChips" aria-label="Mục lục lời luận">'+secs.map((p,k)=>'<button type="button" class="xaChip" data-xa="'+k+'">'+escX(p.short)+'</button>').join("")+'</nav>';
     h+=secs.map((p,k)=>((dan&&k===secs.length-1)?'<div class="xaFrame"><b>Thầy dặn con.</b> '+escX(dan.body)+'</div>':"")
-      +'<section class="xaSec '+p.cls+(k<2?" open":"")+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="'+(k<2)+'"><span>'+(p.i>0?(p.i)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">'+(k<2?"Thu lại":"Mở đọc")+'</span></button><div class="xaSecB">'
+      +'<section class="xaSec '+p.cls+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="false"><span>'+(p.i>0?(p.i)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">Mở đọc</span></button><div class="xaSecB">'
       +p.body.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>'<p>'+escX(x.trim())+'</p>').join("")+'</div></section>').join("");
     h+='<p class="xaAi">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. Lời xăm không thay lời khuyên của bác sĩ, luật sư hay người làm tài chính.</p>';
     return h;
