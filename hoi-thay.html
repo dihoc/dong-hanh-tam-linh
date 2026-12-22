@@ -195,22 +195,13 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 body:not(.kb) .composer{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 body.kb .composer{bottom:0!important}
 </style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="dai-tu.css?v=20261222vienO1915"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css may tinh*/body.homeApp{background:#FFFBF3!important}/*khachThuLuan1702 khoi phuc kiemKhach1928*/#log .msg{max-width:100%!important;background:#fff!important;color:#173831!important}<style>/*gonHoiThay2154: man dau gon, video nho, viec chinh truoc*/.stage{max-height:26dvh!important;aspect-ratio:16/10!important}/*hoiMotViec2155*/.chipsNote{flex:1 1 100%;font-weight:700;color:#173831}details.gonPhu{margin:14px 0;border-top:1px solid #E4D9C4;padding-top:6px}details.gonPhu>summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:17px;color:#173831;cursor:pointer}#log .msg.old{display:none}#log.showHist .msg.old{display:block}#histBtn{min-height:52px;padding:8px 20px;margin:10px 0 2px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#A33E22;font-size:17px;font-weight:800;cursor:pointer}#histBtn[hidden]{display:none!important}</style></head><body class="homeApp"><a class="skip" href="#noi-dung" data-kk1633="1">Tới nội dung chính</a><style data-kk1633="1">.skip{position:absolute;left:-9999px;top:0;background:#241b12;color:#ffe9a8;padding:12px 18px;z-index:99;min-height:48px;box-sizing:border-box}.skip:focus{left:8px;top:8px}</style>
-<main id="noi-dung" tabindex="-1"><!--loiVeHoiThay1601--><a href="xem-que.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;margin:0 0 2px -6px;color:#173831;font-size:17px;font-weight:800;text-decoration:none">‹ Xem quẻ</a><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Hỏi một việc của con</h1><p class="note" style="font-size:17px;line-height:1.55;color:#173831!important;margin:0 0 10px"><!--gonHoiThay2154-->Con kể một việc đang băn khoăn. <b>Lượt đầu miễn phí</b>, hỏi thêm mỗi lượt 10 điểm, khách mới được tặng 30 điểm. Điều con kể được gửi riêng để thầy soạn câu trả lời, không hiện với ai khác. <!--khachThuLuan0738--></p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
-  <button type="button" id="vietCauHoi2155" style="display:block;width:100%;min-height:56px;margin:0 0 14px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:999px;cursor:pointer">Viết câu hỏi · Lượt đầu miễn phí</button><!--hoiMotViec2155: o hoi duoi man dau, nut dau trang toi o nhap + mo ban phim--><script>(function(){var b=document.getElementById("vietCauHoi2155");if(!b)return;b.addEventListener("click",function(){var i=document.getElementById("input");if(!i)return;/*conTroVietCauHoi0515: focus ngay trong cu bam de iPhone mo ban phim, khong cho cuon xong*/try{i.focus({preventScroll:true});}catch(e){i.focus();}try{var n=(i.value||"").length;i.setSelectionRange(n,n);}catch(e){}i.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){if(document.activeElement!==i){try{i.focus({preventScroll:true});}catch(e){i.focus();}}},350);});})();</script>
-  <section class="stage" aria-label="Vị thầy Đồng Hành">
-    <img id="poster" class="still on" data-kk1758="1" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high" decoding="async" data-kk0313="1" loading="eager" data-kk0323="1" width="640" height="800" data-kk0333="1"><script src="assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
-    <img id="stillThreeQuarter" class="still" alt="" aria-hidden="true" decoding="async" data-kk0313="1" loading="lazy" data-kk0323="1" width="640" height="800" data-kk0333="1">
-    <img id="stillSide" class="still" alt="" aria-hidden="true" decoding="async" data-kk0313="1" loading="lazy" data-kk0323="1" width="640" height="800" data-kk0333="1">
-    <img id="stillWide" class="still" alt="" aria-hidden="true" decoding="async" data-kk0313="1" loading="lazy" data-kk0323="1" width="640" height="800" data-kk0333="1">
-    <video id="vGreeting" muted loop playsinline preload="none" aria-hidden="true" data-kk1758="1"></video>
-    <video id="vListening" muted loop playsinline preload="none" aria-hidden="true" data-kk1758="1"></video>
-    <video id="vThinking" muted loop playsinline preload="none" aria-hidden="true" data-kk1758="1"></video>
-    <video id="vCasting" muted loop playsinline preload="none" aria-hidden="true" data-kk1758="1"></video>
-    <video id="vAnswer" muted loop playsinline preload="none" aria-hidden="true" data-kk1758="1"></video>
-    <video id="vComfort" muted loop playsinline preload="none" aria-hidden="true" data-kk1758="1"></video>
-    <video id="vEnding" muted loop playsinline preload="none" aria-hidden="true" data-kk1758="1"></video>
-    <span class="badge">Trợ lý AI</span>
-  </section>
+<main id="noi-dung" tabindex="-1"><!--loiVeHoiThay1601--><a href="xem-que.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;margin:0 0 2px -6px;color:#173831;font-size:17px;font-weight:800;text-decoration:none">‹ Xem quẻ</a><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Hỏi thầy</h1><p class="note" style="font-size:17px;line-height:1.55;color:#173831!important;margin:0 0 10px">Con có việc gì muốn hỏi thầy?</p>
+  <form class="composer" id="form">
+    <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Ví dụ: Tháng tới con có xin được việc không?" aria-label="Kể cho thầy nghe" autocomplete="off" data-kk0143="1"></textarea>
+    <button class="big" id="send" type="submit" aria-label="Gửi, lượt đầu miễn phí" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Gửi câu hỏi</button>
+  </form>
+  <p id="giaHoi0536" style="margin:8px 2px 4px;font-size:16px;font-weight:700;color:#173831">Lượt đầu miễn phí · Hỏi tiếp 10 điểm/lượt</p>
+  <div class="chips" id="chips"><span class="chipsNote">Câu mẫu — bấm để điền vào ô, sửa theo việc của con rồi gửi:</span><button type="button">Tháng tới con có xin được việc không?</button><button type="button">Con và người ấy có nên tiếp tục không?</button><button type="button">Con nên làm hòa với mẹ thế nào?</button></div><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
   <!--boLiveHoiThay1955: thay lenh 19:55 22/12/2026 bo live noi chuyen, web chi nhan tin chu; live de khi len app-->
 
   <section id="subjectCard" hidden aria-live="polite" style="background:#fffdf6;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
@@ -225,18 +216,10 @@ body.kb .composer{bottom:0!important}
   <button id="histBtn" type="button" aria-expanded="false" aria-controls="log" hidden>Lịch sử hỏi</button><!--lichSuHoi2155: lich su cu thu sau nut, bam moi xo ra xem-->
   <div id="log" aria-live="polite"></div>
 
-  <div class="chips" id="chips"><span class="chipsNote">Chọn một ý, hoặc kể việc của con:</span>
-    <button type="button">Tháng tới con có xin được việc không?</button>
-    <button type="button">Con đang phân vân có nên đổi việc không</button>
-    <button type="button">Việc tiền bạc này con nên quyết thế nào?</button>
-    <button type="button">Con chỉ muốn kể</button>
-  </div>
+  
 
   <p id="nhaO2043" hidden style="background:#fffdf6;border:1.5px solid #d9a94f;border-radius:12px;padding:12px 14px;margin:12px 0 8px;color:#2b2118;font-size:16px;line-height:1.6">Con hỏi về nhà ở: con chỉ mô tả hướng cửa chính, năm sinh người ở chính và cách bố trí. Con đừng ghi địa chỉ chi tiết, giấy tờ nhà đất hay số tiền cụ thể nếu không cần nhé.</p><!--xamThieuQueNhaO2043: loi nhac nha o canh o nhap, hien ca khi o mo/dang go-->
-  <form class="composer" id="form">
-    <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Kể một việc của con, ví dụ: tháng tới con có xin được việc không?" aria-label="Kể cho thầy nghe" autocomplete="off" data-kk0143="1"></textarea>
-    <button class="big" id="send" type="submit" aria-label="Gửi, lượt đầu miễn phí" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Gửi · Lượt đầu miễn phí</button>
-  </form>
+  
   <script>/*xamThieuQueNhaO2043: vao tu the Nha o thi loi nhac o canh o nhap, vi du nha o it du lieu thay vi du xin viec*/(function(){try{var sp=new URLSearchParams(location.search);var q=sp.get('hoi')||'';function hienNhaO2112(){var n=document.getElementById('nhaO2043');if(n)n.hidden=false;}/*doiC2112*/if(sp.get('chu-de')==='nha-o'||/nhà ở|your home|my home|房子/.test(q)){hienNhaO2112();var i=document.getElementById('input');if(i)i.placeholder='Ví dụ: Cửa chính nhà con hướng đông nam, con muốn hỏi cách bố trí phòng khách cho yên ấm.';}var i2=document.getElementById('input');if(i2)i2.addEventListener('input',function(){if(/nhà ở|cửa chính|hướng (đông|tây|nam|bắc)|bếp đối diện|căn hộ|phong thủy nhà/i.test(i2.value))hienNhaO2112();});/*doiC2112: nhac canh o ca khi dang go*/}catch(e){}})();</script>
   <p id="composerMsg" aria-live="polite"></p><script>/*khachThuLuan0018: khong bao gio gui native tai lai trang xoa loi ke; o trong bao loi tai cho; script chinh chua san sang thi giu loi ke va tu gui lai khi san sang; o ke tu cao theo chu (thay khachThuLuan2326)*/var __dhForm0018=document.getElementById("form"),__dhInput0018=document.getElementById("input"),__dhCho0018=0;
 function __dhMsg0018(t){var m=document.getElementById("composerMsg");if(m){m.style.color="#A33E22";m.textContent=t;}}
@@ -258,7 +241,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <p class="note" id="voiceNote"></p>
   <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
   <!--khachThuLuan0738share: chia se + PDF/video ngay sau ket qua, khong nam trong muc gap Viec khac--><div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px;display:none" hidden data-khachThuLuan2318="1"></div>
-  <p style="margin:10px auto;max-width:640px;padding:0 16px;box-sizing:border-box"><!--khachThuLuan1638--><a class="dh-nap-cuoi" href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Nạp điểm</a></p><!--khachThuLuan1458--><script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;/*khachThuLuan2318: vao viec moi chu-de= thi luot dau mien phi du history cu, khong bi coi hoi them 10 diem; chia se/PDF/video an toi khi luan luot nay that hien*/try{window.__dhViecMoi2318=!!new URLSearchParams(location.search).get("chu-de");}catch(e){window.__dhViecMoi2318=false;}window.__dhDaTraLoi2318=false;var sh2318=document.querySelector("[data-dh-share]");if(sh2318){sh2318.hidden=true;sh2318.style.display="none";}window.__dhHienChiaSe2318=function(){window.__dhDaTraLoi2318=true;var s=document.querySelector("[data-dh-share]");if(s){s.hidden=false;s.style.display="";s.dataset.dh2318="1";}upd();};function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"})&&!(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318);}catch(e){}send.textContent=paid?"Gửi · hỏi thêm 10 điểm":"Gửi · Lượt đầu miễn phí";send.setAttribute("aria-label",paid?"Gửi hỏi thêm, 10 điểm một lượt":"Gửi, lượt đầu miễn phí");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script>
+  <p style="margin:10px auto;max-width:640px;padding:0 16px;box-sizing:border-box"><!--khachThuLuan1638--><a class="dh-nap-cuoi" href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Nạp điểm</a></p><!--khachThuLuan1458--><script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;/*khachThuLuan2318: vao viec moi chu-de= thi luot dau mien phi du history cu, khong bi coi hoi them 10 diem; chia se/PDF/video an toi khi luan luot nay that hien*/try{window.__dhViecMoi2318=!!new URLSearchParams(location.search).get("chu-de");}catch(e){window.__dhViecMoi2318=false;}window.__dhDaTraLoi2318=false;var sh2318=document.querySelector("[data-dh-share]");if(sh2318){sh2318.hidden=true;sh2318.style.display="none";}window.__dhHienChiaSe2318=function(){window.__dhDaTraLoi2318=true;var s=document.querySelector("[data-dh-share]");if(s){s.hidden=false;s.style.display="";s.dataset.dh2318="1";}upd();};function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"})&&!(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318);}catch(e){}send.textContent=paid?"Hỏi tiếp · 10 điểm":"Gửi câu hỏi";send.setAttribute("aria-label",paid?"Gửi hỏi thêm, 10 điểm một lượt":"Gửi, lượt đầu miễn phí");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script>
   <details class="gonPhu" id="viecKhac"><summary>Việc khác: đăng nhập, hôm nay của con, riêng tư</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
@@ -346,7 +329,7 @@ let mediaBusy=false;
 /* Tai tuan tu theo uu tien trang thai dang can: 3 video cung luc (~1,7MB)
    tranh bang thong voi tieng noi; trang thai hien tai nhay len dau hang. */
 let state="",stateSince=0,pendingState=null,pendingTimer=null;/*khachThuLuan0638*/
-function loadMedia(k){
+function loadMedia(k){return;/*hoiThayThietKeLai0536 bo anh/video thay*/
   if(mediaLoaded[k]||mediaLoading[k]||weakNet()||reduceMotion)return;
   if(state===k)mediaQueue.unshift(k);else if(!mediaQueue.includes(k))mediaQueue.push(k);
   pumpMedia();
@@ -369,7 +352,7 @@ function scheduleGreeting(){loadGreeting();}
 scheduleGreeting();
 ["pointerdown","keydown","focusin"].forEach(ev=>document.addEventListener(ev,loadGreeting,{once:true,passive:true}));
 let lazyLoaded=false;
-function loadLazyMedia(){
+function loadLazyMedia(){return;/*hoiThayThietKeLai0536 bo anh/video thay*/
   if(lazyLoaded||weakNet())return;lazyLoaded=true;
   for(const k of ["listening","thinking","answer","comfort","ending"])loadMedia(k);
 }
@@ -383,10 +366,10 @@ const stillEls={front:$("poster"),threeQuarter:$("stillThreeQuarter"),side:$("st
 const stillFor={greeting:"front",listening:"threeQuarter",thinking:"side",casting:"side",answer:"front",comfort:"threeQuarter",ending:"wide"};
 let stillsReady=false,stillsLoading=false,slideIdx=0,slideTimer=null;
 const slideOrder=["front","threeQuarter","side","wide"];
-function showStill(key){
+function showStill(key){return;/*hoiThayThietKeLai0536 bo anh/video thay*/
   for(const k of Object.keys(stillEls))stillEls[k].classList.toggle("on",k===key);
 }
-function loadStills(){
+function loadStills(){return;/*hoiThayThietKeLai0536 bo anh/video thay*/
   if(stillsReady||stillsLoading||weakNet())return;stillsLoading=true;
   const sc=document.createElement("script");
   sc.src="assets/teacher/stills.js?v=20261218c";
@@ -414,7 +397,7 @@ else setTimeout(loadStills,1800);
    chay suot crossfade roi moi dung; toc do phat tu nhien 1x; lap mem o
    cuoi doan bang giam sang nhe truoc diem noi. */
 const URGENT={listening:700,thinking:800,casting:800,answer:800,comfort:700,ending:700};
-function applyState(s){
+function applyState(s){state=s;return;/*hoiThayThietKeLai0536*/
   state=s;stateSince=Date.now();loadMedia(s);
   for(const k of Object.keys(videos)){
     const v=videos[k],on=k===s;
@@ -1260,7 +1243,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     if(tk)headers.Authorization="Bearer "+tk;
     renderSubjectCard();
     const payloadHistory=(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318&&!fu?history.slice(-1):history.slice(voice?-8:-20)).map((h,i,arr)=>/*khachThuLuan2318: viec moi chi gui cau viec moi*/
-      i===arr.length-1&&h.role==="user"?{role:h.role,text:subjectContext()+h.text}:h);
+      i===arr.length-1&&h.role==="user"?{role:h.role,text:subjectContext()+h.text+" [Hãy trả lời ngay câu con hỏi trước, rồi nêu một việc con có thể làm. Giữ đúng chủ đề và mốc thời gian con đã nêu ở các lượt trước. Thiếu dữ kiện thì hỏi lại đúng một câu, không tự đoán.]"}:h/*hoiThayThietKeLai0536*/);
     const snNow=subjectConfirmed()?readSnapshot():null;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
       body:JSON.stringify({history:payloadHistory,voice:!!voice,lang:"vi"/*loaiTiengAnh0543*/,/*qt72zr*/
@@ -2311,5 +2294,5 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261223kiemKhach1223-0348" defer></script><script src="share.js?v=20261223kiemKhach1223-0423" defer></script>
-<script src="dai-tu.js?v=20261223kiemKhach1223-0438" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--kiemKhach0359--></body>
+<script src="dai-tu.js?v=20261223kiemKhach1223-0438" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--kiemKhach0359--><style>/*hoiThayThietKeLai0536: mot o hoi mot nut gui mot mach, khong anh thay*/.stage{display:none!important}#form{display:flex;gap:8px;align-items:flex-end;background:#fff;border:2px solid #d9c9a8;border-radius:20px;padding:10px;margin-top:6px}#input{flex:1;font-size:18px;padding:12px;border:0;background:transparent;color:#173831;resize:none;min-height:56px;font-family:inherit}#input:focus{outline:3px solid #d9a94f;outline-offset:1px;border-radius:12px}#send{background:#8c2f22!important;color:#fff!important;min-height:56px;border-radius:999px;font-size:17px;font-weight:800;padding:0 20px;border:0;cursor:pointer;flex:none}body.kb #form{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 10px 28px rgba(23,56,49,.22)}#chips{display:flex;flex-direction:column;gap:8px;padding:8px 0 4px}#chips button{text-align:left;background:#fff;color:#173831;border:1.5px solid #d9c9a8;border-radius:14px;padding:14px 16px;font-size:17px;min-height:52px;cursor:pointer}#log .msg{border-radius:18px}#log .msg.dhCard0536{background:#fff!important;border:1.5px solid #e4d9c4;padding:16px}#log .msg.dhCard0536::before{content:"Trả lời ngay câu con hỏi";display:block;font-weight:800;color:#8c2f22;margin-bottom:8px;font-size:16px}.dhAct0536{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.dhAct0536 button{min-height:52px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;padding:10px 18px}.dhFollow0536{background:#8c2f22;color:#fff;border:0}.dhOther0536{background:#fff;color:#173831;border:1.5px solid #d9c9a8}@media (max-width:640px){#send{padding:0 14px;font-size:16px}}</style><script>/*hoiThayThietKeLai0536: the moi luot + hoi tiep giu mach + hoi viec khac mach moi*/(function(){var log=document.getElementById("log"),input=document.getElementById("input");if(!log||!input)return;function act(msg){if(msg.dataset.dh0536)return;msg.dataset.dh0536="1";msg.classList.add("dhCard0536");var row=document.createElement("div");row.className="dhAct0536";var f=document.createElement("button");f.type="button";f.className="dhFollow0536";f.textContent="Hỏi tiếp về việc này";f.onclick=function(){input.placeholder="Hỏi tiếp về việc này, ví dụ: còn tháng Bảy thì sao?";try{input.focus({preventScroll:false});}catch(e){input.focus();}input.scrollIntoView({behavior:"smooth",block:"center"});};var o=document.createElement("button");o.type="button";o.className="dhOther0536";o.textContent="Hỏi việc khác";o.onclick=function(){try{history=[];turns=0;}catch(e){}try{sessionStorage.removeItem("dhtl_subject_confirmed");sessionStorage.removeItem("dhtl_laso_snapshot");sessionStorage.removeItem("dhtl_pending_retry");localStorage.removeItem("dhtl_guest_history");}catch(e){}try{window.__dhViecMoi2318=true;window.__dhDaTraLoi2318=false;}catch(e){}[].forEach.call(log.querySelectorAll(".msg"),function(m){m.classList.add("old");});var c=document.getElementById("chips");if(c)c.style.display="";var sc=document.getElementById("subjectCard");if(sc){sc.hidden=true;sc.innerHTML="";}input.value="";input.placeholder="Ví dụ: Tháng tới con có xin được việc không?";var m=document.getElementById("composerMsg");if(m){m.style.color="#173831";m.textContent="Mạch mới rồi con. Con có việc gì muốn hỏi thầy?";}try{input.focus({preventScroll:false});}catch(e){input.focus();}window.scrollTo({top:0,behavior:"smooth"});};row.appendChild(f);row.appendChild(o);msg.appendChild(row);}new MutationObserver(function(){var users=log.querySelectorAll(".msg.user:not(.old)");if(!users.length)return;[].forEach.call(log.querySelectorAll(".msg.teacher:not(.old)"),function(m){if(m.querySelector(".retry")||m.querySelector(".typing"))return;if((m.textContent||"").trim().length<40)return;act(m);});}).observe(log,{childList:true});})();</script></body>
 </html>
