@@ -568,7 +568,8 @@
       var timer=setTimeout(function(){if(abortCtrl)abortCtrl.abort();},45000);
       return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:abortCtrl?abortCtrl.signal:undefined,
         headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text1146||script})})
-        .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
+        .then(function(r){if(!r.ok){clearTimeout(timer);throw new Error("speak");}return r.blob();})/*p0p1ChuyenGia1252: han 45 giay giu toi khi tai het tieng*/
+        .then(function(b){clearTimeout(timer);return b;})
         .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");return b;})
         .catch(function(err){
           clearTimeout(timer);
