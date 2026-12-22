@@ -13,21 +13,21 @@ var inSub=/^\/(baiviet|en\/article|cn\/article)\//.test(path);
 var DT={
  vi:{brand:"Đồng Hành Tâm Linh",navLabel:"Điều hướng chính",chipsLabel:"Riêng tư và chi phí",pages:["Trang chủ","Xem quẻ","Lá số","Hỏi thầy","Tài khoản của con"],
   search:"Tìm việc con muốn xem…",noHit:"Thầy chưa thấy việc nào khớp chữ con gõ. Con gõ ngắn lại, hoặc chọn một việc ở dưới nhé.",
-  chips:["Trợ lý AI · thầy nghe con","Lượt đầu <b>miễn phí</b>","Hỏi thêm <b>10 điểm</b> một lượt","Chuyện con kể được giữ riêng, con xoá được trong Tài khoản"],
+  chips:[],
   steps:["1 · Ngày giờ sinh","2 · Kiểm tra lại","3 · Lá số của con"],
   artH:"Điều cần nhớ",artP:"Con đọc xong mà còn vướng, cứ hỏi thầy tiếp đúng việc trong bài. Lượt đầu miễn phí, hỏi thêm 10 điểm.",
   artBtn:"Hỏi thầy về bài này · Lượt đầu miễn phí, hỏi thêm 10 điểm",
   artPre:function(t){return "Thầy ơi, con vừa đọc bài "+t+", con muốn hỏi thêm ạ"}},
  en:{brand:"Calm Heart Guidance",navLabel:"Main navigation",chipsLabel:"Privacy and cost",pages:["Home","Readings","Birth chart","Ask","Account"],
   search:"Search what you would like to ask…",noHit:"Nothing matches what you typed yet. Try shorter words, or pick a topic below.",
-  chips:["AI assistant · the teacher is listening","First question <b>free</b>","Follow-ups <b>10 points</b> each","What you share stays private; you can delete it in Account"],
+  chips:[],
   steps:["1 · Birth date & time","2 · Check again","3 · Your birth chart"],
   artH:"Keep in mind",artP:"If something still feels unclear after reading, ask the teacher about this very matter. First question free, follow-ups 10 points.",
   artBtn:"Ask about this article · First question free, follow-ups 10 points",
   artPre:function(t){return "Teacher, I just read the article "+t+" and would like to ask more"}},
  zh:{brand:"同行心灵",navLabel:"主要导航",chipsLabel:"隐私与费用",pages:["首页","求签","命盘","问老师","账户"],
   search:"搜索你想问的事…",noHit:"还没有与你输入相符的事项。试着写短一点，或在下面选一项。",
-  chips:["AI 助手 · 老师在听你说","第一问<b>免费</b>","追问每轮 <b>10 点</b>","你说的内容会保密，可在账户中删除"],
+  chips:[],
   steps:["1 · 出生日期与时辰","2 · 再核对一次","3 · 你的命盘"],
   artH:"记住这一点",artP:"读完若还有疑惑，就这篇文章的事继续问老师。第一问免费，追问 10 点。",
   artBtn:"就这篇文章问老师 · 第一问免费，追问 10 点",
@@ -92,13 +92,7 @@ if(/xem-que\.html$/.test(path)){
     window.addEventListener("pageshow",_xqBack1743);
     }
 }
-/* hỏi thầy: chip riêng tư + chi phí rõ ngay đầu */
-if(/hoi-thay\.html$/.test(path)){
-  var m=document.querySelector("main")||document.body;
-  var chips=el('<div class="dt-chips" aria-label="'+DT.chipsLabel+'">'+DT.chips.map(function(c){return '<span class="dt-chip">'+c+'</span>'}).join("")+'</div>');/*tach3TheGioi2212*/
-  var h1ht=m.querySelector("h1"); /*kiemKhach1655: chip sau tieu de hien*/
-  if(h1ht&&h1ht.parentNode===m)m.insertBefore(chips,h1ht.nextSibling);else m.insertBefore(chips,m.firstChild);
-}
+/*hoiThayGon0551: hoi thay man dau gon, khong vien thuoc rieng tu/chi phi; gia + rieng tu mot dong nho trong trang*/
 /* lá số: bước rõ ràng */
 if(/tu-vi-online\.html$/.test(path)){
   var h1=document.querySelector("h1");
