@@ -174,7 +174,7 @@ b.onclick=function(){var el=this;if(el.classList.contains("flip"))return;
  c.textContent="（已选 "+sel.length+"/3)";var _go=document.getElementById("toolGo");if(_go&&!_go.disabled)_go.textContent=sel.length<3?("选满三张牌 · 已选 "+sel.length+"/3 · 免费"):"抽三张牌 · 免费";/*kiemKhach2203: nut ghi dung buoc thieu*/};
 g.appendChild(b);}
 window.__deckSel=function(){return sel};
-window.__deckFlip=function(cards){sel.forEach(function(el,i){var c=cards[i];el.classList.add("flip");if(c){el.setAttribute("aria-label","已翻开的牌 — "+["第一张牌","第二张牌","第三张牌"][i]+": "+c.name+" · "+(c.reversed?"逆位":"正位"));el.removeAttribute("aria-pressed");el.innerHTML='<img data-tarot="'+window.__tarotImg(c)+'" alt="" class="'+(c.reversed?"revImg":"")+'" decoding="async" data-kk0313="1"><span class="dcCap">'+c.name+(c.reversed?" · 逆位":" · 正位")+"</span>";}else{el.innerHTML="✿";}});};/*kyMonTarot1516: la da lat mang ten la cho trinh doc man hinh*//*tarotTranh0603*/
+window.__deckFlip=function(cards){sel.forEach(function(el,i){var c=cards[i];el.classList.add("flip");if(c){el.setAttribute("aria-label","已翻开的牌 — "+["第一张牌","第二张牌","第三张牌"][i]+": "+c.name+" · "+(c.reversed?"逆位":"正位"));el.removeAttribute("aria-pressed");el.innerHTML='<img data-tarot="'+window.__tarotImg(c)+'" alt="" class="'+(c.reversed?"revImg":"")+'" decoding="async" data-kk0313="1" loading="lazy" data-kk0323="1"><span class="dcCap">'+c.name+(c.reversed?" · 逆位":" · 正位")+"</span>";}else{el.innerHTML="✿";}});};/*kyMonTarot1516: la da lat mang ten la cho trinh doc man hinh*//*tarotTranh0603*/
 })();
 </script>
 <script src="/tool-reading.js?v=20261223khachThuLuan0218tarot"></script>
@@ -200,7 +200,7 @@ function contextText(p){
 }
 function headerHtml(d){
  if(d.cards)return'<div class="toolCards">'+d.cards.map(function(c){
-  return'<div class="toolCard"><img data-tarot="'+window.__tarotImg(c)+'" alt="塔罗牌图 '+esc(c.name)+'"'+(c.reversed?' class="revImg"':'')+' decoding="async" data-kk0313="1"><span class="tcPos">'+esc(c.position)+'</span><b>'+esc(c.name)+(c.reversed?' · 逆位':' · 正位')+'</b></div>';
+  return'<div class="toolCard"><img data-tarot="'+window.__tarotImg(c)+'" alt="塔罗牌图 '+esc(c.name)+'"'+(c.reversed?' class="revImg"':'')+' decoding="async" data-kk0313="1" loading="lazy" data-kk0323="1"><span class="tcPos">'+esc(c.position)+'</span><b>'+esc(c.name)+(c.reversed?' · 逆位':' · 正位')+'</b></div>';
  }).join("")+"</div>";
  if(d.nums)return'<div class="toolNums">'
   +'<div class="toolNum"><b>'+esc(d.nums.lifePath)+'</b><span>生命数字</span></div>'/*khachThuLuan1958: comment ngoai chuoi, khong lo mat khach*/
