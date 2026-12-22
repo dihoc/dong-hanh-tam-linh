@@ -30,7 +30,7 @@ function tietAt(ms){var lon=sunLon(ms);var best=null;
  var start=ms-best.diff/0.9856474*86400000;
  for(var k=0;k<8;k++){var dd=((sunLon(start)-best.t[1]+540)%360)-180;start-=dd/0.9856474*86400000;}
  return {ten:best.t[0],cucThuong:best.t[2],duong:!!best.t[3],dauTiet:start};}
-function dayIndex(y,m,d){var ms=Date.UTC(y,m-1,d);var anchor=Date.UTC(1949,9,1);return Math.round((ms-anchor)/86400000)%60;}
+function dayIndex(y,m,d){var ms=Date.UTC(y,m-1,d);var anchor=Date.UTC(1949,9,1);var i=Math.round((ms-anchor)/86400000)%60;return ((i%60)+60)%60;} /* kyMonTarot1516: ngay truoc moc neo khong am, can hien thi trung can luan */
 function pillar(i){i=((i%60)+60)%60;return CAN[i%10]+' '+CHI[i%12];}
 function khongVong(i){i=((i%60)+60)%60;var start=i-i%10;return CHI[(start+10)%12]+' '+CHI[(start+11)%12];}
 var CACH={
@@ -114,7 +114,74 @@ function lapBan(dt){ /* dt: Date giờ Việt Nam (đã quy đổi múi giờ �
 var MON_Y={Khai:'cửa mở, việc thông, hợp khởi sự và gặp người quyết',Hưu:'cửa nghỉ, hợp chờ, dưỡng sức, gặp gỡ nhẹ',Sinh:'cửa sinh tài, hợp làm ăn, cầu tài, khởi việc có lợi',Thương:'cửa thương tổn, dễ va chạm, tranh cãi, hợp đòi nợ nhưng kỵ ký kết vội',Đỗ:'cửa đóng, việc tắc, hợp giữ kín, phòng thủ',Cảnh:'cửa cảnh, hợp trình bày, thi cử, giấy tờ nhưng dễ phô trương quá mức',Tử:'cửa tử, việc ngưng trệ, kỵ khởi sự lớn',Kinh:'cửa kinh sợ, dễ lo lắng, thị phi, hợp kiện tụng đòi quyền'};
 var SAO_Y={'Thiên Bồng':'sao mạo hiểm, liều và biến động','Thiên Nhuế':'sao bệnh tật, trì trệ, cần chăm gốc','Thiên Xung':'sao xung động, nhanh, hợp hành động dứt khoát','Thiên Phụ':'sao văn thư, học hành, người đỡ','Thiên Cầm':'sao trung chính, giữ trục','Thiên Tâm':'sao y dược, mưu trí, người quyết sáng','Thiên Trụ':'sao phá hoại, miệng lưỡi, tranh chấp','Thiên Nhậm':'sao gánh vác, bền bỉ, tài lộc chậm chắc','Thiên Anh':'sao hỏa, danh tiếng, nóng vội'};
 var THAN_Y={'Trực Phù':'thần chủ việc, nơi quyền quyết tụ lại','Đằng Xà':'thần dây dưa, việc dễ vòng vo khó dứt','Thái Âm':'thần ẩn, hợp làm kín, nhờ người sau màn','Lục Hợp':'thần hòa hợp, hợp đàm phán, ký kết, mai mối','Bạch Hổ':'thần cứng rắn, dễ va chạm quyền lực','Huyền Vũ':'thần mờ ám, coi chừng lời hứa thiếu giấy tờ','Cửu Địa':'thần giữ, hợp thủ, tích lũy, chờ thời','Cửu Thiên':'thần bay cao, hợp mở rộng, đi xa, phô trương'};
-function luan(b,viec){ /* khachThuLuan1824 */
+
+/* kiemKhach1222-1433: luan EN/ZH + dich thuat ngu ban */
+var TERM_EN={'Giáp':'Jia','Ất':'Yi','Bính':'Bing','Đinh':'Ding','Mậu':'Wu','Kỷ':'Ji','Canh':'Geng','Tân':'Xin','Nhâm':'Ren','Quý':'Gui','Tý':'Zi','Sửu':'Chou','Dần':'Yin','Mão':'Mao','Thìn':'Chen','Tỵ':'Si','Ngọ':'Wu','Mùi':'Wei','Thân':'Shen','Dậu':'You','Tuất':'Xu','Hợi':'Hai','Thiên Bồng':'Tian Peng','Thiên Nhuế':'Tian Rui','Thiên Xung':'Tian Chong','Thiên Phụ':'Tian Fu','Thiên Cầm':'Tian Qin','Thiên Tâm':'Tian Xin','Thiên Trụ':'Tian Zhu','Thiên Nhậm':'Tian Ren','Thiên Anh':'Tian Ying','Hưu':'Xiu','Tử':'Si','Thương':'Shang','Đỗ':'Du','Khai':'Kai','Kinh':'Jing','Sinh':'Sheng','Cảnh':'Jing','Khảm':'Kan','Khôn':'Kun','Chấn':'Zhen','Tốn':'Xun','Trung':'Middle','Càn':'Qian','Đoài':'Dui','Cấn':'Gen','Ly':'Li','Trực Phù':'Zhi Fu','Đằng Xà':'Teng She','Thái Âm':'Tai Yin','Lục Hợp':'Liu He','Bạch Hổ':'Bai Hu','Huyền Vũ':'Xuan Wu','Cửu Địa':'Jiu Di','Cửu Thiên':'Jiu Tian','Đông chí':'Dongzhi (winter solstice)','Tiểu hàn':'Xiaohan','Đại hàn':'Dahan','Lập xuân':'Lichun','Vũ thủy':'Yushui','Kinh trập':'Jingzhe','Xuân phân':'Chunfen (spring equinox)','Thanh minh':'Qingming','Cốc vũ':'Guyu','Lập hạ':'Lixia','Tiểu mãn':'Xiaoman','Mang chủng':'Mangzhong','Hạ chí':'Xiazhi (summer solstice)','Tiểu thử':'Xiaoshu','Đại thử':'Dashu','Lập thu':'Liqiu','Xử thử':'Chushu','Bạch lộ':'Bailu','Thu phân':'Qiufen (autumn equinox)','Hàn lộ':'Hanlu','Sương giáng':'Shuangjiang','Lập đông':'Lidong','Tiểu tuyết':'Xiaoxue','Đại tuyết':'Daxue','Thượng':'Upper','Hạ':'Lower','Cầm':'Qin'};
+var TERM_ZH={'Giáp':'甲','Ất':'乙','Bính':'丙','Đinh':'丁','Mậu':'戊','Kỷ':'己','Canh':'庚','Tân':'辛','Nhâm':'壬','Quý':'癸','Tý':'子','Sửu':'丑','Dần':'寅','Mão':'卯','Thìn':'辰','Tỵ':'巳','Ngọ':'午','Mùi':'未','Thân':'申','Dậu':'酉','Tuất':'戌','Hợi':'亥','Thiên Bồng':'天蓬','Thiên Nhuế':'天芮','Thiên Xung':'天冲','Thiên Phụ':'天辅','Thiên Cầm':'天禽','Thiên Tâm':'天心','Thiên Trụ':'天柱','Thiên Nhậm':'天任','Thiên Anh':'天英','Hưu':'休','Tử':'死','Thương':'伤','Đỗ':'杜','Khai':'开','Kinh':'惊','Sinh':'生','Cảnh':'景','Khảm':'坎','Khôn':'坤','Chấn':'震','Tốn':'巽','Trung':'中','Càn':'乾','Đoài':'兑','Cấn':'艮','Ly':'离','Trực Phù':'直符','Đằng Xà':'腾蛇','Thái Âm':'太阴','Lục Hợp':'六合','Bạch Hổ':'白虎','Huyền Vũ':'玄武','Cửu Địa':'九地','Cửu Thiên':'九天','Đông chí':'冬至','Tiểu hàn':'小寒','Đại hàn':'大寒','Lập xuân':'立春','Vũ thủy':'雨水','Kinh trập':'惊蛰','Xuân phân':'春分','Thanh minh':'清明','Cốc vũ':'谷雨','Lập hạ':'立夏','Tiểu mãn':'小满','Mang chủng':'芒种','Hạ chí':'夏至','Tiểu thử':'小暑','Đại thử':'大暑','Lập thu':'立秋','Xử thử':'处暑','Bạch lộ':'白露','Thu phân':'秋分','Hàn lộ':'寒露','Sương giáng':'霜降','Lập đông':'立冬','Tiểu tuyết':'小雪','Đại tuyết':'大雪','Thượng':'上','Hạ':'下','Cầm':'禽'};
+function dich(s,lang){var m=lang==='zh'?TERM_ZH:TERM_EN;var out=String(s||'');
+ Object.keys(m).sort(function(a,b){return b.length-a.length;}).forEach(function(k){
+  out=out.split(k).join(m[k]);out=out.split(k.toUpperCase()).join(m[k].toUpperCase());});
+ return out;}
+function luanLang(b,viec,lang){var zh=lang==='zh';
+ var ngay=b.cung[b.canNgayCung],gio=b.cung[b.canGioCung];
+ var HANH={1:'Thủy',2:'Thổ',3:'Mộc',4:'Mộc',6:'Kim',7:'Kim',8:'Thổ',9:'Hỏa'};
+ var KHAC={'Mộc':'Thổ','Thổ':'Thủy','Thủy':'Hỏa','Hỏa':'Kim','Kim':'Mộc'};
+ var diem=0;
+ if(b.trucSu==='Sinh'||b.trucSu==='Khai'||b.trucSu==='Hưu')diem+=2;
+ if(b.trucSu==='Tử'||b.trucSu==='Kinh')diem-=2;
+ if(gio.mon==='Sinh'||gio.mon==='Khai'||gio.mon==='Hưu')diem+=1;
+ if(gio.mon==='Tử'||gio.mon==='Kinh'||gio.mon==='Thương')diem-=1;
+ var hCon=HANH[b.canNgayCung],hViec=HANH[b.canGioCung];
+ if(hCon&&hViec&&KHAC[hCon]===hViec)diem+=1;
+ if(hCon&&hViec&&KHAC[hViec]===hCon)diem-=1;
+ var v=String(viec||'');
+ var ab=zh?(/方案\s*A|路线\s*A/.test(v)&&/方案\s*B|路线\s*B/.test(v)):(/(path|option)\s*A/i.test(v)&&/(path|option)\s*B/i.test(v));
+ var han=(v.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/)||[])[0]||'';
+ var so=function(re){var mm=v.match(re);return mm?parseFloat(String(mm[1]).replace(',','.')):null;};
+ var danh,gop,chia,chi,luong,unit;
+ if(zh){unit='万';danh=so(/存了?\s*([\d.,]+)\s*万/);gop=so(/(?:投入|出资)\s*([\d.,]+)\s*万/);chia=so(/分红\s*([\d.,]+)\s*万/);chi=so(/房租[^0-9]{0,12}([\d.,]+)\s*万/);luong=so(/工资[^0-9]{0,12}([\d.,]+)\s*万/);}
+ else{unit=' million';danh=so(/saved\s*([\d.,]+)\s*million/i);gop=so(/(?:contribute|invest|put in)\s*([\d.,]+)\s*million/i);chia=so(/(?:share|dividend|payout)[^0-9]{0,16}([\d.,]+)\s*million/i);chi=so(/rent[^0-9]{0,16}([\d.,]+)\s*million/i);luong=so(/salary[^0-9]{0,16}([\d.,]+)\s*million/i);}
+ var fmt=function(n){return (Math.round(n*10)/10).toString();};
+ var tinh=[];
+ if(danh!==null&&gop!==null&&danh>=gop){
+  tinh.push(zh?('投入'+fmt(gop)+'万，占你存下的'+fmt(danh)+'万的'+fmt(gop/danh*100)+'%，你还剩'+fmt(danh-gop)+'万')
+   :('contributing '+fmt(gop)+unit+' is '+fmt(gop/danh*100)+'% of the '+fmt(danh)+unit+' you have saved, leaving you '+fmt(danh-gop)+unit));
+  if(chi)tinh.push(zh?('按房租每月'+fmt(chi)+'万算，剩下的钱约够'+fmt((danh-gop)/chi)+'个月房租')
+   :('at rent of '+fmt(chi)+unit+' a month, what remains covers about '+fmt((danh-gop)/chi)+' months of rent'));}
+ if(luong&&chi)tinh.push(zh?('工资'+fmt(luong)+'万减房租'+fmt(chi)+'万，每月还剩'+fmt(luong-chi)+'万（未算其他开支）')
+  :('salary '+fmt(luong)+unit+' minus rent '+fmt(chi)+unit+' leaves '+fmt(luong-chi)+unit+' a month before other costs'));
+ if(gop!==null&&chia)tinh.push(zh?('承诺每月分红'+fmt(chia)+'万，约'+fmt(gop/chia)+'个月才回本，还未算风险')
+  :('a promised payout of '+fmt(chia)+unit+' a month needs about '+fmt(gop/chia)+' months just to return your contribution, before risk'));
+ var cua=function(mon){return zh?({'Sinh':'生门，主钱财与生长','Khai':'开门，主事情打开、见到能拍板的人','Hưu':'休门，宜等待、养力、轻谈','Thương':'伤门，易摩擦、争执','Đỗ':'杜门，事情易堵，宜守','Cảnh':'景门，宜呈现，但易把话说得比数字漂亮','Tử':'死门，事情停滞，不宜定大事','Kinh':'惊门，易忧虑，须把话说清、查文件'}[mon]||'一个需要你用实事验证的门')
+  :({'Sinh':'the gate of gain and growth','Khai':'the open gate, for meeting the decision-maker','Hưu':'the resting gate, for waiting and regaining strength','Thương':'the gate of friction, where arguments come easily','Đỗ':'the closed gate, where things get blocked','Cảnh':'the gate of presentation, where words can outshine the numbers','Tử':'the gate of endings, where things stall','Kinh':'the gate of alarm, where papers must be checked'}[mon]||'a gate you must test against real facts');};
+ var p=[],chonA=false;
+ if(ab){var quaNua=(danh!==null&&gop!==null&&danh>0&&gop>danh/2);chonA=diem>=2&&!quaNua;
+  if(zh)p.push('老师先定：你先选'+(chonA?'方案A':'方案B')+'。'+(chonA
+   ?'盘势偏向事情有路可走，但只有可核查的文件和数字已经在你手里'+(han?'（'+han+'之前）':'')+'，你才点头。唯一让老师改定的一点：到那期限对方仍拿不出清楚的文件和数字，你就回到方案B，不用口头承诺延期。'
+   :(quaNua?'投入已超过你存下的一半，老师按数字再看，此时守钱更稳，你先守住钱和决定权。':'盘势此时还不亮，不宜把钱压上去，你先守住钱和决定权。')+'唯一让老师改定的一点：对方在'+(han?han+'之前':'你定的期限前')+'拿出可核查的文件和数字，写清你的份额和事情不如承诺时如何退出，那时你再重新考虑方案A。'));
+  else p.push('The teacher settles it first: choose '+(chonA?'path A':'path B')+' first. '+(chonA
+   ?'The chart leans towards a way through, but only nod once verifiable papers and numbers are in your hands'+(han?' before '+han:'')+'. The one thing that changes this call: if by that date the other side still has no clear papers and numbers, return to path B and do not extend on spoken promises.'
+   :(quaNua?'The contribution is more than half of what you have saved; reckoning by the numbers, keeping your money is safer now, so hold your money and your right to decide.':'The chart is not bright for committing money now; hold your money and your right to decide.')+' The one thing that changes this call: the other side produces verifiable papers and numbers'+(han?' before '+han:'')+', stating your share and how you exit if things differ from the promise; only then reconsider path A.'));
+ }else{
+  if(zh)p.push('先说结论（此盘并非百分之百确定，老师按盘势尽力解读）：'+(diem>=2?'你问的事有路可走，但只有可核查的条件在点头前已经清楚，你才往前。':diem<=-2?'你问的事此时不宜定大事，先把堵点解开。':'你问的事势均力敌，成不成在于你定的条件，不在于对方的承诺。'));
+  else p.push('Conclusion first (no chart is 100% certain; the teacher reads it as fully as the chart allows): '+(diem>=2?'the matter you ask about has a way through, but only proceed once verifiable conditions are clear before you nod.':diem<=-2?'the matter you ask about should not be settled big right now; clear the blockage first.':'the matter you ask about is evenly balanced; whether it works rests on the conditions you set, not on the other side\u2019s promises.'));
+ }
+ if(tinh.length)p.push(zh?('老师用你说的数字算：'+tinh.join('；')+'。在听任何承诺之前先看这些数字，因为那才是你真正摆上桌的部分。')
+  :('The teacher reckons with your own numbers: '+tinh.join('; ')+'. Look at those numbers before any promise, because that is what you truly put on the table.'));
+ if(zh){p.push('你这一方在'+cua(ngay.mon)+'。'+(KHAC[hCon]===hViec?'你的势比事情更主动，只要不被催促，你握得住决定权。':KHAC[hViec]===hCon?'事情的势正压着你，你更要守钱、守文件，被催时不答复。':'你与事情势均力敌，谁的文件更清楚，谁握决定权。'));
+  p.push('事情与对方在'+cua(gio.mon)+'。此时的节奏是'+cua(b.trucSu)+(ab&&!chonA?'；这道门是让你在期限前查清的退路，不是立刻出资点头的信号':'')+'，所以回到文件、数字和具体日期，不要只凭感觉或对方的讲述决定。');
+  p.push('你接下来做'+(han?'（'+han+'之前）':'')+'：一，要求对方拿出可核查的文件和数字，写清你的份额；二，把行与不行的条件写成你自己的数字；三，这两点未齐，就保持现有方案，不把钱全压在一边。');
+  p.push('解读对的迹象：'+(ab&&!chonA?'到'+(han?han:'你定的期限')+'对方仍拿不出清楚的文件和数字，或一直催你在查清前答复。':'对方拿出有文件、数字和明确日期的承诺，并如约做到。')+'解读错的迹象：'+(ab&&!chonA?'对方从一开始就拿出齐全透明的文件和数字，并守住每个约定的节点，那时告诉老师，老师重新看盘。':'到期限对方仍拿不出如承诺般清楚的文件和数字，那时告诉老师，老师重新看盘。'));
+  p.push('老师问你一句：这件事最后谁握决定权，对方承诺了什么能用文件核查的事'+(han?'（'+han+'之前）':'')+'？');
+ }else{p.push('Your side stands at '+cua(ngay.mon)+'. '+(KHAC[hCon]===hViec?'Your position is the more active one; you keep the right to decide as long as nobody rushes you.':KHAC[hViec]===hCon?'The matter presses on your position, so guard your money and papers all the more, and do not answer while being rushed.':'You and the matter are evenly matched; whichever side has clearer papers holds the decision.'));
+  p.push('The matter and the other side stand at '+cua(gio.mon)+'. The rhythm right now is '+cua(b.trucSu)+(ab&&!chonA?'; that gate is your way back to check carefully before the deadline, not a sign to commit money at once':'')+', so return to papers, numbers and concrete dates, and do not decide on feeling or presentation alone.');
+  p.push('What you do next'+(han?' before '+han:'')+': one, require the other side to produce verifiable papers and numbers stating your share; two, write your yes and no conditions as your own numbers; three, until both are met, keep your present plan and do not put all your money on one side.');
+  p.push('Sign the reading is right: '+(ab&&!chonA?'by '+(han?han:'your deadline')+' the other side still has no clear papers and numbers, or keeps pressing you to answer before you can check.':'the other side produces a commitment with papers, numbers and clear dates, and keeps it as promised.')+' Sign the reading is wrong: '+(ab&&!chonA?'the other side produces complete, transparent papers and numbers from the start and keeps every agreed milestone; tell the teacher then, and the chart will be read again.':'by the deadline the other side still has no clear papers and numbers as promised; tell the teacher then, and the chart will be read again.'));
+  p.push('One question from the teacher: in this matter, who holds the final decision, and what has the other side promised that can be verified on paper'+(han?' before '+han:'')+'?');
+ }
+ return p;}
+
+function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,lang); /* khachThuLuan1824 */
  var ngay=b.cung[b.canNgayCung],gio=b.cung[b.canGioCung];
  var HANH={1:'Thủy',2:'Thổ',3:'Mộc',4:'Mộc',6:'Kim',7:'Kim',8:'Thổ',9:'Hỏa'};
  var KHAC={'Mộc':'Thổ','Thổ':'Thủy','Thủy':'Hỏa','Hỏa':'Kim','Kim':'Mộc'};
@@ -176,6 +243,6 @@ function luan(b,viec){ /* khachThuLuan1824 */
    :'tới hạn phía bên kia vẫn chưa đưa được giấy tờ, số liệu rõ ràng như đã hứa, khi ấy con báo lại để thầy xem lại bàn.')); /* khachThuLuan0858 */
  p.push('Thầy hỏi con một điều: trong việc này, người giữ quyền quyết cuối là ai, và '+benKia+' đã hứa điều gì có thể kiểm chứng được bằng giấy tờ'+(han?' trước ngày '+han:'')+'?'); /* khachThuLuan0138 */
  return p;}
-root.KyMon={lapBan:lapBan,luan:luan,CUNG:CUNG};
+root.KyMon={lapBan:lapBan,luan:luan,CUNG:CUNG,dich:dich};
 if(typeof module!=='undefined')module.exports=root.KyMon;
 })(typeof window!=='undefined'?window:globalThis);
