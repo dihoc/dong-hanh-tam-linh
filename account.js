@@ -188,7 +188,7 @@
       '<button type="button" data-acct-pay data-pay-pack="39000" style="' + btn + '">' + L.pack('39.000', 39) + '</button></div>' +
       '<label for="acctPayCustom" style="display:block;margin:16px 0 6px;font-size:17px;font-weight:700;color:#173831">' + L.custom + '</label>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-      '<input type="text" id="acctPayCustom" enterkeyhint="done" data-kk0343="1" inputmode="numeric" autocomplete="off" placeholder="' + L.ph + '" aria-describedby="acctPayPreview" style="flex:1 1 160px;min-width:0;min-height:56px;box-sizing:border-box;font-size:19px;padding:10px 14px;border:1.5px solid #A33E22;border-radius:14px;background:#fff;color:#173831">' +
+      '<input type="text" id="acctPayCustom" enterkeyhint="done" data-kk0343="1" maxlength="19" data-kk0438="1" inputmode="numeric" autocomplete="off" placeholder="' + L.ph + '" aria-describedby="acctPayPreview" style="flex:1 1 160px;min-width:0;min-height:56px;box-sizing:border-box;font-size:19px;padding:10px 14px;border:1.5px solid #A33E22;border-radius:14px;background:#fff;color:#173831">' +
       '<button type="button" data-acct-pay data-pay-custom="1" style="' + btn + ';flex:1 1 180px;width:auto">' + L.go + '</button></div>' +
       '<p class="note" id="acctPayPreview" aria-live="polite" style="color:#173831;margin:8px 0 0">' + L.hint + '</p>' +
       '<p class="note" id="acctPayMsg" aria-live="polite" style="font-weight:700"></p></section>';
@@ -574,7 +574,7 @@
         '<button type="button" id="modeRegister" aria-pressed="false">Đăng ký mới · tặng 30 điểm</button></div>' +
         '<p class="note" id="acctPendingNote" hidden>Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập xong, thầy đưa con quay lại hỏi tiếp ngay nhé.</p>' +
         '<label for="acctEmail">Email của con</label>' +
-        '<input type="email" id="acctEmail" enterkeyhint="next" data-kk0343="1" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ví dụ: con@example.com">' +
+        '<input type="email" id="acctEmail" enterkeyhint="next" data-kk0343="1" maxlength="254" data-kk0438="1" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ví dụ: con@example.com">' +
         '<label for="acctPass" id="acctPassLabel">Mật khẩu của con</label>' + /*kiemKhach1038: nhan theo che do, dang nhap khong doi 8 ky tu*/
         '<input type="password" id="acctPass" enterkeyhint="go" data-kk0343="1" autocomplete="current-password" minlength="8" autocapitalize="none" autocorrect="off" spellcheck="false" data-kk0408="1">' +
         '<button type="button" id="acctPassToggle" aria-pressed="false" style="min-height:48px;padding:10px 16px;margin-top:8px;border-radius:12px;border:1.5px solid #cbbd8f;background:#fffdf6;color:#173831;font:inherit;font-weight:700;cursor:pointer">Hiện mật khẩu</button>' + /*kiemKhach1416: dien thoai go mat khau de sai, cho con xem lai*/
@@ -587,9 +587,9 @@
         '<details id="acctRecoverBox"><summary>Con quên mật khẩu?</summary>' + /*kiemKhach1610*/
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
         '<p class="note">Nếu con đã mất mã khôi phục, con viết thư cho thầy ở <a href="mailto:hotro@lll.vn" style="display:inline-flex;align-items:center;min-height:48px">hotro@lll.vn</a> nhé.</p>' +
-        '<label for="recEmail">Email của con</label><input type="email" id="recEmail" enterkeyhint="next" data-kk0343="1" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">' +
+        '<label for="recEmail">Email của con</label><input type="email" id="recEmail" enterkeyhint="next" data-kk0343="1" maxlength="254" data-kk0438="1" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">' +
         '<p class="tk-msg" id="recoverMsgEmail" aria-live="polite"></p>' + /*kiemKhach1743: loi khoi phuc duoi dung o, bao du mot luot*/
-        '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" enterkeyhint="next" data-kk0343="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="DH-XXXX-XXXX-XXXX">' +
+        '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" enterkeyhint="next" data-kk0343="1" maxlength="24" data-kk0438="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="DH-XXXX-XXXX-XXXX">' +
         '<p class="tk-msg" id="recoverMsgCode" aria-live="polite"></p>' + /*kiemKhach1743*/
         '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" enterkeyhint="go" data-kk0343="1" autocomplete="new-password" minlength="8" autocapitalize="none" autocorrect="off" spellcheck="false" data-kk0408="1">' +
         '<p class="tk-msg" id="recoverMsgPass" aria-live="polite"></p>' + /*kiemKhach1743*/
@@ -732,7 +732,7 @@
       '<p id="khoTheMsg" class="tk-msg" aria-live="polite"></p>' +
       '<details id="profDetails"><summary>Hồ sơ ngày giờ sinh của con</summary>' +
       '<p class="note">Thầy cần ngày giờ sinh để lập lá số cho con. Con gõ liền 8 số cũng được, ví dụ 26021987.</p>' +
-      '<label for="profName">Tên của con</label><input type="text" id="profName" enterkeyhint="next" data-kk0343="1" autocomplete="name" value="' + esc(profile().name || '') + '" style="width:100%;box-sizing:border-box">' +
+      '<label for="profName">Tên của con</label><input type="text" id="profName" enterkeyhint="next" data-kk0343="1" maxlength="80" data-kk0438="1" autocomplete="name" value="' + esc(profile().name || '') + '" style="width:100%;box-sizing:border-box">' +
       '<label for="profBirth">Ngày sinh của con</label>' +
       '<div role="group" aria-label="Loại lịch ngày sinh" style="display:flex;gap:0;border:1.5px solid #a33e22;border-radius:12px;overflow:hidden;margin:6px 0 10px">' +
       '<button type="button" id="profCalLunar" aria-pressed="false" style="flex:1;min-height:52px;font-size:18px;font-weight:800;border:0;cursor:pointer;padding:12px 6px;background:#fff;color:#173831">Âm lịch</button>' +
@@ -746,7 +746,7 @@
       '<input type="text" id="profMinute" aria-label="Phút sinh của con (0 đến 59 phút)" inputmode="numeric" data-kk0408="1" enterkeyhint="done" maxlength="2" placeholder="Phút" style="flex:1;min-width:0;box-sizing:border-box" autocomplete="off" data-kk0143="1"></div>' +
       '<label style="display:block;margin:10px 0;font-size:17px"><input type="checkbox" id="profHourUnknown" style="width:auto;margin-right:10px">Con chưa biết giờ sinh</label>' +
       '<p class="note" style="background:#fff7e0;border:1px solid #d9a94f;border-radius:7px;padding:12px 14px;color:#2b2118">Chưa biết giờ sinh thì thầy <b>chưa lập lá số</b> cho con được, vì thiếu giờ lập ra sẽ sai. Con tìm giúp thầy nhé: xem <b>giấy chứng sinh</b> (thường ghi giờ), hỏi <b>mẹ hoặc người có mặt lúc con sinh</b>, hoặc nhớ lại lúc đó <b>sáng hay tối, gần bữa cơm nào</b> rồi sang trang Hỏi thầy, bấm “Ngày giờ sinh của con” kể thầy nghe, thầy thu hẹp dần giúp con. Con đừng đoán giờ nhé.</p>' +
-      '<label for="profPlace">Nơi con sinh (tỉnh, thành hoặc nước)</label><input type="text" id="profPlace" enterkeyhint="done" data-kk0343="1" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box" autocomplete="off" data-kk0143="1">' +
+      '<label for="profPlace">Nơi con sinh (tỉnh, thành hoặc nước)</label><input type="text" id="profPlace" enterkeyhint="done" data-kk0343="1" maxlength="80" data-kk0438="1" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box" autocomplete="off" data-kk0143="1">' +
       '<label id="profGenderLabel">Con là</label><div role="radiogroup" aria-labelledby="profGenderLabel" style="display:flex;gap:18px;margin:6px 0 4px;font-size:17px">' + /*kiemKhach1222-2143*/
       '<label><input type="radio" name="profGender" value="nam" style="width:auto;margin-right:8px">Nam</label>' +
       '<label><input type="radio" name="profGender" value="nu" style="width:auto;margin-right:8px">Nữ</label></div>' +
@@ -772,7 +772,7 @@
       '<h3>Xoá tài khoản</h3>' +
       '<p>Con xoá tài khoản thì điểm, lịch sử điểm và hồ sơ của con bị xoá hẳn, không khôi phục được.</p>' +
       '<label for="delPass">Mật khẩu của con (tài khoản Gmail thì con để trống cũng được)</label><input type="password" id="delPass" enterkeyhint="go" data-kk0343="1" autocomplete="current-password" style="width:100%;box-sizing:border-box" autocapitalize="none" autocorrect="off" spellcheck="false" data-kk0408="1">' +
-      '<label for="delConfirm">Con gõ chữ XOA để xác nhận nhé</label><input type="text" id="delConfirm" enterkeyhint="done" data-kk0343="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XOA" style="width:100%;box-sizing:border-box">' +
+      '<label for="delConfirm">Con gõ chữ XOA để xác nhận nhé</label><input type="text" id="delConfirm" enterkeyhint="done" data-kk0343="1" maxlength="12" data-kk0438="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XOA" style="width:100%;box-sizing:border-box">' +
       '<button type="button" class="ghost" id="acctDelete">Xoá tài khoản của con</button></details>' +
       '<div id="recoveryOnce" hidden></div>' +
       '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>';

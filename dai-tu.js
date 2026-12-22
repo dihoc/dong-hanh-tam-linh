@@ -220,7 +220,7 @@ document.addEventListener("click",function(ev){
   +'<p style="margin:0 0 10px">'+T.intro+'</p>'
   +'<div id="dhHoiThemMach"></div>'
   +'<label for="dhHoiThemText" style="font-weight:700">'+T.label+'</label>'
-  +'<textarea id="dhHoiThemText" enterkeyhint="enter" data-kk0343="1" rows="3" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #8a7a63;margin:6px 0" placeholder="'+T.ph+'" autocomplete="off" data-kk0143="1"></textarea>'
+  +'<textarea id="dhHoiThemText" enterkeyhint="enter" data-kk0343="1" maxlength="1200" data-kk0438="1" rows="3" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #8a7a63;margin:6px 0" placeholder="'+T.ph+'" autocomplete="off" data-kk0143="1"></textarea>'
   +'<div id="dhHoiThemBox"></div>'
   +'<button type="button" id="dhHoiThemBtn" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:12px;cursor:pointer">'+T.btn+'</button>';/*tach3TheGioi2212*/
  a.parentNode.insertBefore(panel,a.nextSibling);
