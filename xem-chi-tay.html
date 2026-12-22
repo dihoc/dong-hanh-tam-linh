@@ -146,7 +146,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <p id="palmMsg" aria-live="polite"></p>
 <button class="palmSmall" id="palmClear" type="button" hidden>Xoá ảnh này</button>
 </div>
-<div id="palmResult" aria-live="polite" data-kk1628="1"></div><!--khachThuLuan0358: Nap diem ngay sau ket qua--><p><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a></p><style>html{scroll-padding-bottom:150px}#palmGo,#palmResult{scroll-margin-bottom:150px}</style>
+<div id="palmResult" aria-live="polite" data-kk1628="1"></div><!--khachThuLuan0358 khachThuLuan2022: Nap diem ngay sau ket qua, id rieng--><p id="palmNapCuoi2022" hidden><a href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700;text-decoration:underline">Nạp điểm</a></p><style>html{scroll-padding-bottom:150px}#palmGo,#palmResult{scroll-margin-bottom:150px}</style>
 <section class="card"><div data-dh-share=""></div></section>
 </div></main>
 <script>/*palm1942*/
@@ -245,13 +245,41 @@ function renderReading(){
   var cls=/thuận/i.test(s.title)?" thuan":(/lưu ý|tránh/i.test(s.title)?" luuy":"");
   return '<details class="palmSec'+cls+'" id="palmSec'+i+'"'+(i<2?" open":"")+'><summary>'+esc(s.title)+'</summary><p>'+esc(s.body)+'</p></details>';
  }).join("");
+ /*khachThuLuan2022: loi thuong + tinh so + dau dung/sai tat dinh*/
+ function thuong2022(t){return String(t||"").replace(/Đường sinh đạo/g,"Đường sức sống").replace(/Đường tâm đạo/g,"Đường tình cảm").replace(/Con dễ bị mất ngủ và căng thẳng/g,"Con dễ lo nghĩ nhiều").replace(/đường sinh đạo/gi,"đường sức sống").replace(/sinh đạo/gi,"đường sức sống").replace(/đường tâm đạo/gi,"đường tình cảm").replace(/tâm đạo/gi,"đường tình cảm").replace(/trí đạo/gi,"đường suy nghĩ").replace(/gò cái/gi,"phần thịt dưới ngón cái").replace(/Gò cái/g,"Phần thịt dưới ngón cái").replace(/Xem chỉ tay/g,"Xem bàn tay").replace(/con dễ bị mất ngủ và căng thẳng/g,"con dễ lo nghĩ nhiều");}
+ reading.summary=thuong2022(reading.summary);reading.opening=thuong2022(reading.opening);
+ reading.sections.forEach(function(x){x.body=thuong2022(x.body);});
+ var dau2022="";
+ (function(){var st=((document.getElementById("palmText")||{}).value||"");
+  if(!/đường\s*A/i.test(st)||!/đường\s*B/i.test(st))return;
+  if(/Dấu hiệu luận đúng/.test(reading.summary))return;
+  function num(re){var m=st.match(re);return m?parseFloat(m[1].replace(",",".")):null;}
+  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
+  var danh=num(/dành được\s*([0-9]+(?:[.,][0-9]+)?)\s*triệu/i),
+      gop=num(/góp\s*([0-9]+(?:[.,][0-9]+)?)\s*triệu/i),
+      chi=num(/chi cố định[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i),
+      luong=num(/lương\s*([0-9]+(?:[.,][0-9]+)?)\s*triệu/i),
+      hua=num(/hứa(?:\s+trả|\s+chia)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i),
+      han=(st.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con phải trả lời",
+      ben=(st.match(/(anh vợ|chị vợ|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1]||"phía bên kia";
+  ben=ben.charAt(0).toLowerCase()+ben.slice(1);
+  var tinh=[];
+  if(danh&&gop){tinh.push("khoản góp "+fmt(gop)+" triệu là "+fmt(gop/danh*100)+"% của "+fmt(danh)+" triệu con dành được, góp xong con còn "+fmt(danh-gop)+" triệu");
+   if(chi)tinh.push("số còn lại đủ khoảng "+fmt((danh-gop)/chi)+" tháng chi cố định "+fmt(chi)+" triệu");
+   if(luong&&chi)tinh.push("lương "+fmt(luong)+" triệu trừ chi cố định còn dư "+fmt(luong-chi)+" triệu một tháng");
+   if(hua)tinh.push("mức hứa "+fmt(hua)+" triệu một tháng thì khoảng "+fmt(gop/hua)+" tháng mới hoàn đủ vốn góp, chưa kể tháng nào chậm");}
+  dau2022='<div class="palmCard" data-khach-thu-luan-2022="1"><p style="font-size:18px;line-height:1.75;color:#2b2118">'
+   +(tinh.length?("Thầy tính lại bằng số con kể: "+esc(tinh.join("; ")+". ")): "")
+   +"Dấu hiệu luận đúng: trước "+esc(han)+", "+esc(ben)+" chưa đưa giấy ghi rõ số tiền, mức chia và ngày bắt đầu kèm đường rút vốn, thì con giữ nguyên chốt của thầy ở trên.</p>"
+   +'<p style="font-size:18px;line-height:1.75;color:#2b2118">Dấu hiệu luận sai: trước '+esc(han)+", "+esc(ben)+" đưa đủ giấy tờ ấy và khoản góp giảm xuống mức con còn giữ được dự phòng vững, thì chốt cũ không còn đúng nữa, con quay lại để thầy tính lại trước khi trả lời.</p></div>";
+ })();
  var handSel=(document.getElementById("palmHand")||{}).value||"";
  var handLine=handSel?("Thầy đang xem "+handSel.toLowerCase()+" của con. "):"";
  var _sh1637=document.querySelector("[data-dh-share]"),_sec1637=_sh1637?(_sh1637.closest?_sh1637.closest("section"):_sh1637.parentNode):null;if(_sec1637)_sec1637.style.display="";/*chiTayAnhMo1637*/
  result.innerHTML=
   '<div class="palmSum"><p>'+esc(handLine+reading.opening)+'</p><p><b>Thầy tóm tắt cho con:</b> '+esc(reading.summary)+'</p></div>'
   +'<div class="palmProg"><i id="palmProgBar"></i></div>'
-  +'<div class="palmChips">'+chips+'</div>'+secs
+  +'<div class="palmChips">'+chips+'</div>'+secs+dau2022/*khachThuLuan2022*/
   +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'+esc(reading.closing)+'</p>'
   +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>Thầy hỏi con:</b> '+esc(reading.question)+'</p></div>'
   +'<div class="palmCard" id="palmFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
@@ -405,9 +433,9 @@ sync();})();
 </script><script>/*khachThuLuan2038: o ke viec, khung hoang 115 an ket qua/chia se, sua viec an luan cu*/(function(){var t=document.getElementById("palmText"),box=document.getElementById("palmTextCrisis"),res=document.getElementById("palmResult"),msg=document.getElementById("palmMsg"),go=document.getElementById("palmGo");if(!t||!box)return;function crisis(v){var raw=String(v||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0}))return true;var s=raw.replace(/từ từ/g,"dan dan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi"].some(function(w){return s.indexOf(w)>=0});}function shareSec(){var sh=document.querySelector("[data-dh-share]");return sh?(sh.closest?sh.closest("section"):sh.parentNode):null;}function sync(){var c=crisis(t.value),sec=shareSec(),_first2322=c&&box.hidden;box.hidden=!c;if(c){box.setAttribute("data-crisis1538","1");if(res)res.style.display="none";if(sec)sec.style.display="none";if(_first2322)box.scrollIntoView({behavior:"smooth",block:"center"});/*kiemKhach2322: cuon chi lan dau hien, khong giat moi phim*/}else{box.removeAttribute("data-crisis1538");if(res)res.style.display="";if(sec)sec.style.display="";if(res&&res.innerHTML){try{sessionStorage.removeItem("dhtl_palm_reading")}catch(e){}res.innerHTML="";if(msg)msg.textContent="Con vừa sửa việc đang cân nhắc nên thầy đã ẩn lời luận cũ để con khỏi nhầm. Con bấm xem lại nhé.";}}}t.addEventListener("input",sync);if(go)go.addEventListener("click",function(e){if(crisis(t.value)){e.preventDefault();e.stopImmediatePropagation();sync();}},true);})();</script><script>/*khachThuLuan2058: sau loi/ban dong nhac khong du bam lai ngay*/(function(){var msg=document.getElementById("palmMsg"),need=document.getElementById("palmNeed"),go=document.getElementById("palmGo");if(!msg||!need||!go)return;function sync(){var t=msg.textContent||"";if(/đang bận|Mạng đang chậm|chưa xem rõ/.test(t)){need.textContent="Ảnh của con vẫn còn đây. Con chờ ít phút rồi bấm xem lại giúp thầy nhé, phần này miễn phí và chưa trừ điểm đâu.";}else if(!t&&!go.disabled&&go.getAttribute("aria-disabled")!=="true"){need.textContent="Ảnh của con sẵn sàng rồi. Con bấm nút xem ngay trên dòng này giúp thầy nhé.";}}new MutationObserver(sync).observe(msg,{childList:true,characterData:true,subtree:true});})();</script><script>/*fixToanBo2121-cooldown: sau loi ban khoa nut 60s, anh + viec ke giu nguyen, khong du bam lai dot han muc*/(function(){var msg=document.getElementById("palmMsg"),go=document.getElementById("palmGo");if(!msg||!go)return;var until=0,label=go.textContent;function tick(){var s=Math.ceil((until-Date.now())/1000);if(s>0){go.disabled=true;go.style.background="#EAD9C8";go.style.color="#5A3A22";go.style.opacity="1";go.textContent="Thầy đang bận, con chờ "+s+" giây nữa nhé";setTimeout(tick,1000);}else{go.disabled=false;go.style.background="";go.style.color="";go.style.opacity="";go.textContent=label;}/*khachThuLuan1138*/}new MutationObserver(function(){if(/Thầy đang bận xem cho nhiều người/.test(msg.textContent||"")&&Date.now()>=until){until=Date.now()+60000;tick();}}).observe(msg,{childList:true,characterData:true,subtree:true});})();</script><script>/*khachThuLuan0358: bam chua co anh bao tai cho + dong nhac luc dang xem*/(function(){var go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),msg=document.getElementById("palmMsg"),need=document.getElementById("palmNeed");if(!go||!f)return;go.addEventListener("click",function(){if(!f.files||!f.files[0]){if(msg)msg.textContent="Con chưa chọn ảnh nào. Con chạm vào ô chọn ảnh bàn tay giúp thầy nhé.";}},true);if(need)new MutationObserver(function(){if(/đang nhìn bàn tay/.test(go.textContent||""))need.textContent="Thầy đang xem ảnh của con, con chờ một chút nhé.";}).observe(go,{childList:true,characterData:true,subtree:true});})();</script><!--kiemKhach0359--><script>/*chiTayMat1028: chia se + Nap diem chi hien sau ket qua that, an khi sua/xoa/khung hoang*/
 (function(){var res=document.getElementById("palmResult");if(!res)return;
 function sec(){var sh=document.querySelector("[data-dh-share]");return sh?(sh.closest?sh.closest("section"):sh.parentNode):null;}
-function nap(){var a=document.querySelector("a.dh-nap-trong");return a?(a.closest?a.closest("p"):a.parentNode):null;}
+function nap(){return document.getElementById("palmNapCuoi2022");}/*khachThuLuan2022*/
 function crisis(){var b=document.getElementById("palmTextCrisis");return !!(b&&!b.hidden);}
-function sync(){var show=!!res.querySelector(".palmSec")&&!res.querySelector("#palmOldNote")&&!crisis();/*chiTayAnhMo1637*/var s=sec(),n=nap();if(s)s.style.display=show?"":"none";if(n)n.style.display=show?"":"none";}
+function sync(){var show=!!res.querySelector(".palmSec")&&!res.querySelector("#palmOldNote")&&!crisis();/*chiTayAnhMo1637*/var s=sec(),n=nap();if(s)s.style.display=show?"":"none";if(n){n.hidden=!show;n.style.display=show?"":"none";}}/*khachThuLuan2022*/
 new MutationObserver(sync).observe(res,{childList:true,subtree:true});
 var box=document.getElementById("palmTextCrisis");if(box)new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:["hidden"]});
 ["palmText","palmHand","palmSex","palmFile"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener("input",function(){setTimeout(sync,0)});el.addEventListener("change",function(){setTimeout(sync,0)});}});
