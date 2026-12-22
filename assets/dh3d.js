@@ -635,8 +635,8 @@ function init(cv, mini) {
        19/12 loi tran man hinh: aspect nho lam canh nho/trong. */
     camera.position.z = isBurner
       ? Math.max(4.4, Math.min(7.2, 7.4 / camera.aspect))
-      : camera.aspect >= 1.04 ? (isAltar ? 7.7 : 7.9)
-      : Math.max(isAltar ? 6.9 : 7.9, Math.min(11.8, (isAltar ? 7.15 : 8.22) / camera.aspect)); /*banTho3DNet2228: camera gan hon, canh to ra mot ti*/
+      : camera.aspect >= 1.04 ? (isAltar ? 8.9 : 7.9)
+      : Math.max(isAltar ? 8.9 : 7.9, Math.min(12.2, (isAltar ? 8.15 : 8.22) / camera.aspect)); /*banThoMatDinh0444: lui camera du thay tron dinh vong moi ti le, DPR net giu nguyen*/
     camera.updateProjectionMatrix();
     if (reduced) renderer.render(scene, camera);
   }
@@ -794,7 +794,7 @@ function init(cv, mini) {
     }
     camera.position.x = px * 0.35;
     camera.position.y = (isBurner ? 1.62 : isAltar ? 2.42 : 2.35) - py * 0.22 + (reduced?0:Math.sin(t*0.5)*0.035);
-    if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.16, 0.25); else camera.lookAt(0, 1.32, 0);
+    if (isBurner) camera.lookAt(0, 0.78, 1.3); else if (isAltar) camera.lookAt(0, 1.34, 0.25); /*banThoMatDinh0444*/ else camera.lookAt(0, 1.32, 0);
     if (!mini && (reduced || frameNo % ((shake > 0.02 || shakeTarget ||
       (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1)) ? 2 : (quality.level === 2 || idleScene) ? 36 : 3 /*tbt1325*/) === 1))
       renderer.shadowMap.needsUpdate = true;
