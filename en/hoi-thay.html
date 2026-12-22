@@ -785,7 +785,9 @@ window.DHTL_GUEST_REFRESH=renderGuestBox;
 async function ask(text,isRetry,voice,autoRetried,fu){
   try{$("chips").style.display="none";}catch(e){}/*kiemKhach0445: da vao viec thi an chip bat dau, ke ca vao tu ?hoi=*/
   loadLazyMedia();
-  if(busy)return false;busy=true;if(!isRetry)turns++;
+  if(busy)return false;
+  if(!isRetry&&!fu&&!voice&&window.__dhPend1858){/*matMangHoiThay1858: Gui lai dung cau chua tra loi la thu lai luot cu, khong nhan doi cau hoi; sua cau thi go bong bong loi cu*/const p1858=window.__dhPend1858;const lastH1858=history[history.length-1];if(p1858.text===text&&lastH1858&&lastH1858.role==="user"&&lastH1858.text===text&&document.contains(p1858.err))isRetry=true;p1858.err.remove();window.__dhPend1858=null;}
+  busy=true;if(!isRetry)turns++;
   if(!isRetry){try{sessionStorage.removeItem("dhtl_pending_retry");sessionStorage.removeItem("dhtl_draft_composer1615");}catch(e){}addMsg("user",text);}/*kiemKhach1615: chua push/luu truoc khi kiem khung hoang*/
   if(isCrisis(text)){/*kiemKhach1615: khung hoang khong luu vao lich su may/tai khoan*/
     $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");
@@ -870,14 +872,14 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     if(!voice&&!input.value)input.value=text;/*khachThuLuan1458*/
     const err=addMsg("model",serverBusy?"The teacher is with many people at once and cannot reply just yet. Wait a few minutes and press Try again; this turn is free and you lose no points. Your words are kept in the box above.":"The teacher is busy with many people and did not hear you yet. Your words are kept in the box above and no points were taken for this turn. Please press Try again.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Try again";
-    btn.onclick=()=>{err.remove();if(input.value===text)input.value="";/*khachThuLuan1458*/ask(text,true,voice,false,fu);};
-    err.appendChild(btn);
+    btn.onclick=()=>{err.remove();window.__dhPend1858=null;if(input.value===text)input.value="";/*khachThuLuan1458*/ask(text,true,voice,false,fu);};
+    err.appendChild(btn);window.__dhPend1858={text:text,err:err};/*matMangHoiThay1858*/
     err.style.scrollMarginTop="16px";requestAnimationFrame(()=>err.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>err.scrollIntoView({behavior:"smooth",block:"start"}),450);/*kiemKhach1238: loi bao ban/mang tu cuon vao mat khach*/
     if(voice)talkFail("The teacher is busy with many people and could not reply yet.");
     busy=false;return;
   }
   if(!voice)setState("answer");
-  try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}/*kiemKhach1340*/
+  try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}/*kiemKhach1340*/if(window.__dhPend1858){window.__dhPend1858.err.remove();window.__dhPend1858=null;}/*matMangHoiThay1858*/
   const replyEl=addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
   if(fu&&fu.card)fu.card.remove();
   if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
@@ -1790,7 +1792,7 @@ $("wipeBtn").onclick=async()=>{/*quenHoiThay1528: chi bao da quen khi may chu xa
   $("authDlg").close();renderGuestBox();
   addMsg("model","Dear friend, everything old has been forgotten as you asked. How is your heart today?");
 };
-function restorePendingRetry(){/*kiemKhach1340: tai lai trang van thay loi bao ban + nut Thu lai cho cau chua duoc tra loi*/try{const p=sessionStorage.getItem("dhtl_pending_retry");if(!p)return;const last=[...history].reverse().find(h=>h.role==="user");if(!last||last.text!==p){sessionStorage.removeItem("dhtl_pending_retry");return;}const err=addMsg("model","The teacher is with many people at once and cannot reply just yet. Wait a few minutes and press Try again; this turn is free and you lose no points.");const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Try again";btn.onclick=()=>{err.remove();ask(p,true,false,false,null);};err.appendChild(btn);}catch(e){}}
+function restorePendingRetry(){/*kiemKhach1340: tai lai trang van thay loi bao ban + nut Thu lai cho cau chua duoc tra loi*/try{const p=sessionStorage.getItem("dhtl_pending_retry");if(!p)return;const last=[...history].reverse().find(h=>h.role==="user");if(!last||last.text!==p){sessionStorage.removeItem("dhtl_pending_retry");return;}const err=addMsg("model","The teacher is with many people at once and cannot reply just yet. Wait a few minutes and press Try again; this turn is free and you lose no points.");const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Try again";btn.onclick=()=>{err.remove();window.__dhPend1858=null;ask(p,true,false,false,null);};err.appendChild(btn);window.__dhPend1858={text:p,err:err};/*matMangHoiThay1858*/}catch(e){}}
 async function loadHistory(justLoggedIn){
   const tk2008=syncToken2008();/*kiemKhach2008: chup phien luc tai lich su*/
   if(!tk2008)return false;
