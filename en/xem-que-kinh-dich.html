@@ -119,7 +119,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 var form=document.getElementById("queForm");
 var qEl=document.getElementById("qText");var castVals=[],tossing=false,castDone=false;/*lucHaoThat1217*/
 var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
-var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,fuChecking1549=false,fuConfirmQ=null,fuConfirmTk2018q=null,pendingTk2018q=null/*kiemKhach1549 kiemKhach2018q*/,lastMethod="",lastBasis="";
+var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,fuChecking1549=false,fuConfirmQ=null,fuConfirmTk2018q=null,pendingTk2018q=null/*kiemKhach1549 kiemKhach2018q*/,lastMethod="",lastBasis="";var origAskedAt2155=null,queCode2155=null;/*maiHoaDiemGio2155: giu gio + ma que goc tu cau dau, thu lai/hoi tiep khong lap que moi*/
 /*docx19p2-kinhdich*/
 function p2BasisHtml(){return '<p class="note">The original basis for this matter: <b>your six tosses</b> are kept exactly. Reopen the page for the same matter and the teacher keeps this basis, with no new toss; only a different matter gets a new cast.</p>'
  +'<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;min-height:48px">Details of the basis the teacher used (open only if you want to see)</summary><p class="note">'+esc(lastBasis)+'</p></details>';}
@@ -141,7 +141,7 @@ function p2CheckHtml(){return '<section style="margin-top:16px;padding:14px 18px
  +'<button type="button" id="p2ClearBtn" style="font:inherit;font-weight:700;background:#fffdf6;border:1.5px solid #A33E22;border-radius:10px;color:#A33E22;cursor:pointer;padding:12px 20px;min-height:52px">Delete the result kept on this device</button></section>';}
 function p2Clear(){try{localStorage.removeItem("dhtl_p2_kinhdich");}catch(e){}}
 function p2Save(){try{var clone=box.cloneNode(true);var fu=clone.querySelector("#fuBox");if(fu)fu.remove();
- var _sv=JSON.stringify({v:1,ts:Date.now(),q:qEl.value,cast:castVals.slice(),basis:lastBasis,method:lastMethod,text:lastText,thread:thread,html:clone.innerHTML});localStorage.setItem("dhtl_p2_kinhdich",_sv);if(localStorage.getItem("dhtl_p2_kinhdich")!==_sv)throw new Error("luu hong");}catch(e){var _ns=box.querySelectorAll(".note");for(var _i=0;_i<_ns.length;_i++){if(_ns[_i].textContent.indexOf("keeps this result on your device for 30 days")>=0){_ns[_i].textContent="Your device cannot keep this result (storage full or a private browser), so closing the page loses it. Please take a screenshot or copy the reading to keep it.";break;}}}}/*kiemKhach1405: luu hong bao that, khong hua giu 30 ngay*/
+ var _sv=JSON.stringify({v:1,ts:Date.now(),q:qEl.value,cast:castVals.slice(),askedAt:origAskedAt2155,queCode:queCode2155,basis:lastBasis,method:lastMethod,text:lastText,thread:thread,html:clone.innerHTML});localStorage.setItem("dhtl_p2_kinhdich",_sv);if(localStorage.getItem("dhtl_p2_kinhdich")!==_sv)throw new Error("luu hong");}catch(e){var _ns=box.querySelectorAll(".note");for(var _i=0;_i<_ns.length;_i++){if(_ns[_i].textContent.indexOf("keeps this result on your device for 30 days")>=0){_ns[_i].textContent="Your device cannot keep this result (storage full or a private browser), so closing the page loses it. Please take a screenshot or copy the reading to keep it.";break;}}}}/*kiemKhach1405: luu hong bao that, khong hua giu 30 ngay*/
 function p2BindClear(){var b=document.getElementById("p2ClearBtn");if(!b)return;
  b.addEventListener("click",function(){p2Clear();box.hidden=true;say("The teacher has deleted the result kept on this device. For a different matter, cast again for the teacher.");});}
 function p2Restore(){var s=null;try{s=JSON.parse(localStorage.getItem("dhtl_p2_kinhdich")||"null");}catch(e){}
@@ -151,7 +151,7 @@ function p2Restore(){var s=null;try{s=JSON.parse(localStorage.getItem("dhtl_p2_k
  var cr=document.getElementById("castReset");if(cr)cr.hidden=false;
  var sb=document.getElementById("castSubmit");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="Ask the teacher to read this cast · Free";}
  var cm=document.getElementById("coinMsg");if(cm)cm.textContent="The teacher has kept the six tosses for this matter exactly; you do not need to toss again.";
- lastBasis=typeof s.basis==="string"?s.basis:"";lastMethod=typeof s.method==="string"?s.method:"";lastText=typeof s.text==="string"?s.text:"";thread=Array.isArray(s.thread)?s.thread.filter(function(m){return m&&typeof m.role==="string"&&typeof m.text==="string";}):[];/*kiemKhach1405*/
+ origAskedAt2155=(typeof s.askedAt==="string"&&!isNaN(Date.parse(s.askedAt)))?s.askedAt:null;queCode2155=(typeof s.queCode==="string"&&s.queCode)?s.queCode:("cast:"+castVals.join("-"));lastBasis=typeof s.basis==="string"?s.basis:"";lastMethod=typeof s.method==="string"?s.method:"";lastText=typeof s.text==="string"?s.text:"";thread=Array.isArray(s.thread)?s.thread.filter(function(m){return m&&typeof m.role==="string"&&typeof m.text==="string";}):[];/*kiemKhach1405*/
  box.hidden=false;box.innerHTML=s.html+followupHtml("This is the result the teacher kept on your device from last time; reopening creates no new cast. For a different matter, press to cast again for the new matter.");
  bindFollowup();bindA();p2BindClear();}
 
@@ -259,7 +259,7 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
   var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){} var nb=document.getElementById("noBirth");if(nb&&nb.checked)birth=null;
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
-   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,cast:castVals,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
+   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,cast:castVals,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(!r.ok||!d.ok||typeof d.text!=="string"||!d.text.trim()||d.fallback)throw/*kiemKhach1549*/ new Error(d.error==="crisis"?"crisis":((d.error==="agent_busy"||d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   if(sig1721()!==mySig1721){show("<h2>The teacher has received the reading for the earlier matter</h2><p>You changed the details while the teacher was reading, so the old reading is not placed under the new details. Press to read again for the new matter; this part is free.</p>");/*kiemKhach1721*/}else{thread=[{role:"user",text:text},{role:"model",text:d.text}];
@@ -406,7 +406,7 @@ async function doSendFu(q,tkConfirm2018){/*kiemKhach2018q*/
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
-   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,cast:castVals,method:lastMethod,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
+   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,cast:castVals,method:lastMethod,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(fuTk2018qq()!==tk){pendingRef=null;pendingTk2018q=null;fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("The account on this device changed while the teacher was answering, so the previous account's answer is not shown here. If this question was charged, the points were charged to the account that sent it; please sign back into that account and ask the teacher again.");/*kiemKhach2018q: dap an/so du ve muon lech phien bo qua*/}
   else if(r.status===409||d.error==="insufficient"){
@@ -504,7 +504,7 @@ form.addEventListener("submit",function(e){
  if(q.split(/\s+/).filter(Boolean).length<4){say("Please tell the teacher a little more clearly: what the matter is, and what you are torn about. One short full sentence is enough for the teacher to read your matter well.",qEl);return;}/*kiemKhach0235*/
  if(castVals.length!==6){say("Please toss all six times for the teacher; "+(6-castVals.length)+" more to go.");document.getElementById("tossBtn").focus();return;}/*lucHaoThat1217*/
  say("");
- lastMethod=form.getAttribute("data-kind")||"xem quẻ";queNums=null;pendingRef=null;
+ lastMethod=form.getAttribute("data-kind")||"xem quẻ";queNums=null;pendingRef=null;origAskedAt2155=new Date().toISOString();queCode2155="cast:"+castVals.join("-");
  lastBasis="the matter you shared: \u201c"+q+"\u201d; your six tosses from bottom to top are "+castVals.map(linePlain).join(", ")+"; you tossed at "+new Date().toLocaleString("en-GB")+". The teacher uses only these details. Reopen the page for this same matter and the teacher keeps the original basis, with no new toss; for a different matter, change the question and toss again";
  lastText=q;/*lucHaoLo2023: chi gui viec con ke, loi dan nam o may luan*/
  ask(lastText);

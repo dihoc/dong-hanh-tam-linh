@@ -134,7 +134,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 var form=document.getElementById("queForm");
 var qEl=document.getElementById("qText");var castVals=[],tossing=false,castDone=false;/*lucHaoThat1217*/
 var note=document.getElementById("queNote"),btn=form.querySelector("button[type=submit]"),box=document.getElementById("queResult");
-var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,fuChecking1549=false,fuConfirmQ=null,fuConfirmTk2018q=null,pendingTk2018q=null/*kiemKhach1549 kiemKhach2018q*/,lastMethod="",lastBasis="";
+var busy=false,lastText="",thread=[],queNums=null,pendingRef=null,pendingQ="",fuBusy=false,fuChecking1549=false,fuConfirmQ=null,fuConfirmTk2018q=null,pendingTk2018q=null/*kiemKhach1549 kiemKhach2018q*/,lastMethod="",lastBasis="";var origAskedAt2155=null,queCode2155=null;/*maiHoaDiemGio2155: giu gio + ma que goc tu cau dau, thu lai/hoi tiep khong lap que moi*/
 /*docx19p2-kinhdich*/
 function p2BasisHtml(){return '<p class="note">这件事的最初依据： <b>你摇的六次</b> 原样保留。同一件事重新打开页面，老师保留这个依据，不重摇；另一件事才摇新卦。</p>'
  +'<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;min-height:48px">老师所用依据的详情（想看再打开）</summary><p class="note">'+esc(lastBasis)+'</p></details>';}
@@ -156,7 +156,7 @@ function p2CheckHtml(){return '<section style="margin-top:16px;padding:14px 18px
  +'<button type="button" id="p2ClearBtn" style="font:inherit;font-weight:700;background:#fffdf6;border:1.5px solid #A33E22;border-radius:10px;color:#A33E22;cursor:pointer;padding:12px 20px;min-height:52px">删除这台设备上保留的结果</button></section>';}
 function p2Clear(){try{localStorage.removeItem("dhtl_p2_kinhdich");}catch(e){}}
 function p2Save(){try{var clone=box.cloneNode(true);var fu=clone.querySelector("#fuBox");if(fu)fu.remove();
- var _sv=JSON.stringify({v:1,ts:Date.now(),q:qEl.value,cast:castVals.slice(),basis:lastBasis,method:lastMethod,text:lastText,thread:thread,html:clone.innerHTML});localStorage.setItem("dhtl_p2_kinhdich",_sv);if(localStorage.getItem("dhtl_p2_kinhdich")!==_sv)throw new Error("luu hong");}catch(e){var _ns=box.querySelectorAll(".note");for(var _i=0;_i<_ns.length;_i++){if(_ns[_i].textContent.indexOf("在这台设备上保留30天")>=0){_ns[_i].textContent="你的设备现在留不住这个结果（内存满或隐私浏览器），关页面就没了。截图或复制解读留存。";break;}}}}/*kiemKhach1405: luu hong bao that, khong hua giu 30 ngay*/
+ var _sv=JSON.stringify({v:1,ts:Date.now(),q:qEl.value,cast:castVals.slice(),askedAt:origAskedAt2155,queCode:queCode2155,basis:lastBasis,method:lastMethod,text:lastText,thread:thread,html:clone.innerHTML});localStorage.setItem("dhtl_p2_kinhdich",_sv);if(localStorage.getItem("dhtl_p2_kinhdich")!==_sv)throw new Error("luu hong");}catch(e){var _ns=box.querySelectorAll(".note");for(var _i=0;_i<_ns.length;_i++){if(_ns[_i].textContent.indexOf("在这台设备上保留30天")>=0){_ns[_i].textContent="你的设备现在留不住这个结果（内存满或隐私浏览器），关页面就没了。截图或复制解读留存。";break;}}}}/*kiemKhach1405: luu hong bao that, khong hua giu 30 ngay*/
 function p2BindClear(){var b=document.getElementById("p2ClearBtn");if(!b)return;
  b.addEventListener("click",function(){p2Clear();box.hidden=true;say("老师已删除这台设备上保留的结果。另一件事请重新摇。");});}
 function p2Restore(){var s=null;try{s=JSON.parse(localStorage.getItem("dhtl_p2_kinhdich")||"null");}catch(e){}
@@ -166,7 +166,7 @@ function p2Restore(){var s=null;try{s=JSON.parse(localStorage.getItem("dhtl_p2_k
  var cr=document.getElementById("castReset");if(cr)cr.hidden=false;
  var sb=document.getElementById("castSubmit");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="请老师解读这一卦 · 免费";}
  var cm=document.getElementById("coinMsg");if(cm)cm.textContent="这件事的六次摇卦老师已原样保留，你不用重摇。";
- lastBasis=typeof s.basis==="string"?s.basis:"";lastMethod=typeof s.method==="string"?s.method:"";lastText=typeof s.text==="string"?s.text:"";thread=Array.isArray(s.thread)?s.thread.filter(function(m){return m&&typeof m.role==="string"&&typeof m.text==="string";}):[];/*kiemKhach1405*/
+ origAskedAt2155=(typeof s.askedAt==="string"&&!isNaN(Date.parse(s.askedAt)))?s.askedAt:null;queCode2155=(typeof s.queCode==="string"&&s.queCode)?s.queCode:("cast:"+castVals.join("-"));lastBasis=typeof s.basis==="string"?s.basis:"";lastMethod=typeof s.method==="string"?s.method:"";lastText=typeof s.text==="string"?s.text:"";thread=Array.isArray(s.thread)?s.thread.filter(function(m){return m&&typeof m.role==="string"&&typeof m.text==="string";}):[];/*kiemKhach1405*/
  box.hidden=false;box.innerHTML=s.html+followupHtml("这是老师上次留在这台设备上的结果，重新打开不产生新卦。另一件事请点为另一件事重摇。");
  bindFollowup();bindA();p2BindClear();}
 
@@ -273,7 +273,7 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
   var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){} var nb=document.getElementById("noBirth");if(nb&&nb.checked)birth=null;
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
-   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,cast:castVals,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
+   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,cast:castVals,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(!r.ok||!d.ok||typeof d.text!=="string"||!d.text.trim()||d.fallback)throw/*kiemKhach1549*/ new Error(d.error==="crisis"?"crisis":((d.error==="agent_busy"||d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   if(sig1721()!==mySig1721){show("<h2>老师已收到上一件事的解读</h2><p>老师看时你改了事实，所以老师不把旧解读放在新事实下面。请点重看新事，这部分免费。</p>");/*kiemKhach1721*/}else{thread=[{role:"user",text:text},{role:"model",text:d.text}];
@@ -420,7 +420,7 @@ async function doSendFu(q,tkConfirm2018){/*kiemKhach2018q*/
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
-   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,cast:castVals,method:lastMethod,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
+   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,cast:castVals,method:lastMethod,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(fuTk2018qq()!==tk){pendingRef=null;pendingTk2018q=null;fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("老师回答时设备上的账户刚变更，所以不在这里显示之前账户的答复。如果这一轮已扣点，点扣在发送问题的账户；重新登录那个账户再接着问老师。");/*kiemKhach2018q: dap an/so du ve muon lech phien bo qua*/}
   else if(r.status===409||d.error==="insufficient"){
@@ -518,7 +518,7 @@ form.addEventListener("submit",function(e){
  if(q.split(/\s+/).filter(Boolean).length<4){say("请说清楚一点：什么事、你在犹豫什么。说满一句话老师就能贴合你的事看。",qEl);return;}/*kiemKhach0235*/
  if(castVals.length!==6){say("请掷满六次，还剩"+(6-castVals.length)+" 次。");document.getElementById("tossBtn").focus();return;}/*lucHaoThat1217*/
  say("");
- lastMethod=form.getAttribute("data-kind")||"看卦";queNums=null;pendingRef=null;
+ lastMethod=form.getAttribute("data-kind")||"看卦";queNums=null;pendingRef=null;origAskedAt2155=new Date().toISOString();queCode2155="cast:"+castVals.join("-");
  lastBasis="你说的事：\u201c"+q+"\u201d；你摇的六次从下到上是 "+castVals.map(linePlain).join(", ")+"；你掷的时刻是 "+new Date().toLocaleString("zh-CN")+"。老师只用这些事实。同这件事重开页面，老师保留原依据，不重掷；别的事改问题再重掷";
  lastText=q;/*lucHaoLo2023: chi gui viec con ke, loi dan nam o may luan*/
  ask(lastText);
