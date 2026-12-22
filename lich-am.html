@@ -232,13 +232,13 @@ function laMoney2138(t){var s=String(t||"").toLowerCase();
  function grab(re){var m=s.match(re);if(!m)return null;var v=parseFloat(m[1].replace(",","."));return m[2]==="tỷ"?v*1000:v;}
  var danh=grab(/(?:dành|tiết kiệm|có sẵn|đang có)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
  var coc=grab(/(?:đặt cọc|cọc)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/)||grab(/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)[^.]{0,16}?cọc/);
- var thang=grab(/(?:thuê|trả góp|chi cố định)[^.]{0,28}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/)||grab(/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/);
+ var _chiCo2120=grab(/chi cố định[^.]{0,28}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)(?:\s*\/\s*tháng|\s+một tháng|\s+mỗi tháng)/);var _thue2120=grab(/(?:thuê nhà|tiền thuê|thuê|trả góp)[^.]{0,28}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)(?:\s*\/\s*tháng|\s+một tháng|\s+mỗi tháng)/);var thang=_chiCo2120||_thue2120;var tenThang=_chiCo2120?"chi cố định":"tiền thuê nhà";/*khachThuLuan2120*/
  /*khachThuLuan0503*/var gop=grab(/(?:góp|đầu tư|bỏ vốn)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
- var chia=grab(/(?:hứa chia|chia|trả lại|hoàn lại)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)\s*\/\s*tháng/);
+ var chia=grab(/(?:hứa trả|hứa chia|chia|trả lại|hoàn lại)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)(?:\s*\/\s*tháng|\s+một tháng|\s+mỗi tháng)/);var tenChia=/hứa trả|trả lại|hoàn lại/.test(s)?"khoản hứa trả":"khoản chia";var chiaTuM=s.match(/từ\s+(?:tháng\s+)?(\d{1,2}\/\d{4})/);var chiaTu=chiaTuM?chiaTuM[1]:null;/*khachThuLuan2120*/
  var luong=grab(/lương[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
- var hanM=s.match(/(?:trả lời trước|hạn[^.]{0,20}?trước|trước ngày|hạn chót)[^0-9]{0,16}(\d{1,2})\/(\d{1,2})\/(\d{4})/);
- var nguoiM=s.match(/(em gái|anh trai|chị gái|em trai|anh rể|chị dâu|bạn thân|đối tác|chủ nhà|vợ|chồng)/);
- return{danh:danh,coc:coc,thang:thang,gop:gop,chia:chia,luong:luong,han:hanM?hanM[1]+"/"+hanM[2]+"/"+hanM[3]:null,nguoi:nguoiM?nguoiM[1]:"phía bên kia"};}
+ var hanM=s.match(/(?:hạn[^.]{0,30}?trước|trả lời[^.]{0,30}?trước|trước ngày|hạn chót)[^0-9]{0,16}(\d{1,2})\/(\d{1,2})\/(\d{4})/);/*khachThuLuan2120*/
+ var nguoiM=s.match(/(chị chồng|anh chồng|em chồng|chị dâu|anh rể|em rể|chị gái|anh trai|em gái|em trai|chị họ|anh họ|em họ|bạn thân|đối tác|chủ nhà|hàng xóm|đồng nghiệp|sếp|cậu|mợ|dì|chú|bác|vợ|chồng)/);var giay2120=[];(s.match(/(bản kê[^.,;]{0,40}|bảng kê[^.,;]{0,40}|hợp đồng[^.,;]{0,40}|giấy phép[^.,;]{0,30}|sổ chi|sổ sách|biên bản[^.,;]{0,30})/g)||[]).forEach(function(g){g=g.split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(giay2120.indexOf(g)<0&&giay2120.length<3)giay2120.push(g);});/*khachThuLuan2120*/
+ return{danh:danh,coc:coc,thang:thang,tenThang:tenThang,gop:gop,chia:chia,tenChia:tenChia,chiaTu:chiaTu,luong:luong,giay:giay2120,han:hanM?hanM[1]+"/"+hanM[2]+"/"+hanM[3]:null,nguoi:nguoiM?nguoiM[1]:"phía bên kia"};}/*khachThuLuan2120*/
 function laScore2138(d,m,y,birthYear,viec){var i=info(d,m,y),wd=new Date(y,m-1,d).getDay(),score=i.diem*2,why=[];/*laScore1031*/why.push(i.nhan.toLowerCase()+", "+(i.hoang?"ngày hoàng đạo":"ngày hắc đạo")+" ("+i.than+"), trực "+i.truc[0]+" hợp "+i.truc[1].split(',')[0]+(i.ky.length?", nhưng phạm "+i.ky.join(', '):", không phạm ngày kỵ lớn"));var LA_VIEC={cuoi:{tot:['Thành','Định','Khai'],xau:['Phá','Nguy','Bế','Trừ'],ten:'cưới hỏi'},khaithuong:{tot:['Khai','Thành','Định','Mãn'],xau:['Phá','Bế','Nguy'],ten:'khai trương'},xuat:{tot:['Khai','Thành','Kiến'],xau:['Bế','Phá','Nguy','Chấp'],ten:'xuất hành'},nha:{tot:['Định','Thành','Khai','Kiến'],xau:['Phá','Nguy','Bế'],ten:'động thổ, nhập trạch'},ky:{tot:['Định','Thành','Chấp','Khai'],xau:['Phá','Nguy','Bế'],ten:'ký kết, đặt cọc'},tien:{tot:['Thu','Mãn','Thành','Chấp'],xau:['Phá','Khai'],ten:'thu tiền'},thi:{tot:['Thành','Khai','Định'],xau:['Phá','Bế','Nguy'],ten:'thi cử, phỏng vấn'}};if(viec&&LA_VIEC[viec]){var V=LA_VIEC[viec];if(V.tot.indexOf(i.truc[0])>=0){score+=4;why.push('trực '+i.truc[0]+' đúng nhịp việc '+V.ten);}if(V.xau.indexOf(i.truc[0])>=0){score-=4;why.push('trực '+i.truc[0]+' lệch nhịp việc '+V.ten+', thầy phải trừ điểm ngày này');}if((viec==='cuoi'||viec==='khaithuong'||viec==='nha')&&i.ky.length){score-=3;why.push('việc '+V.ten+' gặp ngày kỵ '+i.ky.join(', ')+' thì càng nên tránh');}}
  var dayHours=i.gio.filter(function(c){var s=(c*2+23)%24;return s>=7&&s<=17;});
  score+=dayHours.length*2;why.push(dayHours.length+" giờ tốt ban ngày ("+dayHours.map(function(c){var s=(c*2+23)%24;return s+"h–"+((s+2)%24)+"h";}).join(", ")+") "+(viec==='cuoi'?"để hai nhà hẹn nhau, xem nơi tổ chức ban ngày":viec==='thi'?"để con đi thi, nộp hồ sơ trong giờ làm việc":viec==='khaithuong'?"để con mở bán, đón khách ban ngày":viec==='xuat'?"để con khởi hành ban ngày, đường đi sáng rõ":viec==='nha'?"để con động thổ, nhập trạch ban ngày":viec==='tien'?"để con gặp người ta trong giờ làm việc":viec==='ky'?"để con ký và xác nhận trong giờ làm việc":"để con làm việc ban ngày"));/*p0p1ChuyenGia1252*/
@@ -269,8 +269,14 @@ function laChot2138(matter,a,b,birthYear){
  var mo=laMoney2138(matter);/*khachThuLuan0503*/
  var khoan=mo.coc||mo.gop,tenKhoan=mo.coc?"đặt cọc":"góp";
  if(mo.danh&&khoan){var con=mo.danh-khoan;
-  lines.push("<p>Tính bằng số con kể: con dành "+laFmt2138(mo.danh)+" triệu, "+tenKhoan+" "+laFmt2138(khoan)+" triệu ("+laFmt2138(khoan/mo.danh*100)+"% khoản con dành) thì còn "+laFmt2138(con)+" triệu"+(mo.thang?" — đủ khoảng "+laFmt2138(con/mo.thang)+" tháng tiền thuê "+laFmt2138(mo.thang)+" triệu/tháng":"")+(mo.luong&&mo.thang?", lương dư sau tiền thuê khoảng "+laFmt2138(mo.luong-mo.thang)+" triệu/tháng":"")+(mo.gop&&mo.chia?", khoản góp hoàn vốn sau khoảng "+laFmt2138(mo.gop/mo.chia)+" tháng nếu "+mo.nguoi+" chia đúng "+laFmt2138(mo.chia)+" triệu/tháng như đã hứa":"")+". Khoản còn lại này con giữ riêng làm dự phòng, không gộp thêm vào khoản "+tenKhoan+".</p>");}
+  lines.push("<p>Tính bằng số con kể: con dành "+laFmt2138(mo.danh)+" triệu, "+tenKhoan+" "+laFmt2138(khoan)+" triệu ("+laFmt2138(khoan/mo.danh*100)+"% khoản con dành) thì còn "+laFmt2138(con)+" triệu"+(mo.thang?" — đủ khoảng "+laFmt2138(con/mo.thang)+" tháng "+mo.tenThang+" "+laFmt2138(mo.thang)+" triệu/tháng":"")+(mo.luong&&mo.thang?", lương dư sau "+mo.tenThang+" khoảng "+laFmt2138(mo.luong-mo.thang)+" triệu/tháng":"")+(mo.gop&&mo.chia?", khoản góp hoàn vốn sau khoảng "+laFmt2138(mo.gop/mo.chia)+" tháng nếu "+mo.nguoi+" giữ đúng "+mo.tenChia+" "+laFmt2138(mo.chia)+" triệu/tháng"+(mo.chiaTu?" từ "+mo.chiaTu:"")+" như đã hứa":"")+". Khoản còn lại này con giữ riêng làm dự phòng, không gộp thêm vào khoản "+tenKhoan+".</p>");}
  var hanTxt=mo.han||(pa.d+"/"+pa.m+"/"+pa.y);/*khachThuLuan0503*/
+ var giayTxt2120=(mo.giay&&mo.giay.length)?mo.giay.join(" và "):"giấy tờ ghi rõ số tiền và điều kiện đã nói";/*khachThuLuan2120*/
+ if(mo.danh&&khoan&&khoan/mo.danh>=0.5)lines.splice(1,0,"<p>Thầy chốt vậy vì khoản "+tenKhoan+" ăn "+laFmt2138(khoan/mo.danh*100)+"% tiền con dành, quá nửa khoản dành; con xem đủ "+giayTxt2120+" của "+mo.nguoi+" rồi mới ký, chưa xem đủ thì chưa chuyển tiền.</p>");/*khachThuLuan2120*/
+ function laNeo2120(){if(!(mo.danh&&khoan))return;var n=lines.length;
+  if(lines[n-4].indexOf(giayTxt2120)<0)lines[n-4]=lines[n-4].replace(/<\/p>$/," Con cũng xin "+mo.nguoi+" "+giayTxt2120+" để đối chiếu số tiền trước hạn "+hanTxt+".</p>");
+  if(lines[n-2].indexOf(mo.nguoi)<0||lines[n-2].indexOf(hanTxt)<0)lines[n-2]=lines[n-2].replace(/<\/p>$/," Riêng tiền: trước hạn "+hanTxt+", nếu "+mo.nguoi+" đổi số tiền hoặc không đưa đủ "+giayTxt2120+", con chưa chuyển tiền.</p>");
+  if(lines[n-1].indexOf(mo.nguoi)<0)lines[n-1]="<p><strong>Thầy hỏi con:</strong> trước hạn "+hanTxt+", điều gì của "+mo.nguoi+" con chưa hỏi rõ mà đang tự đoán thay?</p>";}/*khachThuLuan2120*/
  /*p0p1ChuyenGia1252 P1.1: mau rieng theo viec, khong dua loi hop dong sang cuoi/thi*/
  if(viec==='cuoi'||viec==='thi'||viec==='khaithuong'){
   if(viec==='cuoi'){
@@ -292,7 +298,7 @@ function laChot2138(matter,a,b,birthYear){
    lines.push("<p>Dấu hiệu luận sai: mặt bằng hoặc hàng hóa chưa xong sát ngày mở mà không ai báo con sớm. Thấy dấu này, con lùi sang ngày dự phòng và báo lại khách ngay.</p>");
    lines.push("<p><strong>Thầy hỏi con:</strong> trước hạn "+hanTxt+", khâu nào của ngày mở con đang phó mặc cho người khác mà chưa tự kiểm lại lần nào?</p>");
   }
-  return lines.join("");
+  laNeo2120();return lines.join("");
  }
  /*lichAmDuLich1554: mau rieng xuat/nha/tien/khac, khong dua loi ky giay sang du lich*/
  if(viec==='xuat'||viec==='nha'||viec==='tien'||viec==='khac'){
@@ -321,14 +327,14 @@ function laChot2138(matter,a,b,birthYear){
    lines.push("<p>Dấu hiệu luận sai: lịch bị đổi sát ngày mà không báo sớm. Thấy dấu này, con chuyển sang ngày dự phòng và báo lại người liên quan ngay.</p>");
    lines.push("<p><strong>Thầy hỏi con:</strong> trước hạn "+hanTxt+", điều gì về việc này con đang tự đoán mà chưa kiểm lại lần nào?</p>");
   }
-  return lines.join("");
+  laNeo2120();return lines.join("");
  }
- lines.push("<p>Điều kiện duy nhất làm thầy đổi chốt: trước ngày "+pa.d+"/"+pa.m+"/"+pa.y+", "+mo.nguoi+" xác nhận bằng văn bản giữ nguyên số tiền và điều kiện đã nói tới ngày "+pa.d+"/"+pa.m+"/"+pa.y+", và giấy tờ con cần đã đủ cả. Thiếu một trong hai, con giữ nguyên đường thầy đã chốt.</p>");
- lines.push("<p>Việc con làm tiếp trước hạn "+hanTxt+": xin "+mo.nguoi+" văn bản ghi rõ"+(khoan?" số tiền "+tenKhoan+" "+laFmt2138(khoan)+" triệu":" số tiền")+" và điều kiện đã thỏa thuận"+(mo.chia?", gồm khoản chia "+laFmt2138(mo.chia)+" triệu/tháng và ngày bắt đầu chia":"")+", đọc kỹ điều khoản rút tiền, và hẹn ký trong một giờ tốt ban ngày của ngày thầy chốt.</p>");
+ lines.push("<p>Điều kiện duy nhất làm thầy đổi chốt sang đường "+(pickA?"B":"A")+" ngày "+po.d+"/"+po.m+"/"+po.y+": trước ngày "+po.d+"/"+po.m+"/"+po.y+", "+mo.nguoi+" đưa đủ "+giayTxt2120+", ghi rõ số tiền "+tenKhoan+(khoan?" "+laFmt2138(khoan)+" triệu":"")+(mo.chia?", "+mo.tenChia+" "+laFmt2138(mo.chia)+" triệu/tháng"+(mo.chiaTu?" từ "+mo.chiaTu:""):"")+" và điều kiện rút tiền. Thiếu một thứ, con giữ nguyên đường thầy đã chốt.</p>");/*khachThuLuan2120*/
+ lines.push("<p>Việc con làm tiếp trước hạn "+hanTxt+": xin "+mo.nguoi+" văn bản ghi rõ"+(khoan?" số tiền "+tenKhoan+" "+laFmt2138(khoan)+" triệu":" số tiền")+" và điều kiện đã thỏa thuận"+(mo.chia?", gồm "+mo.tenChia+" "+laFmt2138(mo.chia)+" triệu/tháng"+(mo.chiaTu?" từ "+mo.chiaTu:""):"")+", đọc kỹ điều khoản rút tiền, và hẹn ký trong một giờ tốt ban ngày của ngày thầy chốt.</p>");
  lines.push("<p>Dấu hiệu luận đúng: trước hạn "+hanTxt+", "+mo.nguoi+" xác nhận đúng số tiền và điều kiện đã nói bằng văn bản, giấy tờ đủ, và con ký xong ngày "+pa.d+"/"+pa.m+"/"+pa.y+" trong giờ tốt ban ngày mà không phát sinh khoản mới.</p>");
  lines.push("<p>Dấu hiệu luận sai: "+mo.nguoi+" đổi số tiền, rút ngắn hạn "+hanTxt+", hoặc giấy tờ thiếu mà không nói rõ ngày bổ sung. Thấy dấu này, con dừng ký, chưa chuyển tiền, và hỏi lại thầy ngay trong ngày.</p>");
  lines.push("<p><strong>Thầy hỏi con:</strong> trước hạn "+hanTxt+", giấy tờ nào của "+mo.nguoi+" con chưa đọc kỹ mà nếu sai, con sẽ khó lấy lại khoản tiền của mình?</p>");
- return lines.join("");}
+ laNeo2120();return lines.join("");}
 function laParseDate2138(v){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;
  var y=+m[1],mo=+m[2],d=+m[3],dt=new Date(y,mo-1,d);
  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;return{d:d,m:mo,y:y};}
