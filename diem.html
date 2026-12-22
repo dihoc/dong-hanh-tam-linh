@@ -82,8 +82,8 @@ footer:not(.site) a{color:#8c2f22!important;min-height:48px;display:inline-flex;
 <button class="btn" type="button" data-pay-pack="10000" style="min-height:64px;font-size:20px">Nạp 10.000đ · nhận 10 điểm</button>
 <button class="btn" type="button" data-pay-pack="39000" style="margin-top:10px;min-height:64px;font-size:20px">Nạp 39.000đ · nhận 39 điểm</button>
 <label for="payCustom" style="display:block;margin:16px 0 6px;font-size:17px;font-weight:700">Hoặc con gõ số tiền con muốn nạp (đồng)</label><!--napTuChon0721-->
-<div style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="payCustom" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 50000" aria-describedby="payCustomHint" style="flex:1 1 160px;min-width:0;min-height:56px;box-sizing:border-box;font-size:19px;padding:10px 14px;border:1.5px solid #A33E22;border-radius:14px;background:#fff;color:#173831"><button class="btn" type="button" data-pay-custom="1" style="flex:1 1 180px;min-height:60px;font-size:18px">Nạp số tiền này</button></div>
-<p class="note" id="payCustomHint" aria-live="polite">Con gõ số tròn nghìn, từ 1.000đ trở lên nhé. Ví dụ gõ 50000 là nạp 50.000đ, nhận 50 điểm.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="payCustom" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 50.000" aria-describedby="payCustomHint" style="flex:1 1 160px;min-width:0;min-height:56px;box-sizing:border-box;font-size:19px;padding:10px 14px;border:1.5px solid #A33E22;border-radius:14px;background:#fff;color:#173831"><button class="btn" type="button" data-pay-custom="1" style="flex:1 1 180px;min-height:60px;font-size:18px">Nạp số tiền này</button></div>
+<p class="note" id="payCustomHint" aria-live="polite">Con gõ số tròn nghìn, từ 1.000đ trở lên nhé. Ví dụ gõ 50.000 là nạp 50.000đ, nhận 50 điểm.</p>
 <p class="note" id="payMsg" aria-live="polite"></p></section>
 
 
@@ -176,6 +176,7 @@ document.getElementById('checkinBtn').onclick=function(){
  var m=document.getElementById('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false');
 };
+(function(){var c=document.getElementById('payCustom');if(!c)return;var h=document.getElementById('payCustomHint');var hint=h?h.textContent:'';c.addEventListener('input',function(){/*tienNgan0828: go so tien tu hien dau ngan cho de nhin*/c.removeAttribute('aria-invalid');var caret=c.selectionStart==null?String(c.value||'').length:c.selectionStart;var digitsBefore=String(c.value||'').slice(0,caret).replace(/[^0-9]/g,'').length;var digits=String(c.value||'').replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'');var grouped=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(c.value!==grouped){c.value=grouped;var pos=0,seen=0;while(pos<grouped.length&&seen<digitsBefore){if(/[0-9]/.test(grouped[pos]))seen++;pos++}try{c.setSelectionRange(pos,pos)}catch(e){}}if(h){var n=Number(digits);h.textContent=(n>=1000&&n%1000===0)?'Con sẽ nhận {n} điểm.'.replace('{n}',String(n/1000).replace(/\B(?=(\d{3})+(?!\d))/g,'.')):hint}})})();
 document.querySelectorAll('[data-pay-pack],[data-pay-custom]').forEach(function(btn){btn.onclick=async function(){/*napTuChon0721*/
  var amt0721=btn.dataset.payPack||String((document.getElementById('payCustom')||{}).value||'').replace(/[^0-9]/g,'');/*napChay0828: nut goi san lay dung so goi, truoc day amt0721 tu tham chieu nen goi san khong chay*/
  if(!/^\d+$/.test(amt0721)||+amt0721<1000||+amt0721%1000!==0){var _m0721=document.getElementById('payMsg');_m0721.textContent='Con gõ số tiền tròn nghìn giúp thầy nhé, từ 1.000đ trở lên.';var _c0721=document.getElementById('payCustom');if(_c0721){_c0721.setAttribute('aria-invalid','true');_c0721.focus()}return}
