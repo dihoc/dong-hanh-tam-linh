@@ -63,7 +63,7 @@ function init(cv, mini) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer; /*xam3d1824: iPhone loi WebGL mot lan khong roi du phong vinh vien, thu lai nhe hon*/
   const _isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
-  const _tries=mini?[["low-power",false]]:_isIOS?[["low-power",false],["default",false]]:[["high-performance",true],["low-power",false],["default",false]];
+  const _tries=mini?[["low-power",false]]:_isIOS?[["low-power",false],["default",false]]:[["high-performance",false],["low-power",false],["default",false]] /*tbtSau1338: tat MSAA moi duong, DPR bu lai*/;
   for(const [pp,aa] of _tries){ try{ renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:aa,powerPreference:pp,stencil:false}); if(renderer)break; }catch(e){ renderer=null; } }
   if(!renderer){ fbShow(true); return; }
   /*ongDuPhong0717: chua an du phong o day, cho khung dau tien*/
@@ -77,7 +77,7 @@ function init(cv, mini) {
     lastRW=0;lastRH=0;lastRD=0;resize();kick();});
   renderer.shadowMap.enabled = !mini;
   renderer.shadowMap.autoUpdate = false;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap; /*tbtSau1338: PCFSoft+radius6 qua dat tren GPU yeu*/
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.94;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -99,7 +99,7 @@ function init(cv, mini) {
   scene.add(new THREE.HemisphereLight(0xffe6c4, 0x2a1608, mini ? 0.68 : 0.64));
   const key = new THREE.SpotLight(0xffd9a0, isAltar ? 90 : 115, 30, 0.72, 0.9, 1.6);
   key.position.set(3.4, 6.4, 5.2); key.castShadow = !mini;
-  key.shadow.mapSize.set(mini ? 512 : (innerWidth<640 ? 640 : 1280), mini ? 512 : (innerWidth<640 ? 640 : 1280)); /* perfGiat1648 mobile shadow nhe */ key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
+  key.shadow.mapSize.set(mini ? 384 : (innerWidth<640 ? 512 : 1024), mini ? 384 : (innerWidth<640 ? 512 : 1024)); /*tbtSau1338*/ /* perfGiat1648 mobile shadow nhe */ key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 18; key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
   key.shadow.radius = 6; scene.add(key);
   const rim = new THREE.DirectionalLight(0xffb36b, mini ? 1.5 : 1.65);
@@ -587,7 +587,7 @@ function init(cv, mini) {
   cv.addEventListener("pointermove", ev => {
     if (!cvRect) refreshRect();
     const r = cvRect;
-    if (!dragging) {
+    if (!dragging) { if (performance.now() > awakeUntil) kick(1500); /*tbtSau1338*/
       tx = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - 0.5) * 2));
       ty = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - 0.5) * 2));
     }
@@ -618,7 +618,7 @@ function init(cv, mini) {
     tx=dz(Math.max(-1,Math.min(1,ev.gamma/28)));ty=dz(Math.max(-1,Math.min(1,(ev.beta-45)/35)));}},{passive:true});
 
   /* xamMobile1632: dien thoai cam ung man nho cap DPR 1.5 ngay tu dau, giam giat + nhe may */
-  const quality={dpr:Math.min(devicePixelRatio||1,mini?1.25:isBurner?1.5:((window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<640)?1.25:1.5) /*tbt1325*/),frames:0,slow:0,fast:0,level:0};
+  const quality={dpr:Math.min(devicePixelRatio||1,mini?1:isBurner?1.25:((window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<640)?1.15:1.5) /*tbtSau1338*/ /*tbt1325*/),frames:0,slow:0,fast:0,level:0};
   let lastRW = 0, lastRH = 0, lastRD = 0;
   function resize() {
     const w = cv.clientWidth || 360, h = cv.clientHeight || 340;
@@ -641,13 +641,20 @@ function init(cv, mini) {
   resize(); let rzT=0; addEventListener("resize", () => { clearTimeout(rzT); rzT=setTimeout(resize,150); });
   if (window.ResizeObserver) new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(resize,180);}).observe(cv); /* xamGiat1920 */
   setTimeout(resize, 350);
-  const dprCap=quality.dpr;const applyQuality=()=>{quality.dpr=[dprCap,Math.max(1,dprCap*0.8),1][quality.level];/*senior1646*/const shSz=(innerWidth<640?[640,512,384]:[1280,896,512])[quality.level]; /*tbt1325*/key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
+  const dprCap=quality.dpr;const applyQuality=()=>{quality.dpr=[dprCap,Math.max(1,dprCap*0.8),1][quality.level];/*senior1646*/const shSz=(innerWidth<640?[512,384,256]:[1024,768,512])[quality.level]; /*tbtSau1338*/ /*tbt1325*/key.shadow.mapSize.set(shSz,shSz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}resize();};
 
-  let visible = true, rafOn = false, frameNo = 0;
+  let visible = true, rafOn = false, frameNo = 0, awakeUntil = 0;
   const clock = new THREE.Clock();
-  function kick() { if (!rafOn && visible && !document.hidden && !ctxLost) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
-  new IntersectionObserver(en => { visible = en[0].isIntersecting && en[0].intersectionRatio >= 0.02; kick(); }, { threshold: [0, 0.02] }).observe(cv);
-  document.addEventListener("visibilitychange", kick);
+  /*tbtSau1338: canh cho KHONG ve vo han nua (goc TBT 30s: moi khung tren
+    GPU yeu la mot tac vu dai, 12fps van cong don). Ve trong cua so thuc
+    (mo trang/cham/thap nhang/lac/que bay) roi dung han; khoi CSS + glow
+    van dong bang compositor. Cham bat ky dau cung danh thuc lai.*/
+  function kick(ms) { awakeUntil = Math.max(awakeUntil, performance.now() + (ms || 4000));
+    if (!rafOn && visible && !document.hidden && !ctxLost) { rafOn = true; clock.getDelta(); requestAnimationFrame(frame); } }
+  addEventListener("pointerdown", () => kick(3500), { passive: true });
+  addEventListener("keydown", () => kick(3000), { passive: true });
+  new IntersectionObserver(en => { visible = en[0].isIntersecting && en[0].intersectionRatio >= 0.02; if (visible) kick(2600); /*tbtSau1338*/ }, { threshold: [0, 0.02] }).observe(cv);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(2600); }); /*tbtSau1338*/
 
   const easeOut = k => { const q = 1 - k; return 1 - q * q * q; };
   const lerpN = (a, b, k) => a + (b - a) * k;
@@ -662,11 +669,11 @@ function init(cv, mini) {
     const idleScene = !shakeTarget && shake <= 0.02 && !dragging &&
       !(heroT >= 0 && heroT <= 1) && !(fallT >= 0 && fallT <= 1) &&
       !incenseBusy();
-    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2 || idleScene) ? 83 : 15) /*tbt1325: cho 12fps, lac/cham 60fps*/ /* perfGiat1648: idle 24fps->32fps het khuc xoay ong */) { rafOn = true; requestAnimationFrame(frame); return; }
+    if (!reduced && ts && ts - lastDraw < ((mini || quality.level === 2 || idleScene) ? 125 : 15) /*tbtSau1338: cho 8fps trong cua so thuc, het cua so dung han; lac/cham 60fps*/ /* perfGiat1648: idle 24fps->32fps het khuc xoay ong */) { rafOn = true; requestAnimationFrame(frame); return; }
     lastDraw = ts || 0;
     if (!visible || document.hidden || ctxLost) return;
     const dt=Math.min(clock.getDelta(),0.1) /*tbt1325*/, t = clock.elapsedTime;
-    if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2||idleScene)?0.11:0.027)){quality.slow++;quality.fast=Math.max(0,quality.fast-120);} else {quality.slow=Math.max(0,quality.slow-2);quality.fast++;}
+    if(!reduced&&dt>0){quality.frames++; if(dt>((mini||quality.level===2||idleScene)?0.17:0.027)) /*tbtSau1338*/{quality.slow++;quality.fast=Math.max(0,quality.fast-120);} else {quality.slow=Math.max(0,quality.slow-2);quality.fast++;}
       if(quality.frames>140&&quality.slow>55&&quality.level<2){quality.level++;quality.frames=0;quality.slow=0;quality.fast=0;applyQuality();}
       else if(quality.level>0&&quality.fast>1500){quality.level--;quality.frames=0;quality.slow=0;quality.fast=0;applyQuality();}}
     { const shT = reduced?shakeTarget*0.12:shakeTarget; if (Math.abs(shT-shake)>0.0001) shake += (shT-shake)*(1-Math.exp(-dt*7)); else shake = shT; }
@@ -791,11 +798,13 @@ function init(cv, mini) {
       renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
     if (frameNo === 1 || frameNo % 90 === 0) fbSync(); /*raSoatNgoai1652: khung dau tien go trang thai cho ngay*/ /*ongLuonHien0724: canvas den thi an canvas, ong van hien*/
-    const busy = !reduced || shakeTarget || shake > 0.01 ||
-      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1);
+    const busy = shakeTarget || shake > 0.01 || dragging || Math.abs(dragVel) > 0.001 ||
+      (heroT >= 0 && heroT <= 1) || (fallT >= 0 && fallT <= 1) || incenseBusy() ||
+      Math.abs(litCount / 3 - smokeAmt) > 0.01 ||
+      (!reduced && performance.now() < awakeUntil); /*tbtSau1338: het cua so thuc + canh yen = dung ve*/
     if (busy && visible && !document.hidden && !ctxLost) { rafOn = true; requestAnimationFrame(frame); }
   }
-  kick();
+  kick(2600); /*tbtSau1338: mo trang ve ~2,6s roi ngu*/
   if (reduced) { renderer.render(scene, camera); fbSync(); } /*ongSang0721*/
 }
 
