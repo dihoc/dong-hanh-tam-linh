@@ -24,7 +24,7 @@ button,a.btn,.btn{min-height:52px;border-radius:12px!important;font-family:inher
 button[type=submit],.primary,#send,.bigBtn{background:var(--dt-son)!important;color:#fff!important;border:0!important}
 button[type=submit]:hover,.primary:hover{background:var(--dt-son-dam)!important}
 input,select,textarea{background:#fff!important;color:var(--dt-muc)!important;
-  border:1.5px solid var(--dt-ke)!important;border-radius:12px!important;
+  border:1.5px solid #8B795F!important;/*vienO1915: vien o nhap 4.2:1 tren trang, tren muc 3:1*/border-radius:12px!important;
   font-size:17px!important;padding:14px 16px!important;box-sizing:border-box}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--dt-son);outline-offset:1px}
 .card,section.card,article.card,.dt-card{background:var(--dt-the)!important;
