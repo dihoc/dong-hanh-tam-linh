@@ -394,7 +394,7 @@
     if (standalone || dismissedRecently() || document.getElementById('dhtl-install')) return;
     var el = document.createElement('div');
     el.id = 'dhtl-install';
-    el.innerHTML = '<img src="https://api.lll.vn/icon-192.png" alt="">' +
+    el.innerHTML = '<img src="https://api.lll.vn/icon-192.png" alt="" width="192" height="192" loading="lazy" decoding="async" data-kk0423="1">' +
       '<div><b>' + t.title + '</b>' + t.body +
       '<div class="acts"><button type="button" class="go">' + t.install + '</button>' +
       '<button type="button" class="no">' + t.later + '</button></div></div>';

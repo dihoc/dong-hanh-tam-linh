@@ -105,7 +105,7 @@
       + (withPdf === false ? '' : '<div data-dh-share-head style="font-size:18px;font-weight:800;text-align:center;margin:4px 0 10px;color:#173831!important;opacity:1!important">' + (DH_SHARE_HEAD1904[dhLang()]||DH_SHARE_HEAD1904.vi) + '</div>')/*hoanTienPdf1904*/
       + dhScopeHtml1915() /*kinhDichTarot1915*/
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
-      + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
+      + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener noreferrer" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">' + dhT().zl + '</button>'
       + '<button type="button" data-dh-tiktok style="' + BTN + ';background:#173831">' + dhT().tt + '</button>'
       + '<button type="button" data-dh-copy style="' + BTN + ';background:#8c2f22">' + dhT().cp + '</button>'
@@ -143,7 +143,7 @@
     var _cb1915b=bar.querySelector("[data-dh-invite1915]");if(_cb1915b&&!_cb1915b.getAttribute("data-bound1915")){_cb1915b.setAttribute("data-bound1915","1");_cb1915b.addEventListener("change",function(){ensureBar(bar);});}
     function mk(tag,attrs,text,bg){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.textContent=text;e.style.cssText=BTN+";background:"+bg;return e;}
     if(!bar.querySelector('a[href*="facebook.com/sharer"]'))
-      grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl(bar)),target:"_blank",rel:"noopener"},dhT().fb,"#1877f2"),grid.firstChild);
+      grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl(bar)),target:"_blank",rel:"noopener noreferrer"},dhT().fb,"#1877f2"),grid.firstChild);
     /*mattPocock1955: nut Facebook tinh trong HTML phai nhan lai href theo shareUrl() de khong mat ma moi*/
     var fb=bar.querySelector('a[href*="facebook.com/sharer"]');/*kiemKhach0720: chi ghi khi that doi, ghi vo dieu kien kich MutationObserver lap vo han sap trang*/if(fb){var _fu="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl(bar));if(fb.href!==_fu)fb.href=_fu;}
     var _staticBar=!!bar.closest("[data-dh-share]");/*pdfKetQua1625*/
@@ -268,7 +268,7 @@
     var date=new Date().toLocaleDateString(loc);
     var w=window.open("","_blank");
     if(!w){dhPdfMsg2130(ev,T.blocked);return;}
-    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">'+T.save+'</button><div>'+scope1543+'</div><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Reflect · Find calm":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
+    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button type="button" data-kk0423="1" onclick="window.print()">'+T.save+'</button><div>'+scope1543+'</div><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Reflect · Find calm":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
     w.document.close();
     try{w.focus();}catch(e){}/*pdfDuLieu1543: dung o ban xem truoc, khach kiem tra roi tu bam luu, khong tu mo hop in*/
   }
@@ -713,7 +713,7 @@
       choiceBox.scrollIntoView({behavior:"smooth",block:"center"});
     }
     function downloadBlob(blob,name){
-      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.target="_blank";a.rel="noopener";
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.target="_blank";a.rel="noopener noreferrer";
       document.body.appendChild(a);a.click();a.remove();
     }
     function downloadPoster(){
@@ -989,7 +989,7 @@
       /*share1218: khoi cu thieu Facebook thi chen ngay dau luoi*/
       if(!bar.querySelector('a[href*="facebook.com/sharer"]')){
         var grid=bar.querySelector('div[style*="grid"]');
-        if(grid){var a=document.createElement("a");a.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl(bar));a.target="_blank";a.rel="noopener";a.textContent=dhT().fb;a.style.cssText=BTN+";background:#1877f2";grid.insertBefore(a,grid.firstChild);}
+        if(grid){var a=document.createElement("a");a.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl(bar));a.target="_blank";a.rel="noopener noreferrer";a.textContent=dhT().fb;a.style.cssText=BTN+";background:#1877f2";grid.insertBefore(a,grid.firstChild);}
       }
       bar.setAttribute("data-bound", "1");
       /*kiemKhach1844: href Facebook cap nhat tuoi ngay luc bam, khong mang ma moi cu sau dang xuat/doi tai khoan*/
