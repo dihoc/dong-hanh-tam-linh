@@ -12,14 +12,15 @@
   main{max-width:560px;margin:auto;padding:16px 14px 28px}
   h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;margin:2px 0 4px}
   .sub{color:#e6d3ab;line-height:1.55;margin:0 0 14px;font-size:17px}
-  /* thayChay0814: nút nói có tiếng thật, chạm kéo nghiêng rõ, một transform JS duy nhất */
+  /* thayGat0817: thân và nền đứng yên, chỉ đầu + râu trên gật quanh cổ bằng lưới biến dạng */
   #stage{position:relative;border-radius:26px;overflow:hidden;background:#241407;
     box-shadow:0 22px 60px #000a,0 0 0 1px #d9a94f55;aspect-ratio:4/5;max-height:70dvh;width:100%;
     touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   #stage:active{cursor:grabbing}
   .layer{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:center 38%;
-    pointer-events:none;will-change:transform}
+    pointer-events:none}
   .layer.back{filter:blur(14px) brightness(.72) saturate(1.15)}
+  #front{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .warm{position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(ellipse 90% 55% at 50% 108%,#ffb45e38,transparent 60%),
                radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,#170f0a66 100%)}
@@ -46,11 +47,10 @@
 <body>
 <main>
   <h1>Vị thầy</h1>
-  <p class="sub">Thầy ngồi yên bên hồ sen, lắng nghe con. Con chạm và kéo nhẹ trên tranh, thầy nghiêng theo con. Bấm nút dưới, thầy nói thành tiếng.</p>
+  <p class="sub">Thầy ngồi yên bên hồ sen, lắng nghe con. Con chạm và kéo nhẹ, thầy quay đầu theo con. Bấm nút dưới, thầy nói thành tiếng.</p>
   <section id="stage" aria-label="Vị thầy bên hồ sen">
-    <img class="layer back" src="assets/ong-lao-3d.webp?v=20261222thayChay0814" alt="" aria-hidden="true" draggable="false">
-    <img class="layer front" id="front" src="assets/ong-lao-3d.webp?v=20261222thayChay0814"
-         alt="Vị thầy tóc bạc, áo trắng, ngồi thiền bên hồ sen lúc hoàng hôn" draggable="false">
+    <img class="layer back" src="assets/ong-lao-3d.webp?v=20261222thayGat0817" alt="" aria-hidden="true" draggable="false">
+    <canvas id="front" role="img" aria-label="Vị thầy tóc bạc, áo trắng, ngồi thiền bên hồ sen lúc hoàng hôn"></canvas>
     <div class="warm" aria-hidden="true"></div>
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="bubble" id="bubble" aria-live="polite"></div>
@@ -75,7 +75,11 @@
       bubble=document.getElementById("bubble"),status=document.getElementById("status"),
       speakBtn=document.getElementById("speak"),nodBtn=document.getElementById("nod"),
       canvas=document.getElementById("fx"),ctx=canvas.getContext("2d");
-  var tx=0,ty=0,cx=0,cy=0,nodUntil=0,speaking=false,dragging=false;
+  var tx=0,ty=0,cx=0,cy=0,nodStart=-1e9,speaking=false,dragging=false,curNod=0;
+  var img=new Image(),imgReady=false,crop={x:240,y:0,w:720,h:900},headU=.5,pivotV=.42,topV=.1,chinV=.37,beardV=.62;
+  img.onload=function(){imgReady=true;resize()};
+  img.onerror=function(){status.textContent="Tranh thầy chưa tải được, con tải lại trang giúp thầy."};
+  img.src="assets/ong-lao-3d.webp?v=20261222thayGat0817";
   function point(e){
     var r=stage.getBoundingClientRect();
     tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
@@ -84,7 +88,7 @@
   stage.addEventListener("pointerdown",function(e){
     dragging=true;point(e);
     try{stage.setPointerCapture(e.pointerId)}catch(err){}
-    status.textContent="Thầy nghiêng theo con đây.";
+    status.textContent="Thầy quay đầu theo con đây.";
   });
   stage.addEventListener("pointermove",function(e){if(dragging||e.pointerType==="mouse")point(e)});
   function release(){dragging=false;tx=0;ty=0}
@@ -93,10 +97,54 @@
   stage.addEventListener("pointerleave",function(){if(!dragging){tx=0;ty=0}});
 
   var W=0,H=0,dust=[],smoke=[];
+  var fctx=front.getContext("2d");
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function sstep(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
   function resize(){
-    var r=stage.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    var r=stage.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.5);
     W=r.width;H=r.height;canvas.width=Math.max(1,W*d);canvas.height=Math.max(1,H*d);
     ctx.setTransform(d,0,0,d,0,0);
+    front.width=Math.max(1,Math.round(W*d));front.height=Math.max(1,Math.round(H*d));
+    fctx.setTransform(d,0,0,d,0,0);
+    if(imgReady){
+      var aspect=W/H,iw=img.naturalWidth,ih=img.naturalHeight,cw,ch;
+      if(aspect<iw/ih){ch=ih;cw=ih*aspect}else{cw=iw;ch=iw/aspect}
+      cw/=1.07;ch/=1.07;
+      crop.w=cw;crop.h=ch;
+      crop.x=clamp(595-cw/2,0,iw-cw);
+      crop.y=clamp(414-ch/2,0,ih-ch);
+      headU=(595-crop.x)/cw;
+      pivotV=(375-crop.y)/ch;
+      topV=(105-crop.y)/ch;
+      chinV=(335-crop.y)/ch;
+      beardV=(505-crop.y)/ch;
+    }
+  }
+  /* Ve tranh qua luoi: chi vung dau/rau tren dich chuyen, than + nen dung yen tuyet doi */
+  function drawTeacher(t){
+    if(!imgReady||!W||!H)return;
+    var p=(t-nodStart)/1800,nod=0;
+    if(p>=0&&p<=1)nod=((1-Math.cos(p*Math.PI*4))/2)*(1-.35*p);
+    curNod=nod;
+    var speakBob=speaking?(Math.sin(t*.01)*.5+.5)*.0045:0;
+    var cols=W<420?26:32,rows=44,cw=W/cols,ch=H/rows;
+    for(var j=0;j<rows;j++){
+      var v=(j+.5)/rows;
+      var vProf=sstep(topV-.02,topV+.06,v)*Math.pow(1-sstep(chinV,beardV,v),1.5);
+      for(var i=0;i<cols;i++){
+        var u=(i+.5)/cols;
+        var du=(u-headU)/.145;
+        var wgt=Math.exp(-du*du)*vProf;
+        var dx=(cx*.014+Math.sin(t*.00045)*.0018)*wgt;
+        var dy=(nod*.019+speakBob+cy*.006+Math.sin(t*.0009)*.0012)*wgt;
+        var su=u-dx+(v-pivotV)*cx*.035*wgt;
+        var sv=v-dy+(v-pivotV)*nod*.055*wgt;
+        var sw=cw/W*crop.w,sh=ch/H*crop.h;
+        var sx=clamp(crop.x+(su-cw/W/2)*crop.w,0,img.naturalWidth-sw);
+        var sy=clamp(crop.y+(sv-ch/H/2)*crop.h,0,img.naturalHeight-sh);
+        fctx.drawImage(img,sx,sy,sw,sh,i*cw-.7,j*ch-.7,cw+1.4,ch+1.4);
+      }
+    }
   }
   window.addEventListener("resize",resize);resize();
   for(var i=0;i<42;i++)dust.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*1.9,s:.00016+Math.random()*.0004,ph:Math.random()*6.28});
@@ -104,13 +152,7 @@
 
   function frame(t){
     cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
-    var breathe=Math.sin(t*.0009)*.008;
-    var sway=Math.sin(t*.00045)*.35;
-    var nod=0;
-    if(t<nodUntil){var p=1-(nodUntil-t)/1700;nod=Math.sin(p*Math.PI*2)*2.2}
-    var speakBob=speaking?Math.sin(t*.009)*.9:0;
-    front.style.transform="scale("+(1.045+breathe)+") translate("+(cx*16)+"px,"+(cy*10+nod+speakBob)+"px) rotate("+(cx*1.6+sway*.2)+"deg)";
-    back.style.transform="scale(1.18) translate("+(-cx*12)+"px,"+(-cy*8)+"px)";
+    drawTeacher(t);
     ctx.clearRect(0,0,W,H);
     smoke.forEach(function(s){
       s.p+=.0016;if(s.p>1)s.p=0;
@@ -187,13 +229,11 @@
     });
   });
   nodBtn.addEventListener("click",function(){
-    nodUntil=performance.now()+1700;
+    nodStart=performance.now();
     status.textContent="Thầy gật đầu lắng nghe con.";
   });
-  front.addEventListener("error",function(){
-    status.textContent="Tranh thầy chưa tải được, con tải lại trang giúp thầy.";
-  });
-  window.__thayChay0814=true;
+  window.__thayGat0817=true;
+  window.__thayNodAmount=function(){return curNod};
 })();
 </script>
 </body>
