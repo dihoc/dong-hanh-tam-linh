@@ -966,6 +966,8 @@ function nhaODoiB(text,reply){
     if(/trước trước/.test(cau))return false;
     if(/hệ thống điện, nước|hao tán khí|Thầy chốt lại cho rõ|^Ai đỡ, ai cản|^Thầy hỏi con:/.test(cau.trim()))return false;
     if(/^(Thầy chốt:|Điều kiện duy nhất làm thầy đổi chốt là nếu|Thầy xét lại số tiền con kể|Thầy dừng lại dặn riêng con|Con có thể mua căn nhà này vào ngày nào)/.test(cau.trim()))return false;/*doiC90_2147: mot chot duy nhat o khoi tat dinh*/
+if(/khai môn|hao tán|xung khí|^Kiểm chứng:|mất ngủ|Thầy tính bằng số thật con kể: góp/.test(cau.trim()))return false;/*doiC90_2147 vong2*/
+    if(/^(Thầy chốt:|Điều kiện duy nhất làm thầy đổi chốt là nếu|Thầy xét lại số tiền con kể|Thầy dừng lại dặn riêng con|Con có thể mua căn nhà này vào ngày nào)/.test(cau.trim()))return false;/*doiC90_2147: mot chot duy nhat o khoi tat dinh*/
     return true;}).join(" ");
   r=r.replace(/\n*Việc làm trước[\s\S]*$/,"").trim();
   var conLai=danh-coc, tyLe=coc/danh*100;
@@ -984,8 +986,8 @@ function nhaODoiB(text,reply){
     ?(bepDoi?"Bếp đối diện cửa chính là chỗ ở hằng ngày con nhìn thấy và đi qua mỗi ngày, sửa lại sau khi ký cọc tốn tiền và khó đổi; căn này chưa đáng để con vội đặt cọc.":"Khoản trả vay mỗi tháng cao hơn tiền thuê đường B khá nhiều, con giữ nhịp thuê tiếp sẽ nhẹ hơn.")
     :"Căn đường A không có chỗ vướng con kể rõ, tiền cọc nằm trong phần con dành, con đi được nếu giấy tờ rõ ràng.";
   var doi=chot==="B"
-    ?"Thầy chỉ đổi chốt sang đường A khi "+moc+" "+ben+" đưa đủ giấy tờ căn hộ, điều khoản hoàn cọc ghi rõ bằng văn bản"+(bepDoi?" và bếp được ngăn cách thật khỏi cửa chính trước khi con ký":"")+"."
-    :"Thầy chỉ đổi chốt sang đường B nếu giấy tờ căn hộ hoặc điều khoản hoàn cọc không rõ "+moc+".";
+    ?"Điều kiện duy nhất làm thầy đổi chốt sang đường A là khi "+moc+" "+ben+" đưa đủ giấy tờ căn hộ, điều khoản hoàn cọc ghi rõ bằng văn bản"+(bepDoi?" và bếp được ngăn cách thật khỏi cửa chính trước khi con ký":"")+"."
+    :"Điều kiện duy nhất làm thầy đổi chốt sang đường B là nếu giấy tờ căn hộ hoặc điều khoản hoàn cọc không rõ "+moc+".";
   var dau=chot==="B"
     ?"Dấu hiệu luận đúng: "+moc+", "+ben+" vẫn chưa đưa đủ giấy tờ và điều khoản hoàn cọc bằng văn bản"+(bepDoi?", bếp vẫn đối diện cửa chính chưa có cách ngăn cách thật":"")+". Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, điều khoản hoàn cọc ghi đủ"+(bepDoi?" và bếp đã có cách ngăn cách thật":"")+"; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
     :"Dấu hiệu luận đúng: "+moc+", "+ben+" đưa đủ giấy tờ và điều khoản hoàn cọc bằng văn bản. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng hoặc hạn cọc bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
