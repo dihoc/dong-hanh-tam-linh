@@ -319,11 +319,27 @@
     if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);return;}
     ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
   }
-  function dhDrawVideo0537(ctx,scenes,elapsed,total,T){
+  function dhDrawVideo0537(ctx,scenes,elapsed,total,T,bgVideo){/*nenVideo0934: nen video thay gui 09:34 22/12/2026*/
     /*videoCuon0651: video doc chuan Zalo/Facebook/TikTok — moc 3 giay dau
       bang cau chot, chu lon chay sang theo giong, vung an toan tren/duoi
       cho nut cua nen tang, the cuoi dan ve lll.vn (chi hinh, khong doc). */
     var W=720,H=1280,END=2.2,sceneTotal=Math.max(1,total-END);
+    var hasBg=!!(bgVideo&&bgVideo.readyState>=2&&bgVideo.videoWidth>0&&bgVideo.videoHeight>0);
+    if(hasBg){
+      var bScale=Math.max(W/bgVideo.videoWidth,H/bgVideo.videoHeight);
+      var bW=bgVideo.videoWidth*bScale,bH=bgVideo.videoHeight*bScale;
+      try{ctx.drawImage(bgVideo,(W-bW)/2,(H-bH)/2,bW,bH);}catch(e){hasBg=false;}
+    }
+    if(hasBg){
+      var shade=ctx.createLinearGradient(0,0,0,H);
+      shade.addColorStop(0,"rgba(12,7,3,.34)");shade.addColorStop(.38,"rgba(12,7,3,.10)");
+      shade.addColorStop(.68,"rgba(12,7,3,.42)");shade.addColorStop(1,"rgba(12,7,3,.72)");
+      ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+      /* Mo toi nhe o diem lap 10 giay de khong giat hinh khi video quay lai dau. */
+      var bt=bgVideo.currentTime||0,bd=bgVideo.duration||10;
+      var loopFade=Math.max(0,1-Math.min(bt,Math.max(0,bd-bt))/.45);
+      if(loopFade>0){ctx.fillStyle="rgba(12,7,3,"+(loopFade*.55)+")";ctx.fillRect(0,0,W,H);}
+    }else{
     var g=ctx.createRadialGradient(360,500,80,360,640,900);
     g.addColorStop(0,"#3a2412");g.addColorStop(.5,"#1d130b");g.addColorStop(1,"#0f0906");
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -348,6 +364,7 @@
       ctx.beginPath();ctx.arc(x,y,1.6+(i%3),0,7);ctx.fill();
     }
     ctx.globalAlpha=1;
+    }
     var weights=scenes.map(function(s){return Math.max(2.2,Math.min(4.8,s.text.length/17));});
     var wsum=weights.reduce(function(a,b){return a+b;},0),acc=0,idx=0,local=0,dur=sceneTotal,starts=[];
     for(var j=0;j<scenes.length;j++){
@@ -365,12 +382,14 @@
       if(fill>0){ctx.fillStyle="#e8b34b";dhRoundRect0636(ctx,36+sg*(segW+8),44,segW*fill,7,4);ctx.fill();}
     }
     ctx.textAlign="center";
-    ctx.font="700 30px Inter,Arial,sans-serif";ctx.fillStyle="rgba(243,223,174,.92)";
-    ctx.fillText("lll.vn",W/2,108);
+    if(hasBg){ctx.fillStyle="rgba(18,11,6,.58)";dhRoundRect0636(ctx,292,68,136,52,26);ctx.fill();}
+    ctx.font="700 30px Inter,Arial,sans-serif";ctx.fillStyle="rgba(243,223,174,.96)";
+    ctx.fillText("lll.vn",W/2,104);
     if(elapsed>=sceneTotal){
       var ep=Math.min(1,(elapsed-sceneTotal)/.45);
       ctx.globalAlpha=ep;
       var rise=(1-ep)*30;
+      if(hasBg){ctx.fillStyle="rgba(18,11,6,.66)";dhRoundRect0636(ctx,42,330+rise,636,560,30);ctx.fill();ctx.strokeStyle="rgba(232,179,75,.38)";ctx.lineWidth=2;ctx.stroke();}
       ctx.strokeStyle="rgba(232,179,75,.55)";ctx.lineWidth=2;
       ctx.beginPath();ctx.arc(360,470+rise,86,0,7);ctx.stroke();
       ctx.font="800 64px Georgia,serif";ctx.fillStyle="#f3dfae";
@@ -391,10 +410,15 @@
     var fs=sc.text.length<=45?68:(sc.text.length<=78?60:52);
     ctx.font="800 "+fs+"px Georgia,serif";
     var lines=dhWrapLines0537(ctx,sc.text,592);
-    var lh=fs*1.3,y0=620-(lines.length-1)*lh/2+slide;
+    var lh=fs*1.3,y0=(hasBg?735:620)-(lines.length-1)*lh/2+slide;
     var allWords=sc.text.split(/\s+/).filter(Boolean);
     var active=Math.min(allWords.length-1,Math.floor(prog*allWords.length));
     var wi=0;
+    if(hasBg){
+      var panelH=lines.length*lh+64;
+      ctx.fillStyle="rgba(18,11,6,.68)";dhRoundRect0636(ctx,34,y0-lh/2-34,W-68,panelH,30);ctx.fill();
+      ctx.strokeStyle="rgba(232,179,75,.42)";ctx.lineWidth=2;ctx.stroke();
+    }
     ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=18;ctx.shadowOffsetY=4;
     lines.forEach(function(ln,k){
       var words=ln.split(/\s+/).filter(Boolean);
@@ -451,18 +475,41 @@
     var cv=document.createElement("canvas");cv.width=720;cv.height=1280;
     cv.style.cssText="display:block;width:100%;max-height:440px;border-radius:12px;background:#000;margin-top:10px";
     var liveBox=null;
+    /*nenVideo0934: video nen thay gui, tat tieng goc, lap trong luc ghi;
+      loi tai thi tu ve nen son mai cu, khong chan xuat video.*/
+    var bgVideo=document.createElement("video");
+    /* Kho day chi nhan tep chu: video nen luu dang ma hoa chu, trang tu
+       giai ma thanh tep video tren may khach truoc khi ghi. */
+    fetch("/assets/nen-video-luan.b64.txt?v=20261222nenVideo0934").then(function(r){
+      if(!r.ok)throw new Error("bg");return r.text();
+    }).then(function(b64){
+      var bin=atob(b64.replace(/\s+/g,"")),bytes=new Uint8Array(bin.length);
+      for(var bi=0;bi<bin.length;bi++)bytes[bi]=bin.charCodeAt(bi);
+      bgVideo.src=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+      var bp=bgVideo.play();if(bp&&bp.catch)bp.catch(function(){});
+    }).catch(function(){bgVideo.dispatchEvent(new Event("error"));});
+    bgVideo.muted=true;bgVideo.defaultMuted=true;bgVideo.loop=true;bgVideo.playsInline=true;
+    bgVideo.setAttribute("playsinline","");bgVideo.setAttribute("muted","");bgVideo.preload="auto";
+    bgVideo.style.cssText="position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none";
+    var bgReady=new Promise(function(resolve){
+      var done=false;function fin(){if(!done){done=true;resolve(true);}}
+      bgVideo.addEventListener("loadeddata",fin);bgVideo.addEventListener("canplay",fin);
+      bgVideo.addEventListener("error",fin);setTimeout(fin,12000);
+    });
     if(msg&&msg.parentNode){
       var oldLive=msg.parentNode.querySelector("[data-dh-video-live]");if(oldLive)oldLive.remove();
       liveBox=document.createElement("div");liveBox.setAttribute("data-dh-video-live","");
-      liveBox.appendChild(cv);msg.parentNode.insertBefore(liveBox,msg.nextSibling);
+      liveBox.style.position="relative";
+      liveBox.appendChild(bgVideo);liveBox.appendChild(cv);msg.parentNode.insertBefore(liveBox,msg.nextSibling);
     }
     var ctx=cv.getContext("2d");
     var scenesTotal=0;scenes.forEach(function(s){scenesTotal+=Math.max(2.2,Math.min(4.8,s.text.length/17));});
     var total=scenesTotal+2.2;/*videoCuon0651: them the cuoi 2,2 giay*/
-    dhDrawVideo0537(ctx,scenes,0,total,T);
+    dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);
+    bgVideo.addEventListener("loadeddata",function(){dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);});
     var stream=cv.captureStream(30);
     var vtrack=stream.getVideoTracks?stream.getVideoTracks()[0]:null;
-    function dropLive(){if(liveBox&&liveBox.parentNode)liveBox.remove();liveBox=null;}
+    function dropLive(){try{bgVideo.pause();bgVideo.removeAttribute("src");bgVideo.load();}catch(e){} if(liveBox&&liveBox.parentNode)liveBox.remove();liveBox=null;}
     /* giong doc: thu may luan, hong thi video chu (khong chan xuat) */
     /*giongDoc0718: thay 07:18 van bao chua co giong doc. Hai goc: (1) may
       doc tra WAV boc hai lop, iPhone giai ma hong; (2) doc ca doan dai mot
@@ -505,7 +552,7 @@
       if(!b)return null;
       return b.arrayBuffer().then(function(buf){return [unwrapVoice0718(buf)];});
     }).catch(function(){return null;});
-    audioP.then(function(audioBlob){
+    Promise.all([audioP,bgReady]).then(function(pair){var audioBlob=pair[0];
       var source=null,decoded0706=null;
       /*videoGhi0636: ghi co tieng ra tep rong thi tu ghi lai chi hinh, khong
         bao hong; dinh dang nao may ghi tu choi thi thu dinh dang ke tiep va
@@ -587,7 +634,8 @@
           box.scrollIntoView({behavior:"smooth",block:"center"});
         }
         rec.onstop=function(){finishVideo(false);};
-        dhDrawVideo0537(ctx,scenes,0,total,T);
+        try{bgVideo.currentTime=0;var bp2=bgVideo.play();if(bp2&&bp2.catch)bp2.catch(function(){});}catch(e){}
+        dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);
         if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
         /*videoTieng0706: BufferSource chi phat 1 lan — moi lan ghi tao nguon moi*/
         try{
@@ -602,7 +650,7 @@
         (function frame(now){
           if(finished)return;
           var el=(now-t0)/1000;
-          dhDrawVideo0537(ctx,scenes,Math.min(el,total),total,T);
+          dhDrawVideo0537(ctx,scenes,Math.min(el,total),total,T,bgVideo);
           if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
           var pct=Math.min(100,Math.round(el/total*100));
           if(pct!==lastPct){lastPct=pct;say(T.making+pct+"%");}
