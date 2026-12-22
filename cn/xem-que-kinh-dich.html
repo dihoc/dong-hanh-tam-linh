@@ -248,9 +248,9 @@ function bangThuongHtml(q){ /* bangThuong1959: loi thuong mat khach, phuong phap
   +'<p style="margin:12px 0 2px">红线是正在变化处。老师依据这六爻和你的问题在下面解读。</p>'
   +"</div></section>";
 }
-function bangClient(){ /*lucHaoFallbackQt73ay: may chu ban van hien bang tu sau lan gieo tren may khach*/
+function bangClient(){ /*kinhDichThuanKhon1510 lucHaoFallbackQt73ay: may chu ban van hien bang tu sau lan gieo tren may khach*/
  if(!castVals||castVals.length!==6)return "";
- var HEXC=[null,["乾为天","天泽履","天火同人","天雷无妄","天风姤","天水讼","天山遁","天地否"],["泽天夬","兑为泽","泽火革","泽雷随","泽风大过","泽水困","泽山咸","泽地萃"],["火天大有","火泽睽","离为火","火雷噬嗑","火风鼎","火水未济","火山旅","火地晋"],["雷天大壮","雷泽归妹","雷火丰","震为雷","雷风恒","雷水解","雷山小过","雷地豫"],["风天小畜","风泽中孚","风火家人","风雷益","巽为风","风水涣","风山渐","风地观"],["水天需","水泽节","水火既济","水雷屯","风水井","坎为水","水山蹇","水地比"],["山天大畜","山泽损","山火贲","山雷颐","山风蛊","山水蒙","艮为山","山地剥"],["地天泰","地泽临","地火明夷","地雷复","地风升","地水师","地山谦","坤为地"]];
+ var HEXC=[["乾为天","天泽履","天火同人","天雷无妄","天风姤","天水讼","天山遁","天地否"],["泽天夬","兑为泽","泽火革","泽雷随","泽风大过","泽水困","泽山咸","泽地萃"],["火天大有","火泽睽","离为火","火雷噬嗑","火风鼎","火水未济","火山旅","火地晋"],["雷天大壮","雷泽归妹","雷火丰","震为雷","雷风恒","雷水解","雷山小过","雷地豫"],["风天小畜","风泽中孚","风火家人","风雷益","巽为风","风水涣","风山渐","风地观"],["水天需","水泽节","水火既济","水雷屯","风水井","坎为水","水山蹇","水地比"],["山天大畜","山泽损","山火贲","山雷颐","山风蛊","山水蒙","艮为山","山地剥"],["地天泰","地泽临","地火明夷","地雷复","地风升","地水师","地山谦","坤为地"]];
  var TRI=[[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
  function tri(ls){for(var i=0;i<8;i++)if(TRI[i].join("")===ls.join(""))return i;return 0;}
  var lines=castVals.map(function(v){return (v===7||v===9)?1:0;});
@@ -283,7 +283,7 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
  }catch(e){
   if(sig1721()!==mySig1721){show("<h2>老师已收到上一件事的解读</h2><p>老师看时你改了事实，所以老师不把旧解读放在新事实下面。请点重看新事，这部分免费。</p>");/*kiemKhach1721*/}
   else if(!retried&&!(e&&e.message==="crisis")){clearTimeout(_prog);show("<h2>老师正在为你重试</h2><p>上一轮老师没收到，正在马上为你重看。请稍等，这部分免费。</p>");/*kiemKhach1815: tu thu lai phai bao ro*/await new Promise(function(res){setTimeout(res,1500);});return ask(text,true);}/*kiemKhach1108*/
-  show("<h2>老师还没能看</h2>"+bangClient()+"<p>"+(e&&e.message==="busy"?"老师同时忙着看很多人。等几分钟再点重试，这部分免费。":"老师正忙着看很多人，还回答不了。")+" 你说的话还完整在上面的框里。你的六次掷还完整，不要重掷；点重试老师就解读这一卦。老师在这里，陪你继续解。</p>" /*luanDemBan1*/ /*kiemKhach0943*/+
+  var _bang1510="";try{_bang1510=bangClient();}catch(_e1510){}show("<h2>老师还没能看</h2>"+_bang1510+"<p>"+(e&&e.message==="busy"?"老师同时忙着看很多人。等几分钟再点重试，这部分免费。":"老师正忙着看很多人，还回答不了。")+" 你说的话还完整在上面的框里。你的六次掷还完整，不要重掷；点重试老师就解读这一卦。老师在这里，陪你继续解。</p>" /*luanDemBan1*/ /*kiemKhach0943*/+
    "<button class=\"btn\" type=\"button\" id=\"queRetry\">重试</button>");
   var rb=document.getElementById("queRetry");
   if(rb)rb.addEventListener("click",function(){if(!busy)ask(lastText);});
