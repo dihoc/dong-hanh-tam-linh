@@ -43,7 +43,7 @@ const floor=box(7,.18,4.6,new THREE.MeshStandardMaterial({color:0xb99a6d,roughne
 const teacher=new THREE.Group();teacher.position.y=-.05;scene.add(teacher);
 const body=new THREE.Group();teacher.add(body);
 /* Than ao dai dang lathe mem */
-const pts=[];for(let i=0;i<=18;i++){const t=i/18;pts.push(new THREE.Vector2(.55+Math.sin(t*Math.PI*.72)*.95+(t<.18?.35:0),t*2.05))}
+const pts=[[.02,0],[1.28,0],[1.34,.22],[1.12,.62],[.88,.92],[.8,1.28],[.78,1.62],[.68,1.92],[.42,2.08],[.24,2.14]].map(a=>new THREE.Vector2(a[0],a[1]))
 const robe=mesh(new THREE.LatheGeometry(pts,48),M.robe,0,.05,0,body);robe.scale.set(1.12,1,.78);
 /* Vạt áo chéo */
 const sash=box(.34,1.55,.08,M.robeShade,.12,1.28,.62,body);sash.rotation.z=-.62;sash.rotation.x=-.08;
@@ -66,23 +66,23 @@ const head=new THREE.Group();head.position.set(0,2.62,.08);body.add(head);
 cyl(.2,.27,.42,M.skin,0,-.48,-.02,head);
 ball(.56,M.skin,0,0,0,.86,1.08,.9,head);               // hop so
 ball(.43,M.skin,0,-.34,.13,.82,.78,.78,head);          // ham
-ball(.16,M.skin,-.34,-.12,.38,1,.75,.55,head);ball(.16,M.skin,.34,-.12,.38,1,.75,.55,head); // go ma
+ball(.16,M.skin,-.34,-.12,.46,1,.75,.55,head);ball(.16,M.skin,.34,-.12,.46,1,.75,.55,head); // go ma
 ball(.13,M.skin,-.5,-.02,0,.45,.8,.55,head);ball(.13,M.skin,.5,-.02,0,.45,.8,.55,head);       // tai
-const nose=ball(.13,M.skinDark,0,-.13,.52,.72,1.25,.72,head);
-ball(.075,M.skinDark,-.08,-.27,.52,1,.55,.5,head);ball(.075,M.skinDark,.08,-.27,.52,1,.55,.5,head);
+const nose=ball(.13,M.skinDark,0,-.13,.58,.72,1.25,.72,head);
+ball(.075,M.skinDark,-.08,-.27,.58,1,.55,.5,head);ball(.075,M.skinDark,.08,-.27,.58,1,.55,.5,head);
 /* Mat, mi, long may */
 const eyes=[];
 for(const side of[-1,1]){
- const eye=ball(.075,new THREE.MeshStandardMaterial({color:0x241812,roughness:.35}),side*.19,.08,.49,1.25,.62,.45,head);eyes.push(eye);
- ball(.022,new THREE.MeshBasicMaterial({color:0xffffff}),side*.16,.11,.555,1,1,.4,head);
- const brow=tube([[side*.05,.27,.5],[side*.2,.32,.53],[side*.36,.25,.47]],.035,M.hair,head);
- const lid=ball(.085,M.skin,side*.19,.13,.5,1.3,.45,.4,head);lid.name="lid"+side;
+ const eye=ball(.075,new THREE.MeshStandardMaterial({color:0x241812,roughness:.35}),side*.19,.08,.565,1.25,.62,.45,head);eyes.push(eye);
+ ball(.022,new THREE.MeshBasicMaterial({color:0xffffff}),side*.16,.11,.625,1,1,.4,head);
+ const brow=tube([[side*.05,.27,.57],[side*.2,.32,.59],[side*.36,.25,.53]],.035,M.hair,head);
+ const lid=ball(.085,M.skin,side*.19,.13,.57,1.3,.45,.4,head);lid.name="lid"+side;
 }
 /* Nep nhan tran va quanh mieng */
-for(let i=0;i<3;i++)tube([[-.3,.38-i*.09,.45],[0,.42-i*.09,.52],[.3,.38-i*.09,.45]],.012,M.skinDark,head);
-for(const side of[-1,1])tube([[side*.13,-.3,.5],[side*.25,-.43,.47],[side*.31,-.58,.4]],.014,M.skinDark,head);
+for(let i=0;i<3;i++)tube([[-.3,.38-i*.09,.52],[0,.42-i*.09,.58],[.3,.38-i*.09,.52]],.012,M.skinDark,head);
+for(const side of[-1,1])tube([[side*.13,-.3,.56],[side*.25,-.43,.53],[side*.31,-.58,.46]],.014,M.skinDark,head);
 /* Mieng nhap */
-const mouth=new THREE.Group();mouth.position.set(0,-.43,.5);head.add(mouth);
+const mouth=new THREE.Group();mouth.position.set(0,-.43,.57);head.add(mouth);
 const lips=ball(.13,new THREE.MeshStandardMaterial({color:0x9b5a4d,roughness:.65}),0,0,0,1.25,.32,.35,mouth);
 const mouthHole=ball(.09,new THREE.MeshStandardMaterial({color:0x3a1712,roughness:.9}),0,-.01,.035,1.15,.18,.25,mouth);
 /* Toc bac bui cao va toc mai */
@@ -92,7 +92,7 @@ ball(.25,M.hair,0,.72,-.08,1,.78,1,head);
 const bunRing=mesh(new THREE.TorusGeometry(.2,.045,10,28),M.hair,0,.63,-.08,head);bunRing.rotation.x=Math.PI/2.4;
 for(const side of[-1,1])for(let i=0;i<7;i++)tube([[side*(.38+i*.018),.38-i*.05,-.05],[side*(.52+i*.012),.05-i*.06,.05],[side*(.47+i*.01),-.42-i*.035,.12]],.018,M.hair,head);
 /* Rau dai: nhieu soi thuon, lay dong nhe */
-const beard=new THREE.Group();beard.position.set(0,-.48,.42);head.add(beard);
+const beard=new THREE.Group();beard.position.set(0,-.5,.5);head.add(beard);
 for(let i=0;i<55;i++){
  const a=(i/54-.5)*1.25,x=Math.sin(a)*.34,z=.08-Math.abs(Math.sin(a))*.1,len=1.05+Math.cos(a)*.55+((i*13)%17)/80;
  const strand=mesh(new THREE.ConeGeometry(.035,len,7),M.hair,x,-len/2,z,beard);
