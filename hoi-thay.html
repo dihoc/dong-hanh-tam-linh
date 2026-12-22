@@ -527,9 +527,9 @@ function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/c
  var giayTxt=giay.length?giay.join(" và "):"văn bản đủ điều kiện con kể";
  var nguong=fmt95(danh/2);
  /* bo cau generic/bia/gan tam ly + cau calc trung cua may chu */
- var bo95=/(hợp đồng đầu ra|tài khoản riêng biệt|quản lý dòng tiền|ngủ đủ một đêm|cảm xúc đang dâng|quá vui hứa|quá lo bỏ cuộc|quá giận nói|chăm người quên mình|ôm trong chưa nói|gần tới đích mà đuối sức|Hôm nay con làm một việc cụ thể|ba lá trải đều|Con đừng vội kết luận cả chuyện|nhịp thì đổi được|chủ động một bước nhỏ|Con cứ đi một bước nhỏ|xem lại sau mốc thầy dặn|Sau bảy ngày con nhìn lại|Sau hai tuần con xem lại|mốc bảy ngày|Thầy chốt giúp con một đường|chưa dám hỏi thẳng|chưa hỏi thẳng phía|phần căng nhất không nằm ở kết quả xa|Việc con làm được ngay:|gửi tiết kiệm khoản)/i;
+ var bo95=/(hợp đồng đầu ra|tài khoản riêng biệt|quản lý dòng tiền|ngủ đủ một đêm|cảm xúc đang dâng|quá vui hứa|quá lo bỏ cuộc|quá giận nói|chăm người quên mình|ôm trong chưa nói|gần tới đích mà đuối sức|Hôm nay con làm một việc cụ thể|ba lá trải đều|Con đừng vội kết luận cả chuyện|nhịp thì đổi được|chủ động một bước nhỏ|Con cứ đi một bước nhỏ|xem lại sau mốc thầy dặn|Sau bảy ngày con nhìn lại|Sau hai tuần con xem lại|mốc bảy ngày|Thầy chốt giúp con một đường|chưa dám hỏi thẳng|chưa hỏi thẳng phía|phần căng nhất không nằm ở kết quả xa|Việc con làm được ngay:|gửi tiết kiệm khoản|dự toán chi phí vận hành|khả năng chịu đựng tài chính|bảng tính riêng|Trong 3-7 ngày|đảm bảo an toàn tài chính)/i;/*doiC95v2*/
  text=text.split(/\n\n+/).map(function(par){
-  return par.split(/(?<=[.!?])\s+/).filter(function(s){return !bo95.test(s);}).join(" ");
+  return par.split(/(?<=[.!?])\s+/).filter(function(s){return !bo95.test(s)&&!/^\d+\.\s/.test(s.trim());}).join(" ");/*doiC95v2*/
  }).filter(function(par){return par.trim();}).join("\n\n");
  /* bo echo nguyen loi ke cua may chu (da co echo hai duong o duoi) */
  text=text.replace(/Con kể:\s*Con (?:nam|nữ)?\s*\d*\s*tuổi?[^\n]*?(?=Ba lá thầy mở|Thầy chốt|Vuốt chòm|$)/,"");
@@ -1061,7 +1061,7 @@ function nhaODoiB(text,reply){
     if(/hệ thống điện, nước|hao tán khí|Thầy chốt lại cho rõ|^Ai đỡ, ai cản|^Thầy hỏi con:/.test(cau.trim()))return false;
     if(/^(Thầy chốt:|Điều kiện duy nhất làm thầy đổi chốt là nếu|Thầy xét lại số tiền con kể|Thầy dừng lại dặn riêng con|Con có thể mua căn nhà này vào ngày nào)/.test(cau.trim()))return false;/*doiC90_2147: mot chot duy nhat o khoi tat dinh*/
 if(/khai môn|hao tán|xung khí|^Kiểm chứng:|mất ngủ|Thầy tính bằng số thật con kể: góp/.test(cau.trim()))return false;/*doiC90_2147 vong2*/
-    if(/khoản góp quá nửa|báo ngày theo đường B|giữ tiền tiết kiệm, chưa|Điều kiện duy nhất để thầy đổi chốt:|Thầy chỉ đổi chốt khi|Thầy tính theo số con kể: đi đường B|Thầy chốt cho con: con chọn đường/.test(cau.trim()))return false;/*doiC95: nha o mot chot o khoi nha, khong header gop generic*/
+    if(/Dữ kiện con đã cho|Điểm cần lưu ý là lỗi bếp|bất an khi mở cửa|hao phí nhiệt|Hai lựa chọn và mặt chính|Điều cần tránh:|Một việc kiểm chứng|hệ thống điện|khóa cửa|áp lực nước|biến động thị trường|áp lực tài chính|Chỗ này thầy muốn con nhớ|Hai ngày trên thầy xếp|Điều duy nhất làm thầy đổi chốt:|Việc con làm xong trước|Hôm nay con nhắn hỏi trước|Thầy tính theo số con kể: khoản đặt cọc|giấy phép phía con|phía bên kia không xác nhận|khoản góp quá nửa|báo ngày theo đường B|giữ tiền tiết kiệm, chưa|Điều kiện duy nhất để thầy đổi chốt:|Thầy chỉ đổi chốt khi|Thầy tính theo số con kể: đi đường B|Thầy chốt cho con: con chọn đường/.test(cau.trim()))return false;/*doiC95: nha o mot chot o khoi nha, khong header gop generic*/
     if(/^(Thầy chốt:|Điều kiện duy nhất làm thầy đổi chốt là nếu|Thầy xét lại số tiền con kể|Thầy dừng lại dặn riêng con|Con có thể mua căn nhà này vào ngày nào)/.test(cau.trim()))return false;/*doiC90_2147: mot chot duy nhat o khoi tat dinh*/
     return true;}).join(" ");
   r=r.replace(/\n*Việc làm trước[\s\S]*$/,"").trim();
@@ -1087,11 +1087,12 @@ if(/khai môn|hao tán|xung khí|^Kiểm chứng:|mất ngủ|Thầy tính bằn
   var dau=chot==="B"
     ?"Dấu hiệu luận đúng: "+moc+", "+ben+" vẫn chưa đưa đủ giấy tờ và điều khoản hoàn cọc bằng văn bản"+(bepDoi?", bếp vẫn đối diện cửa chính chưa có cách ngăn cách thật":"")+". Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, điều khoản hoàn cọc ghi đủ"+(bepDoi?" và bếp đã có cách ngăn cách thật":"")+"; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
     :"Dấu hiệu luận đúng: "+moc+", "+ben+" đưa đủ giấy tờ và điều khoản hoàn cọc bằng văn bản. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng hoặc hạn cọc bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
-  var huong95=(w.match(/hướng\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)/g)||[]);/*doiC95*/
+  var huong95=[];(w.match(/hướng\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)/g)||[]).forEach(function(h){if(huong95.indexOf(h)<0)huong95.push(h);});/*doiC95v2*/
   var huongTxt95=huong95.length>=2?(" Hướng cửa con kể là "+huong95[0].replace(/^hướng\s+/,"")+", căn đường B "+huong95[1]+"; thầy không chốt chỉ vì hướng cửa, chỗ quyết là bếp so với cửa chính, giấy tờ hoàn cọc và tiền trả vay mỗi tháng."):"";
   var block="\n\nThầy chốt: con chọn đường "+chot+" trước."+dinh+tinh+" "+lyDo+huongTxt95+" "+doi
     +"\n\nViệc con làm tiếp "+moc+": xin "+ben+" bản giấy tờ căn hộ và điều khoản hoàn cọc, tự đo hướng cửa chính con đi hằng ngày và ghi lại hướng đo được, chụp lại chỗ bếp so với cửa chính để đối chiếu, rồi trả lời một đường cho rõ ràng"+(hanCoc?"; đừng đặt cọc trước ngày "+hanCoc+" khi giấy tờ chưa rõ":"")+". "+dau
     +"\n\nThầy hỏi con: "+moc+", "+ben+" đã đưa giấy tờ nào bằng văn bản, và điều khoản hoàn cọc ghi ra sao?";/*doiC90_2147*/
+  r=r.replace(/Thầy dặn con\s+Thầy /g,"Thầy dặn con: thầy ");/*doiC95v2*/
   if(r.indexOf("Thầy dặn con")>=0)return r.replace("Thầy dặn con",block.trim()+"\n\nThầy dặn con");
   return (r?r+"\n":"")+block.trim();
   }catch(e){return reply;}
