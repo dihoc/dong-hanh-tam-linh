@@ -226,15 +226,14 @@ function choNapVe2110(){
  var msg=document.getElementById('payMsg');if(!msg)return;
  var q;try{q=new URLSearchParams(location.search)}catch(e){q=null}
  var o=null;try{o=JSON.parse(localStorage.getItem('dhtl_pay_order')||'null')}catch(e){}
- if(q&&q.get('cancel')==='true'){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
-  msg.textContent='你在扫码步骤取消了，还没被扣钱。想充值时重新选套餐。';
-  msg.scrollIntoView({behavior:'smooth',block:'center'});return}
+ var huy1503=!!(q&&q.get('cancel')==='true');/*kiemCheo1503: quay ve tu man hinh huy chua phai bang chung chua tru tien, giu ma don + hoi trang thai don that truoc khi ket luan*/
+ if(huy1503&&(!o||!o.code||!tok())){msg.textContent='正在核实你的充值单，请不要重新充值。';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!o||!o.code||!tok())return;
  var email=(accountInfo()||{}).email||'';
  if(o.email&&email&&o.email!==email)return;/*kiemKhach2110: don cua tai khoan khac khong hien*/
  if(o.ts&&Date.now()-o.ts>30*60*1000){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}return}
  var diemCho=o.amount?Math.round(+o.amount/1000):0;
- msg.textContent='老师正在等银行通知钱到账'+(diemCho?' ('+diemCho+'点)':'')+'…不要重新扫码充值，点数会自动加进你的账户。';
+ msg.textContent=huy1503?('正在核实你的充值单，请不要重新充值。你的订单号：'+o.code+'.'):('老师正在等银行通知钱到账'+(diemCho?' ('+diemCho+'点)':'')+'…不要重新扫码充值，点数会自动加进你的账户。');
  msg.scrollIntoView({behavior:'smooth',block:'center'});
  var t0=tok(),lan=0;
  function hoi2110(){
@@ -248,8 +247,11 @@ function choNapVe2110(){
     try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
     msg.textContent='银行已通知钱到账了。老师已加 '+(don.points||diemCho)+' 点进你的账户。';
     syncCheckin();return}
+   if(don&&/cancel|fail|expired/i.test(String(don.status||''))){dungChoNap2110();/*kiemCheo1503: chi khi don that bao huy moi noi chua tru tien*/
+    try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
+    msg.textContent='充值单 '+o.code+' 已取消，没有扣你的钱。想充值时重新选套餐就好。';return}
    if(lan>=15){dungChoNap2110();
-    msg.textContent='老师还没看到银行通知钱到账。不要再扫码充值；等几分钟重新打开本页，如果点数没进，写信到 hotro@lll.vn。'}
+    msg.textContent='老师还没看到银行通知钱到账。不要再扫码充值；等几分钟重新打开本页，如果点数没进，写信到 hotro@lll.vn。你的订单号：'+o.code+'。'}
   }).catch(function(){if(lan>=15){dungChoNap2110();
    msg.textContent='老师还没连上核查你的充值单。不要再扫码充值；等几分钟重新打开本页。'}});
  }
