@@ -162,7 +162,7 @@ window.__deckSel=function(){return sel};
 window.__deckFlip=function(cards){sel.forEach(function(el,i){var c=cards[i];el.classList.add("flip");if(c){el.setAttribute("aria-label","Lá bài đã lật — "+["Lá thứ nhất","Lá thứ hai","Lá thứ ba"][i]+": "+c.name+" · "+(c.reversed?"ngược":"xuôi"));el.removeAttribute("aria-pressed");el.innerHTML='<img data-tarot="'+window.__tarotImg(c)+'" alt="" class="'+(c.reversed?"revImg":"")+'"><span class="dcCap">'+c.name+(c.reversed?" · ngược":" · xuôi")+"</span>";}else{el.innerHTML="✿";}});};/*kyMonTarot1516: la da lat mang ten la cho trinh doc man hinh*//*tarotTranh0603*/
 })();
 </script>
-<script src="tool-reading.js?v=20261222doiC95"></script>
+<script src="tool-reading.js?v=20261222doiC95b"></script>
 <script>/*toolReading2104*/
 (function(){"use strict";
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}

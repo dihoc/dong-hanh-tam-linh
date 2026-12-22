@@ -494,14 +494,35 @@ function render(data){
        var _secs2145=reading.sections.filter(function(s){return !/công việc và tiền bạc|tiền bạc|điểm thuận/i.test(s.title)&&s.body.trim();});
        if(_secs2145.length)reading.sections=_secs2145;
        reading.sections.forEach(function(s){if(/gia đạo và tình cảm/i.test(s.title))s.title="Người thân và bạn bè";});}
+     /*doiC95b: trich ten ba la that xuoi/nguoc truoc khi loc, fallback van du ten la*/
+     var _cards95b=null;
+     if(kind==="cards"){var _all95b=[reading.summary].concat(reading.sections.map(function(x){return x.title+" "+x.body;})).join(" ");
+       var _m95b=_all95b.match(/Ba lá của con là ([^()]+?) \(lá (xuôi|ngược)\), ([^()]+?) \(lá (xuôi|ngược)\), ([^()]+?) \(lá (xuôi|ngược)\)/);
+       if(!_m95b){var _p95b=[..._all95b.matchAll(/(?:Việc lúc này là|Điều con chưa nhìn rõ là|Hướng đi nhẹ lòng hơn là) ([^();]+?) \(lá (xuôi|ngược)\)/g)];
+         if(_p95b.length>=3)_m95b=[0,_p95b[0][1],_p95b[0][2],_p95b[1][1],_p95b[1][2],_p95b[2][1],_p95b[2][2]];}
+       if(_m95b)_cards95b=[[_m95b[1].trim(),_m95b[2]],[_m95b[3].trim(),_m95b[4]],[_m95b[5].trim(),_m95b[6]]];}
      /*doiA90: the chot dung chung dung dau, than bai loc gan tam ly/thuat ngu/dau trung*/
      reading.opening=clean90(reading.opening,story2115);reading.summary=clean90(reading.summary,story2115);
      reading.closing=clean90(reading.closing,story2115);
      reading.sections.forEach(function(s){s.title=clean90(s.title,story2115)||s.title;s.body=clean90(s.body,story2115);});
      reading.sections=reading.sections.filter(function(s){return s.body&&s.body.trim();});
-     var _r90=abCore90(story2115,false,model90(kind,story2115));
+     var _model95b=model90(kind,story2115);
+     if(kind==="cards"&&_cards95b){/*doiC95b: ba la ten that xuoi/nguoc + vi tri, noi tung la vao viec*/
+       var _ben95b=((story2115.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|cậu|mợ|dì|chú|bác)/i)||[])[1]||"phía bên kia").toLowerCase();
+       var _han95b=(story2115.match(/trả lời trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||[])[1]||"hạn con nêu";
+       var _giay95b=[];["bản kê","bảng kê","hợp đồng","giấy phép","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=story2115.match(new RegExp(k+"[^.,;]{0,30}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(_giay95b.indexOf(g)<0)_giay95b.push(g);}});
+       var _giayTxt95b=_giay95b.length?_giay95b.join(" và "):"giấy tờ ghi rõ điều đã hứa";
+       _model95b="Ba lá của con, thầy gọi đúng tên từng lá. Lá đầu ở vị trí việc lúc này là "+_cards95b[0][0]+" (lá "+_cards95b[0][1]+"): "
+        +(_cards95b[0][1]==="ngược"?"lá ngược cho thấy việc đang tắc ở khâu giấy tờ và số tiền, chưa thông để con xuống tiền":"lá xuôi cho thấy việc đang đi theo chiều của nó, nhưng con vẫn phải kiểm giấy tờ trước khi xuống tiền")
+        +", lá này không thay được "+_giayTxt95b+" của "+_ben95b+". Lá giữa ở vị trí điều còn khuất là "+_cards95b[1][0]+" (lá "+_cards95b[1][1]+"): "
+        +(_cards95b[1][1]==="ngược"?"lá ngược ở giữa cho thấy chỗ khuất chưa mở, điều đã hứa còn nằm ngoài giấy":"lá xuôi ở giữa cho thấy chỗ khuất mở được khi con đưa điều đã hứa lên giấy")
+        +", con đếm đủ ba mục số tiền, thời hạn trả và đường rút lui trong "+_giayTxt95b+" là thấy rõ. Lá cuối ở vị trí hướng đi là "+_cards95b[2][0]+" (lá "+_cards95b[2][1]+"): "
+        +(_cards95b[2][1]==="ngược"?"lá ngược ở cuối nhắc con đừng vội mở việc mới khi tiền dự phòng chưa giữ chắc":"lá xuôi ở cuối hợp với hướng giữ tiền dự phòng và trả lời dứt khoát")
+        +" trước "+_han95b+". Ba lá soi đúng việc con kể như vậy, nhưng thầy chốt theo số tiền, giấy tờ và hai dấu hiệu ở dưới, không chốt chỉ vì tên lá.";}
+     var _r90=abCore90(story2115,false,_model95b);
      if(_r90){reading.sections.unshift({title:"Thầy chốt cho con",body:_r90.paras.join("\n\n")});
-       reading.summary="Thầy chốt đường "+_r90.chot+" trước; giấy tờ, số tiền và hai dấu hiệu ở mục Thầy chốt cho con là phần quyết định, ba lá chỉ soi chỗ còn khuất.";/*doiC95v5: tom tat mot chot, khong calc trung*/
+       reading.summary="Thầy chốt đường "+_r90.chot+" trước; giấy tờ, số tiền và hai dấu hiệu ở mục đầu tiên dưới đây là phần quyết định, ba lá soi đúng việc con kể ở cùng mục ấy.";/*doiC95b: tom tat khong trung ten muc/chip*/
+       if(kind==="cards")reading.sections=[reading.sections[0]];/*doiC95b: bo muc generic may chu, ba la da o muc chot*/
        var _q90=_r90.paras[_r90.paras.length-1].match(/[^?]*\?/);if(_q90)reading.question=_q90[0].trim();}
      var qs2115=[...fixed2115.matchAll(/[^?\n]*\?/g)];
      if(qs2115.length)reading.question=qs2115[qs2115.length-1][0].replace(/^Thầy hỏi con:\s*/,"").trim();
@@ -509,7 +530,8 @@ function render(data){
 /*kiemKhach1412: muc luan sai kieu/rong thi bo, khong vo trang*/
    if(!reading.opening&&!reading.summary&&!reading.sections.length){/*kiemKhach1543: may chu ok ma luan rong thi bao xem lai mien phi, khong hien the trong + o hoi them*/try{sessionStorage.removeItem("dhtl_tool_reading_"+kind);}catch(e){}result.innerHTML=(opts.headerHtml||"")+'<div class="palmCard"><p id="palmMsg">'+tr("emptyReading")+'</p></div>';result.scrollIntoView({behavior:"smooth",block:"start"});return false;}
    try{sessionStorage.setItem("dhtl_tool_reading_"+kind,JSON.stringify(reading));}catch(e){}
-   var chips=reading.sections.map(function(s,i){
+   var chips=reading.sections.map(function(s,i){/*doiC95b: chip khong trung muc chot*/
+    if(i===0&&s.title==="Thầy chốt cho con")return"";
     return'<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>';}).join("");
    var secs=reading.sections.map(function(s,i){
     var cls=/thuận|favourable|favorable|顺/i.test(s.title)?" thuan":(/lưu ý|tránh|caution|watch out|留意|注意/i.test(s.title)?" luuy":"");
