@@ -53,6 +53,510 @@ function adviceFor(name,ctx){
  }
  return t;}
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/*kiemKhach1222-1458: luan la so EN dich tai cho hien thi; chi text node
+  + aria-label/title, giu data-palace/value/logic/gia/diem; VI nguyen van*/
+var LANG1458=(function(){try{return location.pathname.indexOf("/en/")===0?"en":"vi"}catch(e){return "vi"}})();
+var DICT1458={
+"Điều khoản con cần kiểm trước khi tự quyết: giấy tờ ghi rõ phần vốn của con, phần lãi và phần lỗ chia ra sao, cách rút vốn và hạn rút, bảng chi phí thật, ai giữ tiền và ai quyết chi. Thiếu một điều trên giấy thì con chưa đủ căn cứ, dù lá số thuận hay không. ":"Terms to check before you decide yourself: paperwork stating your share of the capital, how profit and loss are split, how and when you can withdraw, the real cost table, who holds the money and who decides spending. Missing any of these on paper means you do not yet have enough basis, whatever the chart says. ",
+" Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.":" Each palace score is a guide the teacher sets: the brighter the main stars, the higher the score; supporting stars lift it, difficult stars pull it down, and where a palace has no main star the teacher also reads the opposite palace. Scores are rounded to whole numbers from 3 to 10, because this is not an exact measure, not a probability and not a verdict on a life.",
+"Khoảng giờ sinh con nhớ được, khi thầy quy đổi từ múi giờ nơi sinh về giờ Việt Nam, rơi vào hai khoảng giờ khác nhau nên thầy chưa lập một lá số duy nhất được, vì chọn một trong hai là đoán giờ. Con ghi giờ sinh đúng (giờ và phút) ở ô trên giúp thầy, hoặc hỏi lại người có mặt lúc sinh để thu hẹp khoảng giờ nhé.":"The birth hour range you remember, converted from the birthplace time zone to Vietnam time, falls into two different hour ranges, so the teacher cannot draw one single chart yet, because choosing either would be guessing the hour. Enter the exact birth time (hour and minute) above, or ask someone present at the birth to narrow the range.",
+"Nền của con thiên về trí tuệ, kế hoạch và chuyên môn: bộ sao học hỏi, chăm sóc và mưu tính cùng hội quanh phần bản thân. Con hợp nghiên cứu, giảng dạy, tham mưu, y tế, dịch vụ dựa vào tích luỹ; điểm cần chăm là dễ lo nghĩ và chần chừ khi phải đối đầu trực diện.":"Your foundation leans to intellect, planning and expertise: stars of learning, caring and strategy gather around the self part. Research, teaching, advising, health care and services built on accumulation suit you; what to tend is a tendency to worry and hesitate when facing things head-on.",
+"Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con.":"Fill in the birth day, month and year above and the teacher will draw the chart at once. If you do not remember the birth hour, the teacher will not rush the chart, because a wrong hour makes a wrong chart. Tell the teacher the markers you remember, such as morning or evening, near which meal, and the teacher will narrow it down with you.",
+"Phần bản thân của con không có sao chính đứng riêng, thầy mượn sao phía đối diện để đọc: con dễ thích nghi theo môi trường, đi xa hoặc đổi môi trường thường mở đường hơn ở yên một chỗ, nhưng cần tự tạo nề nếp riêng để không bị cuốn theo người khác.":"Your self part has no main star of its own, so the teacher borrows the opposite stars to read it: you adapt easily to your surroundings, and going far or changing environment often opens the road more than staying put, but you need your own steady routine so others do not sweep you along.",
+" Thầy mời con đối chiếu một mốc thật trong đời, như năm đổi việc, năm chuyển nhà hay năm cưới, xem có khớp với chặng mười năm ở dưới không; khớp hay không con cứ nói thẳng khi hỏi thầy, thầy nghiệm lý cùng con chứ không bẻ nghĩa cho thành đúng.":" Compare one real milestone in your life, such as the year you changed jobs, moved house or married, with the ten-year stages below; whether it fits or not, say so plainly when you ask the teacher, who will test the reading with you rather than bend its meaning to make it fit.",
+"Nền của con thiên về ổn định và tổ chức: quanh phần bản thân, tiền bạc, công việc và môi trường bên ngoài đều có sao chủ về quản lý, giữ của và nâng đỡ. Con đi đường dài, xây hệ thống và giữ chữ tín thì bền hơn chạy theo cơ hội ngắn.":"Your foundation leans to stability and organisation: around self, money, work and the outside world stand stars of managing, keeping wealth and supporting. Going the long road, building systems and keeping your word lasts better than chasing short chances.",
+"Giờ Tý có hai đầu ngày khác nhau: 23:00–23:59 thầy tính ngày lập sang hôm sau, còn 00:00–00:59 thầy tính đúng ngày con ghi. Con ghi rõ giờ đúng là 23 giờ hay 0 giờ ở ô Giờ sinh đúng giúp thầy, thầy chưa lập khi chưa rõ điều này.":"The Zi hour has two different day ends: 23:00–23:59 counts as the next chart day, while 00:00–00:59 counts as the date you wrote. State clearly whether the exact hour is 23 or 0 in the exact birth hour box; the teacher will not draw it while this is unclear.",
+", con chưa nhớ giờ sinh. Chưa rõ giờ sinh thì thầy chưa lập lá số, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào.":", you do not remember the birth hour. Without a clear birth hour the teacher will not draw the chart, because a wrong hour makes a wrong chart. Ask someone who was present at the birth, or come back and tell the teacher whether it was light or dark, near which meal.",
+"</b>. Điểm chỉ để biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời người. Thầy làm tròn điểm thành số nguyên, vì đây chỉ là mức tham khảo, không phải số đo chính xác.":"</b>. The scores only show where to lean and where to slow down; they are not a verdict on a life. The teacher rounds them to whole numbers, because they are a guide, not an exact measure.",
+"Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.":"Your child is still young, so the teacher does not rank this part for them. What they need now is a steady routine, play, being listened to and being loved. When they are older, draw the chart again and the teacher will read this part then.",
+"Lời nói là công cụ chính của con: sao tranh biện đi cùng sao sáng rõ quanh phần bản thân, con hợp nghề dùng miệng và chữ, nhưng càng cần nói có chứng cứ, tránh thắng lời mà mất lòng người.":"Words are your main tool: a debating star walks with a bright clear star around the self part. Work using speech and writing suits you, but all the more you must speak with evidence, and avoid winning the argument while losing people's hearts.",
+"Hai sao giữ của và nâng đỡ cùng chiếu về phần bản thân từ phía tiền bạc, công việc: con thường được người có vị trí đỡ lời, cơm áo không đến nỗi chật vật nếu con giữ nhịp chi tiêu đều.":"Two stars of keeping wealth and support shine on the self part from the money and work sides: people of standing often speak up for you, and making a living need not be a struggle if you keep spending even.",
+"Con chưa rõ múi giờ nơi sinh nên thầy chưa lập lá số vội, vì quy đổi sai múi giờ là sai khoảng giờ sinh. Sinh ở Việt Nam thì con chọn múi giờ Việt Nam (UTC+7) ở ô trên rồi lập lại nhé.":"You are not sure of the birthplace time zone, so the teacher will not rush the chart, because converting with the wrong zone makes the birth hour range wrong. Born in Vietnam, choose Vietnam time (UTC+7) in the box above and draw again.",
+"Nền của con thuộc dạng vững và có chỗ dựa: hai sao chủ về tổ chức và giữ của cùng đứng ở phần bản thân, con hợp việc cần uy tín, giấy tờ và tích luỹ dần, không hợp đánh cược một lần.":"Your foundation is the solid, supported kind: two stars of organisation and keeping wealth stand together in the self part. Work needing credibility, paperwork and gradual accumulation suits you; a single all-in gamble does not.",
+". Thầy chưa lập lá số vội, vì sai giờ là sai cả lá số. Con hỏi lại người có mặt lúc sinh giúp thầy, hoặc quay lại trò chuyện kể thầy nghe lúc đó trời sáng hay tối, gần bữa cơm nào.":". The teacher will not rush the chart, because a wrong hour makes a wrong chart. Ask someone who was present at the birth, or come back and tell the teacher whether it was light or dark, near which meal.",
+". Con hợp môi trường cạnh tranh, việc mới, khởi nghiệp; điểm cần rèn là kiên nhẫn và quản trị cảm xúc, vì đời dễ nhiều chặng rẽ, càng về sau càng giữ được thành quả.":". Competitive settings, new work and starting ventures suit you; what to train is patience and managing emotion, because life brings many turns, and the later you go the better you keep what you gain.",
+"Việc con làm tiếp: một, xin bản giấy tờ và bảng chi phí bằng văn bản; hai, tự tính lại khoản còn lại sau khi góp và số tháng dự phòng; ba, trả lời dứt khoát trước ":"What to do next: one, ask for the paperwork and cost table in writing; two, recalculate what remains after contributing and the months of reserve; three, answer firmly before ",
+"Trong con có cả mặt hướng ra ngoài và mặt lặng bên trong cùng mạnh: ban ngày quyết đoán, lúc riêng lại cần yên tĩnh để hồi sức. Cân bằng hai nhịp này thì con bền.":"In you, an outward face and a quiet inner face are both strong: decisive by day, needing stillness in private to recover. Balance these two rhythms and you last.",
+" Con chưa cho thầy múi giờ nơi sinh, nên thầy lập theo đúng giờ con ghi, chưa quy đổi sang giờ Việt Nam. Sinh ngoài Việt Nam thì con chọn múi giờ rồi lập lại nhé.":" You have not given the birthplace time zone, so the teacher drew it by the hour as written, without converting to Vietnam time. Born outside Vietnam, choose the time zone and draw again.",
+"Phần tiền của con đang yếu, nên đường A chỉ đi khi giấy tờ rõ ràng ngay từ đầu và khoản dự phòng còn lại đủ giữ; thiếu một trong hai điều ấy thì thầy đổi chốt. ":"Your money part is weak, so path A only works when the paperwork is clear from the start and the remaining reserve is enough; missing either, the teacher changes the call. ",
+"Việc làm tiếp: một, đối chiếu một mốc thật đã qua với chặng mười năm tương ứng; hai, ghi rõ việc lớn định chốt vào năm nào kèm số tiền dự phòng; ba, cuối năm ":"What to do next: one, compare one real past milestone with its ten-year stage; two, write down which year the big matter will settle with the reserve amount; three, at the end of year ",
+" Lá số là nền để cân nhắc, không thay ai quyết định. Việc cụ thể trước mắt, con quay lại trò chuyện, thầy đối chiếu đúng nền này rồi xem việc nhỏ cùng con.":" The chart is a basis for weighing things up; it does not decide for anyone. For the concrete matter in front of you, come back and talk: the teacher will check it against this very foundation and look at the small matter with you.",
+"Máy này đang không cho thầy giữ nền lá số vừa lập. Con bấm Hỏi thầy thì kể lại giúp thầy ngày giờ sinh ở trên nhé, để thầy không lẫn sang người khác.":"This device is not letting the teacher keep the chart just drawn. When you tap Ask the teacher, please retell the birth date and hour above, so the teacher does not mix it up with someone else.",
+" Phần bản thân không có sao chính mà gặp dấu này thì phía đối diện chiếu rõ hơn, con đi xa hoặc đổi môi trường thường mở đường hơn ở yên một chỗ.":" With no main star in the self part and this mark present, the opposite side shines clearer; going far or changing environment often opens the road more than staying put.",
+"Chặng mười năm hiện tại của con hơi nặng nền, nhưng năm nay mở một cửa sổ thuận: việc cần quyết thì tranh thủ trong năm này, vẫn giữ đường lui.":"Your current ten-year stage rests on heavier ground, but this year opens a smooth window: matters needing a decision, use this year, while keeping a way back.",
+" Bé còn nhỏ nên thầy không xếp hạng chuyện hôn nhân, tiền bạc và nghề nghiệp cho bé. Thầy xem sinh hoạt, sở thích và cách bé giao tiếp trước.":" Your child is still young, so the teacher does not rank marriage, money or career for them. The teacher looks first at daily routine, interests and how they communicate.",
+" cho bé thử vẽ, hát, xếp hình, vận động ngoài trời và kể chuyện. Bé tự quay lại trò nào nhiều lần, đó là chỗ người lớn nên nuôi dưỡng trước.":" let your child try drawing, singing, building, outdoor play and storytelling. Whichever game they return to again and again is where adults should nurture first.",
+" Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.":" Please call emergency services now, or call someone close to come to you right now. You do not have to bear this alone. This part is free, with no points deducted.",
+"Con đã ghi phút nhưng chưa ghi giờ sinh đúng. Con ghi thêm giờ (0 đến 23) ở ô bên cạnh, hoặc xoá phút và chọn khoảng giờ sinh giúp thầy nhé.":"You entered a minute but not the exact birth hour. Add the hour (0 to 23) in the next box, or clear the minute and choose a birth hour range.",
+"Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ đâu nhé.":"The teacher lists all twelve stages so every age has its stage. The last age in the list is not a lifespan, mind you.",
+"Chặng mười năm và năm nay của con cùng cần chăm: con ưu tiên giữ sức, giữ tiền dự phòng và giấy tờ rõ ràng, hoãn việc mạo hiểm lớn.":"Your ten-year stage and this year both need care: put keeping your strength, your reserve money and clear paperwork first, and postpone big risky ventures.",
+"Chặng mười năm hiện tại của con là nền tốt, riêng năm nay có chỗ chậm lại: con giữ nhịp, đừng vì một năm chậm mà đổi cả hướng dài.":"Your current ten-year stage is a good foundation, though this year has a slow patch: keep your rhythm and do not change a long direction because of one slow year.",
+" sao gây va chạm cùng hội: con cần tránh quyết lúc nóng, giấy tờ và lời hứa nên ghi rõ, đi chậm ở chặng đầu thì chặng sau nhẹ.":" clashing stars gathered: avoid deciding while heated, write paperwork and promises down clearly, and go slowly in the first stage so the next is lighter.",
+" cố định giờ đi ngủ trong tuần này, dành mỗi ngày một khoảng chơi không điện thoại cùng bé, và khen đúng việc bé vừa làm tốt.":" fix the bedtime this week, set aside phone-free play together every day, and praise the exact thing your child just did well.",
+" nghe bé nói hết câu, hỏi lại điều bé vừa kể và cho bé chơi với bạn cùng lứa. Bé được nghe đủ sẽ dạn nói và biết chờ lượt.":" listen to the whole sentence, ask about what they just told you, and let them play with children their age. A child who is heard enough speaks up and learns to wait their turn.",
+"Nền việc và người đồng hành trong lá số đang yếu hơn nền tiền, nên con giữ tiền và giữ việc chính trước thì chắc tay hơn. ":"The work and companions foundation in the chart is weaker than the money foundation, so keeping your money and your main job first is the surer hand. ",
+" mọi giấy tờ, số liệu và cam kết đều rõ ràng, kiểm chứng được, khi ấy con cứ đổi sang đường A, thầy không giữ chốt cũ. ":" all paperwork, figures and commitments are clear and verifiable; then switch to path A, the teacher will not hold the old call. ",
+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.":" years old this year, still young, so the teacher looks at routine, interests and communication first, and does not rank marriage, money or career.",
+"Nhịp đời có phần ép bản mệnh của con: con trưởng thành qua thử thách, chọn việc vừa sức và có người đỡ thì đi xa hơn.":"Life's rhythm somewhat presses on your birth element: you mature through trials; choose work within your strength and with someone supporting you, and you go further.",
+"Con chọn giúp thầy Nam hay Nữ ở trên nhé, vì lá số nam và nữ đi khác nhau. Thầy chưa lập lá số khi chưa rõ điều này.":"Please choose Male or Female above, because male and female charts run differently. The teacher will not draw the chart while this is unclear.",
+"Bản mệnh của con nuôi nhịp đời: con hay phải bỏ công trước, thành quả đến sau, nên giữ sức và đừng ôm hết một mình.":"Your birth element nourishes life's rhythm: you often put in the work first and results come after, so keep your strength and do not carry it all alone.",
+"Tiền đến từ việc đều đặn hơn là may rủi. Giữ một quỹ dự phòng riêng sẽ giúp lòng yên hơn khi việc bất ngờ tới.":"Money comes from steady work more than luck. A separate reserve fund keeps your heart calmer when something unexpected arrives.",
+". Điều này thường nghĩa là phần này chịu ảnh hưởng nhiều từ bên ngoài, chủ động tạo nề nếp riêng thì tốt hơn.":". This usually means this part is strongly shaped from outside, so building your own steady routine serves you better.",
+" mà giấy tờ phần vốn, lãi lỗ, rút vốn và bảng chi phí vẫn chưa đủ để con kiểm, đó là dấu giữ nguyên đường B. ":" the paperwork on capital, profit and loss, withdrawal and costs is still not enough for you to check; that is the sign to keep path B. ",
+" giữ giờ ngủ, giờ ăn và giờ chơi đều đặn mỗi ngày. Bé ngủ đủ thì ban ngày tỉnh táo, ít cáu và học nhanh hơn.":" keep sleep, meals and play at regular times every day. A child who sleeps enough is alert by day, less fretful and learns faster.",
+"Nền của con thuộc dạng dám đổi và khai phá: phần bản thân, tiền bạc, công việc gắn với bộ sao thích thay đổi":"Your foundation is the daring, pioneering kind: self, money and work are tied to a set of stars that love change",
+" đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa tới.":" is in the future; that day has not come yet. Please check again. The teacher will not draw a chart from a day that has not arrived.",
+"Bản mệnh của con thắng nhịp đời: con tự tạo được đường đi, nhưng cần tránh cứng quá mà mất người đồng hành.":"Your birth element overcomes life's rhythm: you can make your own road, but avoid being so rigid that you lose your companions.",
+"Nền tiền, việc và người đồng hành của con đủ thuận để con đi đường A, miễn là giấy tờ rõ ràng ngay từ đầu. ":"Your money, work and companions foundation is smooth enough for path A, provided the paperwork is clear from the start. ",
+"Con cho thầy biết thầy gọi người này là gì nhé, ví dụ bé Lan hoặc mẹ, để thầy không lẫn với người khác.":"Tell the teacher what to call this person, for example Lan or Mum, so they are not mixed up with anyone else.",
+"Hình con vật là con giáp của cung. Độ sáng sao: M rất sáng · V sáng · Đ khá sáng · B bình hoà · H mờ. ":"The animal picture is the palace's zodiac sign. Star brightness: M very bright · V bright · Đ fairly bright · B even · H dim. ",
+" giấy tờ phần vốn, lãi lỗ, rút vốn và bảng chi phí rõ ràng, kiểm chứng được, đó là dấu đi đường A năm ":" the paperwork on capital, profit and loss, withdrawal and costs is clear and verifiable; that is the sign to take path A in year ",
+"Người lớn dựa vào phần thuận của bé để nuôi dưỡng, chăm phần yếu bằng thói quen nhỏ đều đặn mỗi ngày.":"Adults, lean on your child's smooth parts to nurture them, and tend the weaker parts with small daily habits.",
+"Chặng mười năm và năm nay của con cùng thuận: đây là khoảng con nên dấn thêm một bước đã chuẩn bị kỹ.":"Your ten-year stage and this year run smooth together: this is a stretch where you should take one more well-prepared step.",
+" đưa đủ giấy tờ ghi rõ phần vốn, phần lãi lỗ và cách rút vốn, kèm bảng chi phí thật để con kiểm được":" provides full paperwork stating the capital share, profit and loss share and how capital can be withdrawn, with a real cost table you can check",
+" đi được, nhưng chính chỗ vướng ấy là nơi phải rõ ràng nhất, rõ rồi thì phần này lại thành chỗ dựa.":" you can move forward, but that very tangle is where things must be clearest; once clear, this part becomes a support.",
+" giấy tờ phần vốn, lãi lỗ, rút vốn và bảng chi phí rõ ràng, kiểm chứng được, đó là dấu đi đường A. ":" the paperwork on capital, profit and loss, withdrawal and costs is clear and verifiable; that is the sign to take path A. ",
+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng ":" . A chart has only twelve months, so the teacher is clear about it: days 1 to 15 of the leap month follow month ",
+". Thầy chốt nhịp theo đúng các năm con hỏi ở mục Đại vận phía trên, con đọc hai mục cùng nhau nhé.":". The teacher settles the timing by the very years you asked about in the ten-year stages above; read the two sections together.",
+"Bé còn nhỏ, phần này thầy chưa luận. Điều bé cần lúc này là được yêu thương và an toàn trong nhà.":"Your child is still young, so the teacher does not read this part yet. What they need now is love and safety at home.",
+"Thuận và vướng cùng nằm ở một phần, nên đây không phải chỗ tốt hẳn hay xấu hẳn: có người đỡ thì ":"Smooth and tangled sit in the same part, so this is neither wholly good nor wholly bad: with someone supporting you, ",
+" đưa đủ giấy tờ ghi rõ phần vốn, phần lãi lỗ, cách rút vốn và bảng chi phí thật để con kiểm được":" provides full paperwork stating the capital share, profit and loss share, how capital can be withdrawn and a real cost table you can check",
+" sao đỡ cùng hội): con dễ gặp người giúp đúng lúc, nhất là khi con chủ động nhờ và giữ chữ tín.":" supporting stars gathered): help tends to arrive at the right moment, especially when you ask proactively and keep your word.",
+"; hai, đối chiếu một mốc thật đã qua với chặng mười năm tương ứng; ba, trả lời dứt khoát trước ":"; two, compare one real past milestone with its ten-year stage; three, answer firmly before ",
+"giấy tờ và số liệu thật của việc đi ngược hẳn nhịp trên, rõ ràng và kiểm chứng được trước khi ":"the real paperwork and figures of the matter go clearly against the rhythm above, verifiable before ",
+"Bạn chơi cùng lứa quan trọng với bé. Chọn bạn hiền, chơi an toàn và có người lớn trông chừng.":"Playmates their own age matter to your child. Choose gentle friends, safe play and an adult watching over.",
+"Với bé, việc chính lúc này là học và chơi. Cho bé thử nhiều trò, xem bé thích trò nào nhất.":"For your child, the main work now is learning and play. Let them try many games and see which they love most.",
+"Nhịp đời nâng bản mệnh của con: hoàn cảnh thường nuôi con lớn dần, con càng đi càng có nền.":"Life's rhythm lifts your birth element: circumstances tend to nourish your growth, and the further you go the firmer your foundation.",
+"Bé thích vẽ, hát, xếp hình hay kể chuyện đều là dấu hiệu tốt. Cho bé chơi tự do mỗi ngày.":"Drawing, singing, building or storytelling are all good signs. Let your child play freely every day.",
+" chậm lại trước khi chốt, ghi rõ điều đã hứa và tránh quyết lúc đang nóng hay đang mệt.":" slow down before settling anything, write down what was promised, and avoid deciding while heated or tired.",
+"Bản mệnh và nhịp đời của con cùng một tính chất: con đi đều, hợp việc bền bỉ một hướng.":"Your birth element and life's rhythm share one nature: you move evenly and suit persistent work in one direction.",
+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.":" is not on the calendar; please check again. The teacher will not draw a chart from an incorrect date.",
+", không lặp lại ở đây. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào nền cung ":", and does not repeat them here. The Body part speaks of what you build with your own hands later on: leaning on the foundation of the ",
+"Bé ra ngoài chơi, gặp bạn mới sẽ dạn dĩ hơn. Người lớn đi cùng và để ý chỗ đông người.":"Playing outside and meeting new friends makes your child braver. Adults should go along and watch crowded places.",
+" giấy tờ và số liệu vẫn chưa rõ, khi ấy con đổi sang đường B, thầy không giữ chốt cũ. ":" the paperwork and figures are still unclear; then switch to path B, the teacher will not hold the old call. ",
+" đều rõ ràng, kiểm chứng được, khi ấy con cứ đổi sang đường A, thầy không giữ chốt cũ":" are clear and verifiable; then switch to path A, the teacher will not hold the old call",
+"giữ nhịp chặng đang ở, việc đã chuẩn bị kỹ thì làm, việc còn mơ hồ thì chưa chốt vội":"keep the rhythm of the current stage; do what is well prepared, and do not rush to settle what is still vague",
+" giấy tờ và số liệu vẫn chưa rõ, khi ấy con đổi sang đường B, thầy không giữ chốt cũ":" the paperwork and figures are still unclear; then switch to path B, the teacher will not hold the old call",
+"Bé lớn lên bằng thói quen nhỏ lặp lại đều, người lớn làm mẫu trước rồi bé theo sau.":"Your child grows through small repeated habits; adults model first and the child follows.",
+"Bé dựa nhiều vào cha mẹ và người chăm sóc. Hỏi han, ôm bé và nghe bé nói mỗi ngày.":"Your child leans heavily on parents and carers. Check in, hug them and listen to them every day.",
+"Giờ sinh đúng phải từ 0 đến 23 giờ, phút từ 0 đến 59. Con kiểm lại giúp thầy nhé.":"The exact birth hour must be from 0 to 23, the minute from 0 to 59. Please check again.",
+"Anh chị em và bạn ngang hàng giúp nhau bền hơn khi tiền bạc rõ ràng ngay từ đầu.":"Siblings and peers help each other more lastingly when money is clear from the start.",
+"Bé chưa cần lo chuyện tiền. Dạy bé giữ đồ của mình và biết chờ tới lượt là đủ.":"Your child need not worry about money yet. Teaching them to look after their things and wait their turn is enough.",
+"Khoản góp đã quá nửa số tiền con dành được, nên thầy chốt đường giữ tiền trước":"The contribution is more than half of what you set aside, so the teacher settles on keeping the money first",
+"/10 nên dù đi năm nào con cũng chỉ chốt khi giấy tờ và tiền dự phòng kiểm được":"/10, so whichever year you go, only settle when the paperwork and reserve money can be checked",
+" chậm, dễ đổi hướng một lần rồi mới thông; đây là nhịp đi, không phải án xấu.":" slow, likely changing direction once before the road opens; this is a rhythm of travel, not a bad sentence.",
+"Thầy chưa lập được lá số từ dữ kiện này, con kiểm lại ngày giờ giúp thầy nhé.":"The teacher could not draw a chart from these details; please check the date and hour again.",
+". Chỗ vướng không phải án xấu, nó chỉ là nơi con cần đi chậm và rõ ràng hơn.":". The tangled place is not a bad sentence; it is simply where you need to go slower and be clearer.",
+" Khoảng giờ quy đổi bắt đầu từ 23 giờ nên ngày lập lá số tính sang hôm sau: ":" The converted range begins at 23 o'clock, so the chart day counts as the next day: ",
+"Công việc hợp khi con rõ vai trò, giấy tờ minh bạch, không ôm hết một mình.":"Work suits you when your role is clear, the paperwork is transparent, and you do not carry it all alone.",
+" triệu mỗi tháng, giữ đường B con vẫn tích thêm được mà không khoá tiền. ":" million a month; keeping path B you still save more without locking the money up. ",
+" của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. ":" palace, step by steady step, deciding more for yourself as time goes on. ",
+"Bé cần một nề nếp đều đặn mỗi ngày: giờ ngủ, giờ ăn và giờ chơi rõ ràng.":"Your child needs a steady daily routine: clear times for sleep, meals and play.",
+"nhịp năm ấy ngang năm kia nên thầy ưu tiên năm gần hơn khi giấy tờ đã rõ":"that year's rhythm equals the other, so the teacher favours the nearer year once the paperwork is clear",
+"Con dựa vào phần thuận để đi, chăm phần yếu bằng thói quen nhỏ đều đặn.":"Lean on the smooth parts to move forward, and tend the weaker parts with small steady habits.",
+"Bạn bè, đồng nghiệp đông nhưng con chọn người đáng tin để gửi việc lớn.":"Friends and colleagues are many, but choose trustworthy people for the big matters.",
+"Bé yên lòng khi nhà êm ấm, người lớn nói nhỏ nhẹ và giữ lời hứa với bé.":"Your child feels secure when home is warm, adults speak gently and keep their promises.",
+"Chỗ ngủ và góc học gọn gàng, yên tĩnh giúp bé ngủ sâu và tập trung hơn.":"A tidy, quiet sleeping place and study corner help your child sleep deeply and focus better.",
+"Chơi cùng anh chị em và bạn ngang tuổi giúp bé học chia sẻ và chờ lượt.":"Playing with siblings and children their age teaches your child to share and wait their turn.",
+"Ngày tháng năm sinh con cho thầy chưa đúng, con kiểm lại giúp thầy nhé.":"The birth day, month and year you gave are not right; please check again.",
+"Con giữ một việc chính làm cho chắc, đừng đổi hướng vì lời người khác.":"Keep one main line of work and do it solidly; do not change direction because of other people's words.",
+"Phần đời sau này con tự tay gây dựng nhiều hơn, cứ đi từng bước vững.":"Later in life you build more with your own hands; just go step by steady step.",
+"Cha mẹ và người nâng đỡ là chỗ dựa; con hỏi han đều, đừng để xa cách.":"Parents and those who support you are a foundation; keep in touch regularly and do not let distance grow.",
+"Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.":"Read it to weigh things up; the teacher does not claim to know for certain what will happen.",
+". Ba phần cùng nhóm thuận thì phần này được nâng theo, và ngược lại.":". When the three parts of the group run smooth, this part is lifted with them, and the reverse holds too.",
+"Giữ giấc ngủ đủ, ăn đúng bữa và vận động ngoài trời mỗi ngày cho bé.":"Keep enough sleep, regular meals and outdoor movement every day for your child.",
+" không đưa được giấy tờ ghi rõ phần vốn, phần lãi lỗ và cách rút vốn":" cannot provide paperwork stating the capital share, profit and loss share and how capital can be withdrawn",
+" không có sao chính đứng riêng, nên thầy xem thêm phía đối diện là ":" has no main star of its own, so the teacher also reads the opposite side, ",
+"Ra ngoài con gặp người và cơ hội mới, nhưng chọn lọc người đi cùng.":"Going out brings new people and chances, but choose carefully who walks with you.",
+"Lòng yên thì việc sáng; con dành thời gian nghỉ và gần người thân.":"A calm heart makes matters clear; give yourself rest and time near those you love.",
+"Con chăm giấc ngủ và sức khoẻ đều đặn, mệt kéo dài thì gặp bác sĩ.":"Look after sleep and health steadily; if tiredness drags on, see a doctor.",
+"Thầy chốt nhịp thời gian theo đúng hai năm con hỏi: nghiêng đường ":"The teacher settles the timing by the two years you asked about: leaning to path ",
+"Hôn nhân bền khi hai người nói rõ nhu cầu, nhường nhau lúc nóng.":"Marriage lasts when both people state their needs plainly and yield to each other in heated moments.",
+"Việc làm tiếp: một, xin bản giấy tờ và bảng chi phí bằng văn bản":"What to do next: one, ask for the paperwork and cost table in writing",
+"Ngày âm con cho thầy chưa khớp lịch, con kiểm lại giúp thầy nhé.":"The lunar date you gave does not match the calendar; please check again.",
+" càng cần giữ nề nếp riêng, không để việc trôi theo người khác.":" the more you need your own steady routine, not letting matters drift with other people.",
+"Số nhỏ góc phải là tuổi bắt đầu giai đoạn mười năm ở cung đó. ":"The small number at the right is the age the ten-year stage begins in that palace. ",
+"Dấu Tuần ở đây thường nhẹ lúc trẻ, rõ hơn về sau: càng về sau ":"The Tuan mark here is usually light in youth and clearer later: the further you go, ",
+" chậm và hay đứt quãng, qua khoảng ba mươi tuổi thì nhẹ dần; ":" slow and broken up; past about thirty it gradually lightens; ",
+"Dấu Tuần ở đây lúc trẻ thường chưa rõ, về sau mới thành nếp: ":"The Tuan mark here is usually unclear in youth and only later becomes a pattern: ",
+" chưa đưa ra giấy cho con kiểm, mà con đang ngại hỏi thẳng?":" not yet put on paper for you to check, that you are hesitant to ask about directly?",
+" mà giấy tờ phần vốn, lãi lỗ, rút vốn và bảng chi phí phía ":" the paperwork on capital, profit and loss, withdrawal and costs from ",
+" vẫn chưa đủ để con kiểm, đó là dấu giữ nguyên đường B năm ":" is still not enough for you to check; that is the sign to keep path B in year ",
+"Nhà cửa hợp gây dựng dần, kiểm giấy tờ kỹ trước khi quyết.":"A home suits gradual building; check the paperwork carefully before deciding.",
+" yên ổn hẳn và cơ hội lớn đến kèm giấy tờ rõ ràng, khi ấy ":" part is fully settled and a big chance arrives with clear paperwork; then ",
+" — thầy để ẩn khi bé còn nhỏ, chạm để mở nếu con thật cần":" — kept hidden while your child is young; tap to open if you truly need it",
+". Thầy lập lá số dựa đúng nền này, luận bằng lời thường.":". The teacher drew the chart on exactly this basis and reads it in plain words.",
+"Con cái và sáng tạo cần kiên nhẫn; đừng ép kết quả sớm.":"Children and creative work need patience; do not force results early.",
+" triệu, và chỉ tính được khi tiền chia về thật đúng hẹn":" million, and only counts if the share truly arrives on time",
+" nhìn lại dấu hiệu trên rồi mới quyết việc của năm tới.":" look back at the signs above before deciding next year's matter.",
+" Sinh vào 23 giờ nên ngày lập lá số tính sang hôm sau: ":" Born in the 23 o'clock hour, so the chart day counts as the next day: ",
+"Con sửa xong rồi bấm “Lập lá số cho con” giúp thầy nhé.":"When you have finished correcting it, tap “Draw my chart” for the teacher.",
+" triệu mỗi tháng, giữ đường B con vẫn tích thêm được. ":" million a month; keeping path B you still save more. ",
+" chuẩn bị giấy tờ, số liệu và tiền dự phòng cho chắc":" prepare the paperwork, figures and reserve money properly",
+"Quanh phần bản thân của con có nhiều sao nâng đỡ (":"Around your self part are many supporting stars (",
+" Con đừng tự so mình với người đi thẳng một đường.":" Do not compare yourself with people who travel one straight road.",
+" ngày con ạ, con kiểm lại ngày sinh giúp thầy nhé.":" days; please check the birth date again.",
+" để đi, chăm phần yếu bằng thói quen nhỏ đều đặn.":" to move forward, and tend the weaker parts with small steady habits.",
+", thầy đã quy đổi về giờ Việt Nam là khoảng giờ ":", converted by the teacher to the Vietnam hour range ",
+", từ ngày 16 an theo tháng kế tiếp. Sinh ngày ":", from day 16 it follows the next month. Born on day ",
+"Điều kiện duy nhất để thầy đổi nhịp chốt này: ":"The one condition for the teacher to change this timing call: ",
+", con xét lại số tiền rồi mới tính đường A. ":", reconsider the amount before counting on path A. ",
+", con xét lại số tiền rồi mới tính đường A":", reconsider the amount before counting on path A",
+"việc lớn chưa chuẩn bị kỹ thì để sang năm ":"a big matter not yet well prepared should wait until year ",
+"Dấu Triệt ở đây thường làm chặng đầu của ":"The Triet mark here often makes the first stage for ",
+" nhuận con ạ, con kiểm lại giúp thầy nhé.":"; please check again.",
+" đừng lấy chặng đầu làm thước đo cả đời.":" do not take the first stage as the measure of a whole life.",
+" cứ tích luỹ đều, đừng vội kết luận sớm.":" just accumulate steadily and do not rush to early conclusions.",
+" triệu đã quá nửa số tiền con dành được ":" million is more than half of what you set aside, ",
+" cứ nắm cơ hội, thầy không giữ nhịp cũ. ":" take the chance, the teacher will not hold the old rhythm. ",
+", giờ sinh con nhớ được đang ở khoảng: ":", the birth hour you remember falls in the range: ",
+", nên sao trong cung thầy luận ở phần ":", so the teacher reads its stars in the ",
+", các sao này đang sáng nên sức bật rõ":", and these stars are bright, so the spring in you is clear",
+", phần việc riêng của năm nay rơi vào ":", this year's own work falls in ",
+", phần việc riêng của năm tới rơi vào ":", next year's own work falls in ",
+"việc đã chuẩn bị kỹ thì làm trong năm ":"a well-prepared matter should be done in year ",
+" mọi giấy tờ, số liệu và cam kết phía ":" all paperwork, figures and commitments from ",
+" · lượt đầu miễn phí, hỏi thêm 10 điểm":" · first turn free, follow-ups 10 points",
+"Điều kiện duy nhất để thầy đổi chốt: ":"The one condition for the teacher to change this call: ",
+", thầy đã quy đổi về giờ Việt Nam là ":", converted by the teacher to Vietnam time ",
+"/10), việc riêng của năm ấy rơi vào ":"/10), that year's own work falls in ",
+") nên thầy chốt đường giữ tiền trước":") so the teacher settles on keeping the money first",
+"Chạm một cung để đọc luận chi tiết.":"Tap a palace to read its detailed reading.",
+" đã nêu, không để việc treo qua hạn":" named, and do not let the matter hang past the deadline",
+" Ngày sinh thầy dùng để lập lá số: ":" Birth date the teacher used for the chart: ",
+"Bốn dấu ấn của năm sinh của con: ":"The four marks of your birth year: ",
+"Thầy dựa trên nền lá số của con: ":"The teacher bases this on your chart: ",
+"Dấu hiệu luận đúng: tới cuối năm ":"Sign the reading is right: by the end of year ",
+"khoảng trống cần lấp bằng thực tế":"a gap to fill with reality",
+"</b> để con so nhịp: nổi bật là ":"</b>, for comparing the rhythm: stands out as ",
+" phải chăm nhiều nhất, còn phần ":" must take the most care, while the ",
+"Tuổi bắt đầu giai đoạn mười năm":"Age the ten-year stage begins",
+"Phần gây dựng về sau của con ở ":"What you build later in life sits in ",
+"% khoản dành được) thì còn lại ":"% of what you set aside), leaving ",
+" Khoảng giờ ở nơi sinh theo UTC":" Birthplace hour range UTC",
+"Thầy đã dựa vào những điều này":"What the teacher based this on",
+"</b>. Phần cần chăm hơn là <b>":"</b>. The part needing more care is <b>",
+"anh chị em và người ngang hàng":"siblings and peers",
+", không để việc treo qua hạn. ":", and do not let the matter hang past the deadline. ",
+" bắt đầu rõ dần sang năm tới. ":" part begins to clear into next year. ",
+" nên lá số này an theo tháng ":", so this chart follows month ",
+"thế quyết định và trách nhiệm":"decision-making weight and responsibility",
+"tiền bạc và cách con giữ tiền":"money and how you keep it",
+" nổi bật nhất, nền chặng này ":" part stands out most, this stage's foundation is ",
+"So đúng hai năm con hỏi: năm ":"Comparing the two years you asked about: year ",
+", và trả lời dứt khoát trước ":", and answer firmly before ",
+", không để việc treo qua hạn.":", and do not let the matter hang past the deadline.",
+"đi xa và môi trường bên ngoài":"going far and the outside world",
+"sức khoẻ và điều cần chăm sóc":"health and what needs care",
+"Sinh hoạt và sở thích của bé":"Your child's routine and interests",
+"Việc người lớn nên làm ngay:":"What adults should do now:",
+"Đỏ là chỗ cần lưu ý, sao xấu":"Red marks places to watch and difficult stars",
+"Quanh phần bản thân cũng có ":"Around the self part there are also ",
+"Tính theo số con kể: con có ":"By the numbers you gave: you have ",
+" Giờ sinh theo giờ Việt Nam.":" Birth hour in Vietnam time.",
+"Con gọi cấp cứu 115 ngay nhé":"Call emergency services now (115 in Vietnam)",
+", chạm để đọc luận chi tiết":", tap to read the detailed reading",
+"chậm rãi, hay vướng mắc nhỏ":"slow, prone to small tangles",
+"chỗ hay vướng, cần gỡ chậm":"the place that often tangles and needs slow untying",
+"Thầy chốt: con chọn đường ":"The teacher settles it: choose path ",
+"Dấu hiệu luận đúng: trước ":"Sign the reading is right: before ",
+"nhịp năm ấy thuận hơn năm ":"that year's rhythm is smoother than year ",
+"Thầy chốt nhịp thời gian: ":"The teacher settles the timing: ",
+"Xanh là chỗ thuận, sao đỡ":"Green marks smooth places and supporting stars",
+"đường tiền và duyên thuận":"the road of money and good affinity runs smooth",
+"Dấu hiệu luận sai: trước ":"Sign the reading is wrong: before ",
+" vì nhịp năm tới chậm hơn":" because next year's rhythm is slower",
+"bạn bè và người đồng hành":"friends and companions",
+"danh tiếng, được ghi nhận":"reputation, recognition",
+"Dấu hiệu luận đúng: tới ":"Sign the reading is right: by ",
+"; chặng tuổi đang ở nền ":"; the current age stage's foundation is ",
+" Giờ ở nơi sinh theo UTC":" Birthplace time UTC",
+"điều may mắn và lòng con":"good fortune and your heart",
+"Dựa vào phần thuận của ":"Lean on the smooth parts of ",
+"Vận năm nay và 12 tháng":"This year and the 12 months",
+"Dấu hiệu luận sai: tới ":"Sign the reading is wrong: by ",
+"Dấu hiệu luận sai: năm ":"Sign the reading is wrong: in year ",
+"Lá số này thầy lập cho ":"This chart is drawn for ",
+" Âm lịch của ngày lập: ":" Lunar date of the chart day: ",
+"cha mẹ và người nâng đỡ":"parents and supporters",
+"người nâng đỡ thầm lặng":"a quiet supporter",
+"Phần này gắn chặt với ":"This part is closely tied to ",
+"danh tiếng và học hành":"reputation and learning",
+"Việc con đang cân nhắc":"The matter you are weighing",
+" (đường A) nổi bật là ":" (path A) stands out as ",
+" (đường B) nổi bật là ":" (path B) stands out as ",
+"Hỏi thầy về lá số của ":"Ask the teacher about the chart of ",
+"công việc và sự nghiệp":"work and career",
+"quyết liệt, dễ va chạm":"fierce, easily clashing",
+"cẩn trọng điều bất ngờ":"care with the unexpected",
+"Phụ lục thống kê cung":"Appendix: palace scores",
+"Ngày sinh dương lịch ":"Solar birth date ",
+" triệu, đường A dùng ":" million, path A uses ",
+"; chặng kế tiếp tuổi ":"; the next stage, ages ",
+". Ngày sinh con ghi: ":". Birth date you gave: ",
+". Phần cần chăm hơn: ":". Parts needing more care: ",
+"Hỏi thầy về lá số này":"Ask the teacher about this chart",
+"thanh nhã, được trọng":"refined, respected",
+"Phần thuận nhất của ":"The smoothest part for ",
+" tháng mới hoàn vốn ":" months to repay the ",
+"hạn con phải trả lời":"the deadline you must answer by",
+"Thầy hỏi con: trước ":"The teacher asks you: before ",
+", đừng chờ sang năm ":", do not wait until year ",
+"Dấu hiệu luận đúng: ":"Sign the reading is right: ",
+". Giờ sinh con ghi: ":". Birth hour you gave: ",
+"quyết đoán, tiền bạc":"decisive, money-minded",
+"tài hoa, lời nói mềm":"talent, soft words",
+"học hành, giấy tờ rõ":"study, clear paperwork",
+"buông bỏ, trống trải":"letting go, emptiness",
+"Lời khuyên của thầy":"The teacher's advice",
+"Đại vận từng 10 năm":"Ten-year stages",
+" (chặng con đang ở)":" (the stage you are in)",
+"Vì sao có điểm này?":"Why this score?",
+" đang ở chặng tuổi ":" is in the age stage ",
+" mới chốt, năm nay ":" to settle; this year ",
+"Dấu hiệu luận sai: ":"Sign the reading is wrong: ",
+"Thầy ở đây với con.":"The teacher is here with you.",
+"con cái và sáng tạo":"children and creativity",
+"hôn nhân và đối tác":"marriage and partnership",
+"trợ giúp, công bằng":"helping, fair",
+"người giúp bên cạnh":"a helper beside you",
+"gặp người dẫn đường":"meeting a guide",
+"di chuyển, thay đổi":"moving, changing",
+"nóng vội, bùng phát":"hasty, flaring up",
+"lặng lẽ, ít chia sẻ":"quiet, sharing little",
+"đứt đoạn, đổi hướng":"broken off, changing direction",
+"Bình hoà, cần chăm":"Even, needs care",
+" Phần thuận nhất: ":" Smoothest parts: ",
+"người thân của con":"your family member",
+"mưu trí, linh hoạt":"resourceful, flexible",
+"ôn hoà, hưởng phúc":"gentle, enjoying blessings",
+"nguyên tắc, đam mê":"principled, passionate",
+"sâu lắng, tích luỹ":"deep, accumulating",
+"lời nói, phân tích":"words, analysis",
+"niềm vui, tin mừng":"joy, glad tidings",
+"hao hụt, thử thách":"loss, trials",
+"Nền lá số của con":"The foundation of your chart",
+"</b>: nổi bật là ":"</b>: stands out as ",
+"Con không nhớ giờ":"I do not remember the hour",
+"dẫn dắt, tự trọng":"leading, self-respecting",
+"che chở, phúc thọ":"sheltering, blessed longevity",
+"giữ của, tích luỹ":"keeping wealth, accumulating",
+" âm: nổi bật là ":" (lunar): stands out as ",
+" triệu mỗi tháng":" million a month",
+" năm nay khoảng ":" is about ",
+" không có tháng ":" has no leap month ",
+"nhà cửa và chỗ ở":"home and dwelling",
+"giữ nền, ổn định":"keeping the foundation, stable",
+"mạnh mẽ, độc lập":"strong, independent",
+"quý nhân âm thầm":"a quiet benefactor",
+"tin vui tình cảm":"happy news in love",
+"âm ỉ, khó nói ra":"smouldering, hard to say",
+"an vị, được nâng":"settled, lifted up",
+"vụn vặt, hao tâm":"trifles, wearing on the heart",
+"Cần lưu ý nhiều":"Needs much care",
+"Sao trong cung:":"Stars in this palace:",
+"Điểm cần chăm: ":"Needs care: ",
+"Khoản hứa chia ":"The promised share of ",
+", điều gì phía ":", what has ",
+"), chưa rõ phút":") , exact minute not known",
+"cho đi, rõ ràng":"giving, clear",
+"ham học, đa tài":"eager to learn, many-talented",
+"đổi mới, phá cũ":"renewing, breaking the old",
+"nâng đỡ, vị thế":"support, standing",
+", đối diện là ":", opposite ",
+" triệu còn dư ":" million leaves ",
+"hạn con đã nêu":"the deadline you named",
+"thích một mình":"liking solitude",
+"Mục lục lá số":"Chart contents",
+": nổi bật là ":": stands out as ",
+"vô chính diệu":"no main star",
+"Vô chính diệu":"No main star",
+"Thân cư cung ":"The Body palace sits in ",
+"tiền thuê nhà":"rent",
+", tháng nhuận":", leap month",
+"Âm lịch của ":"Lunar date of ",
+"LÁ SỐ ĐÃ LẬP":"YOUR CHART IS DRAWN",
+" · Chủ Thân ":" · Body lord ",
+"Thuỷ nhị cục":"Water, second bureau",
+" của con có ":" part of yours has ",
+" nằm ở phần ":" sits in the ",
+"bản thân con":"yourself",
+", đủ khoảng ":", enough for about ",
+" cần khoảng ":" needs about ",
+" nổi bật là ":" stands out as ",
+"duyên gặp gỡ":"affinity in meetings",
+"Sinh tháng ":"Born in leap month ",
+" · âm lịch ":" · lunar ",
+" · Thân cư ":" · Body palace in ",
+" · tuổi âm ":" · lunar age ",
+"Mộc tam cục":"Wood, third bureau",
+"Thổ ngũ cục":"Earth, fifth bureau",
+"Hoả lục cục":"Fire, sixth bureau",
+"chi cố định":"fixed costs",
+" triệu trừ ":" million minus ",
+"hạn con nêu":"the deadline you named",
+" trước, vì ":" first, because ",
+"%, còn lại ":"%, leaving ",
+" Nơi sinh: ":" Place of birth: ",
+"khoảng giờ ":"hour range ",
+" nhuận năm ":" of year ",
+"Trường Sinh":"Chang Sheng",
+"Sinh hoạt:":"Routine:",
+"Giao tiếp:":"Communication:",
+"Lời khuyên":"Advice",
+"Kim tứ cục":"Metal, fourth bureau",
+"ĐIỀN TRẠCH":"PROPERTY",
+"Điền Trạch":"Property",
+"điền trạch":"property",
+" phía trên":" section above",
+" phía dưới":" section below",
+", dù phía ":", even if ",
+"/10); năm ":"/10); year ",
+"khoản góp ":"the contribution of ",
+"dương lịch":"solar",
+"Sinh ngày ":"Born on ",
+"Tổng quan":"Overview",
+"Sở thích:":"Interests:",
+"Bản mệnh:":"Birth element:",
+"Chủ Mệnh ":"Life lord ",
+"Xem cung ":"View the ",
+"Khá thuận":"Fairly smooth",
+"Tiểu hạn ":"Minor stage ",
+"Dương Nam":"Yang Male",
+"Điểm đỡ: ":"Support: ",
+". Ở phần ":". In this ",
+"Hoá Quyền":"Hua Quan (authority)",
+"công việc":"work",
+" từ phía ":" from ",
+" như hạn ":" as the deadline ",
+"con người":"the person",
+"Mục lục:":"Contents:",
+" · điểm ":" · score ",
+"Năm xem ":"Year read ",
+"Bình hoà":"Even",
+"rất sáng":"very bright",
+"khá sáng":"fairly bright",
+"bình hoà":"even",
+"Dương Nữ":"Yang Female",
+"QUAN LỘC":"CAREER",
+"TÀI BẠCH":"WEALTH",
+"THIÊN DI":"TRAVEL",
+"PHÚC ĐỨC":"FORTUNE",
+"HUYNH ĐỆ":"SIBLINGS",
+"Quan Lộc":"Career",
+"Tài Bạch":"Wealth",
+"Thiên Di":"Travel",
+"Phúc Đức":"Fortune",
+"Huynh Đệ":"Siblings",
+"quan lộc":"career",
+"tài bạch":"wealth",
+"thiên di":"travel",
+"phúc đức":"fortune",
+"huynh đệ":"siblings",
+"Hoá Khoa":"Hua Ke (recognition)",
+" triệu (":" million (",
+" có giục":" presses you",
+"Tuổi âm ":"Lunar age ",
+" là chỗ ":" is where ",
+" chỉ có ":" has only ",
+"Quan Đới":"Guan Dai",
+"Lâm Quan":"Lin Guan",
+"Đế Vượng":"Di Wang",
+" là ":" is ","Phần cần chăm hơn là":"The part needing more care is",". Điểm chỉ để biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời người. Thầy làm tròn điểm thành số nguyên, vì đây chỉ là mức tham khảo, không phải số đo chính xác.":". The scores only show where to lean and where to slow down; they are not a verdict on a life. The teacher rounds them to whole numbers, because they are a guide, not an exact measure.","không có":"does not have","không phải":"is not","không ":"not ","Con cái":"Children","khi con quyết":"when you decide","for con":"for you","of con":"of you","Con is about":"You are about","You is about":"You are about"," của con":" of yours",
+" là <b>":" is <b>",
+" · năm ":" · year ",
+"PHU THÊ":"SPOUSE",
+"TẬT ÁCH":"HEALTH",
+"PHỤ MẪU":"PARENTS",
+"Phu Thê":"Spouse",
+"Tật Ách":"Health",
+"Phụ Mẫu":"Parents",
+"phu thê":"spouse",
+"tật ách":"health",
+"phụ mẫu":"parents",
+"Hoá Lộc":"Hua Lu (prosperity)",
+" tháng ":" months of ",
+"bên kia":"the other side",
+", phần ":", the ",
+" đã nêu":" named",
+") ngày ":") on ",
+"âm lịch":"lunar",
+"Mộc Dục":"Mu Yu",
+", giờ ":", hour ",
+", với ":", with ",
+"Tháng ":"Leap month ",
+" nhuận":" (leap month)",
+"Âm Nam":"Yin Male",
+"TỬ TỨC":"CHILDREN",
+"NÔ BỘC":"FRIENDS",
+"Tử Tức":"Children",
+"Nô Bộc":"Friends",
+"tử tức":"children",
+"nô bộc":"friends",
+" này, ":" part, ",
+"Hoá Kỵ":"Hua Ji (friction)",
+" trước":" first",
+" triệu":" million",
+"Lương ":"Salary ",
+"trước ":"before ",
+" phía ":" ",
+", nền ":", foundation ",
+". Năm ":". Year ",
+
+" phần ":" the ",
+" ngày ":" on ",
+"Tuổi ":"Ages ",
+"Thuận":"Smooth",
+"Lưu ý":"Take care",
+"Âm Nữ":"Yin Female",
+" (cư ":" (in ",
+"Phần ":"The ",
+" của ":" part of ",
+" năm ":" in year ",
+"Tuyệt":"Jue",
+"Dưỡng":"Yang",
+" con ":" you ",
+" thầy":" the teacher",
+"Năm ":"Year ",
+"Giờ ":"Hour ",
+"Cục:":"Bureau:",
+"THÂN":"BODY",
+"sáng":"bright",
+"MỆNH":"SELF",
+"Mệnh":"Self",
+"Thân":"Body",
+"mệnh":"self",
+"thân":"body",
+" có ":" has ",
+" và ":" and ",
+" từ ":" from ",
+"tới ":"by ",
+"Bệnh":"Bing",
+"Thai":"Tai",
+"Thuỷ":"Water",
+"Con ":"You ",
+"Thầy":"The teacher",
+"Suy":"Shuai",
+"Kim":"Metal",
+"Mộc":"Wood",
+"Hoả":"Fire",
+"Thổ":"Earth",
+"mờ":"dim",
+"bé":"your child",
+"Bé":"Your child",
+"Mộ":"Mu"
+};
+var KEYS1458=Object.keys(DICT1458).sort(function(a,b){return b.length-a.length});
+function dichText1458(s){if(LANG1458!=="en"||!s)return s;
+ var t=String(s).trim();
+ if(DICT1458[t]&&t.indexOf(" ")<0)return s.replace(t,DICT1458[t]);
+ KEYS1458.forEach(function(k){if(s.indexOf(k)>=0)s=s.split(k).join(DICT1458[k])});
+ return s;}
+function dich1458(html){if(LANG1458!=="en"||!html)return html;
+ return String(html).split(/(<[^>]+>)/g).map(function(part){
+  if(part.charAt(0)==="<")return part.replace(/(aria-label|title)="([^"]*)"/g,function(m,a,v){return a+'="'+dichText1458(v)+'"'});
+  return dichText1458(part);}).join("");}
 function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/\s+/g,"-")}
 function score(pl,fc,menhChi){
  var mains=pl.mainStars,base;
@@ -248,6 +752,14 @@ function viecSection1841(ctx,scored){ /* khachThuLuan1841 */
  var dates=viec.match(/\d{1,2}\/\d{1,2}\/\d{4}/g),han=dates?dates[dates.length-1]:null;
  var segA=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1];
  var segB=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1];
+ /*kiemKhach1222-1458: khach EN ke viec tieng Anh, parse du phong million*/
+ if(gop==null)gop=tien(/(?:put in|contribute|invest|lend|borrow)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(million)/);
+ if(co==null)co=tien(/(?:saved|savings of|have set aside|have)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(million)/);
+ if(chi==null){chi=tien(/(?:fixed costs?|rent)[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(million)/);if(chi!=null)chiTen=/rent/.test(low)?"tiền thuê nhà":"chi cố định";}
+ if(luong==null)luong=tien(/(?:salary|earn)[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(million)/);
+ if(chia==null)chia=tien(/(?:share|dividend|payout)[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(million)\s*(?:a month|per month|\/month)/);
+ if(!segA)segA=(viec.match(/(?:path|option)\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1];
+ if(!segB)segB=(viec.match(/(?:path|option)\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1];
  if(!segA&&!segB&&gop==null)return ""; /*khachThuLuan0918: khong viec A/B thi khong chot*/
  /*tuViGopVon1524: gop von thi la so khong quyet thay khach; bang tien doc lap diem cung*/
  if(gop!=null){
@@ -314,6 +826,12 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
  var chia0938=tien0938(/(?:hứa chia|chia|nhận)[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
  var chiaTu0938=(viec.match(/từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/)||[])[1];
  var benKia0938=(viec.match(/(anh họ|chị họ|em họ|anh rể|chị dâu|em chồng|anh trai|chị gái|em trai|em gái|bạn thân|bạn|đối tác)/i)||[])[1]; if(benKia0938)benKia0938=benKia0938.charAt(0).toLowerCase()+benKia0938.slice(1);
+ /*kiemKhach1222-1458: parse EN du phong*/
+ if(gop0938==null)gop0938=tien0938(/(?:put in|contribute|invest|lend|borrow)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(million)/);
+ if(co0938==null)co0938=tien0938(/(?:saved|savings of|have set aside|have)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(million)/);
+ if(chi0938==null){chi0938=tien0938(/(?:fixed costs?|rent)[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(million)/);if(chi0938!=null)chiTen0938=/rent/.test(low0938)?"tiền thuê nhà":"chi cố định";}
+ if(luong0938==null)luong0938=tien0938(/(?:salary|earn)[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(million)/);
+ if(chia0938==null)chia0938=tien0938(/(?:share|dividend|payout)[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(million)\s*(?:a month|per month|\/month)/);
  var quaNua0938=(co0938!=null&&gop0938!=null&&co0938>0&&gop0938/co0938>0.5);
  var nhip=nextScore-nowScore>=2?"cho":(nowScore-nextScore>=2?"lam":"giu");
  var txt="";
@@ -325,7 +843,7 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
   (tieuNow?", phần việc riêng của năm nay rơi vào "+tieuNow.plain+" ("+sc(tieuNow)+"/10)":"")+
   ". Năm "+(fc.luuNien.lunarYear+1)+" nổi bật là "+(luuNext?luuNext.plain:"")+" ("+sc(luuNext)+"/10)"+
   (tieuNext?", phần việc riêng của năm tới rơi vào "+tieuNext.plain+" ("+sc(tieuNext)+"/10)":"")+". ";
- var segA0218=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1]||"",segB0218=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1]||""; /*khachThuLuan0218*/
+ var segA0218=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:path|option)\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1]||"",segB0218=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:path|option)\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1]||"";/*kiemKhach1222-1458*/ /*khachThuLuan0218*/
  var yA0218=parseInt((segA0218.match(/20\d\d/)||[])[0],10),yB0218=parseInt((segB0218.match(/20\d\d/)||[])[0],10);
  function year0218(y){var o=y-fc.luuNien.lunarYear,ln=byChi(luuChi+o),tn=ds.profile.gender?byChi(tieuChi(age+o)):null;return{y:y,ln:ln,tn:tn,score:sc(ln)+(tn?sc(tn):0)}}
  var cmp0218=(yA0218>=fc.luuNien.lunarYear&&yB0218>=fc.luuNien.lunarYear&&yA0218!==yB0218)?[year0218(yA0218),year0218(yB0218)]:null;
@@ -415,7 +933,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+(anDiem1528(ctx,p.name)?" · thầy chưa xếp hạng khi bé còn nhỏ":" · điểm "+scored[p.name]+"/10")+"</li>" /*tuViDuoi181528*/}).join("")+
   "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></section>";
- out.innerHTML=html;
+ out.innerHTML=dich1458(html);/*kiemKhach1222-1458*/
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
  /*kiemKhach0434e: phu luc hien san*/
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
@@ -423,9 +941,9 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
    var pl=fc.palaces.find(function(p){return p.name===btn.getAttribute("data-palace")});
    var z=document.getElementById("lsZoom");if(!pl||!z)return;
    z.hidden=false;
-   var an1528=anDiem1528(ctx,pl.name); /*tuViDuoi181528*/ z.innerHTML="<h3>"+CON_GIAP[pl.chi]+" "+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+")"+(an1528?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+ /*tuViDuoi181528*/
+   var an1528=anDiem1528(ctx,pl.name); /*tuViDuoi181528*/ z.innerHTML=dich1458("<h3>"+CON_GIAP[pl.chi]+" "+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+")"+(an1528?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+ /*tuViDuoi181528*/
     esc(an1528?"Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.":palaceText(pl,fc,ds,ctx)) /*tuViDuoi181528*/+"</p><p><b>Sao trong cung:</b> "+
-    pl.stars.map(function(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}).join(", ")+"</p>";
+    pl.stars.map(function(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}).join(", ")+"</p>");/*kiemKhach1222-1458*/
    z.scrollIntoView({behavior:"smooth",block:"nearest"});});});}
 function lunarToSolar(d,m,y,leap){var base=new Date(y-1,11,1);
  for(var i=0;i<500;i++){var t=new Date(base.getTime()+i*864e5);
@@ -475,7 +993,7 @@ function fail(msg,field){
  clearLink();shareBox(false);/*kiemKhach0434*/
  if(staleNote)staleNote.hidden=true;
  out.style.display="";
- out.innerHTML="<p>"+esc(msg)+"</p>";
+ out.innerHTML="<p>"+esc(dichText1458(msg))+"</p>";/*kiemKhach1222-1458*/
  var el=window.__lsSubmitted?markBad(field):null;/*kiemKhach1005: tai trang lan dau khong vien do/nhay con tro*/
  if(el){el.focus({preventScroll:true});
   el.scrollIntoView({block:"center"});}
@@ -486,7 +1004,7 @@ function subjectLabelOf(b){
  if(b.subject==="other")return lab||"người thân của con";
  return "con";}
 function computeFrom(b){
- if(b&&dhCrisis1841(b.viec)){clearLink();shareBox(false);if(staleNote)staleNote.hidden=true;out.style.display="";out.innerHTML="<p><b>Thầy ở đây với con.</b> Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p><a href='tel:115' style='display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px'>Con gọi cấp cứu 115 ngay nhé</a>";/*kiemKhach2329*/out.scrollIntoView({block:"center"});return false;} /* khachThuLuan1841 */
+ if(b&&dhCrisis1841(b.viec)){clearLink();shareBox(false);if(staleNote)staleNote.hidden=true;out.style.display="";out.innerHTML=dich1458("<p><b>Thầy ở đây với con.</b> Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p><a href='tel:115' style='display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px'>Con gọi cấp cứu 115 ngay nhé</a>");/*kiemKhach2329 kiemKhach1222-1458*/out.scrollIntoView({block:"center"});return false;} /* khachThuLuan1841 */
  if(!b||!b.day){var _miss=!b?"day":(!b.day?"day":(!b.month?"month":"year"));/*kiemKhach1005*/
   return fail("Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con.",_miss);}
  if(b.hourChi==null&&b.hour==null){
@@ -589,10 +1107,10 @@ function computeFrom(b){
   if(!_note1600){_note1600=document.createElement("p");_note1600.id="lsSaveNote1600";_note1600.setAttribute("aria-live","polite");
    _note1600.style.cssText="background:#fdf3e7;border:1.5px solid #c98a5a;border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;color:#8c2f22;line-height:1.55";
    askBtn.parentNode.insertBefore(_note1600,askBtn.nextSibling);}
-  _note1600.textContent="Máy này đang không cho thầy giữ nền lá số vừa lập. Con bấm Hỏi thầy thì kể lại giúp thầy ngày giờ sinh ở trên nhé, để thầy không lẫn sang người khác.";
+  _note1600.textContent=dichText1458("Máy này đang không cho thầy giữ nền lá số vừa lập. Con bấm Hỏi thầy thì kể lại giúp thầy ngày giờ sinh ở trên nhé, để thầy không lẫn sang người khác.");/*kiemKhach1222-1458*/
   _note1600.hidden=false;
  }else if(_note1600)_note1600.hidden=true;
- if(askBtn){askBtn.style.display="flex";askBtn.textContent=(subject==="self"?"Hỏi thầy về lá số này":"Hỏi thầy về lá số của "+label)+" · lượt đầu miễn phí, hỏi thêm 10 điểm";}/*kiemKhach0328*/
+ if(askBtn){askBtn.style.display="flex";askBtn.textContent=dichText1458((subject==="self"?"Hỏi thầy về lá số này":"Hỏi thầy về lá số của "+label)+" · lượt đầu miễn phí, hỏi thêm 10 điểm");/*kiemKhach1222-1458*/}/*kiemKhach0328*/
  return true;}
 function fillForm(b){
  if(!b||!form)return;
@@ -656,14 +1174,14 @@ function signature(b){
   b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset,b.viec||""].join("|");} /* khachThuLuan1841 */
 if(form){
  var sel=form.hourChi;
- sel.innerHTML="<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){
-  return "<option value=\""+(i+1)+"\">Giờ "+c+" ("+HOUR_RANGES[i]+")</option>"}).join("");
+ sel.innerHTML=dich1458("<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){
+  return "<option value=\""+(i+1)+"\">Giờ "+c+" ("+HOUR_RANGES[i]+")</option>"}).join(""));/*kiemKhach1222-1458*/
  /* Doi dau vao sau khi lap: an ket qua cu, an nut hoi, huy lien ket */
  var onEdit=function(){
   if(filling)return;
   if(!lastSnapshot){/*kiemKhach0434: sua roi thi loi tu choi cu khong dung nua*/
-   if(out.innerHTML.indexOf("chưa lập lá số")>=0)
-    out.innerHTML="<p>Con sửa xong rồi bấm \u201cLập lá số cho con\u201d giúp thầy nhé.</p>";
+   if(out.innerHTML.indexOf("chưa lập lá số")>=0||out.innerHTML.indexOf("will not draw the chart")>=0)/*kiemKhach1222-1458*/
+    out.innerHTML=dich1458("<p>Con sửa xong rồi bấm \u201cLập lá số cho con\u201d giúp thầy nhé.</p>");
    return;}
   var cur=formData();
   var snapBirth=lastSnapshot.birth;
