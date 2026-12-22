@@ -112,6 +112,8 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <div class="palmCard">
 <label for="dreamText" style="font-weight:700">你梦见了什么？</label>
 <textarea class="toolInput" id="dreamText" rows="5" maxlength="2000" placeholder="说记得的部分：梦见谁、在哪里、醒来时心情怎样"></textarea>
+<label for="dreamMatter" style="font-weight:700">你正在考虑的事情（可选）</label>
+<textarea class="toolInput" id="dreamMatter" rows="3" maxlength="600" placeholder="如果梦与一件要决定的事有关，请在这里简短写下：什么事、多少钱、答复期限、两个选择"></textarea><!--khachThuLuan1924-->
 <p id="toolMsg" aria-live="polite"></p><!--kiemKhach1508: loi bao ngay duoi o sai, tren nut gui--> <button class="palmBtn" id="toolGo" type="button">老师解梦 · 免费</button>
 </div>
 <div id="toolCrisis" role="alert" data-kk1638="1" class="crisisBox" hidden><b>老师在这里陪你。此刻请不要一个人待着。</b>
@@ -155,7 +157,7 @@ result=document.getElementById("toolResult");
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){
  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function payload(){
- if(KIND==="dream")return{kind:KIND,text:document.getElementById("dreamText").value.trim()};
+ if(KIND==="dream"){var _dm=document.getElementById("dreamMatter");var _dt=document.getElementById("dreamText").value.trim();var _mv=_dm?_dm.value.trim():"";return{kind:KIND,text:_mv?_dt+"\nViệc con đang cân nhắc: "+_mv:_dt};}/*khachThuLuan1924*/
  if(KIND==="cards")return{kind:KIND,text:document.getElementById("cardText").value.trim()};
  return{kind:KIND,day:+document.getElementById("numDay").value,
   month:+document.getElementById("numMonth").value,
@@ -239,13 +241,13 @@ r.parentNode.insertBefore(note,r);
 function anCu(){if(r.innerHTML.trim()&&r.style.display!=="none"){r.style.display="none";note.style.display="block";}}
 f.addEventListener("input",anCu);
 /*kiemKhach0814: chi hien lai khi luan moi that su ve, xem lai loi thi luan cu van an*/new MutationObserver(function(){if(r.innerHTML.trim()){r.style.display="";note.style.display="none";}}).observe(r,{childList:true});
-})();</script><style>/*kiemKhach1238b*/body:not(.homeApp) main section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}</style><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0328--><script>/*kiemKhach0640: o thieu/sai vien do + aria-invalid, go tiep xoa vien o do*/(function(){var go=document.getElementById('toolGo');if(!go)return;function red(f){if(!f)return;f.style.setProperty('border','3px solid #A33E22','important');f.setAttribute('aria-invalid','true');}function clear(f){if(!f)return;f.style.removeProperty('border');f.style.removeProperty('border-color');f.style.removeProperty('border-width');f.removeAttribute('aria-invalid');}var ids=['dreamText','cardText','numDay','numMonth','numYear'];ids.forEach(function(id){var f=document.getElementById(id);if(f)f.addEventListener('input',function(){clear(f);});});go.addEventListener('click',function(){['dreamText','cardText'].forEach(function(id){var f=document.getElementById(id);if(!f)return;var t=f.value.trim();if(!t||t.split(/\s+/).filter(Boolean).length<4)red(f);else clear(f);});var d=document.getElementById('numDay'),m=document.getElementById('numMonth'),y=document.getElementById('numYear');if(d&&m&&y){var pairs=[[d,d.value.trim()],[m,m.value.trim()],[y,y.value.trim()]];var missing=pairs.some(function(pair){return !pair[1]||parseInt(pair[1],10)===0;});if(missing)pairs.forEach(function(pair){if(!pair[1]||parseInt(pair[1],10)===0)red(pair[0]);else clear(pair[0]);});}});})();</script><script>/*kiemKhach1759: het khung hoang an hop 115 + khoi phuc chia se, o sai focus dung o*/
+})();</script><style>/*kiemKhach1238b*/body:not(.homeApp) main section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}</style><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0328--><script>/*kiemKhach0640: o thieu/sai vien do + aria-invalid, go tiep xoa vien o do*/(function(){var go=document.getElementById('toolGo');if(!go)return;function red(f){if(!f)return;f.style.setProperty('border','3px solid #A33E22','important');f.setAttribute('aria-invalid','true');}function clear(f){if(!f)return;f.style.removeProperty('border');f.style.removeProperty('border-color');f.style.removeProperty('border-width');f.removeAttribute('aria-invalid');}var ids=['dreamText','dreamMatter','cardText','numDay','numMonth','numYear'];ids.forEach(function(id){var f=document.getElementById(id);if(f)f.addEventListener('input',function(){clear(f);});});go.addEventListener('click',function(){['dreamText','cardText'].forEach(function(id){var f=document.getElementById(id);if(!f)return;var t=f.value.trim();if(!t||t.split(/\s+/).filter(Boolean).length<4)red(f);else clear(f);});var d=document.getElementById('numDay'),m=document.getElementById('numMonth'),y=document.getElementById('numYear');if(d&&m&&y){var pairs=[[d,d.value.trim()],[m,m.value.trim()],[y,y.value.trim()]];var missing=pairs.some(function(pair){return !pair[1]||parseInt(pair[1],10)===0;});if(missing)pairs.forEach(function(pair){if(!pair[1]||parseInt(pair[1],10)===0)red(pair[0]);else clear(pair[0]);});}});})();</script><script>/*kiemKhach1759: het khung hoang an hop 115 + khoi phuc chia se, o sai focus dung o*/
 (function(){var cr=document.getElementById("toolCrisis"),res=document.getElementById("toolResult"),msg=document.getElementById("toolMsg"),go=document.getElementById("toolGo");
 function shareSec(){var s=document.querySelector("[data-dh-share]");return s?(s.closest?s.closest("section"):s.parentNode):null;}
 function syncShare(){var sec=shareSec();if(!sec||!cr)return;if(!cr.hidden){sec.dataset.kk1759="1";sec.style.display="none";}else if(sec.dataset.kk1759){delete sec.dataset.kk1759;sec.style.display="";}}
 if(cr&&window.MutationObserver)new MutationObserver(syncShare).observe(cr,{attributes:true,attributeFilter:["hidden"]});
 syncShare();
-["dreamText","cardText"].forEach(function(id){var f=document.getElementById(id);if(!f)return;f.addEventListener("input",function(){
+["dreamText","dreamMatter","cardText"].forEach(function(id){var f=document.getElementById(id);if(!f)return;f.addEventListener("input",function(){
  if(cr&&!cr.hidden&&window.__dhCrisis1759&&!window.__dhCrisis1759(f.value)){cr.hidden=true;
   var note=document.getElementById("staleNote0211");
   if(note&&res&&res.innerHTML.trim())note.style.display="block";/*kiemKhach1759: du kien da doi, luan cu van an kem loi bao*/
