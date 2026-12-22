@@ -64,7 +64,7 @@ if(/xem-que\.html$/.test(path)){
     function jobShow0515(q){var on=jobHit0515(q);jobBox0515.hidden=!on;
       if(on)jobBox0515.innerHTML=JOB0515.map(function(x,i){return '<a href="'+root+x[1]+'" style="display:flex;align-items:center;min-height:52px;padding:12px 14px;margin:0 0 8px;border:2px solid #A33E22;border-radius:14px;background:'+(i===0?"#173831":"#fff")+'!important;color:'+(i===0?"#FFF6E3":"#173831")+'!important;font-weight:800;font-size:17px;text-decoration:none">'+x[0]+'</a>';}).join("");}
     s.querySelector("input").addEventListener("input",function(e){
-      var q=norm1420(e.target.value.trim()).replace(/cong viec/g,"viec"),shown=0;
+      var q=norm1420(e.target.value.trim()).replace(/[^a-z0-9\u4e00-\u9fff]+/g," ").replace(/\s+/g," ").trim().replace(/cong viec/g,"viec"),shown=0;/*watchdog0542: dau gach/dau cau trong tu khoa (Mai-Hoa, i-ching, phong-van) van khop*/
       var toks=q.split(/\s+/).filter(function(w){return w.length>0;});/*kiemKhach1420: go 1 chu khong an het the*/
       document.querySelectorAll("main .xqThe, main .card").forEach(function(c){/*seoQuanAmTuVi1510: the that la xqThe, .card cu khong khop the nao*/
         var t=" "+norm1420((c.textContent||"")+" "+(SYN1510[c.getAttribute("data-xq")]||"")).replace(/[^a-z0-9\u4e00-\u9fff]+/g," ")+" ";
