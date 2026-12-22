@@ -386,7 +386,7 @@ function abCore90(t,thuan,modelText){
  return {chot:chot,paras:paras,ben:ben,han:han};
 }
 function clean90(text,story){
- var x=String(text||"").replace(/^#{1,6}\s+/gm,"").replace(/\/\*[^*]*\*\//g,"")/*khachThuLuan0018b*/.replace(/trước trước/g,"trước")
+ var x=String(text||"").replace(/^#{1,6}\s+/gm,"").replace(/\/\*[^*]*\*\//g,"")/*khachThuLuan0018b*/.replace(/Việc con hỏi: “[^”]*”\.?\s*/g,"").replace(/\s+([,.!?;:])/g,"$1").replace(/[ 	]{2,}/g," ")/*khachThuLuan0038maiHoa*/.replace(/trước trước/g,"trước")
   .replace(/đường sinh đạo/gi,"đường sức sống").replace(/sinh đạo/gi,"đường sức sống")
   .replace(/đường tâm đạo/gi,"đường tình cảm").replace(/tâm đạo/gi,"đường tình cảm")
   .replace(/trí đạo/gi,"đường suy nghĩ").replace(/gò cái/gi,"phần thịt dưới ngón cái")
@@ -412,7 +412,7 @@ function clean90(text,story){
    if(sn.trim().length>30&&st.indexOf(sn.trim())>=0)return false;
    if(/áp lực thời gian|dễ dao động|nhẫn nại|chịu đựng|đối đầu nếu|thế chủ động|trì hoãn đến sát|bàn bạc kỹ lưỡng với vợ|kế hoạch tài chính|tài sản đảm bảo|nôn nóng|tích lũy ổn định|chắc chắn của dòng tiền|tài sản tích lũy|quan sát kỹ thực tế|biên độ an toàn|giam giữ/.test(sn)&&st.indexOf(sn.slice(0,18))<0)return false; /*doiB95b*/
    if(/vững vàng|kỷ luật|tỉnh táo|lợi thế|an tâm tuyệt đối|làm mờ|lòng yên thì|mong muốn sinh lời|cần được nhìn thấy|kế hoạch kinh doanh|người có kinh nghiệm|lợi nhuận quá cao|tách bạch rõ ràng giữa tình thân|thân quen, nhưng|chuyển động bất ngờ|khởi đầu mạnh|dồn hết vốn|ngủ đủ|giữ sức khỏe|ăn ngủ cho đều|Việc nhỏ hôm nay|tiến từng bước rõ ràng|ưu tiên làm sớm|quanh mốc|chỉ nói khoảng thời gian|có chỗ đỡ|thế thuận|thế chung là|làm lu mờ|đòi hỏi sự chắc chắn|giữ giới hạn|ỷ thuận|việc nặng hóa nhẹ/.test(sn)&&st.indexOf(sn.slice(0,18))<0)return false; /*doiB95*/
-   if(/muốn giúp đỡ|muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ|cả nể|nể nang|lo âu|lo sợ|an tâm tuyệt đối|trụ cột|mất ngủ|cơ thể đang báo động|áp lực phải|ngại mất lòng|người kia sợ|nỗi lo|phân vân|tâm lý|năng lượng|ngại |bất an|dè dặt|kiên nhẫn|niềm tin|cả đời|cho thấy con là người|chứng tỏ con là|sức khỏe tốt|lo lắng cho người thân|kỳ vọng cao|Đường [AB]:|thầy cảm nhận|vũ trụ|định mệnh|số phận đã|chắc chắn sẽ|nhất định sẽ|100%|phước đức|thời vận|tạo phước|thị phi|bù lỗ|chưa chuẩn bị|tính cách|khả năng quản lý|biết giữ của|sự thận trọng|thận trọng|gò thịt|gò đầy|đường sự nghiệp/.test(sn)&&st.indexOf(sn.slice(0,18))<0)return false;
+   if(/muốn giúp đỡ|muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ|cả nể|nể nang|lo âu|lo sợ|an tâm tuyệt đối|trụ cột|mất ngủ|cơ thể đang báo động|áp lực phải|ngại mất lòng|người kia sợ|nỗi lo|phân vân|tâm lý|năng lượng|ngại |bất an|dè dặt|kiên nhẫn|niềm tin|cả đời|cho thấy con là người|chứng tỏ con là|sức khỏe tốt|lo lắng cho người thân|dễ lo lắng|mang tính sâu|kỳ vọng cao|khachThuLuan0038maiHoa|Đường [AB]:|thầy cảm nhận|vũ trụ|định mệnh|số phận đã|chắc chắn sẽ|nhất định sẽ|100%|phước đức|thời vận|tạo phước|thị phi|bù lỗ|chưa chuẩn bị|tính cách|khả năng quản lý|biết giữ của|sự thận trọng|thận trọng|gò thịt|gò đầy|đường sự nghiệp/.test(sn)&&st.indexOf(sn.slice(0,18))<0)return false;
    var dm=sn.match(/(?:tháng\s*\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/g)||[];
    if(!dm.every(function(d){return st.indexOf(d.replace(/^tháng\s*/,""))>=0;}))return false;
    var key=sn.toLowerCase().replace(/[^a-zà-ỹ0-9]/g,"").slice(0,90);
