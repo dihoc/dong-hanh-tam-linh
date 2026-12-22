@@ -133,13 +133,16 @@ function luan(b,viec){ /* khachThuLuan1824 */
  var danh=so(/dành(?: được)?\s*([\d.,]+)\s*triệu/i);
  var gop=so(/góp\s*([\d.,]+)\s*triệu/i);
  var chia=so(/chia\s*([\d.,]+)\s*triệu/i);
- var chi=so(/chi cố định\s*([\d.,]+)\s*triệu/i);
+ var chi=so(/chi cố định[^0-9]{0,24}([\d.,]+)\s*triệu/i)||so(/(?:thuê nhà|trả góp)[^0-9]{0,16}([\d.,]+)\s*triệu/i); /* khachThuLuan0138 */
+ var luong=so(/lương[^0-9]{0,16}([\d.,]+)\s*triệu/i);
+ var benKia=(v.match(/(em chồng|chị dâu|anh rể|chị gái|em trai|anh trai|em gái|chị họ|anh họ|em họ|bạn thân|bạn học cũ|đối tác|sếp cũ)/i)||[])[1]||'phía bên kia'; benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1);
  var fmt=function(n){return (Math.round(n*10)/10).toString().replace('.',',');};
  var tinh=[];
  if(danh!==null&&gop!==null&&danh>=gop){
   tinh.push('góp '+fmt(gop)+' triệu thì con còn lại '+fmt(danh-gop)+' triệu');
   if(chi) tinh.push('khoản chi cố định '+fmt(chi)+' triệu mỗi tháng con kể thì phần còn lại đủ khoảng '+fmt((danh-gop)/chi)+' tháng');
  }
+ if(luong&&chi) tinh.push('lương '+fmt(luong)+' triệu trừ chi cố định '+fmt(chi)+' triệu thì mỗi tháng con còn dư '+fmt(luong-chi)+' triệu trước chi khác');
  if(gop!==null&&chia) tinh.push('lời hứa chia '+fmt(chia)+' triệu mỗi tháng thì khoảng '+fmt(gop/chia)+' tháng mới hoàn đủ số tiền góp, chưa tính rủi ro');
  var cua=function(mon){return {'Sinh':'cửa tiền và sự sinh sôi','Khai':'cửa mở việc, gặp người quyết','Hưu':'cửa nghỉ, hợp chờ và dưỡng sức','Thương':'cửa buôn bán nhưng dễ va chạm phần của ai','Đỗ':'cửa đóng, việc dễ tắc','Cảnh':'cửa trình bày, dễ nói cho đẹp hơn số thật','Tử':'cửa ngưng trệ, kỵ chốt việc lớn','Kinh':'cửa lo lắng, cần nói rõ và kiểm tra giấy tờ'}[mon]||'một cửa cần con kiểm chứng bằng việc thật';};
  var p=[];
@@ -154,12 +157,12 @@ function luan(b,viec){ /* khachThuLuan1824 */
    :diem<=-2?'việc con hỏi chưa nên chốt lớn lúc này, điểm tắc phải gỡ trước đã.'
    :'việc con hỏi ở thế giằng co, được hay không nằm ở điều kiện con đặt ra, không nằm ở lời hứa của bên kia.'));
  }
- if(tinh.length) p.push('Thầy tính bằng đúng số con kể: '+tinh.join('; ')+'. Con nhìn ba con số ấy trước khi nghe bất kỳ lời hứa nào, vì đó là phần con thật sự đặt lên bàn.');
+ if(tinh.length) p.push('Thầy tính bằng đúng số con kể: '+tinh.join('; ')+'. Con nhìn các con số ấy trước khi nghe bất kỳ lời hứa nào, vì đó là phần con thật sự đặt lên bàn.');
  p.push('Phía con đang ở '+cua(ngay.mon)+'. '+(KHAC[hCon]===hViec
   ?'Thế của con chủ động hơn phía việc, con giữ được quyền quyết nếu con không để ai thúc ép.'
   :KHAC[hViec]===hCon?'Phía việc đang ép thế của con, con càng phải giữ tiền, giữ giấy tờ và không trả lời khi đang bị thúc.'
   :'Thế của con và phía việc ngang nhau, bên nào có giấy tờ rõ hơn thì bên ấy giữ quyền quyết.'));
- p.push('Phía việc và bên kia đang ở '+cua(gio.mon)+'. Nhịp việc lúc này là '+cua(b.trucSu)+', nên con quay về giấy tờ, con số và ngày hẹn cụ thể, không quyết chỉ bằng cảm xúc hay lời trình bày.');
+ p.push('Phía việc và '+benKia+' đang ở '+cua(gio.mon)+'. Nhịp việc lúc này là '+cua(b.trucSu)+(ab&&diem<2?'; cửa ấy là đường lui để con kiểm tra kỹ trước hạn, không phải dấu hiệu gật đầu góp tiền ngay':'')+', nên con quay về giấy tờ, con số và ngày hẹn cụ thể, không quyết chỉ bằng cảm xúc hay lời trình bày.'); /* khachThuLuan0138 */
  p.push('Việc con làm tiếp'+(han?' trước ngày '+han:'')+': một, yêu cầu phía bên kia đưa giấy tờ và số liệu kiểm tra được, ghi rõ phần của con; hai, viết điều kiện được và chưa được thành con số của chính con; ba, chưa đủ hai điều trên thì con giữ phương án hiện tại, không dồn hết tiền vào một phía.');
  p.push('Dấu hiệu luận đúng: '+(ab&&diem<2
    ?'tới '+(han?'ngày '+han:'hạn con đặt')+' phía bên kia vẫn chưa đưa được giấy tờ, số liệu rõ ràng, hoặc cứ thúc con trả lời trước khi con kịp kiểm tra.'
@@ -167,7 +170,7 @@ function luan(b,viec){ /* khachThuLuan1824 */
   +' Dấu hiệu luận sai: '+(ab&&diem<2
    ?'phía bên kia đưa đủ giấy tờ, số liệu minh bạch và giữ đúng mọi mốc đã hẹn ngay từ đầu, khi ấy con báo lại để thầy xem lại bàn.'
    :'mọi thứ thông ngay không cần điều kiện, hoặc giấy tờ đưa ra mập mờ khác hẳn lời hứa, khi ấy con báo lại để thầy xem lại bàn.'));
- p.push('Thầy hỏi con một điều: trong việc này, người giữ quyền quyết cuối là ai, và họ đã hứa điều gì có thể kiểm chứng được bằng giấy tờ?');
+ p.push('Thầy hỏi con một điều: trong việc này, người giữ quyền quyết cuối là ai, và '+benKia+' đã hứa điều gì có thể kiểm chứng được bằng giấy tờ'+(han?' trước ngày '+han:'')+'?'); /* khachThuLuan0138 */
  return p;}
 root.KyMon={lapBan:lapBan,luan:luan,CUNG:CUNG};
 if(typeof module!=='undefined')module.exports=root.KyMon;

@@ -265,3 +265,5 @@ document.addEventListener("click",function(ev){
  }
 },true);
 })();
+
+;(function(){/*kiemKhach1222-0658: khach bat giam chuyen dong thi cuon thang, khong cuon muot gay chong mat*/try{if(window.__dhGiamCuon0658)return;window.__dhGiamCuon0658=1;var mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");if(!mq)return;var gocEl=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(o){if(mq.matches&&o&&typeof o==="object"&&o.behavior==="smooth"){o=Object.assign({},o,{behavior:"auto"});}return gocEl.call(this,o);};["scrollTo","scrollBy"].forEach(function(ten){var goc=window[ten];window[ten]=function(o){if(mq.matches&&o&&typeof o==="object"&&o.behavior==="smooth"){o=Object.assign({},o,{behavior:"auto"});return goc.call(window,o);}return goc.apply(window,arguments);};});}catch(e){}})();

@@ -234,7 +234,7 @@ html[lang="zh-tw"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):n
 html[lang="zh-tw"] body:not(.homeApp) main details:not(.dt-part):not(.banBSec):not(.palmSec):not(.lh-sec)[open]>summary::after{content:"收起"}
 
 /*kiemKhach1306: link chan trang truc tiep ngoai nav cung cham 48px*/
-body:not(.homeApp) footer>a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
+body:not(.homeApp) footer>a,body:not(.homeApp) footer nav a,body:not(.homeApp) footer p a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}/*kiemKhach2303*/
 
 /*raSoatNgoai1652: nut nap de thay trong luong, menu day mot chieu cao*/
 /*napNgang2055+napKhongKhung2056: nut nap nho ngang tieu de, khong khung nen (thay 20:55 21/12)*/
@@ -247,6 +247,9 @@ body:not(.homeApp) .dh-bottomnav a svg{width:23px!important;height:23px!importan
 body:not(.homeApp){padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 body:not(.homeApp) nav[aria-label="Việc của con"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 body:not(.homeApp) nav[aria-label="Việc của con"] a{min-height:52px!important;padding:6px 2px!important;font-size:15px!important;line-height:1.2!important;text-align:center}
+
+/*kiemKhach0427: menu day khong phu nut/ket qua khi cuon giua trang (tru trang chu chot)*/
+html:has(body:not(.homeApp)){scroll-padding-bottom:150px}
 
 /*oNgay0552: o ngay iPhone co be rong toi thieu rieng, cot luoi khong co duoc nen tran khoi the*/
 input[type="date"],input[type="time"],input[type="month"],input[type="week"]{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;-webkit-appearance:none;appearance:none}

@@ -117,3 +117,5 @@ body:not(.homeApp) footer.site>*{max-width:720px;margin-left:auto!important;marg
 
 /* kiemKhach1622: menu day co dinh ~78px che hang tieng chan bai khi cuon het */
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+/*kiemKhach0427: menu day khong phu nut/ket qua khi cuon giua bai*/
+html{scroll-padding-bottom:150px}

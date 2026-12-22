@@ -239,6 +239,10 @@ function viecSection1841(ctx,scored){ /* khachThuLuan1841 */
  var gop=tien(/(?:góp|đầu tư|bỏ|vay|cho vay)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)/);
  var co=tien(/(?:có|tiết kiệm|dành|đang giữ)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)/);
  var chi=tien(/chi cố định[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)/);
+ var luong=tien(/lương[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)/); /*khachThuLuan0158*/
+ var chia=tien(/(?:hứa chia|chia|nhận)[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|ty|triệu)\s*\/\s*tháng/);
+ var chiaTu=(viec.match(/từ\s*(\d{1,2}\/\d{4})/)||[])[1];
+ var benKia=(viec.match(/(anh họ|chị họ|em họ|anh rể|chị dâu|em chồng|anh trai|chị gái|em trai|em gái|bạn thân|bạn|đối tác)/i)||[])[1];
  var dates=viec.match(/\d{1,2}\/\d{1,2}\/\d{4}/g),han=dates?dates[dates.length-1]:null;
  var segA=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1];
  var segB=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1];
@@ -250,15 +254,19 @@ function viecSection1841(ctx,scored){ /* khachThuLuan1841 */
  var duong=chonB?"B":"A",seg=chonB?segB:segA;
  var txt="Thầy chốt: con chọn đường "+duong+" trước"+(seg?" — "+seg.trim():"")+". ";
  txt+="Thầy dựa trên nền lá số của con: "+phan.map(function(p){return p[1]+" "+(scored[p[0]]||"–")+"/10"}).join(", ")+". ";
- if(conLai!=null)txt+="Tính theo số con kể: con có "+co+" triệu, đường A dùng "+gop+" triệu thì còn lại "+conLai+" triệu"+
-   (duPhong!=null?", đủ khoảng "+duPhong.toFixed(1).replace(".",",")+" tháng chi cố định "+chi+" triệu mỗi tháng":"")+". ";
+ if(conLai!=null)txt+="Tính theo số con kể: con có "+co+" triệu, đường A dùng "+gop+" triệu ("+Math.round(gop/co*100)+"% khoản dành được) thì còn lại "+conLai+" triệu"+
+   (duPhong!=null?", đủ khoảng "+duPhong.toFixed(1).replace(".",",")+" tháng chi cố định "+chi+" triệu mỗi tháng":"")+". "; /*khachThuLuan0158*/
+ if(luong!=null&&chi!=null&&luong>chi)txt+="Lương "+luong+" triệu trừ chi cố định "+chi+" triệu còn dư "+(luong-chi)+" triệu mỗi tháng, giữ đường B con vẫn tích thêm được mà không khoá tiền. ";
+ if(chia!=null&&gop!=null)txt+="Khoản hứa chia "+chia+" triệu mỗi tháng"+(chiaTu?" từ "+chiaTu:"")+" cần khoảng "+Math.ceil(gop/chia)+" tháng mới hoàn vốn "+gop+" triệu, và chỉ tính được khi tiền chia về thật đúng hẹn"+(benKia?" từ phía "+benKia:"")+". ";
  txt+=chonB?"Nền việc và người đồng hành trong lá số đang yếu hơn nền tiền, nên con giữ tiền và giữ việc chính trước thì chắc tay hơn. "
-            :"Nền tiền, việc và người đồng hành của con đủ thuận để con đi đường A, miễn là giấy tờ rõ ràng ngay từ đầu. ";
+:((scored["Tài Bạch"]||5)<=3?"Phần tiền của con đang yếu, nên đường A chỉ đi khi giấy tờ rõ ràng ngay từ đầu và khoản dự phòng còn lại đủ giữ; thiếu một trong hai điều ấy thì thầy đổi chốt. ":"Nền tiền, việc và người đồng hành của con đủ thuận để con đi đường A, miễn là giấy tờ rõ ràng ngay từ đầu. "); /*khachThuLuan0218*/
  txt+="Điều kiện duy nhất để thầy đổi chốt: "+(chonB?
    "trước "+(han||"hạn con phải trả lời")+" phía bên kia đưa đủ giấy tờ ghi rõ phần vốn, phần lãi lỗ và cách rút vốn, kèm bảng chi phí thật để con kiểm được"
   :"trước "+(han||"hạn con phải trả lời")+" phía bên kia không đưa được giấy tờ ghi rõ phần vốn, phần lãi lỗ và cách rút vốn")+". ";
- txt+="Dấu hiệu luận đúng: tới "+(han||"hạn con nêu")+" mà giấy tờ và số liệu vẫn chưa rõ, con giữ nguyên đường "+duong+" thì lòng nhẹ và tiền không bị kẹt. ";
- txt+="Dấu hiệu luận sai: trước "+(han||"hạn con nêu")+" mọi giấy tờ, số liệu và cam kết đều rõ ràng, kiểm chứng được, khi ấy con cứ đổi đường, thầy không giữ chốt cũ. ";
+ txt+=(chonB?"Dấu hiệu luận đúng: tới "+(han||"hạn con nêu")+" mà giấy tờ phần vốn, lãi lỗ, rút vốn và bảng chi phí vẫn chưa đủ để con kiểm, đó là dấu giữ nguyên đường B. "
+   :"Dấu hiệu luận đúng: trước "+(han||"hạn con nêu")+" giấy tờ phần vốn, lãi lỗ, rút vốn và bảng chi phí rõ ràng, kiểm chứng được, đó là dấu đi đường A. "); /*khachThuLuan0218*/
+ txt+=(chonB?"Dấu hiệu luận sai: trước "+(han||"hạn con nêu")+" mọi giấy tờ, số liệu và cam kết đều rõ ràng, kiểm chứng được, khi ấy con cứ đổi sang đường A, thầy không giữ chốt cũ. "
+   :"Dấu hiệu luận sai: tới "+(han||"hạn con nêu")+" giấy tờ và số liệu vẫn chưa rõ, khi ấy con đổi sang đường B, thầy không giữ chốt cũ. ");
  txt+="Việc con làm tiếp: một, xin bản giấy tờ và bảng chi phí bằng văn bản; hai, tự tính lại khoản còn lại sau khi góp và số tháng dự phòng; ba, trả lời dứt khoát trước "+(han||"hạn con đã nêu")+", không để việc treo qua hạn. ";
  txt+="Thầy hỏi con: điều gì trong việc này con chưa nói ra với ai?";
  return "<section id=\"ls-viec-can-nhac\"><h3>Việc con đang cân nhắc</h3><p>"+esc(txt)+"</p></section>";
@@ -291,7 +299,13 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
   (tieuNow?", phần việc riêng của năm nay rơi vào "+tieuNow.plain+" ("+sc(tieuNow)+"/10)":"")+
   ". Năm "+(fc.luuNien.lunarYear+1)+" nổi bật là "+(luuNext?luuNext.plain:"")+" ("+sc(luuNext)+"/10)"+
   (tieuNext?", phần việc riêng của năm tới rơi vào "+tieuNext.plain+" ("+sc(tieuNext)+"/10)":"")+". ";
- txt+="Thầy chốt nhịp thời gian: "+(nhip==="cho"
+ var segA0218=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1]||"",segB0218=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1]||""; /*khachThuLuan0218*/
+ var yA0218=parseInt((segA0218.match(/20\d\d/)||[])[0],10),yB0218=parseInt((segB0218.match(/20\d\d/)||[])[0],10);
+ function year0218(y){var o=y-fc.luuNien.lunarYear,ln=byChi(luuChi+o),tn=ds.profile.gender?byChi(tieuChi(age+o)):null;return{y:y,ln:ln,tn:tn,score:sc(ln)+(tn?sc(tn):0)}}
+ var cmp0218=(yA0218>=fc.luuNien.lunarYear&&yB0218>=fc.luuNien.lunarYear&&yA0218!==yB0218)?[year0218(yA0218),year0218(yB0218)]:null;
+ if(cmp0218)txt+="So đúng hai năm con hỏi: năm "+cmp0218[0].y+" (đường A) nổi bật là "+(cmp0218[0].ln?cmp0218[0].ln.plain:"")+" ("+sc(cmp0218[0].ln)+"/10), việc riêng của năm ấy rơi vào "+(cmp0218[0].tn?cmp0218[0].tn.plain:"")+" ("+(cmp0218[0].tn?sc(cmp0218[0].tn):"–")+"/10); năm "+cmp0218[1].y+" (đường B) nổi bật là "+(cmp0218[1].ln?cmp0218[1].ln.plain:"")+" ("+sc(cmp0218[1].ln)+"/10), việc riêng của năm ấy rơi vào "+(cmp0218[1].tn?cmp0218[1].tn.plain:"")+" ("+(cmp0218[1].tn?sc(cmp0218[1].tn):"–")+"/10). ";
+ if(cmp0218){var win0218=cmp0218[0].score>=cmp0218[1].score?0:1;txt+="Thầy chốt nhịp thời gian theo đúng hai năm con hỏi: nghiêng đường "+(win0218?"B":"A")+" năm "+cmp0218[win0218].y+" trước, vì nhịp năm ấy "+(cmp0218[0].score===cmp0218[1].score?"ngang năm kia nên thầy ưu tiên năm gần hơn khi giấy tờ đã rõ":"thuận hơn năm "+cmp0218[1-win0218].y)+"; chặng tuổi đang ở nền "+(cur?sc(byChi(cur.chi)):"–")+"/10 nên dù đi năm nào con cũng chỉ chốt khi giấy tờ và tiền dự phòng kiểm được"+(han?", và trả lời dứt khoát trước "+han+" như hạn "+who+" đã nêu":"")+". ";} /*khachThuLuan0218*/
+ else txt+="Thầy chốt nhịp thời gian: "+(nhip==="cho"
   ?"việc lớn chưa chuẩn bị kỹ thì để sang năm "+(fc.luuNien.lunarYear+1)+" mới chốt, năm nay "+who+" chuẩn bị giấy tờ, số liệu và tiền dự phòng cho chắc"
   :(nhip==="lam"
    ?"việc đã chuẩn bị kỹ thì làm trong năm "+fc.luuNien.lunarYear+", đừng chờ sang năm "+(fc.luuNien.lunarYear+1)+" vì nhịp năm tới chậm hơn"
@@ -439,7 +453,7 @@ function subjectLabelOf(b){
  if(b.subject==="other")return lab||"người thân của con";
  return "con";}
 function computeFrom(b){
- if(b&&dhCrisis1841(b.viec)){clearLink();shareBox(false);if(staleNote)staleNote.hidden=true;out.style.display="";out.innerHTML="<p><b>Thầy ở đây với con.</b> Xin con gọi <b>115</b> ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p>";out.scrollIntoView({block:"center"});return false;} /* khachThuLuan1841 */
+ if(b&&dhCrisis1841(b.viec)){clearLink();shareBox(false);if(staleNote)staleNote.hidden=true;out.style.display="";out.innerHTML="<p><b>Thầy ở đây với con.</b> Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p><a href='tel:115' style='display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px'>Con gọi cấp cứu 115 ngay nhé</a>";/*kiemKhach2329*/out.scrollIntoView({block:"center"});return false;} /* khachThuLuan1841 */
  if(!b||!b.day){var _miss=!b?"day":(!b.day?"day":(!b.month?"month":"year"));/*kiemKhach1005*/
   return fail("Con điền ngày tháng năm sinh ở trên, thầy lập lá số ngay. Chưa nhớ giờ sinh thì thầy chưa lập lá số vội đâu, vì sai giờ là sai cả lá số. Con cứ kể thầy nghe những mốc con nhớ được, như lúc đó sáng hay tối, gần bữa cơm nào, thầy thu hẹp dần giúp con.",_miss);}
  if(b.hourChi==null&&b.hour==null){
