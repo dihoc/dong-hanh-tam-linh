@@ -270,7 +270,7 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
  try{
   var headers={"Content-Type":"application/json"};
   try{var tk=localStorage.getItem("dhtl_session");if(tk)headers.Authorization="Bearer "+tk;}catch(e){}
-  var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){} var nb=document.getElementById("noBirth");if(nb&&nb.checked)birth=null;
+  var birth=birthForSend2214();/*riengTuHoSo2214*/
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
    body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,cast:castVals,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
@@ -331,6 +331,11 @@ function soDiem1549(v){return (typeof v==="number"&&isFinite(v)&&v>=0)?v:null;}/
 function balanceKnown(){try{if(!localStorage.getItem("dhtl_session"))return null;/*kinhDichTarot1915: phien het thi khong hien so du cu luu tren may*/var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");return a?soDiem1549(a.points):null;}catch(e){return null;}}
 function saveBalance(n){n=soDiem1549(n);if(n===null)return;try{/*kiemKhach1549*/var a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=n;localStorage.setItem("dhtl_account",JSON.stringify(a));
  var b=document.getElementById("authBtn");if(b&&a.email)b.textContent="你的账户 · "+a.email+" · "+n+" 点";}catch(e){}}
+/*riengTuHoSo2214: lua chon khong gui ho so giu suot phien/ket qua, tai lai van ton trong; chi gui khi khach chu dong bo dau*/
+function birthChoice2214(){try{var v=localStorage.getItem("dhtl_no_birth_2214");if(v==="1")return true;if(v==="0")return false;}catch(e){}var nb=document.getElementById("noBirth");return !nb||nb.checked;}
+function birthForSend2214(){if(birthChoice2214())return null;try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){return null;}}
+function setBirthChoice2214(noSend){try{localStorage.setItem("dhtl_no_birth_2214",noSend?"1":"0");}catch(e){}["noBirth","fuNoBirth"].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=noSend;});}
+(function(){function init2214(){var nb=document.getElementById("noBirth");if(!nb||nb.dataset.riengTu2214)return;nb.dataset.riengTu2214="1";nb.checked=birthChoice2214();nb.addEventListener("change",function(){setBirthChoice2214(nb.checked);});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init2214);else init2214();})();
 function followupHtml(note){
  var bal=balanceKnown();
  var sugg=["这件事什么时候该进、什么时候该慢？","这件事里我最该留意谁？","这周我该先做什么？"];
@@ -347,10 +352,11 @@ function followupHtml(note){
   +'<label for="fuText" style="margin-top:0">或自己问最纠结的事</label>'
   +'<textarea id="fuText" maxlength="1200" placeholder="例如：如果我再等一个月会怎样？" style="min-height:72px"></textarea>'
   +'<div id="fuMsg" aria-live="polite"></div>'
+  +'<label style="display:flex;gap:10px;align-items:center;min-height:48px;margin:10px 0"><input type="checkbox" id="fuNoBirth" '+(birthChoice2214()?"checked ":"")+'style="width:32px;height:32px;flex:0 0 auto">不附带发送出生资料</label>'
   +'<button class="btn" type="button" id="fuBtn" style="min-height:60px;font-size:19px">追问老师 · 10点</button></div>';
 }
 function bindFollowup(){
- var btn=document.getElementById("fuBtn");if(!btn)return;
+ var btn=document.getElementById("fuBtn");if(!btn)return;var _fnb=document.getElementById("fuNoBirth");if(_fnb){_fnb.checked=birthChoice2214();_fnb.addEventListener("change",function(){setBirthChoice2214(_fnb.checked);if(document.getElementById("fuGo")){fuConfirmQ=null;fuSay("你刚更改了出生资料的发送选择，旧的确认已取消，尚未扣点。请再点追问老师重新确认。");}});}/*riengTuHoSo2214*/
  btn.addEventListener("click",function(){var t=document.getElementById("fuText");sendFu(t?t.value.trim():"");});
  var _ft=document.getElementById("fuText");
  function fuEdited1140(){var t=document.getElementById("fuText");if(crisis(t?t.value:"")){/*kiemKhach2258*/fuCrisis1549(true);var _m=document.getElementById("fuMsg");if(_m&&_m.dataset.crisis2258!=="1"){_m.dataset.crisis2258="1";fuSay('<p role="alert" style="background:#3a1710;color:#f5efe4;border:1px solid #b3543f;border-radius:12px;padding:14px 16px;line-height:1.55"><strong>老师在这里陪你。</strong> 请马上拨打 <a href="tel:115" style="color:#f5efe4;font-weight:800">115</a> ，或打电话请一位亲人此刻来到你身边。此刻不要一个人待着。</p>');}return;}var _m2=document.getElementById("fuMsg");if(_m2&&_m2.dataset.crisis2258==="1"){delete _m2.dataset.crisis2258;_m2.innerHTML="";}fuCrisis1549(false);/*kiemKhach1549*/
@@ -395,7 +401,7 @@ async function sendFu(q){
  if(bal===null){fuSay("老师还没能看到你的点数，所以还没发送问题，也没扣点。请重试，问题还完整在这里。");return;}
  saveBalance(bal);
  if(bal<10){fuSay("你还剩 "+bal+" 点，不够这一轮的10点。在<a href=\"diem.html\">点数页</a>领取免费点数再接着问老师，你的问题还在这里。");return;}
- fuSay('<div class="banBConfirm"><p><b>'+esc(q)+'</b></p><p>这一轮扣10点。你还有 '+bal+' 点，发送后你还剩 '+(bal-10)+'点。</p><button type="button" class="go" id="fuGo">发送问老师</button><button type="button" class="edit" id="fuEdit">修改问题</button><p>没点发送就没扣点。</p></div>');
+ fuSay('<div class="banBConfirm"><p><b>'+esc(q)+'</b></p><p>这一轮扣10点。你还有 '+bal+' 点，发送后你还剩 '+(bal-10)+'点。'+(birthChoice2214()?"这一轮不附带发送出生资料。":"这一轮会按你的选择附带发送出生资料。")+'</p><button type="button" class="go" id="fuGo">发送问老师</button><button type="button" class="edit" id="fuEdit">修改问题</button><p>没点发送就没扣点。</p></div>');
  var go=document.getElementById("fuGo"),ed=document.getElementById("fuEdit");
  if(ed)ed.addEventListener("click",function(){fuConfirmQ=null;fuSay("");var t=document.getElementById("fuText");if(t){t.value=q;t.focus();t.scrollIntoView({behavior:"smooth",block:"center"});}});
  fuConfirmQ=q;fuConfirmTk2018q=tk;/*kiemKhach1140 kiemKhach2018q*/if(go)go.addEventListener("click",function(){doSendFu(q,tk);});
@@ -416,7 +422,7 @@ async function doSendFu(q,tkConfirm2018){/*kiemKhach2018q*/
  var btn=document.getElementById("fuBtn");if(btn){btn.disabled=true;btn.textContent="老师正在回答你…";}
  fuSay("");
  try{
-  var birth=null;try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){}
+  var birth=birthForSend2214();/*riengTuHoSo2214*/
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},

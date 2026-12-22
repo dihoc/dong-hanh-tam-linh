@@ -392,7 +392,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
       body:JSON.stringify({history:cleanHist1624(history).slice(voice?-8:-20),voice:!!voice,/*kiemKhach1624*/
         ...(fu?{followupRef:fu.ref,queNums:fu.queNums}:{}),
-        birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
+        birth:null/*riengTuHoSo2214: mac dinh khong gui ho so ngay sinh, trang chu khong co o dong y*/})});
     const d=await r.json().catch(()=>({}));clearTimeout(timer);/*kiemCheo1503*/
     if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;
       if(fu&&typeof d.balance==="number"){fu.balance=d.balance;fu.charged=d.charged;
