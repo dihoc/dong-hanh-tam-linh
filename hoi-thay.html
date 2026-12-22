@@ -507,25 +507,6 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
 function dhAB2115(story,text,cleanOnly2115){
  story=String(story||""); text=String(text||"");
  text=text.replace(/\/\*[^*]*\*\//g,"").replace(/[ \t]+\n/g,"\n");
-
-
- /*doiE2149b: hoi them khong A/B van go bia + dau dem duoc*/
- if(!(/đường\s*a/i.test(story)&&/đường\s*b/i.test(story))){
-  var _hanB=(story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1];
-  var _benB=(story.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1];
-  if(_hanB&&_benB){
-   text=text.split(/\n\n+/).map(function(par){
-    if(/^Dấu hiệu cho thấy hướng này đúng/.test(par.trim()))
-     return "Dấu hiệu luận đúng: trước "+_hanB+", "+_benB+" đưa đủ giấy tờ con kể ghi rõ số tiền, thời hạn và điều kiện rút lui, thì hướng này là đúng.";
-    if(/^Dấu hiệu cho thấy hướng này chưa ổn/.test(par.trim()))
-     return "Dấu hiệu luận sai: trước "+_hanB+", "+_benB+" chưa đưa đủ giấy tờ con kể hoặc số tiền bị đòi tăng, khi ấy con dừng lại và kể thầy nghe, đừng chuyển tiền.";
-    return par.split(/(?<=[.!?])\s+/).filter(function(s){
-     return !/(cam kết hoàn vốn|ưu tiên hoàn trả|kế hoạch kinh doanh|báo cáo tài chính|khấu hao|giá trị thanh lý|cảm thấy an tâm|không còn lo lắng)/i.test(s);
-    }).join(" ");
-   }).filter(function(par){return par.trim();}).join("\n\n")
-   .replace(/Việc con làm được ngay:[\s\S]*?(?=\n\n|$)/g,"Việc con làm xong trước "+_hanB+": xin "+_benB+" giấy tờ con kể ghi rõ số tiền, thời hạn và điều kiện rút lui; chưa đủ thì chưa chuyển tiền.")
-  }
- }
  if(!(/đường\s*a/i.test(story)&&/đường\s*b/i.test(story))&&!(/(^|[\s.])A là(?=[\s,])/.test(story)&&/(^|[\s.])B là(?=[\s,])/.test(story)))return text;/*khachThuLuan2128b*/
  function num(re){var m=story.match(re);return m?parseFloat(String(m[m.length-1]).replace(",",".")):null;}/*khachThuLuan2115*/
  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
@@ -590,13 +571,6 @@ function dhAB2115(story,text,cleanOnly2115){
   }})();
  var giay2149=[];["bản kê","bảng kê","hợp đồng","giấy phép","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=story.match(new RegExp(k+"[^.,;]{0,30}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(giay2149.indexOf(g)<0)giay2149.push(g);}});
  var giayTxt2149=giay2149.length?giay2149.join(" và "):"văn bản đủ điều kiện con kể";
-
- /*doiE2149b: go so thu tu rong + khoi viec may chu trung + hoan von bia*/
- text=text.replace(/Việc con làm được trước [^\n]*:[\s\S]*?(?=\n\n|$)/g,"")
-  .replace(/^\s*\d+\.\s*/gm,"").replace(/\b\d+\.\s+(?=\d+\.)/g,"")
-  .replace(/văn bản cam kết hoàn vốn[^,.]*/g,"giấy tờ con kể")
-  .replace(/cam kết hoàn vốn/g,"xác nhận bằng văn bản")
-  .replace(/\n{3,}/g,"\n\n");
  if(cleanOnly2115)return text.replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"");
  var quaNua=gop>danh/2;
  var chotB=/chọn đường B|giữ tiền|giữ số tiền/i.test(text)||quaNua;
