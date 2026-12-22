@@ -482,30 +482,29 @@
       }catch(e){}
       return buf;
     }
-    function fetchVoice0718(text,attempt){
-      var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},45000);
-      return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl.signal,
-        headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})})
-        .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
-        .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");return b;})
-        .catch(function(e){clearTimeout(timer);
-          if(attempt<2)return new Promise(function(r){setTimeout(r,3000);}).then(function(){return fetchVoice0718(text,attempt+1);});
-          return null;});
-    }
-    var audioP=(function(){
-      var parts=scenes.map(function(s){return s.text;}).filter(Boolean);
-      if(!parts.length)parts=[script];
-      var chain=Promise.resolve([]);
-      parts.forEach(function(part){
-        chain=chain.then(function(acc){
-          return fetchVoice0718(part,0).then(function(b){
-            if(!b)throw new Error("speak-part");
-            return b.arrayBuffer().then(function(buf){acc.push(unwrapVoice0718(buf));return acc;});
-          });
-        });
+    /*giongVideo0903: thay 09:03 van bao giong chua san. Goc: moi canh goi
+      giong rieng (4-6 lan, thu lai 3 lan moi canh) dot han muc may doc,
+      mot canh hong la ca video hong. Nay goi MOT lan cho ca doan luan,
+      may ban thi cho lau dan roi thu lai, khong bao hong som. */
+    function fetchVoice0903(attempt){
+      var waits=[0,10000,25000,40000];
+      var wait=waits[Math.min(attempt,waits.length-1)];
+      return new Promise(function(r){setTimeout(r,wait);}).then(function(){
+        if(attempt>0)say(T.making+"0%");
+        var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},60000);
+        return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl.signal,
+          headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script})})
+          .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
+          .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");return b;});
+      }).catch(function(){
+        if(attempt<3)return fetchVoice0903(attempt+1);
+        return null;
       });
-      return chain.catch(function(){return null;});
-    })();
+    }
+    var audioP=fetchVoice0903(0).then(function(b){
+      if(!b)return null;
+      return b.arrayBuffer().then(function(buf){return [unwrapVoice0718(buf)];});
+    }).catch(function(){return null;});
     audioP.then(function(audioBlob){
       var source=null,decoded0706=null;
       /*videoGhi0636: ghi co tieng ra tep rong thi tu ghi lai chi hinh, khong
