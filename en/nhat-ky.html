@@ -277,7 +277,7 @@ function load(key){try{var a=JSON.parse(localStorage.getItem(key)||'[]');return 
 function saveJournal(a){try{localStorage.setItem('dhtl_journal',JSON.stringify(a.slice(0,100)));return true}catch(e){return false}}/*kiemKhach1325: tra ket qua luu that*/
 function crisisText(t){/*kiemKhach0815: chuan isCrisis Hoi thay, "tu tu" khong bao oan, cung chuan p3NguyCap*/
  var raw=(t||'').toLowerCase();
- if(['tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại']/*kiemKhach1158*/.some(function(w){return raw.indexOf(w)>=0;}))return true;
+ if(['kill myself'/*kiemKhach1222-1028*/,'end my life','want to die','do not want to live','hurt myself','harm myself','suicide','hang myself','jump off','slit my wrist','cut my wrist','take poison','end it all','tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại']/*kiemKhach1158*/.some(function(w){return raw.indexOf(w)>=0;}))return true;
  var nd=raw.replace(/từ từ/g,'dan dan').replace(/từ hai/g,'tu2').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
  if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu tu')return true;
  if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu hai')return true;  return /tu sat|muon chet|khong muon song|khong thiet song|ket lieu|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay|cat tay|giet minh/.test(nd)}
@@ -393,7 +393,7 @@ try{var d=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null');
 })();</script><script src="../tinh-nang.js?v=20261222kiemKhach0853b" defer></script><!--khachThuLuan2302--><script src="../share.js?v=20261222videoSua3Loi1018" defer></script><script>/*docx19p3-nhatky*/
 function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
  var raw=(s||'').toLowerCase();
- if(['tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại']/*kiemKhach1158*/.some(function(w){return raw.indexOf(w)>=0;}))return true;
+ if(['kill myself','end my life','want to die','do not want to live','hurt myself','harm myself','suicide','hang myself','jump off','slit my wrist','cut my wrist','take poison','end it all','tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại']/*kiemKhach1158*/.some(function(w){return raw.indexOf(w)>=0;}))return true;
  var nd=raw.replace(/từ từ/g,'dan dan').replace(/từ hai/g,'tu2').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
  if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu tu')return true;
  if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu hai')return true;  return /tu sat|muon chet|khong muon song|khong thiet song|ket lieu|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay|cat tay|giet minh/.test(nd);}

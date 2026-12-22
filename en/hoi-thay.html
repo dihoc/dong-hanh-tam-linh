@@ -647,9 +647,9 @@ window.toggleSound=()=>{
   if(sound)$("voiceNote").textContent="";
 };
 
-const CRISIS=["tự tử","tự sát","tự vẫn","giết mình","muốn chết","không muốn sống","nhảy lầu","nhảy cầu","treo cổ","uống thuốc độc","rạch tay","cắt tay","tự hại","muốn biến mất","kết thúc cuộc đời","chán sống"];
+const CRISIS=["kill myself"/*kiemKhach1222-1028*/,"end my life","want to die","do not want to live","don't want to live","hurt myself","harm myself","suicide","hang myself","jump off","slit my wrist","cut my wrist","take poison","end it all","tự tử","tự sát","tự vẫn","giết mình","muốn chết","không muốn sống","nhảy lầu","nhảy cầu","treo cổ","uống thuốc độc","rạch tay","cắt tay","tự hại","muốn biến mất","kết thúc cuộc đời","chán sống"];
 function isCrisis(t){const raw=t.toLowerCase();
-  if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"]/*kiemKhach1158*/.some(w=>raw.includes(w)))return true;
+  if(["kill myself","end my life","want to die","do not want to live","don't want to live","hurt myself","harm myself","suicide","hang myself","jump off","slit my wrist","cut my wrist","take poison","end it all","tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"]/*kiemKhach1158*/.some(w=>raw.includes(w)))return true;
   const s=raw.replace(/từ từ/gi,"dan dan").replace(/từ hai/gi,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;
   if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;

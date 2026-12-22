@@ -125,12 +125,12 @@ function p2BasisHtml(){return '<p class="note">The original basis for this matte
  +'<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;min-height:48px">Details of the basis the teacher used (open only if you want to see)</summary><p class="note">'+esc(lastBasis)+'</p></details>';}
 function p2ExplainHtml(){return '<details style="margin:12px 0"><summary style="cursor:pointer;font-weight:700;min-height:48px">What the specialist names in the table mean (open only if you want to see)</summary>'
  +'<ul style="line-height:1.65">'
- +'<li><b>Hào</b> is one of the six lines of the cast; a <b>moving line</b> (red) is where things are changing.</li>'
- +'<li><b>Thế</b> (T) usually means your side or the main matter; <b>Ứng</b> (Ư) means the other side or the object of the matter.</li>'
- +'<li><b>Lục Thân</b> names roles and relationships in the matter in the traditional way of reading, not the names of real people.</li>'
- +'<li><b>Can Chi</b> is the root marker of each line; <b>Phục thần</b> is the part still hidden, not yet showing clearly.</li>'
- +'<li><b>TK</b> is Tuần Không, a place still empty or not yet ripe; <b>Lục Thú</b> is the tone that goes with each line.</li>'
- +'<li><b>Tiết khí, Can Chi</b> at the head of the table mark the time the cast was made.</li></ul>'
+ +'<li><b>Line</b> is one of the six lines of the cast; a <b>moving line</b> (red) is where things are changing.</li>'
+ +'<li><b>Self</b> usually means your side or the main matter; <b>Other</b> means the other side or the object of the matter.</li>'
+ +'<li><b>Role</b> names roles and relationships in the matter in the traditional way of reading, not the names of real people.</li>'
+ +'<li><b>Root marker</b> is the root marker of each line; <b>Hidden part</b> is the part still hidden, not yet showing clearly.</li>'
+ +'<li><b>Empty (K)</b> is a place still empty or not yet ripe; <b>Tone</b> is the tone that goes with each line.</li>'
+ +'<li><b>Solar term and root markers</b> at the head of the table mark the time the cast was made.</li></ul>'
  +'<p class="note">These names are only there if you want to cross-check; the plain-words reading below is the part you need to read.</p></details>';}
 function p2CheckHtml(){return '<section style="margin-top:16px;padding:14px 18px;background:#FFFBF3;border-radius:14px"><h3 style="margin:4px 0 10px">Check each side before you decide</h3><ul style="line-height:1.65">'
  +'<li><b>The sides:</b> write down clearly who is on your side, who is on the other side, who holds the money, and who is responsible for each part of the work.</li>'
@@ -178,35 +178,36 @@ function queFigure(q){
   +'<p class="note">A red dot marks where the matter is changing direction. Green is favourable, red is where care is needed. The three stages are the ground of the matter; the final advice also weighs your question and real conditions, so it may differ from a stage colour.</p>';/*kiemKhach1651*/
 }
 
+function en1023(s){var M={"Thuần Càn": "Pure Heaven", "Thiên Trạch Lý": "Heaven over Lake", "Thiên Hỏa Đồng Nhân": "Heaven over Fire", "Thiên Lôi Vô Vọng": "Heaven over Thunder", "Thiên Phong Cấu": "Heaven over Wind", "Thiên Thủy Tụng": "Heaven over Water", "Thiên Sơn Độn": "Heaven over Mountain", "Thiên Địa Bĩ": "Heaven over Earth", "Trạch Thiên Quải": "Lake over Heaven", "Thuần Đoài": "Pure Lake", "Trạch Hỏa Cách": "Lake over Fire", "Trạch Lôi Tùy": "Lake over Thunder", "Trạch Phong Đại Quá": "Lake over Wind", "Trạch Thủy Khốn": "Lake over Water", "Trạch Sơn Hàm": "Lake over Mountain", "Trạch Địa Tụy": "Lake over Earth", "Hỏa Thiên Đại Hữu": "Fire over Heaven", "Hỏa Trạch Khuê": "Fire over Lake", "Thuần Ly": "Pure Fire", "Hỏa Lôi Phệ Hạp": "Fire over Thunder", "Hỏa Phong Đỉnh": "Fire over Wind", "Hỏa Thủy Vị Tế": "Fire over Water", "Hỏa Sơn Lữ": "Fire over Mountain", "Hỏa Địa Tấn": "Fire over Earth", "Lôi Thiên Đại Tráng": "Thunder over Heaven", "Lôi Trạch Quy Muội": "Thunder over Lake", "Lôi Hỏa Phong": "Thunder over Fire", "Thuần Chấn": "Pure Thunder", "Lôi Phong Hằng": "Thunder over Wind", "Lôi Thủy Giải": "Thunder over Water", "Lôi Sơn Tiểu Quá": "Thunder over Mountain", "Lôi Địa Dự": "Thunder over Earth", "Phong Thiên Tiểu Súc": "Wind over Heaven", "Phong Trạch Trung Phu": "Wind over Lake", "Phong Hỏa Gia Nhân": "Wind over Fire", "Phong Lôi Ích": "Wind over Thunder", "Thuần Tốn": "Pure Wind", "Phong Thủy Hoán": "Wind over Water", "Phong Sơn Tiệm": "Wind over Mountain", "Phong Địa Quan": "Wind over Earth", "Thủy Thiên Nhu": "Water over Heaven", "Thủy Trạch Tiết": "Water over Lake", "Thủy Hỏa Ký Tế": "Water over Fire", "Thủy Lôi Truân": "Water over Thunder", "Thủy Phong Tỉnh": "Water over Wind", "Thuần Khảm": "Pure Water", "Thủy Sơn Kiển": "Water over Mountain", "Thủy Địa Tỷ": "Water over Earth", "Sơn Thiên Đại Súc": "Mountain over Heaven", "Sơn Trạch Tổn": "Mountain over Lake", "Sơn Hỏa Bí": "Mountain over Fire", "Sơn Lôi Di": "Mountain over Thunder", "Sơn Phong Cổ": "Mountain over Wind", "Sơn Thủy Mông": "Mountain over Water", "Thuần Cấn": "Pure Mountain", "Sơn Địa Bác": "Mountain over Earth", "Địa Thiên Thái": "Earth over Heaven", "Địa Trạch Lâm": "Earth over Lake", "Địa Hỏa Minh Di": "Earth over Fire", "Địa Lôi Phục": "Earth over Thunder", "Địa Phong Thăng": "Earth over Wind", "Địa Thủy Sư": "Earth over Water", "Địa Sơn Khiêm": "Earth over Mountain", "Thuần Khôn": "Pure Earth", "Huynh Đệ": "Peers and rivals", "Phụ Mẫu": "Papers and support", "Tử Tôn": "Children and relief", "Quan Quỷ": "Work and authority", "Thê Tài": "Money and partner", "Thanh Long": "Green Dragon", "Chu Tước": "Red Bird", "Câu Trần": "Hooked Earth", "Đằng Xà": "Soaring Snake", "Bạch Hổ": "White Tiger", "Huyền Vũ": "Dark Tortoise", "Nhật lệnh": "Day marker", "Nguyệt lệnh": "Month marker", "Không vong": "Empty place", "Âm lịch": "Lunar calendar", "nhuận": "leap month", "Xuân Phân": "Spring Equinox", "Thanh Minh": "Pure Brightness", "Cốc Vũ": "Grain Rain", "Lập Hạ": "Start of Summer", "Tiểu Mãn": "Grain Buds", "Mang Chủng": "Grain in Ear", "Hạ Chí": "Summer Solstice", "Tiểu Thử": "Minor Heat", "Đại Thử": "Major Heat", "Lập Thu": "Start of Autumn", "Xử Thử": "End of Heat", "Bạch Lộ": "White Dew", "Thu Phân": "Autumn Equinox", "Hàn Lộ": "Cold Dew", "Sương Giáng": "Frost Descent", "Lập Đông": "Start of Winter", "Tiểu Tuyết": "Minor Snow", "Đại Tuyết": "Major Snow", "Đông Chí": "Winter Solstice", "Tiểu Hàn": "Minor Cold", "Đại Hàn": "Major Cold", "Lập Xuân": "Start of Spring", "Vũ Thủy": "Rain Water", "Kinh Trập": "Awakening of Insects", "một đời": "first generation", "hai đời": "second generation", "ba đời": "third generation", "bốn đời": "fourth generation", "năm đời": "fifth generation", "du hồn": "wandering", "quy hồn": "returning", "thuần": "pure", "Giáp": "Giap", "Ất": "At", "Bính": "Binh", "Đinh": "Dinh", "Mậu": "Mau", "Kỷ": "Ky", "Canh": "Canh", "Tân": "Tan", "Nhâm": "Nham", "Quý": "Quy", "Tý": "Ty (Rat)", "Sửu": "Suu (Ox)", "Dần": "Dan (Tiger)", "Mão": "Mao (Cat)", "Thìn": "Thin (Dragon)", "Tỵ": "Ty (Snake)", "Ngọ": "Ngo (Horse)", "Mùi": "Mui (Goat)", "Thân": "Than (Monkey)", "Dậu": "Dau (Rooster)", "Tuất": "Tuat (Dog)", "Hợi": "Hoi (Pig)", "Mộc": "Wood", "Hỏa": "Fire", "Hoả": "Fire", "Thổ": "Earth", "Kim": "Metal", "Thủy": "Water", "Thuỷ": "Water", "vượng": "strong", "tướng": "rising", "hưu": "resting", "tù": "held back", "tử": "weak", "Lộc": "fortune", "Mã": "movement", "Đào": "attraction", "Huynh-": "Peers-", "Phụ-": "Papers-", "Quan-": "Work-", "Thê-": "Money-", "Tử-": "Children-", "Thế": "Self", "Ứng": "Other", "Họ ": "Family ", "Càn": "Heaven", "Đoài": "Lake", "Ly": "Fire", "Chấn": "Thunder", "Tốn": "Wind", "Khảm": "Water", "Cấn": "Mountain", "Khôn": "Earth", "Giờ ": "Hour ", "giờ ": "hour ", "ngày ": "day ", "tháng ": "month ", "năm ": "year "};var ks=Object.keys(M).sort(function(a,b){return b.length-a.length;});var out=String(s==null?"":s);ks.forEach(function(k){out=out.split(k).join(M[k]);});return out;}/*kiemKhach1222-1023*/
 function bangHtml(q){ /* bangChiTiet2014: bang an que chi tiet thuat ngu nhu mau, thay duyet 20:14 */
  if(!q||!q.bang||!q.bang.rows||!q.bang.rows[0]||!q.bang.rows[0].than)return bangThuongHtml(q);
  var b=q.bang;
  function bar(yang,dong){var c=dong?"#b3261e":"#2b4a8a";
   return yang?'<span style="display:inline-block;width:40px;height:7px;border-radius:3px;background:'+c+';vertical-align:middle"></span>'
    :'<span style="display:inline-flex;gap:7px;width:40px;vertical-align:middle"><i style="flex:1;height:7px;border-radius:3px;background:'+c+'"></i><i style="flex:1;height:7px;border-radius:3px;background:'+c+'"></i></span>';}
- function col(h){return '<div style="flex:1;min-width:0;text-align:center"><div style="font-weight:800;color:#7b2d8b;font-size:19px;text-transform:uppercase">'+esc(h.ten)+'</div>'
+ function col(h){return '<div style="flex:1;min-width:0;text-align:center"><div style="font-weight:800;color:#7b2d8b;font-size:19px;text-transform:uppercase">'+esc(en1023(h.ten))+'</div>'
   +'<div style="display:flex;flex-direction:column;gap:6px;align-items:center;margin:10px 0">'+h.lines.slice().reverse().map(function(v,i){return bar(v===1,h===b.chu&&b.rows[5-i]&&b.rows[5-i].dong);}).join("")+'</div>'
-  +'<div style="color:#6b5a44;font-size:14px">'+esc(h.ho||"")+'</div></div>';}
+  +'<div style="color:#6b5a44;font-size:14px">'+esc(en1023(h.ho||""))+'</div></div>';}
  var td='style="padding:7px 6px;border-bottom:1px solid #e5d9b8;white-space:nowrap;font-size:15px;color:#2b2118;background:#fffdf6"';/*kiemKhach2132: o bang an que chot mau chu/nen*/
  var rows=b.rows.slice().reverse().map(function(r){
   var red=r.dong?' style="color:#b3261e;font-weight:800"':"";
-  return '<tr><td '+td+'>'+bar(r.yang,r.dong)+'</td><td '+td+'>'+esc(r.tu||"")+'</td>'
-   +'<td '+td+red+'>'+esc(r.than)+'</td><td '+td+red+'>'+esc(r.canChi)+'</td>'
-   +'<td '+td+'>'+esc(r.phuc||"")+'</td><td '+td+'>'+esc(r.tk||"")+'</td>'
-   +'<td '+td+'><b>'+esc(r.bThan)+'</b></td><td '+td+'>'+esc(r.bCanChi)+'</td>'
-   +'<td '+td+'>'+esc(r.bTk||"")+'</td><td '+td+'>'+esc(r.than6||"")+'</td>'
-   +'<td '+td+'>'+esc(r.bTu||"")+'</td><td '+td+'>'+bar(r.bYang,false)+'</td></tr>'
-   +'<tr><td colspan="6" style="padding:2px 6px 7px;border-bottom:1px solid #efe3c2;font-size:13px;color:#6b5a44">Hào '+r.pos+': '+esc(r.canChi.split("-")[0])+' · '+esc(r.vuong||"")+(r.sat?" · "+esc(r.sat):"")+'</td>'
-   +'<td colspan="6" style="padding:2px 6px 7px;border-bottom:1px solid #efe3c2;font-size:13px;color:#6b5a44">'+esc(r.bCanChi.split("-")[0])+' · '+esc(r.bVuong||"")+(r.bSat?" · "+esc(r.bSat):"")+'</td></tr>';}).join("");
+  return '<tr><td '+td+'>'+bar(r.yang,r.dong)+'</td><td '+td+'>'+esc(en1023(r.tu||""))+'</td>'
+   +'<td '+td+red+'>'+esc(en1023(r.than))+'</td><td '+td+red+'>'+esc(en1023(r.canChi))+'</td>'
+   +'<td '+td+'>'+esc(en1023(r.phuc||""))+'</td><td '+td+'>'+esc(r.tk||"")+'</td>'
+   +'<td '+td+'><b>'+esc(en1023(r.bThan))+'</b></td><td '+td+'>'+esc(en1023(r.bCanChi))+'</td>'
+   +'<td '+td+'>'+esc(r.bTk||"")+'</td><td '+td+'>'+esc(en1023(r.than6||""))+'</td>'
+   +'<td '+td+'>'+esc(en1023(r.bTu||""))+'</td><td '+td+'>'+bar(r.bYang,false)+'</td></tr>'
+   +'<tr><td colspan="6" style="padding:2px 6px 7px;border-bottom:1px solid #efe3c2;font-size:13px;color:#6b5a44">Line '+r.pos+': '+esc(en1023(r.canChi.split("-")[0]))+' · '+esc(en1023(r.vuong||""))+(r.sat?" · "+esc(en1023(r.sat)):"")+'</td>'
+   +'<td colspan="6" style="padding:2px 6px 7px;border-bottom:1px solid #efe3c2;font-size:13px;color:#6b5a44">'+esc(en1023(r.bCanChi.split("-")[0]))+' · '+esc(en1023(r.bVuong||""))+(r.bSat?" · "+esc(en1023(r.bSat)):"")+'</td></tr>';}).join("");
  return '<section style="margin-top:16px;padding:14px 18px;background:#FFFBF3;border-radius:14px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">The cast table in detail</h3>'/*kiemKhach2132*/
   +'<div style="background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:16px;line-height:1.6">'
-  +'<p style="margin:2px 0"><b>Time the cast was made:</b> '+esc(b.thoiGian)+'</p>'
-  +'<p style="margin:2px 0"><b>Can Chi:</b> '+esc(b.canChi||"")+'</p>'
-  +'<p style="margin:2px 0"><b>Tiết khí:</b> '+esc(b.nhatNguyet||"")+'</p>'
+  +'<p style="margin:2px 0"><b>Time the cast was made:</b> '+esc(en1023(b.thoiGian))+'</p>'
+  +'<p style="margin:2px 0"><b>Root markers:</b> '+esc(en1023(b.canChi||""))+'</p>'
+  +'<p style="margin:2px 0"><b>Day and month markers:</b> '+esc(en1023(b.nhatNguyet||""))+'</p>'
   +'<div style="display:flex;gap:16px;margin:16px 0">'+col(b.chu)+col(b.bien)+'</div>'
   +'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="border-collapse:collapse;min-width:760px;width:100%">'
-  +'<tr><th '+td+'>Hào</th><th '+td+'>T/Ư</th><th '+td+'>Lục Thân</th><th '+td+'>Can Chi</th><th '+td+'>Phục thần</th><th '+td+'>TK</th>'
-  +'<th '+td+'>Lục Thân</th><th '+td+'>Can Chi</th><th '+td+'>TK</th><th '+td+'>Lục Thú</th><th '+td+'>T/Ư</th><th '+td+'>Hào</th></tr>'
+  +'<tr><th '+td+'>Line</th><th '+td+'>Self/Other</th><th '+td+'>Role</th><th '+td+'>Root marker</th><th '+td+'>Hidden part</th><th '+td+'>Empty (K)</th>'
+  +'<th '+td+'>Role</th><th '+td+'>Root marker</th><th '+td+'>Empty (K)</th><th '+td+'>Tone</th><th '+td+'>Self/Other</th><th '+td+'>Line</th></tr>'
   +rows+'</table></div>'
   +'<p style="margin:12px 0 2px">Red lines are moving lines. The teacher reads from this table together with your question in the part below.</p>'
   +"</div></section>";
@@ -218,7 +219,7 @@ function bangThuongHtml(q){ /* bangThuong1959: loi thuong mat khach, phuong phap
   return yang?'<span style="display:block;width:44px;height:7px;border-radius:3px;background:'+c+'"></span>'
    :'<span style="display:flex;gap:8px;width:44px"><i style="flex:1;height:7px;border-radius:3px;background:'+c+'"></i><i style="flex:1;height:7px;border-radius:3px;background:'+c+'"></i></span>';}
  function col(h,title){return '<div style="flex:1;min-width:0;text-align:center"><div style="font-size:15px;color:#6b5a44">'+title+'</div>'
-  +'<div style="font-weight:800;color:#173831;font-size:19px;margin:2px 0">'+esc(h.ten)+'</div>'
+  +'<div style="font-weight:800;color:#173831;font-size:19px;margin:2px 0">'+esc(en1023(h.ten))+'</div>'
   +'<div style="display:flex;flex-direction:column;gap:6px;align-items:center;margin:8px 0">'+h.lines.slice().reverse().map(function(v){return bar(v===1,false);}).join("")+'</div></div>';}
  var names={6:"Top line",5:"Fifth line",4:"Fourth line",3:"Third line",2:"Second line",1:"Bottom line"};
  var rows=b.rows.slice().reverse().map(function(r){
@@ -227,7 +228,7 @@ function bangThuongHtml(q){ /* bangThuong1959: loi thuong mat khach, phuong phap
    +(r.dong?' — <b style="color:#b3261e">where things are changing</b>':"")+"</span></div>";}).join("");
  return '<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">The teacher has looked closely for you</h3>'
   +'<div style="background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:17px;line-height:1.6">'
-  +'<p style="margin:2px 0">The teacher read for you at '+esc(b.thoiGian)+'.</p>'
+  +'<p style="margin:2px 0">The teacher read for you at '+esc(en1023(b.thoiGian))+'.</p>'
   +'<div style="display:flex;gap:16px;margin:14px 0">'+col(b.chu,"Your matter now")+col(b.bien,"Where the matter heads")+'</div>'
   +rows
   +'<p style="margin:12px 0 2px">Red lines are where things are changing. The teacher reads from these six lines together with your question in the part below.</p>'
@@ -248,7 +249,7 @@ function bangClient(){ /*lucHaoFallbackQt73ay: may chu ban van hien bang tu sau 
 }
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var askSig1721=null;function sig1721(){return JSON.stringify([qEl.value,castVals.join(',')]);}/*kiemKhach1721: chu ky du kien luc gui, phan hoi muon lech thi khong hien/luu duoi du kien moi*/
-function crisis(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
+function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself","end my life","want to die","do not want to live","don't want to live","hurt myself","harm myself","suicide","hang myself","jump off","slit my wrist","cut my wrist","take poison","end it all"].some(function(w){return raw.indexOf(w)>=0;}))return true;/*kiemKhach1222-1023*/if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=askSig1721;/*kiemKhach1721*//*kiemKhach1108: loi tam tu thu lai mot lan nhu ba la/giac mo/con so, khach khong phai bam lai*/
  busy=true;btn.disabled=true;btn.textContent="The teacher is reading for you…";
  show("<h2>The teacher is reading for you</h2><p>Please wait a moment…</p>");var _prog=setTimeout(function(){if(busy&&box&&!box.hidden)box.innerHTML="<h2>The teacher is looking more closely for you</h2><p>This matter needs a closer look, so please wait a few more seconds. This part is free; you lose no points.</p>";},8000);/*kiemKhach1815: cho lau phai co loi bao tien trinh, khong im lang*/
