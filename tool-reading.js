@@ -233,7 +233,7 @@ function dhTheBaLa95(story,cards){
  if(han){var hp=han.split("/");var hd=new Date(+hp[2],+hp[1]-1,+hp[0]);hd.setDate(hd.getDate()-7);
   ngayNhac=String(hd.getDate()).padStart(2,"0")+"/"+String(hd.getMonth()+1).padStart(2,"0")+"/"+hd.getFullYear();}
  var baMuc="số tiền "+fmt(gop)+" triệu con bỏ ra, thời hạn "+huaNhan+(hua?" "+fmt(hua)+" triệu mỗi tháng":"")+(batDau?" từ tháng "+batDau:"")+" và đường rút lui khi việc không đi tiếp";
- var echo=(ten?ten+(tuoi?", "+tuoi+" tuổi,":"")+" kể rõ việc này":"Con kể rõ việc này"+(tuoi?", con "+tuoi+" tuổi":""))+", việc là "+viec+" cùng "+ben
+ var echo=(ten?ten+(tuoi?", "+tuoi+" tuổi":""):"Con kể rõ việc này"+(tuoi?", con "+tuoi+" tuổi":""))+", việc là "+viec+" cùng "+ben
   +(han?", hạn con phải trả lời là ngày "+han:"")+(batDau?", tiền hứa "+huaNhan+" bắt đầu từ tháng "+batDau:"")+".";
  var tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, đường A tốn "+fmt(gop)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, còn lại "+fmt(conLai)+" triệu, tức khoảng "+fmt(100-tyLe)+"%"
   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenChi+" "+fmt(chi)+" triệu mỗi tháng":"")
@@ -249,9 +249,9 @@ function dhTheBaLa95(story,cards){
   +" Người quyết là con; "+ben+" là người cần đưa điều đã hứa ra giấy, thầy chốt theo đúng số con kể.";
  var posTen=["việc lúc này","điều còn khuất","hướng đi"];
  var neo=[
-  "vào "+viec+" cùng "+ben+" và hạn "+(han||"con phải trả lời")+", lá này đặt cạnh khoản "+fmt(gop)+" triệu con sắp quyết",
-  "vào chỗ khuất của "+viec+": ba mục số tiền, thời hạn "+huaNhan+" và đường rút lui đã nằm trên giấy chưa, hay mới là lời hứa của "+ben,
-  "vào phần dự phòng còn lại "+fmt(conLai)+" triệu"+(thangDu?" ("+fmt(thangDu)+" tháng "+tenChi+")":"")+" và ngưỡng không quá "+fmt(mucAnToan)+" triệu"];
+  viec+" cùng "+ben+" và hạn "+(han||"con phải trả lời")+", khoản "+fmt(gop)+" triệu là số con sắp quyết",
+  viec+": ba mục số tiền, thời hạn "+huaNhan+" và đường rút lui đã nằm trên giấy chưa, hay mới là lời hứa của "+ben,
+  "phần dự phòng còn lại "+fmt(conLai)+" triệu"+(thangDu?" ("+fmt(thangDu)+" tháng "+tenChi+")":"")+" và ngưỡng không quá "+fmt(mucAnToan)+" triệu"];
  var laTxt=cards.slice(0,3).map(function(c,i){
   var rev=c[1]==="ngược";var ng=dhNghiaLa95(c[0],rev);
   var CHIEU95=[
@@ -259,24 +259,24 @@ function dhTheBaLa95(story,cards){
    ["lá xuôi ở giữa mở được chỗ khuất khi ba mục được ghi lên giấy, và đó là điều kiện của chốt A","lá xuôi ở giữa nói chỗ khuất mở được bằng giấy, nhưng giấy mở rồi vẫn phải qua ngưỡng tiền mới đổi được chốt B","lá ngược ở giữa là chỗ cản rõ nhất của chốt A: điều đã hứa còn nằm ngoài giấy, thiếu giấy là con dừng lại","lá ngược ở giữa củng cố chốt B: điều đã hứa còn nằm ngoài giấy, chưa có gì để con đặt tiền vào"],
    ["lá xuôi ở cuối hợp với hướng đi đường A mà vẫn giữ được dự phòng như đã tính","lá xuôi ở cuối là hướng đi nhẹ hơn khi con giữ tiền, chờ điều kiện duy nhất ở dưới","lá ngược ở cuối nhắc con giữ chắc phần dự phòng còn lại, đừng mở thêm việc mới trước hạn","lá ngược ở cuối củng cố chốt B: giữ dự phòng lúc này nhẹ lòng hơn xuống tiền"]][i];
   var chieu=CHIEU95[(rev?2:0)+(chot==="B"?1:0)];
-  return "Lá "+["đầu","giữa","cuối"][i]+" ở vị trí "+posTen[i]+" là "+c[0]+" (lá "+c[1]+"): thầy đọc lá này là "+ng.nghia+(rev?", và vì lá ngược, phần ấy đang bị chặn hoặc chưa rõ":"")+". Thầy gắn lá này "+neo[i]+"; "+chieu+".";
+  return "Lá "+["đầu","giữa","cuối"][i]+" ở vị trí "+posTen[i]+" là "+c[0]+" (lá "+c[1]+"): thầy đọc lá này là "+ng.nghia+(rev?", và vì lá ngược, phần ấy đang bị chặn hoặc chưa rõ":"")+". "+["Đặt lá này cạnh ","Ở chỗ khuất của ","Ở hướng đi, đặt lá này cạnh "][i]+neo[i]+"; "+chieu+".";
  });
  var ngan=cards.slice(0,3).map(function(c){return dhNghiaLa95(c[0],c[1]==="ngược").ngan;});
  var noi="Nối ba lá thành một mạch: "+ngan[0]+", rồi tới "+ngan[1]+", cuối là "+ngan[2]+" — mạch ấy "
   +(chot==="A"?"đi cùng chốt A chỉ khi giấy đủ ba mục trước hạn; giấy thiếu một mục thì mạch lá không cứu được quyết định, con quay về đường B."
               :"chưa đủ sức đổi chốt B, vì số tiền con kể đã quyết phần lớn; chỉ khi điều kiện duy nhất ở dưới xảy ra thầy mới cân lại đường A.");
- var pLa=(ten?ten+" nghe thầy đọc từng lá nhé. ":"")+"Ba lá của con, thầy gọi đúng tên từng lá. "+laTxt.join(" ")+" "+noi;
- var p2="Hai đường cho con nhìn rõ: đường A"+(defA?" ("+defA+")":"")+" chỉ thắng khi "+ben+" đưa đủ giấy ghi rõ ba mục số tiền, thời hạn "+huaNhan+" và đường rút lui "+moc+", khoản tiền không quá "+fmt(mucAnToan)+" triệu và tiền còn lại của con vẫn đủ dự phòng; đường A gãy khi giấy thiếu một trong ba mục ấy, khoản tiền bị đòi tăng, hoặc hạn bị ép sớm hơn. Đường B"+(defB?" ("+defB+")":"")+" thắng khi con giữ được tiền dự phòng "+fmt(danh)+" triệu và trả lời rõ ràng đúng hạn; đường B chỉ thiệt khi giấy đường A đã đủ ba mục, khoản tiền đã về mức an toàn mà con vẫn chưa quyết.";
+ var pLa="Ba lá của "+(ten||"con")+", thầy gọi đúng tên từng lá. "+laTxt.join(" ")+" "+noi;
+ var p2="Hai đường cho con nhìn rõ: đường A chỉ thắng khi "+ben+" đưa đủ giấy ghi rõ ba mục số tiền, thời hạn "+huaNhan+" và đường rút lui "+moc+", khoản tiền không quá "+fmt(mucAnToan)+" triệu và tiền còn lại của con vẫn đủ dự phòng; đường A gãy khi giấy thiếu một trong ba mục ấy, khoản tiền bị đòi tăng, hoặc hạn bị ép sớm hơn. Đường B"+(defB?" ("+defB+")":"")+" thắng khi con giữ được tiền dự phòng "+fmt(danh)+" triệu và trả lời rõ ràng đúng hạn; đường B chỉ thiệt khi giấy đường A đã đủ ba mục, khoản tiền đã về mức an toàn mà con vẫn chưa quyết.";
  var doi=chot==="B"
-  ?"Điều kiện duy nhất làm thầy đổi chốt: "+(gop>mucAnToan?"khoản tiền giảm còn không quá "+fmt(mucAnToan)+" triệu và ":"")+ben+" đưa đủ "+giayTxt+" ghi rõ ba mục "+baMuc+" "+moc+"; thiếu một điều ấy, con giữ nguyên đường B, không đổi vì lời hứa miệng."
-  :"Điều kiện duy nhất làm thầy đổi chốt: "+giayTxt+" thiếu một trong ba mục "+baMuc+" "+moc+", hoặc khoản tiền bị đòi tăng quá "+fmt(mucAnToan)+" triệu; gặp một điều ấy, con dừng đường A và giữ tiền.";
+  ?"Điều kiện duy nhất làm thầy đổi chốt: "+(gop>mucAnToan?"khoản tiền giảm còn không quá "+fmt(mucAnToan)+" triệu và ":"")+ben+" đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục "+baMuc+" "+moc+"; thiếu một điều ấy, con giữ nguyên đường B, không đổi vì lời hứa miệng."
+  :"Điều kiện duy nhất làm thầy đổi chốt: "+giayTxt+" chưa được đưa đủ, hoặc phần ghi điều đã hứa chưa rõ ba mục "+baMuc+" "+moc+", hoặc khoản tiền bị đòi tăng quá "+fmt(mucAnToan)+" triệu; gặp một điều ấy, con dừng đường A và giữ tiền.";
  var dau=chot==="B"
-  ?"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" còn thiếu ít nhất một trong ba mục ấy"+(gop>mucAnToan?", hoặc khoản tiền vẫn quá "+fmt(mucAnToan)+" triệu":"")+", thì giữ đường B là đúng. Dấu hiệu luận sai: "+moc+" mà giấy đã đủ ba mục rõ ràng"+(gop>mucAnToan?", khoản tiền đã giảm còn không quá "+fmt(mucAnToan)+" triệu":"")+" và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự đổi một mình."
-  :"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" đủ ba mục số tiền, thời hạn "+huaNhan+" và đường rút lui, khoản tiền không quá "+fmt(mucAnToan)+" triệu và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà giấy thiếu một trong ba mục ấy, số tiền bị đòi tăng quá "+fmt(mucAnToan)+" triệu, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
- var viecTxt="Việc con làm tiếp "+moc+": một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+(han||"hạn đã hẹn")+", trong giấy ghi rõ ba mục "+baMuc+" giúp con”; hai, "+(ngayNhac?"tới ngày "+ngayNhac+" (một tuần trước hạn) con nhắc lại một lần và đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó":"khi nhận giấy con đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó")+"; ba, "+moc+" con trả lời một đường cho rõ ràng — "
+  ?"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa còn thiếu một trong ba mục ấy"+(gop>mucAnToan?", hoặc khoản tiền vẫn quá "+fmt(mucAnToan)+" triệu":"")+", thì giữ đường B là đúng. Dấu hiệu luận sai: "+moc+" mà giấy đã đủ, phần ghi điều đã hứa rõ ba mục"+(gop>mucAnToan?", khoản tiền đã giảm còn không quá "+fmt(mucAnToan)+" triệu":"")+" và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự đổi một mình."
+  :"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" đã đủ, phần ghi điều đã hứa đủ ba mục số tiền, thời hạn "+huaNhan+" và đường rút lui, khoản tiền không quá "+fmt(mucAnToan)+" triệu và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà giấy thiếu một trong ba mục ấy, số tiền bị đòi tăng quá "+fmt(mucAnToan)+" triệu, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
+ var viecTxt="Việc con làm tiếp "+moc+": một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+(han||"hạn đã hẹn")+", và phần ghi ba mục "+baMuc+" nằm ở đâu thì "+ben+" chỉ rõ giúp con”; hai, "+(ngayNhac?"tới ngày "+ngayNhac+" (một tuần trước hạn) con nhắc lại một lần và đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó":"khi nhận giấy con đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó")+"; ba, "+moc+" con trả lời một đường cho rõ ràng — "
   +(chot==="A"?"giấy đủ ba mục thì đi đường A, thiếu một mục thì giữ tiền đường B":"chưa đủ điều kiện duy nhất ở trên thì giữ đường B và chưa chuyển tiền")+", đừng để qua hạn mới quyết.";
- var opening=(ten?ten+", thầy":"Thầy")+" rút ba lá cho việc "+viec+" cùng "+ben+(han?", hạn con phải trả lời là ngày "+han:"")+". Thầy đọc từng lá gắn vào đúng việc, số tiền và hạn này, không đọc chung chung.";
- var summary="Thầy chốt đường "+chot+" trước: khoản "+fmt(gop)+" triệu là "+fmt(tyLe)+"% của "+fmt(danh)+" triệu con dành, còn lại "+fmt(conLai)+" triệu"+(thangDu?" đủ khoảng "+fmt(thangDu)+" tháng "+tenChi:"")+"; giấy đủ ba mục "+moc+" là phần quyết định, ba lá soi đúng việc "+viec+" ở mục dưới đây.";
+ var opening=(ten?ten+", thầy":"Thầy")+" rút ba lá cho việc "+viec+" cùng "+ben+(han?", hạn con phải trả lời là ngày "+han:"")+".";
+ var summary="Thầy chốt đường "+chot+" trước: khoản "+fmt(gop)+" triệu là "+fmt(tyLe)+"% của "+fmt(danh)+" triệu con dành, còn lại "+fmt(conLai)+" triệu"+(thangDu?" đủ khoảng "+fmt(thangDu)+" tháng "+tenChi:"") +"; giấy đủ ba mục "+moc+" là phần quyết định, ba lá soi đúng việc "+viec+".";
  var closing="Thầy luận tối đa theo điều con kể, không chắc trọn mười phần, tức không chắc 100%; hai dấu hiệu trên là phần con tự kiểm được bằng giấy thật. Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.";
  var question="Trước "+(han||"hạn con nêu")+", "+ben+" đã đưa đủ "+giayTxt+" chưa, và đường rút lui trong giấy ghi thế nào?";
  var sugs=[
