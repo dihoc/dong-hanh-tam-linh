@@ -562,6 +562,10 @@
     updateAuthBtn();
     var box = document.getElementById('accountBox');
     if (!box) return;
+    var _dl1543 = pageLang1203(); /*pdfDuLieu1543: loi quan ly du lieu ngay canh o dang nhap, dung the gioi cua trang*/
+    var _dataHref1543 = (_dl1543 === 'cn' ? 'privacy.html#duLieuMayNay' : 'chinh-sach-rieng-tu.html#duLieuMayNay');
+    var _dataText1543 = _dl1543 === 'en' ? 'View, download or delete data on this device' : (_dl1543 === 'cn' ? '查看、下载或删除这台设备上的数据' : 'Xem, tải hoặc xóa dữ liệu trên máy này');
+    var _dataLink1543 = '<a class="ghost" href="' + _dataHref1543 + '" style="display:flex;align-items:center;justify-content:center;min-height:56px;padding:13px 20px;margin:8px 0;border-radius:12px;background:#fffdf6;color:#173831;border:2px solid #c9a45c;font-weight:800;text-align:center;text-decoration:none">' + _dataText1543 + '</a>';
     var s = session();
     if (!s) {
       box.innerHTML =
@@ -577,6 +581,7 @@
         '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>' +
         '<p class="tk-msg" id="accountMsgPass" aria-live="polite"></p>' + /*kiemKhach1532: loi mat khau co dong rieng duoi o mat khau*/
         '<button type="button" class="btn" id="acctSubmit">Đăng nhập</button>' +
+        _dataLink1543 + /*pdfDuLieu1543*/
         '<div id="googleBox"><div id="googleBtn"></div><p class="note" id="googleNote">Thầy chưa mở đăng nhập bằng Gmail con ạ. Con dùng email và mật khẩu giúp thầy trước nhé.</p></div>' + /*kiemKhach0509: dong Gmail nhat quan moi duong vao*/
         '<p class="note">Lượt đầu miễn phí, không cần tài khoản. Hỏi thầy thêm một câu là 10 điểm, thầy ghi rõ trước khi con hỏi. Thầy đang mở nạp thử ở trang Điểm, con cũng dùng điểm tặng trước được nhé.</p>' /*kiemKhach1224: mo nap thu roi, khong noi chua mo; kiemKhach0018: gia hoi them ghi ngay tu dau*/ +
         '<details id="acctRecoverBox"><summary>Con quên mật khẩu?</summary>' + /*kiemKhach1610*/
@@ -760,6 +765,7 @@
       '<label for="newPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="newPass" autocomplete="new-password" minlength="8" style="width:100%;box-sizing:border-box">' +
       '<button type="button" class="btn" id="acctChangePass">Đổi mật khẩu</button>' +
       '<p class="note">Mã khôi phục thầy chỉ hiện một lần khi con đăng ký hoặc khôi phục tài khoản. Con giữ kỹ mã đó nhé. Quên mật khẩu, con đăng xuất rồi dùng mã khôi phục ở màn đăng nhập.</p>' +
+      _dataLink1543 + /*pdfDuLieu1543*/
       '<button type="button" class="ghost" id="acctWipeMemory">Xoá điều thầy nhớ về con</button>' +
       '<button type="button" class="ghost" id="acctLogout">Đăng xuất</button>' +
       '<button type="button" class="ghost" id="acctLogoutAll">Đăng xuất khỏi mọi máy</button>' +
