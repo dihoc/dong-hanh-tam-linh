@@ -78,6 +78,123 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
   +"\n\nThầy hỏi con: trước "+han+", "+ben+" đã trả lời rõ chưa, và điều gì mới làm con đổi ý?";
  return text+"\n\n"+add;
 }
+
+/*doiA90: the chot A/B tat dinh dung chung, tinh tien chinh xac, dau neo han+nguoi, bo thuat ngu/gan tam ly*/
+function abCore90(t,thuan,modelText){
+ t=String(t||""); var s=" "+t.toLowerCase()+" ";
+ if(!/(đường\s*a|a\s*là|a\s*:)/.test(s)||!/(đường\s*b|b\s*là|b\s*:)/.test(s))return null;
+ function so(re){var m=s.match(re);return m?parseFloat(String(m[m.length-1]).replace(",",".")):0;}
+ function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
+ function defOf(X){var m=t.match(new RegExp("(?:đường\\s*"+X+"|\\b"+X+"\\s*là|\\b"+X+"\\s*:)\\s*(?:là|:)?\\s*([^.;]+)","i"));
+  return m?m[1].replace(/,?\s*(?:đường\s*[AB]|[AB]\s*là|[AB]\s*:).*$/i,"").trim().slice(0,90):"";}
+ var defA=defOf("A"),defB=defOf("B");
+ var danh=so(/(?:để dành|dành được|dành|tiết kiệm được|tiết kiệm|có sẵn|đang có|khoản dành)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+ var gop=so(/(?:hùn vốn|hùn|góp vốn|góp|đóng|nộp|đầu tư|bỏ vào|đặt cọc|cọc|chi ra)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+ var luong=so(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+ var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
+ var chi=so(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+ var tenChi="chi cố định";
+ if(!chi){chi=so(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
+ var hua=so(/hứa\s*(?:trả|chia)?[^0-9]{0,30}([\d]+(?:[.,][\d]+)?)\s*triệu/)
+   ||so(/(?:mỗi tháng|một tháng)\s*(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu/)
+   ||so(/(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
+ var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
+ var batDau=(t.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
+ var ben=(t.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1].toLowerCase();
+ var han="";var dates=[...t.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];
+ for(var i=0;i<dates.length;i++){var pre=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
+  if(/trả lời|trước|hạn|chốt|quyết|ký|nộp|hẹn/i.test(pre)&&!/ngày sinh|sinh ngày/i.test(pre)){han=dates[i][1];break;}}
+ if(!han){var cand=dates.filter(function(d){return !/ngày sinh|sinh ngày/i.test(t.slice(Math.max(0,d.index-32),d.index));});
+  han=cand.length?cand[cand.length-1][1]:"";}
+ var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
+ var coTien=!!(danh&&gop),conLai=coTien?danh-gop:0,tyLe=coTien?gop/danh*100:0;
+ var thangDu=conLai>0&&chi?conLai/chi:0,hoanVon=gop&&hua?gop/hua:0;
+ var quaNua=tyLe>50,thieuDu=thangDu>0&&thangDu<12,hoanDai=hoanVon>24;
+ var chot=(quaNua||thieuDu||hoanDai)?"B":(thuan?"A":"B");
+ var defChot=chot==="A"?defA:defB;
+ var tinh="";
+ if(coTien)tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, đường A tốn "+fmt(gop)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, còn lại "+fmt(conLai)+" triệu"
+  +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenChi+" "+fmt(chi)+" triệu mỗi tháng":"")
+  +(luong&&chi?"; "+luongNhan+" "+fmt(luong)+" triệu mỗi tháng trừ "+tenChi+" còn dư "+fmt(luong-chi)+" triệu mỗi tháng trước các chi khác con chưa kể":"")
+  +(hoanVon?"; số hứa "+huaNhan+" "+fmt(hua)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn, và tiền hứa ấy chưa về trước hạn con phải trả lời":"")+".";
+ var lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ và thế việc đang thuận, nên đường A đi được nếu giấy tờ rõ ràng."
+  :quaNua?"Khoản này đã quá nửa tiền con dành, một lần xuống tiền là con mất phần đệm lớn nhất của mình, thế việc thuận cũng không bù được chỗ này."
+  :thieuDu?"Tiền còn lại sau khi xuống tiền chưa đủ mười hai tháng "+tenChi+", nhà con chưa có đệm an toàn để mạo hiểm."
+  :hoanDai?"Số hứa "+huaNhan+" quá nhỏ so với khoản con bỏ ra, tiền của con nằm lâu mới hoàn vốn, rủi ro dồn hết về phía con."
+  :"Thế việc chưa thuận cho việc xuống tiền lúc này, con giữ nhịp chắc và chờ dấu hiệu rõ hơn.";
+ var p1="Thầy chốt: con chọn đường "+chot+" trước"+(defChot?" ("+defChot+")":"")+"."+tinh+" "+lyDo
+  +" Người quyết là con; "+ben+" là người cần đưa điều đã hứa ra giấy; thầy chỉ chốt theo đúng số con kể, không chắc trọn mười phần, hai dấu hiệu ở dưới để con đối chiếu với việc thật.";
+ var p2="Hai đường cho con nhìn rõ: đường A"+(defA?" ("+defA+")":"")+" thắng khi "+ben+" đưa giấy tờ ghi rõ số tiền, thời hạn "+huaNhan+" và đường rút lui "+moc+", và tiền còn lại của con vẫn đủ dự phòng; đường A gãy khi giấy tờ chỉ nói miệng, khoản tiền bị đòi tăng, hoặc hạn bị ép sớm hơn. Đường B"+(defB?" ("+defB+")":"")+" thắng khi con giữ được tiền dự phòng và trả lời rõ ràng đúng hạn; đường B chỉ thiệt khi giấy tờ đường A đã rõ ràng, khoản tiền đã giảm xuống mức con chịu được mà con vẫn chưa quyết.";
+ var doi=chot==="B"
+  ?"Điều kiện duy nhất làm thầy đổi chốt: "+(quaNua?"khoản tiền giảm còn không quá nửa tiền con dành, tức không quá "+fmt(danh/2)+" triệu, và ":"")+ben+" đưa giấy tờ ghi rõ số tiền, thời hạn "+huaNhan+" và đường rút lui "+moc+"; thiếu một điều ấy, con giữ nguyên đường B."
+  :"Điều kiện duy nhất làm thầy đổi chốt: giấy tờ không rõ số tiền, thời hạn "+huaNhan+" hoặc đường rút lui "+moc+", hoặc khoản tiền bị đòi tăng lên quá nửa tiền con dành; gặp một điều ấy, con dừng đường A và giữ tiền.";
+ var dau=chot==="B"
+  ?"Dấu hiệu luận đúng: "+moc+", "+ben+" vẫn chưa đưa được giấy tờ ghi rõ số tiền, thời hạn "+huaNhan+" và điều kiện dừng"+(quaNua?", hoặc khoản tiền vẫn quá nửa tiền con dành":"")+". Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, khoản tiền đã giảm xuống mức con chịu được và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
+  :"Dấu hiệu luận đúng: "+moc+", "+ben+" đưa được giấy tờ ghi rõ số tiền, thời hạn "+huaNhan+" và điều kiện dừng, và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng, số tiền bị đòi tăng, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
+ var viec="Việc con làm tiếp "+moc+": một, nhắn "+ben+" xin bản giấy tờ và bảng thu chi để còn dấu vết; hai, tự tính lại tiền còn lại sau khi xuống tiền theo đúng số thầy vừa tính; ba, trả lời một đường cho rõ ràng, đừng để qua hạn mới quyết. Thầy hỏi con: trước ngày "+(han||"con phải trả lời")+", "+ben+" đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?";
+ var paras=[p1]; if(modelText)paras.push(modelText); paras.push(p2,doi,dau,viec);
+ return {chot:chot,paras:paras,ben:ben,han:han};
+}
+function clean90(text,story){
+ var x=String(text||"").replace(/\/\*[^*]*\*\//g,"").replace(/trước trước/g,"trước")
+  .replace(/đường sinh đạo/gi,"đường sức sống").replace(/sinh đạo/gi,"đường sức sống")
+  .replace(/đường tâm đạo/gi,"đường tình cảm").replace(/tâm đạo/gi,"đường tình cảm")
+  .replace(/trí đạo/gi,"đường suy nghĩ").replace(/gò cái/gi,"phần thịt dưới ngón cái")
+  .replace(/\((?:\d+(?:[.,]\d+)?\s*triệu[,;\s]*)+\)/g,"").replace(/pháp lý/g,"giấy tờ");
+ var st=String(story||"");
+ var ben=(st.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|cậu|mợ|dì|chú|bác)/i)||[])[1];
+ if(ben){x=x.replace(/phía bên kia/gi,ben.toLowerCase());
+  var _sh90=ben.toLowerCase().split(" ").slice(1).join(" ");
+  if(_sh90==="vợ"||_sh90==="chồng"){var _bl=ben.toLowerCase();x=x.split(_bl).join("\u0001").split(_sh90).join(_bl).split("\u0001").join(_bl);}}
+ if(/chi cố định/.test(st))x=x.replace(/tiền thuê nhà/g,"chi cố định");
+ if(/hứa\s*trả/.test(st))x=x.replace(/lời hứa chia/g,"lời hứa trả").replace(/chậm chia/g,"chậm trả");
+ if(/hứa\s*chia/.test(st)&&!/hứa\s*trả/.test(st))x=x.replace(/lời hứa trả/g,"lời hứa chia");
+ var paras=x.split(/\n+/),kept=[];
+ paras.forEach(function(p){p=p.trim();if(!p)return;
+  if(/^Thầy hỏi con:?/.test(p)&&/\?/.test(p))return;
+  var sents=p.split(/(?<=[.!?])\s+/).filter(function(sn){
+   if(/\?\s*$/.test(sn)&&sn.indexOf("“")<0)return false;
+   if(/^Thầy chốt|chọn đường [AB] trước|Ứng kỳ:|một công thức|Ai đỡ, ai cản, ai quyết|Dấu hiệu luận (đúng|sai):|Thầy tính|Thầy chốt thẳng|Thầy chốt lại|Thầy tách rõ|chỉ thay đổi chốt nếu|Điều kiện duy nhất|Điều duy nhất làm thầy đổi chốt|Thầy chỉ đổi chốt|Ngày dự phòng là ngày|luôn tiềm ẩn rủi ro|cân nhắc kỹ lưỡng/.test(sn))return false;
+   if(/muốn giúp đỡ|muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ|cả nể|nể nang|lo âu|lo sợ|an tâm tuyệt đối|trụ cột|mất ngủ|cơ thể đang báo động|áp lực phải|ngại mất lòng|người kia sợ|nỗi lo|phân vân|tâm lý|năng lượng|ngại |bất an|dè dặt|kiên nhẫn|niềm tin|cả đời|cho thấy con là người|chứng tỏ con là|sức khỏe tốt|lo lắng cho người thân|kỳ vọng cao|Đường [AB]:/.test(sn)&&st.indexOf(sn.slice(0,18))<0)return false;
+   var dm=sn.match(/(?:tháng\s*\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/g)||[];
+   return dm.every(function(d){return st.indexOf(d.replace(/^tháng\s*/,""))>=0;});
+  });
+  if(sents.length)kept.push(sents.join(" "));
+ });
+ return kept.join("\n\n");
+}
+/*doiA90b doiA90-end*/
+
+
+function model90(kind,story){/*doiA90: dung mo hinh bang du kien con ke, loi thuong*/
+ story=String(story||"");
+ if(kind==="dream"){
+  var imgs=[["nước","nước trong mơ là phần việc đang dâng lên, con nhìn mực nước là nhìn mức tiền và hạn đang ép tới"],
+   ["răng","răng rụng trong mơ thường gắn với một điều con sắp phải nói ra hoặc một khoản sắp phải chi, thầy không phán bệnh từ giấc mơ"],
+   ["cầu","cầu trong mơ là chỗ nối hai phía của việc, cầu vững hay rung là giấy tờ nối hai phía đã chắc hay chưa"],
+   ["mẹ","người mẹ trong mơ là hình ảnh người thân trong nhà, thầy không gán thành áp lực của người thật khi con chưa kể"],
+   ["nhà","nhà trong mơ là chỗ ở và phần dự phòng của nhà con, nước hay lửa vào nhà là dấu nhắc kiểm lại phần đệm ấy"],
+   ["lửa","lửa trong mơ là việc đang nóng và cần quyết nhanh, càng nóng càng phải nhìn giấy tờ trước khi gật đầu"],
+   ["bay","bay trong mơ là mong muốn nhẹ gánh, thầy đọc vào đường nào giúp con nhẹ gánh mà vẫn giữ được dự phòng"],
+   ["rơi","rơi trong mơ là cảm giác hụt chân khi một điều chưa có điểm tựa, điểm tựa ở việc này là giấy tờ và tiền còn lại"]];
+  var hit=imgs.filter(function(x){return story.toLowerCase().indexOf(x[0])>=0;}).slice(0,3);
+  if(!hit.length)return "Thầy đọc giấc mơ theo đúng hình con kể, không thêm hình nào con không thấy trong mơ. Hình trong mơ chỉ nhắc con kiểm lại việc thật, không quyết thay giấy tờ và số tiền.";
+  return "Thầy đọc đúng hình con kể trong mơ: "+hit.map(function(x){return x[1];}).join("; ")+". Hình trong mơ chỉ nhắc con kiểm lại việc thật, không quyết thay giấy tờ và số tiền.";
+ }
+ if(kind==="numbers"){
+  var m=story.match(/ngày sinh\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(!m)return "";
+  function red(n){while(n>9&&n!==11&&n!==22&&n!==33){n=String(n).split("").reduce(function(a,c){return a+ +c;},0);}return n;}
+  var d=+m[1],mo=+m[2],y=+m[3];
+  var lp=red(String(d)+String(mo)+String(y).split("").join("").split("").reduce(function(a,c){return a+ +c;},0));
+  var now=new Date();var py=red(red(d)+red(mo)+red(now.getFullYear()));
+  var pm=red(py+(now.getMonth()+1));
+  var mean={1:"tự quyết và mở đường mới",2:"chờ đủ giấy tờ và đi từng bước",3:"nói rõ điều mình muốn bằng lời dễ hiểu",4:"giữ nền chắc, tiền dự phòng là trước hết",5:"thay đổi chỉ tốt khi còn đường lui",6:"giữ nhà và người thân yên ổn trước",7:"kiểm kỹ một mình trước khi gật đầu",8:"tiền bạc phải rõ số, rõ hạn, rõ giấy",9:"buông điều đã qua hạn, giữ phần còn lại cho nhà",11:"nhạy với dấu hiệu nhỏ, càng phải kiểm bằng việc thật",22:"làm việc lớn bằng nền nhỏ chắc chắn",33:"chăm người khác nhưng không bỏ dự phòng của nhà mình"};
+  return "Con số của con tính từ ngày sinh con ghi: số đường đời "+lp+" ("+(mean[lp]||"")+")"
+   +", năm "+now.getFullYear()+" của con là số "+py+" ("+(mean[py]||"")+")"
+   +", tháng "+(now.getMonth()+1)+"/"+now.getFullYear()+" này là số "+pm+" ("+(mean[pm]||"")+"). Thầy gắn ba con số ấy vào đúng việc con kể: nhịp năm và tháng này hợp với đường nào giữ được dự phòng và giấy tờ rõ ràng, thầy chốt đường ấy ở trên, con số không thay được số tiền thật.";
+ }
+ return "";
+}
 function dhAB2115(story,text,cleanOnly2115){
  story=String(story||""); text=String(text||"");
  text=text.replace(/\/\*[^*]*\*\//g,"").replace(/[ \t]+\n/g,"\n");
@@ -248,11 +365,14 @@ function render(data){
        var _secs2145=reading.sections.filter(function(s){return !/công việc và tiền bạc|tiền bạc|điểm thuận/i.test(s.title)&&s.body.trim();});
        if(_secs2145.length)reading.sections=_secs2145;
        reading.sections.forEach(function(s){if(/gia đạo và tình cảm/i.test(s.title))s.title="Người thân và bạn bè";});}
-     var paras2115=fixed2115.split(/\n\n+/).filter(function(p){
-       return /^(Thầy tính theo số con kể|Điều duy nhất làm thầy đổi chốt|Việc con làm xong trước|Dấu hiệu luận đúng)/.test(p.trim())
-         && all2115.indexOf(p.trim().slice(0,60))<0;});
-     if(reading.sections.length&&paras2115.length)
-       reading.sections[reading.sections.length-1].body+="\n\n"+paras2115.join("\n\n");
+     /*doiA90: the chot dung chung dung dau, than bai loc gan tam ly/thuat ngu/dau trung*/
+     reading.opening=clean90(reading.opening,story2115);reading.summary=clean90(reading.summary,story2115);
+     reading.closing=clean90(reading.closing,story2115);
+     reading.sections.forEach(function(s){s.title=clean90(s.title,story2115)||s.title;s.body=clean90(s.body,story2115);});
+     reading.sections=reading.sections.filter(function(s){return s.body&&s.body.trim();});
+     var _r90=abCore90(story2115,false,model90(kind,story2115));
+     if(_r90){reading.sections.unshift({title:"Thầy chốt cho con",body:_r90.paras.join("\n\n")});
+       var _q90=_r90.paras[_r90.paras.length-1].match(/[^?]*\?/);if(_q90)reading.question=_q90[0].trim();}
      var qs2115=[...fixed2115.matchAll(/[^?\n]*\?/g)];
      if(qs2115.length)reading.question=qs2115[qs2115.length-1][0].replace(/^Thầy hỏi con:\s*/,"").trim();
    }catch(e){}})();
