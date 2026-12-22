@@ -877,7 +877,7 @@ function abCore2112(t,thuan){
     const tenCoDinh = /thuê/.test(s) ? "tiền thuê nhà" : "chi cố định";
     const nhanChia = /hứa trả/.test(s) ? "số hứa trả" : "số hứa chia";
     const batDau = (String(w||"").match(/từ tháng\s*(\d{1,2}\/\d{4})/)||["",""])[1];
-    const benKia = (String(w||"").match(/(em rể|chị dâu|em dâu|anh rể|em trai|anh họ|chị gái|anh trai|em gái|cháu gái|cháu trai|bạn thân|đối tác|người quen|chồng|vợ)/i)||["","phía bên kia"])[1].toLowerCase();
+    const benKia = (String(w||"").match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|em rể|chị dâu|em dâu|anh rể|em trai|chị gái|anh trai|em gái|cháu gái|cháu trai|bạn thân|đối tác|sếp cũ|người quen|cậu|mợ|dì|chú|bác|chồng|vợ)/i/*khachThuLuan2358b*/)||["","phía bên kia"])[1].toLowerCase();
     const dinhNghia = (function(){const m=String(w||"").match(/A\s+là\s+([^.;]+?)[,.;]\s*B\s+là\s+([^.;]+)/i);return m?(" Con kể rõ: đường A là "+m[1].trim()+", đường B là "+m[2].trim()+"."):"";})();
     const han = (String(w||"").match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
     const conLai = danh && gop ? danh - gop : 0;
@@ -905,7 +905,7 @@ function abCore2112(t,thuan){
     r=r.split("\n").map(line=>line.split(/(?<=[.!?])\s+/).filter(cau=>{
       const ds=cau.match(/\d{1,2}\/\d{1,2}(?:\/\d{4})?/g)||[];
       if(ds.some(d=>!ngayKhan.has(d)&&!ngayKhan.has(d.replace(/\/\d{4}$/,""))))return false;
-      if(/^Dấu hiệu luận (đúng|sai):/.test(cau.trim()))return false;/*khachThuLuan2147: viec tien A/B go cau gan suc khoe/tinh cam/dau da khach chua ke*/if(/(huyết áp|đau đầu|cáu gắt|quên việc|đấu đá|hai phe|bảo lãnh|giữ tiền hộ|thị phi|chuyện hai người|thử lòng|người kia càng đoán)/i.test(cau)&&!/(huyết áp|đau đầu|bảo lãnh|thị phi|tình cảm|người yêu)/i.test(w))return false;
+      if(/^Dấu hiệu luận (đúng|sai):/.test(cau.trim()))return false;/*khachThuLuan2358b*/if(cau.trim().length>30&&w.includes(cau.trim().replace(/[”"]\.?$/,'')))return false;/*khachThuLuan2147: viec tien A/B go cau gan suc khoe/tinh cam/dau da khach chua ke*/if(/(huyết áp|đau đầu|cáu gắt|quên việc|đấu đá|hai phe|bảo lãnh|giữ tiền hộ|thị phi|chuyện hai người|thử lòng|người kia càng đoán)/i.test(cau)&&!/(huyết áp|đau đầu|bảo lãnh|thị phi|tình cảm|người yêu)/i.test(w))return false;
       return true;}).join(" ")).join("\n");
     r=r.replace(/việc con khấn hỏi: [^.;]{0,90}?(?= chưa quyết| cũng đang| có cửa| chưa nên| chưa đủ| đang ở| có một)/g,"việc con vừa khấn")/*doiD95: echo khong cut giua cau*/.split("\n").map(line=>line.split(/(?<=[.!?])\s+/).filter(cau=>!/^(Thầy tính ngay số con kể|Cao trào nằm ở|Gia đạo và tình cảm Cho đi|Việc con ghi trước khi rút|Con nhắc tới [\d.,/ ]+—)/.test(cau.trim())&&!(/chán việc/.test(cau)&&!/chán việc/.test(w))/*khachThuLuan2358*/&&!/(ba tháng khoản trả cố định|đau mỏi vai gáy|ngủ không sâu|ăn không ngon|lòng bồn chồn|gồng gánh và thiếu ngủ|hy sinh tiếp|oán ngầm|người kia càng đoán|ai đã đỡ con, ai làm con chậm|ba ngày tới|hai mươi bốn giờ tới|trong dự án)/i.test(cau)).join(" ")).join("\n").replace(/\n(Gia đạo và tình cảm|Sức khoẻ và đi lại|Sức khỏe và đi lại)\n[\s\S]*?(?=\n(Việc nên làm hôm nay|Điều cần tránh|Sức khoẻ và đi lại)\n)/g,"\n");/*doiD95: viec tien khong lac gia dao/suc khoe*/
     if(typeof abCore2112==="function"&&abCore2112(w,true)){/*khachThuLuanDoiB2122: the chot san o dau, chi go cau sai*/
