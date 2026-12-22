@@ -263,7 +263,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <p class="note" id="voiceNote"></p>
   <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
   <!--khachThuLuan0738share: chia se + PDF/video ngay sau ket qua, khong nam trong muc gap Viec khac--><div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
-  <p style="margin:10px 0"><a class="dh-nap-trong" href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px">Nạp điểm</a></p><script>/*khachThuLuan0738: co bai luan roi nut Gui ghi gia hoi them tren chinh nut*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;function upd(){if(log.querySelector(".msg.teacher:not(.old)")){send.textContent="Gửi · hỏi thêm 10 điểm";send.setAttribute("aria-label","Gửi hỏi thêm, 10 điểm một lượt");}}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script>
+  <p style="margin:10px 0"><a class="dh-nap-cuoi" href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Nạp điểm</a></p><!--khachThuLuan1458--><script>/*khachThuLuan0738: co bai luan roi nut Gui ghi gia hoi them tren chinh nut*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;function upd(){if(log.querySelector(".msg.teacher:not(.old)")){send.textContent="Gửi · hỏi thêm 10 điểm";send.setAttribute("aria-label","Gửi hỏi thêm, 10 điểm một lượt");}}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script>
   <details class="gonPhu" id="viecKhac"><summary>Việc khác: đăng nhập, hôm nay của con, riêng tư</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
@@ -821,8 +821,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
         ...(fu?{followupRef:fu.ref,queNums:fu.queNums}:{}),
         ...(snNow?{subject:{subject:snNow.subject,label:snNow.label,snapshotId:snNow.id}}:{}),
         birth:selectedBirth()})});
-    clearTimeout(timer);
-    const d=await r.json().catch(()=>({}));
+    const d=await r.json().catch(()=>({}));clearTimeout(timer);/*kiemCheo1503*/
     if(curToken2008()!==tk2008){/*kiemKhach2008: dap an/so du cua phien cu khong hien, khong ghi de tai khoan moi*/
       if(fillerTimer)clearTimeout(fillerTimer);
       wait.remove();$("send").disabled=false;busy=false;
@@ -867,9 +866,10 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       fu.card.scrollIntoView({behavior:"smooth",block:"center"});busy=false;return;}
     if(serverBusy&&!autoRetried&&!voice){busy=false;setTimeout(()=>ask(text,true,voice,true,fu),1500);return;}/*kiemKhach1148: tu thu lai mot lan*/
     if(!fu&&!voice){try{sessionStorage.setItem("dhtl_pending_retry",text);}catch(e){}}/*kiemKhach1340: giu cau cho thu lai qua lan tai trang*/
-    const err=addMsg("model",serverBusy?"Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.":"Thầy đang bận xem cho nhiều người, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
+    if(!voice&&!input.value)input.value=text;/*khachThuLuan1458: loi ke tro lai o, khong mat khi may ban*/
+    const err=addMsg("model",serverBusy?"Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu. Lời con kể thầy giữ nguyên trong ô phía trên.":"Thầy đang bận xem cho nhiều người, thầy chưa nghe được lời con. Lời con kể thầy giữ nguyên trong ô phía trên, lượt này chưa trừ điểm. Con bấm Thử lại nhé.");
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
-    btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
+    btn.onclick=()=>{err.remove();if(input.value===text)input.value="";/*khachThuLuan1458*/ask(text,true,voice,false,fu);};
     err.appendChild(btn);
     err.style.scrollMarginTop="16px";requestAnimationFrame(()=>err.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>err.scrollIntoView({behavior:"smooth",block:"start"}),450);/*kiemKhach1238: loi bao ban/mang tu cuon vao mat khach*/
     if(voice)talkFail("Thầy đang bận xem cho nhiều người, thầy chưa trả lời được.");
@@ -1335,8 +1335,7 @@ async function listenRecord(){
       const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
       const r=await fetch(API+"/agent/listen",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json"},
         body:JSON.stringify({audio:b64,mime:type.split(";")[0]})});
-      clearTimeout(timer);
-      const d=await r.json().catch(()=>({}));
+      const d=await r.json().catch(()=>({}));clearTimeout(timer);/*kiemCheo1503*/
       if(!talkOn||gen!==talkGen)return;
       if(r.ok&&d.ok&&d.text)heard(d.text);
       else if(r.ok&&d.ok)heard("");
@@ -1854,5 +1853,5 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261222kiemKhach1222-1324" defer></script>
-<script src="dai-tu.js?v=20261222kiemKhach1222-1324" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--kiemKhach0359--></body>
+<script src="dai-tu.js?v=20261222kiemCheo1503" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--kiemKhach0359--></body>
 </html>

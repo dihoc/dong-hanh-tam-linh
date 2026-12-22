@@ -369,7 +369,7 @@ render();
 </script>
 <script src="ui.js?v=20261222kiemKhach1222-1153" data-base="" defer></script>
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="dai-tu.js?v=20261222kiemKhach1222-1324" defer></script><!--loaiTiengAnh0543: menu trang Viet chi tieng Viet--><script>/*kiemKhach1416: nhap nhat ky chua luu tu giu tren may, roi trang quay lai con nguyen chu + cam xuc*/
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="dai-tu.js?v=20261222kiemCheo1503" defer></script><!--loaiTiengAnh0543: menu trang Viet chi tieng Viet--><script>/*kiemKhach1416: nhap nhat ky chua luu tu giu tren may, roi trang quay lai con nguyen chu + cam xuc*/
 (function(){var t=document.getElementById('jText');if(!t)return;
 function luuNhap(){try{var _md0=document.querySelector('input[name="p3mode"]:checked');if((_md0&&_md0.value==='khongluu')||(typeof p3NguyCap==='function'&&p3NguyCap(t.value))){localStorage.removeItem('dhtl_journal_draft');return}/*kiemKhach1618: khong luu/khung hoang thi chon cam xuc cung khong giu nhap*/if(t.value.trim()){var _md=document.getElementById('moods');if(_md)_md.removeAttribute('aria-invalid');t.removeAttribute('aria-invalid');}/*kiemKhach1048*/var m=document.querySelector('#moods .mood[aria-pressed="true"]');
  if(t.value.trim()||m)localStorage.setItem('dhtl_journal_draft',JSON.stringify({t:t.value,m:m?m.getAttribute('data-mood'):''}));

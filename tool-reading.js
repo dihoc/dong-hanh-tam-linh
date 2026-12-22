@@ -123,7 +123,7 @@ window.DHToolReading={
    box.innerHTML='<p class="palmNote">'+tr("checkingPoints")+'</p>';
    var _cm1328=new AbortController();var _tm1328=setTimeout(function(){_cm1328.abort();},10000);/*kiemKhach1328*/
    fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+_tok1952}})/*kiemKhach1952*/
-   .then(function(r){clearTimeout(_tm1328);return r.json();})
+   .then(function(r){return r.json().then(function(d){clearTimeout(_tm1328);return d;})})
    .then(function(d){
     askBusy1543=false;askCheckingQ1543=null;if(_btn1543)_btn1543.disabled=false;/*kiemKhach1543*/
     if(token()!==_tok1952){confirmQ=null;box.innerHTML='<p class="palmNote">'+tr("acctChangedPrev")+'</p>';return;}/*kiemKhach1952*/
@@ -167,7 +167,7 @@ window.DHToolReading={
    fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+_tokSend1952},/*kiemKhach1952*/
     body:JSON.stringify({history:hist,followupRef:fuRef,lang:_serverLangTR})/*tach3TheGioi2212*/})
-   .then(function(r){clearTimeout(_ta1328);return r.json().then(function(d){return{s:r.status,d:d};});})
+   .then(function(r){return r.json().then(function(d){clearTimeout(_ta1328);/*kiemCheo1503: han cho song toi khi doc xong than tra loi*/return{s:r.status,d:d};});})
    .then(function(x){
     fuBusy=false;
     if(token()!==_tokSend1952){confirmQ=null;box.innerHTML='<p class="palmNote">'+tr("acctChangedAnswer")+'</p>';return;}/*kiemKhach1952: giu fuRef*/
