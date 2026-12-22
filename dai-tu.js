@@ -50,15 +50,17 @@ if(/xem-que\.html$/.test(path)){
     var msg=el('<p class="dt-search-msg" aria-live="polite" style="display:none;font-weight:700"></p>');
     s.appendChild(msg);
     function norm1420(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}/*kiemKhach1420: go khong dau van khop*/
+    var SYN1510={"xin-que":"xin xam quan am que xam moi ngay oracle stick guanyin guan yin daily fortune 求签 观音灵签 每日一签","bang-tra-100":"bang tra 100 que xam quan am tra que theo so y nghia que oracle sticks list guanyin 观音灵签 一百签 查签","la-so":"tu vi la so cung menh cung than gio sinh ngay sinh birth chart astrology ziwei 紫微斗数 命盘 八字 生辰","hoi-viec":"hoi thay cau hoi ask question 提问","lich-am":"lich am ngay am can chi lunar calendar 黄历 农历","ngay-tot":"chon ngay tot xem ngay auspicious date 择日 黄道吉日","ba-la-bai":"tarot ba la bai three cards 塔罗","giac-mo":"giai mong giac mo dream 解梦 周公解梦","ban-tay":"chi tay xem tay palm 手相","khuon-mat":"nhan tuong khuon mat face reading 面相","con-so":"than so hoc con so numerology 数字命理","so-dien-thoai":"so dien thoai phone number 手机号"};/*seoQuanAmTuVi1510*/
     s.querySelector("input").addEventListener("input",function(e){
       var q=norm1420(e.target.value.trim()).replace(/cong viec/g,"viec"),shown=0;
       var toks=q.split(/\s+/).filter(function(w){return w.length>0;});/*kiemKhach1420: go 1 chu khong an het the*/
-      document.querySelectorAll("main .card").forEach(function(c){
-        var t=" "+norm1420(c.textContent||"").replace(/[^a-z0-9]+/g," ")+" ";/*kiemKhach1705: tron tu, "ngu" khong khop "nguoi"*/
-        var hit=toks.filter(function(w){return t.indexOf(" "+w+" ")>=0;}).length;
+      document.querySelectorAll("main .xqThe, main .card").forEach(function(c){/*seoQuanAmTuVi1510: the that la xqThe, .card cu khong khop the nao*/
+        var t=" "+norm1420((c.textContent||"")+" "+(SYN1510[c.getAttribute("data-xq")]||"")).replace(/[^a-z0-9\u4e00-\u9fff]+/g," ")+" ";
+        var hit=toks.filter(function(w){return /[\u4e00-\u9fff]/.test(w)?t.indexOf(w)>=0:t.indexOf(" "+w+" ")>=0;}).length;
         var ok=!q||hit>=Math.max(1,Math.ceil(toks.length/2)); /*kiemKhach2200b: khop theo tung chu, "cong viec moi" van ra the viec can quyet som*/
         c.style.display=ok?"":"none";if(ok)shown++;
       });
+      document.querySelectorAll("main .xqNhom").forEach(function(g){var any=false;g.querySelectorAll(".xqThe").forEach(function(c){if(c.style.display!=="none")any=true;});g.style.display=(!q||any)?"":"none";});/*seoQuanAmTuVi1510*/
       msg.style.display=q&&!shown?"block":"none";
       msg.textContent=q&&!shown?DT.noHit:"";/*tach3TheGioi2212*/
     });}
@@ -225,7 +227,7 @@ document.addEventListener("click",function(ev){
    box.innerHTML='<p>'+T.login+'</p><p><a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
   busy=true;btn.disabled=true;box.innerHTML='<p>'+T.checking+'</p>';
   var tok=token();
-  var _cm1503=new AbortController();var _tm1503=setTimeout(function(){_cm1503.abort();},20000);fetch(API+"/me",{signal:_cm1503.signal,headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json().then(function(d){clearTimeout(_tm1503);return d;});}).then(function(d){
+  fetch(API+"/me",{headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json();}).then(function(d){
    busy=false;btn.disabled=false;
    if(token()!==tok){box.innerHTML='<p>'+T.changed+'</p>';return;}
    if(!d||!d.ok||!d.user){box.innerHTML='<p>'+T.balErr+'</p>';return;}
@@ -245,9 +247,8 @@ document.addEventListener("click",function(ev){
   if(!ref||refQ!==q){refQ=q;ref="fu-tai-cho-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
   box.innerHTML='<p>'+T.thinking+'</p>';
   var h=hist.concat([{role:"user",text:q}]);
-  var _c1503=new AbortController();var _t1503=setTimeout(function(){_c1503.abort();},35000);/*kiemCheo1503: hoi them co han cho 35s song toi khi doc xong than tra loi, het han bao thu lai cung ma + giu cau hoi*/
-  fetch(API+"/agent",{method:"POST",signal:_c1503.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({history:h,followupRef:ref,lang:serverLang})/*tach3TheGioi2212*/})
-  .then(function(r){return r.json().then(function(d){clearTimeout(_t1503);return{s:r.status,d:d};});})
+  fetch(API+"/agent",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({history:h,followupRef:ref,lang:serverLang})/*tach3TheGioi2212*/})
+  .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
   .then(function(x){
    busy=false;
    var txt=(x.d&&x.d.ok&&typeof x.d.text==="string")?x.d.text.trim():"";
@@ -262,7 +263,7 @@ document.addEventListener("click",function(ev){
    if(x.s===401){box.innerHTML='<p>'+T.relogin+'</p>';return;}
    if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>'+T.insufficient+'</p><p><a href="'+wprefix+'diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;/*tach3TheGioi2212*/}
    box.innerHTML='<p>'+T.busy+'</p>';
-  }).catch(function(){clearTimeout(_t1503);busy=false;box.innerHTML='<p>'+T.busy+'</p>';});
+  }).catch(function(){busy=false;box.innerHTML='<p>'+T.busy+'</p>';});
  }
 },true);
 })();
