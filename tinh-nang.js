@@ -68,7 +68,7 @@ function keHtml2158(text,mode){if(typeof LANG1443!=="undefined"&&LANG1443!=="vi"
  var dieuKien0518="có cam kết bằng văn bản về số tiền, thời hạn, "+tenChia2120+" và điều kiện dừng hoặc rút lui"+(giay2120.length?", kèm "+giay2120.join(" và "):"");/*khachThuLuan2120*/
  if(chot==="B"&&danh&&gop&&gop/danh>=0.5)dieuKien0518+=" và khoản góp giảm còn không quá "+fmt2158(danh/2)+" triệu, tức không quá nửa tiền con dành";
  if(chot==="B"&&thangDu0518!==null&&thangDu0518<12&&thue)dieuKien0518+=" và phần tiền còn lại sau khi góp đủ mười hai tháng "+_tenThue0558+", khoảng "+fmt2158(thue*12)+" triệu";/*khachThuLuan0618: goi dung ten khoan o dieu kien doi chot*/
- var doi=chot==="B"?"Thầy chỉ đổi chốt sang đường A khi "+dieuKien0518+".":"Thầy đổi chốt sang đường B ngay nếu giấy tờ không rõ số tiền, thời hạn, khoản chia hoặc đường rút lui trước khi con chuyển tiền.";
+ var doi=chot==="B"?"Điều kiện duy nhất để thầy đổi chốt sang đường A: "+dieuKien0518+".":"Điều kiện duy nhất để thầy đổi chốt sang đường B: giấy tờ không rõ số tiền, thời hạn, khoản chia hoặc đường rút lui trước khi con chuyển tiền."; /*khachThuLuan2121*/
  var moc=han?"trước hạn "+han:"trong bảy ngày tới";
  var dau0518=chot==="B"
   ?"Dấu hiệu luận đúng: "+moc+", "+benKia0518+" chưa đưa đủ giấy tờ như điều kiện trên"+(pct0518!==null&&pct0518>=50?", hoặc khoản góp vẫn quá nửa tiền con dành":"")+", thì giữ tiền đường B là đúng. Dấu hiệu luận sai: "+moc+", "+benKia0518+" đưa đủ giấy tờ và điều kiện đổi chốt ở trên đã đủ, khi ấy thầy đổi chốt sang đường A, con đừng giữ đường B cứng."
