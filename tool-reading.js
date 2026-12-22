@@ -50,13 +50,15 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
    return !/Thầy chốt lại cho rõ|chốt tiền|tiến thêm tiền|không tiến thêm|văn bản đúng điều kiện|xác nhận bằng văn bản|tin nhắn hoặc văn bản|Dấu hiệu luận (đúng|sai):|ai đỡ, ai cản, ai quyết/i.test(s)
    &&!/chi phí|tốn kém|tiết kiệm được|khoản tiền|tiền mặt|vé xe|quà cáp|chi tiêu|đầu tư cho|khóa học ngắn hạn/i.test(s)/*doiD2145*/
-   &&(/đánh giá|tội lỗi|thất vọng/.test(story)||!/sợ mình bị đánh giá|sợ bị đánh giá|cảm giác tội lỗi|nút thắt tâm lý/i.test(s));
+   &&(/đánh giá|tội lỗi|thất vọng/.test(story)||!/sợ mình bị đánh giá|sợ bị đánh giá|cảm giác tội lỗi|nút thắt tâm lý/i.test(s))
+   &&!/tiền bạc|ví tiền|đầu tư tài chính|khoản đầu tư|khoản dư|khoản cố định|dự phòng|xuống tiền|giữ tiền trong tay|dư dả|số tiền còn lại|giấy tờ thì con đừng/i.test(s)/*doiD2145b*/
+   &&(/sợ/.test(story)||!/con sợ|sợ làm|sợ bản thân/i.test(s));
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
  var hanM=story.match(/trước(?: ngày)?\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
  var han=hanM?hanM[1]:null;
  if(han&&!/bảy ngày|hai tuần/i.test(story))
-  text=text.replace(/[^.!?\n]*(sau bảy ngày|trong bảy ngày|bảy ngày tới|sau hai tuần|hai tuần con)[^.!?\n]*[.!?]/gi,"").replace(/[^.!?\n]*Việc cần làm trong tuần này[^.!?\n]*[.!?]/gi,"");/*doiD2145*/
+  text=text.replace(/[^.!?\n]*(sau bảy ngày|trong bảy ngày|bảy ngày tới|sau hai tuần|hai tuần con)[^.!?\n]*[.!?]/gi,"").replace(/[^.!?\n]*Việc cần làm trong tuần này[^.!?\n]*[.!?]/gi,"").replace(/[^.!?\n]*(Tuần này,|Việc nhỏ tuần này)[^.!?\n]*[.!?]/gi,"");/*doiD2145b*/
  text=text.replace(/Người quyết định (?:việc này )?là [^,.\n]+/g,"Người quyết định việc này là con")
           .replace(/người quyết là [^,.\n]+/g,"người quyết là con")
           .replace(/Bài toàn lá nhỏ[^.!?\n]*[.!?]/g,"")
