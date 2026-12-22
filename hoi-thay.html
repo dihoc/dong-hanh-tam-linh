@@ -879,7 +879,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     busy=false;return;
   }
   if(!voice)setState("answer");
-  try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}/*kiemKhach1340*/if(window.__dhPend1858){window.__dhPend1858.err.remove();window.__dhPend1858=null;}/*matMangHoiThay1858*/
+  try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}/*kiemKhach1340*/if(window.__dhPend1858){window.__dhPend1858.err.remove();window.__dhPend1858=null;}/*matMangHoiThay1858*/try{var _dh1946=sessionStorage.getItem("dhtl_draft_hoi");if(_dh1946&&_dh1946.trim()===text.trim())sessionStorage.removeItem("dhtl_draft_hoi");if(!fu&&!voice){var _dr1946=sessionStorage.getItem("dhtl_draft_composer1615");if(_dr1946&&_dr1946.trim()===text.trim())sessionStorage.removeItem("dhtl_draft_composer1615");if(input.value.trim()===text.trim())input.value="";}}catch(e){}/*nhapHoiThay1946: gui thanh cong xoa nhap trung cau vua gui, giu cau khac dang go*/
   const replyEl=addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
   if(fu&&fu.card)fu.card.remove();
   if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
@@ -1820,7 +1820,7 @@ async function loadHistory(justLoggedIn){
   const fillHoi=()=>{try{const sp=new URLSearchParams(location.search);let q=sp.get("hoi");
     /*kiemKhach1025: nhap tu trang cong cu qua sessionStorage, khong qua URL, doc xong xoa*/
     try{const d=sessionStorage.getItem("dhtl_draft_hoi");if(d){sessionStorage.removeItem("dhtl_draft_hoi");if(!guestNoSave())q=d;}}catch(e){}/*quenHoiThay1528*/
-    if(!q){try{if(guestNoSave()){sessionStorage.removeItem("dhtl_draft_composer1615");}else q=sessionStorage.getItem("dhtl_draft_composer1615")||"";}catch(e){}}/*quenHoiThay1528: Khong luu khong khoi phuc nhap*//*kiemKhach1615: khoi phuc nhap ke do*/
+    if(!q){try{if(guestNoSave()){sessionStorage.removeItem("dhtl_draft_composer1615");}else{q=sessionStorage.getItem("dhtl_draft_composer1615")||"";if(q){var _lu1946=-1;for(var _i1946=history.length-1;_i1946>=0;_i1946--){if(history[_i1946].role==="user"){_lu1946=_i1946;break;}}if(_lu1946>=0&&history[_lu1946].text.trim()===q.trim()&&history.slice(_lu1946+1).some(function(h){return h.role==="model";})){sessionStorage.removeItem("dhtl_draft_composer1615");q="";}}}}catch(e){}}/*quenHoiThay1528: Khong luu khong khoi phuc nhap*//*kiemKhach1615: khoi phuc nhap ke do*//*nhapHoiThay1946: nhap trung cau da tra loi khong khoi phuc*/
     if(q&&!input.value){input.value=q.slice(0,2000);input.dispatchEvent(new Event("input",{bubbles:true}));
      var mm=$("composerMsg");if(mm){mm.style.color="#173831";mm.textContent="Thầy giữ lại đoạn con đang kể dở ở đây. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Thầy chưa gửi gì và chưa trừ điểm đâu.";}
      input.scrollIntoView({block:"center"});}
@@ -1867,5 +1867,5 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261222hoanTienPdf1904" defer></script>
-<script src="dai-tu.js?v=20261222kiemKhach1222-1603" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--kiemKhach0359--></body>
+<script src="dai-tu.js?v=20261222nhapHoiThay1946" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--kiemKhach0359--></body>
 </html>
