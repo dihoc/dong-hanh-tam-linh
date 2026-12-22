@@ -641,13 +641,79 @@ let fuPendingRef=null;
     if(!window.__xaBarBound){window.__xaBarBound=true;let tick=false;
       addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const bar=document.querySelector("#xaBar i");if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?Math.min(100,d.scrollTop/max*100):0)+"%";});},{passive:true});}
   }
+/*doiA2112-begin: may chot A/B tat dinh phia trang, dung chung Mai Hoa/Lien Hoa/xin xam/bang tra*/
+function abCore2112(t,thuan){
+ var s=" "+String(t||"").toLowerCase()+" ";
+ var ab=/(đường\s*a|a\s*là|a\s*:)/.test(s)&&/(đường\s*b|b\s*là|b\s*:)/.test(s);
+ if(!ab)return null;
+ function so(re){var m=s.match(re);return m?parseFloat(m[1].replace(",",".")):0;}
+ function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
+ function defOf(X){var m=String(t).match(new RegExp("đường\\s*"+X+"\\s*(?:là|:)?\\s*([^.;]+)","i"));
+   return m?m[1].replace(/,?\s*đường\s*[AB]\s*(?:là|:).*$/i,"").trim().slice(0,90):"";}
+ var defA=defOf("A"),defB=defOf("B");
+ var danh=so(/(?:dành được|để dành|dành|tiết kiệm được|tiết kiệm|có sẵn|đang có)\s*([\d.,]+)\s*triệu/);
+ var gop=so(/(?:hùn vốn|hùn|góp vốn|góp|đóng|nộp|đầu tư|bỏ vào|chi)\s*([\d.,]+)\s*triệu/);
+ var luong=so(/(?:lương|thu nhập)[^.;]*?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/)
+   ||so(/(?:mỗi tháng làm ra|làm ra|kiếm được)\s*([\d.,]+)\s*triệu/);
+ var coDinh=so(/(?:tiền nhà|tiền thuê nhà|tiền thuê|thuê nhà|nhà con thuê)\s*(?:mỗi tháng|một tháng)?\s*([\d.,]+)\s*triệu/)
+   ||so(/(?:thuê nhà|nhà con thuê|tiền thuê|chi cố định|trả góp|tiền nhà)[^.;]*?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
+ var tenCoDinh=/thuê|tiền nhà/.test(s)?"tiền nhà":"chi cố định";
+ var chia=so(/(?:mỗi tháng chia|chia mỗi tháng|hứa chia|chia)\s*([\d.,]+)\s*triệu/)
+   ||so(/chia\s*([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
+ var batDau=(String(t).match(/(?:kể từ|từ)\s*tháng\s*(\d{1,2}\/\d{4})/i)||["",""])[1];
+ var benKia=(String(t).match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|người quen)/i)||["","phía bên kia"])[1].toLowerCase();
+ var han=(String(t).match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
+ var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
+ var coTien=!!(danh&&gop),conLai=coTien?danh-gop:0,tyLe=coTien?gop/danh*100:0;
+ var thangDu=conLai>0&&coDinh?conLai/coDinh:0,hoanVon=gop&&chia?gop/chia:0;
+ var quaNua=tyLe>50,thieuDu=thangDu>0&&thangDu<12,hoanDai=hoanVon>24;
+ var ruiRo=quaNua||thieuDu||hoanDai;
+ var chot=ruiRo?"B":(thuan?"A":"B");
+ var tinh="";
+ if(coTien)tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, đường A tốn "+fmt(gop)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, còn lại "+fmt(conLai)+" triệu"
+   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenCoDinh+" "+fmt(coDinh)+" triệu mỗi tháng":"")
+   +(luong&&coDinh?"; lương "+fmt(luong)+" triệu mỗi tháng trừ "+tenCoDinh+" còn dư "+fmt(luong-coDinh)+" triệu mỗi tháng trước các chi khác con chưa kể":"")
+   +(hoanVon?"; số hứa chia "+fmt(chia)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn":"")+".";
+ var lyDo=chot==="A"?"Khoản góp không quá nửa tiền con dành, dự phòng còn đủ và thế quẻ thuận, nên đường A đi được nếu giấy tờ rõ ràng."
+   :quaNua?"Khoản góp đã quá nửa tiền con dành, một lần góp là con mất phần đệm lớn nhất của mình, thế quẻ thuận cũng không bù được chỗ này."
+   :thieuDu?"Tiền còn lại sau khi góp chưa đủ mười hai tháng "+tenCoDinh+", nhà con chưa có đệm an toàn để mạo hiểm."
+   :hoanDai?"Số hứa chia quá nhỏ so với khoản góp, tiền của con nằm lâu mới hoàn vốn, rủi ro dồn hết về phía con."
+   :"Thế quẻ chưa thuận cho việc xuống tiền lúc này, con giữ nhịp chắc và chờ dấu hiệu rõ hơn.";
+ if(!coTien&&!gop){/*doiA2112: viec khong hoi tien thi khong chen tai chinh*/
+   var q1="Thầy chốt: con chọn đường "+chot+" trước"+(chot==="A"&&defA?" ("+defA+")":chot==="B"&&defB?" ("+defB+")":"")+". "+(thuan?"Thế quẻ đang thuận cho đường này nếu điều kiện thật được xác nhận rõ ràng.":"Thế quẻ chưa thuận để đổi nhịp lúc này, con giữ đường chắc hơn và chờ dấu hiệu rõ hơn.")+" Thầy chốt theo đúng việc con kể và quẻ này, không chắc trọn mười phần; hai dấu hiệu ở dưới để con đối chiếu với việc thật.";
+   var q2="Hai đường cho con nhìn rõ: đường A"+(defA?" ("+defA+")":"")+" thắng khi điều kiện chính của việc được xác nhận bằng văn bản "+moc+" và con còn đường lui nếu việc không như đã nói; đường A gãy khi điều kiện chỉ nói miệng hoặc hạn bị ép sớm hơn. Đường B"+(defB?" ("+defB+")":"")+" thắng khi con giữ được nhịp sống hiện tại và trả lời rõ ràng đúng hạn; đường B chỉ thiệt khi điều kiện đường A đã rõ ràng mà con vẫn chần chừ không quyết.";
+   var q3="Điều kiện duy nhất làm thầy đổi chốt: "+(chot==="A"?"điều kiện chính của đường A không được xác nhận bằng văn bản "+moc+"; gặp điều ấy, con dừng đường A.":"điều kiện chính của đường A được xác nhận bằng văn bản "+moc+" và con còn đường lui rõ ràng; chưa đủ thì con giữ nguyên đường B.");
+   var q4=chot==="B"?"Dấu hiệu luận đúng: "+moc+", điều kiện chính của đường A vẫn chỉ là lời nói miệng, chưa có xác nhận nhìn thấy được. Dấu hiệu luận sai: "+moc+" mà điều kiện đã được xác nhận rõ ràng và đường lui vẫn còn; khi ấy con kể thầy nghe để cân lại đường A."
+     :"Dấu hiệu luận đúng: "+moc+", điều kiện chính của đường A được xác nhận bằng văn bản và đường lui của con vẫn còn. Dấu hiệu luận sai: "+moc+" mà điều kiện vẫn nói miệng hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe.";
+   var q5="Việc con làm tiếp "+moc+": xin xác nhận bằng văn bản điều kiện chính của việc, tự ghi lại điều con chịu được và điều con không chịu được, rồi trả lời một đường cho rõ ràng, đừng để qua hạn mới quyết. Thầy hỏi con: điều gì trong việc này con chưa dám hỏi thẳng "+benKia+" trước ngày "+(han||"con phải trả lời")+"?";
+   return {chot:chot,paras:[q1,q2,q3,q4,q5]};
+ }
+ var p1="Thầy chốt: con chọn đường "+chot+" trước"+(chot==="A"&&defA?" ("+defA+")":chot==="B"&&defB?" ("+defB+")":"")+"."+tinh+" "+lyDo+" Thầy chốt theo đúng số con kể và quẻ này, không chắc trọn mười phần; hai dấu hiệu ở dưới để con đối chiếu với việc thật.";
+ var p2="Hai đường cho con nhìn rõ: đường A"+(defA?" ("+defA+")":"")+" thắng khi "+benKia+" đưa giấy tờ ghi rõ số tiền, thời hạn chia và đường rút lui "+moc+", và tiền còn lại của con vẫn đủ dự phòng; đường A gãy khi giấy tờ chỉ nói miệng, khoản góp bị đòi tăng, hoặc hạn bị ép sớm hơn. Đường B"+(defB?" ("+defB+")":"")+" thắng khi con giữ được tiền dự phòng và trả lời rõ ràng đúng hạn; đường B chỉ thiệt khi giấy tờ đường A đã rõ ràng, khoản góp đã giảm xuống mức con chịu được mà con vẫn chần chừ không quyết.";
+ var doi=chot==="B"
+   ?(quaNua?"Điều kiện duy nhất làm thầy đổi chốt: khoản góp giảm còn không quá nửa tiền con dành, tức không quá "+fmt(danh/2)+" triệu, và "+benKia+" đưa giấy tờ ghi rõ số tiền, thời hạn chia, đường rút lui "+moc+"; thiếu một trong hai điều ấy, con giữ nguyên đường B."
+     :"Điều kiện duy nhất làm thầy đổi chốt: "+benKia+" đưa giấy tờ ghi rõ số tiền, thời hạn chia và đường rút lui "+moc+", và tiền còn lại sau khi góp vẫn đủ mười hai tháng "+tenCoDinh+"; chưa đủ thì con giữ nguyên đường B.")
+   :"Điều kiện duy nhất làm thầy đổi chốt: giấy tờ không rõ số tiền, thời hạn chia hoặc đường rút lui "+moc+", hoặc khoản góp bị đòi tăng lên quá nửa tiền con dành; gặp một điều ấy, con dừng đường A và giữ tiền.";
+ var dau=chot==="B"
+   ?"Dấu hiệu luận đúng: "+moc+", "+benKia+" vẫn chưa đưa được giấy tờ ghi rõ số tiền, thời hạn chia và điều kiện dừng"+(quaNua?", hoặc khoản góp vẫn quá nửa tiền con dành":"")+". Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, khoản góp đã giảm xuống mức con chịu được và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
+   :"Dấu hiệu luận đúng: "+moc+", "+benKia+" đưa được giấy tờ ghi rõ số tiền, thời hạn chia và điều kiện dừng, và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng, số tiền bị đòi tăng, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
+ var viec="Việc con làm tiếp "+moc+": xin "+benKia+" bản giấy tờ và bảng thu chi, tự tính lại tiền còn lại sau khi góp, rồi trả lời một đường cho rõ ràng, đừng để qua hạn mới quyết. Thầy hỏi con: "+(chot==="B"?"nếu "+benKia+" không đưa được giấy tờ rõ ràng "+moc+", con có dám nói lời giữ tiền không, hay con ngại mất lòng mà gật đầu?":"nếu "+benKia+" đưa giấy tờ rõ ràng "+moc+", con đã sẵn sàng xuống tiền theo đúng số đã tính chưa, hay còn điều gì con chưa dám nói ra?");
+ return {chot:chot,paras:[p1,p2,doi,dau,viec]};
+}
+/*doiA2112-end*/
   function show(d,already){ if(!xamDataOk2043(d)){xamRetryDraw2043();return;} xamPhase="show"; /*xamThieuQueNhaO2043*/ hideStick(); unlockScroll(); document.body.classList.remove("xamOpen"); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="static";xc.style.display="none";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
     const _p1907=xamSplitReading(d.reading||"");const _cau1907=x=>{const t=String(x||"").trim();const m=t.match(/^[^.!?…]+[.!?…]/);return m?m[0]:t.slice(0,220);};
     const _dap1907=_cau1907(((_p1907.find(x=>x.i===1)||_p1907.find(x=>x.i===0)||{}).body)||st.y||"");
     const _lam1907=_cau1907(((_p1907.find(x=>x.i===6)||{}).body)||"");
-    const _top1907=(_dap1907||_lam1907)?'<div class="xaSum"><h3>Quẻ nhắc gì?</h3>'+(_dap1907?'<p>'+escX(_dap1907)+'</p>':"")+(_lam1907?'<p style="margin-top:8px"><b>Việc nên làm trước:</b> '+escX(_lam1907)+'</p>':"")+'</div>':"";
+    const _wish2112=($("xamWish").value||"").trim();
+    const _local2112=(function(){try{return xamLocalState();}catch(e){return null;}})();
+    const _ignored2112=!!(d.wishIgnored||d.wishIgnored0718||(already&&_wish2112&&_local2112&&_local2112.wish&&_wish2112!==String(_local2112.wish).trim()));
+    if(_ignored2112)d.wishIgnored0718=true; /*doiA2112: loi khan moi chua duoc luan thi khong gan the chot cua viec moi len que cu*/
+    const _ab2112=(!_ignored2112&&_wish2112)?abCore2112(_wish2112,st.hang==="thuong"):null;
+    const _top1907=_ab2112?'<div class="xaSum"><h3>Thầy chốt cho con</h3>'+_ab2112.paras.map(x=>'<p>'+escX(x)+'</p>').join("")+'</div>' /*doiA2112*/
+      :((_dap1907||_lam1907)?'<div class="xaSum"><h3>Quẻ nhắc gì?</h3>'+(_dap1907?'<p>'+escX(_dap1907)+'</p>':"")+(_lam1907?'<p style="margin-top:8px"><b>Việc nên làm trước:</b> '+escX(_lam1907)+'</p>':"")+'</div>':"");
     res.hidden=false;
     res.innerHTML=_top1907+'<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+'</span>'
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
@@ -936,7 +1002,7 @@ let fuPendingRef=null;
         new Promise(r=>setTimeout(r,900))]);
       if(!xamDataOk2043(d)) throw new Error("xamThieuQue2043"); /*xamThieuQueNhaO2043*/
       wrap.classList.remove("shaking"); clearTimeout(xamWatch2105); /*xamKet2105*/
-      if(d.already&&wishNow0718&&localToday&&localToday.wish&&wishNow0718!==String(localToday.wish).trim())d.wishIgnored0718=true; /*khachThuLuan0718*/
+      if(d.already&&wishNow0718&&(d.wishIgnored||!localToday||!localToday.wish||wishNow0718!==String(localToday.wish).trim()))d.wishIgnored0718=true; /*khachThuLuan0718 khachThuLuan1618 doiA2112*/
       drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
@@ -970,7 +1036,7 @@ let fuPendingRef=null;
   }
   let lit=0,wantShake=false;
   function ritual(){
-    if(lit===0){ try{ const lt0718=xamLocalState(); if(lt0718)window.__xamAlready0718=true,msg.textContent="Hôm nay con đã có quẻ xăm của mình rồi. Con thắp nhang, lắc ống thì thầy mở lại đúng quẻ hôm nay; lời khấn mới hôm nay thầy chưa luận trong quẻ miễn phí, con hỏi thêm 10 điểm hoặc xin quẻ khác 10 điểm nếu muốn luận việc mới nhé. /*khachThuLuan0718*/".replace(" /*khachThuLuan0718*/",""); }catch(_){} }
+    if(lit===0){ try{ const lt0718=xamLocalState(); if(!lt0718&&!window.__xamCheck1618){window.__xamCheck1618=true; call(true).then(d1618=>{ if(d1618&&d1618.already){window.__xamAlready0718=true; if(lit<=1)msg.textContent="Hôm nay con đã có quẻ xăm của mình rồi. Con thắp nhang, lắc ống thì thầy mở lại đúng quẻ hôm nay; lời khấn mới hôm nay thầy chưa luận trong quẻ miễn phí, con hỏi thêm 10 điểm hoặc xin quẻ khác 10 điểm nếu muốn luận việc mới nhé.";} }).catch(()=>{});} /*khachThuLuan1618 doiA2112*/ if(lt0718)window.__xamAlready0718=true,msg.textContent="Hôm nay con đã có quẻ xăm của mình rồi. Con thắp nhang, lắc ống thì thầy mở lại đúng quẻ hôm nay; lời khấn mới hôm nay thầy chưa luận trong quẻ miễn phí, con hỏi thêm 10 điểm hoặc xin quẻ khác 10 điểm nếu muốn luận việc mới nhé. /*khachThuLuan0718*/".replace(" /*khachThuLuan0718*/",""); }catch(_){} }
     if(lit<3){ lit++;
       dispatchEvent(new CustomEvent("dhtl-incense",{detail:{count:lit}})); document.querySelectorAll(".xamTicks b").forEach((t,i)=>t.classList.toggle("on",i<lit));
       const lh=document.getElementById("luHint"); if(lh){ if(lit<3) lh.textContent="🪔 Đã thắp "+lit+"/3 nén — chạm lư hương thắp tiếp"; else lh.hidden=true; }

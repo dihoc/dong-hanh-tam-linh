@@ -3179,7 +3179,67 @@ function crisis2342Check(t){var s=" "+String(t||"").toLowerCase().replace(/từ 
  return /(muon|dinh|sap|se)\s+(tu tu|tu sat|chet)\b/.test(s)||/\b(tu sat|khong muon song|muon chet|ket lieu cuoc doi)\b/.test(s)||/(kill myself|end my life|want to die|do not want to live|don't want to live|hurt myself|harm myself|suicide|hang myself)/.test(s)/*kiemKhach1222-1058*/||/(自杀|不想活|伤害自己|自残|轻生|想死|结束生命)/.test(s);}
 function so2342(re,t){var m=t.match(re);return m?parseFloat(m[1].replace(",",".")):0;}
 function fmt2342(x){return String(Math.round(x*10)/10).replace(".",",");}
-function render2342(visible){/*khachThuLuan0702*/
+/*doiA2112-begin: may chot A/B tat dinh phia trang, dung chung Mai Hoa/Lien Hoa/xin xam/bang tra*/
+function abCore2112(t,thuan){
+ var s=" "+String(t||"").toLowerCase()+" ";
+ var ab=/(đường\s*a|a\s*là|a\s*:)/.test(s)&&/(đường\s*b|b\s*là|b\s*:)/.test(s);
+ if(!ab)return null;
+ function so(re){var m=s.match(re);return m?parseFloat(m[1].replace(",",".")):0;}
+ function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
+ function defOf(X){var m=String(t).match(new RegExp("đường\\s*"+X+"\\s*(?:là|:)?\\s*([^.;]+)","i"));
+   return m?m[1].replace(/,?\s*đường\s*[AB]\s*(?:là|:).*$/i,"").trim().slice(0,90):"";}
+ var defA=defOf("A"),defB=defOf("B");
+ var danh=so(/(?:dành được|để dành|dành|tiết kiệm được|tiết kiệm|có sẵn|đang có)\s*([\d.,]+)\s*triệu/);
+ var gop=so(/(?:hùn vốn|hùn|góp vốn|góp|đóng|nộp|đầu tư|bỏ vào|chi)\s*([\d.,]+)\s*triệu/);
+ var luong=so(/(?:lương|thu nhập)[^.;]*?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/)
+   ||so(/(?:mỗi tháng làm ra|làm ra|kiếm được)\s*([\d.,]+)\s*triệu/);
+ var coDinh=so(/(?:tiền nhà|tiền thuê nhà|tiền thuê|thuê nhà|nhà con thuê)\s*(?:mỗi tháng|một tháng)?\s*([\d.,]+)\s*triệu/)
+   ||so(/(?:thuê nhà|nhà con thuê|tiền thuê|chi cố định|trả góp|tiền nhà)[^.;]*?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
+ var tenCoDinh=/thuê|tiền nhà/.test(s)?"tiền nhà":"chi cố định";
+ var chia=so(/(?:mỗi tháng chia|chia mỗi tháng|hứa chia|chia)\s*([\d.,]+)\s*triệu/)
+   ||so(/chia\s*([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
+ var batDau=(String(t).match(/(?:kể từ|từ)\s*tháng\s*(\d{1,2}\/\d{4})/i)||["",""])[1];
+ var benKia=(String(t).match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|người quen)/i)||["","phía bên kia"])[1].toLowerCase();
+ var han=(String(t).match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
+ var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
+ var coTien=!!(danh&&gop),conLai=coTien?danh-gop:0,tyLe=coTien?gop/danh*100:0;
+ var thangDu=conLai>0&&coDinh?conLai/coDinh:0,hoanVon=gop&&chia?gop/chia:0;
+ var quaNua=tyLe>50,thieuDu=thangDu>0&&thangDu<12,hoanDai=hoanVon>24;
+ var ruiRo=quaNua||thieuDu||hoanDai;
+ var chot=ruiRo?"B":(thuan?"A":"B");
+ var tinh="";
+ if(coTien)tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, đường A tốn "+fmt(gop)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, còn lại "+fmt(conLai)+" triệu"
+   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenCoDinh+" "+fmt(coDinh)+" triệu mỗi tháng":"")
+   +(luong&&coDinh?"; lương "+fmt(luong)+" triệu mỗi tháng trừ "+tenCoDinh+" còn dư "+fmt(luong-coDinh)+" triệu mỗi tháng trước các chi khác con chưa kể":"")
+   +(hoanVon?"; số hứa chia "+fmt(chia)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn":"")+".";
+ var lyDo=chot==="A"?"Khoản góp không quá nửa tiền con dành, dự phòng còn đủ và thế quẻ thuận, nên đường A đi được nếu giấy tờ rõ ràng."
+   :quaNua?"Khoản góp đã quá nửa tiền con dành, một lần góp là con mất phần đệm lớn nhất của mình, thế quẻ thuận cũng không bù được chỗ này."
+   :thieuDu?"Tiền còn lại sau khi góp chưa đủ mười hai tháng "+tenCoDinh+", nhà con chưa có đệm an toàn để mạo hiểm."
+   :hoanDai?"Số hứa chia quá nhỏ so với khoản góp, tiền của con nằm lâu mới hoàn vốn, rủi ro dồn hết về phía con."
+   :"Thế quẻ chưa thuận cho việc xuống tiền lúc này, con giữ nhịp chắc và chờ dấu hiệu rõ hơn.";
+ if(!coTien&&!gop){/*doiA2112: viec khong hoi tien thi khong chen tai chinh*/
+   var q1="Thầy chốt: con chọn đường "+chot+" trước"+(chot==="A"&&defA?" ("+defA+")":chot==="B"&&defB?" ("+defB+")":"")+". "+(thuan?"Thế quẻ đang thuận cho đường này nếu điều kiện thật được xác nhận rõ ràng.":"Thế quẻ chưa thuận để đổi nhịp lúc này, con giữ đường chắc hơn và chờ dấu hiệu rõ hơn.")+" Thầy chốt theo đúng việc con kể và quẻ này, không chắc trọn mười phần; hai dấu hiệu ở dưới để con đối chiếu với việc thật.";
+   var q2="Hai đường cho con nhìn rõ: đường A"+(defA?" ("+defA+")":"")+" thắng khi điều kiện chính của việc được xác nhận bằng văn bản "+moc+" và con còn đường lui nếu việc không như đã nói; đường A gãy khi điều kiện chỉ nói miệng hoặc hạn bị ép sớm hơn. Đường B"+(defB?" ("+defB+")":"")+" thắng khi con giữ được nhịp sống hiện tại và trả lời rõ ràng đúng hạn; đường B chỉ thiệt khi điều kiện đường A đã rõ ràng mà con vẫn chần chừ không quyết.";
+   var q3="Điều kiện duy nhất làm thầy đổi chốt: "+(chot==="A"?"điều kiện chính của đường A không được xác nhận bằng văn bản "+moc+"; gặp điều ấy, con dừng đường A.":"điều kiện chính của đường A được xác nhận bằng văn bản "+moc+" và con còn đường lui rõ ràng; chưa đủ thì con giữ nguyên đường B.");
+   var q4=chot==="B"?"Dấu hiệu luận đúng: "+moc+", điều kiện chính của đường A vẫn chỉ là lời nói miệng, chưa có xác nhận nhìn thấy được. Dấu hiệu luận sai: "+moc+" mà điều kiện đã được xác nhận rõ ràng và đường lui vẫn còn; khi ấy con kể thầy nghe để cân lại đường A."
+     :"Dấu hiệu luận đúng: "+moc+", điều kiện chính của đường A được xác nhận bằng văn bản và đường lui của con vẫn còn. Dấu hiệu luận sai: "+moc+" mà điều kiện vẫn nói miệng hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe.";
+   var q5="Việc con làm tiếp "+moc+": xin xác nhận bằng văn bản điều kiện chính của việc, tự ghi lại điều con chịu được và điều con không chịu được, rồi trả lời một đường cho rõ ràng, đừng để qua hạn mới quyết. Thầy hỏi con: điều gì trong việc này con chưa dám hỏi thẳng "+benKia+" trước ngày "+(han||"con phải trả lời")+"?";
+   return {chot:chot,paras:[q1,q2,q3,q4,q5]};
+ }
+ var p1="Thầy chốt: con chọn đường "+chot+" trước"+(chot==="A"&&defA?" ("+defA+")":chot==="B"&&defB?" ("+defB+")":"")+"."+tinh+" "+lyDo+" Thầy chốt theo đúng số con kể và quẻ này, không chắc trọn mười phần; hai dấu hiệu ở dưới để con đối chiếu với việc thật.";
+ var p2="Hai đường cho con nhìn rõ: đường A"+(defA?" ("+defA+")":"")+" thắng khi "+benKia+" đưa giấy tờ ghi rõ số tiền, thời hạn chia và đường rút lui "+moc+", và tiền còn lại của con vẫn đủ dự phòng; đường A gãy khi giấy tờ chỉ nói miệng, khoản góp bị đòi tăng, hoặc hạn bị ép sớm hơn. Đường B"+(defB?" ("+defB+")":"")+" thắng khi con giữ được tiền dự phòng và trả lời rõ ràng đúng hạn; đường B chỉ thiệt khi giấy tờ đường A đã rõ ràng, khoản góp đã giảm xuống mức con chịu được mà con vẫn chần chừ không quyết.";
+ var doi=chot==="B"
+   ?(quaNua?"Điều kiện duy nhất làm thầy đổi chốt: khoản góp giảm còn không quá nửa tiền con dành, tức không quá "+fmt(danh/2)+" triệu, và "+benKia+" đưa giấy tờ ghi rõ số tiền, thời hạn chia, đường rút lui "+moc+"; thiếu một trong hai điều ấy, con giữ nguyên đường B."
+     :"Điều kiện duy nhất làm thầy đổi chốt: "+benKia+" đưa giấy tờ ghi rõ số tiền, thời hạn chia và đường rút lui "+moc+", và tiền còn lại sau khi góp vẫn đủ mười hai tháng "+tenCoDinh+"; chưa đủ thì con giữ nguyên đường B.")
+   :"Điều kiện duy nhất làm thầy đổi chốt: giấy tờ không rõ số tiền, thời hạn chia hoặc đường rút lui "+moc+", hoặc khoản góp bị đòi tăng lên quá nửa tiền con dành; gặp một điều ấy, con dừng đường A và giữ tiền.";
+ var dau=chot==="B"
+   ?"Dấu hiệu luận đúng: "+moc+", "+benKia+" vẫn chưa đưa được giấy tờ ghi rõ số tiền, thời hạn chia và điều kiện dừng"+(quaNua?", hoặc khoản góp vẫn quá nửa tiền con dành":"")+". Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, khoản góp đã giảm xuống mức con chịu được và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
+   :"Dấu hiệu luận đúng: "+moc+", "+benKia+" đưa được giấy tờ ghi rõ số tiền, thời hạn chia và điều kiện dừng, và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng, số tiền bị đòi tăng, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
+ var viec="Việc con làm tiếp "+moc+": xin "+benKia+" bản giấy tờ và bảng thu chi, tự tính lại tiền còn lại sau khi góp, rồi trả lời một đường cho rõ ràng, đừng để qua hạn mới quyết. Thầy hỏi con: "+(chot==="B"?"nếu "+benKia+" không đưa được giấy tờ rõ ràng "+moc+", con có dám nói lời giữ tiền không, hay con ngại mất lòng mà gật đầu?":"nếu "+benKia+" đưa giấy tờ rõ ràng "+moc+", con đã sẵn sàng xuống tiền theo đúng số đã tính chưa, hay còn điều gì con chưa dám nói ra?");
+ return {chot:chot,paras:[p1,p2,doi,dau,viec]};
+}
+/*doiA2112-end*/
+function render2342(visible){/*khachThuLuan0702 doiA2112: dung may chot chung, bat hun/tien nha moi thang/mo thang chia ke tu/anh vo*/
   if(!viec2342||!luan2342)return;
   var t=viec2342.value||"";
   var crisis=crisis2342Check(t);
@@ -3187,47 +3247,12 @@ function render2342(visible){/*khachThuLuan0702*/
     var share=document.querySelector("[data-dh-share]");if(share)share.style.display=crisis?"none":"";
     if(crisis&&wasHidden)crisis2342.scrollIntoView({behavior:"smooth",block:"start"});}
   if(crisis||visible.length!==1){luan2342.hidden=true;delete luan2342.dataset.done;return;}
-  var s=" "+t.toLowerCase()+" ";
-  var ab=(/(đường\s*a|a\s*:)/.test(s)||/(^|[\s.,;])a\s+(góp|đi|làm|mua|nhận|chọn|ký)/.test(s))&&(/(đường\s*b|b\s*:)/.test(s)||/(^|[\s.,;])b\s+(giữ|ở lại|chờ|không|chọn)/.test(s));
-  if(!ab){luan2342.hidden=true;delete luan2342.dataset.done;return;}
   var card=visible[0],hang=card.getAttribute("data-hang"),ten=(card.querySelector("h2")||{}).textContent||"quẻ con vừa tra";
-  var danh=so2342(/(?:dành được|để dành|dành|tiết kiệm được|tiết kiệm|có sẵn)\s*([\d.,]+)\s*triệu/,s);
-  var gop=so2342(/góp\s*([\d.,]+)\s*triệu/,s);
-  var coDinh=so2342(/(?:thuê nhà|nhà con thuê|thuê|chi cố định|trả góp)[^.;]*?([\d.,]+)\s*triệu\s*(?:\/|một|mỗi)?\s*tháng/,s);
-  var tenCoDinh=/thuê/.test(s)?"tiền thuê nhà":"chi cố định";
-  var chia=so2342(/chia\s*([\d.,]+)\s*triệu\s*(?:\/|một|mỗi)?\s*tháng/,s);
-  var batDau=(t.match(/từ tháng\s*(\d{1,2}\/\d{4})/)||["",""])[1];
-  var benKia=(t.match(/(em trai|anh họ|chị gái|anh trai|em gái|bạn thân|đối tác|người quen)/i)||["","phía bên kia"])[1].toLowerCase();
-  var han=(t.match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
-  var conLai=danh&&gop?danh-gop:0;
-  var tyLe=danh&&gop?gop/danh*100:0;
-  var thangDu=conLai>0&&coDinh?conLai/coDinh:0;
-  var hoanVon=gop&&chia?gop/chia:0;
-  var quaNua=tyLe>50, thieuDu=thangDu>0&&thangDu<12, hoanDai=hoanVon>24;
-  var coTien=danh&&gop;
-  var chot=(hang==="thuong"&&!quaNua&&!thieuDu&&!hoanDai&&(!gop||coTien))?"A":"B";
-  var tinh="";
-  if(coTien)tinh+=" Con dành "+fmt2342(danh)+" triệu, đường A tốn "+fmt2342(gop)+" triệu, tức khoảng "+fmt2342(tyLe)+"% khoản con dành, còn lại "+fmt2342(conLai)+" triệu"+(thangDu?", đủ khoảng "+fmt2342(thangDu)+" tháng "+tenCoDinh+" "+fmt2342(coDinh)+" triệu mỗi tháng":"")+(hoanVon?", và số hứa chia "+fmt2342(chia)+" triệu mỗi tháng"+(batDau?" từ tháng "+batDau:"")+" phải khoảng "+fmt2342(hoanVon)+" tháng mới hoàn vốn":"")+".";
-  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
-  var lyDo=chot==="A"?"Khoản góp không quá nửa tiền con dành, dự phòng còn đủ và hạng quẻ thuận, nên đường A đi được nếu giấy tờ rõ ràng."
-    :quaNua?"Khoản góp đã quá nửa tiền con dành, một lần góp là con mất phần đệm lớn nhất của mình, hạng quẻ thuận cũng không bù được chỗ này."
-    :thieuDu?"Tiền còn lại sau khi góp chưa đủ mười hai tháng "+tenCoDinh+", nhà con chưa có đệm an toàn để mạo hiểm."
-    :hoanDai?"Số hứa chia quá nhỏ so với khoản góp, tiền của con nằm lâu mới hoàn vốn, rủi ro dồn hết về phía con."
-    :"Hạng quẻ chưa thuận cho việc xuống tiền lúc này, con giữ tiền và chờ dấu hiệu rõ hơn.";
-  var doi=chot==="B"
-    ?(quaNua?"Thầy chỉ đổi chốt sang đường A khi khoản góp giảm còn không quá nửa tiền con dành, tức không quá "+fmt2342(danh/2)+" triệu, và "+benKia+" đưa giấy tờ ghi rõ số tiền, thời hạn chia, đường rút lui "+moc+"."
-      :thieuDu?"Thầy chỉ đổi chốt sang đường A khi tiền còn lại sau khi góp đủ mười hai tháng "+tenCoDinh+", tức còn ít nhất "+fmt2342(coDinh*12)+" triệu, và giấy tờ ghi rõ số tiền, thời hạn chia, đường rút lui "+moc+"."
-      :"Thầy chỉ đổi chốt sang đường A khi "+benKia+" đưa giấy tờ ghi rõ số tiền, thời hạn chia và đường rút lui "+moc+", và phần tiền còn lại vẫn đủ mười hai tháng "+tenCoDinh+".")
-    :"Thầy đổi chốt sang đường B ngay nếu giấy tờ không rõ số tiền, thời hạn chia hoặc đường rút lui "+moc+", hoặc khoản góp bị đòi tăng lên quá nửa tiền con dành.";
-  var dau=chot==="B"
-    ?"Dấu hiệu luận đúng: "+moc+", "+benKia+" vẫn chưa đưa được giấy tờ ghi rõ số tiền, thời hạn chia và điều kiện dừng, hoặc khoản góp vẫn quá nửa tiền con dành. Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, khoản góp đã giảm xuống mức con chịu được và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
-    :"Dấu hiệu luận đúng: "+moc+", "+benKia+" đưa được giấy tờ ghi rõ số tiền, thời hạn chia và điều kiện dừng, và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng, số tiền bị đòi tăng, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
+  var r=abCore2112(t,hang==="thuong");
+  if(!r){luan2342.hidden=true;delete luan2342.dataset.done;return;}
   luan2342.style.scrollMarginTop="16px";
   luan2342.innerHTML="<p>Thầy luận ngay trên máy này từ việc con vừa kể và "+esc2342(ten)+", việc con kể không gửi đi đâu cả.</p>"
-   +"<p><b>Thầy chốt: con chọn đường "+chot+" trước.</b>"+tinh+" "+lyDo+"</p>"
-   +"<p>"+doi+"</p>"
-   +"<p>"+dau+"</p>"
-   +"<p>Việc con làm tiếp "+moc+": xin "+benKia+" bản giấy tờ và bảng thu chi, tự tính lại tiền còn lại sau khi góp, rồi trả lời một đường cho rõ ràng. Thầy hỏi con: "+(chot==="B"?"nếu "+benKia+" không đưa được giấy tờ rõ ràng "+moc+", con có dám nói lời giữ tiền không, hay con ngại mất lòng mà gật đầu?":"nếu "+benKia+" đưa giấy tờ rõ ràng "+moc+", con đã sẵn sàng xuống tiền theo đúng số đã tính chưa, hay còn điều gì con chưa dám nói ra?")+"</p>"
+   +r.paras.map(function(x,i){return i===0?"<p><b>"+esc2342(x)+"</b></p>":"<p>"+esc2342(x)+"</p>";}).join("")
    +'<p><a href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Nạp điểm</a></p>';
   luan2342.hidden=false;luan2342.dataset.done="1";
 }
