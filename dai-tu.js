@@ -64,7 +64,20 @@ if(/xem-que\.html$/.test(path)){
       document.querySelectorAll("main .xqNhom").forEach(function(g){var any=false;g.querySelectorAll(".xqThe").forEach(function(c){if(c.style.display!=="none")any=true;});g.style.display=(!q||any)?"":"none";});/*seoQuanAmTuVi1510*/
       msg.style.display=q&&!shown?"block":"none";
       msg.textContent=q&&!shown?DT.noHit:"";/*tach3TheGioi2212*/
-    });}
+    });
+    /*backTimKiem1743: quay lai sau khi xem the (bfcache hoac tai lai, trinh duyet khoi phuc chu trong o tim ma khong phat input) thi ap lai dung chu dang thay, dem dung ket qua, tieu diem ve the vua bam*/
+    var _xqIn=s.querySelector("input");
+    document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("main .xqThe a[href]"):null;if(a){try{sessionStorage.setItem("dhtl_xq_last1743",a.getAttribute("href"));}catch(_e){}}},true);
+    function _xqBack1743(){
+      if(_xqIn.value.trim())_xqIn.dispatchEvent(new Event("input",{bubbles:true}));
+      var nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+      if(nav.type!=="back_forward")return;
+      var href="";try{href=sessionStorage.getItem("dhtl_xq_last1743")||"";}catch(_e){}
+      if(!href)return;
+      setTimeout(function(){var links=document.querySelectorAll("main .xqThe a[href]");for(var i=0;i<links.length;i++){if(links[i].getAttribute("href")===href&&links[i].offsetParent!==null){links[i].focus({preventScroll:true});links[i].scrollIntoView({block:"center"});break;}}},80);
+    }
+    window.addEventListener("pageshow",_xqBack1743);
+    }
 }
 /* hỏi thầy: chip riêng tư + chi phí rõ ngay đầu */
 if(/hoi-thay\.html$/.test(path)){
