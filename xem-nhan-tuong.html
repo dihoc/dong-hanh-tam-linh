@@ -240,15 +240,10 @@ function readingText(){
 }
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 function renderReading(){
- var chips=reading.sections.map(function(s,i){return '<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>'}).join("");
- var secs=reading.sections.map(function(s,i){
-  var cls=/thuận/i.test(s.title)?" thuan":(/lưu ý|tránh/i.test(s.title)?" luuy":"");
-  return '<details class="palmSec'+cls+'" id="palmSec'+i+'"'+(i<2?" open":"")+'><summary>'+esc(s.title)+'</summary><p>'+esc(s.body)+'</p></details>';
- }).join("");
- /*khachThuLuan2044: loi thuong + tinh so + dau dung/sai tat dinh*/
+ /*khachThuLuan2044: ban ba loi thuong + tinh so + dau dung/sai tat dinh*/
  function thuong2044(t){return String(t||"").replace(/là phúc khí, con có hậu vận tốt nếu biết giữ gìn/g,"là nét nhìn thấy rõ trong ảnh").replace(/hậu vận sẽ mỉm cười với con/g,"con giữ được nền tiền vững cho những năm sau").replace(/Hậu vận và sức bền/g,"Những năm sau và sức bền").replace(/hậu vận/g,"những năm sau").replace(/phúc khí/g,"nét đầy đặn").replace(/cả nể tình thân/g,"ngại mất lòng người thân").replace(/cả nể/g,"ngại mất lòng").replace(/những canh bạc kinh doanh/g,"việc góp tiền chưa rõ giấy tờ").replace(/chứng tỏ con đang có sức khỏe tốt/g,"thầy chỉ nhìn nét ngoài trong ảnh");}
  reading.summary=thuong2044(reading.summary);reading.opening=thuong2044(reading.opening);reading.closing=thuong2044(reading.closing);
- reading.sections.forEach(function(x){x.title=thuong2044(x.title);x.body=thuong2044(x.body);});
+ reading.sections.forEach(function(x){x.title=thuong2044(x.title);x.body=thuong2044(x.body).replace(/\s*Tính bằng số thật[^.]*\./g,"").replace(/\s*Dấu hiệu luận đúng:[\s\S]*$/,"");});/*khachThuLuan2044 ban ba*/
  var dau2044="";
  (function(){var st=((document.getElementById("palmText")||{}).value||"");
   if(!/đường\s*A/i.test(st)||!/đường\s*B/i.test(st))return;
@@ -273,6 +268,11 @@ function renderReading(){
    +"Dấu hiệu luận đúng: trước "+esc(han)+", "+esc(ben)+" chưa đưa giấy ghi rõ số tiền, mức chia và ngày bắt đầu kèm đường rút vốn, thì con giữ nguyên chốt của thầy ở trên.</p>"
    +'<p style="font-size:18px;line-height:1.75;color:#2b2118">Dấu hiệu luận sai: trước '+esc(han)+", "+esc(ben)+" đưa đủ giấy tờ ấy và khoản góp giảm xuống mức con còn giữ được dự phòng vững, thì chốt cũ không còn đúng nữa, con quay lại để thầy tính lại trước khi trả lời.</p></div>";
  })();
+ var chips=reading.sections.map(function(s,i){return '<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>'}).join("");
+ var secs=reading.sections.map(function(s,i){
+  var cls=/thuận/i.test(s.title)?" thuan":(/lưu ý|tránh/i.test(s.title)?" luuy":"");
+  return '<details class="palmSec'+cls+'" id="palmSec'+i+'"'+(i<2?" open":"")+'><summary>'+esc(s.title)+'</summary><p>'+esc(s.body)+'</p></details>';
+ }).join("");
  var handSel=(document.getElementById("palmHand")||{}).value||"";
  var handLine="";
  var _sh1637=document.querySelector("[data-dh-share]"),_sec1637=_sh1637?(_sh1637.closest?_sh1637.closest("section"):_sh1637.parentNode):null;if(_sec1637)_sec1637.style.display="";/*chiTayAnhMo1637*/
