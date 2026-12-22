@@ -389,17 +389,17 @@
       var ep=Math.min(1,(elapsed-sceneTotal)/.45);
       ctx.globalAlpha=ep;
       var rise=(1-ep)*30;
-      if(hasBg){ctx.fillStyle="rgba(18,11,6,.66)";dhRoundRect0636(ctx,42,330+rise,636,560,30);ctx.fill();ctx.strokeStyle="rgba(232,179,75,.38)";ctx.lineWidth=2;ctx.stroke();}
+      if(hasBg){ctx.fillStyle="rgba(18,11,6,.66)";dhRoundRect0636(ctx,42,720+rise,636,430,30);ctx.fill();ctx.strokeStyle="rgba(232,179,75,.38)";ctx.lineWidth=2;ctx.stroke();}
       ctx.strokeStyle="rgba(232,179,75,.55)";ctx.lineWidth=2;
-      ctx.beginPath();ctx.arc(360,470+rise,86,0,7);ctx.stroke();
+      ctx.beginPath();ctx.arc(360,815+rise,64,0,7);ctx.stroke();
       ctx.font="800 64px Georgia,serif";ctx.fillStyle="#f3dfae";
-      ctx.fillText("lll.vn",360,492+rise);
+      ctx.fillText("lll.vn",360,837+rise);
       ctx.font="800 52px Georgia,serif";ctx.fillStyle="#fff7e8";
       var bl=dhWrapLines0537(ctx,T.brand,590);
-      bl.forEach(function(ln,k){ctx.fillText(ln,360,650+rise+k*64);});
+      bl.forEach(function(ln,k){ctx.fillText(ln,360,945+rise+k*64);});
       ctx.font="600 38px Inter,Arial,sans-serif";ctx.fillStyle="rgba(255,247,232,.88)";
       var ol=dhWrapLines0537(ctx,T.outro,590);
-      ol.forEach(function(ln,k){ctx.fillText(ln,360,650+rise+bl.length*64+18+k*50);});
+      ol.forEach(function(ln,k){ctx.fillText(ln,360,945+rise+bl.length*64+18+k*50);});
       ctx.globalAlpha=1;
       return;
     }
@@ -409,8 +409,14 @@
     ctx.globalAlpha=Math.max(0,fade);
     var fs=sc.text.length<=45?68:(sc.text.length<=78?60:52);
     ctx.font="800 "+fs+"px Georgia,serif";
-    var lines=dhWrapLines0537(ctx,sc.text,592);
-    var lh=fs*1.3,y0=(hasBg?735:620)-(lines.length-1)*lh/2+slide;
+    var lines=dhWrapLines0537(ctx,sc.text,560);
+    /*videoSua3Loi1018: chu canh dai tran hai mep — tu thu nho chu toi khi
+      moi dong nam gon trong khung an toan 560px*/
+    while(fs>38&&lines.some(function(ln){return ctx.measureText(ln).width>560;})){
+      fs-=4;ctx.font="800 "+fs+"px Georgia,serif";
+      lines=dhWrapLines0537(ctx,sc.text,560);
+    }
+    var lh=fs*1.3,y0=(hasBg?905:620)-(lines.length-1)*lh/2+slide;/*videoSua3Loi1018: the chu ha xuong duoi, khong che rau/nguc thay*/
     var allWords=sc.text.split(/\s+/).filter(Boolean);
     var active=Math.min(allWords.length-1,Math.floor(prog*allWords.length));
     var wi=0;
@@ -426,7 +432,7 @@
       var cx=W/2-lineW/2;
       ctx.textAlign="left";
       words.forEach(function(wd){
-        ctx.fillStyle=wi===active?"#ffd166":(wi<active?"#fff7e8":"rgba(255,247,232,.36)");
+        ctx.fillStyle=wi===active?"#ffd166":(wi<active?"#fff7e8":"rgba(255,247,232,.80)"/*videoSua3Loi1018: chu chua doc du sang de doc*/);
         ctx.fillText(wd,cx,y0+k*lh);
         cx+=ctx.measureText(wd+" ").width;
         wi++;
