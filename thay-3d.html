@@ -10,63 +10,58 @@
   *{box-sizing:border-box}
   body{margin:0;background:#170f0a;color:#f7ecd2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
   main{max-width:560px;margin:auto;padding:16px 14px 28px}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;margin:2px 0 4px;color:#f7ecd2}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;margin:2px 0 4px}
   .sub{color:#e6d3ab;line-height:1.55;margin:0 0 14px;font-size:17px}
-  /* thayDep0755: bỏ mô hình khối thô gây ghê; dùng tranh vị thầy 3D đẹp sẵn,
-     hai lớp ảnh lệch nhịp tạo chiều sâu, khói nhang + hạt vàng bay. */
+  /* thayChay0814: nút nói có tiếng thật, chạm kéo nghiêng rõ, một transform JS duy nhất */
   #stage{position:relative;border-radius:26px;overflow:hidden;background:#241407;
-    box-shadow:0 22px 60px #000a,0 0 0 1px #d9a94f55;aspect-ratio:4/5;max-height:72dvh;width:100%;
-    touch-action:pan-y;perspective:900px}
-  .layer{position:absolute;inset:-4%;background:url("assets/ong-lao-3d.webp") center 38%/cover no-repeat;will-change:transform}
-  .layer.back{filter:blur(14px) brightness(.72) saturate(1.15);transform:scale(1.14)}
-  .layer.front{
-    -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 46%,#000 62%,transparent 98%);
-            mask-image:radial-gradient(ellipse 88% 82% at 50% 46%,#000 62%,transparent 98%);
-    animation:breathe 7s ease-in-out infinite;transform-origin:50% 42%}
-  @keyframes breathe{0%,100%{transform:scale(1.035) translateY(0)}50%{transform:scale(1.05) translateY(-.6%)}}
-  #stage.nodding .layer.front{animation:nod 1.7s ease-in-out}
-  @keyframes nod{0%,100%{transform:scale(1.04) rotate(0)}30%{transform:scale(1.05) rotate(.7deg) translateY(.8%)}60%{transform:scale(1.045) rotate(-.4deg) translateY(.2%)}}
-  #stage.speaking .layer.front{animation:speakBob 1.15s ease-in-out infinite}
-  @keyframes speakBob{0%,100%{transform:scale(1.045) translateY(0)}50%{transform:scale(1.052) translateY(-.45%)}}
+    box-shadow:0 22px 60px #000a,0 0 0 1px #d9a94f55;aspect-ratio:4/5;max-height:70dvh;width:100%;
+    touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #stage:active{cursor:grabbing}
+  .layer{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:center 38%;
+    pointer-events:none;will-change:transform}
+  .layer.back{filter:blur(14px) brightness(.72) saturate(1.15)}
   .warm{position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(ellipse 90% 55% at 50% 108%,#ffb45e38,transparent 60%),
-               radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,#170f0a66 100%);
-    animation:glow 5.5s ease-in-out infinite}
-  @keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
+               radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,#170f0a66 100%)}
   #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .badge{position:absolute;left:12px;bottom:12px;background:#170f0ad9;border:1px solid #d9a94f88;
-    color:#f7ecd2;padding:8px 13px;border-radius:999px;font-size:14px;font-weight:700}
-  .bubble{position:absolute;left:50%;top:5%;transform:translate(-50%,-8px);max-width:86%;
+    color:#f7ecd2;padding:8px 13px;border-radius:999px;font-size:14px;font-weight:700;pointer-events:none}
+  .bubble{position:absolute;left:50%;top:5%;transform:translate(-50%,-8px);width:86%;
     background:#fffbf3;color:#173831;border-radius:18px;padding:12px 16px;font-size:17px;line-height:1.5;
-    box-shadow:0 12px 34px #0007;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;text-align:center}
+    box-shadow:0 12px 34px #0007;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;text-align:center}
   .bubble.show{opacity:1;transform:translate(-50%,0)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-  button{min-height:56px;border-radius:15px;border:1px solid #d9a94f;background:#3a2414;color:#f7ecd2;
-    font-size:17px;font-weight:700;cursor:pointer}
-  button:active{transform:scale(.98)}
-  #status{text-align:center;min-height:26px;color:#e6d3ab;font-size:16px}
+  button{min-height:60px;border-radius:15px;border:1px solid #d9a94f;background:#a33e22;color:#fff;
+    font-size:17px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button.secondary{background:#3a2414;color:#f7ecd2}
+  button:active{transform:scale(.97)}
+  button[disabled]{opacity:.65}
+  #status{text-align:center;min-height:26px;color:#ffe9b8;font-size:16px;font-weight:600}
+  .ask{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:6px;
+    border:1px solid #d9a94f;border-radius:15px;color:#f7ecd2;text-decoration:none;font-size:17px;font-weight:700}
   footer{margin-top:18px;text-align:center;color:#c9b183;font-size:14px;line-height:1.7}
   .ai-note1903{font-size:12px;color:#a98f63}
-  @media (prefers-reduced-motion:reduce){.layer.front,.warm{animation:none}}
 </style>
 </head>
 <body>
 <main>
   <h1>Vị thầy</h1>
-  <p class="sub">Thầy ngồi yên bên hồ sen, lắng nghe con. Con chạm nhẹ vào tranh, thầy sẽ nghiêng theo con.</p>
+  <p class="sub">Thầy ngồi yên bên hồ sen, lắng nghe con. Con chạm và kéo nhẹ trên tranh, thầy nghiêng theo con. Bấm nút dưới, thầy nói thành tiếng.</p>
   <section id="stage" aria-label="Vị thầy bên hồ sen">
-    <div class="layer back" aria-hidden="true"></div>
-    <div class="layer front" role="img" aria-label="Vị thầy tóc bạc, áo trắng, ngồi thiền bên hồ sen lúc hoàng hôn"></div>
+    <img class="layer back" src="assets/ong-lao-3d.webp?v=20261222thayChay0814" alt="" aria-hidden="true" draggable="false">
+    <img class="layer front" id="front" src="assets/ong-lao-3d.webp?v=20261222thayChay0814"
+         alt="Vị thầy tóc bạc, áo trắng, ngồi thiền bên hồ sen lúc hoàng hôn" draggable="false">
     <div class="warm" aria-hidden="true"></div>
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="bubble" id="bubble" aria-live="polite"></div>
     <span class="badge">Trợ lý AI</span>
   </section>
   <div class="row">
-    <button id="speak" type="button">Thầy nói với con</button>
-    <button id="nod" type="button">Thầy gật đầu</button>
+    <button id="speak" type="button">🔊 Thầy nói với con</button>
+    <button id="nod" type="button" class="secondary">Thầy gật đầu</button>
   </div>
-  <p id="status" aria-live="polite"></p>
+  <p id="status" aria-live="polite">Thầy đang ngồi chờ con.</p>
+  <a class="ask" href="hoi-thay.html">Hỏi thầy một việc của con · Lượt đầu miễn phí</a>
   <footer>
     Lắng nghe · Luận giải · Lòng an<br>
     <span class="ai-note1903">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</span>
@@ -75,73 +70,130 @@
 <script>
 (function(){
   "use strict";
-  var stage=document.getElementById("stage"),back=stage.querySelector(".back"),
-      front=stage.querySelector(".front"),bubble=document.getElementById("bubble"),
-      status=document.getElementById("status"),canvas=document.getElementById("fx"),ctx=canvas.getContext("2d");
-  var tx=0,ty=0,cx=0,cy=0,speakingUntil=0;
+  var stage=document.getElementById("stage"),
+      back=stage.querySelector(".back"),front=document.getElementById("front"),
+      bubble=document.getElementById("bubble"),status=document.getElementById("status"),
+      speakBtn=document.getElementById("speak"),nodBtn=document.getElementById("nod"),
+      canvas=document.getElementById("fx"),ctx=canvas.getContext("2d");
+  var tx=0,ty=0,cx=0,cy=0,nodUntil=0,speaking=false,dragging=false;
   function point(e){
-    var r=stage.getBoundingClientRect(),p=e.touches?e.touches[0]:e;
-    tx=Math.max(-1,Math.min(1,((p.clientX-r.left)/r.width-.5)*2));
-    ty=Math.max(-1,Math.min(1,((p.clientY-r.top)/r.height-.5)*2));
+    var r=stage.getBoundingClientRect();
+    tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+    ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
   }
-  stage.addEventListener("pointermove",point,{passive:true});
-  stage.addEventListener("pointerdown",point,{passive:true});
-  stage.addEventListener("pointerleave",function(){tx=0;ty=0},{passive:true});
-  /* Hat vang bay len + khoi nhang hai ben */
+  stage.addEventListener("pointerdown",function(e){
+    dragging=true;point(e);
+    try{stage.setPointerCapture(e.pointerId)}catch(err){}
+    status.textContent="Thầy nghiêng theo con đây.";
+  });
+  stage.addEventListener("pointermove",function(e){if(dragging||e.pointerType==="mouse")point(e)});
+  function release(){dragging=false;tx=0;ty=0}
+  stage.addEventListener("pointerup",release);
+  stage.addEventListener("pointercancel",release);
+  stage.addEventListener("pointerleave",function(){if(!dragging){tx=0;ty=0}});
+
   var W=0,H=0,dust=[],smoke=[];
   function resize(){
-    var r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
-    W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    var r=stage.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;canvas.width=Math.max(1,W*d);canvas.height=Math.max(1,H*d);
+    ctx.setTransform(d,0,0,d,0,0);
   }
-  addEventListener("resize",resize);resize();
+  window.addEventListener("resize",resize);resize();
   for(var i=0;i<42;i++)dust.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*1.9,s:.00016+Math.random()*.0004,ph:Math.random()*6.28});
   for(var j=0;j<22;j++)smoke.push({side:j%2?1:-1,p:Math.random(),ph:Math.random()*6.28});
-  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function frame(t){
-    cx+=(tx-cx)*.045;cy+=(ty-cy)*.045;
-    back.style.transform="scale(1.16) translate("+(-cx*10)+"px,"+(-cy*7)+"px)";
-    front.style.translate=(cx*7)+"px "+(cy*5)+"px";
+    cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+    var breathe=Math.sin(t*.0009)*.008;
+    var sway=Math.sin(t*.00045)*.35;
+    var nod=0;
+    if(t<nodUntil){var p=1-(nodUntil-t)/1700;nod=Math.sin(p*Math.PI*2)*2.2}
+    var speakBob=speaking?Math.sin(t*.009)*.9:0;
+    front.style.transform="scale("+(1.045+breathe)+") translate("+(cx*16)+"px,"+(cy*10+nod+speakBob)+"px) rotate("+(cx*1.6+sway*.2)+"deg)";
+    back.style.transform="scale(1.18) translate("+(-cx*12)+"px,"+(-cy*8)+"px)";
     ctx.clearRect(0,0,W,H);
-    /* khoi nhang */
     smoke.forEach(function(s){
       s.p+=.0016;if(s.p>1)s.p=0;
-      var bx=s.side<0?W*.07:W*.93,by=H*.88,x=bx+Math.sin(t*.0011+s.ph+s.p*5)*W*.028*s.p,y=by-s.p*H*.42;
-      var r=4+s.p*17,a=.16*(1-s.p)*Math.min(1,s.p*6);
-      var g=ctx.createRadialGradient(x,y,0,x,y,r);
+      var bx=s.side<0?W*.07:W*.93,by=H*.88,
+          x=bx+Math.sin(t*.0011+s.ph+s.p*5)*W*.028*s.p,y=by-s.p*H*.42,
+          r=4+s.p*17,a=.16*(1-s.p)*Math.min(1,s.p*6),
+          g=ctx.createRadialGradient(x,y,0,x,y,r);
       g.addColorStop(0,"rgba(255,250,238,"+a+")");g.addColorStop(1,"rgba(255,250,238,0)");
       ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fill();
     });
-    /* hat vang */
     dust.forEach(function(d){
       d.y-=d.s;if(d.y<-.02){d.y=1.02;d.x=Math.random()}
-      var x=(d.x+Math.sin(t*.0007+d.ph)*.008)*W,y=d.y*H;
-      var tw=.35+.65*Math.abs(Math.sin(t*.0016+d.ph));
+      var x=(d.x+Math.sin(t*.0007+d.ph)*.008)*W,y=d.y*H,
+          tw=.35+.65*Math.abs(Math.sin(t*.0016+d.ph));
       ctx.fillStyle="rgba(255,214,130,"+(.55*tw)+")";
       ctx.beginPath();ctx.arc(x,y,d.r,0,6.29);ctx.fill();
     });
-    if(!reduced)requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
   var lines=[
     "Chào con thân mến. Con cứ kể thầy nghe, thầy ngồi đây với con.",
     "Lòng con đang nặng việc gì, con nói chậm rãi thôi, thầy nghe hết.",
     "Mọi việc rồi sẽ rõ dần, con đừng tự ép mình trong đêm nay."
-  ],li=0,timer=0;
-  document.getElementById("speak").onclick=function(){
-    bubble.textContent=lines[li++%lines.length];bubble.classList.add("show");
-    stage.classList.remove("nodding");stage.classList.add("speaking");
-    status.textContent="Thầy đang nói với con.";
-    clearTimeout(timer);timer=setTimeout(function(){
-      bubble.classList.remove("show");stage.classList.remove("speaking");status.textContent="";
-    },5200);
-  };
-  document.getElementById("nod").onclick=function(){
-    stage.classList.remove("speaking");bubble.classList.remove("show");
-    stage.classList.remove("nodding");void stage.offsetWidth;stage.classList.add("nodding");
+  ],li=0,audio=null,audioUrl="",busy=false;
+  function stopSpeaking(msg){
+    speaking=false;busy=false;speakBtn.disabled=false;
+    speakBtn.textContent="🔊 Thầy nói với con";
+    if(msg)status.textContent=msg;
+  }
+  speakBtn.addEventListener("click",function(){
+    if(busy)return;
+    var line=lines[li++%lines.length];
+    bubble.textContent=line;bubble.classList.add("show");
+    busy=true;speakBtn.disabled=true;speakBtn.textContent="Thầy đang lấy giọng…";
+    status.textContent="Thầy đang lấy giọng, con chờ một chút.";
+    /* Mo khoa tieng ngay trong cu bam cua khach (iPhone) */
+    if(!audio)audio=new Audio();
+    try{audio.pause()}catch(e){}
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort()},30000);
+    fetch("https://api.lll.vn/agent/speak",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text:line}),
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(r){
+      if(!r.ok)throw new Error("speak "+r.status);
+      return r.blob();
+    }).then(function(blob){
+      clearTimeout(timer);
+      if(!blob||!blob.size)throw new Error("empty");
+      if(audioUrl)URL.revokeObjectURL(audioUrl);
+      audioUrl=URL.createObjectURL(blob);
+      audio.src=audioUrl;
+      audio.onended=function(){
+        bubble.classList.remove("show");
+        stopSpeaking("Thầy đã nói xong. Con bấm nữa, thầy nói tiếp.");
+      };
+      audio.onerror=function(){
+        stopSpeaking("Giọng thầy chưa phát được, con bấm lại giúp thầy.");
+      };
+      speaking=true;
+      status.textContent="Thầy đang nói với con.";
+      speakBtn.textContent="Thầy đang nói…";
+      var p=audio.play();
+      if(p&&p.catch)p.catch(function(){
+        stopSpeaking("Máy chưa cho phát tiếng, con bấm lại giúp thầy.");
+      });
+    }).catch(function(){
+      clearTimeout(timer);
+      stopSpeaking("Thầy đang bận lấy giọng, con bấm lại sau ít phút giúp thầy.");
+    });
+  });
+  nodBtn.addEventListener("click",function(){
+    nodUntil=performance.now()+1700;
     status.textContent="Thầy gật đầu lắng nghe con.";
-    setTimeout(function(){stage.classList.remove("nodding")},1750);
-  };
-  window.__thayDep0755=true;
+  });
+  front.addEventListener("error",function(){
+    status.textContent="Tranh thầy chưa tải được, con tải lại trang giúp thầy.";
+  });
+  window.__thayChay0814=true;
 })();
 </script>
 </body>
