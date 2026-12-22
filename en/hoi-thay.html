@@ -362,7 +362,7 @@ function pumpMedia(){
   if(mediaLoaded[k]||mediaLoading[k]){pumpMedia();return;}
   mediaBusy=true;mediaLoading[k]=true;
   const sc=document.createElement("script");
-  sc.src="assets/teacher/media-"+k+".js?v=20261221videoThay1629";
+  sc.src="../assets/teacher/media-"/*kiemKhach1222-1938*/+k+".js?v=20261221videoThay1629";
   sc.onload=()=>{mediaBusy=false;mediaLoaded[k]=true;videos[k].src=mediaUrl(k+".mp4");
     if(state===k)applyState(k);pumpMedia();};
   sc.onerror=()=>{mediaBusy=false;mediaLoading[k]=false;
