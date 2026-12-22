@@ -110,17 +110,17 @@
     if (p.indexOf('/en/') === 0) return { title: 'Top up points', note: '1 point = 1,000 VND. Points are added only when the bank confirms your payment.',
       pack: function (v, n) { return 'Top up ' + v + ' VND · get ' + n + ' points'; }, custom: 'Or enter your own amount (VND)',
       ph: 'For example: 50000', go: 'Top up this amount', hint: 'Enter a multiple of 1,000, from 1,000 VND up.',
-      get: 'You will get {n} points.', bad: 'Please enter a multiple of 1,000, from 1,000 to 1,000,000 VND.',
+      get: 'You will get {n} points.', bad: 'Please enter a multiple of 1,000 VND, from 1,000 VND up.' /*napKhongTran0827*/,
       making: 'Making your QR code…', fail: 'Could not make the QR code just now. You have not been charged; please try again in a few minutes.' };
     if (p.indexOf('/cn/') === 0) return { title: '充值点数', note: '1点 = 1,000越南盾。银行确认收款后才会加点。',
       pack: function (v, n) { return '充 ' + v + '越南盾 · 得' + n + '点'; }, custom: '或输入您想充的金额（越南盾）',
       ph: '例如：50000', go: '按这个金额充值', hint: '请输入1,000的倍数，最少1,000越南盾。',
-      get: '您将得到{n}点。', bad: '请输入1,000的倍数，金额在1,000到1,000,000越南盾之间。',
+      get: '您将得到{n}点。', bad: '请输入1,000越南盾的倍数，最少1,000越南盾。',
       making: '正在生成二维码…', fail: '暂时生成不了二维码，您还没有被扣款，请稍后再试。' };
     return { title: 'Nạp điểm', note: '1 điểm mua = 1.000đ. Con chọn gói sẵn hoặc gõ số tiền con muốn nạp, thầy chuyển con sang quét QR ngân hàng. Điểm chỉ cộng khi ngân hàng báo đã nhận tiền.',
       pack: function (v, n) { return 'Nạp ' + v + 'đ · nhận ' + n + ' điểm'; }, custom: 'Hoặc con gõ số tiền con muốn nạp (đồng)',
       ph: 'Ví dụ: 50000', go: 'Nạp số tiền này', hint: 'Con gõ số tròn nghìn, từ 1.000đ trở lên nhé.',
-      get: 'Con sẽ nhận {n} điểm.', bad: 'Con gõ số tiền tròn nghìn giúp thầy nhé, từ 1.000đ đến 1.000.000đ.',
+      get: 'Con sẽ nhận {n} điểm.', bad: 'Con gõ số tiền tròn nghìn giúp thầy nhé, từ 1.000đ trở lên.',
       making: 'Thầy đang tạo mã QR cho con…', fail: 'Thầy chưa tạo được mã QR lúc này con ạ. Con chưa bị trừ tiền đâu nhé. Con thử lại sau ít phút giúp thầy nhé.' };
   }
   function napHtml0721() {
@@ -776,7 +776,7 @@
       document.querySelectorAll('[data-acct-pay]').forEach(function (btn) {
         btn.onclick = async function () {
           var amount = amountOf(btn);
-          if (!Number.isInteger(amount) || amount < 1000 || amount > 1000000 || amount % 1000 !== 0) {
+          if (!Number.isInteger(amount) || amount < 1000 || amount % 1000 !== 0) {
             msg.textContent = L.bad; msg.style.color = '#8c2415';
             if (custom) { custom.setAttribute('aria-invalid', 'true'); custom.focus(); }
             return;

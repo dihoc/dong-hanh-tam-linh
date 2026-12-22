@@ -178,7 +178,7 @@ document.getElementById('checkinBtn').onclick=function(){
 };
 document.querySelectorAll('[data-pay-pack],[data-pay-custom]').forEach(function(btn){btn.onclick=async function(){/*napTuChon0721*/
  var amt0721=amt0721||String((document.getElementById('payCustom')||{}).value||'').replace(/[^0-9]/g,'');
- if(!/^\d+$/.test(amt0721)||+amt0721<1000||+amt0721>1000000||+amt0721%1000!==0){var _m0721=document.getElementById('payMsg');_m0721.textContent='Please enter a round-thousand amount, from 1,000 VND to 1,000,000 VND.';var _c0721=document.getElementById('payCustom');if(_c0721){_c0721.setAttribute('aria-invalid','true');_c0721.focus()}return}
+ if(!/^\d+$/.test(amt0721)||+amt0721<1000||+amt0721%1000!==0){var _m0721=document.getElementById('payMsg');_m0721.textContent='Please enter a round-thousand amount, from 1,000 VND up.';var _c0721=document.getElementById('payCustom');if(_c0721){_c0721.setAttribute('aria-invalid','true');_c0721.focus()}return}
  var msg=document.getElementById('payMsg'),t=tok(),doiTk1820=false;/*kiemKhach1820: chup tai khoan luc bam nap*/
  if(!t){location.href='/en/tai-khoan.html?dang=nhap&tu=nap-diem';return}/*kiemKhach1450: giu ngu canh nap, dang nhap xong ve thang muc nap*/
  var packs=document.querySelectorAll('[data-pay-pack],[data-pay-custom]');packs.forEach(function(b){b.disabled=true});/*kiemKhach1318: khoa ca hai goi, bam goi kia khong tao don QR thu hai*/
