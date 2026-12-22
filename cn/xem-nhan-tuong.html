@@ -384,7 +384,7 @@ try{
 <script src="/ui.js?v=20261222tach3TheGioi2212" data-base="/cn/" defer></script>
 
 <!--cnWorld20261222: i18n loader removed in cn world-->
-<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222giongVideo0903" defer></script><script src="/dai-tu.js?v=20261222kiemKhach0658" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
+<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222nenVideo0934" defer></script><script src="/dai-tu.js?v=20261222kiemKhach0658" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),sex=document.getElementById("palmSex");if(!need||!go)return;
 function capNhat(){var coAnh=f&&f.files&&f.files.length,coSex=sex&&sex.value;need.textContent=(!go.disabled&&go.getAttribute("aria-disabled")!=="true")?"你的照片准备好了。请点上面这行的查看按钮。":coSex&&!coAnh?"你只需选好脸照片，上面这行的查看按钮就会打开可点。":coAnh&&!coSex?"告诉老师你是男是女，上面这行的查看按钮就会打开可点。":"选好脸照片，并告诉老师你是男是女。想细看哪部分那格留空也可以。这两件齐了，上面这行的查看按钮就会打开可点。";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});
