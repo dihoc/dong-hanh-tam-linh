@@ -343,7 +343,7 @@ function abCore90(t,thuan,modelText){
  return {chot:chot,paras:paras,ben:ben,han:han};
 }
 function clean90(text,story){
- var x=String(text||"").replace(/\/\*[^*]*\*\//g,"").replace(/trước trước/g,"trước")
+ var x=String(text||"").replace(/^#{1,6}\s+/gm,"").replace(/\/\*[^*]*\*\//g,"")/*khachThuLuan0018b*/.replace(/trước trước/g,"trước")
   .replace(/đường sinh đạo/gi,"đường sức sống").replace(/sinh đạo/gi,"đường sức sống")
   .replace(/đường tâm đạo/gi,"đường tình cảm").replace(/tâm đạo/gi,"đường tình cảm")
   .replace(/trí đạo/gi,"đường suy nghĩ").replace(/gò cái/gi,"phần thịt dưới ngón cái")

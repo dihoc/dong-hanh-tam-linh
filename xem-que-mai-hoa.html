@@ -271,7 +271,7 @@ function que2112(){/*doiA2112: may chu cu khong tra que khi loi ke co thue nha, 
   bien:{ten:"",lines:bien,tone:tone(ta,moving<=3?bienLo:bienUp),nhan:"Tương lai"}};
 }
 function clean2112(text,story){/*khachThuLuan2128: go chot trung the tat dinh, lo chi dan, sai ten ben kia, cau hoi trung*/
- var x=String(text||"").replace(/\/\*[^*]*\*\//g,"").replace(/trước trước/g,"trước")
+ var x=String(text||"").replace(/^#{1,6}\s+/gm,"").replace(/\/\*[^*]*\*\//g,"")/*khachThuLuan0018b*/.replace(/trước trước/g,"trước")
   .replace(/mặt gần con/g,"phía con").replace(/mặt gần/g,"phía gần")
   .replace(/đang bị mùa giữ lại, tiến chậm/g,"tiến chậm, chưa rõ số liệu")
   .replace(/cần đợi khoảng \d+ tháng nữa khi mùa thay đổi mới rõ hướng đi/g,"tới hạn con nêu mà giấy tờ chưa rõ thì chưa chốt")
@@ -386,7 +386,7 @@ function abCore90(t,thuan,modelText){
  return {chot:chot,paras:paras,ben:ben,han:han};
 }
 function clean90(text,story){
- var x=String(text||"").replace(/\/\*[^*]*\*\//g,"").replace(/trước trước/g,"trước")
+ var x=String(text||"").replace(/^#{1,6}\s+/gm,"").replace(/\/\*[^*]*\*\//g,"")/*khachThuLuan0018b*/.replace(/trước trước/g,"trước")
   .replace(/đường sinh đạo/gi,"đường sức sống").replace(/sinh đạo/gi,"đường sức sống")
   .replace(/đường tâm đạo/gi,"đường tình cảm").replace(/tâm đạo/gi,"đường tình cảm")
   .replace(/trí đạo/gi,"đường suy nghĩ").replace(/gò cái/gi,"phần thịt dưới ngón cái")
