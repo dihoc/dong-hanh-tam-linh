@@ -226,12 +226,12 @@ function bangThuongHtml(q){ /* bangThuong1959: loi thuong mat khach, phuong phap
   return '<div style="display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid #e5d9b8;font-size:17px">'
    +bar(r.yang,r.dong)+'<span>'+names[r.pos]+": "+(r.yang?"solid line":"broken line")
    +(r.dong?' — <b style="color:#b3261e">where things are changing</b>':"")+"</span></div>";}).join("");
- return '<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">The teacher has looked closely for you</h3>'
+ return '<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">'+(b.chuaLuan0515?"Your cast — the reading has not loaded yet":"The teacher has looked closely for you")+'</h3>'
   +'<div style="background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:17px;line-height:1.6">'
-  +'<p style="margin:2px 0">The teacher read for you at '+esc(en1023(b.thoiGian))+'.</p>'
+  +'<p style="margin:2px 0">'+(b.chuaLuan0515?"Original cast time: ":"The teacher read for you at ")+esc(en1023(b.thoiGian))+'.</p>'
   +'<div style="display:flex;gap:16px;margin:14px 0">'+col(b.chu,"Your matter now")+col(b.bien,"Where the matter heads")+'</div>'
   +rows
-  +'<p style="margin:12px 0 2px">Red lines are where things are changing. The teacher reads from these six lines together with your question in the part below.</p>'
+  +'<p style="margin:12px 0 2px">"+(b.chuaLuan0515?"Red lines are where things are changing. The reading for this cast has not loaded yet; press Try again below and the teacher reads this same original cast, with no double charge.":"Red lines are where things are changing. The teacher reads from these six lines together with your question in the part below.")+"</p>'
   +"</div></section>";
 }
 function bangClient(){ /*kinhDichThuanKhon1510 lucHaoFallbackQt73ay: may chu ban van hien bang tu sau lan gieo tren may khach*/
@@ -241,8 +241,8 @@ function bangClient(){ /*kinhDichThuanKhon1510 lucHaoFallbackQt73ay: may chu ban
  function tri(ls){for(var i=0;i<8;i++)if(TRI[i].join("")===ls.join(""))return i;return 0;}
  var lines=castVals.map(function(v){return (v===7||v===9)?1:0;});
  var bien=castVals.map(function(v){return v===6?1:(v===9?0:((v===7)?1:0));});
- var now=new Date(),pad=function(n){return (n<10?"0":"")+n;};
- return bangHtml({bang:{thoiGian:pad(now.getHours())+":"+pad(now.getMinutes())+" - "+pad(now.getDate())+"/"+pad(now.getMonth()+1)+"/"+now.getFullYear(),
+ var pad=function(n){return (n<10?"0":"")+n;};/*ra6Nhom0515: mang loi hien gio lap que goc + mui gio goc, khong gio moi*/var _goc0515=origAskedAt2155?new Date(origAskedAt2155):null,_tz0515=origTimeZone2252||"",_tg0515="";try{if(_goc0515&&!isNaN(_goc0515.getTime()))_tg0515=new Intl.DateTimeFormat("en-GB",{timeZone:_tz0515||undefined,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(_goc0515).replace(","," -");}catch(e){_tg0515="";}
+ return bangHtml({bang:{thoiGian:_tg0515?(_tg0515+(_tz0515?" ("+_tz0515+")":"")):"—",chuaLuan0515:true,
   chu:{ten:HEXC[tri(lines.slice(3))][tri(lines.slice(0,3))],lines:lines},
   bien:{ten:HEXC[tri(bien.slice(3))][tri(bien.slice(0,3))],lines:bien},
   rows:castVals.map(function(v,i){return {pos:i+1,yang:lines[i]===1,dong:(v===6||v===9)};})}});

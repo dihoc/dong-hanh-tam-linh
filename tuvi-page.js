@@ -1214,7 +1214,7 @@ function computeFrom(b){
    hourChi:hourChi,birthplace:b.birthplace||"",tzOffset:tzKnown?tz:null},
   originalHour:exact?b.hour:null,originalMinute:exact?(b.minute||0):null,originalHourChi:exact?null:b.hourChi,/*kiemKhach1728*/
   vnHour:vnHour,vnMinute:vnMinute,chartDate:fmtDate(eff),basis:basis,summary:summary,
-  viec:b.viec||"",createdAt:Date.now()}; /* khachThuLuan1841: viec chi giu trong phien nay, khong gui di dau */
+  viec:(b.khongLuuChuyen?"":(b.viec||"")),khongLuuChuyen:!!b.khongLuuChuyen,createdAt:Date.now()}; /* khachThuLuan1841 ra6Nhom0515: chon khong luu thi snapshot khong chua chuyen rieng */
  lastSnapshot=snapshot;
  var _saveOk1600=true;/*kiemKhach1600: luu nen hong khong im lang, doc lai doi chieu*/
  try{
@@ -1291,10 +1291,10 @@ function formData(){
   tzOffset:form.tzOffset?(form.tzOffset.value===""?null:+form.tzOffset.value):7,
   subject:form.subject?form.subject.value:"self",
   subjectLabel:form.subjectLabel?String(form.subjectLabel.value).trim():"",
-  viec:form.viecCanNhac?String(form.viecCanNhac.value).trim():""};} /* khachThuLuan1841 */
+  viec:form.viecCanNhac?String(form.viecCanNhac.value).trim():"",khongLuuChuyen:form.khongLuuChuyen?!!form.khongLuuChuyen.checked:true};} /* khachThuLuan1841 ra6Nhom0515 mac dinh khong luu */
 function signature(b){
  return [b.subject,(b.subject==="self"?"":b.subjectLabel)/*kiemKhach1647: nhan cu trong o an khong an la so oan*/,b.day,b.month,b.year,b.calendar,b.leap?1:0,b.gender,
-  b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset,b.viec||""].join("|");} /* khachThuLuan1841 */
+  b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset,b.viec||"",b.khongLuuChuyen?1:0].join("|");} /* khachThuLuan1841 ra6Nhom0515 */
 if(form){
  var sel=form.hourChi;
  sel.innerHTML=dich1458("<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){
@@ -1311,7 +1311,7 @@ if(form){
   var snapSig=signature({subject:lastSnapshot.subject,subjectLabel:lastSnapshot.subject==="self"?"":lastSnapshot.label,
    day:snapBirth.day,month:snapBirth.month,year:snapBirth.year,calendar:snapBirth.calendar,leap:snapBirth.leap,
    gender:snapBirth.gender,hour:lastSnapshot.originalHour,minute:lastSnapshot.originalMinute||0,
-   hourChi:snapBirth.hourChi,birthplace:snapBirth.birthplace,tzOffset:snapBirth.tzOffset,viec:lastSnapshot.viec||""}); /* khachThuLuan1841 */
+   hourChi:snapBirth.hourChi,birthplace:snapBirth.birthplace,tzOffset:snapBirth.tzOffset,viec:lastSnapshot.viec||"",khongLuuChuyen:!!lastSnapshot.khongLuuChuyen}); /* khachThuLuan1841 ra6Nhom0515 */
   /* Gio chi trong ban chup la gio sau quy doi; khi so sanh dung gio goc kiemKhach1728 */
   var _origChi1728=lastSnapshot.originalHour!=null?chiFromHour(lastSnapshot.originalHour):(lastSnapshot.originalHourChi!=null?lastSnapshot.originalHourChi:snapBirth.hourChi);
   if(_origChi1728!==snapBirth.hourChi)snapSig=snapSig.replace("|"+snapBirth.hourChi+"|","|"+_origChi1728+"|");
@@ -1343,6 +1343,27 @@ if(form){
   computeFrom(b);
   var giam=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   (staleNote&&!staleNote.hidden?staleNote:out).scrollIntoView({behavior:giam?"auto":"smooth",block:"start"});});}
+
+/*ra6Nhom0515: quyen luu chuyen rieng Tu Vi - cau moi mac dinh khong luu, hoi tiep cung viec giu lua chon, xoa duoc*/
+(function(){if(!form||!form.viecCanNhac)return;
+ var cb=form.khongLuuChuyen,del=document.getElementById("lsXoaChuyen0515"),st=document.getElementById("lsChuyenStatus0515");
+ var lg=location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi";
+ var TXT={vi:{moi:"Chuyện mới: thầy mặc định không lưu. Con muốn thầy giữ để hỏi tiếp cùng việc thì bỏ dấu ở ô trên nhé.",
+   xoa:"Thầy đã xoá chuyện riêng đã lưu trên máy này rồi con ạ."},
+  en:{moi:"New matter: not saved by default. Untick the box above if you want it kept for follow-ups on this same matter.",
+   xoa:"The saved private matter on this device has been deleted."},
+  zh:{moi:"新事情默认不保存。若想保留以便就同一件事追问，请取消勾选上面的框。",
+   xoa:"已删除本机保存的私事。"}}[lg];
+ var lastV=form.viecCanNhac.value;
+ form.viecCanNhac.addEventListener("input",function(){var v=form.viecCanNhac.value;
+  if(cb&&v.trim()&&lastV.trim()&&v!==lastV&&v.indexOf(lastV)!==0){cb.checked=true;if(st)st.textContent=TXT.moi;}
+  lastV=v;});
+ if(del)del.addEventListener("click",function(){form.viecCanNhac.value="";lastV="";if(cb)cb.checked=true;
+  if(lastSnapshot){lastSnapshot.viec="";lastSnapshot.khongLuuChuyen=true;}
+  try{var raw=sessionStorage.getItem("dhtl_laso_snapshot");if(raw){var o=JSON.parse(raw);o.viec="";o.khongLuuChuyen=true;
+   sessionStorage.setItem("dhtl_laso_snapshot",JSON.stringify(o));}}catch(e){}
+  if(st)st.textContent=TXT.xoa;});
+})();
 shareBox(false);/*kiemKhach0434*/
 /*kiemKhach2058: ho so sinh tu nap gan phien luc tai; doi/dang xuat tai khoan o tab khac thi an ngay sinh + la so tu nap cua nguoi truoc, tai ho so tai khoan hien tai; khach da tu ghi thi giu nguyen*/
 var auto2058=null,sess2058="";try{sess2058=localStorage.getItem("dhtl_session")||""}catch(e){}

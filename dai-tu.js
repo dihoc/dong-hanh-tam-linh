@@ -50,7 +50,18 @@ if(/xem-que\.html$/.test(path)){
     var msg=el('<p class="dt-search-msg" aria-live="polite" style="display:none;font-weight:700"></p>');
     s.appendChild(msg);
     function norm1420(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}/*kiemKhach1420: go khong dau van khop*/
-    var SYN1510={"xin-que":"xin xam quan am que xam moi ngay oracle stick guanyin guan yin daily fortune 求签 观音灵签 每日一签","bang-tra-100":"bang tra 100 que xam quan am tra que theo so y nghia que oracle sticks list guanyin 观音灵签 一百签 查签","la-so":"tu vi la so cung menh cung than gio sinh ngay sinh birth chart astrology ziwei 紫微斗数 命盘 八字 生辰","hoi-viec":"hoi thay cau hoi ask question 提问","lich-am":"lich am ngay am can chi lunar calendar 黄历 农历","ngay-tot":"chon ngay tot xem ngay auspicious date 择日 黄道吉日","ba-la-bai":"tarot ba la bai three cards 塔罗","giac-mo":"giai mong giac mo dream 解梦 周公解梦","ban-tay":"chi tay xem tay palm 手相","khuon-mat":"nhan tuong khuon mat face reading 面相","con-so":"than so hoc con so numerology 数字命理","so-dien-thoai":"so dien thoai phone number 手机号"};/*seoQuanAmTuVi1510*/
+    var SYN1510={"xin-que":"xin xam quan am que xam moi ngay oracle stick guanyin guan yin daily fortune 求签 观音灵签 每日一签","bang-tra-100":"bang tra 100 que xam quan am tra que theo so y nghia que oracle sticks list guanyin 观音灵签 一百签 查签","la-so":"tu vi la so cung menh cung than gio sinh ngay sinh birth chart astrology ziwei 紫微斗数 命盘 八字 生辰","hoi-viec":"hoi thay cau hoi phong van tim viec xin viec ung tuyen interview job ask question 面试 找工作 求职 提问","viec-quyet-som":"phong van tim viec xin viec ung tuyen viec lam interview job 面试 找工作","viec-nhieu-phia":"phong van tim viec xin viec ung tuyen viec lam interview job 面试 找工作","ba-la-bai":"phong van tim viec xin viec ung tuyen interview job tarot 面试 找工作 塔罗","lich-am":"lich am ngay am can chi lunar calendar 黄历 农历","ngay-tot":"chon ngay tot xem ngay auspicious date 择日 黄道吉日","ba-la-bai":"tarot ba la bai three cards 塔罗","giac-mo":"giai mong giac mo dream 解梦 周公解梦","ban-tay":"chi tay xem tay palm 手相","khuon-mat":"nhan tuong khuon mat face reading 面相","con-so":"than so hoc con so numerology 数字命理","so-dien-thoai":"so dien thoai phone number 手机号"};/*seoQuanAmTuVi1510*/
+
+    /*ra6Nhom0515: tim phong van/viec lam dua Hoi thay len dau, cong cu hop viec truoc lich/van nam*/
+    var jobBox0515=el('<div id="xqJob0515" hidden style="margin:12px 0"></div>');
+    s.parentNode.insertBefore(jobBox0515,s.nextSibling);
+    var JOB0515={
+     vi:[["Hỏi thầy về việc này · Lượt đầu miễn phí, hỏi thêm 10 điểm","hoi-thay.html"],["Việc cần quyết sớm","xem-que-mai-hoa.html"],["Việc nhiều phía, cần xem kỹ","xem-que-kinh-dich.html"],["Ba lá bài gợi ý","tarot-online.html"]],
+     en:[["Ask the teacher about this · First question free, follow-ups 10 points","hoi-thay.html"],["A decision needed soon","xem-que-mai-hoa.html"],["A matter with many sides","xem-que-kinh-dich.html"],["Three-card guidance","tarot-online.html"]],
+     zh:[["就这件事问老师 · 第一问免费，追问10点","hoi-thay.html"],["需要早做决定","xem-que-mai-hoa.html"],["事情牵涉多方","xem-que-kinh-dich.html"],["三张牌提示","tarot-online.html"]]}[lang]||[];
+    function jobHit0515(q){return /(phong van|tim viec|xin viec|ung tuyen|viec lam|di lam|nghi viec|thang chuc|doi viec|interview|job hunt|apply for|career|resume|\bcv\b|面试|找工作|求职|升职|辞职|换工作)/.test(q);}
+    function jobShow0515(q){var on=jobHit0515(q);jobBox0515.hidden=!on;
+      if(on)jobBox0515.innerHTML=JOB0515.map(function(x,i){return '<a href="'+root+x[1]+'" style="display:flex;align-items:center;min-height:52px;padding:12px 14px;margin:0 0 8px;border:2px solid #A33E22;border-radius:14px;background:'+(i===0?"#173831":"#fff")+'!important;color:'+(i===0?"#FFF6E3":"#173831")+'!important;font-weight:800;font-size:17px;text-decoration:none">'+x[0]+'</a>';}).join("");}
     s.querySelector("input").addEventListener("input",function(e){
       var q=norm1420(e.target.value.trim()).replace(/cong viec/g,"viec"),shown=0;
       var toks=q.split(/\s+/).filter(function(w){return w.length>0;});/*kiemKhach1420: go 1 chu khong an het the*/
@@ -62,6 +73,7 @@ if(/xem-que\.html$/.test(path)){
       });
       document.querySelectorAll("main .xqNhom").forEach(function(g){var any=false;g.querySelectorAll(".xqThe").forEach(function(c){if(c.style.display!=="none")any=true;});g.style.display=(!q||any)?"":"none";});/*seoQuanAmTuVi1510*/
       document.querySelectorAll("main .xqNhom").forEach(function(g){var any=false;g.querySelectorAll(".xqThe").forEach(function(c){if(c.style.display!=="none")any=true;});g.style.display=(!q||any)?"":"none";});/*seoQuanAmTuVi1510*/
+      jobShow0515(q);if(jobHit0515(q))shown=Math.max(shown,1);/*ra6Nhom0515*/
       msg.style.display=q&&!shown?"block":"none";
       msg.textContent=q&&!shown?DT.noHit:"";/*tach3TheGioi2212*/
     });
