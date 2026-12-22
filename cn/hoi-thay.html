@@ -282,7 +282,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <details class="gonPhu" id="viecKhac"><summary>其他：登录、你的今天、隐私</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">登录让老师记住你</button>
-    <button id="todayBtn" type="button" aria-expanded="false">你的今天</button>
+    <button id="todayBtn" type="button" aria-expanded="false" aria-controls="todayBox">你的今天</button>
   </div>
   <div id="todayBox" hidden></div>
   <section id="guestBox" style="background:#fffdf6;border:1px solid #ddd2bf;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
@@ -300,9 +300,9 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <p class="privacy">登录后，老师会记住你每次来的事，换手机也不丢。新用户创建账户赠送30点用于追问。</p>
   <div id="authForm">
     <label for="email">邮箱</label>
-    <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" data-kk1813="1" maxlength="254" data-kk1818="1">
     <label for="password">密码</label>
-    <input id="password" type="password" autocomplete="current-password">
+    <input id="password" type="password" autocomplete="current-password" enterkeyhint="done" autocapitalize="none" autocorrect="off" spellcheck="false">
     <div id="authMsg" aria-live="polite"></div><!--kiemKhach1222-0732-->
     <div class="row">
       <button class="primary" id="loginBtn" type="button">登录</button>

@@ -764,27 +764,38 @@ function viecSection1841(ctx,scored){ /* khachThuLuan1841 */
  var chia=dhTien1629(low,"hứa chia|chia|nhận|share|dividend|payout",true);
  var tra1629=dhTien1629(low,"trả|thanh toán|repay|repayment",true);
  var chiaTu=(viec.match(/từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/)||[])[1]; /*khachThuLuan0918*/
- var benKia=(viec.match(/(anh họ|chị họ|em họ|anh rể|chị dâu|em chồng|anh trai|chị gái|em trai|em gái|bạn thân|bạn|đối tác)/i)||[])[1]; if(benKia)benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1); /*khachThuLuan0918*/
+ var benKia=(viec.match(/(anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh chồng|chị chồng|em chồng|anh vợ|chị vợ|em vợ|anh trai|chị gái|em trai|em gái|cậu|dì|chú|bác|mợ|thím|dượng|bạn thân|bạn|đối tác)/i)||[])[1]; /*khachThuLuan1818*/ if(benKia)benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1); /*khachThuLuan0918*/
  var dates=viec.match(/\d{1,2}\/\d{1,2}\/\d{4}/g),han=dates?dates[dates.length-1]:null;
  var segA=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1];
  var segB=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1];
  if(!segA)segA=(viec.match(/(?:path|option)\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1];
  if(!segB)segB=(viec.match(/(?:path|option)\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1];
+ if(!segA)segA=(viec.match(/(?:^|[.;,]\s*)A\s*(?:là|:)\s*([^.;,]+)/)||[])[1]; /*khachThuLuan1818*/
+ if(!segB)segB=(viec.match(/(?:^|[.;,]\s*)B\s*(?:là|:)\s*([^.;,]+)/)||[])[1];
  if(!segA&&!segB&&!taiChinh1629)return ""; /*khachThuLuan0918: khong viec A/B thi khong chot*/
  /*tuViGopVon1524: gop von thi la so khong quyet thay khach; bang tien doc lap diem cung*/
  if(taiChinh1629){
   var conLai1524=(gop!=null&&co!=null&&co>gop&&!laVay1629)?co-gop:null;
   var duPhong1524=(conLai1524!=null&&chi)?conLai1524/chi:null;
-  var tien1524="Thầy không chốt "+(laVay1629?"vay hay không vay":"góp hay giữ tiền")+" thay con, và lá số không quyết việc này. ";
+  var diemTB1818=(["Tài Bạch","Quan Lộc","Mệnh","Huynh Đệ"].reduce(function(a,k){return a+(scored[k]||5)},0))/4; /*khachThuLuan1818*/
+  var quaNua1818=(co!=null&&gop!=null&&co>0&&gop/co>0.5);
+  var chonB1818=quaNua1818||(duPhong1524!=null&&duPhong1524<6)||diemTB1818<5;
+  var coAB1818=!!(segA||segB);
+  var tien1524=(laVay1629||gop==null)
+   ?("Thầy không chốt "+(laVay1629?"vay hay không vay":"góp hay giữ tiền")+" thay con, và lá số không quyết việc này. ")
+   :("Thầy chốt: con chọn "+(coAB1818?("đường "+(chonB1818?"B":"A")+" trước"+(((chonB1818?segB:segA)||"").trim()?" — "+(chonB1818?segB:segA).trim():"")):(chonB1818?"giữ tiền, chưa góp":"đi tiếp việc góp này"))+". Lá số không quyết thay con; thầy chốt theo số tiền con kể"+(quaNua1818?", vì khoản góp đã quá nửa số tiền con dành được":"")+(benKia?", dù phía "+benKia+" có giục":"")+". ");
   if(gop==null)tien1524+="Con chưa nêu số tiền cụ thể nên thầy chưa đủ số để so sánh. Con ghi thêm: số tiền định "+(laVay1629?"vay":"góp")+", tổng số tiền dành được, thu nhập mỗi tháng, chi cố định mỗi tháng"+(laVay1629?", lãi suất, kỳ hạn và khoản trả mỗi tháng":", khoản hứa chia mỗi tháng nếu có")+". Khi đủ số, phần so sánh chỉ dựa trên các số ấy và điều khoản trên giấy, không dựa điểm lá số. ";
   else if(laVay1629)tien1524+="Con nhìn đúng số tiền trước: khoản định vay "+gop+" triệu"+(co!=null?", tiền dành được hiện có "+co+" triệu":"")+(chi!=null?", "+chiTen+" "+String(chi).replace(".",",")+" triệu mỗi tháng":"")+(tra1629!=null?", khoản trả "+tra1629+" triệu mỗi tháng":"")+". "+((co==null||chi==null||tra1629==null)?"Thầy chưa đủ số để so sánh đầy đủ: con ghi thêm "+[co==null?"tổng số tiền dành được":null,chi==null?"chi cố định mỗi tháng":null,tra1629==null?"lãi suất, kỳ hạn và khoản trả mỗi tháng":null].filter(Boolean).join(", ")+". ":"");
   else tien1524+="Con nhìn đúng số tiền trước: "+(co!=null?("con có "+co+" triệu, khoản định góp "+gop+" triệu ("+Math.round(gop/co*100)+"% khoản dành được)"+(conLai1524!=null?", góp xong còn lại "+conLai1524+" triệu":"")+(duPhong1524!=null?", đủ khoảng "+duPhong1524.toFixed(1).replace(".",",")+" tháng "+chiTen+" "+String(chi).replace(".",",")+" triệu mỗi tháng":"")+". "):("khoản định góp "+gop+" triệu. Thầy chưa đủ số để so sánh đầy đủ: con ghi thêm tổng số tiền dành được và chi cố định mỗi tháng để tự tính khoản còn lại và số tháng dự phòng. "));
   if(luong!=null&&chi!=null&&luong>chi)tien1524+="Lương "+luong+" triệu trừ "+chiTen+" "+String(chi).replace(".",",")+" triệu còn dư "+String(Math.round((luong-chi)*10)/10).replace(".",",")+" triệu mỗi tháng"+(laVay1629&&tra1629!=null?(", trừ khoản trả "+tra1629+" triệu còn "+String(Math.round((luong-chi-tra1629)*10)/10).replace(".",",")+" triệu"):"")+". ";
   if(chia!=null&&gop!=null&&!laVay1629)tien1524+="Khoản hứa chia "+chia+" triệu mỗi tháng"+(chiaTu?" từ "+chiaTu:"")+" cần khoảng "+Math.ceil(gop/chia)+" tháng mới hoàn vốn "+gop+" triệu, và chỉ tính được khi tiền chia về thật đúng hẹn"+(benKia?" từ phía "+benKia:"")+". ";
+  if(!laVay1629&&gop!=null)tien1524+="Điều kiện duy nhất để thầy đổi chốt: trước "+(han||"hạn con phải trả lời")+" phía "+(benKia||"bên kia")+(chonB1818?" đưa đủ giấy tờ ghi rõ phần vốn, phần lãi lỗ và cách rút vốn, kèm bảng chi phí thật để con kiểm được, và khoản góp hạ xuống không quá nửa số tiền con dành được":" không đưa được giấy tờ ghi rõ phần vốn, phần lãi lỗ và cách rút vốn")+". "
+   +(chonB1818?("Dấu hiệu luận đúng: tới "+(han||"hạn con nêu")+" mà giấy tờ phần vốn, lãi lỗ, rút vốn và bảng chi phí vẫn chưa đủ để con kiểm, đó là dấu giữ nguyên "+(coAB1818?"đường B":"việc giữ tiền")+". Dấu hiệu luận sai: trước "+(han||"hạn con nêu")+" mọi giấy tờ, số liệu và cam kết đều rõ ràng, kiểm chứng được, khi ấy con cứ đổi sang "+(coAB1818?"đường A":"việc góp")+", thầy không giữ chốt cũ. ")
+              :("Dấu hiệu luận đúng: trước "+(han||"hạn con nêu")+" giấy tờ phần vốn, lãi lỗ, rút vốn và bảng chi phí rõ ràng, kiểm chứng được, đó là dấu đi tiếp. Dấu hiệu luận sai: tới "+(han||"hạn con nêu")+" giấy tờ và số liệu vẫn chưa rõ, khi ấy con giữ tiền lại, thầy không giữ chốt cũ. ")); /*khachThuLuan1818*/
   var dieu1524=laVay1629?("Điều khoản con cần kiểm trước khi tự quyết: lãi suất tính trên dư nợ hay số tiền vay ban đầu, tổng số tiền phải trả, kỳ hạn và ngày đến hạn, phí và phạt trả sớm hay trả chậm, tài sản bảo đảm nếu có. Thiếu một điều trên giấy thì con chưa đủ căn cứ, dù lá số thuận hay không. Việc con làm tiếp: một, xin bảng trả nợ và điều khoản bằng văn bản"+(benKia?" từ phía "+benKia:"")+"; hai, đối chiếu khoản trả mỗi tháng với lương dư sau chi cố định ở trên; ba, tự trả lời trước "+(han||"hạn con đã nêu")+" khi đã kiểm đủ, không để việc treo qua hạn.")
    :("Điều khoản con cần kiểm trước khi tự quyết: giấy tờ ghi rõ phần vốn của con, phần lãi và phần lỗ chia ra sao, cách rút vốn và hạn rút, bảng chi phí thật, ai giữ tiền và ai quyết chi. Thiếu một điều trên giấy thì con chưa đủ căn cứ, dù lá số thuận hay không. Việc con làm tiếp: một, xin đủ giấy tờ và bảng chi phí bằng văn bản"+(benKia?" từ phía "+benKia:"")+"; hai, đối chiếu khoản còn lại và số tháng dự phòng ở trên; ba, tự trả lời trước "+(han||"hạn con đã nêu")+" khi đã kiểm đủ, không để việc treo qua hạn.");
   var phan1524=[["Tài Bạch","tiền bạc và cách con giữ tiền"],["Quan Lộc","công việc"],["Mệnh","bản thân con"],["Huynh Đệ","anh chị em và người ngang hàng"]];
-  var ngam1524="Riêng phần lá số để con suy ngẫm, không dùng để chốt việc tiền này: "+phan1524.map(function(x){return x[1]+" "+(scored[x[0]]||"–")+"/10"}).join(", ")+". Thầy hỏi con: trước "+(han||"hạn con phải trả lời")+", điều gì phía "+(benKia||"bên kia")+" chưa đưa ra giấy cho con kiểm, mà con đang ngại hỏi thẳng?";
+  var ngam1524="Riêng phần lá số để con đối chiếu thêm: "+phan1524.map(function(x){return x[1]+" "+(scored[x[0]]||"–")+"/10"}).join(", ")+". Thầy hỏi con: trước "+(han||"hạn con phải trả lời")+", điều gì phía "+(benKia||"bên kia")+" chưa đưa ra giấy cho con kiểm, mà con đang ngại hỏi thẳng?";
   return "<section id=\"ls-viec-can-nhac\"><h3>Việc con đang cân nhắc</h3><p>"+esc(tien1524)+"</p><p>"+esc(dieu1524)+"</p><p>"+esc(ngam1524)+"</p></section>";
  }
  var phan=[["Tài Bạch","tiền bạc và cách con giữ tiền"],["Quan Lộc","công việc"],["Mệnh","bản thân con"],["Huynh Đệ","anh chị em và người ngang hàng"]];

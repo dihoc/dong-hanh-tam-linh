@@ -267,7 +267,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <details class="gonPhu" id="viecKhac"><summary>Việc khác: đăng nhập, hôm nay của con, riêng tư</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
-    <button id="todayBtn" type="button" aria-expanded="false">Hôm nay của con</button>
+    <button id="todayBtn" type="button" aria-expanded="false" aria-controls="todayBox">Hôm nay của con</button>
   </div>
   <div id="todayBox" hidden></div>
   <section id="guestBox" style="background:#fffdf6;border:1px solid #ddd2bf;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
@@ -285,9 +285,9 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <p class="privacy">Đăng nhập rồi, thầy nhớ chuyện của con qua từng lần ghé, kể cả khi con đổi điện thoại. Khách mới tạo tài khoản được tặng 30 điểm để hỏi thêm.</p>
   <div id="authForm">
     <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" data-kk1813="1" maxlength="254" data-kk1818="1">
     <label for="password">Mật khẩu</label>
-    <input id="password" type="password" autocomplete="current-password">
+    <input id="password" type="password" autocomplete="current-password" enterkeyhint="done" autocapitalize="none" autocorrect="off" spellcheck="false">
     <div id="authMsg" aria-live="polite"></div><!--kiemKhach1222-0732-->
     <div class="row">
       <button class="primary" id="loginBtn" type="button">Đăng nhập</button>
