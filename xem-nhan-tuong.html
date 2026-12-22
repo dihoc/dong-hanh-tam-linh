@@ -252,7 +252,7 @@ function renderReading(){
  var dau2044="";
  (function(){var st=((document.getElementById("palmText")||{}).value||"");
   if(!/đường\s*A/i.test(st)||!/đường\s*B/i.test(st))return;
-  if(/Dấu hiệu luận đúng/.test(reading.summary))return;
+  reading.summary=reading.summary.replace(/\s*Dấu hiệu luận đúng:[\s\S]*$/,"");/*khachThuLuan2044: bo dau may chu dao chieu, the tat dinh thay*/
   function num(re){var m=st.match(re);return m?parseFloat(m[1].replace(",",".")):null;}
   function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
   var danh=num(/dành được\s*([0-9]+(?:[.,][0-9]+)?)\s*triệu/i),
