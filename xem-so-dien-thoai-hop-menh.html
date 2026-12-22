@@ -299,15 +299,15 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
  var the=q.rows[q.palace.the-1];
  var ung=q.rows[((q.palace.the+2)%6)];
  var dong=q.rows[moving-1];
- var purposeMap={lienlac:["liên lạc, tin tức","Phụ Mẫu"],congviec:["công việc","Quan Quỷ"],tienbac:["tiền bạc, khách hàng","Thê Tài"]};
+ var purposeMap={lienlac:["liên lạc, tin tức","Phụ Mẫu"],congviec:["công việc","Quan Quỷ"],tienbac:["khách hàng và trao đổi mua bán","Thê Tài"]/*sdtDoiE2120: khong suy tien bac tu so*/};
  var pur=purposeMap[purpose]||purposeMap.lienlac;
  var dung=dungInfo(q,pur[1]);
  var thuan=[],luu=[];
  var rel=relText(ung.el,the.el);
  if(rel==="sinh")thuan.push("Người và việc phía bên ngoài có xu hướng đáp lại con, không quay lưng khi con dùng số này.");
  else if(rel==="ngang hành")thuan.push("Con và phía bên ngoài cùng nhịp, nói chuyện qua số này dễ vào việc.");
- else if(rel==="khắc")luu.push("Phía bên ngoài ép con hơn, con dễ phải chạy theo người ta khi dùng số này.");
- else if(rel==="được sinh")luu.push("Con cho đi nhiều hơn nhận lại qua số này, dễ hao sức hao tiền vì người ngoài.");
+ else if(rel==="khắc")luu.push("Theo cách xét truyền thống, phần trao đổi qua số này cần con nói rõ từ đầu và ghi lại điều đã hẹn.");/*sdtDoiE2120*/
+ else if(rel==="được sinh")luu.push("Theo cách xét truyền thống, phần trao đổi qua số này cần con xác nhận lại điều đã hẹn bằng tin nhắn.");/*sdtDoiE2120*/
  else thuan.push("Con nắm phần chủ động hơn phía bên ngoài, chỉ cần nói năng mềm để không thành cứng.");
  if(dung.rows.length){
   var dr=dung.rows[0];
@@ -328,7 +328,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
  if(q.bien.thoai)luu.push("Nhịp việc lùi một bước, số này hợp giữ và thu xếp hơn là mở rộng vội.");
  if(q.bien.phan)luu.push("Việc qua số này dễ lặp lại, đổi ý, đi rồi quay lại điểm cũ.");
  if(q.bien.phuc)luu.push("Việc qua số này dễ đứng yên, nói nhiều mà chưa chuyển.");
- if(the.khong)luu.push("Chính con lúc này chưa thật yên tâm với số, đừng quyết giữ hay đổi chỉ trong một ngày nóng lòng.");
+ if(the.khong)luu.push("Phần gắn với chính con trong cách xét truyền thống đang chưa rõ, con nên tự kiểm bằng việc thật ở mục dưới trước khi quyết giữ hay đổi.");/*sdtDoiE2120*/
  if(ung.khong)luu.push("Phía bên ngoài chưa rõ mặt, lời hứa qua số này cần kiểm chứng bằng việc thật.");
  var scoreReal=thuan.length-luu.length;/*diemMu1200: cau dem khong tinh diem*/
  if(!thuan.length)thuan.push("Số này không có điểm thuận nổi bật, nhưng cũng không xấu hẳn; giá trị nằm ở cách con dùng.");
@@ -350,7 +350,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
   (dung.phuc?("Mặt "+pur[0]+" của số chưa lộ rõ qua số, thầy chưa kết luận vội ở mặt ấy; nhưng điểm thuận vẫn nhiều hơn điểm lưu ý nên con giữ lại dùng đúng việc, ghi lại kết quả thật rồi mới quyết định giữ hay đổi.")
    :("Số này ở mặt "+pur[0]+" đang "+matChon2018+", chưa hợp mọi việc. Con giữ lại, dùng đúng việc nó thuận, việc lớn thì cân nhắc thêm trước khi chốt.")),
   (score===0?"Điểm thuận và điểm lưu ý đang ngang nhau ở mặt ":"Điểm lưu ý đang nhiều hơn điểm thuận ở mặt ")+pur[0]+". Con chưa cần đổi ngay hôm nay, nhưng khi có dịp đổi giấy tờ hay làm lại sim, con nên đổi sang số khác hợp hơn.",
-  "Điểm lưu ý áp đảo điểm thuận ở mặt "+pur[0]+", số này kéo con chạy theo người ngoài nhiều hơn là nâng con. Thầy khuyên con bỏ số này đi, chọn số khác rồi xem lại trước khi dùng lâu dài."][level];
+  "Điểm lưu ý áp đảo điểm thuận ở mặt "+pur[0]+" theo cách xét truyền thống của trang. Thầy khuyên con bỏ số này đi, chọn số khác rồi xem lại trước khi dùng lâu dài."/*sdtDoiE2120*/][level];
  var levelNext=[
   "Việc làm ngay: con cứ dùng số này cho việc "+pur[0]+" như thường, giữ giấy tờ và lời hứa rõ ràng.",
   "Việc làm ngay: con dùng số này cho việc "+pur[0]+" trong hai tuần tới, ghi lại người ta đáp lại nhanh hay chậm, việc trôi hay vướng.",
@@ -365,7 +365,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
  var nearNote=(q.nearTermHours<=12)
   ?"Con xem đúng lúc ngày đang chuyển nhịp, phần xét theo thời gian còn sát mốc nên kết quả có thể đổi nhẹ sau ít giờ. Con xem lại vào ngày mai sẽ chắc hơn, đừng quyết giữ hay đổi chỉ vì lần xem sát mốc này."
   :("Kết luận này xét dãy số cùng nhịp ngày con xem, nên xem lại vào ngày khác kết quả có thể khác nhẹ. "+["Con cứ giữ số này mà dùng, hai tuần nữa nhìn lại việc thật để yên tâm hơn.","Con thử dùng đúng việc trong hai tuần rồi nhìn kết quả đời thường, trôi thì giữ tiếp, vướng thì tính đổi.","Con chưa cần đổi ngay hôm nay; khi có dịp gần nhất, con đổi sang số hợp hơn.","Con chuẩn bị số mới và chuyển dần từng chỗ, xong mới bỏ hẳn số này."][level]);/*kiemKhach0054: loi khuyen cuoi khop muc ket luan, khong mau thuan tieu de*/
- var trialPara=["Thầy dặn con cứ dùng số này như thường trong hai tuần tới, ghi lại người ta đáp lại nhanh hay chậm, việc có trôi không, để yên tâm giữ lâu dài.","Thầy gợi ý con thử số này một chặng ngắn trước khi chốt việc lớn: dùng cho việc "+pur[0]+" trong khoảng một đến hai tuần, ghi lại ba điều — người ta có đáp lại nhanh không, việc có trôi không, tiền và giấy tờ có rõ không.","Thầy dặn con trong lúc chờ dịp đổi số: con dùng số này cho liên lạc thường ngày, chưa chốt việc lớn bằng số này, và xem trước số mới ở đây trước khi đổi hẳn.","Thầy dặn con chuẩn bị số mới rồi chuyển dần từng chỗ gắn với số này — ngân hàng, giấy tờ, người thân — chuyển xong mới bỏ hẳn, không bỏ đột ngột."][level];/*kiemKhach0316*/
+ var trialPara=["Thầy dặn con cứ dùng số này như thường trong hai tuần tới, ghi lại người ta đáp lại nhanh hay chậm, việc có trôi không, để yên tâm giữ lâu dài.","Thầy gợi ý con thử số này một chặng ngắn trước khi chốt việc lớn: dùng cho việc "+pur[0]+" trong khoảng một đến hai tuần, ghi lại ba điều — người ta có đáp lại nhanh không, việc có trôi không, giấy tờ có rõ không.","Thầy dặn con trong lúc chờ dịp đổi số: con dùng số này cho liên lạc thường ngày, chưa chốt việc lớn bằng số này, và xem trước số mới ở đây trước khi đổi hẳn.","Thầy dặn con chuẩn bị số mới rồi chuyển dần từng chỗ gắn với số này — ngân hàng, giấy tờ, người thân — chuyển xong mới bỏ hẳn, không bỏ đột ngột."][level];/*kiemKhach0316*/
  function matPara(name,label){
   var di=dungInfo(q,name);
   if(di.rows.length){
@@ -383,7 +383,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
  /* giong1955 khung loi thay cam xuc */
  var seedF=0; for(var ci=0;ci<masked.length;ci++)seedF=(seedF*31+masked.charCodeAt(ci))>>>0;
  var frameOpen=["Vuốt chòm râu bạc, thầy trầm tư nhìn vào dãy số con vừa gửi… Con ngồi yên nghe thầy nói chậm rãi nhé, thầy gỡ từng chút một cùng con.",/*khachThuLuan2018: cam doan khach da can nhac nhieu lan*/
- "Thầy đặt chén trà xuống, nhìn dãy số của con thật lâu rồi mới nói… Con tìm đến thầy là muốn lòng mình rõ ràng hơn, thầy thương cái thành tâm ấy.",
+ "Thầy đặt chén trà xuống, nhìn dãy số của con thật lâu rồi mới nói… Thầy nói thẳng điều thầy thấy trên dãy số và việc con tự kiểm được nhé.",/*sdtDoiE2120*/
  "Thầy khẽ gật đầu, ánh mắt hiền hậu dừng lại nơi dãy số con gửi… Chuyện này làm con trăn trở không ít đâu nhỉ, thầy gỡ từng chút một cùng con nhé."][seedF%3];
  var frameMid=["Thầy dừng lại dặn riêng con: số chỉ là một phần nhỏ, cách con sống tử tế và giữ lời hứa mới đỡ con lâu dài.",
  "Con nghe thầy này, đừng tự trách mình vì một dãy số nhé. Thầy nhìn cho rõ rồi chọn bước nhẹ nhàng nhất cho con.",
@@ -391,23 +391,37 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
  var frameClose=["Thầy cầu nguyện cho con vượt qua mọi chuyện một cách nhẹ nhàng nhất. Cố lên con nhé, chúc con đi đâu cũng gặp người tốt nâng đỡ.",
  "Con cứ bình tĩnh làm từng việc cho rõ ràng, giữ lòng hiền hậu với người đối diện. Chúc con mọi việc hanh thông.",
  "Cố lên con nhé. Chúc con lòng yên, ngủ ngon, việc nặng hóa nhẹ từng ngày, thầy ở đây cùng con."][Math.floor(seedF/9)%3];
+ /*sdtDoiE2120: thay gi tren day so, cach hieu truyen thong, mot viec tu kiem*/
+ var tail2120=d.slice(-3),obs2120=[];
+ var cnt2120={};d.split("").forEach(function(c){cnt2120[c]=(cnt2120[c]||0)+1;});
+ var lap2120=Object.keys(cnt2120).filter(function(c){return cnt2120[c]>=3;});
+ if(lap2120.length)obs2120.push("số "+lap2120.join(", ")+" lặp lại từ ba lần trở lên trong dãy");
+ var run2120=1,maxRun2120=1,asc2120=1,maxAsc2120=1;
+ for(var i2120=1;i2120<d.length;i2120++){run2120=(d[i2120]===d[i2120-1])?run2120+1:1;if(run2120>maxRun2120)maxRun2120=run2120;
+  asc2120=(Number(d[i2120])===Number(d[i2120-1])+1)?asc2120+1:1;if(asc2120>maxAsc2120)maxAsc2120=asc2120;}
+ if(maxRun2120>=2)obs2120.push("có "+maxRun2120+" số giống nhau đứng liền nhau");
+ if(maxAsc2120>=3)obs2120.push("có đoạn "+maxAsc2120+" số tăng dần liền nhau");
+ var sum2120=d.split("").reduce(function(a,c){return a+Number(c);},0);
+ var root2120=sum2120;while(root2120>9)root2120=String(root2120).split("").reduce(function(a,c){return a+Number(c);},0);
+ if(!obs2120.length)obs2120.push("dãy số không có đoạn lặp hay đoạn tăng dần nổi bật, các số trải đều");
+ var folk2120={"0":"tròn đầy","1":"đứng đầu, mở đầu","2":"có đôi, cân bằng","3":"vững như kiềng ba chân","4":"bốn mùa, ổn định","5":"năm hướng, sinh sôi","6":"lộc","7":"bảy ngày trong tuần, nhịp đều","8":"phát","9":"lâu dài"}[d.slice(-1)];
+ var digitSec2120="<p><b>Thấy gì trên dãy số:</b> số thầy đang xét là "+masked+" — ba số đầu "+d.slice(0,3)+", ba số cuối "+tail2120+"; "+obs2120.join("; ")+". Cộng tất cả các số trong dãy được "+sum2120+", rút gọn còn "+root2120+".</p>"
+  +"<p><b>Cách hiểu truyền thống:</b> theo cách hiểu dân gian thường gặp, số cuối "+d.slice(-1)+" hay được đọc là \u201c"+folk2120+"\u201d, đoạn cuối "+tail2120+" là phần người ta nhớ sau cùng khi nghe đọc số. Đây là cách đọc dãy số theo lệ xưa để con tham khảo; thầy không suy tính cách, tiền bạc hay việc con nóng vội từ dãy số này.</p>"
+  +"<p><b>Một việc con tự kiểm:</b> trong 7 ngày tới (hoặc trước hạn con phải trả lời nếu hạn ấy đến trước), con đọc số này thành tiếng cho 5 người nghe, mỗi người nghe một lần, rồi ghi lại bao nhiêu người đọc lại đúng ngay lần đầu. Mốc kiểm là ngày thứ 7 kể từ hôm nay. Dấu hiệu luận đúng: từ 4 người trở lên đọc đúng ngay lần đầu, số này dễ truyền miệng như thầy nói ở trên. Dấu hiệu luận sai: từ 2 người trở xuống đọc đúng ngay lần đầu, khi ấy con quay lại hỏi thầy trước khi quyết giữ hay đổi chỉ vì dãy số.</p>";
  var sections=[
   ["Kết quả chính",true,/*khachThuLuan2018: khong lap tieu de/viec lam ngay o tom tat, muc nay va ket luan*/
-   "<p>Thầy xét riêng mặt con chọn là <b>"+pur[0]+"</b> trước (mặt ấy đang "+matChon2018+"), rồi nhìn thêm công việc, tiền bạc, liên lạc và người đối diện ở các mục dưới. Điểm thuận "+thuan.length+", điểm lưu ý "+luu.length+" là căn cứ của lời khuyên ở đầu trang. Kết quả này nói về dãy số và thời gian con xem, chưa xét ngày giờ sinh của chính con.</p>"
+   "<p>Thầy xét riêng mặt con chọn là <b>"+pur[0]+"</b> trước (mặt ấy đang "+matChon2018+"), rồi nhìn thêm công việc, khách hàng, liên lạc và người đối diện ở các mục dưới. Điểm thuận "+thuan.length+", điểm lưu ý "+luu.length+" là căn cứ của lời khuyên ở đầu trang. Kết quả này nói về dãy số và thời gian con xem, chưa xét ngày giờ sinh của chính con.</p>"
    +(nearNote?"<p>"+nearNote+"</p>":"")],
-  ["Công việc",true,matPara("Quan Quỷ","Công việc")
+  ["Thấy gì trên dãy số",true,digitSec2120],/*sdtDoiE2120*/
+  ["Dùng cho công việc",true,matPara("Quan Quỷ","Khi dùng cho công việc")/*sdtDoiE2120*/
    +"<p>Khi dùng số này cho việc làm ăn hay xin việc, con nói rõ ràng từ đầu, hẹn gì ghi lại bằng tin nhắn để khỏi quên.</p>"],
-  ["Tiền bạc",false,matPara("Thê Tài","Tiền bạc")
-   +"<p>Tiền qua số này con cứ giữ giấy tờ và xác nhận chuyển khoản rõ ràng, đừng chốt miệng.</p>"],
+  ["Trao đổi với khách hàng",false,matPara("Thê Tài","Khi trao đổi với khách hàng")/*sdtDoiE2120*/
+   +"<p>Phần này thầy chỉ xét cách dãy số được đọc khi con trao đổi với khách hàng, thầy không suy ra tiền bạc thật của con từ dãy số. Điều đã hẹn con cứ giữ giấy tờ và xác nhận rõ ràng, đừng chốt miệng.</p>"],
   ["Liên lạc, giao tiếp",false,matPara("Phụ Mẫu","Liên lạc, tin tức")
    +matPara("Huynh Đệ","Bạn bè, đồng nghiệp")
    +matPara("Tử Tôn","Thư thái, niềm vui")],
   ["Người đối diện",false,
-   "<p>"+(rel==="sinh"?"Người phía bên kia có xu hướng nâng đỡ và đáp lại con qua số này."
-     :rel==="ngang hành"?"Con và người phía bên kia cùng nhịp, trao đổi qua số này dễ hiểu nhau."
-     :rel==="khắc"?"Người phía bên kia dễ ép con hơn, con giữ ranh giới rõ khi trao đổi qua số này."
-     :rel==="được sinh"?"Qua số này con dễ cho đi nhiều hơn nhận lại, con cân nhắc trước khi hứa giúp người ta."
-     :"Qua số này con chủ động hơn người phía bên kia, con nói mềm một chút là việc trôi.")+"</p>"
+   "<p>Theo cách xét truyền thống, phần trao đổi hai phía qua số này đang ở mức cần con nói rõ điều đã hẹn và xác nhận lại bằng tin nhắn; thầy không suy tính cách của con hay của người phía bên kia từ dãy số.</p>"/*sdtDoiE2120*/
    +(ung.khong?"<p>Phía bên ngoài lúc này chưa rõ mặt, con kiểm chứng lời hứa bằng việc thật trước khi tin hẳn.</p>":"")
    +"<p>"+frameMid+"</p>"],
   ["Điểm thuận",false,
@@ -416,7 +430,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
    "<ul>"+luu.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>"],
   ["Việc con làm tiếp và kết luận",false,
    "<p>"+trialPara+"</p>"
-   +"<p><b>Nên làm:</b> dùng số cho việc đúng mặt thuận, nói rõ ràng từ đầu, giữ giấy tờ và lời hứa bằng văn bản. <b>Nên chậm:</b> chốt tiền lớn hay ký kết bằng số này trước khi con làm xong việc thầy dặn ở trên. <b>Nên tránh:</b> bỏ số đột ngột khi số còn gắn ngân hàng, giấy tờ, người thân.</p>"
+   +"<p><b>Nên làm:</b> dùng số cho việc đúng mặt thuận, nói rõ ràng từ đầu, giữ giấy tờ và lời hứa bằng văn bản. <b>Nên chậm:</b> chốt việc lớn hay ký kết bằng số này trước khi con làm xong việc thầy dặn ở trên. <b>Nên tránh:</b> bỏ số đột ngột khi số còn gắn ngân hàng, giấy tờ, người thân.</p>"
    +"<p><b>Kết luận của thầy:</b> "+levelTitle+" "+levelNext+" "+levelRetry+" Phần mở thêm ở dưới xét số này cùng ngày giờ sinh của con.</p>"
    +"<p><b>Thầy dặn con:</b> "+frameClose+"</p>"
    +"<p><b>Thầy hỏi con:</b> Trước hạn con phải trả lời, phía bên kia đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?</p>"/*khachThuLuan1118*//*khachThuLuan2018: khong hoi lai muc dich khach da chon*/]
@@ -425,7 +439,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
  /* khachThuLuan2018: viec A/B giu so cu/doi so moi vao ho chot mot duong */
  var story2018=String(story||"").trim();/*khachThuLuan1118: A/B theo dung dinh nghia con ke, khong tu gan giu/doi so*/
  var isAB2018=story2018.split(/\s+/).filter(Boolean).length>=20&&/đường\s*a/i.test(story2018)&&/đường\s*b/i.test(story2018);
- var decision2018="",decisionSum2018="";
+ var decision2018="",decisionSum2018="",benChot2120="phía bên kia";/*sdtDoiE2120*/
  if(story2018.split(/\s+/).filter(Boolean).length>=10){
   var num2018=function(re){var m=story2018.match(re);return m?parseFloat(String(m[1]).replace(",",".")):null;};
   var fmt2018=function(x){return String(Math.round(x*10)/10).replace(".",",");};
@@ -442,16 +456,20 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
    var chia2018=num2018(/chia[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
    var luong2018=num2018(/lương[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
    var thue2018=num2018(/(?:nhà con thuê|thuê nhà|tiền thuê)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
-   var benKia2018=(story2018.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|vợ|chồng)/i)||[])[1]||"phía bên kia";benKia2018=benKia2018.charAt(0).toLowerCase()+benKia2018.slice(1);/*khachThuLuan2115*/
+   var chiG2018=num2018(/chi cố định[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);/*sdtDoiE2120*/
+   var huaG2018=num2018(/hứa(?:\s+trả|\s+chia)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
+   var benKia2018=(story2018.match(/(em chồng|anh chồng|chị chồng|em vợ|anh vợ|chị vợ|bố chồng|mẹ chồng|bố vợ|mẹ vợ|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1]||"phía bên kia";benKia2018=benKia2018.charAt(0).toLowerCase()+benKia2018.slice(1);benChot2120=benKia2018;/*sdtDoiE2120: sua crash benP2018 chua khai*/
    var gopLaA2018=/góp|đầu tư|mua|nhận|đi làm/i.test(defA2018)&&!/giữ|không/i.test(defA2018);
    var quaNua2018=(gop2018!==null&&danh2018&&gop2018>danh2018/2);
    var chotGop2018=!quaNua2018;
    var chot2018="đường "+((chotGop2018===gopLaA2018)?"A":"B");
    var tinh2018=[];
    if(gop2018!==null&&danh2018)tinh2018.push(fmt2018(gop2018)+" triệu là "+fmt2018(gop2018/danh2018*100)+"% của "+fmt2018(danh2018)+" triệu con dành được, góp xong con còn "+fmt2018(danh2018-gop2018)+" triệu");
-   if(danh2018&&gop2018!==null&&thue2018)tinh2018.push("số còn lại đủ khoảng "+fmt2018((danh2018-gop2018)/thue2018)+" tháng tiền thuê nhà "+fmt2018(thue2018)+" triệu");
-   if(luong2018&&thue2018)tinh2018.push("lương "+fmt2018(luong2018)+" triệu trừ thuê nhà còn dư "+fmt2018(luong2018-thue2018)+" triệu một tháng");
-   if(gop2018!==null&&chia2018)tinh2018.push("chia "+fmt2018(chia2018)+" triệu một tháng thì khoảng "+fmt2018(gop2018/chia2018)+" tháng mới hoàn đủ vốn góp, chưa kể tháng nào chậm chia");
+   if(danh2018&&gop2018!==null&&chiG2018)tinh2018.push("số còn lại đủ khoảng "+fmt2018((danh2018-gop2018)/chiG2018)+" tháng chi cố định "+fmt2018(chiG2018)+" triệu");/*sdtDoiE2120*/
+   else if(danh2018&&gop2018!==null&&thue2018)tinh2018.push("số còn lại đủ khoảng "+fmt2018((danh2018-gop2018)/thue2018)+" tháng tiền thuê nhà "+fmt2018(thue2018)+" triệu");
+   if(luong2018&&chiG2018)tinh2018.push("lương "+fmt2018(luong2018)+" triệu trừ chi cố định còn dư "+fmt2018(luong2018-chiG2018)+" triệu một tháng");
+   else if(luong2018&&thue2018)tinh2018.push("lương "+fmt2018(luong2018)+" triệu trừ thuê nhà còn dư "+fmt2018(luong2018-thue2018)+" triệu một tháng");
+   if(gop2018!==null&&(huaG2018||chia2018))tinh2018.push("lời hứa "+fmt2018(huaG2018||chia2018)+" triệu một tháng thì khoảng "+fmt2018(gop2018/(huaG2018||chia2018))+" tháng mới hoàn đủ vốn góp, chưa kể tháng nào chậm trả");
    decisionSum2018="<p><b>Thầy chốt: con chọn "+chot2018+" trước.</b></p>";
    decision2018="<p><b>Thầy chốt: con chọn "+chot2018+" trước</b> (đường A là "+(defA2018||"đường A con kể")+", đường B là "+(defB2018||"đường B con kể")+"). "
     +(quaNua2018?"Khoản góp lấy quá nửa số tiền con dành được, phần còn lại mỏng đi rõ rệt; thầy không khuyên con dồn quá nửa tiền dành vào một việc khi lời hứa chia còn chưa có văn bản. Số điện thoại này thầy xét riêng ở các mục dưới, không lấy dãy số thay cho số tiền thật của con."
@@ -470,9 +488,11 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
   var gopP2018=num2018(/góp[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);/*khachThuLuan1958: ca hon hop gop von + so*/
   var chiP2018=num2018(/chi cố định[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
   var huaP2018=num2018(/hứa(?:\s+trả|\s+chia)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
-  var benP2018=(story2018.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1]||"phía bên kia";benP2018=benP2018.charAt(0).toLowerCase()+benP2018.slice(1);
+  var benP2018=(story2018.match(/(em chồng|anh chồng|chị chồng|em vợ|anh vợ|chị vợ|bố chồng|mẹ chồng|bố vợ|mẹ vợ|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|người bán số|nhà mạng)/i)||[])[1]||"phía bên kia";benP2018=benP2018.charAt(0).toLowerCase()+benP2018.slice(1);benChot2120=benP2018;/*sdtDoiE2120*/
   var giu2018=level<=1;
-  var chot2018=isAB2018?("đường "+(giu2018?"A":"B")):(giu2018?"giữ số cũ":"đổi sang số mới");
+  var quaNuaP2120=(gopP2018!==null&&danh2018&&gopP2018>danh2018/2);/*sdtDoiE2120: hon hop gop+so chot theo tien that*/
+  var gopLaAP2120=/góp/i.test(defA2018);
+  var chot2018=(isAB2018&&quaNuaP2120)?("đường "+(gopLaAP2120?"B":"A")):(isAB2018?("đường "+(giu2018?"A":"B")):(giu2018?"giữ số cũ":"đổi sang số mới"));
   var tinh2018=[];
   if(gia2018!==null&&danh2018!==null)tinh2018.push("số mới giá "+fmt2018(gia2018)+" triệu lấy mất khoảng "+fmt2018(gia2018/danh2018*100)+"% số tiền "+fmt2018(danh2018)+" triệu con dành được, còn lại "+fmt2018(danh2018-gia2018)+" triệu"/*khachThuLuan1958*/);
   if(gia2018!==null&&thu2018)tinh2018.push(fmt2018(gia2018)+" triệu bằng khoảng "+fmt2018(gia2018/thu2018)+" tháng thu nhập "+fmt2018(thu2018)+" triệu của con"/*khachThuLuan1958*/);
@@ -484,20 +504,29 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
    if(huaP2018)tinh2018.push("lời hứa "+fmt2018(huaP2018)+" triệu một tháng thì khoảng "+fmt2018(gopP2018/huaP2018)+" tháng mới hoàn đủ vốn góp, chưa kể tháng nào chậm trả");}
   decisionSum2018="<p><b>Thầy chốt: con chọn "+chot2018+" trước.</b></p>";
   decision2018="<p><b>Thầy chốt: con chọn "+chot2018+" trước</b>" +(isAB2018?" (đường A là "+String(defA2018||"giữ số cũ").replace(/\b(0\d{2})\d{4}(\d{3})\b/g,"$1•••$2")+", đường B là "+String(defB2018||"đổi số mới").replace(/\b(0\d{2})\d{4}(\d{3})\b/g,"$1•••$2")+")":"")/*khachThuLuan2115*//*khachThuLuan1958: echo dung dinh nghia con ke*/+". "
-   +(giu2018?"Số cũ chưa xấu tới mức phải bỏ, mà đổi số tốn tiền thật và rủi ro mất khách quen ngay; thầy không khuyên con trả tiền cho một dãy số chỉ vì nghe hứa dễ nhớ hơn."
-            :"Điểm lưu ý của số cũ đã nhiều hơn điểm thuận ở mặt con chọn, giữ nữa chưa có lợi cho con; nhưng đổi số phải chuyển tiếp được khách quen rồi mới bỏ số cũ.")
-   +(tinh2018.length?" Thầy tính theo số con kể: "+tinh2018.join("; ")+".":"")
-   +"</p><p>Điều duy nhất làm thầy đổi chốt: trước "+han2018+" con kiểm chứng được bằng việc thật là "
-   +(giu2018?"số mới vẫn nhận được khách quen cũ (chuyển tiếp cuộc gọi và tin nhắn chạy thật) và tổng chi phí đổi số thấp hơn hẳn con số con kể; thiếu một trong hai điều đó thì giữ nguyên chốt."
-            :"khách quen không chuyển sang số mới được hoặc tổng chi phí đổi số cao hơn hẳn con số con kể; khi ấy con giữ số cũ thêm một chặng và xem lại với thầy.")
-   +(gopP2018!==null?" Đồng thời khoản góp cùng "+benP2018+" phải giảm còn không quá nửa số tiền con dành được và "+benP2018+" xác nhận bằng văn bản số tiền góp, cách hứa trả và đường rút tiền khi việc chậm; thiếu một điều thì giữ nguyên chốt.":"")/*khachThuLuan2115*/
-   +"</p><p>Việc con làm xong trước "+han2018+": "+(gopP2018!==null?"hỏi "+benP2018+" bằng tin nhắn để còn dấu vết — góp bao nhiêu và khi nào, hứa trả thế nào từ tháng nào, việc chậm thì con rút tiền ra sao — rồi ":"")+"nhắn thử cho một nhóm khách quen bằng số hiện tại và ghi lại bao nhiêu người đáp, hỏi rõ chỗ bán số mới về chuyển tiếp cuộc gọi/tin nhắn và tổng chi phí thật, rồi mới trả lời dứt khoát.</p>"
-   +"<p>Dấu hiệu luận đúng: trước "+han2018+", khách quen vẫn liên lạc đều qua đường con đã chốt, con không phải trả thêm khoản nào ngoài con số con kể"+(gopP2018!==null?" và "+benP2018+" chưa đưa được văn bản đủ điều kiện góp vốn, nên giữ tiền là đúng":"")+".</p>"/*khachThuLuan2115*/
-   +"<p>Dấu hiệu luận sai: trước "+han2018+", khách quen liên lạc hụt rõ rệt hoặc chi phí thật đội lên cao hơn con số con kể"+(gopP2018!==null?", hoặc "+benP2018+" đưa đủ văn bản và khoản góp giảm còn không quá nửa tiền con dành, khi ấy con quay lại hỏi thầy để đổi chốt":"; thấy dấu này con dừng lại, đừng chốt tiếp, quay lại hỏi thầy")+".</p>";/*khachThuLuan2115*/
-  if(sections.length)/*khachThuLuan2115*/sections[sections.length-1][2]=sections[sections.length-1][2].replace("Trước hạn con phải trả lời, phía bên kia đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?","Trước "+han2018+", "+benP2018+" đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?");/*khachThuLuan1958*/
+   +(quaNuaP2120?"Khoản góp lấy quá nửa số tiền con dành được, phần còn lại mỏng đi rõ rệt, nên thầy chốt đường giữ tiền trước; dãy số thầy xét riêng ở các mục dưới, không lấy dãy số thay cho số tiền thật của con."
+     :giu2018?"Số cũ chưa xấu tới mức phải bỏ, mà đổi số tốn tiền thật và rủi ro mất khách quen ngay; thầy không khuyên con trả tiền cho một dãy số chỉ vì nghe hứa dễ nhớ hơn."
+            :"Điểm lưu ý của số cũ đã nhiều hơn điểm thuận ở mặt con chọn theo cách xét truyền thống; nhưng đổi số phải chuyển tiếp được khách quen rồi mới bỏ số cũ.")/*sdtDoiE2120*/
+   +(tinh2018.length?" Thầy tính theo số con kể: "+tinh2018.join("; ")+".":"")+(gia2018!==null?" Khoản tiền mua số chỉ đáng khi khách quen chuyển sang được và con dùng số mới lâu dài; nếu chỉ vì nghe nói dễ nhớ hơn thì thầy không khuyên con trả khoản ấy.":"")/*sdtDoiE2120: tra thang dang tien*/
+   +"</p>"+(gopP2018!==null
+    ?"<p>Điều duy nhất làm thầy đổi chốt: trước "+han2018+", "+benP2018+" xác nhận bằng văn bản số tiền góp, cách trả hoặc chia, mốc bắt đầu và đường rút tiền khi việc chậm"+(quaNuaP2120?", đồng thời khoản góp giảm còn không quá nửa số tiền con dành được":"")+"; đủ cả thì thầy xét lại đường kia, thiếu một điều thì giữ nguyên chốt.</p>"/*sdtDoiE2120*/
+     +"<p>Việc con làm xong trước "+han2018+": hỏi "+benP2018+" ba điều bằng tin nhắn để còn dấu vết — góp bao nhiêu và khi nào, trả hoặc chia thế nào từ tháng nào, việc chậm thì con rút tiền ra sao; đồng thời nhắn thử cho một nhóm khách quen bằng số hiện tại và ghi lại bao nhiêu người đáp, rồi mới trả lời dứt khoát.</p>"
+     +"<p>Dấu hiệu luận đúng: trước "+han2018+", "+(quaNuaP2120?benP2018+" chưa đưa được văn bản đủ các điều trên hoặc khoản góp vẫn quá nửa tiền con dành, nên giữ tiền là đúng":"mọi điều hứa đã rõ bằng văn bản và khoản góp vẫn trong phần con dành được, nên đi tiếp là đúng")+".</p>"
+     +"<p>Dấu hiệu luận sai: trước "+han2018+", "+(quaNuaP2120?benP2018+" đưa đủ văn bản và khoản góp giảm còn không quá nửa tiền con dành, khi ấy con quay lại hỏi thầy để đổi chốt":"văn bản thiếu điều đã hứa hoặc số tiền phải góp đội lên quá nửa tiền con dành, khi ấy con dừng lại, đừng chốt tiếp")+".</p>"
+    :"<p>Điều duy nhất làm thầy đổi chốt: trước "+han2018+" con kiểm chứng được bằng việc thật là "
+     +(giu2018?"số mới vẫn nhận được khách quen cũ (chuyển tiếp cuộc gọi và tin nhắn chạy thật)"+(gia2018!==null?" và tổng chi phí đổi số thấp hơn hẳn con số con kể":"")+"; thiếu điều đó thì giữ nguyên chốt."
+              :"khách quen không chuyển sang số mới được"+(gia2018!==null?" hoặc tổng chi phí đổi số cao hơn hẳn con số con kể":"")+"; khi ấy con giữ số cũ thêm một chặng và xem lại với thầy.")
+     +"</p><p>Việc con làm xong trước "+han2018+": nhắn thử cho một nhóm khách quen bằng số hiện tại và ghi lại bao nhiêu người đáp, hỏi rõ chỗ bán số mới về chuyển tiếp cuộc gọi và tin nhắn"+(gia2018!==null?" cùng tổng chi phí thật":"")+", rồi mới trả lời dứt khoát.</p>"
+     +"<p>Dấu hiệu luận đúng: trước "+han2018+", khách quen vẫn liên lạc đều qua đường con đã chốt"+(gia2018!==null?" và con không phải trả thêm khoản nào ngoài con số con kể":"")+".</p>"
+     +"<p>Dấu hiệu luận sai: trước "+han2018+", khách quen liên lạc hụt rõ rệt"+(gia2018!==null?" hoặc chi phí thật đội lên cao hơn con số con kể":" hoặc số mới không nhận được chuyển tiếp như đã hứa")+"; thấy dấu này con dừng lại, đừng chốt tiếp, quay lại hỏi thầy.</p>");/*sdtDoiE2120: tinh tien chi khi khach hoi tien*/
+
   }
  }
- if(decision2018)sections.splice(1,0,["Việc con đang cân nhắc",true,decision2018]);/*khachThuLuan2018*/
+ if(decision2018){/*sdtDoiE2120: che so day du, cau hoi cuoi goi ten + han*/
+  decision2018=decision2018.replace(/\+84(\d{2})\d{4}(\d{3})/g,"0$1•••$2").replace(/\b0(\d{2})\d{4}(\d{3})\b/g,"0$1•••$2");
+  var hanQ2120=(story2018.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1];
+  if(hanQ2120&&sections.length)sections[sections.length-1][2]=sections[sections.length-1][2].replace("Trước hạn con phải trả lời, phía bên kia đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?","Trước "+hanQ2120+", "+benChot2120+" đã xác nhận điều gì bằng văn bản, và điều gì còn chỉ là lời nói?");
+  sections.splice(1,0,["Việc con đang cân nhắc",true,decision2018]);}/*khachThuLuan2018*/
  var chips=sections.map(function(s,i){return "<a class='lh-chip' href='#lh-sec-"+i+"'>"+s[0]+"</a>";}).join("");
  var body=sections.map(function(s,i){
   return "<details class='lh-sec' id='lh-sec-"+i+"'"+(s[1]?" open":"")+"><summary>"+s[0]+"</summary><div class='lh-sec-body'>"+s[2]+"</div></details>";
@@ -599,6 +628,7 @@ if(sdtText2018)sdtText2018.addEventListener("input",function(){/*kiemKhach2322: 
 });
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();btn.click();}});
 inp.addEventListener("input",function(){
+ btn.dataset.sdtViDu2120="";/*sdtDoiE2120*/
  inp.style.outline="";inp.removeAttribute("aria-invalid");/*kiemKhach1400: go lai xoa vien do*/
  if(digits()!==confirmed){
   if(confirmed||cmsg.textContent||cres.textContent)
@@ -620,6 +650,10 @@ btn.onclick=function(){
   msg.style.setProperty("color","#A33E22","important")/*kiemKhach1108b*/;msg.textContent="Số này chưa đúng dạng số di động Việt Nam con ạ. Con ghi 10 số bắt đầu bằng 0, ví dụ 0901234567, hoặc ghi +84 rồi 9 số sau. Thầy chưa xem từ số chưa đúng dạng.";
   inp.style.outline="3px solid #B3261E";inp.setAttribute("aria-invalid","true");/*kiemKhach1400: vien do dung o so*/msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;
  }
+ if(d==="0901234567"&&btn.dataset.sdtViDu2120!=="1"){/*sdtDoiE2120: so vi du tren trang*/
+  invalidate();msg.style.setProperty("color","#A33E22","important");
+  msg.textContent="Số này trùng đúng số ví dụ thầy ghi trên trang (090•••567). Nếu đây là số thật của con, con bấm nút xem lại một lần nữa nhé; nếu con ghi nhầm số ví dụ, con sửa lại số của con giúp thầy. Thầy chưa luận từ số ví dụ.";
+  btn.dataset.sdtViDu2120="1";msg.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();return;}
  comboSeq++;comboConfirmedFor="";/*kiemKhach1519: xem lai thi xac nhan lai so du hien tai*/clearCombo();inp.style.outline="";inp.removeAttribute("aria-invalid");/*kiemKhach1400*/
  confirmed=d;
  confirmedPurpose=(purSel||{}).value||"lienlac";
