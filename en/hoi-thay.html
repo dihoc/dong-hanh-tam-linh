@@ -257,9 +257,9 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
 },true);</script>
   <p class="note" id="voiceNote"></p>
   <button id="replayBtn" type="button" style="display:none">🔊 Hear the teacher</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
-  <div data-dh-share="Calm Heart Guidance — one free fortune stick every day:" style="max-width:640px;margin:18px auto;padding:0 16px"></div><!--khachThuLuan1458: share + top-up right after the result, not inside the folded section-->
+  <div data-dh-share="Calm Heart Guidance — one free fortune stick every day:" style="max-width:640px;margin:18px auto;padding:0 16px;display:none" hidden data-khachThuLuan2318="1"></div><!--khachThuLuan1458: share + top-up right after the result, not inside the folded section-->
   <p style="margin:10px auto;max-width:640px;padding:0 16px;box-sizing:border-box"><!--khachThuLuan1638--><a class="dh-nap-cuoi" href="/en/diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Top up</a></p>
-  <script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"});}catch(e){}send.textContent=paid?"Send · follow-up 10 points":"Send · First turn free";send.setAttribute("aria-label",paid?"Send follow-up, 10 points per turn":"Send, first turn free");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script><details class="gonPhu" id="viecKhac"><summary>More: sign in, your day today, privacy</summary>
+  <script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;/*khachThuLuan2318: vao viec moi chu-de= thi luot dau mien phi du history cu, khong bi coi hoi them 10 diem; chia se/PDF/video an toi khi luan luot nay that hien*/try{window.__dhViecMoi2318=!!new URLSearchParams(location.search).get("chu-de");}catch(e){window.__dhViecMoi2318=false;}window.__dhDaTraLoi2318=false;var sh2318=document.querySelector("[data-dh-share]");if(sh2318){sh2318.hidden=true;sh2318.style.display="none";}window.__dhHienChiaSe2318=function(){window.__dhDaTraLoi2318=true;var s=document.querySelector("[data-dh-share]");if(s){s.hidden=false;s.style.display="";s.dataset.dh2318="1";}upd();};function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"})&&!(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318);}catch(e){}send.textContent=paid?"Send · follow-up 10 points":"Send · First turn free";send.setAttribute("aria-label",paid?"Send follow-up, 10 points per turn":"Send, first turn free");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script><details class="gonPhu" id="viecKhac"><summary>More: sign in, your day today, privacy</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Sign in so the teacher remembers you</button>
     <button id="todayBtn" type="button" aria-expanded="false" aria-controls="todayBox">Your day today</button>
@@ -655,7 +655,7 @@ function cleanHist1615(a){/*kiemKhach1615: loc lich su sai kieu + go cau khung h
  if(!Array.isArray(a))return[];
  return a.filter(m=>m&&typeof m.text==="string"&&m.text.trim()&&(m.role==="user"||m.role==="model")&&!isCrisis(m.text))
   .map(m=>({role:m.role,text:m.text.slice(0,4000)}));}
-$("crisisOk").onclick=()=>{delete $("crisis").dataset.typing2258;/*kiemKhach2258*/$("crisis").style.display="none";var _sh=document.querySelector("[data-dh-share]");if(_sh)_sh.style.display="";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
+$("crisisOk").onclick=()=>{delete $("crisis").dataset.typing2258;/*kiemKhach2258*/$("crisis").style.display="none";var _sh=document.querySelector("[data-dh-share]");if(_sh)_sh.style.display=_sh.dataset.dh2318?"":"none";/*khachThuLuan2318*/setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
 
 const FALLBACK=[
  "The teacher is listening. What is weighing on your heart most right now?",
@@ -811,7 +811,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     const tk=tk2008;
     if(tk)headers.Authorization="Bearer "+tk;
     renderSubjectCard();
-    const payloadHistory=history.slice(voice?-8:-20).map((h,i,arr)=>
+    const payloadHistory=(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318&&!fu?history.slice(-1):history.slice(voice?-8:-20)).map((h,i,arr)=>/*khachThuLuan2318: viec moi chi gui cau viec moi*/
       i===arr.length-1&&h.role==="user"?{role:h.role,text:subjectContext()+h.text}:h);
     const snNow=subjectConfirmed()?readSnapshot():null;
     const r=await fetch(API+"/agent",{method:"POST",headers,signal:ctrl.signal,
@@ -875,7 +875,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   }
   if(!voice)setState("answer");
   try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}/*kiemKhach1340*/if(window.__dhPend1858){window.__dhPend1858.err.remove();window.__dhPend1858=null;}/*matMangHoiThay1858*/try{var _dh1946=sessionStorage.getItem("dhtl_draft_hoi");if(_dh1946&&_dh1946.trim()===text.trim())sessionStorage.removeItem("dhtl_draft_hoi");if(!fu&&!voice){var _dr1946=sessionStorage.getItem("dhtl_draft_composer1615");if(_dr1946&&_dr1946.trim()===text.trim())sessionStorage.removeItem("dhtl_draft_composer1615");if(input.value.trim()===text.trim())input.value="";}}catch(e){}/*nhapHoiThay1946: gui thanh cong xoa nhap trung cau vua gui, giu cau khac dang go*/
-  const replyEl=addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
+  const replyEl=addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();try{if(window.__dhHienChiaSe2318)window.__dhHienChiaSe2318();}catch(e){}/*khachThuLuan2318*/
   if(fu&&fu.card)fu.card.remove();
   if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
     const ns=(text.match(/\d+/g)||[]).slice(0,2);
@@ -917,7 +917,7 @@ let fuPendingRef=null;
   const btn=$("xamBtn"),msg=$("xamMsg"),res=$("xamResult"),wrap=$("xamTubeWrap");
   let drawn=null;
   const escX=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  function show(d,already){
+  function show(d,already){try{if(d.reading&&window.__dhHienChiaSe2318)window.__dhHienChiaSe2318();}catch(e){}/*khachThuLuan2318*/
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true;
     res.hidden=false;
@@ -1125,7 +1125,7 @@ window.__dhAskReady2326=1;/*khachThuLuan2326*/$("form").onsubmit=e=>{e.preventDe
   if(busy){setTalkStatus("The teacher is replying; please wait a moment.");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
 document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;/*kiemKhach0211: chip chi ghi san vao o ke, con doc lai roi tu bam Gui, khong gui ngay de mat nhap dang go*/var m=$("composerMsg");/*kiemKhach0211b: dang go do thi giu nguyen nhap, khong ghi de im lang*/if(input.value.trim()&&input.value.trim()!==b.textContent.trim()){if(m){m.style.color="#A33E22";m.textContent="You are part-way through writing, so your words are kept as they are and the suggestion has not overwritten them. Send what you are writing, or clear it and choose a suggestion again.";}}else{input.value=b.textContent.trim();input.dispatchEvent(new Event("input",{bubbles:true}));if(m){m.style.color="#173831";m.textContent="This suggestion is now in the box. Read it over, edit it if you wish, then press Send. The first turn is free.";var _t=m.textContent;setTimeout(function(){if(m.textContent===_t)m.textContent="";},6000);}/*kiemKhach0003: loi bao chip tu tat sau 6 giay, khong che chu*/}input.focus();input.scrollIntoView({behavior:"smooth",block:"center"});});
-input.addEventListener("input",()=>{/*kiemKhach2258: go khung hoang hien hop 115 + an goi y/chia se ngay, sua an toan khoi phuc*/var cr=$("crisis");if(!cr)return;var sh=document.querySelector("[data-dh-share]");var ch=$("chips");if(isCrisis(input.value)){var was=cr.style.display!=="block";if(cr.dataset.typing2258!=="1"){cr.dataset.typing2258="1";cr.dataset.chips2258=(ch&&ch.style.display!=="none")?"1":"";}cr.style.display="block";if(sh)sh.style.display="none";if(ch)ch.style.display="none";if(was)cr.scrollIntoView({behavior:"smooth",block:"center"});}else if(cr.dataset.typing2258==="1"){delete cr.dataset.typing2258;cr.style.display="none";if(sh)sh.style.display="";if(ch&&cr.dataset.chips2258==="1")ch.style.display="";delete cr.dataset.chips2258;}});
+input.addEventListener("input",()=>{/*kiemKhach2258: go khung hoang hien hop 115 + an goi y/chia se ngay, sua an toan khoi phuc*/var cr=$("crisis");if(!cr)return;var sh=document.querySelector("[data-dh-share]");var ch=$("chips");if(isCrisis(input.value)){var was=cr.style.display!=="block";if(cr.dataset.typing2258!=="1"){cr.dataset.typing2258="1";cr.dataset.chips2258=(ch&&ch.style.display!=="none")?"1":"";}cr.style.display="block";if(sh)sh.style.display="none";if(ch)ch.style.display="none";if(was)cr.scrollIntoView({behavior:"smooth",block:"center"});}else if(cr.dataset.typing2258==="1"){delete cr.dataset.typing2258;cr.style.display="none";if(sh)sh.style.display=sh.dataset.dh2318?"":"none";/*khachThuLuan2318*/if(ch&&cr.dataset.chips2258==="1")ch.style.display="";delete cr.dataset.chips2258;}});
 input.addEventListener("input",()=>{/*kiemKhach1615: giu nhap ke do trong phien, khung hoang/khong luu thi xoa*/
   try{const v=input.value;if(v.trim()&&!guestNoSave()&&!isCrisis(v))sessionStorage.setItem("dhtl_draft_composer1615",v.slice(0,2000));
    else sessionStorage.removeItem("dhtl_draft_composer1615");}catch(e){}
