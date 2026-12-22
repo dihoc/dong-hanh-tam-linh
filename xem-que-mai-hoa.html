@@ -341,7 +341,7 @@ function abCore90(t,thuan,modelText){
    ||so(/(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(t.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
- var ben=(t.match(/(cậu ruột|dì ruột|thím|dượng|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|trưởng phòng|người quen|cậu|mợ|dì|chú|bác|cô) /*doiB90_2147b*//i)||["","phía bên kia"])[1].toLowerCase();
+ \1 /*doiB90_2147c*/
  var han="";var dates=[...t.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];
  for(var i=0;i<dates.length;i++){var pre=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
   if(/trả lời|trước|hạn|chốt|quyết|ký|nộp|hẹn/i.test(pre)&&!/ngày sinh|sinh ngày/i.test(pre)){han=dates[i][1];break;}}

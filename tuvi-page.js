@@ -789,8 +789,8 @@ function viecSection1841(ctx,scored){ /* khachThuLuan1841 */
  var chia=dhTien1629(low,"hứa chia|chia|nhận|share|dividend|payout",true);var _huaTra90=/hứa trả/.test(low);if(chia==null&&_huaTra90)chia=dhTien1629(low,"hứa trả",true);/*doiC90_2147*/
  var tra1629=dhTien1629(low,"trả|thanh toán|repay|repayment",true);
  var chiaTu=(viec.match(/từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/)||[])[1]; /*khachThuLuan0918*/
- var benKia=(viec.match(/(anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh chồng|chị chồng|em chồng|anh vợ|chị vợ|em vợ|anh trai|chị gái|em trai|em gái|cậu ruột|dì ruột|cậu|dì|chú|bác|mợ|thím|dượng|bạn thân|sếp cũ|sếp|cô hiệu trưởng|hiệu trưởng|bạn|đối tác|cô) /*doiB90_2147b*//i)||[])[1]; /*khachThuLuan2125*/ /*khachThuLuan1818*/ if(benKia)benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1); /*khachThuLuan0918*/
- var dates=viec.match(/\d{1,2}\/\d{1,2}\/\d{4}/g),han=dates?dates[dates.length-1]:null;
+ var benKia=(viec.match(/(anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh chồng|chị chồng|em chồng|anh vợ|chị vợ|em vợ|anh trai|chị gái|em trai|em gái|cậu ruột|dì ruột|cậu|dì|chú|bác|mợ|thím|dượng|bạn thân|sếp cũ|sếp|cô hiệu trưởng|hiệu trưởng|bạn|đối tác|cô)/i)||[])[1]; /*khachThuLuan2125*/ /*khachThuLuan1818*/ if(benKia)benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1); /*khachThuLuan0918*/
+ /*doiB90_2147c*/ var dates=viec.match(/\d{1,2}\/\d{1,2}\/\d{4}/g),han=dates?dates[dates.length-1]:null;
  var segA=(viec.match(/đường\s*a\s*(?:là|:|：)?\s*([^.;]+?)(?=,\s*đường\s*b|[.;]|$)/i)||[])[1];/*doiC90_2147*/
  var segB=(viec.match(/đường\s*b\s*(?:là|:|：)?\s*([^.;]+?)(?=,\s*đường\s*a|[.;]|$)/i)||[])[1];
  if(!segA)segA=(viec.match(/(?:path|option)\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1];
