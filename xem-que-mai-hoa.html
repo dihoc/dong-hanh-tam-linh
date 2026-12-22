@@ -173,7 +173,7 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*khachThuLuan0818: abort song toi khi doc xong than phan hoi*/
   if(!r.ok||!d.ok||typeof d.text!=="string"||!d.text.trim()||d.fallback)throw/*kiemKhach1549*/ new Error(d.error==="crisis"?"crisis":((d.error==="agent_busy"||d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   if(sig1721()!==mySig1721){show("<h2>Thầy đã nhận bài luận của việc trước</h2><p>Con vừa sửa dữ kiện trong lúc thầy đang xem nên thầy không đặt bài luận cũ dưới dữ kiện mới. Con bấm xem lại cho việc mới nhé, phần này miễn phí.</p>");/*kiemKhach1721*/}else{thread=[{role:"user",text:text},{role:"model",text:d.text}];
-  var _q2112=d.que||que2112();show("<h2>Thầy xem cho con</h2>"+p2BasisHtml()+queFigure(_q2112)+abCard2112(!!(_q2112&&_q2112.chu&&_q2112.chu.tone==="thuan"))+renderA(clean2112(d.text))+p2CheckHtml()+ /*doiA2112*/
+  var _q2112=d.que||que2112();show("<h2>Thầy xem cho con</h2>"+p2BasisHtml()+queFigure(_q2112)+abCard2112(!!(_q2112&&_q2112.chu&&_q2112.chu.tone==="thuan"))+renderA(clean2112(d.text,qEl.value))/*khachThuLuan2128*/+p2CheckHtml()+ /*doiA2112*/
    "<p class=\"note\">Con đọc để tham khảo và tự cân nhắc nhé.</p>"+followupHtml(""));
   bindFollowup();bindA();p2BindClear();p2Save();var _sh=document.getElementById("dhShare0818");if(_sh)_sh.hidden=false;var _np=document.getElementById("nap0818");if(_np)_np.hidden=false;} /*khachThuLuan0818*/
  }catch(e){
@@ -207,7 +207,7 @@ function abCore2112(t,thuan){
  var chia=so(/(?:mỗi tháng chia|chia mỗi tháng|hứa chia|chia)\s*([\d.,]+)\s*triệu/)
    ||so(/chia\s*([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
  var batDau=(String(t).match(/(?:kể từ|từ)\s*tháng\s*(\d{1,2}\/\d{4})/i)||["",""])[1];
- var benKia=(String(t).match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|người quen)/i)||["","phía bên kia"])[1].toLowerCase();
+ var benKia=(String(t).match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|người quen)/i)||["","phía bên kia"])[1].toLowerCase();
  var han=(String(t).match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
  var coTien=!!(danh&&gop),conLai=coTien?danh-gop:0,tyLe=coTien?gop/danh*100:0;
@@ -269,12 +269,32 @@ function que2112(){/*doiA2112: may chu cu khong tra que khi loi ke co thue nha, 
   ho:{ten:"",lines:TRI[hoLo-1].concat(TRI[hoUp-1]),tone:tone(ta,moving<=3?hoLo:hoUp),nhan:"Hiện tại"},
   bien:{ten:"",lines:bien,tone:tone(ta,moving<=3?bienLo:bienUp),nhan:"Tương lai"}};
 }
-function clean2112(text){/*doiA2112: go marker lo, day so trong ngoac, truoc truoc, khoi chot lai trung the tat dinh*/
+function clean2112(text,story){/*khachThuLuan2128: go chot trung the tat dinh, lo chi dan, sai ten ben kia, cau hoi trung*/
  var x=String(text||"").replace(/\/\*[^*]*\*\//g,"").replace(/trước trước/g,"trước")
   .replace(/\((?:\d+(?:[.,]\d+)?\s*triệu[,\s]*)+\)/g,"");
  var i=x.indexOf("Thầy chốt lại cho rõ");
  if(i>0)x=x.slice(0,i).trim();
- return x;
+ var ben=(String(story||"").match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1];
+ if(ben){ben=ben.toLowerCase();
+  var short=ben.split(" ").slice(1).join(" ");
+  if(short==="chồng"||short==="vợ"){
+   var benCap=ben.charAt(0).toUpperCase()+ben.slice(1);
+   x=x.split(benCap).join("\u0002").split(ben).join("\u0001").split(short).join(ben).split("\u0001").join(ben).split("\u0002").join(benCap);
+  }
+  if(/chi cố định/.test(String(story||"")))x=x.replace(/tiền thuê nhà/g,"chi cố định");
+ }
+ var paras=x.split(/\n+/),kept=[],skipNext=false;
+ paras.forEach(function(p){
+  p=p.trim(); if(!p)return;
+  if(skipNext){skipNext=false; if(/\?\s*$/.test(p))return;}
+  if(/^Thầy hỏi con:?\s*$/.test(p)){skipNext=true;return;}
+  if(/^Thầy hỏi con:/.test(p)&&/\?/.test(p))return;
+  var sents=p.split(/(?<=[.!?])\s+/).filter(function(s){
+   return !(/\?\s*$/.test(s)&&s.indexOf("“")<0)&&!/Ứng kỳ:|một công thức chọn trước|nêu cửa sổ có biên|Ai đỡ, ai cản, ai quyết|Dấu hiệu luận (đúng|sai):|Thầy tính (lại )?bằng số|Thầy chốt thẳng cho con|Thầy tách rõ hai điều|Thầy chỉ thay đổi chốt nếu|muốn giúp đỡ|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ/.test(s);
+  });
+  if(sents.length)kept.push(sents.join(" "));
+ });
+ return kept.join("\n\n");
 }
 function abCard2112(thuan){
  var r=abCore2112(qEl.value,thuan);if(!r)return "";
