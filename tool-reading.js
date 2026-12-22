@@ -165,10 +165,11 @@ function clean90(text,story){
    x=x.replace(/số đường đời\s*\d+/g,"số đường đời "+_lp0258)
     .replace(/đường đời\s*\d+/g,"đường đời "+_lp0258)
     .replace(/,?\s*và đang ở chặng thứ [^.]*?(?=\.)/g,"")
-    .replace(/chặng thứ [^.]*?(?=\.)/g,"");
+    .replace(/chặng thứ [^.]*?(?=\.)/g,"")
+    .replace(/là năm cá nhân (\d+)/g,"là số năm $1 của con").replace(/năm cá nhân (\d+) là/g,"số năm $1 của con là");/*khachThuLuan0258consob*/
    x=x.split(/\n+/).map(function(par){return par.split(/(?<=[.!?])\s+/).filter(function(sn){
     if(new RegExp("^Tháng\\s*"+_pm0258+"\\s+này").test(sn.trim())&&_pm0258!==(_now0258.getMonth()+1))return false;
-    if(/bao dung|ôm đồm|trách nhiệm với gia đình|linh hoạt, thích trải nghiệm|dễ làm con phân tâm|nhìn sâu sắc|thích phân tích|tư duy logic|sự cẩn trọng của con|Sự cẩn trọng của con|kỷ luật ngầm|quản lý tài chính cá nhân ổn định|dễ bị ảnh hưởng bởi tình cảm|thiếu kỷ luật|nhắc con phải giữ lời|năm của tiền bạc và quyết định|rất thuận lợi cho việc quản lý tài sản|dễ khiến con mất tiền|tháng của sự hợp tác và chờ đợi|năng lực quan sát|khả năng quan sát|chăm người quên mình|dễ khiến con ôm|cho con sự|mang đến sự|giúp con có cái nhìn/.test(sn))return false;
+    if(/bao dung|ôm đồm|trách nhiệm với gia đình|linh hoạt, thích trải nghiệm|dễ làm con phân tâm|nhìn sâu sắc|thích phân tích|tư duy logic|sự cẩn trọng của con|Sự cẩn trọng của con|kỷ luật ngầm|quản lý tài chính cá nhân ổn định|dễ bị ảnh hưởng bởi tình cảm|thiếu kỷ luật|nhắc con phải giữ lời|năm của tiền bạc và quyết định|rất thuận lợi cho việc quản lý tài sản|dễ khiến con mất tiền|tháng của sự hợp tác và chờ đợi|năng lực quan sát|khả năng quan sát|chăm người quên mình|dễ khiến con ôm|cho con sự|mang đến sự|giúp con có cái nhìn|tài năng sẵn có|chỗ con mạnh tự nhiên|tháng [0-9]+ và ngày [0-9]+ là nhịp/.test(sn))return false;/*khachThuLuan0258consob*/
     return true;}).join(" ");}).filter(function(par){return par.trim();}).join("\n\n");
   }
  var ben=(st.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|cậu|mợ|dì|chú|bác)/i)||[])[1];
