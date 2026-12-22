@@ -10,10 +10,10 @@ var _worldTR=_segTR==="en"?"en":_segTR==="cn"?"zh":"vi";
 var _wprefixTR=_worldTR==="en"?"/en/":_worldTR==="zh"?"/cn/":"/";
 var _serverLangTR=_worldTR==="zh"?"zh-tw":_worldTR;
 /*loaiTiengAnh0543: luan trang Viet gui tieng Viet*/
-var SUGGESTIONS={
- dream:["Hình ảnh nào trong mơ thầy thấy quan trọng nhất?","Giấc mơ này nhắc con điều gì trong tuần này?","Con nên làm gì để ngủ yên hơn?"],
- cards:["Ba lá này, điều gì làm lòng con nặng nhất?","Con nên quyết việc này khi nào thì nhẹ lòng?","Bước nhỏ đầu tiên thầy khuyên con là gì?"],
- numbers:["Năm nay con nên tập trung vào điều gì nhất?","Điểm mạnh nào của con chưa dùng hết?","Chỗ con hay vấp, thầy dặn con gỡ thế nào?"]};
+/*qt73kdToolReadingI18n1422: chu khach thay cua ho giac mo/ba la/con so dung tieng tung the gioi; gia 10 diem, tang 30, luot dau mien phi giu nguyen*/
+var TR={"vi": {"acctChangedConfirm": "Con vừa đổi tài khoản nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản đang đăng nhập nhé.", "loginTitle": "Đăng nhập để hỏi thêm", "loginBody": "Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.", "login": "Đăng nhập", "registerGift": "Đăng ký mới · tặng 30 điểm", "sectionFallback": "Phần luận", "emptyReading": "Thầy chưa luận trọn cho con được lần này. Con bấm nút xem lại giúp thầy nhé, phần này miễn phí, con không mất điểm đâu.", "summaryLabel": "Thầy tóm tắt cho con:", "teacherAsks": "Thầy hỏi con:", "askMoreTitle": "Con muốn hỏi thầy thêm không?", "loginBody2": "Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.", "chipNote": "Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm.", "ownQuestion": "Hoặc con tự hỏi thầy", "placeholder": "Con viết câu hỏi của con ở đây", "askBtn": "Hỏi thầy thêm · 10 điểm", "priceNote": "Lượt đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.", "editedNote": "Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.", "crisisBody": "Thầy ở đây với con. Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.", "crisisBtn": "Con gọi cấp cứu 115 ngay nhé", "shortMore": "Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.", "shortEmpty": "Con viết câu hỏi giúp thầy nhé.", "checkingPoints": "Thầy đang xem điểm của con…", "acctChangedPrev": "Tài khoản của con vừa đổi nên thầy đã bỏ hộp xác nhận của lượt trước, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản hiện tại nhé.", "cannotCheck": "Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.", "balLow1": "Con đang còn ", "balLow2": " điểm, chưa đủ một lượt hỏi thêm 10 điểm. Con vào mục Điểm nhận điểm miễn phí mỗi ngày nhé. Câu hỏi của con thầy giữ nguyên.", "getFreePoints": "Nhận điểm miễn phí", "charge1": "Lượt này trừ 10 điểm. Con đang còn ", "charge2": " điểm, gửi xong con còn ", "charge3": " điểm.", "sendBtn": "Gửi hỏi thầy", "editBtn": "Sửa câu hỏi", "notChargedYet": "Chưa bấm Gửi là chưa trừ điểm.", "acctChangedNotSent": "Tài khoản của con vừa đổi nên thầy chưa gửi câu này, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản hiện tại nhé.", "thinking": "Thầy đang nghĩ cho con…", "contextDefault": "Con vừa nhờ thầy xem giúp con.", "acctChangedAnswer": "Tài khoản của con vừa đổi nên thầy không hiện câu trả lời của lượt trước ở đây. Con đăng nhập lại đúng tài khoản vừa hỏi rồi bấm Hỏi thầy thêm cùng câu này, thầy giữ nguyên mã lượt nên không trừ điểm hai lần.", "acctChangedResult": "Tài khoản của con vừa đổi nên thầy không hiện kết quả của lượt trước ở đây. Con đăng nhập lại đúng tài khoản vừa hỏi rồi bấm Hỏi thầy thêm cùng câu này, thầy giữ nguyên mã lượt nên không trừ điểm hai lần.", "charged": "Đã trừ 10 điểm.", "noExtra": "Lượt này không trừ thêm điểm.", "remaining1": " Con còn ", "remaining2": " điểm.", "insuff1": "Con đang còn ", "insuff2": " điểm, chưa đủ một lượt hỏi thêm.", "insuff3": "Con chưa đủ điểm cho một lượt hỏi thêm.", "insuffTail": " Con vào mục Điểm nhận điểm miễn phí nhé.", "busy": "Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần."}, "en": {"acctChangedConfirm": "You have just changed accounts, so the teacher has cleared the old confirmation box. No points have been taken. Please tap Ask the teacher again so the confirmation uses the account you are signed in to.", "loginTitle": "Sign in to ask a follow-up", "loginBody": "Please sign in and then ask the teacher again. New members receive 30 welcome points, and each follow-up is 10 points. Your question is kept here exactly as you wrote it.", "login": "Sign in", "registerGift": "Create an account · 30 welcome points", "sectionFallback": "Reading", "emptyReading": "The teacher could not complete this reading for you this time. Please tap the button to view it again. This part is free and no points have been taken.", "summaryLabel": "The teacher's summary for you:", "teacherAsks": "The teacher asks you:", "askMoreTitle": "Would you like to ask the teacher more?", "loginBody2": "Please sign in or create an account. The teacher gives you 30 welcome points, and each follow-up is 10 points.", "chipNote": "Tap a suggested question and it will be placed in the box for you. You can edit it, then tap the follow-up button below. Each question you send takes 10 points.", "ownQuestion": "Or ask the teacher your own question", "placeholder": "Write your question here", "askBtn": "Ask the teacher more · 10 points", "priceNote": "Your first reading is free. Each follow-up takes 10 points, and a new account receives 30 welcome points.", "editedNote": "You have just edited your question, so the teacher has cleared the old confirmation box. Please tap Ask the teacher again to confirm the new question. No points have been taken.", "crisisBody": "The teacher is here with you. Please call emergency services now, or call someone close to you to come and be with you right now. You do not have to bear this alone. This part is free and takes no points.", "crisisBtn": "Call emergency services now (115 in Vietnam)", "shortMore": "Please write a little more for the teacher: what is worrying you most? One short sentence is enough for the teacher to answer about the right matter.", "shortEmpty": "Please write your question for the teacher.", "checkingPoints": "The teacher is checking your points…", "acctChangedPrev": "Your account has just changed, so the teacher has cleared the previous confirmation box. No points have been taken. Please tap Ask the teacher again so the confirmation uses your current account.", "cannotCheck": "The teacher could not check your points just now, and no points have been taken. Please try again.", "balLow1": "You have ", "balLow2": " points, which is not enough for a 10-point follow-up. Please go to Points to receive free points each day. Your question is kept here.", "getFreePoints": "Get free points", "charge1": "This follow-up takes 10 points. You have ", "charge2": " points, and after sending you will have ", "charge3": " points.", "sendBtn": "Send to the teacher", "editBtn": "Edit the question", "notChargedYet": "No points are taken until you tap Send.", "acctChangedNotSent": "Your account has just changed, so the teacher has not sent this question and no points have been taken. Please tap Ask the teacher again so the confirmation uses your current account.", "thinking": "The teacher is thinking about your question…", "contextDefault": "I have just asked the teacher to read this for me.", "acctChangedAnswer": "Your account has just changed, so the teacher is not showing the previous answer here. Please sign back in to the account you asked from, then tap Ask the teacher again with this same question. The teacher keeps the same reference, so you will not be charged twice.", "acctChangedResult": "Your account has just changed, so the teacher is not showing the previous result here. Please sign back in to the account you asked from, then tap Ask the teacher again with this same question. The teacher keeps the same reference, so you will not be charged twice.", "charged": "10 points have been taken.", "noExtra": "No extra points were taken for this follow-up.", "remaining1": " You have ", "remaining2": " points left.", "insuff1": "You have ", "insuff2": " points, which is not enough for a follow-up.", "insuff3": "You do not have enough points for a follow-up.", "insuffTail": " Please go to Points to receive free points.", "busy": "The teacher is busy reading for many people right now. Please wait a few minutes and tap Ask the teacher again. Trying this same follow-up again will not take points twice."}, "zh": {"acctChangedConfirm": "你刚刚换了账户，老师已取消旧的确认框，还没有扣点。请再点“追问老师”，老师会按你现在登录的账户确认。", "loginTitle": "登录后追问", "loginBody": "请登录后再继续问老师。新用户赠送30点，每轮追问10点。你的问题老师会原样保留在这里。", "login": "登录", "registerGift": "新注册 · 赠30点", "sectionFallback": "解读", "emptyReading": "老师这次没能为你完整解读。请点按钮再看一次，这部分免费，不扣点。", "summaryLabel": "老师为你总结：", "teacherAsks": "老师问你：", "askMoreTitle": "你想再问老师吗？", "loginBody2": "请登录或新注册，老师赠送30点。每轮追问10点。", "chipNote": "点一个建议问题，老师会帮你填进提问框。你可以改好，再点下面的追问按钮。每发送一轮扣10点。", "ownQuestion": "或者你自己问老师", "placeholder": "在这里写你的问题", "askBtn": "追问老师 · 10点", "priceNote": "首轮免费。每轮追问扣10点，新注册账户老师赠送30点。", "editedNote": "你刚刚改了问题，老师已取消旧的确认框。请再点“追问老师”确认新问题，还没有扣点。", "crisisBody": "老师在这里陪着你。请马上拨打急救电话，或请一位亲近的人现在就来陪你。你不用一个人承受。这部分免费，不扣点。", "crisisBtn": "马上拨打急救电话（越南115）", "shortMore": "请再多写一点给老师：你最放不下的是什么？写足一句短话，老师就能答到你真正的事上。", "shortEmpty": "请写下你想问老师的问题。", "checkingPoints": "老师正在查看你的点数…", "acctChangedPrev": "你的账户刚刚换了，老师已取消上一轮的确认框，还没有扣点。请再点“追问老师”，老师会按你现在的账户确认。", "cannotCheck": "老师暂时没能查看你的点数，还没有扣点。请再试一次。", "balLow1": "你还剩", "balLow2": "点，不够一轮10点的追问。请到“点数”页每天领取免费点数。你的问题老师会原样保留。", "getFreePoints": "领取免费点数", "charge1": "这一轮扣10点。你还剩", "charge2": "点，发送后还剩", "charge3": "点。", "sendBtn": "发送给老师", "editBtn": "修改问题", "notChargedYet": "不点“发送”就不扣点。", "acctChangedNotSent": "你的账户刚刚换了，老师还没有发送这个问题，也没有扣点。请再点“追问老师”，老师会按你现在的账户确认。", "thinking": "老师正在为你思考…", "contextDefault": "我刚刚请老师帮我看这件事。", "acctChangedAnswer": "你的账户刚刚换了，老师不在这里显示上一轮的回答。请重新登录刚才提问的账户，再用同一个问题点“追问老师”；老师保留同一个轮次码，不会扣两次点。", "acctChangedResult": "你的账户刚刚换了，老师不在这里显示上一轮的结果。请重新登录刚才提问的账户，再用同一个问题点“追问老师”；老师保留同一个轮次码，不会扣两次点。", "charged": "已扣10点。", "noExtra": "这一轮没有再扣点。", "remaining1": " 你还剩", "remaining2": "点。", "insuff1": "你还剩", "insuff2": "点，不够一轮追问。", "insuff3": "你的点数不够一轮追问。", "insuffTail": " 请到“点数”页领取免费点数。", "busy": "老师正在为很多人解读。请等几分钟，再点“追问老师”；重试同一轮不会扣两次点。"}};
+function tr(k){return (TR[_worldTR]&&TR[_worldTR][k])||TR.vi[k]||k;}
+var SUGGESTIONS={"vi": {"dream": ["Hình ảnh nào trong mơ thầy thấy quan trọng nhất?", "Giấc mơ này nhắc con điều gì trong tuần này?", "Con nên làm gì để ngủ yên hơn?"], "cards": ["Ba lá này, điều gì làm lòng con nặng nhất?", "Con nên quyết việc này khi nào thì nhẹ lòng?", "Bước nhỏ đầu tiên thầy khuyên con là gì?"], "numbers": ["Năm nay con nên tập trung vào điều gì nhất?", "Điểm mạnh nào của con chưa dùng hết?", "Chỗ con hay vấp, thầy dặn con gỡ thế nào?"]}, "en": {"dream": ["Which image in this dream does the teacher see as most important?", "What is this dream reminding me of this week?", "What should I do to sleep more peacefully?"], "cards": ["In these three cards, what is weighing on my heart most?", "When should I decide this matter so my heart feels lighter?", "What small first step does the teacher advise me to take?"], "numbers": ["What should I focus on most this year?", "Which of my strengths have I not yet used fully?", "Where I often stumble, how does the teacher advise me to work through it?"]}, "zh": {"dream": ["这个梦里，老师觉得哪个画面最重要？", "这个梦这周在提醒我什么？", "我该怎么做才能睡得更安稳？"], "cards": ["这三张牌里，什么最让我的心沉重？", "这件事我什么时候决定，心里会更轻？", "老师建议我的第一小步是什么？"], "numbers": ["今年我最该专注于什么？", "我哪个长处还没有用足？", "我常跌倒的地方，老师建议我怎么解开？"]}}[_worldTR];
 function esc(t){return String(t||"").replace(/[&<>\"]/g,function(c){
  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function token(){try{return localStorage.getItem("dhtl_session")||"";}catch(e){return"";}}
@@ -23,7 +23,7 @@ function banCleanClient(t){return String(t||"").replace(/\*\*/g,"").replace(/^#{
 window.DHToolReading={
  mount:function(opts){
   var kind=opts.kind,result=opts.resultEl,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,confirmTok2055=null,fuTok2055=null,askBusy1543=false/*kiemKhach2055: xac nhan + ma luot gan phien*/,askSeq1543=0,askCheckingQ1543=null;/*kiemKhach1140 kiemKhach1543: dang xem so du thi khoa + doi chieu nhap hien tai*/function hideReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.id!=="toolFu"&&c.style.display!=="none"){c.dataset.dhHidden1412="1";c.style.display="none";}}}function showReading1412(){for(var i=0;i<result.children.length;i++){var c=result.children[i];if(c.dataset&&c.dataset.dhHidden1412){delete c.dataset.dhHidden1412;c.style.display="";}}}/*kiemKhach1412: hop 115 an luan cu, het khung hoang khoi phuc*/
-  window.addEventListener("storage",function(e){if(e.key&&e.key!=="dhtl_session"&&e.key!=="dhtl_account")return;if(fuTok2055!==null&&token()!==fuTok2055&&!fuBusy){fuRef=null;fuTok2055=null;}if(confirmTok2055!==null&&token()!==confirmTok2055){confirmQ=null;confirmTok2055=null;fuRef=null;fuTok2055=null;var b=document.getElementById("toolFuBox");if(b&&!fuBusy)b.innerHTML='<p class="palmNote">Con vừa đổi tài khoản nên thầy đã bỏ hộp xác nhận cũ, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản đang đăng nhập nhé.</p>';}});/*kiemKhach2055: doi phien tab khac bo xac nhan + ma luot cu*/
+  window.addEventListener("storage",function(e){if(e.key&&e.key!=="dhtl_session"&&e.key!=="dhtl_account")return;if(fuTok2055!==null&&token()!==fuTok2055&&!fuBusy){fuRef=null;fuTok2055=null;}if(confirmTok2055!==null&&token()!==confirmTok2055){confirmQ=null;confirmTok2055=null;fuRef=null;fuTok2055=null;var b=document.getElementById("toolFuBox");if(b&&!fuBusy)b.innerHTML='<p class="palmNote">'+tr("acctChangedConfirm")+'</p>';}});/*kiemKhach2055: doi phien tab khac bo xac nhan + ma luot cu*/
   function readingText(){
    if(!reading)return"";
    return[reading.opening,reading.summary]
@@ -32,48 +32,48 @@ window.DHToolReading={
   }
   function loginBox(q,box){/*kiemKhach0248: hop dang nhap da co san thi cuon toi do, khong ve hop thu hai*/var old=document.querySelector("#toolFu .palmLogin");if(old){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
    try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/
-   box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
-    +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
-    +'<a href="'+_wprefixTR+'tai-khoan.html">Đăng nhập</a>'
-    +'<a class="alt" href="'+_wprefixTR+'tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
+   box.innerHTML='<div class="palmLogin"><p><b>'+tr("loginTitle")+'</b></p>'
+    +'<p>'+tr("loginBody")+'</p>'
+    +'<a href="'+_wprefixTR+'tai-khoan.html">'+tr("login")+'</a>'
+    +'<a class="alt" href="'+_wprefixTR+'tai-khoan.html?dang=ky">'+tr("registerGift")+'</a></div>';
    box.scrollIntoView({behavior:"smooth",block:"center"});
   }
   function render(data){
    reading=(data&&typeof data==="object")?data:{};fuRef=null; /* qt73bh kiemKhach1543: du lieu sai kieu khong vo trang */
    reading.opening=banCleanClient(reading.opening);reading.summary=banCleanClient(reading.summary);
    reading.closing=banCleanClient(reading.closing);reading.question=banCleanClient(reading.question);
-   reading.sections=(Array.isArray(reading.sections)?reading.sections:[]).filter(function(s){return s&&typeof s==="object";}).map(function(s){return{title:banCleanClient(s.title)||"Phần luận",body:banCleanClient(s.body)};}).filter(function(s){return s.body;});/*kiemKhach1412: muc luan sai kieu/rong thi bo, khong vo trang*/
-   if(!reading.opening&&!reading.summary&&!reading.sections.length){/*kiemKhach1543: may chu ok ma luan rong thi bao xem lai mien phi, khong hien the trong + o hoi them*/try{sessionStorage.removeItem("dhtl_tool_reading_"+kind);}catch(e){}result.innerHTML=(opts.headerHtml||"")+'<div class="palmCard"><p id="palmMsg">Thầy chưa luận trọn cho con được lần này. Con bấm nút xem lại giúp thầy nhé, phần này miễn phí, con không mất điểm đâu.</p></div>';result.scrollIntoView({behavior:"smooth",block:"start"});return false;}
+   reading.sections=(Array.isArray(reading.sections)?reading.sections:[]).filter(function(s){return s&&typeof s==="object";}).map(function(s){return{title:banCleanClient(s.title)||tr("sectionFallback"),body:banCleanClient(s.body)};}).filter(function(s){return s.body;});/*kiemKhach1412: muc luan sai kieu/rong thi bo, khong vo trang*/
+   if(!reading.opening&&!reading.summary&&!reading.sections.length){/*kiemKhach1543: may chu ok ma luan rong thi bao xem lai mien phi, khong hien the trong + o hoi them*/try{sessionStorage.removeItem("dhtl_tool_reading_"+kind);}catch(e){}result.innerHTML=(opts.headerHtml||"")+'<div class="palmCard"><p id="palmMsg">'+tr("emptyReading")+'</p></div>';result.scrollIntoView({behavior:"smooth",block:"start"});return false;}
    try{sessionStorage.setItem("dhtl_tool_reading_"+kind,JSON.stringify(reading));}catch(e){}
    var chips=reading.sections.map(function(s,i){
     return'<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>';}).join("");
    var secs=reading.sections.map(function(s,i){
-    var cls=/thuận/i.test(s.title)?" thuan":(/lưu ý|tránh/i.test(s.title)?" luuy":"");
+    var cls=/thuận|favourable|favorable|顺/i.test(s.title)?" thuan":(/lưu ý|tránh|caution|watch out|留意|注意/i.test(s.title)?" luuy":"");
     return'<details class="palmSec'+cls+'" id="toolSec'+i+'"'+(i<2?" open":"")
      +'><summary>'+esc(s.title)+'</summary><p>'+esc(s.body)+'</p></details>';}).join("");
    var sugs=(SUGGESTIONS[kind]||[]).map(function(q){
     return'<button class="palmSug" type="button">'+esc(q)+'</button>';}).join("");
    result.innerHTML=(opts.headerHtml||"")
     +'<div class="palmSum"><p>'+esc(reading.opening)+'</p>'
-    +'<p><b>Thầy tóm tắt cho con:</b> '+esc(reading.summary)+'</p></div>'
+    +'<p><b>'+tr("summaryLabel")+'</b> '+esc(reading.summary)+'</p></div>'
     +'<div class="palmProg"><i id="toolProgBar"></i></div>'
     +'<div class="palmChips">'+chips+'</div>'+secs
     +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'
     +esc(reading.closing)+'</p>'
-    +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>Thầy hỏi con:</b> '
+    +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>'+tr("teacherAsks")+'</b> '
     +esc(reading.question)+'</p></div>'
-    +'<div class="palmCard" id="toolFu"><h2>Con muốn hỏi thầy thêm không?</h2>'
-    +(!token()?'<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
-      +'<p>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm. Hỏi thầy thêm mỗi lượt 10 điểm.</p>'
-      +'<a href="'+_wprefixTR+'tai-khoan.html">Đăng nhập</a>'
-      +'<a class="alt" href="'+_wprefixTR+'tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>':"")
-    +'<p class="palmNote">Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm.</p>'/*kiemKhach1634: gia tren hang chip*/
+    +'<div class="palmCard" id="toolFu"><h2>'+tr("askMoreTitle")+'</h2>'
+    +(!token()?'<div class="palmLogin"><p><b>'+tr("loginTitle")+'</b></p>'
+      +'<p>'+tr("loginBody2")+'</p>'
+      +'<a href="'+_wprefixTR+'tai-khoan.html">'+tr("login")+'</a>'
+      +'<a class="alt" href="'+_wprefixTR+'tai-khoan.html?dang=ky">'+tr("registerGift")+'</a></div>':"")
+    +'<p class="palmNote">'+tr("chipNote")+'</p>'/*kiemKhach1634: gia tren hang chip*/
     +sugs
-    +'<label for="toolAsk" style="font-weight:700">Hoặc con tự hỏi thầy</label>'
-    +'<textarea id="toolAsk" placeholder="Con viết câu hỏi của con ở đây"></textarea>'
+    +'<label for="toolAsk" style="font-weight:700">'+tr("ownQuestion")+'</label>'
+    +'<textarea id="toolAsk" placeholder="'+tr("placeholder")+'"></textarea>'
     +'<div id="toolFuBox"></div>'
-    +'<button class="palmBtn" id="toolAskBtn" type="button" style="margin-top:12px">Hỏi thầy thêm · 10 điểm</button>'
-    +'<p class="palmNote">Lượt đầu miễn phí. Mỗi lượt hỏi thêm trừ 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.</p></div>';/*kiemKhach0328*/
+    +'<button class="palmBtn" id="toolAskBtn" type="button" style="margin-top:12px">'+tr("askBtn")+'</button>'
+    +'<p class="palmNote">'+tr("priceNote")+'</p></div>';/*kiemKhach0328*/
    result.scrollIntoView({behavior:"smooth",block:"start"});
    var bar=document.getElementById("toolProgBar");
    var _onScroll1412=function(){if(!bar||!document.contains(bar)){window.removeEventListener("scroll",_onScroll1412);return;}/*kiemKhach1412: khong tich luy listener cu*/
@@ -90,7 +90,7 @@ window.DHToolReading={
     if(_ta){_ta.style.removeProperty("border");_ta.removeAttribute("aria-invalid");}
     if(askCheckingQ1543!==null&&_ta&&_ta.value.trim()!==askCheckingQ1543){askSeq1543++;askCheckingQ1543=null;/*kiemKhach1543: sua nhap luc dang xem so du, phan hoi cu bi bo*/}
     if(confirmQ!==null&&_ta&&_ta.value.trim()!==confirmQ){confirmQ=null;confirmTok2055=null;/*kiemKhach2055*/
-     if(_box)_box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';}
+     if(_box)_box.innerHTML='<p class="palmNote">'+tr("editedNote")+'</p>';}
     else if(_box&&_box.querySelector("#palmMsg"))_box.innerHTML="";}
    result.querySelectorAll(".palmSug").forEach(function(b){
     b.addEventListener("click",function(){
@@ -109,36 +109,36 @@ window.DHToolReading={
    var ta=document.getElementById("toolAsk"),q=ta.value.trim();
    var box=document.getElementById("toolFuBox");confirmQ=null;
    if(dhCrisis1140(q)){/*kiemKhach1140: khung hoang truoc cau ngan, khong bao oan tu van/tu hai nam*/
-    hideReading1412();/*kiemKhach1412*/box.innerHTML='<div class="palmLogin"><p>Thầy ở đây với con. Xin con gọi cấp cứu ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con không phải chịu một mình. Phần này miễn phí, không trừ điểm.</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">Con gọi cấp cứu 115 ngay nhé</a></div>';/*kiemKhach2329*/
+    hideReading1412();/*kiemKhach1412*/box.innerHTML='<div class="palmLogin"><p>'+tr("crisisBody")+'</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">'+tr("crisisBtn")+'</a></div>';/*kiemKhach2329*/
     box.scrollIntoView({behavior:"smooth",block:"center"});return;
    }
    if(_worldTR==="zh"?q.replace(/\s+/g,"").length<6:q.split(/\s+/).filter(Boolean).length<4){/*tach3TheGioi2212*/
-    box.innerHTML='<p id="palmMsg">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con viết câu hỏi giúp thầy nhé.")+'</p>';
+    box.innerHTML='<p id="palmMsg">'+(q?tr("shortMore"):tr("shortEmpty"))+'</p>';
     ta.style.setProperty("border","3px solid #A33E22","important");ta.setAttribute("aria-invalid","true");
     ta.focus({preventScroll:true});ta.scrollIntoView({behavior:"smooth",block:"center"});return;
    }
    ta.style.removeProperty("border");ta.removeAttribute("aria-invalid");
    if(!token()){loginBox(q,box);return;}
    askBusy1543=true;askCheckingQ1543=q;var _tok1952=token();/*kiemKhach1952: chup phien luc xem so du*/var _seq1543=++askSeq1543;var _btn1543=document.getElementById("toolAskBtn");if(_btn1543)_btn1543.disabled=true;/*kiemKhach1543*/
-   box.innerHTML='<p class="palmNote">Thầy đang xem điểm của con…</p>';
+   box.innerHTML='<p class="palmNote">'+tr("checkingPoints")+'</p>';
    var _cm1328=new AbortController();var _tm1328=setTimeout(function(){_cm1328.abort();},10000);/*kiemKhach1328*/
    fetch(API+"/me",{signal:_cm1328.signal,headers:{"Authorization":"Bearer "+_tok1952}})/*kiemKhach1952*/
    .then(function(r){clearTimeout(_tm1328);return r.json();})
    .then(function(d){
     askBusy1543=false;askCheckingQ1543=null;if(_btn1543)_btn1543.disabled=false;/*kiemKhach1543*/
-    if(token()!==_tok1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy đã bỏ hộp xác nhận của lượt trước, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản hiện tại nhé.</p>';return;}/*kiemKhach1952*/
-    if(_seq1543!==askSeq1543){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';return;}/*kiemKhach1543*/
+    if(token()!==_tok1952){confirmQ=null;box.innerHTML='<p class="palmNote">'+tr("acctChangedPrev")+'</p>';return;}/*kiemKhach1952*/
+    if(_seq1543!==askSeq1543){box.innerHTML='<p class="palmNote">'+tr("editedNote")+'</p>';return;}/*kiemKhach1543*/
     if(!d||!d.ok||!d.user){loginBox(q,box);return;}
-    var bal=d.user.points;if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';return;}/*kiemKhach1412: so du sai kieu khong dua vao hop xac nhan*/
+    var bal=d.user.points;if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p id="palmMsg">'+tr("cannotCheck")+'</p>';return;}/*kiemKhach1412: so du sai kieu khong dua vao hop xac nhan*/
     if(bal<10){
-     box.innerHTML='<div class="palmLogin"><p>Con đang còn '+bal+' điểm, chưa đủ một lượt hỏi thêm 10 điểm. Con vào mục Điểm nhận điểm miễn phí mỗi ngày nhé. Câu hỏi của con thầy giữ nguyên.</p><a href="'+_wprefixTR+'diem.html">Nhận điểm miễn phí</a></div>';
+     box.innerHTML='<div class="palmLogin"><p>'+tr("balLow1")+bal+tr("balLow2")+'</p><a href="'+_wprefixTR+'diem.html">'+tr("getFreePoints")+'</a></div>';
      box.scrollIntoView({behavior:"smooth",block:"center"});return;
     }
     box.innerHTML='<div class="palmLogin"><p><b>'+esc(q)+'</b></p>'
-     +'<p>Lượt này trừ 10 điểm. Con đang còn '+bal+' điểm, gửi xong con còn '+(bal-10)+' điểm.</p>'
-     +'<button class="palmBtn" id="toolSend" type="button">Gửi hỏi thầy</button>'
-     +'<button class="palmBtn palmBtn2" id="toolEdit" type="button" style="margin-top:10px">Sửa câu hỏi</button>'
-     +'<p class="palmNote">Chưa bấm Gửi là chưa trừ điểm.</p></div>';
+     +'<p>'+tr("charge1")+bal+tr("charge2")+(bal-10)+tr("charge3")+'</p>'
+     +'<button class="palmBtn" id="toolSend" type="button">'+tr("sendBtn")+'</button>'
+     +'<button class="palmBtn palmBtn2" id="toolEdit" type="button" style="margin-top:10px">'+tr("editBtn")+'</button>'
+     +'<p class="palmNote">'+tr("notChargedYet")+'</p></div>';
     confirmQ=q;confirmTok2055=_tok1952;/*kiemKhach1140 kiemKhach2055*/box.scrollIntoView({behavior:"smooth",block:"center"});
     document.getElementById("toolEdit").addEventListener("click",function(){
      confirmQ=null;confirmTok2055=null;box.innerHTML="";var a=document.getElementById("toolAsk");/*kiemKhach2055*/
@@ -147,21 +147,21 @@ window.DHToolReading={
     document.getElementById("toolSend").addEventListener("click",function(){sendAsk(q,_tok1952);});/*kiemKhach1952*/
    })
    .catch(function(){clearTimeout(_tm1328);askBusy1543=false;askCheckingQ1543=null;if(_btn1543)_btn1543.disabled=false;/*kiemKhach1543*/
-    if(token()!==_tok1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy đã bỏ hộp xác nhận của lượt trước, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản hiện tại nhé.</p>';return;}/*kiemKhach1952*/
-    if(_seq1543!==askSeq1543){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ hộp xác nhận cũ. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới, chưa trừ điểm đâu.</p>';return;}/*kiemKhach1543*/
-    box.innerHTML='<p id="palmMsg">Thầy chưa xem được điểm của con, chưa trừ điểm đâu. Con thử lại giúp thầy nhé.</p>';
+    if(token()!==_tok1952){confirmQ=null;box.innerHTML='<p class="palmNote">'+tr("acctChangedPrev")+'</p>';return;}/*kiemKhach1952*/
+    if(_seq1543!==askSeq1543){box.innerHTML='<p class="palmNote">'+tr("editedNote")+'</p>';return;}/*kiemKhach1543*/
+    box.innerHTML='<p id="palmMsg">'+tr("cannotCheck")+'</p>';
    });
   }
   function sendAsk(q,_tok1952){
    if(fuBusy)return;
    var _tokSend1952=_tok1952||token();
-   if(token()!==_tokSend1952){confirmQ=null;document.getElementById("toolFuBox").innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy chưa gửi câu này, chưa trừ điểm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận theo tài khoản hiện tại nhé.</p>';return;}/*kiemKhach1952*/
+   if(token()!==_tokSend1952){confirmQ=null;document.getElementById("toolFuBox").innerHTML='<p class="palmNote">'+tr("acctChangedNotSent")+'</p>';return;}/*kiemKhach1952*/
    fuBusy=true;
    if(fuRef&&(fuRefQ!==q||fuTok2055!==_tokSend1952))fuRef=null;/*kiemKhach2055: ma luot khong dung lai xuyen tai khoan*/
    if(!fuRef){fuRefQ=q;fuTok2055=_tokSend1952;fuRef=kind+"-"/*kiemKhach2055*/+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
    var box=document.getElementById("toolFuBox");
-   box.innerHTML='<p class="palmNote">Thầy đang nghĩ cho con…</p>';
-   var hist=[{role:"user",text:opts.contextText||"Con vừa nhờ thầy xem giúp con."},
+   box.innerHTML='<p class="palmNote">'+tr("thinking")+'</p>';
+   var hist=[{role:"user",text:opts.contextText||tr("contextDefault")},
     {role:"model",text:readingText()},{role:"user",text:q}];
    var _ca1328=new AbortController();var _ta1328=setTimeout(function(){_ca1328.abort();},35000);/*kiemKhach1328: hoi them cho 35s, thu lai cung ma*/
    fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,
@@ -170,15 +170,15 @@ window.DHToolReading={
    .then(function(r){clearTimeout(_ta1328);return r.json().then(function(d){return{s:r.status,d:d};});})
    .then(function(x){
     fuBusy=false;
-    if(token()!==_tokSend1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy không hiện câu trả lời của lượt trước ở đây. Con đăng nhập lại đúng tài khoản vừa hỏi rồi bấm Hỏi thầy thêm cùng câu này, thầy giữ nguyên mã lượt nên không trừ điểm hai lần.</p>';return;}/*kiemKhach1952: giu fuRef*/
+    if(token()!==_tokSend1952){confirmQ=null;box.innerHTML='<p class="palmNote">'+tr("acctChangedAnswer")+'</p>';return;}/*kiemKhach1952: giu fuRef*/
     var _txt1543=(x.d&&x.d.ok&&typeof x.d.text==="string")?banCleanClient(x.d.text):"";/*kiemKhach1543: bai rong/sai kieu khong hien nhu loi thay, giu ma thu lai khong tru trung*/
     if(_txt1543){
      var charged=(x.d.charged===true||(typeof x.d.charged==="number"&&x.d.charged>0));/*kiemKhach1543*/
      box.innerHTML='<div class="palmAns">'
       +_txt1543.split(/\n+/).filter(Boolean).map(function(y){ /* qt73bh kiemKhach1543 */
         return"<p>"+esc(y)+"</p>";}).join("")
-      +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm."+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?" Con còn "+x.d.balance+" điểm.":"")/*kiemKhach1412 kiemKhach1543*/
-        :"Lượt này không trừ thêm điểm."+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?" Con còn "+x.d.balance+" điểm.":"")/*kiemKhach1543*/)+"</p></div>";/*kiemKhach1412*/
+      +'<p class="palmNote">'+(charged?tr("charged")+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?tr("remaining1")+x.d.balance+tr("remaining2"):"")/*kiemKhach1412 kiemKhach1543*/
+        :tr("noExtra")+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?tr("remaining1")+x.d.balance+tr("remaining2"):"")/*kiemKhach1543*/)+"</p></div>";/*kiemKhach1412*/
      fuRef=null;fuTok2055=null;confirmQ=null;confirmTok2055=null;var _ta1952=document.getElementById("toolAsk");/*kiemKhach2055*/if(_ta1952&&_ta1952.value.trim()===q)_ta1952.value="";/*kiemKhach1952*/
      try{var _pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
       if(_pd&&_pd.kind===kind)localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*kiemKhach1140*/
@@ -186,14 +186,14 @@ window.DHToolReading={
     }
     if(x.s===401){loginBox(q,box);return;}
     if(x.d&&x.d.error==="insufficient"){
-     box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?"Con đang còn "+x.d.balance+" điểm, chưa đủ một lượt hỏi thêm."/*kiemKhach1543*/:"Con chưa đủ điểm cho một lượt hỏi thêm.")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="'+_wprefixTR+'diem.html">Nhận điểm miễn phí</a></div>';return;/*kiemKhach1412*/
+     box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?tr("insuff1")+x.d.balance+tr("insuff2")/*kiemKhach1543*/:tr("insuff3"))+tr("insuffTail")+'</p><a href="'+_wprefixTR+'diem.html">'+tr("getFreePoints")+'</a></div>';return;/*kiemKhach1412*/
     }
-    box.innerHTML='<p id="palmMsg">Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';/*fixToanBo2121*/
+    box.innerHTML='<p id="palmMsg">'+tr("busy")+'</p>';/*fixToanBo2121*/
    })
    .catch(function(){clearTimeout(_ta1328);
     fuBusy=false;
-    if(token()!==_tokSend1952){confirmQ=null;box.innerHTML='<p class="palmNote">Tài khoản của con vừa đổi nên thầy không hiện kết quả của lượt trước ở đây. Con đăng nhập lại đúng tài khoản vừa hỏi rồi bấm Hỏi thầy thêm cùng câu này, thầy giữ nguyên mã lượt nên không trừ điểm hai lần.</p>';return;}/*kiemKhach1952*/
-    box.innerHTML='<p id="palmMsg">Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>';/*fixToanBo2121*/
+    if(token()!==_tokSend1952){confirmQ=null;box.innerHTML='<p class="palmNote">'+tr("acctChangedResult")+'</p>';return;}/*kiemKhach1952*/
+    box.innerHTML='<p id="palmMsg">'+tr("busy")+'</p>';/*fixToanBo2121*/
    });
   }
   return{render:render};
