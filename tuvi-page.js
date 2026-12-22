@@ -42,6 +42,7 @@ var CHILD_ADVICE={
 "Huynh Đệ":"Chơi cùng anh chị em và bạn ngang tuổi giúp bé học chia sẻ và chờ lượt.",
 "Nô Bộc":"Bạn chơi cùng lứa quan trọng với bé. Chọn bạn hiền, chơi an toàn và có người lớn trông chừng."};
 var HIDDEN_FOR_CHILD=["Phu Thê","Tài Bạch","Quan Lộc"];
+function anDiem1528(ctx,name){return !!(ctx&&ctx.young&&HIDDEN_FOR_CHILD.indexOf(name)>=0)} /*tuViDuoi181528: mot quy tac an diem moi noi hien thi*/
 function whoOf(ctx){return ctx&&ctx.subject!=="self"?ctx.label:"con"}
 function adviceFor(name,ctx){
  if(ctx&&ctx.young)return CHILD_ADVICE[name]||"";
@@ -95,7 +96,7 @@ function tieuHanAges(chi,gender,yearChi){
   if(c===chi)ages.push(age);}
  return ages.slice(0,4).join(", ");}
 function toneClass(sc){return sc>=8?"lsGood":sc>=6?"lsFair":sc>=5?"lsMid":"lsBad"}
-function gridHTML(ds){
+function gridHTML(ds,ctx){ /*tuViDuoi181528*/
  var fc=ds.fullChart,byChi={};fc.palaces.forEach(function(p){byChi[p.chi]=p});
  var dvAge={};fc.daiVans.forEach(function(d){dvAge[d.chi]=d.fromAge});
  var thanPl=fc.palaces.find(function(p){return p.isThan});
@@ -109,7 +110,7 @@ function gridHTML(ds){
   "<div>Năm xem "+fc.luuNien.lunarYear+" · tuổi âm "+ds.chart.lunarAge+"</div></div>";
  function cell(chi){
   var pl=byChi[chi];if(!pl)return "<div class=\"lsCell\"></div>";
-  var sc=score(pl,fc,ds.chart.menhChi),tone=toneClass(sc);
+  var sc=score(pl,fc,ds.chart.menhChi),an1528=anDiem1528(ctx,pl.name),tone=an1528?"lsMid":toneClass(sc); /*tuViDuoi181528*/
   var aux=pl.stars.filter(function(s){return s.kind!=="main"});
   var thuan=aux.filter(function(s){return s.kind!=="hung"&&s.kind!=="khong"});
   var nghich=aux.filter(function(s){return s.kind==="hung"||s.kind==="khong"});
@@ -120,11 +121,11 @@ function gridHTML(ds){
    if(s.hoa==="Hoá Kỵ")cls+=" lsHung";
    else if(s.hoa)cls+=" lsGoodStar";
    return "<span class=\""+cls+"\">"+esc(s.name)+(s.hoa?" ("+esc(s.hoa)+")":"")+"</span>";}
-  return "<button type=\"button\" class=\"lsCell "+tone+(pl.name==="Mệnh"?" lsMenh":"")+(pl.isThan?" lsThan":"")+"\" style=\"--el:"+(EL_COLOR[B.CHI_EL[chi]]||"#8a6d1f")+"\" data-palace=\""+esc(pl.name)+"\" aria-label=\"Xem cung "+esc(pl.name)+", "+label(sc)+", chạm để đọc luận chi tiết\">"+
+  return "<button type=\"button\" class=\"lsCell "+tone+(pl.name==="Mệnh"?" lsMenh":"")+(pl.isThan?" lsThan":"")+"\" style=\"--el:"+(EL_COLOR[B.CHI_EL[chi]]||"#8a6d1f")+"\" data-palace=\""+esc(pl.name)+"\" aria-label=\"Xem cung "+esc(pl.name)+(an1528?", thầy chưa xếp hạng khi bé còn nhỏ, chạm để đọc":", "+label(sc)+", chạm để đọc luận chi tiết")+"\">"+
    "<span class=\"lsHead\"><span class=\"lsZodiac\" aria-hidden=\"true\">"+CON_GIAP[chi]+"</span><span class=\"lsCanChi\">"+CAN[pl.can]+" "+pl.chiName+"</span>"+
    (dvAge[chi]!=null?"<span class=\"lsDv\" title=\"Tuổi bắt đầu giai đoạn mười năm\">"+dvAge[chi]+"</span>":"")+"</span>"+
    "<span class=\"lsPalace\">"+esc(pl.name.toUpperCase())+(pl.isThan?" <i>THÂN</i>":"")+
-   "<span class=\"lsTone\">"+(sc>=8?"Thuận":sc>=6?"Khá thuận":sc>=5?"Bình hoà":"Lưu ý")/*kiemKhach2200: nhan hien khop nhan doc*/+"</span></span>"+
+   "<span class=\"lsTone\">"+(an1528?"Để sau":sc>=8?"Thuận":sc>=6?"Khá thuận":sc>=5?"Bình hoà":"Lưu ý") /*tuViDuoi181528*//*kiemKhach2200: nhan hien khop nhan doc*/+"</span></span>"+
    (pl.mainStars.length?pl.mainStars.map(function(s){
      var cls="lsMain "+(s.bright==="H"?"lsMainDim":(s.bright==="M"||s.bright==="V")?"lsMainBright":"lsMainMid");
      return "<span class=\""+cls+"\">"+starLine(s)+"</span>"}).join("")
@@ -361,7 +362,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
   (ds.lunarBirth.leap?" nhuận":"")+"</b>, giờ "+CHI[ds.profile.hourChi-1]+". Thầy lập lá số dựa đúng nền này, luận bằng lời thường.</p>";
  if(ds.lunarBirth.leap){var effM=ds.lunarBirth.month+(ds.lunarBirth.day>15?1:0);if(effM>12)effM-=12;
   html+="<p>Sinh tháng "+ds.lunarBirth.month+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng "+ds.lunarBirth.month+", từ ngày 16 an theo tháng kế tiếp. Sinh ngày "+ds.lunarBirth.day+" nên lá số này an theo tháng "+effM+".</p>";}
- html+=gridHTML(ds);
+ html+=gridHTML(ds,ctx); /*tuViDuoi181528*/
  var tocNames=["Tổng quan"].concat(String(ctx.viec||"").trim().length>=10&&!ctx.young&&ctx.subject==="self"?["Việc con đang cân nhắc"]:[]) /* khachThuLuan1841 */.concat(ctx.young?["Sinh hoạt và sở thích của bé"]:["Nền lá số của con"]).concat(ORDER.filter(function(n){return !(ctx.young&&HIDDEN_FOR_CHILD.indexOf(n)>=0)})).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"]);
  html+="<nav class=\"lsToc\" aria-label=\"Mục lục lá số\"><b>Mục lục:</b> "+
   tocNames.map(function(t){return "<a href=\"#ls-"+slug(t)+"\">"+t+"</a>"}).join(" · ")+"</nav>";
@@ -383,10 +384,10 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
  ORDER.forEach(function(name){
   var pl=name==="Thân"?thanPl:fc.palaces.find(function(p){return p.name===name});
   if(!pl)return;
-  var txt=(name==="Thân")?("Thân cư cung "+pl.name+", nên sao trong cung thầy luận ở phần "+pl.name+(pl.name==="Mệnh"?" phía trên":" phía dưới")+", không lặp lại ở đây. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào nền cung "+pl.name+" của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+adviceFor("Thân",ctx))/*kiemKhach1340: Than cu cung nao cung khong lap nguyen van phan cung do*/:palaceText(pl,fc,ds,ctx);
+  var txt=(name==="Thân")?(anDiem1528(ctx,pl.name)?("Thân cư cung "+pl.name+", phần này thầy chưa luận khi bé còn nhỏ. Phần Thân nói về cách bé lớn lên bằng thói quen nhỏ đều đặn mỗi ngày. "+adviceFor("Thân",ctx)):("Thân cư cung "+pl.name+", nên sao trong cung thầy luận ở phần "+pl.name+(pl.name==="Mệnh"?" phía trên":" phía dưới")+", không lặp lại ở đây. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào nền cung "+pl.name+" của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+adviceFor("Thân",ctx))) /*tuViDuoi181528*//*kiemKhach1340: Than cu cung nao cung khong lap nguyen van phan cung do*/:palaceText(pl,fc,ds,ctx);
   if(ctx.young&&HIDDEN_FOR_CHILD.indexOf(name)>=0){
    html+="<details id=\"ls-"+slug(name)+"\"><summary>"+name+" — thầy để ẩn khi bé còn nhỏ, chạm để mở nếu con thật cần</summary><p>Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.</p></details>";return;}
-  html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+" — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+esc(txt)+"</p></section>";});
+  html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+(anDiem1528(ctx,pl.name)?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+esc(txt)+"</p></section>";}); /*tuViDuoi181528*/
  html+="<section id=\"ls-loi-khuyen\"><h3>Lời khuyên của thầy</h3><p>"+(ctx.young?"Người lớn dựa vào phần thuận của bé để nuôi dưỡng, chăm phần yếu bằng thói quen nhỏ đều đặn mỗi ngày.":(ctx.subject==="self"?"Con dựa vào phần thuận để đi, chăm phần yếu bằng thói quen nhỏ đều đặn.":"Dựa vào phần thuận của "+esc(who)+" để đi, chăm phần yếu bằng thói quen nhỏ đều đặn."))+" Lá số là nền để cân nhắc, không thay ai quyết định. Việc cụ thể trước mắt, con quay lại trò chuyện, thầy đối chiếu đúng nền này rồi xem việc nhỏ cùng con.</p></section>";
  var timing1900v=timing1900(ds,fc,scored,ctx); /* khachThuLuan1900 */
  html+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><p>Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ đâu nhé.</p>"+
@@ -394,7 +395,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
   fc.daiVans.map(function(d){var pl1900=fc.palaces.find(function(p){return p.chi===d.chi});
    return "<li><b>Tuổi "+d.fromAge+"–"+d.toAge+"</b>"+
    (timing1900v&&timing1900v.cur===d?" <b>(chặng con đang ở)</b>":"")+
-   ": nổi bật là "+esc(d.plain)+(pl1900?", nền "+(scored[pl1900.name]||"–")+"/10":"")+
+   ": nổi bật là "+esc(d.plain)+(pl1900&&!anDiem1528(ctx,pl1900.name)?", nền "+(scored[pl1900.name]||"–")+"/10":"") /*tuViDuoi181528*/+
    (d.mainStars.length?", với "+esc(d.mainStars.join(", ")):"")+".</li>"}).join("")+"</ul></section>";
  var mo=ds.lunarBirth.month+(ds.lunarBirth.leap&&ds.lunarBirth.day>15?1:0);if(mo>12)mo-=12;
  var dauQuan=((fc.luuNien.chiName?CHI.indexOf(fc.luuNien.chiName):0)-(mo-1)+(ds.profile.hourChi-1))%12;
@@ -412,7 +413,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
     (pl&&pl.mainStars.length?", với "+esc(pl.mainStars.map(function(s){return s.name}).join(", ")):"")+".</li>"}).join("")+"</ul></section>";
  html+="<section id=\"ls-phu-luc-thong-ke-cung\"><h3>Phụ lục thống kê cung</h3><ul>"+/*kiemKhach0434e: hien san, khong nut mo thu*/
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
-   (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+" · điểm "+scored[p.name]+"/10</li>"}).join("")+
+   (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+(anDiem1528(ctx,p.name)?" · thầy chưa xếp hạng khi bé còn nhỏ":" · điểm "+scored[p.name]+"/10")+"</li>" /*tuViDuoi181528*/}).join("")+
   "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></section>";
  out.innerHTML=html;
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
@@ -422,8 +423,8 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
    var pl=fc.palaces.find(function(p){return p.name===btn.getAttribute("data-palace")});
    var z=document.getElementById("lsZoom");if(!pl||!z)return;
    z.hidden=false;
-   z.innerHTML="<h3>"+CON_GIAP[pl.chi]+" "+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+") — "+scored[pl.name]+"/10, "+label(scored[pl.name])+"</h3><p>"+
-    esc(palaceText(pl,fc,ds,ctx))+"</p><p><b>Sao trong cung:</b> "+
+   var an1528=anDiem1528(ctx,pl.name); /*tuViDuoi181528*/ z.innerHTML="<h3>"+CON_GIAP[pl.chi]+" "+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+")"+(an1528?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+ /*tuViDuoi181528*/
+    esc(an1528?"Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.":palaceText(pl,fc,ds,ctx)) /*tuViDuoi181528*/+"</p><p><b>Sao trong cung:</b> "+
     pl.stars.map(function(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}).join(", ")+"</p>";
    z.scrollIntoView({behavior:"smooth",block:"nearest"});});});}
 function lunarToSolar(d,m,y,leap){var base=new Date(y-1,11,1);
