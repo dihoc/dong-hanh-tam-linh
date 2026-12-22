@@ -211,15 +211,14 @@ function choNapVe2110(){
  var msg=document.getElementById('payMsg');if(!msg)return;
  var q;try{q=new URLSearchParams(location.search)}catch(e){q=null}
  var o=null;try{o=JSON.parse(localStorage.getItem('dhtl_pay_order')||'null')}catch(e){}
- if(q&&q.get('cancel')==='true'){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
-  msg.textContent='Con vừa huỷ ở bước quét QR nên chưa bị trừ tiền đâu nhé. Khi nào muốn nạp, con chọn gói lại giúp thầy nhé.';
-  msg.scrollIntoView({behavior:'smooth',block:'center'});return}
+ var huy1503=!!(q&&q.get('cancel')==='true');/*kiemCheo1503: quay ve tu man hinh huy chua phai bang chung chua tru tien, giu ma don + hoi trang thai don that truoc khi ket luan*/
+ if(huy1503&&(!o||!o.code||!tok())){msg.textContent='Đang xác minh đơn nạp của con, con đừng nạp lại nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!o||!o.code||!tok())return;
  var email=(accountInfo()||{}).email||'';
  if(o.email&&email&&o.email!==email)return;/*kiemKhach2110: don cua tai khoan khac khong hien*/
  if(o.ts&&Date.now()-o.ts>30*60*1000){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}return}
  var diemCho=o.amount?Math.round(+o.amount/1000):0;
- msg.textContent='Thầy đang chờ ngân hàng báo tiền về cho con'+(diemCho?' ('+diemCho+' điểm)':'')+'… Con đừng quét nạp lại nhé, điểm sẽ tự cộng vào tài khoản của con.';
+ msg.textContent=huy1503?('Đang xác minh đơn nạp của con, con đừng nạp lại nhé. Mã đơn của con: '+o.code+'.'):('Thầy đang chờ ngân hàng báo tiền về cho con'+(diemCho?' ('+diemCho+' điểm)':'')+'… Con đừng quét nạp lại nhé, điểm sẽ tự cộng vào tài khoản của con.');
  msg.scrollIntoView({behavior:'smooth',block:'center'});
  var t0=tok(),lan=0;
  function hoi2110(){
@@ -233,8 +232,11 @@ function choNapVe2110(){
     try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
     msg.textContent='Ngân hàng đã báo tiền về rồi con ạ. Thầy đã cộng '+(don.points||diemCho)+' điểm vào tài khoản của con nhé.';
     syncCheckin();return}
+   if(don&&/cancel|fail|expired/i.test(String(don.status||''))){dungChoNap2110();/*kiemCheo1503: chi khi don that bao huy moi noi chua tru tien*/
+    try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
+    msg.textContent='Đơn nạp '+o.code+' đã huỷ rồi con ạ, con chưa bị trừ tiền đâu nhé. Khi nào muốn nạp, con chọn gói lại giúp thầy nhé.';return}
    if(lan>=15){dungChoNap2110();
-    msg.textContent='Thầy chưa thấy ngân hàng báo tiền về con ạ. Con đừng quét nạp lại nhé; con chờ ít phút rồi mở lại trang này, nếu điểm chưa vào con viết cho thầy ở hotro@lll.vn nhé.'}
+    msg.textContent='Thầy chưa thấy ngân hàng báo tiền về con ạ. Con đừng quét nạp lại nhé; con chờ ít phút rồi mở lại trang này, nếu điểm chưa vào con viết cho thầy ở hotro@lll.vn nhé. Mã đơn của con: '+o.code+'.'}
   }).catch(function(){if(lan>=15){dungChoNap2110();
    msg.textContent='Thầy chưa nối được để kiểm tra đơn nạp của con. Con đừng quét nạp lại nhé; con chờ ít phút rồi mở lại trang này giúp thầy nhé.'}});
  }

@@ -225,7 +225,7 @@ document.addEventListener("click",function(ev){
    box.innerHTML='<p>'+T.login+'</p><p><a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
   busy=true;btn.disabled=true;box.innerHTML='<p>'+T.checking+'</p>';
   var tok=token();
-  fetch(API+"/me",{headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json();}).then(function(d){
+  var _cm1503=new AbortController();var _tm1503=setTimeout(function(){_cm1503.abort();},20000);fetch(API+"/me",{signal:_cm1503.signal,headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json().then(function(d){clearTimeout(_tm1503);return d;});}).then(function(d){
    busy=false;btn.disabled=false;
    if(token()!==tok){box.innerHTML='<p>'+T.changed+'</p>';return;}
    if(!d||!d.ok||!d.user){box.innerHTML='<p>'+T.balErr+'</p>';return;}
@@ -245,8 +245,9 @@ document.addEventListener("click",function(ev){
   if(!ref||refQ!==q){refQ=q;ref="fu-tai-cho-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
   box.innerHTML='<p>'+T.thinking+'</p>';
   var h=hist.concat([{role:"user",text:q}]);
-  fetch(API+"/agent",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({history:h,followupRef:ref,lang:serverLang})/*tach3TheGioi2212*/})
-  .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
+  var _c1503=new AbortController();var _t1503=setTimeout(function(){_c1503.abort();},35000);/*kiemCheo1503: hoi them co han cho 35s song toi khi doc xong than tra loi, het han bao thu lai cung ma + giu cau hoi*/
+  fetch(API+"/agent",{method:"POST",signal:_c1503.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({history:h,followupRef:ref,lang:serverLang})/*tach3TheGioi2212*/})
+  .then(function(r){return r.json().then(function(d){clearTimeout(_t1503);return{s:r.status,d:d};});})
   .then(function(x){
    busy=false;
    var txt=(x.d&&x.d.ok&&typeof x.d.text==="string")?x.d.text.trim():"";
@@ -261,7 +262,7 @@ document.addEventListener("click",function(ev){
    if(x.s===401){box.innerHTML='<p>'+T.relogin+'</p>';return;}
    if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>'+T.insufficient+'</p><p><a href="'+wprefix+'diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;/*tach3TheGioi2212*/}
    box.innerHTML='<p>'+T.busy+'</p>';
-  }).catch(function(){busy=false;box.innerHTML='<p>'+T.busy+'</p>';});
+  }).catch(function(){clearTimeout(_t1503);busy=false;box.innerHTML='<p>'+T.busy+'</p>';});
  }
 },true);
 })();
