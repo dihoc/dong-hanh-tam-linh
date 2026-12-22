@@ -101,7 +101,7 @@ function dhAB2115(story,text,cleanOnly2115){
   }
  }
  if(!/đường\s*a/i.test(story)||!/đường\s*b/i.test(story))return text;
- function num(re){var m=story.match(re);return m?parseFloat(String(m[m.length-1]).replace(",",".")):null;}/*khachThuLuan2115*/
+ function num(re){var m=story.match(re);if(!m)return null;var v=String(m[m.length-1]);if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."));/*doiC90_2147: 1.050 trieu la mot nghin khong tram nam muoi*/}/*khachThuLuan2115*/
  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
  var danh=num(/(?:để dành|dành(?: được)?)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
  var gop=num(/(?:góp|đóng|hùn(?: vốn)?|nộp)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
@@ -195,6 +195,12 @@ function dhAB2115(story,text,cleanOnly2115){
  var dauSai=chotB
   ?"Dấu hiệu luận sai: trước "+han+", "+ben+" đưa đủ "+giayTxt2149+" và điều kiện đổi chốt ở trên đã đủ"+(quaNua?" và khoản góp giảm còn không quá nửa tiền con dành":"")+", khi ấy con quay lại kể thầy nghe để đổi chốt."
   :"Dấu hiệu luận sai: trước "+han+", văn bản thiếu điều đã hứa hoặc khoản góp đội lên quá nửa tiền con dành, khi ấy con dừng lại, đừng chốt tiếp.";
+ /*doiC90_2147: ba la soi vao viec + bo moc generic khi da co han that*/
+ text=text.replace(/[^.!?\n]*(sau bảy ngày|trong bảy ngày|bảy ngày tới|hẹn mốc bảy ngày|Sau hai tuần con xem lại)[^.!?\n]*[.!?]/gi,"")
+          .replace(/Bài toàn lá nhỏ[^.!?\n]*[.!?]/g,"")
+          .replace(/[ \t]{2,}/g," ").replace(/\n{3,}/g,"\n\n");
+ var _la90=text.match(/Việc lúc này là ([^;]+); Điều con chưa nhìn rõ là ([^;]+); Hướng đi nhẹ lòng hơn là ([^.]+)\./);
+ if(_la90)add.push("Ba lá soi vào đúng việc con kể: lá đầu "+_la90[1].trim()+" là chỗ việc đang căng giữa con và "+ben+"; lá giữa "+_la90[2].trim()+" là điểm mù thầy chốt phải mở bằng giấy tờ trước "+han+" — khoản góp, khoản hứa và cách rút tiền ghi rõ bằng văn bản, chưa ghi rõ thì chưa coi là chắc; lá cuối "+_la90[3].trim()+" nghiêng về đường "+(chotB?"B":"A")+" thầy đã chốt, đi chậm mà giữ được tiền dự phòng của con.");
  add.push(dauDung+" "+dauSai);
  var block=add.join("\n\n");
  /* chen truoc loi dan cuoi / cau hoi cuoi neu co */
@@ -235,6 +241,9 @@ function render(data){
      reading.opening=clean2115(reading.opening);reading.summary=clean2115(reading.summary);
      reading.closing=clean2115(reading.closing);
      reading.sections.forEach(function(s){s.body=clean2115(s.body);});
+     if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story2115)){/*doiC90_2147: viec tien bo muc generic gia dao/diem thuan*/
+       var _secs90=reading.sections.filter(function(s){return !/gia đạo|điểm thuận/i.test(s.title)&&s.body.trim();});
+       if(_secs90.length)reading.sections=_secs90;}
      if(!/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story2115)){/*doiD2145: khong tien thi go muc mau tai chinh/diem thuan, doi ten Gia dao*/
        var _secs2145=reading.sections.filter(function(s){return !/công việc và tiền bạc|tiền bạc|điểm thuận/i.test(s.title)&&s.body.trim();});
        if(_secs2145.length)reading.sections=_secs2145;
