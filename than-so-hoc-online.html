@@ -100,7 +100,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <label>Tháng<input id="numMonth" inputmode="numeric" maxlength="2" autocomplete="bday-month"></label>
 <label>Năm<input id="numYear" inputmode="numeric" maxlength="4" autocomplete="bday-year" data-kk1743="1" enterkeyhint="done" autocorrect="off" spellcheck="false"></label>
 </div>
-<label for="numText" style="font-weight:700">Việc con đang cân nhắc (không bắt buộc)</label><!--khachThuLuan1958--><textarea class="toolInput" id="numText" rows="4" maxlength="600" placeholder="Ví dụ: Nên học lớp ngắn hạn hay tự học tiếng Anh? Con chỉ kể việc đang lo, không cần tên thật, số tiền hay giấy tờ"></textarea><p id="toolMsg" aria-live="polite"></p><!--kiemKhach1508: loi bao ngay duoi o sai, tren nut gui--> <button class="palmBtn" id="toolGo" type="button">Xem con số của con · Miễn phí</button>
+<label for="numText" style="font-weight:700">Việc con đang cân nhắc (không bắt buộc)</label><!--khachThuLuan1958--><textarea class="toolInput" id="numText" rows="4" maxlength="600" placeholder="Ví dụ: Nên học lớp ngắn hạn hay tự học tiếng Anh? Con chỉ kể việc đang lo, không cần tên thật, số tiền hay giấy tờ" autocomplete="off" data-kk0143="1"></textarea><p id="toolMsg" aria-live="polite"></p><!--kiemKhach1508: loi bao ngay duoi o sai, tren nut gui--> <button class="palmBtn" id="toolGo" type="button">Xem con số của con · Miễn phí</button>
 </div>
 <div id="toolCrisis" role="alert" data-kk1638="1" class="crisisBox" hidden><b>Thầy ở đây với con. Con đừng ở một mình lúc này nhé.</b>
 <p>Điều con vừa kể làm thầy lo cho con. Con hãy gọi cấp cứu 115 ngay, hoặc nhờ người thân bên cạnh ở cùng con lúc này nhé.</p>
@@ -131,8 +131,8 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
   }catch(e){}
 })();
 </script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email):"Tài khoản của con";}}catch(e){}</script><script src="ui.js?v=20261222kiemKhach1222-1603" data-base="" defer></script><!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261222kiemKhach1222-1603" defer></script><script src="dai-tu.js?v=20261222kiemKhach1222-2036" defer></script><script src="pwa.js?v=20261222kiemKhach1222-1642" defer></script>
-<script src="tool-reading.js?v=20261222doiA95"></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261222kiemKhach1222-1603" defer></script><script src="dai-tu.js?v=20261223kiemKhach1223-0143" defer></script><script src="pwa.js?v=20261222kiemKhach1222-1642" defer></script>
+<script src="tool-reading.js?v=20261223kiemKhach1223-0143"></script>
 <script>/*toolReading2104*/
 (function(){"use strict";
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}

@@ -74,7 +74,7 @@ function render(){
     <div role="group" aria-label="Loại lịch ngày sinh" style="display:flex;gap:0;border:1.5px solid #a33e22;border-radius:12px;overflow:hidden;margin:6px 0 10px">
     <label style="flex:1;order:2;position:relative;margin:0"><input type="radio" name="bCal" value="solar" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer"><span id="bSegSolar" style="display:flex;align-items:center;justify-content:center;min-height:52px;font-size:18px;font-weight:800;background:#173831;color:#fff">Dương lịch</span></label></div>
     <label style="flex:1;order:1;position:relative;margin:0"><input type="radio" name="bCal" value="lunar" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer"><span id="bSegLunar" style="display:flex;align-items:center;justify-content:center;min-height:52px;font-size:18px;font-weight:800;background:#fff;color:#173831">Âm lịch</span></label>
-    <label id="bCalDateRow" style="display:block;margin:0 0 8px;font-size:16px">Hoặc bấm vào ô lịch dương này để chọn ngày<input type="date" id="bCalDate" aria-label="Chọn ngày sinh dương lịch" style="display:block;width:100%;min-height:52px;box-sizing:border-box;font-size:17px;margin-top:6px;padding:10px 12px"></label>
+    <label id="bCalDateRow" style="display:block;margin:0 0 8px;font-size:16px">Hoặc bấm vào ô lịch dương này để chọn ngày<input type="date" id="bCalDate" aria-label="Chọn ngày sinh dương lịch" style="display:block;width:100%;min-height:52px;box-sizing:border-box;font-size:17px;margin-top:6px;padding:10px 12px" autocomplete="bday" data-kk0143="1"></label>
     <label id="bLeapRow" style="display:none;align-items:center;gap:10px;min-height:52px;font-size:17px"><input type="checkbox" id="bLeap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>
     <label>Con là</label>${choices([["Nam"],["Nữ"]],"bGender","Con là")}`;
     const adv=(id,next,len)=>{const el=$(id);el.oninput=()=>{el.value=el.value.replace(/\D/g,"").slice(0,len);if(el.value.length===len&&next)$(next).focus();};};
@@ -102,8 +102,8 @@ function render(){
     const show=()=>{
       const v=[...conf].findIndex(c=>c.checked),hb=$("bHourBox");
       if(v===0)hb.innerHTML=`<label for="bHour">Giờ sinh (0–23 giờ) và phút</label>
-        <div style="display:flex;gap:8px"><input id="bHour" aria-label="Giờ" type="text" inputmode="numeric" enterkeyhint="next" maxlength="2" placeholder="Giờ" value="${draft.hour??""}">
-        <input id="bMinute" aria-label="Phút" type="text" inputmode="numeric" enterkeyhint="done" maxlength="2" placeholder="Phút" value="${draft.minute??0}"></div>
+        <div style="display:flex;gap:8px"><input id="bHour" aria-label="Giờ" type="text" inputmode="numeric" enterkeyhint="next" maxlength="2" placeholder="Giờ" value="${draft.hour??""}" autocomplete="off" data-kk0143="1">
+        <input id="bMinute" aria-label="Phút" type="text" inputmode="numeric" enterkeyhint="done" maxlength="2" placeholder="Phút" value="${draft.minute??0}" autocomplete="off" data-kk0143="1"></div>
         <p class="privacy">Con gõ giờ đủ 2 số, thầy tự chuyển sang phút giúp con. Giấy chứng sinh thường có ghi giờ. Sinh từ 23:00 đến 23:59, ngày lập lá số tính sang hôm sau. Sinh từ 00:00 đến 00:59, thầy tính đúng ngày con ghi.</p>`;
       else if(v===1)hb.innerHTML=`<label>Con sinh vào buổi nào?</label>${choices(BUOI,"bBuoi","Con sinh vào buổi nào?")}`;
       else hb.innerHTML=`<p class="privacy">Không sao. Con hỏi người có mặt lúc con sinh, hoặc nhớ lại mốc này:</p>
@@ -114,9 +114,9 @@ function render(){
     conf.forEach(c=>c.onchange=()=>{show();wireHour();});show();wireHour();
   }else{
     box.innerHTML=`<label for="bPlace">Nơi con sinh (tỉnh, thành hoặc nước)</label>
-    <input id="bPlace" type="text" maxlength="80" enterkeyhint="next" placeholder="Ví dụ: Hà Nội" value="${esc(draft.birthplace)}">
+    <input id="bPlace" type="text" maxlength="80" enterkeyhint="next" placeholder="Ví dụ: Hà Nội" value="${esc(draft.birthplace)}" autocomplete="off" data-kk0143="1">
     <label for="bTz">Giờ sinh ở nơi đó theo múi giờ nào?</label>
-    <select id="bTz" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin:4px 0 8px">
+    <select id="bTz" style="width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;margin:4px 0 8px" autocomplete="off" data-kk0143="1">
       <option value="7">Việt Nam, Thái Lan (UTC+7)</option>
       <option value="13">Samoa, Tonga (UTC+13)</option>
       <option value="12">New Zealand giờ mùa đông (UTC+12)</option>
@@ -153,7 +153,7 @@ function render(){
     </select><!--kiemKhach1728-->
     <p class="privacy">Sinh ngoài Việt Nam, con chọn múi giờ nơi sinh ở ô trên. Thầy quy đổi giờ sinh ở nơi đó về giờ Việt Nam rồi mới lập lá số. Con chưa rõ múi giờ thì chọn ý cuối, thầy chưa lập lá số vội và không tự đoán múi giờ cho con. Con chọn múi giờ đúng vào ngày sinh nhé: nơi có giờ mùa hè thì vào mùa hè múi giờ cộng thêm một giờ so với mùa đông.</p>
     <label for="bEvents">Hai, ba sự kiện lớn trong đời con, kèm năm (nếu con nhớ)</label>
-    <input id="bEvents" type="text" maxlength="200" enterkeyhint="done" placeholder="Ví dụ: cưới năm 2015, đổi việc năm 2020" value="${esc(draft.events)}">
+    <input id="bEvents" type="text" maxlength="200" enterkeyhint="done" placeholder="Ví dụ: cưới năm 2015, đổi việc năm 2020" value="${esc(draft.events)}" autocomplete="off" data-kk0143="1">
     <p class="privacy">Sự kiện lớn giúp thầy đối chiếu khi giờ sinh chưa rõ. Chưa nhớ thì để trống cũng được.</p>
     <div id="bSummary"></div>`;
     $("bTz").value=(draft.tzOffset==null?"7":String(draft.tzOffset));

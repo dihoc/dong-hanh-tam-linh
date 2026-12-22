@@ -152,12 +152,12 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <img id="palmPreview" alt="你刚选的手掌照片" hidden>
 <label for="palmHand" style="font-weight:700">这张照片是哪只手？（选填）</label>
 <p class="palmNote" style="margin:0 0 6px">按传统看法，男通常以左手为主，女通常以右手为主。你告诉老师，老师就能对准主手；留空也能看。</p><!--nhanTuongBoNamNu2225-->
-<select id="palmHand" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #8B795F;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px">
+<select id="palmHand" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #8B795F;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px" autocomplete="off" data-kk0143="1">
 <option value="">留空也可以</option><option>左手</option><option>右手</option><option>双手</option></select>
 <label for="palmSex" style="font-weight:700">你是男性还是女性？（选填）</label>
-<select id="palmSex" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #8B795F;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px">
+<select id="palmSex" style="width:100%;min-height:56px;font:inherit;font-size:17px;padding:12px;border:1.5px solid #8B795F;border-radius:12px;background:#fffdf6;color:#2b2118;margin:6px 0 12px" autocomplete="off" data-kk0143="1">
 <option value="">留空也可以</option><option>男</option><option>女</option></select>
-<label for="palmText" style="font-weight:700;display:block;margin-top:14px">你正在权衡的事（选填）</label><!--khachThuLuan2038--><textarea id="palmText" rows="4" maxlength="600" placeholder="例如：应该上短期班还是自学英语？只说你担心的事，不需要真名、金额或证件" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.6;padding:14px;border:1.5px solid #8B795F;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0"></textarea><p style="margin:0 0 10px">你写的事会和照片一起发送到人工智能平台，让老师贴合你的事解读，看完不保存。</p><div id="palmTextCrisis" role="alert" data-kk1638="1" hidden data-khach-thu-luan-2038="1" style="background:#fff3e0;border:2px solid #A33E22;border-radius:12px;padding:16px;margin:0 0 12px;color:#2b2118"><b>老师在这里陪你。此刻请不要一个人待着。</b><p>你刚说的让老师担心你。请马上拨打急救电话（越南 115），或请身边的亲人此刻陪着你。</p><a href="tel:115" style="display:inline-block;min-height:56px;line-height:56px;padding:0 20px;background:#A33E22;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">请马上拨打急救电话（越南 115）</a></div><button class="palmBtn" id="palmGo" type="button" disabled>看我的手相 · 免费</button>
+<label for="palmText" style="font-weight:700;display:block;margin-top:14px">你正在权衡的事（选填）</label><!--khachThuLuan2038--><textarea id="palmText" rows="4" maxlength="600" placeholder="例如：应该上短期班还是自学英语？只说你担心的事，不需要真名、金额或证件" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.6;padding:14px;border:1.5px solid #8B795F;border-radius:10px;background:#fffdf6;color:#2b2118;margin:8px 0" autocomplete="off" data-kk0143="1"></textarea><p style="margin:0 0 10px">你写的事会和照片一起发送到人工智能平台，让老师贴合你的事解读，看完不保存。</p><div id="palmTextCrisis" role="alert" data-kk1638="1" hidden data-khach-thu-luan-2038="1" style="background:#fff3e0;border:2px solid #A33E22;border-radius:12px;padding:16px;margin:0 0 12px;color:#2b2118"><b>老师在这里陪你。此刻请不要一个人待着。</b><p>你刚说的让老师担心你。请马上拨打急救电话（越南 115），或请身边的亲人此刻陪着你。</p><a href="tel:115" style="display:inline-block;min-height:56px;line-height:56px;padding:0 20px;background:#A33E22;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">请马上拨打急救电话（越南 115）</a></div><button class="palmBtn" id="palmGo" type="button" disabled>看我的手相 · 免费</button>
 <p class="palmNote" id="palmNeed" style="font-weight:700;color:#173831">你只需选好手照片，上面这行的查看按钮就会打开可点。哪只手和性别两格想答再答，不强制。</p><p style="font-size:15px;line-height:1.55;margin:10px 0 0;color:#4E6259">照片和你随附讲述的事情发送到人工智能平台查看，看完不保存。只发你自己的照片，不要发儿童照片。<!--diemMu1200--></p>
 <p id="palmMsg" aria-live="polite"></p>
 <button class="palmSmall" id="palmClear" type="button" hidden>删除这张照片</button>
@@ -277,7 +277,7 @@ function renderReading(){
   +'<button class="palmSug" type="button">今年我最该专注什么？</button>'
   +'<button class="palmSug" type="button">我手上哪一点老师觉得最需留意？</button>'
   +'<label for="palmAsk" style="font-weight:700">或自己问老师</label>'
-  +'<textarea id="palmAsk" maxlength="600" placeholder="在这里写你的问题"></textarea>'
+  +'<textarea id="palmAsk" maxlength="600" placeholder="在这里写你的问题" autocomplete="off" data-kk0143="1"></textarea>'
   +'<div id="palmFuBox"></div>'
   +'<button class="palmBtn" id="palmAskBtn" type="button" style="margin-top:12px">追问老师 · 10点</button>'
   +'<p class="palmNote">首问免费。每轮追问扣10点，新用户注册赠送30点。</p></div>';
@@ -406,7 +406,7 @@ try{
 <script src="/ui.js?v=20261222kiemKhach1222-1603" data-base="/cn/" defer></script>
 
 <!--cnWorld20261222: i18n loader removed in cn world-->
-<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222kiemKhach1222-1603" defer></script><script src="/dai-tu.js?v=20261222kiemKhach1222-2036" defer></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/
+<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222kiemKhach1222-1603" defer></script><script src="/dai-tu.js?v=20261223kiemKhach1223-0143" defer></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile");if(!need||!go)return;
 function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length&&go.dataset.imgReady1637==="1",msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người|老师正忙/.test(msg.textContent||"");need.textContent=ban&&coAnh?"你的照片还准备好了，老师正忙着看很多人。请等按钮上的秒数走完再点查看，不扣点。":coAnh?"你的照片准备好了。请点上面这行的查看按钮。":"你只需选好手照片，上面这行的查看按钮就会打开可点。哪只手和性别两格想答再答，不强制。";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});

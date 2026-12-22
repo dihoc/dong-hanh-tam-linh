@@ -44,7 +44,7 @@ if(!(path===root||path===root+"index.html"))document.body.insertBefore(top,docum
 /* xem quẻ: tìm kiếm + nhóm theo việc */
 if(/xem-que\.html$/.test(path)){
   var h=document.querySelector("h1");
-  if(h){var s=el('<div><input class="dt-search" type="search" maxlength="80" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+DT.search+'" aria-label="'+DT.search+'"/*tach3TheGioi2212*/></div>');
+  if(h){var s=el('<div><input class="dt-search" type="search" maxlength="80" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+DT.search+'" aria-label="'+DT.search+'"/*tach3TheGioi2212*/ autocomplete="off" data-kk0143="1"></div>');
     h.parentNode.insertBefore(s,h.nextSibling);
     /*kiemKhach2200: tim theo chu trong the viec, co loi bao khi khong thay*/
     var msg=el('<p class="dt-search-msg" aria-live="polite" style="display:none;font-weight:700"></p>');
@@ -220,7 +220,7 @@ document.addEventListener("click",function(ev){
   +'<p style="margin:0 0 10px">'+T.intro+'</p>'
   +'<div id="dhHoiThemMach"></div>'
   +'<label for="dhHoiThemText" style="font-weight:700">'+T.label+'</label>'
-  +'<textarea id="dhHoiThemText" rows="3" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #8a7a63;margin:6px 0" placeholder="'+T.ph+'"></textarea>'
+  +'<textarea id="dhHoiThemText" rows="3" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #8a7a63;margin:6px 0" placeholder="'+T.ph+'" autocomplete="off" data-kk0143="1"></textarea>'
   +'<div id="dhHoiThemBox"></div>'
   +'<button type="button" id="dhHoiThemBtn" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:12px;cursor:pointer">'+T.btn+'</button>';/*tach3TheGioi2212*/
  a.parentNode.insertBefore(panel,a.nextSibling);

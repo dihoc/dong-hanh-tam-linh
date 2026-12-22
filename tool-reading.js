@@ -556,7 +556,7 @@ function render(data){
     +'<p class="palmNote">'+tr("chipNote")+'</p>'/*kiemKhach1634: gia tren hang chip*/
     +sugs
     +'<label for="toolAsk" style="font-weight:700">'+tr("ownQuestion")+'</label>'
-    +'<textarea id="toolAsk" placeholder="'+tr("placeholder")+'"></textarea>'
+    +'<textarea id="toolAsk" placeholder="'+tr("placeholder")+'" autocomplete="off" data-kk0143="1"></textarea>'
     +'<div id="toolFuBox"></div>'
     +'<button class="palmBtn" id="toolAskBtn" type="button" style="margin-top:12px">'+tr("askBtn")+'</button>'
     +'<p class="palmNote">'+tr("priceNote")+'</p></div>';/*kiemKhach0328*/
