@@ -461,17 +461,48 @@
     var vtrack=stream.getVideoTracks?stream.getVideoTracks()[0]:null;
     function dropLive(){if(liveBox&&liveBox.parentNode)liveBox.remove();liveBox=null;}
     /* giong doc: thu may luan, hong thi video chu (khong chan xuat) */
-    function fetchVoice0706(attempt){
+    /*giongDoc0718: thay 07:18 van bao chua co giong doc. Hai goc: (1) may
+      doc tra WAV boc hai lop, iPhone giai ma hong; (2) doc ca doan dai mot
+      lan cham/het han. Nay tach tung canh ngan, thu lai 3 lan moi canh, va
+      tu go lop WAV thua cua ban may cu truoc khi giai ma.*/
+    function unwrapVoice0718(buf){
+      try{
+        var u=new Uint8Array(buf);
+        function tag(o){return String.fromCharCode(u[o],u[o+1],u[o+2],u[o+3]);}
+        if(u.length>74&&tag(0)==="RIFF"&&tag(44)==="RIFF"){
+          var out=new Uint8Array(u.length-30);
+          out.set(u.subarray(0,44),0);out.set(u.subarray(74),44);
+          var dv=new DataView(out.buffer);
+          dv.setUint32(4,out.length-8,true);dv.setUint32(40,out.length-44,true);
+          return out.buffer;
+        }
+      }catch(e){}
+      return buf;
+    }
+    function fetchVoice0718(text,attempt){
       var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},45000);
       return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl.signal,
-        headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script})})
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})})
         .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
         .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");return b;})
         .catch(function(e){clearTimeout(timer);
-          if(attempt<1)return new Promise(function(r){setTimeout(r,2000);}).then(function(){return fetchVoice0706(attempt+1);});
+          if(attempt<2)return new Promise(function(r){setTimeout(r,3000);}).then(function(){return fetchVoice0718(text,attempt+1);});
           return null;});
     }
-    var audioP=fetchVoice0706(0);
+    var audioP=(function(){
+      var parts=scenes.map(function(s){return s.text;}).filter(Boolean);
+      if(!parts.length)parts=[script];
+      var chain=Promise.resolve([]);
+      parts.forEach(function(part){
+        chain=chain.then(function(acc){
+          return fetchVoice0718(part,0).then(function(b){
+            if(!b)throw new Error("speak-part");
+            return b.arrayBuffer().then(function(buf){acc.push(unwrapVoice0718(buf));return acc;});
+          });
+        });
+      });
+      return chain.catch(function(){return null;});
+    })();
     audioP.then(function(audioBlob){
       var source=null,decoded0706=null;
       /*videoGhi0636: ghi co tieng ra tep rong thi tu ghi lai chi hinh, khong
@@ -584,7 +615,15 @@
         })(t0);
       }
       if(audioBlob&&actx0){
-        audioBlob.arrayBuffer().then(function(buf){return actx0.decodeAudioData(buf);})
+        Promise.all(audioBlob.map(function(buf){return actx0.decodeAudioData(buf.slice(0));}))
+        .then(function(buffers){
+          if(buffers.length===1)return buffers[0];
+          var rate=buffers[0].sampleRate,totalLen=0;
+          buffers.forEach(function(b){totalLen+=b.length;});
+          var joined=actx0.createBuffer(1,totalLen,rate),ch=joined.getChannelData(0),off=0;
+          buffers.forEach(function(b){ch.set(b.getChannelData(0),off);off+=b.length;});
+          return joined;
+        })
         .then(function(decoded){
           var resumed=actx0.resume?actx0.resume():Promise.resolve();
           return Promise.race([resumed,new Promise(function(r){setTimeout(r,2500);})]).then(function(){
