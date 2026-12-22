@@ -218,6 +218,7 @@ function model90(kind,story){/*doiA95: dung mo hinh bang du kien con ke theo thu
    +"; năm "+now.getFullYear()+" của con cộng ngày, tháng sinh với năm nay được "+pyRaw+", rút gọn là số "+py+" ("+(mean[py]||"")+")"
    +"; tháng "+(now.getMonth()+1)+"/"+now.getFullYear()+" này cộng số năm với số tháng được "+pmRaw+", rút gọn là số "+pm+" ("+(mean[pm]||"")+"). Thầy gắn ba con số ấy vào đúng việc con kể: nhịp năm và tháng này hợp với đường nào giữ được dự phòng và giấy tờ rõ ràng, thầy chốt đường ấy ở trên, con số không thay được số tiền thật.";
  }
+ if(kind==="cards")return "Ba lá soi đúng việc con kể: lá đầu là việc mới bắt đầu, chưa thay được giấy tờ; lá giữa là chỗ còn khuất, giấy tờ và lời hứa chưa ghi rõ; lá cuối nhắc con giữ tiền dự phòng trước khi quyết việc lớn. Ba lá không quyết thay số tiền, thầy chốt theo giấy tờ và hai dấu hiệu ở dưới.";/*doiC95v7: ba la soi giay to*/
  return "";
 }
 function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/calc du/giay to dung ten, bo generic+gan+lap*/
@@ -257,7 +258,7 @@ function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/c
    if(/chọn đường [AB]/.test(s)&&/Thầy chốt/.test(s)){chot95++;if(chot95>1)return false;}
    return true;}).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
- text=text.replace(/Thầy dặn con\s+Con /g,"Thầy dặn con: con ").replace(/Thầy dặn con\s+Cố lên/g,"Thầy dặn con: cố lên").replace(/(^|\n\n)\d+\.\s+(?=[A-ZÀ-Ỹ])/g,"$1")/*doiC95v5*//*doiC95: bo so thu tu mo coi*/
+ text=text.replace(/ngôi nhà con vừa kể/g,"việc con vừa kể").replace(/(^|\n\n)(?:\d+\.\s*)+(?=\n\n|$)/g,"$1").replace(/\s+(?:\d+\.\s*)+(?=Thầy nói thêm)/g," ").replace(/Thầy dặn con\s+Con /g,"Thầy dặn con: con ").replace(/Thầy dặn con\s+Cố lên/g,"Thầy dặn con: cố lên").replace(/(^|\n\n)\d+\.\s+(?=[A-ZÀ-Ỹ])/g,"$1")/*doiC95v7: runtime sai ho + so mo coi*//*doiC95: bo so thu tu mo coi*/
   .replace(/và điều kiện đổi chốt ở trên đã đủ và/g,"và")
   .replace(/xin giấy tờ và bảng thu chi/g,"xin "+giayTxt)
   .replace(/lương dư mỗi tháng vẫn nguyên/g,luong!==null&&chi!==null?("lương dư "+fmt95(luong-chi)+" triệu một tháng vẫn nguyên"):"phần lương dư mỗi tháng vẫn nguyên");
