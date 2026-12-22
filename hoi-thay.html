@@ -195,7 +195,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 body:not(.kb) .composer{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 body.kb .composer{bottom:0!important}
 </style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="dai-tu.css?v=20261222kiemKhach0427"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css may tinh*/body.homeApp{background:#FFFBF3!important}/*khachThuLuan1702 khoi phuc kiemKhach1928*/#log .msg{max-width:100%!important;background:#fff!important;color:#173831!important}<style>/*gonHoiThay2154: man dau gon, video nho, viec chinh truoc*/.stage{max-height:34dvh!important;aspect-ratio:16/10!important}.chipsNote{flex:1 1 100%;font-weight:700;color:#173831}details.gonPhu{margin:14px 0;border-top:1px solid #E4D9C4;padding-top:6px}details.gonPhu>summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:17px;color:#173831;cursor:pointer}#log .msg.old{display:none}#log.showHist .msg.old{display:block}#histBtn{min-height:52px;padding:8px 20px;margin:10px 0 2px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#A33E22;font-size:17px;font-weight:800;cursor:pointer}#histBtn[hidden]{display:none!important}</style></head><body class="homeApp">
-<main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Hỏi một việc của con</h1><p class="note" style="font-size:17px;line-height:1.55;color:#173831!important;margin:0 0 10px"><!--gonHoiThay2154-->Con kể một việc đang băn khoăn. <b>Lượt đầu miễn phí</b>, hỏi sâu thêm mỗi lượt 10 điểm. Điều con kể được gửi tới dịch vụ AI của Google để soạn câu trả lời.</p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
+<main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Hỏi một việc của con</h1><p class="note" style="font-size:17px;line-height:1.55;color:#173831!important;margin:0 0 10px"><!--gonHoiThay2154-->Con kể một việc đang băn khoăn. <b>Lượt đầu miễn phí</b>, hỏi thêm mỗi lượt 10 điểm, khách mới được tặng 30 điểm. Điều con kể được gửi riêng để thầy soạn câu trả lời, không hiện với ai khác. <!--khachThuLuan0738--></p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
   <section class="stage" aria-label="Vị thầy Đồng Hành">
     <img id="poster" class="still on" src="" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high"><script src="assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
     <img id="stillThreeQuarter" class="still" alt="" aria-hidden="true">
@@ -262,6 +262,8 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
 },true);</script>
   <p class="note" id="voiceNote"></p>
   <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
+  <!--khachThuLuan0738share: chia se + PDF/video ngay sau ket qua, khong nam trong muc gap Viec khac--><div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
+  <p style="margin:10px 0"><a class="dh-nap-trong" href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px">Nạp điểm</a></p><script>/*khachThuLuan0738: co bai luan roi nut Gui ghi gia hoi them tren chinh nut*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;function upd(){if(log.querySelector(".msg.teacher:not(.old)")){send.textContent="Gửi · hỏi thêm 10 điểm";send.setAttribute("aria-label","Gửi hỏi thêm, 10 điểm một lượt");}}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script>
   <details class="gonPhu" id="viecKhac"><summary>Việc khác: đăng nhập, hôm nay của con, riêng tư</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
@@ -270,7 +272,6 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <div id="todayBox" hidden></div>
   <section id="guestBox" style="background:#fffdf6;border:1px solid #ddd2bf;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
   <p class="note">Điều con kể được gửi tới dịch vụ AI của Google, tên là Gemini, để soạn câu trả lời cho con. Thầy không bán chuyện của con. Con đừng kể mật khẩu hay số giấy tờ quan trọng ở đây nhé. Vị thầy trên trang là trợ lý AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
-<div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
   </details>
 </main>
 <footer class="site" style="background:#FFFBF3;color:#3d554a;border-top:1px solid #E4D9C4;padding:14px 16px 18px;margin-top:18px;text-align:center"><!--kiemKhach0108: chan trang phap ly + khai bao AI nhu trang con khac-->
@@ -287,7 +288,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
     <input id="email" type="email" autocomplete="email" inputmode="email">
     <label for="password">Mật khẩu</label>
     <input id="password" type="password" autocomplete="current-password">
-    <div id="authMsg"></div>
+    <div id="authMsg" aria-live="polite"></div><!--kiemKhach1222-0732-->
     <div class="row">
       <button class="primary" id="loginBtn" type="button">Đăng nhập</button>
       <button id="registerBtn" type="button">Tạo tài khoản</button>

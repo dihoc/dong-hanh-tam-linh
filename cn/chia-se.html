@@ -123,7 +123,7 @@ footer:not(.site) a{color:#8c2f22!important;min-height:48px;display:inline-flex;
 <span id="copyThanks" aria-live="polite"></span>
 </div>
 </section>
-<p class="note" id="shareGuestNote" hidden style="max-width:640px;margin:14px auto 0;padding:0 16px">你还没登录，下面的分享链接还没带你的专属邀请码，朋友可免费试看，但老师还加不了邀请分。你 <a href="/cn/tai-khoan.html">登录让老师发专属邀请码</a> 。<!--kiemKhach0917: link khong rot dong le--></p><!--kiemKhach0643--><div data-dh-share="同行心灵 — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div><script>/*kiemKhach0643: chua dang nhap thi bao ro link tron*/try{if(!localStorage.getItem("dhtl_session")){document.getElementById("shareGuestNote").hidden=false;var _gt=document.getElementById("shareGuestTop");if(_gt)_gt.hidden=false;/*kiemKhach0116*/var _sg=document.getElementById("shareSendGuestNote");if(_sg)_sg.hidden=false;/*kiemKhach1207*//*kiemKhach1416: chua dang nhap khoa o gui link + nut Gui, khong de dan link xong moi bi bao*/var _sl=document.getElementById("shareLink"),_sb=document.getElementById("sendLinkBtn");if(_sl){_sl.disabled=true;_sl.placeholder="先登录再把链接贴到这里";}if(_sb){_sb.disabled=false;_sb.textContent="登录提交链接";_sb.style.setProperty('background','#A33E22','important');_sb.style.setProperty('color','#fff8ec','important');_sb.style.setProperty('cursor','pointer','important');}/*kiemKhach1610: nut ghi dang nhap thi bam phai di dang nhap, khong de nut chet; o dan link van khoa*//*kiemKhach0917: sao chep link tron phai canh bao chua kem ma moi*/new MutationObserver(function(){var m=document.querySelector("[data-dh-share-msg]");if(m&&m.textContent.indexOf("已复制链接")===0&&m.textContent.indexOf("还没带邀请码")<0)m.textContent+=" 这个链接还没带你的专属邀请码，老师还加不了邀请分。";}).observe(document.body,{childList:true,subtree:true,characterData:true});}}catch(e){}</script>
+<p class="note" id="shareGuestNote" hidden style="max-width:640px;margin:14px auto 0;padding:0 16px">你还没登录，下面的分享链接还没带你的专属邀请码，朋友可免费试看，但老师还加不了邀请分。你 <a href="/cn/tai-khoan.html">登录让老师发专属邀请码</a> 。<!--kiemKhach0917: link khong rot dong le--></p><!--kiemKhach0643--><div data-dh-share="同行心灵 — 每天一支免费签，来看看：" style="max-width:640px;margin:18px auto;padding:0 16px"></div><script>/*kiemKhach0643: chua dang nhap thi bao ro link tron*/try{if(!localStorage.getItem("dhtl_session")){document.getElementById("shareGuestNote").hidden=false;var _gt=document.getElementById("shareGuestTop");if(_gt)_gt.hidden=false;/*kiemKhach0116*/var _sg=document.getElementById("shareSendGuestNote");if(_sg)_sg.hidden=false;/*kiemKhach1207*//*kiemKhach1416: chua dang nhap khoa o gui link + nut Gui, khong de dan link xong moi bi bao*/var _sl=document.getElementById("shareLink"),_sb=document.getElementById("sendLinkBtn");if(_sl){_sl.disabled=true;_sl.placeholder="先登录再把链接贴到这里";}if(_sb){_sb.disabled=false;_sb.textContent="登录提交链接";_sb.style.setProperty('background','#A33E22','important');_sb.style.setProperty('color','#fff8ec','important');_sb.style.setProperty('cursor','pointer','important');}/*kiemKhach1610: nut ghi dang nhap thi bam phai di dang nhap, khong de nut chet; o dan link van khoa*//*kiemKhach0917: sao chep link tron phai canh bao chua kem ma moi*/new MutationObserver(function(){var m=document.querySelector("[data-dh-share-msg]");if(m&&m.textContent.indexOf("已复制链接")===0&&m.textContent.indexOf("还没带邀请码")<0)m.textContent+=" 这个链接还没带你的专属邀请码，老师还加不了邀请分。";}).observe(document.body,{childList:true,subtree:true,characterData:true});}}catch(e){}</script>
 </main>
 <footer class="site"><p class="dh-lll1213" style="font-weight:700;font-size:16px;margin:10px 0 2px"><!--kiemKhach0428-->lll.vn — 倾听 · 解读 · 心安</p><div>
 <p><!--kiemKhach2344--><a href="/cn/article/">文章</a> · <a href="/cn/about.html">关于我们</a> · <a href="/cn/privacy.html">隐私</a> · <a href="/cn/terms.html">条款</a> · <a href="/cn/refund.html">点数退款</a></p>
@@ -135,7 +135,7 @@ footer:not(.site) a{color:#8c2f22!important;min-height:48px;display:inline-flex;
 var server=null,syncFail1516=false;/*kiemKhach1516*/
 function $(id){return document.getElementById(id)}
 function shareCode(){/*kiemKhach2253: khong tu che ma moi phia may khach, chi ma may chu cap*/try{return localStorage.getItem('dhtl_invite_code')||''}catch(e){return ''}}
-function inviteLink(){return server?'https://lll.vn/?moi='+encodeURIComponent(server.code)+'&chu-de=chung#hoi':'https://lll.vn/'}
+function inviteLink(){/*kiemKhach1222-0745*/return server?'https://lll.vn/cn/?moi='+encodeURIComponent(server.code)+'&chu-de=chung#hoi':'https://lll.vn/cn/'}
 function sessionTok(){try{return localStorage.getItem('dhtl_session')}catch(e){return null}}
 function accountInfo(){try{return JSON.parse(localStorage.getItem('dhtl_account')||'null')}catch(e){return null}}
 function apiCall(path,body){var tok=sessionTok();var _c1338=new AbortController();setTimeout(function(){_c1338.abort();},15000);/*kiemKhach1338: han cho mang*/
@@ -147,7 +147,7 @@ function render(){
  var a=accountInfo(),ab=$('authBtn');
  if(sessionTok()&&a&&a.email)ab.textContent='你的账户 · '+a.email+(typeof a.points==='number'?' · '+a.points+' 点':'');
  else if(sessionTok())ab.textContent='你的账户';else ab.textContent='你的账户';/*kiemKhach1818: dang xuat khong de email/diem tai khoan cu tren trang*/
- if(server)$('shareStats').textContent='本月你已得 '+server.monthEarned+'/'+server.monthCap+' điểm từ chia sẻ và mời bạn bè. Con đã mời '+server.invitedCredited+' người bạn mới xem xong lượt đầu.'+(server.sharesPending?' 老师正在看 '+server.sharesPending+' bài của con.':'');
+ if(server)$('shareStats').textContent='本月你已得 '+server.monthEarned+'/'+server.monthCap+' 点，来自分享和邀请朋友。你已邀请 '+server.invitedCredited+' 位新朋友看完首问。'+(server.sharesPending?' 老师正在看 '+server.sharesPending+' 篇你的帖子。':'');
  else if(!sessionTok())$('shareStats').textContent='提交链接前先登录，老师把点加到你的账户，换设备也不丢。';
 }
 function so1644(x){return (typeof x==='number'&&isFinite(x)&&x>=0)?x:0}/*kiemKhach1644: thong ke/so du sai kieu khong hien undefined/NaN*/
@@ -158,7 +158,7 @@ function sync(){var t1644=sessionTok();if(!t1644){render();return}
    if(typeof d.balance==='number'&&isFinite(d.balance)&&d.balance>=0){var a=accountInfo()||{};a.points=d.balance;localStorage.setItem('dhtl_account',JSON.stringify(a))}}catch(e){}render()}
  else{syncFail1516=true;render()}}).catch(function(){if(sessionTok()===t1644){syncFail1516=true;render()}})}
 window.dhCardTxt=function(k){var L='vi';L='vi'
-var T={vi:{tag:'说你的事，老师陪你听',invite:'Mã mời: ',
+var T={vi:{tag:'说你的事，老师陪你听',invite:'邀请码：',
 ai:'',
 cta:'你也想听一句轻柔的提示吗？免费试看，不用注册。',
 calm:'慢慢来。难事往往在你不急时慢慢变清楚。',
@@ -292,13 +292,13 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;if(!sessio
  var link=$('shareLink').value.trim(),pl=platformOf(link),msg=$('shareCredit');
  /*kiemKhach2253: mot loi duy nhat va cuon toi loi bao, khong de loi duoi man hinh*/
  var badLink=function(){$('shareLink').setAttribute('aria-invalid','true');$('shareLink').style.setProperty('border','3px solid #A33E22','important')};/*kiemKhach1318: link trong/sai vien do dung o nhu moi form*/
- if(!link){badLink();/*kiemKhach2253b: mot loi duy nhat, an ghi chu tinh*/$('shareStats').textContent='';msg.textContent='Con dán link bài đăng của con vào ô trên trước nhé.';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}
+ if(!link){badLink();/*kiemKhach2253b: mot loi duy nhat, an ghi chu tinh*/$('shareStats').textContent='';msg.textContent='请先把你的帖子链接粘贴到上面的框里。';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}
  if(!pl){badLink();msg.textContent='这个链接老师认不出是 Facebook、TikTok 还是 YouTube。请核对。';msg.scrollIntoView({behavior:'smooth',block:'center'});$('shareLink').focus();return}/*kiemKhach0231: bao link sai truoc, dang nhap sau*/
- if(!sessionTok()){msg.innerHTML='Con hãy <a href="/cn/tai-khoan.html">登录账户</a> ，老师把点加到你的账户。登录后把这个链接重新发给老师。';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(!sessionTok()){msg.innerHTML='请<a href="/cn/tai-khoan.html">登录账户</a> ，老师把点加到你的账户。登录后把这个链接重新发给老师。';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
  sb.disabled=true;var linkGui1644=link,tokGui1818=sessionTok();/*kiemKhach1818: chup tai khoan luc gui link*//*kiemKhach1644: chup link luc gui, sua link trong luc cho khong gan ket qua cu cho link moi*/msg.textContent='老师正在看你的帖子，请稍等…';
  apiCall('/share/claim',{url:/^https?:\/\//i.test(link)?link:'https://'+link})/*kiemKhach1516*/.then(function(d){if(sessionTok()!==tokGui1818){sb.disabled=false;server=null;msg.textContent='设备上的账户刚变更，老师不在这里显示之前账户的结果。在你的账户里查看。';render();sync();return}/*kiemKhach1818*/
-  if(d&&d.ok&&d.status==='credited')msg.textContent=(typeof d.points==='number'&&isFinite(d.points)&&d.points>0)?'谢谢你分享喜悦。老师已加 '+d.points+' 点进你的账户了。'+((typeof d.monthEarned==='number'&&isFinite(d.monthEarned)&&typeof d.cap==='number'&&isFinite(d.cap))?' 本月你已得 '+d.monthEarned+'/'+d.cap+' điểm từ chia sẻ và mời bạn bè.':''):'谢谢你分享喜悦。老师已加 点进你的账户了。';/*kiemKhach1818: so phan hoi sai kieu khong hien undefined/NaN*/
-  else if(d&&d.ok&&d.status==='pending')msg.textContent='老师已收到你的链接。老师还不能自动查看，可能帖子未公开或没带你的邀请链接。老师会人工查看，通常24小时内，达标就加 '+(pl==='facebook'?5:30)+' điểm vào tài khoản của con.';
+  if(d&&d.ok&&d.status==='credited')msg.textContent=(typeof d.points==='number'&&isFinite(d.points)&&d.points>0)?'谢谢你分享喜悦。老师已加 '+d.points+' 点进你的账户了。'+((typeof d.monthEarned==='number'&&isFinite(d.monthEarned)&&typeof d.cap==='number'&&isFinite(d.cap))?' 本月你已得 '+d.monthEarned+'/'+d.cap+' 点，来自分享和邀请朋友。':''):'谢谢你分享喜悦。老师已加 点进你的账户了。';/*kiemKhach1818: so phan hoi sai kieu khong hien undefined/NaN*/
+  else if(d&&d.ok&&d.status==='pending')msg.textContent='老师已收到你的链接。老师还不能自动查看，可能帖子未公开或没带你的邀请链接。老师会人工查看，通常24小时内，达标就加 '+(pl==='facebook'?5:30)+' 点到你的账户。';
   else if(d&&d.error==='duplicate')msg.textContent='这篇帖子已提交过，每篇只算一次。';
   else if(d&&d.error==='gone')msg.textContent='老师打开这个链接看不到帖子了。请核对帖子是否还公开。';
   else if(d&&d.error==='rate_limit')msg.textContent='今天你提交了很多链接，老师暂停接收以便细看。明天再继续提交。';
@@ -307,7 +307,7 @@ $('sendLinkBtn').onclick=function(){var sb=this;if(sb.disabled)return;if(!sessio
   sb.disabled=false;sync();
  }).catch(function(){sb.disabled=false;if(sessionTok()!==tokGui1818){server=null;msg.textContent='设备上的账户刚变更，老师不在这里显示之前账户的结果。在你的账户里查看。';render();sync();return}msg.textContent='老师此刻还没连上。等几分钟再试。'});/*kiemKhach1818*/
 };
-$('copyInviteBtn').onclick=function(){if(!server){$('copyThanks').innerHTML='Con <a href="/cn/tai-khoan.html">đăng nhập</a> ，老师发专属邀请码，你复制发给朋友才加分。';$('copyThanks').scrollIntoView({behavior:'smooth',block:'center'});return}
+$('copyInviteBtn').onclick=function(){if(!server){$('copyThanks').innerHTML='请<a href="/cn/tai-khoan.html">登录</a> ，老师发专属邀请码，你复制发给朋友才加分。';$('copyThanks').scrollIntoView({behavior:'smooth',block:'center'});return}
  var done=function(){$('copyThanks').textContent='已复制。发给朋友吧，对方免费试看，不用注册。'};
  var fallback=function(){var ta=document.createElement('textarea');ta.value=inviteLink();document.body.appendChild(ta);
   ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();

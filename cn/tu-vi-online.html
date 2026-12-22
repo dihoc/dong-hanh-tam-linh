@@ -166,7 +166,7 @@ main>.reassure,#laSoBox .reassure{font-size:17px;line-height:1.6;color:#4a3f30!i
 <h1>你的命盘</h1>
 <p class="sub">告诉老师你的出生年月日时，老师排盘并用平实的话解读。</p><p class="reassure" style="text-align:left">首次排盘免费。就命盘追问老师每轮10点，价格写在提问按钮上。账户里的深度解读卡按深度10到80点，每张卡都写明价格。新用户注册赠送30点。</p><!--kiemKhach0905-->
 <p class="reassure" style="text-align:left">先告诉老师这张命盘是看谁的，免得把人弄混。</p>
-<button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'Ẩn báo cáo mẫu · Không trừ điểm':'Xem báo cáo mẫu · Không trừ điểm'" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">看样本报告 · 不扣点</button>
+<button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'隐藏样本报告 · 不扣点':'查看样本报告 · 不扣点'/*kiemKhach1222-0938*/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">看样本报告 · 不扣点</button>
 <section id="samplePanel" hidden aria-label="样本报告（简版）" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">样本报告（简版）— 你的命盘</h2><p><i>这是样本，让你先看老师怎么写，不是你的结果。看样本不扣点。正式版依据你自己的情况，比样本更长、更细。</i></p><p><b>样本总览：</b> 样本里的人坚韧，选对同行者后越往后越稳。</p><p><b>工作：</b> 适合专业深的工作，走长线比不断换方向好。</p><p><b>钱财：</b> 守住消费纪律，钱来得慢而稳；避免只因面子借钱出去。</p><p><b>家庭：</b> 家是恢复力气的地方，也是要学着说出自己需求的地方。</p><p>正式版按你的出生日期、时辰和出生地排盘，逐领域、逐阶段细解，比这份简版样本长得多。</p></section>
 <section class="card" id="laSoBox">
 <form id="lsForm">
@@ -214,7 +214,7 @@ if(!(yy>=1900)||dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd||
 var dd=+f.day.value,mm=+f.month.value,yy=+f.year.value,msg=document.getElementById('lsDateMsg');
 if(dd&&mm&&yy&&typeof solarToLunar==='function'){function pad(n){return ('0'+n).slice(-2)}
 if(lunar){var found=null;for(var k=0;k<500;k++){var dt=new Date(yy-1,11,1+k);var l=solarToLunar(dt.getDate(),dt.getMonth()+1,dt.getFullYear());if(l.day===dd&&l.month===mm&&l.year===yy&&!!l.leap===!!(f.leap&&f.leap.checked)){found=dt;break}}
-msg.style.color=found?'#2e5b23':'#8c2f22';msg.textContent=found?('你的出生日期：农历 '+pad(dd)+'/'+pad(mm)+'/'+yy+((f.leap&&f.leap.checked)?'闰':'')+'，即公历 '+pad(found.getDate())+'/'+pad(found.getMonth()+1)+'/'+found.getFullYear()+'. Con kiểm lại giúp thầy, đúng rồi mới bấm lập lá số nhé.'):'Ngày âm lịch này chưa có thật con ạ, có thể tháng đó chỉ có 29 ngày hoặc năm đó không có tháng nhuận như con đánh dấu. Con kiểm lại giúp thầy nhé.';}
+msg.style.color=found?'#2e5b23':'#8c2f22';msg.textContent=found?('你的出生日期：农历 '+pad(dd)+'/'+pad(mm)+'/'+yy+((f.leap&&f.leap.checked)?'闰':'')+'，即公历 '+pad(found.getDate())+'/'+pad(found.getMonth()+1)+'/'+found.getFullYear()+'。请你核对，确认无误后再点排命盘。'):'这个农历日期并不存在，那个月可能只有29天，或那一年没有你勾选的闰月。请你再核对。';}
 else{var l2=solarToLunar(dd,mm,yy);msg.style.color='#2e5b23';msg.textContent='你的出生日期：公历 '+pad(dd)+'/'+pad(mm)+'/'+yy+'，即农历 '+pad(l2.day)+'/'+pad(l2.month)+'/'+l2.year+(l2.leap?'闰':'')+'.';}}}
 f.calendar.forEach(function(r){r.addEventListener('change',sync)});if(f.leap)f.leap.addEventListener('change',sync);sync();})();</script>
 <div class="hourRow"><label>按时段填出生时间<select name="hourChi"></select></label></div>
@@ -278,7 +278,7 @@ f.calendar.forEach(function(r){r.addEventListener('change',sync)});if(f.leap)f.l
 <p class="reassure" id="lsExplain" hidden style="text-align:left">命盘中间格子里的字是命盘的专有名称，你不用记。老师在下面用平实的话解读。每格写的年龄段是该格的十年阶段，不是预测你活多久。</p><div id="laSoOut" style="scroll-margin-top:12px" aria-live="polite"><p>在上面填出生日、月、年，再点「为我排盘」。命盘出现后，点每个格子可以看得更清楚。</p></div>
 <a class="askBtn" id="askBtn" href="/cn/hoi-thay.html" style="display:none">就这张命盘问老师 · 首问免费，追问10点</a><p class="khachThuLuan0158" style="text-align:center;margin:8px 0"><a class="dh-nap-trong" href="/cn/diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">充值点数</a></p><style>/*khachThuLuan0158*/html{scroll-padding-bottom:150px}#lsForm .bigBtn,#lsForm .segRow,#lsForm .seg{scroll-margin-bottom:150px}</style>
 </section>
-<div data-dh-share="同行心灵 — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
+<div data-dh-share="同行心灵 — 每天一支免费签，来看看：" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
 </main>
 <footer><p class="dh-lll1213" style="font-weight:700;font-size:16px;margin:10px 0 2px"><!--kiemKhach0428-->lll.vn — 倾听 · 解读 · 心安</p><nav aria-label="法律信息" style="display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center"><!--qt73co--><a href="/cn/article/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">文章</a><a href="/cn/about.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">关于我们</a><a href="/cn/privacy.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">隐私</a><a href="/cn/terms.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">条款</a><a href="/cn/refund.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">点数退款</a></nav><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">本站内容由人工智能协助撰写，仅供参考。</p></footer>
 <script src="/ui.js?v=20261222tach3TheGioi2212" data-base="/cn/" defer></script><script src="/assets/teacher/lunar.js?v=20261219b"></script><script src="/base.js?v=20261222tach3TheGioi2212"></script><script src="/tuvi-page.js?v=20261222khachThuLuan0218"></script>
@@ -346,9 +346,9 @@ if(typeof document!=="undefined")(function(){
   else if(chk.reason==="range-missing")reasons.push("你不确定出生时辰，又没写清记得的时段，所以老师先不排盘、不替你猜时辰。");
   if(tzUnknown)reasons.push("你不清楚出生地时区。如果出生时间要换算成越南时间而老师不知道原始时区，命盘可能偏时辰段，所以老师先不对依赖这个时间的部分下结论。");
   var out=document.getElementById("laSoOut");
-  if(out){out.style.display="";out.innerHTML="<h3>Thầy chưa lập lá số vội</h3>"
+  if(out){out.style.display="";out.innerHTML="<h3>老师先不急着排命盘</h3>"
    +reasons.map(function(r){return "<p>"+r+"</p>";}).join("")
-   +"<p>Con đi tiếp một trong hai đường này nhé: <b>một</b>, xác minh lại giờ sinh hoặc múi giờ nơi sinh (giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh; sinh ở Việt Nam thì chọn lại múi giờ Việt Nam UTC+7 ở ô trên) rồi lập lại; <b>hai</b>, <a href=\"hoi-thay.html\">不用命盘问老师担心的事 · 首问免费，追问10点</a>，把记得的线索说给老师听，老师陪你解眼前的事。</p>";}
+   +"<p>接下来走两条路中的一条：<b>一</b>，再核对出生时间或出生地时区（出生证明、问母亲或出生时在场的人；在越南出生就在上面重新选越南时间 UTC+7），然后重新排；<b>二</b>，<a href=\"hoi-thay.html\">不用命盘问老师担心的事 · 首问免费，追问10点</a>，把记得的线索说给老师听，老师陪你解眼前的事。</p>";}
   var ask=document.getElementById("askBtn");if(ask)ask.style.display="none";
   /*kiemKhach1215: vien do dung o sai, con tro toi o dau tien*/
   var badEls=[];

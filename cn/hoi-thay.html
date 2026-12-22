@@ -264,7 +264,7 @@ function __dhGrow0018(){if(!__dhInput0018)return;__dhInput0018.style.height="aut
 if(__dhInput0018){__dhInput0018.addEventListener("input",function(){__dhGrow0018();__dhInput0018.style.border="";__dhInput0018.removeAttribute("aria-invalid");});}
 if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefault();
   var t=__dhInput0018?__dhInput0018.value.trim():"";
-  if(!t){__dhMsg0018("说一件心里 vướng的事，然后点发送。");if(__dhInput0018){__dhInput0018.style.border="3px solid #b3261e";__dhInput0018.setAttribute("aria-invalid","true");__dhInput0018.focus();}return;}
+  if(!t){__dhMsg0018("说一件心里纠结的事，然后点发送。/*kiemKhach1222-0928*/");if(__dhInput0018){__dhInput0018.style.border="3px solid #b3261e";__dhInput0018.setAttribute("aria-invalid","true");__dhInput0018.focus();}return;}
   if(window.__dhAskReady2326)return; /* script chinh da gan onsubmit, de no xu ly tiep */
   if(__dhCho0018)return; __dhCho0018=1;
   __dhMsg0018("老师正在打开页面，请稍等。你写的话原样留在框里，首问免费，不扣点。");
@@ -285,7 +285,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <div id="todayBox" hidden></div>
   <section id="guestBox" style="background:#fffdf6;border:1px solid #ddd2bf;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
   <p class="note">你说的话会发送到 Google 的人工智能服务 Gemini，为你撰写回复。老师不会出售你的事。请不要在这里说密码或重要证件号码。本页的老师是人工智能助手，不能代替医生、心理专家或你的亲人。</p>
-<div data-dh-share="同行心灵 — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
+<div data-dh-share="同行心灵 — 每天一支免费签，来看看：" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
   </details>
 </main>
 <footer class="site" style="background:#FFFBF3;color:#3d554a;border-top:1px solid #E4D9C4;padding:14px 16px 18px;margin-top:18px;text-align:center"><!--kiemKhach0108: chan trang phap ly + khai bao AI nhu trang con khac-->
@@ -302,7 +302,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
     <input id="email" type="email" autocomplete="email" inputmode="email">
     <label for="password">密码</label>
     <input id="password" type="password" autocomplete="current-password">
-    <div id="authMsg"></div>
+    <div id="authMsg" aria-live="polite"></div><!--kiemKhach1222-0732-->
     <div class="row">
       <button class="primary" id="loginBtn" type="button">登录</button>
       <button id="registerBtn" type="button">创建账户</button>
@@ -727,7 +727,7 @@ function renderSubjectCard(){
   detail=sn.basis||sn.summary||"";
  }else{
   title="老师记得你的出生年月日时";
-  detail="你告诉老师的出生日期："+pr.day+"/"+pr.month+"/"+pr.year+(pr.hour==null?", chưa rõ giờ sinh":"，出生时间"+pr.hour+" 点")+".";
+  detail="你告诉老师的出生日期："+pr.day+"/"+pr.month+"/"+pr.year+(pr.hour==null?",出生时间未明":"，出生时间"+pr.hour+" 点")+"。";
  }
  card.innerHTML="";
  const h=document.createElement("div");h.style.cssText="font-weight:800;font-size:18px;margin-bottom:6px";h.textContent=title;card.appendChild(h);
@@ -746,7 +746,7 @@ function renderSubjectCard(){
   renderSubjectCard();
   addMsg("model","老师已解除那份资料的关联。不会再用那个人的资料回答你。");
  },false);
- const a=document.createElement("a");a.href="/cn/tu-vi-online.html";a.textContent="Xem cho người khác";
+ const a=document.createElement("a");a.href="/cn/tu-vi-online.html";a.textContent="为别人看";
  a.style.cssText="flex:1 1 150px;min-height:52px;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:10px;background:#fff;color:#2b2118;border:1.5px solid #8c2f22;text-decoration:none";
  row.appendChild(a);card.appendChild(row);
 }
@@ -812,7 +812,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   setState(/(xem|gieo|quẻ|hai số)/i.test(text)&&/\d+\D+\d+/.test(text)?"casting":"thinking");
   $("send").disabled=true;
   const wait=addMsg("model","");
-  wait.innerHTML="Thầy đang lắng nghe, con chờ thầy một chút <span class=\"typing\"><i></i><i></i><i></i></span>";
+  wait.innerHTML="老师正在听你说，请稍等 <span class=\"typing\"><i></i><i></i><i></i></span>";
   let reply="",fillerPlay=null,replyQue=null,serverBusy=false;/*kiemKhach1148*/
   /* Sesame rhythm: if thinking takes >900ms, a short natural
      acknowledgement (prefetched, cached) fills the silence while the
@@ -851,8 +851,8 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       if(history.length&&history[history.length-1].role==="user")history.pop();
       const m=addMsg("model","");
       m.innerHTML=d.error==="insufficient"
-        ?"你还剩 "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"diem.html\">进入点数栏目</a>"
-        :"Con đăng nhập giúp thầy nhé, khách mới được 赠送30点 để hỏi thêm, hỏi được 3 lượt. <a href=\"tai-khoan.html\">登录 / 注册</a>";
+        ?"你还剩 "+(typeof d.balance==="number"?d.balance:0)+" 点，不够这一轮追问的10点。去点数栏目看余额、领免费点数，再接着问老师。 <a href=\"diem.html\">进入点数栏目</a>"
+        :"请登录，新客人赠送30点，可追问3轮。 <a href=\"tai-khoan.html\">登录 / 注册</a>";
       if(typeof d.balance==="number"){try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}
       m.style.scrollMarginTop="16px";requestAnimationFrame(()=>m.scrollIntoView({behavior:"smooth",block:"start"}));/*kiemKhach1238*/
       if(fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;fu.card.scrollIntoView({behavior:"smooth",block:"center"});}
@@ -937,18 +937,18 @@ let fuPendingRef=null;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true;
     res.hidden=false;
-    res.innerHTML='<div class="xamCard"><span class="xamNo">Xăm số '+st.so+'</span>'
-      +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
+    res.innerHTML='<div class="xamCard"><span class="xamNo">签号 '+st.so+'</span>'
+      +'<span class="xamHang hang-'+st.hang+'">签级 '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
-      +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
+      +'<div class="xamTich"><b>典故：'+escX(st.ten)+'。</b> '+escX(st.tich)+'</div></div>'
       +'<div class="xamRead">'+escX(d.reading)+'</div>'
-      +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>';
+      +'<button type="button" id="xamFuBtn">就这支签追问老师 · 10点</button>';
     msg.textContent=already
       ? "这是你今天的签。明天再来，老师送你新签。"
       : "这是你今天的签。明天再来，老师送你新签。";
     $("xamFuBtn").onclick=()=>{
       const b=$("xamFuBtn");b.remove();
-      history.push({role:"user",text:"你刚求到签号"+st.so+" hạng "+st.hangTen+"，问今日时运。"});
+      history.push({role:"user",text:"你刚求到签号"+st.so+"，签级"+st.hangTen+"，问今日时运。"});
       history.push({role:"model",text:d.reading});
       log.hidden=false;
       const card=addFollowupCard(null,null);
@@ -1012,28 +1012,28 @@ function addFollowupCard(queNums,prevFu){
   let bal=null;try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(syncToken2008()&&a&&typeof a.points==="number")bal=a.points;}catch(e){}/*kiemKhach2008*/
   const sugg=["这件事什么时候该进，什么时候该慢？","这件事里我最需要留意谁？","这周我先做什么？"];
   const needLogin=!syncToken2008();/*kiemKhach2008*/
-  card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
+  card.innerHTML='<div style="font-weight:800;margin-bottom:6px">你还想追问老师什么？</div>'
    +(needLogin?'<div class="fuLoginBox" style="background:#FFF3D6/*kiemKhach1458: hop tu mang nen kem dac*/;border:2.5px solid #d9a94f;border-radius:14px;padding:18px 16px;margin:4px 0 14px;text-align:center;box-shadow:0 0 0 4px rgba(217,169,79,.14)">'
-   +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#173831;margin-bottom:8px">Đăng nhập để xem tiếp</div><!--kiemKhach1458-->'
-   +'<div style="font-size:17px;line-height:1.55;color:#2b2118;margin-bottom:14px">Con đăng nhập hoặc đăng ký giúp thầy nhé. Khách mới được thầy tặng <b style="color:#A33E22">30 điểm</b><!--kiemKhach1458-->, hỏi thêm được 3 lượt. Câu con đang hỏi thầy giữ nguyên, đăng nhập xong con quay lại hỏi tiếp ngay.</div>'
+   +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#173831;margin-bottom:8px">登录后继续看</div><!--kiemKhach1458-->'
+   +'<div style="font-size:17px;line-height:1.55;color:#2b2118;margin-bottom:14px">请登录或注册。新客人老师赠 <b style="color:#A33E22">30点</b><!--kiemKhach1458-->，可追问3轮。你正在问的事原样保留，登录后回来马上接着问。</div>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
-   +'<a class="fuLoginBtn" href="/cn/tai-khoan.html?ve=hoi-thay.html&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Đăng nhập</a>'
-   +'<a class="fuLoginBtn" href="/cn/tai-khoan.html?ve=hoi-thay.html&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Đăng ký mới · tặng 30 điểm</a>'
+   +'<a class="fuLoginBtn" href="/cn/tai-khoan.html?ve=hoi-thay.html&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">登录</a>'
+   +'<a class="fuLoginBtn" href="/cn/tai-khoan.html?ve=hoi-thay.html&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">新注册 · 赠30点</a>'
    +'</div></div>':"")
-   +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
+   +'<div style="font-size:15px;margin-bottom:10px">每轮追问扣 <b>10点</b>。新客人赠30点，可追问3轮。'
    +(prevFu&&prevFu.charged?" 已扣10点。":"")
-   +(bal!==null?" 你还剩 <b>"+bal+" điểm</b>.":"")+'</div>'
+   +(bal!==null?" 你还剩 <b>"+bal+"点</b>。":"")+'</div>'
    +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
    +'<textarea class="fuText" rows="2" maxlength="1200" aria-label="或自己问最纠结的事" placeholder="或自己问最纠结的事…" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<div class="fuConfirm" hidden style="background:#fffdf6;color:#2b2118;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin-bottom:8px">'
-   +'<div style="font-weight:800;font-size:17px;margin-bottom:6px;color:#2b2118">Con xem lại trước khi gửi nhé</div>'
+   +'<div style="font-weight:800;font-size:17px;margin-bottom:6px;color:#2b2118">发送前请再看一遍</div>'
    +'<div class="fuConfirmQ" style="font-size:17px;line-height:1.55;color:#2b2118;background:#fff;border:1px solid #ddd2bf;border-radius:10px;padding:10px 12px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word"></div>'
    +'<div class="fuConfirmCost" style="font-size:16px;line-height:1.55;color:#2b2118;margin-bottom:12px"></div>'
-   +'<button type="button" class="fuConfirmSend" style="display:block;width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer;margin-bottom:8px">Gửi hỏi thầy</button>'
-   +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">Sửa câu hỏi</button>'
+   +'<button type="button" class="fuConfirmSend" style="display:block;width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer;margin-bottom:8px">发送给老师</button>'
+   +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">修改问题</button>'
    +'</div>'
-   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">追问老师 · 10点</button>';
   const savePending=q=>{try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"/cn/hoi-thay.html",ts:Date.now()}));}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
@@ -1089,11 +1089,11 @@ function addFollowupCard(queNums,prevFu){
       fuMsgEl.textContent="老师此刻还看不到你的点数，所以还没发送问题，也没扣点。请再点追问老师。";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     if(balNow<10){
-      fuMsgEl.innerHTML="Con còn "+balNow+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Câu hỏi của con thầy vẫn giữ nguyên ở ô dưới. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"diem.html\">进入点数栏目</a>";
+      fuMsgEl.innerHTML="你还剩 "+balNow+" 点，不够这一轮追问的10点。你的问题原样留在下面框里。去点数栏目看余额、领免费点数，再接着问老师。 <a href=\"diem.html\">进入点数栏目</a>";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     confirmQ=q;confirmTk=sendTk2008;/*kiemKhach2008*/
     card.querySelector(".fuConfirmQ").textContent=q;
-    card.querySelector(".fuConfirmCost").innerHTML="这一轮扣 <b>10 điểm</b>. 你还剩 <b>"+balNow+" 点</b>，发送后你还剩 <b>"+(balNow-10)+" điểm</b>.";
+    card.querySelector(".fuConfirmCost").innerHTML="这一轮扣 <b>10点</b>。你还剩 <b>"+balNow+"点</b>，发送后你还剩 <b>"+(balNow-10)+"点</b>。";
     fuMsgEl.textContent="";
     fuBtn.style.display="none";
     card.querySelectorAll(".fuSugg").forEach(b=>b.style.display="none");
@@ -1135,7 +1135,7 @@ function addFollowupCard(queNums,prevFu){
 }
 function saveGuest(){if(syncToken2008())return;/*kiemKhach2008*/if(guestNoSave()){try{localStorage.removeItem("dhtl_guest_history");}catch(e){}return;}try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}renderGuestBox();}
 
-window.__dhAskReady2326=1;/*khachThuLuan2326*/$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t){var m=$("composerMsg");if(m){m.textContent="说一件心里 vướng的事，然后点发送。";m.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0101*/
+window.__dhAskReady2326=1;/*khachThuLuan2326*/$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t){var m=$("composerMsg");if(m){m.textContent="说一件心里纠结的事，然后点发送。/*kiemKhach1222-0928*/";m.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0101*/
   if(!isCrisis(t)&&t.split(/\s+/).filter(Boolean).length<4){var m2=$("composerMsg");if(m2){m2.textContent="请再多说一点：什么事让你纠结、从什么时候、你在犹豫什么。说满一句话再点发送，老师紧贴你的事回答。";m2.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0905*/
   if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("老师在读你打的字。");}
   if(busy){setTalkStatus("老师正在回答，请稍等。");return;}
@@ -1413,11 +1413,11 @@ function queFigure(q){
    +'<div style="font-weight:800;font-size:15px">'+h.nhan+'</div>'
    +'<div style="font-size:13px;color:#5a4a38;margin-bottom:6px">'+h.ten+'</div>'
    +'<div style="padding-right:12px">'+lines+'</div>'
-   +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"Thuận":"Lưu ý")+'</div></div>';
+   +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"顺":"留意")+'</div></div>';
  }
  return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="过去现在未来三阶段">'
   +col(q.chu)+col(q.ho)+col(q.bien)+'</div>'
-  +'<p class="note">Chấm đỏ là chỗ đang chuyển. Xanh là thuận, đỏ là chỗ cần lưu ý.</p>';
+  +'<p class="note">红点是正在变化处。绿色是顺，红色是需要留意处。</p>';
 }
 
 function castDetailClient(a,b){

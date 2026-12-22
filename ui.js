@@ -86,7 +86,7 @@ function markActive(){
  var nav=document.querySelector(".dh-bottomnav");if(!nav)return;
  var path=location.pathname,hash=location.hash,key="home";
  if(/^\/(baiviet|en\/article|cn\/article)\//.test(path))key="book";/*tach3TheGioi2212*/
- else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1||path.indexOf("giai-giac-mo")>-1||path.indexOf("tarot-online")>-1||path.indexOf("than-so-hoc-online")>-1||path.indexOf("xem-nhan-tuong")>-1||path.indexOf("xem-ngay-tot")>-1||path.indexOf("xem-so-dien-thoai")>-1||path.indexOf("van-2027-theo-tuoi")>-1||path.indexOf("tu-vi-cho-con")>-1||path.indexOf("check-in-cam-xuc")>-1||path.indexOf("hom-nay-cua-con")>-1||path.indexOf("ung-nghiem-la-so")>-1||path.indexOf("bang-tra-100-que")>-1||path.indexOf("ky-mon-don-giap")>-1)key="ask";/*kiemKhach1420: lap ban cung ho Xem que*//*kiemKhach2235*//*kiemKhach1724+1843: tron ho cong cu Xem que + 5 trang tinh nang sang muc Xem que*/
+ else if(path.indexOf("xem-que")>-1||path.indexOf("xem-chi-tay")>-1||path.indexOf("giai-giac-mo")>-1||path.indexOf("tarot-online")>-1||path.indexOf("than-so-hoc-online")>-1||path.indexOf("xem-nhan-tuong")>-1||path.indexOf("xem-ngay-tot")>-1||path.indexOf("xem-so-dien-thoai")>-1||path.indexOf("van-2027-theo-tuoi")>-1||path.indexOf("tu-vi-cho-con")>-1||path.indexOf("check-in-cam-xuc")>-1||path.indexOf("hom-nay-cua-con")>-1||path.indexOf("ung-nghiem-la-so")>-1||path.indexOf("bang-tra-100-que")>-1||path.indexOf("ky-mon-don-giap")>-1||path.indexOf("lich-am")>-1)key="ask";/*kiemKhach1222-0725: lich am thuoc ho Xem que*//*kiemKhach1420: lap ban cung ho Xem que*//*kiemKhach2235*//*kiemKhach1724+1843: tron ho cong cu Xem que + 5 trang tinh nang sang muc Xem que*/
  else if(path.indexOf("tu-vi-online.html")>-1)key="chart";
  else if(path.indexOf("hoi-thay.html")>-1)key="teacher";
  else if(path.indexOf("tai-khoan.html")>-1||path.indexOf("diem.html")>-1||path.indexOf("chia-se.html")>-1||path.indexOf("nhat-ky.html")>-1||path.indexOf("thanh-toan.html")>-1)key="user";/*kiemKhach1643+1843: trang con cua Tai khoan (ke ca thanh-toan) sang muc Tai khoan o menu day*/
@@ -443,3 +443,15 @@ ready(function(){
   else{var main=document.querySelector("main");if(main)main.insertBefore(wrap,main.firstChild)}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();/*ngayAm1240*/
+
+/*bct0733: chan trang Viet them link Cong bo thong tin (8 chinh sach BCT),
+  khong cham trang chu chot, khong gan logo da thong bao khi chua duoc xac nhan*/
+(function(){var p=location.pathname;if(p==="/"||p==="/index.html")return;
+ if(/^\/(en|cn)\//.test(p))return;
+ function fix(){var foot=document.querySelector("footer");if(!foot)return;
+  if(foot.querySelector('a[href$="cong-bo-thong-tin.html"]'))return;
+  var nav=foot.querySelector("nav")||foot;
+  var a=document.createElement("a");a.href="/cong-bo-thong-tin.html";a.textContent="Công bố thông tin";
+  a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;font-weight:700";
+  nav.appendChild(a);}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();})();

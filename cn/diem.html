@@ -154,7 +154,7 @@ function render(){
  document.getElementById('streakText').textContent=streak>0?('· 连续 '+streak+' 天'):'';
  var labels=['T2','T3','T4','T5','T6','T7','日'],now=vnBase(),dow=(now.getUTCDay()+6)%7,html='';/*kiemKhach1318*/
  for(var i=0;i<7;i++){var d=new Date(now);d.setUTCDate(now.getUTCDate()-dow+i);var key=localDay(d);
-  html+='<span class="'+(serverDays[key]?'done':'')+(key===today?' today':'')+'"'+(key===today?' aria-label="Hôm nay"':'')+'>'+labels[i]+'</span>'}
+  html+='<span class="'+(serverDays[key]?'done':'')+(key===today?' today':'')+'"'+(key===today?' aria-label="今天"':'')+'>'+labels[i]+'</span>'}
  document.getElementById('weekRow').innerHTML=html;
  var btn=document.getElementById('checkinBtn'),done=!!serverDays[today];
  btn.disabled=done;

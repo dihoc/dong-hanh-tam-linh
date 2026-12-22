@@ -205,13 +205,13 @@ function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
   return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
 function sampleHTML(id) {
   var c = CARDS[id];
-  return "<p><b>Báo cáo mẫu rút gọn — " + esc(c.title) + " (" + c.price + " điểm khi mở thẻ thật)</b></p>" +
-    "<p><i>Đây là mẫu để con xem trước cách viết, không phải lá số của con và xem mẫu không trừ điểm.</i></p>" +
+  return "<p><b>简短样本报告 — " + esc(c.title) + "（打开真卡 " + c.price + " 点）</b></p>"/*kiemKhach1222-0933*/ +
+    "<p><i>这是让你预览写法的样本，不是你的命盘，看样本不扣点。</i></p>" +
     "<p>“" + esc(c.sample) + "”</p>" +
-    "<p><b>Khi mở thẻ thật, con nhận:</b> " + esc(c.gets) + "</p>" +
-    "<p><b>Khác lượt đầu miễn phí:</b> " + esc(c.diff) + "</p>" +
-    "<p>Thẻ đã mở được lưu trong tài khoản của con, con đọc lại bất cứ lúc nào, không trừ thêm điểm. " +
-    "Đọc xong muốn hỏi sâu một việc cụ thể, con <a href=\"hoi-thay.html\">追问老师</a>（每轮10点）。</p>";
+    "<p><b>打开真卡，你会收到：</b>" + esc(c.gets) + "</p>" +
+    "<p><b>与首问免费的区别：</b>" + esc(c.diff) + "</p>" +
+    "<p>已打开的卡保存在你的账户里，随时重读，不再扣点。" +
+    "读完想深问一件具体的事，<a href=\"hoi-thay.html\">追问老师</a>（每轮10点）。</p>";
 }
 function addSample(cardEl, id, suffix) {
   if (!cardEl || cardEl.querySelector('[data-sample-btn="' + id + '"]')) return;
@@ -238,14 +238,14 @@ if (cat) {
   cat.innerHTML = ORDER.map(function (id) {
     var c = CARDS[id];
     return '<div class="tk-card" data-catalogue-card="' + id + '"><b>' + esc(c.title) + "</b>" +
-      '<div class="note">' + esc(c.desc) + '</div><p class="tk-price">' + c.price + " điểm</p>" +
+      '<div class="note">' + esc(c.desc) + '</div><p class="tk-price">' + c.price + " 点</p>" +
       '<a class="btn" href="/cn/tai-khoan.html?dang=ky">新注册 · 老师赠30点</a></div>';
   }).join("");
   cat.querySelectorAll("[data-catalogue-card]").forEach(function (el) {
     addSample(el, el.getAttribute("data-catalogue-card"), "cat");
   });
   /*kiemKhach1038: tu trang Diem sang xem mau thi mo ngay mau dau tien*/
-  if (new URLSearchParams(location.search).get("tu") === "diem" && !document.getElementById("tkBackDiem")) {var _bk=document.createElement("p");_bk.id="tkBackDiem";_bk.innerHTML='<a href="/cn/diem.html" style="display:inline-flex;align-items:center;min-height:52px;padding:6px 4px;color:#A33E22;font-weight:700">← Quay lại trang 你的点数</a>';cat.parentNode.insertBefore(_bk,cat);/*kiemKhach0454: tu Diem sang xem mau thi co duong quay lai ro rang, khong phu thuoc nut Back*/}
+  if (new URLSearchParams(location.search).get("tu") === "diem" && !document.getElementById("tkBackDiem")) {var _bk=document.createElement("p");_bk.id="tkBackDiem";_bk.innerHTML='<a href="/cn/diem.html" style="display:inline-flex;align-items:center;min-height:52px;padding:6px 4px;color:#A33E22;font-weight:700">← 返回你的点数页</a>';cat.parentNode.insertBefore(_bk,cat);/*kiemKhach0454: tu Diem sang xem mau thi co duong quay lai ro rang, khong phu thuoc nut Back*/}
   if (new URLSearchParams(location.search).get("mau") === "1") {
     var _mb = cat.querySelector("[data-sample-btn]");
     if (_mb) { _mb.click(); /*kiemKhach1207: cuon tre sau khi trang on dinh, mot lan luc chua render thi mau nam duoi man hinh*/var _go=function(){var _o=cat.querySelector(".sample-open")||_mb;_o.scrollIntoView({block:"start"});};[350,1100,2000,3200].forEach(function(_t){setTimeout(_go,_t);});/*kiemKhach1743: trang on dinh cham (account.js tai sau) van cuon toi mau, kiem live 17:39 mau mo san ma man hinh o form dang nhap*/ }
@@ -262,7 +262,7 @@ function fixText(root) {
   while ((n = walker.nextNode())) {
     var t = n.nodeValue, o = t;
     t = t.replace(/tặng 100 điểm/g, "赠送30点")
-         .replace(/nhận 100 điểm/g, "nhận 30 điểm")
+         .replace(/nhận 100 điểm/g, "领取30点")
          .replace(/Nhận 10 điểm hôm nay/g, "领取今日2点")
          .replace(/đã nhận 10 điểm rồi/g, "已领取2点了")
          .replace(/tặng con 10 điểm hôm nay/g, "今日赠你2点")
@@ -279,7 +279,7 @@ function patch() {
   box.querySelectorAll("[data-card]").forEach(function (btn) {
     var id = btn.getAttribute("data-card"), c = CARDS[id];
     if (!c) return;
-    var want = "Mở thẻ · " + c.price + " 点";
+    var want = "打开卡 · " + c.price + " 点";
     if (!btn.disabled && btn.textContent !== want) btn.textContent = want;
     addSample(btn.closest(".tk-card"), id, "kho");
   });

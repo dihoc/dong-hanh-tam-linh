@@ -133,24 +133,28 @@ function luan(b,viec){ /* khachThuLuan1824 */
  var danh=so(/dành(?: được)?\s*([\d.,]+)\s*triệu/i);
  var gop=so(/góp\s*([\d.,]+)\s*triệu/i);
  var chia=so(/chia\s*([\d.,]+)\s*triệu/i);
- var chi=so(/chi cố định[^0-9]{0,24}([\d.,]+)\s*triệu/i)||so(/(?:thuê nhà|trả góp)[^0-9]{0,16}([\d.,]+)\s*triệu/i); /* khachThuLuan0138 */
+ var chi=so(/chi cố định[^0-9]{0,24}([\d.,]+)\s*triệu/i); var chiTen='khoản chi cố định'; /* khachThuLuan0858 */
+ if(chi===null){chi=so(/(?:thuê nhà|nhà con thuê|thuê)[^0-9]{0,16}([\d.,]+)\s*triệu/i); if(chi!==null)chiTen='tiền thuê nhà';}
+ if(chi===null){chi=so(/trả góp[^0-9]{0,16}([\d.,]+)\s*triệu/i); if(chi!==null)chiTen='khoản trả góp';}
  var luong=so(/lương[^0-9]{0,16}([\d.,]+)\s*triệu/i);
  var benKia=(v.match(/(em chồng|chị dâu|anh rể|chị gái|em trai|anh trai|em gái|chị họ|anh họ|em họ|bạn thân|bạn học cũ|đối tác|sếp cũ)/i)||[])[1]||'phía bên kia'; benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1);
  var fmt=function(n){return (Math.round(n*10)/10).toString().replace('.',',');};
  var tinh=[];
  if(danh!==null&&gop!==null&&danh>=gop){
-  tinh.push('góp '+fmt(gop)+' triệu thì con còn lại '+fmt(danh-gop)+' triệu');
-  if(chi) tinh.push('khoản chi cố định '+fmt(chi)+' triệu mỗi tháng con kể thì phần còn lại đủ khoảng '+fmt((danh-gop)/chi)+' tháng');
+  tinh.push('góp '+fmt(gop)+' triệu, tức '+fmt(gop/danh*100)+'% khoản dành '+fmt(danh)+' triệu của con, thì con còn lại '+fmt(danh-gop)+' triệu'); /* khachThuLuan0858 */
+  if(chi) tinh.push(chiTen+' '+fmt(chi)+' triệu mỗi tháng con kể thì phần còn lại đủ khoảng '+fmt((danh-gop)/chi)+' tháng '+chiTen); /* khachThuLuan0858 */
  }
- if(luong&&chi) tinh.push('lương '+fmt(luong)+' triệu trừ chi cố định '+fmt(chi)+' triệu thì mỗi tháng con còn dư '+fmt(luong-chi)+' triệu trước chi khác');
- if(gop!==null&&chia) tinh.push('lời hứa chia '+fmt(chia)+' triệu mỗi tháng thì khoảng '+fmt(gop/chia)+' tháng mới hoàn đủ số tiền góp, chưa tính rủi ro');
+ if(luong&&chi) tinh.push('lương '+fmt(luong)+' triệu trừ '+chiTen+' '+fmt(chi)+' triệu thì mỗi tháng con còn dư '+fmt(luong-chi)+' triệu trước chi khác'); /* khachThuLuan0858 */
+ var mocChia=(v.match(/chia[^.]{0,40}?từ tháng\s*(\d{1,2})\/(\d{4})/i)||[]); /* khachThuLuan0858 */
+ if(gop!==null&&chia) tinh.push('lời hứa chia '+fmt(chia)+' triệu mỗi tháng'+(mocChia[1]?' từ tháng '+mocChia[1]+'/'+mocChia[2]:'')+' thì khoảng '+fmt(gop/chia)+' tháng mới hoàn đủ số tiền góp, chưa tính rủi ro');
  var cua=function(mon){return {'Sinh':'cửa tiền và sự sinh sôi','Khai':'cửa mở việc, gặp người quyết','Hưu':'cửa nghỉ, hợp chờ và dưỡng sức','Thương':'cửa buôn bán nhưng dễ va chạm phần của ai','Đỗ':'cửa đóng, việc dễ tắc','Cảnh':'cửa trình bày, dễ nói cho đẹp hơn số thật','Tử':'cửa ngưng trệ, kỵ chốt việc lớn','Kinh':'cửa lo lắng, cần nói rõ và kiểm tra giấy tờ'}[mon]||'một cửa cần con kiểm chứng bằng việc thật';};
  var p=[];
  if(ab){
-  var chonA=diem>=2;
+  var quaNua=(danh!==null&&gop!==null&&danh>0&&gop>danh/2); /* khachThuLuan0858: gop qua nua khoan danh chot duong giu */
+  var chonA=diem>=2&&!quaNua;
   p.push('Thầy chốt: con chọn đường '+(chonA?'A':'B')+' trước. '+(chonA
    ?'Thế bàn nghiêng về phía việc có đường đi, nhưng con chỉ gật đầu khi giấy tờ và số liệu kiểm chứng được đã nằm trong tay con'+(han?' trước ngày '+han:'')+'. Điều duy nhất làm thầy đổi chốt: tới hạn ấy mà phía bên kia chưa đưa được giấy tờ, số liệu rõ ràng thì con quay về đường B, không gia hạn bằng lời hứa miệng.'
-   :'Thế bàn chưa sáng cho việc dồn tiền lúc này, con giữ tiền và giữ quyền quyết trước. Điều duy nhất làm thầy đổi chốt: phía bên kia đưa được giấy tờ và số liệu kiểm chứng được'+(han?' trước ngày '+han:'')+', ghi rõ phần của con và cách rút ra khi việc không như hứa, khi ấy con mới xét lại đường A.'));
+   :(quaNua?'Số tiền góp đã quá nửa khoản dành của con, thầy xét lại số tiền thì đường giữ tiền an toàn hơn lúc này, con giữ tiền và giữ quyền quyết trước. ':'Thế bàn chưa sáng cho việc dồn tiền lúc này, con giữ tiền và giữ quyền quyết trước. ')+'Điều duy nhất làm thầy đổi chốt: phía bên kia đưa được giấy tờ và số liệu kiểm chứng được'+(han?' trước ngày '+han:'')+', ghi rõ phần của con và cách rút ra khi việc không như hứa, khi ấy con mới xét lại đường A.'));
  }else{
   p.push('Kết luận trước (bàn này không chắc 100%, thầy luận tối đa theo thế bàn): '+(diem>=2
    ?'việc con hỏi có đường đi, nhưng con chỉ tiến khi điều kiện kiểm chứng được đã rõ trước lúc gật đầu.'
@@ -162,14 +166,14 @@ function luan(b,viec){ /* khachThuLuan1824 */
   ?'Thế của con chủ động hơn phía việc, con giữ được quyền quyết nếu con không để ai thúc ép.'
   :KHAC[hViec]===hCon?'Phía việc đang ép thế của con, con càng phải giữ tiền, giữ giấy tờ và không trả lời khi đang bị thúc.'
   :'Thế của con và phía việc ngang nhau, bên nào có giấy tờ rõ hơn thì bên ấy giữ quyền quyết.'));
- p.push('Phía việc và '+benKia+' đang ở '+cua(gio.mon)+'. Nhịp việc lúc này là '+cua(b.trucSu)+(ab&&diem<2?'; cửa ấy là đường lui để con kiểm tra kỹ trước hạn, không phải dấu hiệu gật đầu góp tiền ngay':'')+', nên con quay về giấy tờ, con số và ngày hẹn cụ thể, không quyết chỉ bằng cảm xúc hay lời trình bày.'); /* khachThuLuan0138 */
+ p.push('Phía việc và '+benKia+' đang ở '+cua(gio.mon)+'. Nhịp việc lúc này là '+cua(b.trucSu)+(ab&&!chonA?'; cửa ấy là đường lui để con kiểm tra kỹ trước hạn, không phải dấu hiệu gật đầu góp tiền ngay':'')+', nên con quay về giấy tờ, con số và ngày hẹn cụ thể, không quyết chỉ bằng cảm xúc hay lời trình bày.'); /* khachThuLuan0138 */
  p.push('Việc con làm tiếp'+(han?' trước ngày '+han:'')+': một, yêu cầu phía bên kia đưa giấy tờ và số liệu kiểm tra được, ghi rõ phần của con; hai, viết điều kiện được và chưa được thành con số của chính con; ba, chưa đủ hai điều trên thì con giữ phương án hiện tại, không dồn hết tiền vào một phía.');
- p.push('Dấu hiệu luận đúng: '+(ab&&diem<2
+ p.push('Dấu hiệu luận đúng: '+(ab&&!chonA
    ?'tới '+(han?'ngày '+han:'hạn con đặt')+' phía bên kia vẫn chưa đưa được giấy tờ, số liệu rõ ràng, hoặc cứ thúc con trả lời trước khi con kịp kiểm tra.'
    :'phía bên kia đưa được cam kết có giấy tờ, con số và ngày hẹn rõ ràng đúng như đã hứa.')
-  +' Dấu hiệu luận sai: '+(ab&&diem<2
+  +' Dấu hiệu luận sai: '+(ab&&!chonA
    ?'phía bên kia đưa đủ giấy tờ, số liệu minh bạch và giữ đúng mọi mốc đã hẹn ngay từ đầu, khi ấy con báo lại để thầy xem lại bàn.'
-   :'mọi thứ thông ngay không cần điều kiện, hoặc giấy tờ đưa ra mập mờ khác hẳn lời hứa, khi ấy con báo lại để thầy xem lại bàn.'));
+   :'tới hạn phía bên kia vẫn chưa đưa được giấy tờ, số liệu rõ ràng như đã hứa, khi ấy con báo lại để thầy xem lại bàn.')); /* khachThuLuan0858 */
  p.push('Thầy hỏi con một điều: trong việc này, người giữ quyền quyết cuối là ai, và '+benKia+' đã hứa điều gì có thể kiểm chứng được bằng giấy tờ'+(han?' trước ngày '+han:'')+'?'); /* khachThuLuan0138 */
  return p;}
 root.KyMon={lapBan:lapBan,luan:luan,CUNG:CUNG};

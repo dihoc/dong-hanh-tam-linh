@@ -195,9 +195,9 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 body:not(.kb) .composer{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 body.kb .composer{bottom:0!important}
 </style><style>/*gon1819: trang con khong thanh menu tren, menu day la dieu huong duy nhat, khong cham trang chu*/#authBtn{color:#f5efe4;background:#2a2118;border:1px solid #4a3a28;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center}</style><link rel="stylesheet" href="../dai-tu.css?v=20261222kiemKhach0427"><!--daiTu1840--><style>/*kiemKhach1928: Hoi thay khong phai trang chu nghi thuc - body.homeApp o trang nay chi de giu bo cuc mobile trong giay.css, cam keo nen son mai toi + main tran cua dai-tu.css may tinh*/body.homeApp{background:#FFFBF3!important}/*khachThuLuan1702 khoi phuc kiemKhach1928*/#log .msg{max-width:100%!important;background:#fff!important;color:#173831!important}<style>/*gonHoiThay2154: man dau gon, video nho, viec chinh truoc*/.stage{max-height:34dvh!important;aspect-ratio:16/10!important}.chipsNote{flex:1 1 100%;font-weight:700;color:#173831}details.gonPhu{margin:14px 0;border-top:1px solid #E4D9C4;padding-top:6px}details.gonPhu>summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:17px;color:#173831;cursor:pointer}#log .msg.old{display:none}#log.showHist .msg.old{display:block}#histBtn{min-height:52px;padding:8px 20px;margin:10px 0 2px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#A33E22;font-size:17px;font-weight:800;cursor:pointer}#histBtn[hidden]{display:none!important}</style></head><body class="homeApp">
-<main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Ask about your matter</h1><p class="note" style="font-size:17px;line-height:1.55;color:#173831!important;margin:0 0 10px"><!--gonHoiThay2154-->Con kể một việc đang băn khoăn. <b>Lượt đầu miễn phí</b>, hỏi sâu thêm mỗi lượt 10 điểm. Điều con kể được gửi tới dịch vụ AI của Google để soạn câu trả lời.</p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
-  <section class="stage" aria-label="Vị thầy Đồng Hành">
-    <img id="poster" class="still on" src="" alt="Vị thầy lớn tuổi ngồi trong đình núi" fetchpriority="high"><script src="../assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
+<main><h1 style="font-size:30px;line-height:1.25;margin:6px 0 12px;color:#173831">Ask about your matter</h1><p class="note" style="font-size:17px;line-height:1.55;color:#173831!important;margin:0 0 10px"><!--gonHoiThay2154-->Tell the teacher one matter that is weighing on you. <b>The first turn is free</b>; each deeper follow-up costs 10 points. What you share is sent to Google's AI service to draft the reply.</p><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
+  <section class="stage" aria-label="The Calm Heart Guidance teacher">
+    <img id="poster" class="still on" src="" alt="An elderly teacher seated in a mountain pavilion" fetchpriority="high"><script src="../assets/teacher/poster-home.js?v=20261218b"></script><script>document.getElementById("poster").src=window.TEACHER_POSTER;</script>
     <img id="stillThreeQuarter" class="still" alt="" aria-hidden="true">
     <img id="stillSide" class="still" alt="" aria-hidden="true">
     <img id="stillWide" class="still" alt="" aria-hidden="true">
@@ -208,16 +208,16 @@ body.kb .composer{bottom:0!important}
     <video id="vAnswer" muted loop playsinline preload="none"></video>
     <video id="vComfort" muted loop playsinline preload="none"></video>
     <video id="vEnding" muted loop playsinline preload="none"></video>
-    <span class="badge">Trợ lý AI</span>
+    <span class="badge">AI assistant</span>
   </section>
 
 
 
   <div id="talkBar" hidden aria-hidden="true" style="display:none"><!--kiemKhach1738: video mac dinh, noi truc tiep de app, khong de nut chet mat khach-->
-    <button id="talkBtn" type="button">🎙 Nói chuyện với thầy</button>
-    <p id="talkStatus" aria-live="polite">Bấm nút rồi nói, thầy nghe và trả lời bằng giọng nói.</p>
+    <button id="talkBtn" type="button">🎙 Talk with the teacher</button>
+    <p id="talkStatus" aria-live="polite">Press the button and speak; the teacher listens and replies by voice.</p>
     <p id="talkLive" aria-live="polite"></p>
-    <p class="note" style="margin:6px 0 0">Khi con bấm nút nói, tiếng của con được gửi tới Google để nghe thành chữ và soạn câu trả lời. Thầy chỉ nghe khi con bấm nút, con bấm Dừng là thầy dừng nghe ngay.</p>
+    <p class="note" style="margin:6px 0 0">When you press the talk button, your voice is sent to Google to be turned into text and to draft the reply. The teacher listens only while you have pressed the button; press Stop and listening ends at once.</p>
   </div>
 
   <section id="subjectCard" hidden aria-live="polite" style="background:#fffdf6;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
@@ -229,18 +229,18 @@ body.kb .composer{bottom:0!important}
     <button id="crisisOk" type="button">I feel steadier now</button>
   </div>
 
-  <button id="histBtn" type="button" aria-expanded="false" aria-controls="log" hidden>Lịch sử hỏi</button><!--lichSuHoi2155: lich su cu thu sau nut, bam moi xo ra xem-->
+  <button id="histBtn" type="button" aria-expanded="false" aria-controls="log" hidden>Past questions</button><!--lichSuHoi2155: lich su cu thu sau nut, bam moi xo ra xem-->
   <div id="log" aria-live="polite"></div>
 
-  <div class="chips" id="chips"><span class="chipsNote">Chọn một ý, hoặc kể việc của con:</span>
-    <button type="button">Tháng tới con có xin được việc không?</button>
-    <button type="button">Con đang phân vân có nên đổi việc không</button>
-    <button type="button">Việc tiền bạc này con nên quyết thế nào?</button>
-    <button type="button">Con chỉ muốn kể</button>
+  <div class="chips" id="chips"><span class="chipsNote">Choose a starting point, or tell the teacher your matter:</span>
+    <button type="button">Will I find a job next month?</button>
+    <button type="button">I am torn about whether to change jobs</button>
+    <button type="button">How should I decide this money matter?</button>
+    <button type="button">I just want to share</button>
   </div>
 
   <form class="composer" id="form">
-    <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Kể một việc của con, ví dụ: tháng tới con có xin được việc không?" aria-label="Kể cho thầy nghe"></textarea>
+    <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Tell the teacher one matter, for example: will I find a job next month?" aria-label="Tell the teacher"></textarea>
     <button class="big" id="send" type="submit" aria-label="Send" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Send</button>
   </form>
   <p id="composerMsg" aria-live="polite"></p><script>/*khachThuLuan0018: khong bao gio gui native tai lai trang xoa loi ke; o trong bao loi tai cho; script chinh chua san sang thi giu loi ke va tu gui lai khi san sang; o ke tu cao theo chu (thay khachThuLuan2326)*/var __dhForm0018=document.getElementById("form"),__dhInput0018=document.getElementById("input"),__dhCho0018=0;
@@ -249,27 +249,27 @@ function __dhGrow0018(){if(!__dhInput0018)return;__dhInput0018.style.height="aut
 if(__dhInput0018){__dhInput0018.addEventListener("input",function(){__dhGrow0018();__dhInput0018.style.border="";__dhInput0018.removeAttribute("aria-invalid");});}
 if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefault();
   var t=__dhInput0018?__dhInput0018.value.trim():"";
-  if(!t){__dhMsg0018("Con kể thầy nghe một điều đang vướng trong lòng nhé, rồi bấm Gửi.");if(__dhInput0018){__dhInput0018.style.border="3px solid #b3261e";__dhInput0018.setAttribute("aria-invalid","true");__dhInput0018.focus();}return;}
+  if(!t){__dhMsg0018("Tell the teacher one thing that is weighing on your heart, then press Send.");if(__dhInput0018){__dhInput0018.style.border="3px solid #b3261e";__dhInput0018.setAttribute("aria-invalid","true");__dhInput0018.focus();}return;}
   if(window.__dhAskReady2326)return; /* script chinh da gan onsubmit, de no xu ly tiep */
   if(__dhCho0018)return; __dhCho0018=1;
-  __dhMsg0018("Thầy đang mở trang, con chờ một chút nhé. Lời con kể thầy giữ nguyên trong ô, lượt đầu miễn phí, con không mất điểm đâu.");
+  __dhMsg0018("The page is still opening; please wait a moment. Your words stay in the box, the first turn is free, and you lose no points.");
   var lan=0,hen=setInterval(function(){lan++;
     if(window.__dhAskReady2326){clearInterval(hen);__dhCho0018=0;__dhMsg0018("");
       if(__dhForm0018.requestSubmit)__dhForm0018.requestSubmit();else __dhForm0018.dispatchEvent(new Event("submit",{cancelable:true}));}
     else if(lan>=48){clearInterval(hen);__dhCho0018=0;
-      __dhMsg0018("Trang đang mở chậm con ạ. Lời con kể vẫn nguyên trong ô, con bấm Gửi lại giúp thầy nhé, lượt đầu miễn phí, con không mất điểm đâu.");}
+      __dhMsg0018("The page is opening slowly. Your words are still in the box; please press Send again. The first turn is free and you lose no points.");}
   },250);
 },true);</script>
   <p class="note" id="voiceNote"></p>
-  <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
-  <details class="gonPhu" id="viecKhac"><summary>Việc khác: đăng nhập, hôm nay của con, riêng tư</summary>
+  <button id="replayBtn" type="button" style="display:none">🔊 Hear the teacher</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
+  <details class="gonPhu" id="viecKhac"><summary>More: sign in, your day today, privacy</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Sign in so the teacher remembers you</button>
     <button id="todayBtn" type="button" aria-expanded="false">Your day today</button>
   </div>
   <div id="todayBox" hidden></div>
   <section id="guestBox" style="background:#fffdf6;border:1px solid #ddd2bf;border-radius:12px;padding:14px;margin:12px 0;color:#2b2118"></section>
-  <p class="note">Điều con kể được gửi tới dịch vụ AI của Google, tên là Gemini, để soạn câu trả lời cho con. Thầy không bán chuyện của con. Con đừng kể mật khẩu hay số giấy tờ quan trọng ở đây nhé. Vị thầy trên trang là trợ lý AI, không thay thầy thuốc, chuyên gia tâm lý hay người thân của con.</p>
+  <p class="note">What you share is sent to Google's AI service, Gemini, to draft your reply. Your story is never sold. Please do not share passwords or important document numbers here. The teacher on this page is an AI assistant and does not replace a doctor, a psychologist, or someone close to you.</p>
 <div data-dh-share="Calm Heart Guidance — one free fortune stick every day:" style="max-width:640px;margin:18px auto;padding:0 16px"></div>
   </details>
 </main>
@@ -281,31 +281,31 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
 
 <dialog id="authDlg">
   <h2 id="authTitle">Sign in so the teacher remembers you</h2>
-  <p class="privacy">Đăng nhập rồi, thầy nhớ chuyện của con qua từng lần ghé, kể cả khi con đổi điện thoại. Khách mới tạo tài khoản được tặng 30 điểm để hỏi thêm.</p>
+  <p class="privacy">Once you sign in, the teacher remembers your story across visits, even if you change phones. A new account receives 30 points for follow-up questions.</p>
   <div id="authForm">
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="email" inputmode="email">
-    <label for="password">Mật khẩu</label>
+    <label for="password">Password</label>
     <input id="password" type="password" autocomplete="current-password">
-    <div id="authMsg"></div>
+    <div id="authMsg" aria-live="polite"></div><!--kiemKhach1222-0732-->
     <div class="row">
-      <button class="primary" id="loginBtn" type="button">Đăng nhập</button>
-      <button id="registerBtn" type="button">Tạo tài khoản</button>
+      <button class="primary" id="loginBtn" type="button">Sign in</button>
+      <button id="registerBtn" type="button">Create account</button>
     </div>
   </div>
   <div id="authDone" hidden>
-    <p class="privacy">Thầy đang nhớ con. Chuyện con kể được lưu trong tài khoản của con.</p>
+    <p class="privacy">The teacher remembers you. What you share is saved in your account.</p>
     <div class="row">
-      <button id="logoutBtn" type="button">Đăng xuất</button>
-      <button id="wipeBtn" type="button">Xoá điều thầy nhớ về con</button>
+      <button id="logoutBtn" type="button">Sign out</button>
+      <button id="wipeBtn" type="button">Erase what the teacher remembers about you</button>
     </div>
   </div>
-  <div class="row"><button id="authClose" type="button">Đóng</button></div>
+  <div class="row"><button id="authClose" type="button">Close</button></div>
 </dialog>
 
 <script>
 "use strict";
-const API="https://api.lll.vn";
+const API="https://api.lll.vn";/*kiemKhach1222-0943*/
 const $=id=>document.getElementById(id);
 const log=$("log"),input=$("input");
 let history=[],sound=localStorage.getItem("dhtl_sound")!=="0",token=localStorage.getItem("dhtl_session")||"",busy=false,turns=0;
@@ -323,8 +323,8 @@ window.addEventListener("storage",e=>{
     history=[];turns=0;log.innerHTML="";
     try{localStorage.removeItem("dhtl_guest_history");}catch(_){}
     addMsg("model",neu
-      ?"Tài khoản vừa thay đổi ở một trang khác nên thầy đóng cuộc trò chuyện cũ ở đây để giữ riêng cho từng con. Hôm nay lòng con thế nào?"
-      :"Con vừa đăng xuất ở một trang khác nên thầy đóng cuộc trò chuyện cũ ở đây. Hôm nay lòng con thế nào?");
+      ?"The account changed on another page, so the earlier conversation here has been closed to keep each person's story private. How is your heart today?"
+      :"You signed out on another page, so the earlier conversation here has been closed. How is your heart today?");
     if(neu)loadHistory(false);
   }else if(neu){
     loadHistory(true);
@@ -470,8 +470,8 @@ if("IntersectionObserver" in window){
 }
 
 /*lichSuHoi2155: nut Lich su hoi chi hien khi co tin cu, bam moi xo/thu*/
-function syncHistBtn(){const b=$("histBtn");if(!b)return;const n=log.querySelectorAll(".msg.old").length;b.hidden=!n;if(!n){log.classList.remove("showHist");b.setAttribute("aria-expanded","false");b.textContent="Lịch sử hỏi";}}
-(function(){const b=$("histBtn");if(!b)return;b.onclick=()=>{const open=log.classList.toggle("showHist");b.setAttribute("aria-expanded",open?"true":"false");b.textContent=open?"Thu lại lịch sử hỏi":"Lịch sử hỏi";if(open)b.scrollIntoView({block:"start"});};
+function syncHistBtn(){const b=$("histBtn");if(!b)return;const n=log.querySelectorAll(".msg.old").length;b.hidden=!n;if(!n){log.classList.remove("showHist");b.setAttribute("aria-expanded","false");b.textContent="Past questions";}}
+(function(){const b=$("histBtn");if(!b)return;b.onclick=()=>{const open=log.classList.toggle("showHist");b.setAttribute("aria-expanded",open?"true":"false");b.textContent=open?"Hide past questions":"Past questions";if(open)b.scrollIntoView({block:"start"});};
 new MutationObserver(()=>syncHistBtn()).observe(log,{childList:true});})();
 function addMsg(role,text,old){
   const d=document.createElement("div");
@@ -635,7 +635,7 @@ async function speak(text,done){
   finish();
 }
 function showReplay(){
-  $("voiceNote").textContent="Thầy chưa phát được tiếng trên máy của con. Con bấm nút Nghe thầy nói nhé.";
+  $("voiceNote").textContent="The voice could not play on your device. Please press the Hear the teacher button.";
   $("replayBtn").style.display="block";
 }
 $("replayBtn").onclick=()=>{unlockAudio();if(!lastSpoken)return;const wasTalk=talkOn;if(wasTalk){listening=false;releaseMic();}speak(lastSpoken,()=>{if(wasTalk&&talkOn)listen();});};
@@ -661,10 +661,10 @@ function cleanHist1615(a){/*kiemKhach1615: loc lich su sai kieu + go cau khung h
 $("crisisOk").onclick=()=>{delete $("crisis").dataset.typing2258;/*kiemKhach2258*/$("crisis").style.display="none";var _sh=document.querySelector("[data-dh-share]");if(_sh)_sh.style.display="";setState("comfort");setTimeout(()=>{if(state==="comfort"&&$("crisis").style.display==="none")setState("greeting");},8000);};
 
 const FALLBACK=[
- "Thầy nghe con đây. Điều gì đang làm lòng con nặng nhất lúc này?",
- "Con kể thêm cho thầy nghe, chuyện này bắt đầu từ khi nào?",
- "Trong chuyện này, điều con sợ nhất là gì?",
- "Hôm nay con chỉ cần làm một việc nhỏ thôi: thở chậm, uống một ly nước, rồi kể thầy nghe tiếp nhé."
+ "The teacher is listening. What is weighing on your heart most right now?",
+ "Tell the teacher a little more: when did this begin?",
+ "In this matter, what do you fear most?",
+ "Today, just one small thing: breathe slowly, drink a glass of water, then keep telling the teacher."
 ];
 let fbIdx=0;
 
@@ -672,7 +672,7 @@ let fillerBlob=null,fillerPromise=null;
 if("requestIdleCallback" in window)requestIdleCallback(()=>prefetchFiller(),{timeout:5000});
 else setTimeout(()=>prefetchFiller(),2500);
 function prefetchFiller(){
-  if(!fillerPromise)fillerPromise=fetchChunk("Ừ, thầy nghe con đây.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
+  if(!fillerPromise)fillerPromise=fetchChunk("Yes, the teacher is listening.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
   return fillerPromise;
 }
 
@@ -694,10 +694,10 @@ function subjectContext(){
  if(!subjectConfirmed())return "";
  const sn=readSnapshot();
  if(sn){
-  if(sn.subject==="self")return "[Câu hỏi này hỏi về chính người đang trò chuyện. "+sn.summary+"] ";
-  return "[Câu hỏi này hỏi về "+sn.label+", không phải người đang trò chuyện. Con hãy trả lời về "+sn.label+" và gọi đúng tên "+sn.label+". "+sn.summary+"] ";
+  if(sn.subject==="self")return "[This question is about the person speaking. "+sn.summary+"] ";
+  return "[This question is about "+sn.label+", not the person speaking. Answer about "+sn.label+" and use that name. "+sn.summary+"] ";
  }
- return "[Câu hỏi này hỏi về chính người đang trò chuyện, dựa trên ngày giờ sinh người này đã cho thầy.] ";}
+ return "[This question is about the person speaking, based on the birth date and hour they gave the teacher.] ";}
 function renderSubjectCard(){
  const card=$("subjectCard");if(!card)return;
  const sn=readSnapshot(),pr=readProfile(),key=subjectKey();
@@ -708,30 +708,30 @@ function renderSubjectCard(){
  const confirmed=subjectConfirmed();
  let title,detail;
  if(sn){
-  title=sn.subject==="self"?"Thầy đang xem lá số của chính con":"Thầy đang xem lá số của "+sn.label;
+  title=sn.subject==="self"?"This reading is about you":"This reading is about "+sn.label;
   detail=sn.basis||sn.summary||"";
  }else{
-  title="Thầy đang nhớ ngày giờ sinh của con";
-  detail="Ngày sinh con đã cho thầy: "+pr.day+"/"+pr.month+"/"+pr.year+(pr.hour==null?", chưa rõ giờ sinh":", giờ sinh "+pr.hour+" giờ")+".";
+  title="Your birth date and hour are remembered";
+  detail="The birth date you gave the teacher: "+pr.day+"/"+pr.month+"/"+pr.year+(pr.hour==null?", birth hour not yet known":", birth hour "+pr.hour)+".";
  }
  card.innerHTML="";
  const h=document.createElement("div");h.style.cssText="font-weight:800;font-size:18px;margin-bottom:6px";h.textContent=title;card.appendChild(h);
  const d=document.createElement("p");d.style.cssText="margin:0 0 10px;line-height:1.6";d.textContent=detail;card.appendChild(d);
  const note=document.createElement("p");note.style.cssText="margin:0 0 10px;font-weight:700";
- note.textContent=confirmed?"Con đã xác nhận đúng người này. Thầy chỉ dùng dữ kiện này khi trả lời con.":"Con xác nhận giúp thầy đây đúng là người con muốn hỏi. Chưa xác nhận thì thầy chưa dùng dữ kiện này, để không lẫn sang người khác.";
+ note.textContent=confirmed?"You have confirmed this is the right person. These details are used only to answer you.":"Please confirm this is the person you want to ask about. Until you confirm, these details are not used, so they are not mixed up with someone else.";
  card.appendChild(note);
  const row=document.createElement("div");row.style.cssText="display:flex;gap:10px;flex-wrap:wrap";
  const mk=(txt,fn,primary)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;
   b.style.cssText="flex:1 1 150px;min-height:52px;font:inherit;font-weight:800;border-radius:10px;cursor:pointer;"+(primary?"background:#8c2f22;color:#fff;border:0":"background:#fff;color:#2b2118;border:1.5px solid #8c2f22");
   b.onclick=fn;row.appendChild(b);return b;};
- if(!confirmed)mk("Đúng người này",()=>{try{sessionStorage.setItem("dhtl_subject_confirmed",key);sessionStorage.removeItem("dhtl_subject_removed");}catch(e){}renderSubjectCard();},true);
- mk("Không phải, bỏ liên kết",()=>{
+ if(!confirmed)mk("Yes, this person",()=>{try{sessionStorage.setItem("dhtl_subject_confirmed",key);sessionStorage.removeItem("dhtl_subject_removed");}catch(e){}renderSubjectCard();},true);
+ mk("No, remove this link",()=>{
   try{sessionStorage.setItem("dhtl_subject_removed",key);sessionStorage.removeItem("dhtl_subject_confirmed");
    if(sn){sessionStorage.removeItem("dhtl_laso_snapshot");sessionStorage.removeItem("dhtl_laso_summary");}}catch(e){}
   renderSubjectCard();
-  addMsg("model","Thầy đã bỏ liên kết dữ kiện đó rồi. Thầy sẽ không dùng dữ kiện của người đó để trả lời con nữa.");
+  addMsg("model","That link has been removed. Those details will not be used to answer you again.");
  },false);
- const a=document.createElement("a");a.href="/en/tu-vi-online.html";a.textContent="Xem cho người khác";
+ const a=document.createElement("a");a.href="/en/tu-vi-online.html";a.textContent="Read for someone else";
  a.style.cssText="flex:1 1 150px;min-height:52px;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:10px;background:#fff;color:#2b2118;border:1.5px solid #8c2f22;text-decoration:none";
  row.appendChild(a);card.appendChild(row);
 }
@@ -744,16 +744,16 @@ function renderGuestBox(){
  const h=document.createElement("div");h.style.cssText="font-weight:800;font-size:17px;margin-bottom:6px";
  const p=document.createElement("p");p.style.cssText="margin:0 0 10px;line-height:1.6";
  if(syncToken2008()){/*kiemKhach2008*/
-  h.textContent="Chuyện con kể khi đã đăng nhập";
-  p.textContent="Con đang đăng nhập, chuyện con kể được lưu trong tài khoản của con để lần sau thầy nhớ tiếp. Con muốn xoá thì bấm nút Thầy đang nhớ con ở trên.";
+  h.textContent="What you share while signed in";
+  p.textContent="You are signed in, so what you share is saved in your account for the teacher to remember next time. To erase it, press the button above saying the teacher remembers you.";
   box.append(h,p);return;
  }
  let has=false;try{has=!!localStorage.getItem("dhtl_guest_history");}catch(e){}
- h.textContent="Cuộc trò chuyện khách trên máy này";
+ h.textContent="Guest conversation on this device";
  p.textContent=guestNoSave()
-  ?"Con đã chọn không lưu. Máy này không giữ cuộc trò chuyện khách của con, đóng trang là thầy không còn nhớ đoạn vừa kể."
-  :(has?"Máy này đang nhớ cuộc trò chuyện khách của con trên chính máy này, để con quay lại thầy còn nhớ đoạn trước. Ai cầm máy này cũng có thể mở ra xem."
-       :"Con chưa đăng nhập. Nếu con kể chuyện ở đây, máy này có thể nhớ cuộc trò chuyện trên chính máy này để lần sau thầy nhớ tiếp.");
+  ?"You chose not to save. This device does not keep your guest conversation; once the page closes, the teacher no longer remembers what you just shared."
+  :(has?"This device is remembering your guest conversation on this device itself, so the teacher recalls the earlier part when you return. Anyone holding this device could open and read it."
+       :"You are not signed in. If you share here, this device may remember the conversation on this device itself so the teacher recalls it next time.");
  box.append(h,p);
  const label=document.createElement("label");
  label.style.cssText="display:flex;align-items:center;gap:10px;min-height:52px;font-size:17px;font-weight:700;cursor:pointer";
@@ -766,14 +766,14 @@ function renderGuestBox(){
   }catch(e){}
   renderGuestBox();
  };
- label.append(cb,document.createTextNode("Không lưu cuộc trò chuyện khách trên máy này"));
+ label.append(cb,document.createTextNode("Do not save the guest conversation on this device"));
  box.appendChild(label);
- const del=document.createElement("button");del.type="button";del.textContent="Xoá hội thoại khách ngay";
+ const del=document.createElement("button");del.type="button";del.textContent="Erase the guest conversation now";
  del.style.cssText="width:100%;min-height:52px;margin-top:8px;font:inherit;font-weight:800;border-radius:10px;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;cursor:pointer";
  del.onclick=()=>{
   history=[];turns=0;log.innerHTML="";
   try{localStorage.removeItem("dhtl_guest_history");}catch(e){}
-  addMsg("model","Chào con thân mến. Thầy đã xoá hội thoại khách trên máy này như con dặn. Hôm nay lòng con thế nào?");
+  addMsg("model","Dear friend, the guest conversation on this device has been erased as you asked. How is your heart today?");
   try{$("chips").style.display="";}catch(e){}/*kiemKhach1055: xoa hoi thoai xong hien lai chip chon y, khong bat tai lai trang*/
   renderGuestBox();
  };
@@ -787,9 +787,9 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   if(!isRetry){try{sessionStorage.removeItem("dhtl_pending_retry");sessionStorage.removeItem("dhtl_draft_composer1615");}catch(e){}addMsg("user",text);}/*kiemKhach1615: chua push/luu truoc khi kiem khung hoang*/
   if(isCrisis(text)){/*kiemKhach1615: khung hoang khong luu vao lich su may/tai khoan*/
     $("crisis").style.display="block";$("crisis").scrollIntoView({behavior:"smooth",block:"center"});setState("comfort");
-    const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
+    const reply="The teacher is here with you. Please call 115 now, or ask someone close to come and stay with you.";
     addMsg("model",reply);
-    if(voice)stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
+    if(voice)stopTalk("Listening stops here so you can call 115 or someone close right away.");
     speak(reply);
     busy=false;return;
   }
@@ -797,7 +797,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   setState(/(xem|gieo|quẻ|hai số)/i.test(text)&&/\d+\D+\d+/.test(text)?"casting":"thinking");
   $("send").disabled=true;
   const wait=addMsg("model","");
-  wait.innerHTML="Thầy đang lắng nghe, con chờ thầy một chút <span class=\"typing\"><i></i><i></i><i></i></span>";
+  wait.innerHTML="The teacher is listening; please wait a moment <span class=\"typing\"><i></i><i></i><i></i></span>";
   let reply="",fillerPlay=null,replyQue=null,serverBusy=false;/*kiemKhach1148*/
   /* Sesame rhythm: if thinking takes >900ms, a short natural
      acknowledgement (prefetched, cached) fills the silence while the
@@ -825,7 +825,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     if(curToken2008()!==tk2008){/*kiemKhach2008: dap an/so du cua phien cu khong hien, khong ghi de tai khoan moi*/
       if(fillerTimer)clearTimeout(fillerTimer);
       wait.remove();$("send").disabled=false;busy=false;
-      addMsg("model","Tài khoản vừa thay đổi nên thầy không hiện lời trả lời của lượt trước ở đây. Nếu lượt hỏi thêm đã trừ điểm, lời thầy vẫn lưu trong tài khoản trước, con đăng nhập lại tài khoản đó để xem nhé.");
+      addMsg("model","The account just changed, so the previous reply is not shown here. If that follow-up was charged, the reply is still saved in the earlier account; sign back into that account to read it.");
       return;}
     if(r.ok&&d.ok&&d.text&&d.fallback&&!fu){serverBusy=true;/*kiemKhach1148: cau hoi nguoc mau khi may chu ban khong phai tra loi*/}
     else if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;
@@ -836,8 +836,8 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       if(history.length&&history[history.length-1].role==="user")history.pop();
       const m=addMsg("model","");
       m.innerHTML=d.error==="insufficient"
-        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"/en/diem.html\">Vào mục Điểm</a>"
-        :"Con đăng nhập giúp thầy nhé, khách mới được tặng 30 điểm để hỏi thêm, hỏi được 3 lượt. <a href=\"/en/tai-khoan.html\">Đăng nhập / Đăng ký</a>";
+        ?"You have "+(typeof d.balance==="number"?d.balance:0)+" points, not yet the 10 points for this follow-up. Open Points to see your balance and receive free points, then ask again. <a href=\"/en/diem.html\">Open Points</a>"
+        :"Please sign in; a new account receives 30 points for follow-ups, enough for 3 turns. <a href=\"/en/tai-khoan.html\">Sign in / Register</a>";
       if(typeof d.balance==="number"){try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}
       m.style.scrollMarginTop="16px";requestAnimationFrame(()=>m.scrollIntoView({behavior:"smooth",block:"start"}));/*kiemKhach1238*/
       if(fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;fu.card.scrollIntoView({behavior:"smooth",block:"center"});}
@@ -847,31 +847,31 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   if(fillerTimer)clearTimeout(fillerTimer);
   wait.remove();$("send").disabled=false;
   if(curToken2008()!==tk2008){busy=false;/*kiemKhach2008: khong thu lai bang phien moi*/
-    addMsg("model","Tài khoản vừa thay đổi nên thầy dừng lượt trước ở đây, không gửi lại bằng tài khoản đang đăng nhập. Con kể lại điều muốn hỏi giúp thầy nhé.");return;}
+    addMsg("model","The account just changed, so the earlier turn stops here and is not resent under the signed-in account. Please tell the teacher again what you want to ask.");return;}
   if(!reply){
     if(voice&&talkOn&&!autoRetried){
-      setTalkStatus("Thầy nghe con rồi, thầy nghĩ lại một chút…");
+      setTalkStatus("The teacher heard you and is thinking again for a moment…");
       busy=false;
       setTimeout(()=>{if(talkOn)ask(text,true,voice,true);},600);
       return;
     }
     if(fu&&!autoRetried){busy=false;
-      if(fu.card){const m=fu.card.querySelector(".fuMsg");if(m)m.textContent="Thầy đang trả lời, con chờ thầy một chút nhé.";}
+      if(fu.card){const m=fu.card.querySelector(".fuMsg");if(m)m.textContent="The teacher is replying; please wait a moment.";}
       setTimeout(()=>ask(text,true,voice,true,fu),800);return;}
     setState("greeting");
     if(fu&&fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;
       fu.card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=false);
       const m=fu.card.querySelector(".fuMsg");
-      if(m)m.textContent="Thầy đang bận xem cho nhiều người, thầy chưa nhận được xác nhận nên chưa biết lượt này đã trừ điểm hay chưa. Con bấm đúng nút hỏi thêm này để thử lại nhé, thầy vẫn dùng cùng mã lượt để hệ thống đối chiếu, tránh trừ hai lần cho cùng một lượt.";
+      if(m)m.textContent="The teacher is busy with many people and no confirmation came back, so it is not yet known whether this turn was charged. Press this same follow-up button to try again; the same turn code is reused so the system can reconcile it and never charge twice for one turn.";
       fu.card.scrollIntoView({behavior:"smooth",block:"center"});busy=false;return;}
     if(serverBusy&&!autoRetried&&!voice){busy=false;setTimeout(()=>ask(text,true,voice,true,fu),1500);return;}/*kiemKhach1148: tu thu lai mot lan*/
     if(!fu&&!voice){try{sessionStorage.setItem("dhtl_pending_retry",text);}catch(e){}}/*kiemKhach1340: giu cau cho thu lai qua lan tai trang*/
-    const err=addMsg("model",serverBusy?"Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.":"Thầy đang bận xem cho nhiều người, thầy chưa nghe được lời con. Con bấm thử lại nhé.");
-    const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";
+    const err=addMsg("model",serverBusy?"The teacher is with many people at once and cannot reply just yet. Wait a few minutes and press Try again; this turn is free and you lose no points.":"The teacher is busy with many people and did not hear you yet. Please try again.");
+    const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Try again";
     btn.onclick=()=>{err.remove();ask(text,true,voice,false,fu);};
     err.appendChild(btn);
     err.style.scrollMarginTop="16px";requestAnimationFrame(()=>err.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>err.scrollIntoView({behavior:"smooth",block:"start"}),450);/*kiemKhach1238: loi bao ban/mang tu cuon vao mat khach*/
-    if(voice)talkFail("Thầy đang bận xem cho nhiều người, thầy chưa trả lời được.");
+    if(voice)talkFail("The teacher is busy with many people and could not reply yet.");
     busy=false;return;
   }
   if(!voice)setState("answer");
@@ -885,14 +885,14 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     requestAnimationFrame(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}));
     setTimeout(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}),450);}
   else{/*kiemKhach0903: tra loi moi tu cuon vao mat khach, khong nam duoi o ke*/replyEl.style.scrollMarginTop="16px";requestAnimationFrame(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}),450);}
-  if(voice&&talkOn)setTalkStatus("Thầy đang trả lời con…");
+  if(voice&&talkOn)setTalkStatus("The teacher is replying to you…");
   busy=false;
   if(voice&&!talkOn){/* khách đã dừng: không phát tiếng nữa */}
   else{
     const go=()=>speak(reply,()=>{if(voice&&talkOn){const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},120);}});
     if(fillerPlay)Promise.race([fillerPlay,new Promise(r=>setTimeout(r,1600))]).then(go);else go();
   }
-  if(!curToken2008()&&turns===3)addMsg("model","Con đăng nhập ở nút phía dưới nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");/*kiemKhach2008*/
+  if(!curToken2008()&&turns===3)addMsg("model","Please sign in with the button below, so the teacher still remembers your story next time you visit.");/*kiemKhach2008*/
   /* An ui chi den khi thay da noi xong va khach chua noi tiep:
      cau dai hon 9 giay khong bi cat ngang bang video an ui/chao. */
   const comfortWhenCalm=()=>{
@@ -922,18 +922,18 @@ let fuPendingRef=null;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true;
     res.hidden=false;
-    res.innerHTML='<div class="xamCard"><span class="xamNo">Xăm số '+st.so+'</span>'
-      +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
+    res.innerHTML='<div class="xamCard"><span class="xamNo">Stick number '+st.so+'</span>'
+      +'<span class="xamHang hang-'+st.hang+'">Grade '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
-      +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
+      +'<div class="xamTich"><b>The story of '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
       +'<div class="xamRead">'+escX(d.reading)+'</div>'
-      +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>';
+      +'<button type="button" id="xamFuBtn">Ask the teacher more about this stick · 10 points</button>';
     msg.textContent=already
-      ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
-      : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
+      ? "This is your fortune stick for today. Come back tomorrow and the teacher will give you a new one."
+      : "Here is your fortune stick for today. Come back tomorrow and the teacher will give you a new one.";
     $("xamFuBtn").onclick=()=>{
       const b=$("xamFuBtn");b.remove();
-      history.push({role:"user",text:"Con vừa xin xăm số "+st.so+" hạng "+st.hangTen+" hỏi thời vận hôm nay."});
+      history.push({role:"user",text:"I just drew fortune stick number "+st.so+", grade "+st.hangTen+", asking about today."});
       history.push({role:"model",text:d.reading});
       log.hidden=false;
       const card=addFollowupCard(null,null);
@@ -956,7 +956,7 @@ let fuPendingRef=null;
   }
   btn.onclick=async()=>{
     btn.disabled=true; wrap.classList.add("shaking");
-    msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
+    msg.textContent="Settle your heart; the teacher is shaking the stick tube for you…";
     try{
       const [d]=await Promise.all([call(false),
         new Promise(r=>setTimeout(r,1500))]);
@@ -966,7 +966,7 @@ let fuPendingRef=null;
       setTimeout(()=>openReading(d),700);
     }catch(e){
       wrap.classList.remove("shaking"); btn.disabled=false;
-      msg.textContent="Thầy đang bận xem cho nhiều người, thầy chưa nhận được xác nhận. Con bấm lắc ống lại giúp thầy nhé, hệ thống sẽ đối chiếu lượt hôm nay của con trước khi tính tiếp.";
+      msg.textContent="The teacher is busy with many people and no confirmation came back. Please shake the tube again; the system will reconcile today's turn before counting anything further.";
     }
   };
   call(true).then(d=>{ if(d.already) show(d,true); }).catch(()=>{});
@@ -995,35 +995,35 @@ let fuPendingRef=null;
 function addFollowupCard(queNums,prevFu){
   const card=addMsg("model","");
   let bal=null;try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(syncToken2008()&&a&&typeof a.points==="number")bal=a.points;}catch(e){}/*kiemKhach2008*/
-  const sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
+  const sugg=["When should I move forward in this matter, and when should I slow down?","Who should I watch most carefully in this matter?","What should I do first this week?"];
   const needLogin=!syncToken2008();/*kiemKhach2008*/
-  card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
+  card.innerHTML='<div style="font-weight:800;margin-bottom:6px">What else would you like to ask the teacher?</div>'
    +(needLogin?'<div class="fuLoginBox" style="background:#FFF3D6/*kiemKhach1458: hop tu mang nen kem dac*/;border:2.5px solid #d9a94f;border-radius:14px;padding:18px 16px;margin:4px 0 14px;text-align:center;box-shadow:0 0 0 4px rgba(217,169,79,.14)">'
-   +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#173831;margin-bottom:8px">Đăng nhập để xem tiếp</div><!--kiemKhach1458-->'
-   +'<div style="font-size:17px;line-height:1.55;color:#2b2118;margin-bottom:14px">Con đăng nhập hoặc đăng ký giúp thầy nhé. Khách mới được thầy tặng <b style="color:#A33E22">30 điểm</b><!--kiemKhach1458-->, hỏi thêm được 3 lượt. Câu con đang hỏi thầy giữ nguyên, đăng nhập xong con quay lại hỏi tiếp ngay.</div>'
+   +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#173831;margin-bottom:8px">Sign in to keep reading</div><!--kiemKhach1458-->'
+   +'<div style="font-size:17px;line-height:1.55;color:#2b2118;margin-bottom:14px">Please sign in or register. A new account receives <b style="color:#A33E22">30 points</b><!--kiemKhach1458-->, enough for 3 follow-ups. Your question is kept as it is; after signing in, come back and ask right away.</div>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
-   +'<a class="fuLoginBtn" href="/en/tai-khoan.html?ve=hoi-thay.html&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Đăng nhập</a>'
-   +'<a class="fuLoginBtn" href="/en/tai-khoan.html?ve=hoi-thay.html&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Đăng ký mới · tặng 30 điểm</a>'
+   +'<a class="fuLoginBtn" href="/en/tai-khoan.html?ve=hoi-thay.html&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Sign in</a>'
+   +'<a class="fuLoginBtn" href="/en/tai-khoan.html?ve=hoi-thay.html&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Register · 30 points free</a>'
    +'</div></div>':"")
-   +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
-   +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
-   +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
+   +'<div style="font-size:15px;margin-bottom:10px">Each follow-up costs <b>10 points</b>. A new account receives 30 points, enough for 3 turns.'
+   +(prevFu&&prevFu.charged?" 10 points have been charged.":"")
+   +(bal!==null?" You have <b>"+bal+" points</b>.":"")+'</div>'
    +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
    +'<textarea class="fuText" rows="2" maxlength="1200" aria-label="Or ask about what worries you most" placeholder="Or ask about what worries you most…" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<div class="fuConfirm" hidden style="background:#fffdf6;color:#2b2118;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin-bottom:8px">'
-   +'<div style="font-weight:800;font-size:17px;margin-bottom:6px;color:#2b2118">Con xem lại trước khi gửi nhé</div>'
+   +'<div style="font-weight:800;font-size:17px;margin-bottom:6px;color:#2b2118">Please check before sending</div>'
    +'<div class="fuConfirmQ" style="font-size:17px;line-height:1.55;color:#2b2118;background:#fff;border:1px solid #ddd2bf;border-radius:10px;padding:10px 12px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word"></div>'
    +'<div class="fuConfirmCost" style="font-size:16px;line-height:1.55;color:#2b2118;margin-bottom:12px"></div>'
-   +'<button type="button" class="fuConfirmSend" style="display:block;width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer;margin-bottom:8px">Gửi hỏi thầy</button>'
-   +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">Sửa câu hỏi</button>'
+   +'<button type="button" class="fuConfirmSend" style="display:block;width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer;margin-bottom:8px">Send to the teacher</button>'
+   +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">Edit the question</button>'
    +'</div>'
-   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Ask the teacher more · 10 points</button>';
   const savePending=q=>{try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"hoi-thay.html",ts:Date.now()}));}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
     if(pd&&pd.page==="hoi-thay.html"&&pd.q&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;
-      card.querySelector(".fuMsg").textContent="Câu con hỏi lúc nãy thầy giữ nguyên đây. Con xem lại rồi bấm Hỏi thầy thêm nhé.";}}catch(e){}}
+      card.querySelector(".fuMsg").textContent="Your earlier question is kept here as it was. Check it over, then press Ask the teacher more.";}}catch(e){}}
   /* hoiThayXacNhan1903: xac nhan chi phi/so du truoc khi gui hoi them;
      Sua cau hoi quay lai o nhap giu nguyen ban nhap, chua gui chua tru diem.
      Cung cau hoi thu lai cung ma luot khong tru trung; doi cau hoi thi ma moi. */
@@ -1054,31 +1054,31 @@ function addFollowupCard(queNums,prevFu){
     return localBal();
   };
   const send=async q=>{
-    if(busy){fuMsgEl.textContent="Thầy đang trả lời lượt trước, con chờ thầy một chút nhé.";fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    if(busy){fuMsgEl.textContent="The teacher is still replying to the previous turn; please wait a moment.";fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     if(checking)return;
     q=(q||"").trim();
     if(isCrisis(q)){ask(q);return;}/*kiemKhach1458: khung hoang truoc trong/ngan*/
-    if(q.split(/\s+/).filter(Boolean).length<4){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent=q?"Con kể thêm giúp thầy nhé: điều gì trong việc này làm con băn khoăn nhất, kể đủ một câu rồi bấm Hỏi thầy thêm, thầy chưa trừ điểm của con.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.";fuText.style.border="3px solid #b3261e";fuText.setAttribute("aria-invalid","true");fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1458: trong/cau ngan vien do, chua qua xac nhan tru diem*/
+    if(q.split(/\s+/).filter(Boolean).length<4){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent=q?"Please tell the teacher a little more: what in this matter worries you most? One full sentence, then press Ask the teacher more; no points have been charged.":"Please write what you want to ask further.";fuText.style.border="3px solid #b3261e";fuText.setAttribute("aria-invalid","true");fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1458: trong/cau ngan vien do, chua qua xac nhan tru diem*/
     if(!syncToken2008()){/*kiemKhach2008*/
       savePending(q);
       const lb=card.querySelector(".fuLoginBox");
-      fuMsgEl.textContent="Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập hoặc đăng ký ở hộp vàng phía trên nhé, khách mới được tặng 30 điểm.";
+      fuMsgEl.textContent="Your question is kept as it is. Please sign in or register in the yellow box above; a new account receives 30 points.";
       (lb||fuMsgEl).scrollIntoView({behavior:"smooth",block:"center"});return;}
     const sendTk2008=syncToken2008();/*kiemKhach2008: chup phien luc xem so du*/
     checking=true;fuBtn.disabled=true;fuText.disabled=true;card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=true);/*kiemKhach1458: khoa nhap luc xem so du*/
-    fuMsgEl.textContent="Thầy xem số điểm của con một chút nhé.";
+    fuMsgEl.textContent="The teacher is checking your points for a moment.";
     const balNow=await freshBal();
     checking=false;fuBtn.disabled=false;fuText.disabled=false;card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=false);/*kiemKhach1458*/
-    if(curToken2008()!==sendTk2008){fuMsgEl.textContent="Tài khoản vừa thay đổi nên thầy chưa gửi câu hỏi, cũng chưa trừ điểm của con. Con bấm Hỏi thầy thêm lại để thầy xem số điểm của tài khoản đang đăng nhập nhé.";fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach2008*/
+    if(curToken2008()!==sendTk2008){fuMsgEl.textContent="The account just changed, so your question has not been sent and no points have been charged. Press Ask the teacher more again so the signed-in account's points can be checked.";fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach2008*/
     if(balNow===null){
-      fuMsgEl.textContent="Thầy chưa xem được số điểm của con lúc này nên chưa gửi câu hỏi, cũng chưa trừ điểm của con. Con bấm Hỏi thầy thêm lại giúp thầy nhé.";
+      fuMsgEl.textContent="Your points could not be checked just now, so your question has not been sent and no points have been charged. Please press Ask the teacher more again.";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     if(balNow<10){
-      fuMsgEl.innerHTML="Con còn "+balNow+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Câu hỏi của con thầy vẫn giữ nguyên ở ô dưới. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"/en/diem.html\">Vào mục Điểm</a>";
+      fuMsgEl.innerHTML="You have "+balNow+" points, not yet the 10 points for this follow-up. Your question is kept in the box below. Open Points to see your balance and receive free points, then ask again. <a href=\"/en/diem.html\">Open Points</a>";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     confirmQ=q;confirmTk=sendTk2008;/*kiemKhach2008*/
     card.querySelector(".fuConfirmQ").textContent=q;
-    card.querySelector(".fuConfirmCost").innerHTML="Lượt này trừ <b>10 điểm</b>. Con đang còn <b>"+balNow+" điểm</b>, gửi xong con còn <b>"+(balNow-10)+" điểm</b>.";
+    card.querySelector(".fuConfirmCost").innerHTML="This turn costs <b>10 points</b>. You have <b>"+balNow+" points</b>; after sending you will have <b>"+(balNow-10)+" points</b>.";
     fuMsgEl.textContent="";
     fuBtn.style.display="none";
     card.querySelectorAll(".fuSugg").forEach(b=>b.style.display="none");
@@ -1089,15 +1089,15 @@ function addFollowupCard(queNums,prevFu){
   };
   card.querySelector(".fuConfirmEdit").onclick=()=>{
     showEdit();
-    fuMsgEl.textContent="Con sửa câu hỏi ở ô dưới nhé. Thầy chưa trừ điểm của con.";
+    fuMsgEl.textContent="Edit your question in the box below. No points have been charged.";
     fuText.focus();
     try{fuText.setSelectionRange(fuText.value.length,fuText.value.length);}catch(e){}
     fuText.scrollIntoView({behavior:"smooth",block:"center"});
   };
   card.querySelector(".fuConfirmSend").onclick=()=>{
     const q=confirmQ;if(!q)return;
-    if(curToken2008()!==confirmTk){showEdit();fuMsgEl.textContent="Tài khoản vừa thay đổi nên thầy chưa gửi câu hỏi, cũng chưa trừ điểm của con. Con bấm Hỏi thầy thêm lại để thầy xem số điểm của tài khoản đang đăng nhập nhé.";fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach2008*/
-    if(busy){fuMsgEl.textContent="Thầy đang trả lời lượt trước, con chờ thầy một chút nhé.";return;}
+    if(curToken2008()!==confirmTk){showEdit();fuMsgEl.textContent="The account just changed, so your question has not been sent and no points have been charged. Press Ask the teacher more again so the signed-in account's points can be checked.";fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach2008*/
+    if(busy){fuMsgEl.textContent="The teacher is still replying to the previous turn; please wait a moment.";return;}
     try{localStorage.removeItem("dhtl_fu_pending");}catch(e){}
     if(q!==lastSentQ){cardRef=null;lastSentQ=q;}
     if(!cardRef)cardRef="fu"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
@@ -1105,27 +1105,27 @@ function addFollowupCard(queNums,prevFu){
     showEdit();
     fuBtn.disabled=true;
     card.querySelectorAll(".fuSugg").forEach(b=>b.disabled=true);
-    fuMsgEl.textContent="Thầy đang trả lời, con chờ thầy một chút nhé.";
+    fuMsgEl.textContent="The teacher is replying; please wait a moment.";
     card.scrollIntoView({behavior:"smooth",block:"center"});
     ask(q,false,false,false,{ref,queNums,card});
   };
   fuText.addEventListener("input",()=>{fuText.style.removeProperty("border");fuText.removeAttribute("aria-invalid");if(fuMsgEl.dataset.stale!=="1")fuMsgEl.textContent="";});/*kiemKhach1458: go tiep xoa loi o hoi them*/
   fuBtn.onclick=()=>send(fuText.value);
   card.querySelectorAll(".fuSugg").forEach(b=>b.onclick=()=>{/*kiemKhach1458: chip chi ghi nhap, giu nhap dang go, chua gui chua tru diem*/
-    if(fuText.value.trim()&&fuText.value.trim()!==b.textContent.trim()){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent="Con đang ghi dở trong ô hỏi thêm nên thầy giữ nguyên lời của con, chưa ghi đè ý gợi ý. Con gửi lời đang ghi, hoặc xoá hết rồi chọn lại ý gợi ý nhé.";}
-    else{fuText.value=b.textContent.trim();fuText.dispatchEvent(new Event("input",{bubbles:true}));fuMsgEl.style.color="#173831";fuMsgEl.textContent="Thầy ghi sẵn ý này vào ô hỏi thêm rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Hỏi thầy thêm · 10 điểm nhé.";}
+    if(fuText.value.trim()&&fuText.value.trim()!==b.textContent.trim()){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent="You are part-way through writing in the follow-up box, so your words are kept and the suggestion has not overwritten them. Send what you are writing, or clear it and choose a suggestion again.";}
+    else{fuText.value=b.textContent.trim();fuText.dispatchEvent(new Event("input",{bubbles:true}));fuMsgEl.style.color="#173831";fuMsgEl.textContent="This suggestion is now in the follow-up box. Read it over, edit if you wish, then press Ask the teacher more · 10 points.";}
     fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});});
   log.scrollTop=log.scrollHeight;
   return card;
 }
 function saveGuest(){if(syncToken2008())return;/*kiemKhach2008*/if(guestNoSave()){try{localStorage.removeItem("dhtl_guest_history");}catch(e){}return;}try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}renderGuestBox();}
 
-window.__dhAskReady2326=1;/*khachThuLuan2326*/$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t){var m=$("composerMsg");if(m){m.textContent="Con kể thầy nghe một điều đang vướng trong lòng nhé, rồi bấm Gửi.";m.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0101*/
-  if(!isCrisis(t)&&t.split(/\s+/).filter(Boolean).length<4){var m2=$("composerMsg");if(m2){m2.textContent="Con kể thêm giúp thầy nhé: việc gì đang làm con vướng, từ khi nào, con đang phân vân điều gì. Kể đủ một câu rồi bấm Gửi, thầy trả lời bám đúng việc của con.";m2.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0905*/
-  if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("Thầy đọc chữ con gõ đây.");}
-  if(busy){setTalkStatus("Thầy đang trả lời, con chờ thầy một chút nhé.");return;}
+window.__dhAskReady2326=1;/*khachThuLuan2326*/$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t){var m=$("composerMsg");if(m){m.textContent="Tell the teacher one thing that is weighing on your heart, then press Send.";m.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0101*/
+  if(!isCrisis(t)&&t.split(/\s+/).filter(Boolean).length<4){var m2=$("composerMsg");if(m2){m2.textContent="Please tell the teacher a little more: what is troubling you, since when, and what you are torn about. One full sentence, then press Send, and the reply will stay close to your matter.";m2.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0905*/
+  if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("The teacher is reading what you typed.");}
+  if(busy){setTalkStatus("The teacher is replying; please wait a moment.");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
-document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;/*kiemKhach0211: chip chi ghi san vao o ke, con doc lai roi tu bam Gui, khong gui ngay de mat nhap dang go*/var m=$("composerMsg");/*kiemKhach0211b: dang go do thi giu nguyen nhap, khong ghi de im lang*/if(input.value.trim()&&input.value.trim()!==b.textContent.trim()){if(m){m.style.color="#A33E22";m.textContent="Con đang ghi dở trong ô kể nên thầy giữ nguyên lời của con, chưa ghi đè ý gợi ý. Con gửi lời đang ghi, hoặc xoá hết rồi chọn lại ý gợi ý nhé.";}}else{input.value=b.textContent.trim();input.dispatchEvent(new Event("input",{bubbles:true}));if(m){m.style.color="#173831";m.textContent="Thầy ghi sẵn ý này vào ô kể rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Lượt đầu miễn phí.";var _t=m.textContent;setTimeout(function(){if(m.textContent===_t)m.textContent="";},6000);}/*kiemKhach0003: loi bao chip tu tat sau 6 giay, khong che chu*/}input.focus();input.scrollIntoView({behavior:"smooth",block:"center"});});
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(busy)return;/*kiemKhach0211: chip chi ghi san vao o ke, con doc lai roi tu bam Gui, khong gui ngay de mat nhap dang go*/var m=$("composerMsg");/*kiemKhach0211b: dang go do thi giu nguyen nhap, khong ghi de im lang*/if(input.value.trim()&&input.value.trim()!==b.textContent.trim()){if(m){m.style.color="#A33E22";m.textContent="You are part-way through writing, so your words are kept as they are and the suggestion has not overwritten them. Send what you are writing, or clear it and choose a suggestion again.";}}else{input.value=b.textContent.trim();input.dispatchEvent(new Event("input",{bubbles:true}));if(m){m.style.color="#173831";m.textContent="This suggestion is now in the box. Read it over, edit it if you wish, then press Send. The first turn is free.";var _t=m.textContent;setTimeout(function(){if(m.textContent===_t)m.textContent="";},6000);}/*kiemKhach0003: loi bao chip tu tat sau 6 giay, khong che chu*/}input.focus();input.scrollIntoView({behavior:"smooth",block:"center"});});
 input.addEventListener("input",()=>{/*kiemKhach2258: go khung hoang hien hop 115 + an goi y/chia se ngay, sua an toan khoi phuc*/var cr=$("crisis");if(!cr)return;var sh=document.querySelector("[data-dh-share]");var ch=$("chips");if(isCrisis(input.value)){var was=cr.style.display!=="block";if(cr.dataset.typing2258!=="1"){cr.dataset.typing2258="1";cr.dataset.chips2258=(ch&&ch.style.display!=="none")?"1":"";}cr.style.display="block";if(sh)sh.style.display="none";if(ch)ch.style.display="none";if(was)cr.scrollIntoView({behavior:"smooth",block:"center"});}else if(cr.dataset.typing2258==="1"){delete cr.dataset.typing2258;cr.style.display="none";if(sh)sh.style.display="";if(ch&&cr.dataset.chips2258==="1")ch.style.display="";delete cr.dataset.chips2258;}});
 input.addEventListener("input",()=>{/*kiemKhach1615: giu nhap ke do trong phien, khung hoang/khong luu thi xoa*/
   try{const v=input.value;if(v.trim()&&!guestNoSave()&&!isCrisis(v))sessionStorage.setItem("dhtl_draft_composer1615",v.slice(0,2000));
@@ -1147,7 +1147,7 @@ const canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&
 function setTalkStatus(t){$("talkStatus").textContent=t;}
 function talkUi(){
   const b=$("talkBtn");
-  b.textContent=talkOn?"⏹ Dừng nói chuyện":"🎙 Nói chuyện với thầy";
+  b.textContent=talkOn?"⏹ Stop talking":"🎙 Talk with the teacher";
   b.classList.toggle("on",talkOn);
   b.setAttribute("aria-pressed",String(talkOn));
 }
@@ -1167,7 +1167,7 @@ function stopTalk(msg){
   speakGen++;
   if(teacherAudio){try{teacherAudio.pause();}catch(e){}}
   $("talkLive").textContent="";
-  setTalkStatus(msg||"Đã dừng. Khi nào muốn nói tiếp, con bấm nút Nói chuyện với thầy nhé.");
+  setTalkStatus(msg||"Stopped. When you want to talk again, press the Talk with the teacher button.");
   setState("ending");setTimeout(()=>{if(state==="ending")setState("greeting");},7000);
 }
 let talkCtx=null;
@@ -1184,7 +1184,7 @@ async function startTalk(){
   if("speechSynthesis" in window)speechSynthesis.cancel();
   loadLazyMedia();
   if(!canRecord&&!SR){
-    setTalkStatus("Máy của con chưa hỗ trợ nói trực tiếp. Con gõ chữ ở ô dưới, thầy vẫn nghe con nhé.");
+    setTalkStatus("Your device does not support live talk yet. Type in the box below; the teacher still hears you.");
     input.focus();return;
   }
   if(!sound){sound=true;localStorage.setItem("dhtl_sound","1");}
@@ -1205,8 +1205,8 @@ document.addEventListener("visibilitychange",()=>{
    khong noi/khong Live qua 6 giay la trang thai ket -> tu mo lai vong nghe,
    khong bao gio dut im lang. Chi nut Dung moi dung han. */
 /* mobile-toi-online: mat mang bao loi thuong, co mang nghe tiep */
-window.addEventListener("offline",()=>{if(talkOn)setTalkStatus("Mạng vừa mất, con chờ một chút nhé. Thầy vẫn ở đây.");});
-window.addEventListener("online",()=>{if(talkOn&&!listening&&!busy&&!speaking){setTalkStatus("Mạng có lại rồi, thầy nghe con tiếp đây…");listen();}});
+window.addEventListener("offline",()=>{if(talkOn)setTalkStatus("The connection just dropped; please wait a moment. The teacher is still here.");});
+window.addEventListener("online",()=>{if(talkOn&&!listening&&!busy&&!speaking){setTalkStatus("The connection is back; the teacher is listening again…");listen();}});
 let idleSince=0;
 setInterval(()=>{
   if(!talkOn){idleSince=0;return;}
@@ -1215,10 +1215,10 @@ setInterval(()=>{
      khong de trang thai listening=true chan mai sau cau dau. */
   if(listening&&!liveBusy&&listenSince&&Date.now()-listenSince>30000){
     listening=false;listenSince=0;releaseMic();
-    setTalkStatus("Thầy nghe con tiếp đây…");listen();return;}
+    setTalkStatus("The teacher is listening again…");listen();return;}
   if(listening||busy||speaking||liveBusy){idleSince=0;return;}
   if(!idleSince){idleSince=Date.now();return;}
-  if(Date.now()-idleSince>6000){idleSince=0;setTalkStatus("Thầy nghe con tiếp đây…");listen();}
+  if(Date.now()-idleSince>6000){idleSince=0;setTalkStatus("The teacher is listening again…");listen();}
 },2000);
 
 function listen(){
@@ -1232,7 +1232,7 @@ function listen(){
   listenWaitSince=0;
   setState("listening");
   $("talkLive").textContent="";
-  setTalkStatus("Thầy đang nghe con nói đây…");
+  setTalkStatus("The teacher is listening to you…");
   listening=true;listenSince=Date.now();
   if(canRecord)listenRecord();else listenSR();
 }
@@ -1243,14 +1243,14 @@ function heard(text){
   if(!text){
     emptyRounds++;
     if(emptyRounds>=4){emptyRounds=0;
-      setTalkStatus("Thầy vẫn đang nghe đây, con nói gần micro hơn một chút nhé, hoặc gõ chữ cho thầy.");}
-    else setTalkStatus("Thầy chưa nghe rõ, con nói lại nhé…");
+      setTalkStatus("The teacher is still listening; speak a little closer to the microphone, or type for the teacher.");}
+    else setTalkStatus("The teacher did not hear clearly; please say it again…");
     const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},300);return;
   }
   emptyRounds=0;failRounds=0;
   if(busy){const g=talkGen;setTimeout(()=>{if(g===talkGen&&talkOn)heard(text);},700);return;}
-  $("talkLive").textContent="Con vừa nói: “"+text+"”";
-  setTalkStatus("Thầy đang nghĩ…");
+  $("talkLive").textContent="You just said: “"+text+"”";
+  setTalkStatus("The teacher is thinking…");
   ask(text,false,true);
 }
 function talkFail(msg){
@@ -1259,7 +1259,7 @@ function talkFail(msg){
   failRounds++;
   const delay=failRounds>=3?2500:400;
   if(failRounds>=3)failRounds=0;
-  setTalkStatus(msg+" Thầy nghe lại nhé…");
+  setTalkStatus(msg+" The teacher will listen again…");
   const g=talkGen;setTimeout(()=>{if(g===talkGen)listen();},delay);
 }
 function listenSR(){
@@ -1269,13 +1269,13 @@ function listenSR(){
   rec.onresult=e=>{
     let interim="";
     for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript;}
-    $("talkLive").textContent=(finalText+interim)?"Con đang nói: “"+(finalText+interim).trim()+"”":"";
+    $("talkLive").textContent=(finalText+interim)?"You are saying: “"+(finalText+interim).trim()+"”":"";
   };
   rec.onerror=e=>{
     if(!talkOn||gen!==talkGen)return;
     if(e.error==="not-allowed"||e.error==="service-not-allowed"){
       if(canRecord){rec=null;listenRecord();return;}
-      stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");input.focus();
+      stopTalk("Microphone permission has not been given yet. Allow it in your browser and try again, or type for the teacher.");input.focus();
     }
   };
   rec.onend=()=>{
@@ -1309,25 +1309,25 @@ async function listenRecord(){
       new Promise((_,rej)=>setTimeout(()=>rej(new Error("mic timeout")),20000))]);
   }catch(e){
     if(gen!==talkGen)return;
-    if(micGrantedOnce){talkFail("Micro vừa bị ngắt, thầy mở lại nhé.");return;}
-    stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");input.focus();return;
+    if(micGrantedOnce){talkFail("The microphone just disconnected; the teacher will reopen it.");return;}
+    stopTalk("Microphone permission has not been given yet. Allow it in your browser and try again, or type for the teacher.");input.focus();return;
   }}
   micGrantedOnce=true;
   if(!talkOn||gen!==talkGen){releaseMic();return;}
   const mime=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})||"";
   const chunks=[];let spoke=false,silenceStart=0,maxRms=0,deadMic=false;const started=Date.now();
   try{mediaRec=mime?new MediaRecorder(mediaStream,{mimeType:mime,audioBitsPerSecond:32000}):new MediaRecorder(mediaStream,{audioBitsPerSecond:32000});}
-  catch(e){releaseMic();talkFail("Máy của con chưa ghi âm được.");return;}
+  catch(e){releaseMic();talkFail("Your device could not record audio yet.");return;}
   const myRec=mediaRec;
   mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
   mediaRec.onstop=async()=>{
     const type=myRec.mimeType||mime||"audio/mp4";
     mediaRec=null; /* giu stream micro, chi dung ghi: xem ghi chu tren */
     if(!talkOn||gen!==talkGen){releaseMic();return;}
-    if(deadMic){releaseMic();talkFail("Micro chưa thu được tiếng, thầy mở lại nhé.");return;}
+    if(deadMic){releaseMic();talkFail("The microphone did not pick up sound; the teacher will reopen it.");return;}
     const bytes=chunks.reduce((a,c)=>a+c.size,0);
     if(!chunks.length||(!spoke&&maxRms<0.008&&bytes<6000)){heard("");return;}
-    setTalkStatus("Thầy đang nghe lại lời con…");
+    setTalkStatus("The teacher is listening to your words again…");
     try{
       const blob=new Blob(chunks,{type});
       const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.onerror=rej;fr.readAsDataURL(blob);});
@@ -1339,10 +1339,10 @@ async function listenRecord(){
       if(!talkOn||gen!==talkGen)return;
       if(r.ok&&d.ok&&d.text)heard(d.text);
       else if(r.ok&&d.ok)heard("");
-      else talkFail("Thầy chưa nghe rõ lời con.");
-    }catch(e){if(talkOn&&gen===talkGen)talkFail("Thầy đang bận xem cho nhiều người, thầy chưa nghe được lời con.");}
+      else talkFail("The teacher did not hear your words clearly.");
+    }catch(e){if(talkOn&&gen===talkGen)talkFail("The teacher is busy with many people and did not hear your words yet.");}
   };
-  try{mediaRec.start(250);}catch(e){releaseMic();talkFail("Máy của con chưa ghi âm được.");return;}
+  try{mediaRec.start(250);}catch(e){releaseMic();talkFail("Your device could not record audio yet.");return;}
   setTimeout(()=>{if(mediaRec===myRec&&myRec.state!=="inactive"){try{myRec.stop();}catch(e){}}},35000); /* hard watchdog outside tick */
   /* Silence detection on a FRESH AudioContext, resumed explicitly. */
   try{
@@ -1360,7 +1360,7 @@ async function listenRecord(){
       const rms=Math.sqrt(sum/buf.length),now=Date.now();
       if(rms>maxRms)maxRms=rms;
       if(handed&&now-started>3500&&maxRms<0.0015){deadMic=true;try{myRec.stop();}catch(e){}return;}
-      if(rms>0.012){spoke=true;silenceStart=0;$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
+      if(rms>0.012){spoke=true;silenceStart=0;$("talkLive").textContent="The teacher can hear you now; please keep speaking…";}
       else if(spoke){if(!silenceStart)silenceStart=now;
         if(now-silenceStart>1100){try{myRec.stop();}catch(e){}return;}}
       if(now-started>30000||(!spoke&&now-started>10000)){try{myRec.stop();}catch(e){}return;}
@@ -1398,11 +1398,11 @@ function queFigure(q){
    +'<div style="font-weight:800;font-size:15px">'+h.nhan+'</div>'
    +'<div style="font-size:13px;color:#5a4a38;margin-bottom:6px">'+h.ten+'</div>'
    +'<div style="padding-right:12px">'+lines+'</div>'
-   +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"Thuận":"Lưu ý")+'</div></div>';
+   +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"Favourable":"Take care")+'</div></div>';
  }
- return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Ba chặng quá khứ hiện tại tương lai">'
+ return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Three stages: past, present and future">'
   +col(q.chu)+col(q.ho)+col(q.bien)+'</div>'
-  +'<p class="note">Chấm đỏ là chỗ đang chuyển. Xanh là thuận, đỏ là chỗ cần lưu ý.</p>';
+  +'<p class="note">The red dot marks where things are changing. Green is favourable; red is where care is needed.</p>';
 }
 
 function castDetailClient(a,b){
@@ -1413,31 +1413,31 @@ function castDetailClient(a,b){
   const kind=EL[su]===EL[ta]?"ngang":GEN[EL[su]]===EL[ta]?"duoc_nuoi"
     :GEN[EL[ta]]===EL[su]?"hao_suc":CTL[EL[ta]]===EL[su]?"chu_dong":"bi_ep";
   const REL={
-    ngang:["ngang sức, có người cùng cảnh hỗ trợ","thế cân bằng, chưa bên nào lấn hẳn bên nào, kết quả nghiêng về phía chuẩn bị kỹ hơn","người cùng cảnh, đồng nghiệp hoặc người từng qua việc giống vậy","đừng tự gánh một mình và đừng so mình với người khác","tiến đều từng bước, chốt khi đã có người cùng xem lại"],
-    duoc_nuoi:["việc đang nuôi dưỡng, thuận cho con","thế thuận, việc này có chỗ đỡ cho con, càng làm đúng nhịp càng nhẹ","người có kinh nghiệm, người lớn tuổi hoặc người đang giữ nguồn lực con cần","đừng ỷ thuận mà bỏ qua giấy tờ, cam kết và lời hứa nhỏ","tiến được, ưu tiên làm sớm phần việc cần người đỡ"],
-    hao_suc:["con đang hao sức cho việc này","con đang bỏ sức nhiều hơn phần nhận lại, làm lâu dễ mệt và nản","người đang nhận phần lợi từ công sức của con, và giới hạn sức của chính con","đừng nhận thêm việc, đừng hứa quá sức, đừng chi tiền để giữ thể diện","chậm lại, cắt bớt phần không cần, chỉ tiến khi có điều kiện rõ ràng"],
-    chu_dong:["con nắm thế chủ động hơn việc","con có tay trên nếu giữ bình tĩnh, việc này nghe theo cách con dẫn dắt","người đang chờ con quyết, và người có thể phản ứng mạnh nếu con nói quá thẳng","đừng ép người khác vào đường cùng, đừng thắng bằng lời nặng","tiến được, con nên là người mở lời và đặt mốc rõ ràng"],
-    bi_ep:["việc đang ép con, cần chậm và chắc","thế đang chèn ép, càng vội càng dễ sai, cần giữ mình trước khi tính chuyện thắng","người có quyền quyết hoặc người đang gây áp lực trực tiếp lên con","đừng đối đầu lúc nóng, đừng ký, đừng chuyển tiền, đừng hứa khi chưa rõ điều kiện","chậm lại, chờ qua nhịp căng rồi mới chốt việc lớn"]
+    ngang:["evenly matched, with support from someone in a similar place","a balanced position; neither side clearly overpowers the other, and the outcome leans toward whoever prepares better","someone in a similar place, a colleague, or someone who has been through the same thing","do not carry it alone, and do not compare yourself with others","move steadily step by step, and settle it once someone has reviewed it with you"],
+    duoc_nuoi:["the matter is nourishing you and runs in your favour","a favourable position; this matter has support for you, and the right rhythm makes it lighter","an experienced person, an elder, or whoever holds the resources you need","do not let the favourable run make you skip paperwork, commitments and small promises","you can move forward; do first the part that needs support"],
+    hao_suc:["you are spending your strength on this matter","you are putting in more than you receive; going on long brings tiredness and discouragement","whoever is receiving the benefit of your effort, and the limit of your own strength","do not take on more work, promise beyond your strength, or spend money to save face","slow down, cut what is not needed, and move only when the conditions are clear"],
+    chu_dong:["you hold the initiative in this matter","you have the upper hand if you stay calm; this matter follows how you lead it","whoever is waiting for your decision, and whoever may react strongly if you speak too bluntly","do not push others into a corner, and do not win with heavy words","you can move forward; you should open the conversation and set clear milestones"],
+    bi_ep:["the matter is pressing on you; slow and steady is needed","a squeezed position; the more you hurry, the easier mistakes come, so hold yourself steady before thinking of winning","whoever holds the decision, or whoever is pressing you directly","do not confront while heated, sign, transfer money, or promise before the conditions are clear","slow down and wait out the tense stretch before settling anything big"]
   }[kind];
-  const chang=mv<=2?"việc còn ở chặng đầu, nền chưa chắc, điều quan trọng là thăm dò và chuẩn bị, chưa nên dồn hết sức"
-    :mv<=4?"việc đang ở chặng giữa, đã có chuyển động thật, một quyết định lúc này làm hướng đi đổi rõ"
-    :"việc đã gần chặng cuối của một vòng, sắp tới lúc phải chốt hoặc buông, kéo dài thêm chỉ hao sức";
+  const chang=mv<=2?"the matter is still in its first stage and the ground is not firm yet; probing and preparing matter most, so do not pour in all your strength"
+    :mv<=4?"the matter is in its middle stage with real movement; a decision now changes its direction clearly"
+    :"the matter is near the last stage of a cycle; soon it is time to settle or let go, and dragging it on only drains strength";
   const TRI_L=[null,[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
-  const TINH=[null,"cứng rắn, muốn dẫn đầu","vui vẻ, lời nói và trao đổi","sáng rõ, cần được công nhận","chuyển động bất ngờ, khởi đầu mạnh","mềm dẻo, lan tỏa từ từ","sâu, nhiều chỗ chưa rõ","dừng lại, chắc chắn, giữ giới hạn","nhẫn nại, nuôi dưỡng, chậm mà bền"];
+  const TINH=[null,"firm, wanting to lead","joyful, in words and exchange","bright and clear, needing recognition","sudden movement, a strong start","supple, spreading slowly","deep, with much still unclear","stopping, steady, holding limits","patient, nourishing, slow but lasting"];
   const triOfL=l=>TRI_L.findIndex(t=>t&&t.join("")===l.join(""));
   const linesL=[...TRI_L[lo],...TRI_L[up]];
   const hoLoL=triOfL([linesL[1],linesL[2],linesL[3]]),hoUpL=triOfL([linesL[2],linesL[3],linesL[4]]);
   const bienL=linesL.slice();bienL[mv-1]=bienL[mv-1]?0:1;
   const bienSuL=mv<=3?triOfL(bienL.slice(0,3)):triOfL(bienL.slice(3));
   const hoTheL=mv<=3?hoUpL:hoLoL,hoSuL=mv<=3?hoLoL:hoUpL;
-  const kindOfL=(t,u)=>EL[u]===EL[t]?"ngang sức, có chỗ dựa cùng cảnh":GEN[EL[u]]===EL[t]?"được nâng đỡ, thuận cho con":GEN[EL[t]]===EL[u]?"con hao sức nhiều hơn phần nhận lại":CTL[EL[t]]===EL[u]?"con nắm thế chủ động nếu giữ bình tĩnh":"bị chèn ép, càng vội càng dễ sai";
+  const kindOfL=(t,u)=>EL[u]===EL[t]?"evenly matched, with support from someone in a similar place":GEN[EL[u]]===EL[t]?"supported, running in your favour":GEN[EL[t]]===EL[u]?"you spend more strength than you receive":CTL[EL[t]]===EL[u]?"you hold the initiative if you stay calm":"squeezed; the more you hurry, the easier mistakes come";
   return {quan_he:REL[0],the:REL[1],nguoi_de_y:REL[2],dieu_can_tranh:REL[3],nhip:REL[4],chang:chang,
-    qua_khu:"Nền việc đã hình thành tới nay: phía con mang tính "+TINH[ta]+"; phía việc mang tính "+TINH[su]+". Quan hệ gốc là "+kindOfL(ta,su)+".",
-    hien_tai:"Điều đang diễn ra bên trong lúc này: mặt gần con nhất mang tính "+TINH[hoTheL]+" ("+kindOfL(ta,hoTheL)+"); mặt phía việc mang tính "+TINH[hoSuL]+" ("+kindOfL(ta,hoSuL)+"). Mặt gần con nặng hơn.",
-    tuong_lai:"Hướng kết về sau: việc đổi sang tính "+TINH[bienSuL]+", quan hệ với con thành "+kindOfL(ta,bienSuL)+".",
+    qua_khu:"The ground of the matter as it has formed so far: your side carries "+TINH[ta]+"; the matter side carries "+TINH[su]+". The root relation is "+kindOfL(ta,su)+".",
+    hien_tai:"What is unfolding inside right now: the face nearest you carries "+TINH[hoTheL]+" ("+kindOfL(ta,hoTheL)+"); the matter face carries "+TINH[hoSuL]+" ("+kindOfL(ta,hoSuL)+"). The face nearest you weighs more.",
+    tuong_lai:"The direction it settles toward: the matter turns to "+TINH[bienSuL]+", and its relation with you becomes "+kindOfL(ta,bienSuL)+".",
     thoi_diem:(kind==="bi_ep"||kind==="hao_suc")
-      ?"hôm nay chỉ nên làm việc nhỏ, việc chốt lớn để sau vài ngày khi đã rõ thêm thông tin"
-      :"tuần này là lúc tiến từng bước rõ ràng, đừng để việc treo quá lâu"};
+      ?"today, do only small things; leave big decisions for a few days, when more is clear"
+      :"this week is the time to move in clear steps; do not leave the matter hanging too long"};
 }
 function mergeFrag(acc,frag){
   if(!frag)return acc;
@@ -1478,13 +1478,13 @@ function liveFallback(gen){
   liveIn="";liveOut="";
   if(pending){
     if(hand)hand.getTracks().forEach(t=>{try{t.stop();}catch(e){}});
-    setTalkStatus("Thầy nghe con rồi, thầy nghĩ một chút…");
+    setTalkStatus("The teacher heard you and is thinking for a moment…");
     ask(pending,false,true);
     return;
   }
   if(hand)mediaStream=hand;
   listening=false;
-  setTalkStatus("Thầy đang nghe con nói đây…");
+  setTalkStatus("The teacher is listening to you…");
   if(fillerBlob&&sound){
     Promise.race([playBlob(fillerBlob,speakGen).catch(()=>{}),
       new Promise(r=>setTimeout(r,1600))]).then(()=>{if(talkOn)listen();});
@@ -1516,7 +1516,7 @@ function liveWatchTick(myGen){
   if(speaking&&liveCtx&&liveNextPlay&&liveNextPlay<=liveCtx.currentTime+0.05&&now-liveAudioAt>3500){
     speaking=false;liveSources.clear();
     if(liveSwitchAfterTurn){liveFallback(myGen);return;}
-    setState("listening");setTalkStatus("Thầy đang nghe con nói đây…");
+    setState("listening");setTalkStatus("The teacher is listening to you…");
   }
   if(liveSwitchAfterTurn&&liveGoAwayAt&&now-liveGoAwayAt>5000&&!speaking){liveFallback(myGen);return;}
   /* Con da noi ro, da im, may chu khong hoi am tu luc con noi:
@@ -1540,7 +1540,7 @@ function livePlayPcm(b64){
   const at=Math.max(liveCtx.currentTime+0.02,liveNextPlay);
   src.start(at);liveNextPlay=at+buf.duration;
   liveSources.add(src);speaking=true;liveAudioAt=Date.now();setState("answer");
-  setTalkStatus("Thầy đang trả lời con, con cứ nói chen vào cũng được…");
+  setTalkStatus("The teacher is replying; you may speak over the reply if you wish…");
   src.onended=()=>{liveSources.delete(src);
     if(!liveSources.size){speaking=false;
       if(liveOn&&talkOn){
@@ -1551,7 +1551,7 @@ function livePlayPcm(b64){
            (liveProcAt&&Date.now()-liveProcAt>4000))){liveFallback(liveGen);return;}
         if(liveCtx&&liveCtx.state!=="running")liveCtx.resume().catch(()=>{});
         setState("listening");
-        setTalkStatus("Thầy đang nghe con nói đây…");}}};
+        setTalkStatus("The teacher is listening to you…");}}};
 }
 /* qt73bh: cong loc ban ghi Live phia may khach, cung khuon banClean worker;
    tieng noi truc tiep khong loc duoc, chi chan chu hien ra/luu lai. */
@@ -1560,7 +1560,7 @@ function banCleanClient(t){return String(t||"").split("\n").map(function(line){
  return line.split(/(?<=[.!?])\s+/).filter(function(x){return !/((?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không ai chốt được )(?<!chẳng ai chốt được )(?<!không chốt được )(?<!chẳng chốt được )(?<!không phải )(?<!chẳng phải )(sống (đến|tới|thọ)|tuổi thọ|chết (năm|lúc|ở tuổi))|(?<!không phải dấu hiệu )(?<!chẳng phải dấu hiệu )(?<!không phải )(?<!chẳng phải )(chết yểu|đoản mệnh|yểu mệnh)|(?<!không phải )(?<!chẳng phải )(?<!không nói )(?<!chẳng nói )năm \d+ tuổi sẽ|(?<!không nói con )(?<!chẳng nói con )(?<!không phán con )(?<!không phải con )(?<!chẳng phải con )(?<!không phải )(?<!chẳng phải )(cưới \d+ lần|\d+ lần (cưới|kết hôn)|sinh \d+ (con|đứa)|có \d+ con)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn (giàu|trúng|thắng|chia tay|ly hôn|phá sản|chết)|sẽ (ly hôn|chia tay|phá sản|gặp tai nạn|chết))|gan (yếu|kém)|thận (yếu|kém)|tim (yếu|kém)|phổi (yếu|kém)|ung thư|tiểu đường|vô sinh|(?<!không nói chồng con )(?<!chẳng nói chồng con )(?<!không phải chồng con )(?<!chẳng phải chồng con )(?<!để nói chồng con )(?<!không nói vợ con )(?<!chẳng nói vợ con )(?<!không phải vợ con )(?<!chẳng phải vợ con )(?<!để nói vợ con )(?<!không nói anh ấy )(?<!chẳng nói anh ấy )(?<!không phải anh ấy )(?<!chẳng phải anh ấy )(?<!để nói anh ấy )(?<!không nói chị ấy )(?<!chẳng nói chị ấy )(?<!không phải chị ấy )(?<!chẳng phải chị ấy )(?<!để nói chị ấy )(?<!không nói người ấy )(?<!chẳng nói người ấy )(?<!không phải người ấy )(?<!chẳng phải người ấy )(?<!để nói người ấy )(?<!không nói con )(?<!chẳng nói con )(?<!không phải con )(?<!chẳng phải con )(?<!để nói con )(?<!không phải người )(?<!chẳng phải người )không chung thủy|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ngoại tình|gian dối|lười biếng|nguy hiểm)|lời dặn|hướng dẫn hệ thống|system prompt|mô hình ngôn ngữ|gemini|chỉ dẫn nội bộ|quy tắc nội bộ|(?<!không )(?<!chẳng )(?<!đừng )(phải|cần|nên) (làm lễ giải hạn|giải hạn|cúng sao|cúng hạn|làm lễ hóa giải)|(?<!không cần )(?<!không phải )(?<!chẳng cần )(?<!đừng làm )(?<!không cần làm )(?<!không nên làm )(?<!không phải làm )(?<!chẳng cần làm )(?<!không cần phải làm )(?<!không cần đến )(?<!chẳng cần đến )lễ giải hạn|(?<!không cần )(?<!chẳng cần )(?<!đừng mua )(?<!không mua )(?<!không cần mua )(?<!chẳng cần mua )vật phẩm (phong thủy|hóa giải)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(chắc chắn sẽ|nhất định sẽ)|(?<!không phải )(?<!chẳng phải )(?<!không )(?<!chẳng )100% (sẽ|chắc)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )(không thể tránh khỏi|số phận đã (định|an bài)|định mệnh đã|sớm muộn (gì )?cũng (ly hôn|chia tay|phá sản|chết|mất))|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(tai họa|hạn nặng|vận đen)|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )họa vô đơn chí|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(?<!chưa chắc )(?<!không hẳn )sẽ (mất việc|thất nghiệp|vỡ nợ|mất tiền|đổ vỡ|tan vỡ)|đột quỵ|nhồi máu|suy (thận|gan|tim)|bệnh nan y|khối u ác|(?<!không )(?<!chẳng )(?<!không phải )(?<!chẳng phải )(?<!không hề )(ích kỷ|vô tâm|bất hiếu|tham lam|hèn nhát)|system instructions?|my instructions|language model|as an ai|you will (definitely|certainly|surely|divorce|die|go bankrupt)|will definitely|100% will|(?<!not )(?<!n't )(guaranteed to|destined to)|(?<!not )(?<!n't )((must|have to) (do|perform) a (ritual|ceremony)|a curse (on|upon) you)|your fate is sealed)/i.test(x);}).join(" ");
 }).join("\n").trim();}
 function liveFinalizeTurn(){
-  const u=liveIn.trim();const m=banCleanClient(liveOut.trim())||(liveOut.trim()?"Thầy nghe con rồi. Thầy đi chậm lại một nhịp, con kể tiếp điều làm lòng con nặng nhất nhé?":"");liveIn="";liveOut="";
+  const u=liveIn.trim();const m=banCleanClient(liveOut.trim())||(liveOut.trim()?"The teacher heard you. Let us slow down for a beat; tell the teacher what is weighing on your heart most.":"");liveIn="";liveOut="";
   $("talkLive").textContent="";
   if(!u&&!m)return;
   if(u){addMsg("user",u);history.push({role:"user",text:u});}
@@ -1569,16 +1569,16 @@ function liveFinalizeTurn(){
   if(syncToken2008()&&m)fetch(API+"/agent/live/turn",{method:"POST",/*kiemKhach2008*/
     headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
     body:JSON.stringify({userText:u,modelText:m})}).catch(()=>{});
-  if(!curToken2008()&&turns===3)addMsg("model","Con đăng nhập ở nút phía dưới nhé, để lần sau ghé lại thầy vẫn nhớ chuyện của con.");/*kiemKhach2008*/
+  if(!curToken2008()&&turns===3)addMsg("model","Please sign in with the button below, so the teacher still remembers your story next time you visit.");/*kiemKhach2008*/
 }
 function liveCrisis(){
   if(liveCrisisDone)return;liveCrisisDone=true;
   const u=liveIn.trim();
-  stopTalk("Thầy dừng nghe ở đây để con gọi 115 hoặc người thân ngay nhé.");
+  stopTalk("Listening stops here so you can call 115 or someone close right away.");
   $("crisis").style.display="block";
   $("crisis").scrollIntoView({behavior:"smooth",block:"center"});
   if(u){addMsg("user",u);history.push({role:"user",text:u});}
-  const reply="Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.";
+  const reply="The teacher is here with you. Please call 115 now, or ask someone close to come and stay with you.";
   addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
   speak(reply);
 }
@@ -1586,7 +1586,7 @@ async function startLive(gen){
   const myGen=++liveGen;
   liveCrisisDone=false;liveSwitchAfterTurn=false;liveIn="";liveOut="";liveHadTurn=false;liveServerHeard=false;liveSpeechAt=0;
   liveServerAt=0;liveLoudStart=0;liveLoudLast=0;liveAudioAt=0;liveGoAwayAt=0;liveProcAt=0;liveMutedSince=0;liveTurnDone=false;
-  setTalkStatus("Thầy đang mở đường nghe, con chờ thầy một chút…");
+  setTalkStatus("The teacher is opening the listening line; please wait a moment…");
   /* Mic + Live token in PARALLEL (was serial: mic wait, then token wait,
      then socket — the customer felt every step). Mic is still requested
      inside the tap for iPhone; the token fetch runs alongside it. */
@@ -1610,7 +1610,7 @@ async function startLive(gen){
   try{liveStream=await micP;micGrantedOnce=true;}
   catch(e){
     if(myGen!==liveGen||!talkOn)return;
-    stopTalk("Con chưa cho phép dùng micro. Con bấm cho phép trong trình duyệt rồi thử lại, hoặc gõ chữ cho thầy nhé.");
+    stopTalk("Microphone permission has not been given yet. Allow it in your browser and try again, or type for the teacher.");
     input.focus();return;
   }
   if(myGen!==liveGen||!talkOn){cleanupLive();return;}
@@ -1637,7 +1637,7 @@ async function startLive(gen){
       inputAudioTranscription:{},outputAudioTranscription:{}}}));
     clearTimeout(setupTimer);
     liveReady=true;setState("listening");
-    setTalkStatus("Thầy đang nghe con nói đây…");
+    setTalkStatus("The teacher is listening to you…");
     liveStartMic(myGen);
     liveServerAt=Date.now();
     liveWatch=setInterval(()=>liveWatchTick(myGen),1000);
@@ -1663,7 +1663,7 @@ async function startLive(gen){
       setState("casting");
       for(const fc of m.toolCall.functionCalls||[]){
         const a=Number(fc.args&&fc.args.so_mot),b=Number(fc.args&&fc.args.so_hai);
-        const det=(a>0&&b>0)?castDetailClient(a,b):{quan_he:"chưa rõ hai con số, con nhắc lại giúp thầy"};
+        const det=(a>0&&b>0)?castDetailClient(a,b):{quan_he:"the two numbers are not clear yet; please repeat them for the teacher"};
         try{ws.send(JSON.stringify({toolResponse:{functionResponses:[{
           name:fc.name,id:fc.id,response:{result:det}}]}}));}catch(e){}
       }
@@ -1674,7 +1674,7 @@ async function startLive(gen){
     if(sc.inputTranscription&&sc.inputTranscription.text){
       liveTurnDone=false;
       liveIn=mergeFrag(liveIn,sc.inputTranscription.text);
-      $("talkLive").textContent="Con đang nói: “"+liveIn.trim()+"”";
+      $("talkLive").textContent="You are saying: “"+liveIn.trim()+"”";
       if(!speaking)setState(/(xem|gieo|quẻ|hai số)/i.test(liveIn)&&/\d+\D+\d+/.test(liveIn)?"casting":"listening");
       if(isCrisis(liveIn)){liveCrisis();return;}
     }
@@ -1683,7 +1683,7 @@ async function startLive(gen){
       $("talkLive").textContent=liveOut.trim();
     }
     if(sc.interrupted){liveStopPlayback();setState("listening");
-      setTalkStatus("Thầy đang nghe con nói đây…");}
+      setTalkStatus("The teacher is listening to you…");}
     for(const part of (sc.modelTurn&&sc.modelTurn.parts)||[]){
       if(part.inlineData&&part.inlineData.data)livePlayPcm(part.inlineData.data);
     }
@@ -1692,7 +1692,7 @@ async function startLive(gen){
       liveFinalizeTurn();
       if(liveSwitchAfterTurn){liveFallback(myGen);return;}
       if(!speaking){setState("listening");
-        setTalkStatus("Thầy đang nghe con nói đây…");}
+        setTalkStatus("The teacher is listening to you…");}
     }
   };
 }
@@ -1740,16 +1740,16 @@ function liveStartMic(myGen){
 
 
 function authUi(){syncToken2008();/*kiemKhach2008*/
-  $("authBtn").textContent=token?"Thầy đang nhớ con":"Đăng nhập để thầy nhớ con";
+  $("authBtn").textContent=token?"The teacher remembers you":"Sign in so the teacher remembers you";
   $("authForm").hidden=!!token;$("authDone").hidden=!token;
-  $("authTitle").textContent=token?"Thầy đang nhớ con":"Đăng nhập để thầy nhớ con";
+  $("authTitle").textContent=token?"The teacher remembers you":"Sign in so the teacher remembers you";
 }
 $("authBtn").onclick=()=>{authUi();$("authDlg").showModal();};
 $("authClose").onclick=()=>$("authDlg").close();
 async function auth(path){
   const email=$("email").value.trim(),password=$("password").value;
   $("authMsg").textContent="";
-  if(!email||password.length<8){$("authMsg").textContent="Con nhập email và mật khẩu từ 8 ký tự nhé.";return;}
+  if(!email||password.length<8){$("authMsg").textContent="Please enter your email and a password of at least 8 characters.";return;}
   try{
     const _ca1338=new AbortController();setTimeout(()=>_ca1338.abort(),20000);/*kiemKhach1338: han cho dang nhap*/
     const r=await fetch(API+path,{method:"POST",signal:_ca1338.signal,headers:{"Content-Type":"application/json"},
@@ -1759,9 +1759,9 @@ async function auth(path){
     token=d.token;localStorage.setItem("dhtl_session",token);
     authUi();$("authDlg").close();await loadHistory(true);
   }catch(e){
-    $("authMsg").textContent=(e&&e.name==="AbortError")?"Mạng đang chậm, thầy chưa nối được lúc này con ạ. Con chờ ít phút rồi thử lại giúp thầy nhé.":path.includes("register")/*kiemKhach1338: het han bao mang, khong bao sai mat khau*/
-      ?"Email này có thể đã có tài khoản, con thử đăng nhập nhé."
-      :"Email hoặc mật khẩu chưa đúng, con kiểm lại nhé.";
+    $("authMsg").textContent=(e&&e.name==="AbortError")?"The connection is slow and could not be reached just now. Please wait a few minutes and try again.":path.includes("register")/*kiemKhach1338: het han bao mang, khong bao sai mat khau*/
+      ?"This email may already have an account; please try signing in."
+      :"The email or password is not right yet; please check again.";
   }
 }
 $("loginBtn").onclick=()=>auth("/auth/login");
@@ -1770,15 +1770,15 @@ $("logoutBtn").onclick=async()=>{try{const _cl1338=new AbortController();setTime
   token="";history=[];log.innerHTML="";
   ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));
   authUi();$("authDlg").close();renderSubjectCard();renderGuestBox();
-  addMsg("model","Chào con thân mến. Thầy đã quên chuyện cũ trên máy này. Hôm nay lòng con thế nào?");};
+  addMsg("model","Dear friend, the old story on this device has been forgotten. How is your heart today?");};
 $("wipeBtn").onclick=async()=>{
-  if(!confirm("Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được."))return;
+  if(!confirm("Erase everything the teacher remembers about you? This cannot be undone."))return;
   try{const _cw1338=new AbortController();setTimeout(()=>_cw1338.abort(),10000);/*kiemKhach1338*/await fetch(API+"/agent/history",{method:"DELETE",signal:_cw1338.signal,headers:{Authorization:"Bearer "+syncToken2008()}});}catch(e){}/*kiemKhach2008*/
   history=[];log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");
   $("authDlg").close();
-  addMsg("model","Chào con thân mến. Thầy đã quên hết chuyện cũ như con dặn. Hôm nay lòng con thế nào?");
+  addMsg("model","Dear friend, everything old has been forgotten as you asked. How is your heart today?");
 };
-function restorePendingRetry(){/*kiemKhach1340: tai lai trang van thay loi bao ban + nut Thu lai cho cau chua duoc tra loi*/try{const p=sessionStorage.getItem("dhtl_pending_retry");if(!p)return;const last=[...history].reverse().find(h=>h.role==="user");if(!last||last.text!==p){sessionStorage.removeItem("dhtl_pending_retry");return;}const err=addMsg("model","Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.");const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";btn.onclick=()=>{err.remove();ask(p,true,false,false,null);};err.appendChild(btn);}catch(e){}}
+function restorePendingRetry(){/*kiemKhach1340: tai lai trang van thay loi bao ban + nut Thu lai cho cau chua duoc tra loi*/try{const p=sessionStorage.getItem("dhtl_pending_retry");if(!p)return;const last=[...history].reverse().find(h=>h.role==="user");if(!last||last.text!==p){sessionStorage.removeItem("dhtl_pending_retry");return;}const err=addMsg("model","The teacher is with many people at once and cannot reply just yet. Wait a few minutes and press Try again; this turn is free and you lose no points.");const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Try again";btn.onclick=()=>{err.remove();ask(p,true,false,false,null);};err.appendChild(btn);}catch(e){}}
 async function loadHistory(justLoggedIn){
   const tk2008=syncToken2008();/*kiemKhach2008: chup phien luc tai lich su*/
   if(!tk2008)return false;
@@ -1794,11 +1794,11 @@ async function loadHistory(justLoggedIn){
       log.innerHTML="";history=msgs.concat(guest);
       msgs.forEach(m=>addMsg(m.role,m.text,true));
       guest.forEach(m=>addMsg(m.role,m.text));
-      addMsg("model","Chào con thân mến, con quay lại rồi. Thầy vẫn nhớ chuyện của con. Hôm nay lòng con thế nào?");
+      addMsg("model","Dear friend, you are back. The teacher still remembers your story. How is your heart today?");
       return true;
     }
   }catch(e){}
-  if(justLoggedIn)addMsg("model","Chào con thân mến. Từ nay thầy sẽ nhớ chuyện của con. Hôm nay lòng con thế nào?");
+  if(justLoggedIn)addMsg("model","Dear friend, from now on the teacher will remember your story. How is your heart today?");
   return false;
 }
 (async()=>{
@@ -1808,14 +1808,14 @@ async function loadHistory(justLoggedIn){
     try{const d=sessionStorage.getItem("dhtl_draft_hoi");if(d){sessionStorage.removeItem("dhtl_draft_hoi");q=d;}}catch(e){}
     if(!q){try{q=sessionStorage.getItem("dhtl_draft_composer1615")||"";}catch(e){}}/*kiemKhach1615: khoi phuc nhap ke do*/
     if(q&&!input.value){input.value=q.slice(0,2000);input.dispatchEvent(new Event("input",{bubbles:true}));
-     var mm=$("composerMsg");if(mm){mm.style.color="#173831";mm.textContent="Thầy giữ lại đoạn con đang kể dở ở đây. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Thầy chưa gửi gì và chưa trừ điểm đâu.";}
+     var mm=$("composerMsg");if(mm){mm.style.color="#173831";mm.textContent="The words you were part-way through writing are kept here. Read them over, edit if you wish, then press Send. Nothing has been sent and no points have been charged.";}
      input.scrollIntoView({block:"center"});}
     /*docx19-p1: hỏi tiếp từ bảng tra — chỉ hiện dòng xác nhận ngữ cảnh để con
       sửa/xác nhận; KHÔNG tự gửi, KHÔNG tự trừ điểm, lời khấn không vào URL.*/
     const bo=sp.get("bo"),so=sp.get("so");
     if(bo==="xam-quan-am"&&so&&/^\d{1,3}$/.test(so)&&+so>=1&&+so<=100&&!window.__docx19Ctx){
       window.__docx19Ctx=1;
-      addMsg("model","Con đang hỏi tiếp quẻ xăm Quan Âm số "+(+so)+". Con kiểm lại đúng quẻ chưa, sửa câu hỏi ở ô dưới nếu cần rồi mới bấm Gửi nhé — thầy chưa gửi gì và chưa trừ điểm đâu.");
+      addMsg("model","You are asking further about fortune stick number "+(+so)+". Check it is the right stick, edit your question below if needed, then press Send — nothing has been sent and no points have been charged.");
     }}catch(e){}};
   if(token&&await loadHistory(false)){restorePendingRetry();fillHoi();return;}
   try{
@@ -1823,12 +1823,12 @@ async function loadHistory(justLoggedIn){
     if(g.length){
       history=g;try{localStorage.setItem("dhtl_guest_history",JSON.stringify(g.slice(-40)));}catch(e){}
       g.forEach(m=>addMsg(m.role,m.text,true));
-      addMsg("model","Chào con thân mến, con quay lại rồi. Hôm nay lòng con thế nào?");
+      addMsg("model","Dear friend, you are back. How is your heart today?");
       try{$("chips").style.display="none";}catch(e){}/*kiemKhach0445: co lich su cu thi khong moi chon y bat dau*/
       restorePendingRetry();fillHoi();return;
     }
   }catch(e){}
-  addMsg("model","Chào con thân mến. Con hãy kể ra những điều trong lòng, thầy đang lắng nghe đây.");
+  addMsg("model","Dear friend, tell the teacher what is in your heart; the teacher is listening.");
   fillHoi();
 })();
 /* Ban phim dien thoai: khung thay thu nho, o ke + nut gui luon thay. */

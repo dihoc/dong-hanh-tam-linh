@@ -494,7 +494,7 @@ html body.homeApp .xamHead .xamSub{display:block!important;clear:both!important;
       <div id="xamFall"></div>
     </div></div>
     <div class="xamControls">
-    <input id="xamWish" type="text" maxlength="300" placeholder="Lời khấn (không bắt buộc)" aria-label="Việc con muốn hỏi">
+    <input id="xamWish" type="text" maxlength="600" placeholder="Lời khấn (không bắt buộc)" aria-label="Việc con muốn hỏi">
     <button id="xamBtn" type="button">Thắp nén nhang đầu tiên · 1/3</button>
     <p id="xamMsg" aria-live="polite"></p>
     </div>
@@ -1177,7 +1177,9 @@ let fuPendingRef=null;
     if(window.dhShareBind)window.dhShareBind(res);
     requestAnimationFrame(()=>res.scrollIntoView({behavior:"smooth",block:"start"}));
     setTimeout(()=>{const rb=$("xamReadBox"); if(rb)rb.scrollIntoView({behavior:"smooth",block:"start"});},650);
-    msg.textContent=already
+    msg.textContent=d.wishIgnored0718 /*khachThuLuan0718*/
+      ? "Đây là quẻ xăm hôm nay của con, thầy luận theo lời khấn lúc con xin quẻ này. Lời khấn mới con vừa gõ chưa được luận trong quẻ miễn phí hôm nay; con bấm Hỏi thầy thêm 10 điểm hoặc Xin quẻ khác 10 điểm để thầy luận đúng việc mới nhé."
+      : already
       ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
       : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
     $("xamFuBtn").onclick=()=>{
@@ -1400,9 +1402,11 @@ let fuPendingRef=null;
     msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
     try{
       const localToday=xamLocalState();
-      const [d]=await Promise.all([localToday?loadXamData().then(()=>xamLocalDraw($("xamWish").value.trim())):call(false),
+      const wishNow0718=$("xamWish").value.trim(); /*khachThuLuan0718*/
+      const [d]=await Promise.all([localToday?loadXamData().then(()=>xamLocalDraw(wishNow0718)):call(false),
         new Promise(r=>setTimeout(r,900))]);
       wrap.classList.remove("shaking");
+      if(d.already&&wishNow0718&&localToday&&localToday.wish&&wishNow0718!==String(localToday.wish).trim())d.wishIgnored0718=true; /*khachThuLuan0718*/
       drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
@@ -1425,10 +1429,11 @@ let fuPendingRef=null;
   }
   let lit=0,wantShake=false;
   function ritual(){
+    if(lit===0){ try{ const lt0718=xamLocalState(); if(lt0718)window.__xamAlready0718=true,msg.textContent="Hôm nay con đã có quẻ xăm của mình rồi. Con thắp nhang, lắc ống thì thầy mở lại đúng quẻ hôm nay; lời khấn mới hôm nay thầy chưa luận trong quẻ miễn phí, con hỏi thêm 10 điểm hoặc xin quẻ khác 10 điểm nếu muốn luận việc mới nhé. /*khachThuLuan0718*/".replace(" /*khachThuLuan0718*/",""); }catch(_){} }
     if(lit<3){ lit++;
       dispatchEvent(new CustomEvent("dhtl-incense",{detail:{count:lit}})); document.querySelectorAll(".xamTicks b").forEach((t,i)=>t.classList.toggle("on",i<lit));
       const lh=document.getElementById("luHint"); if(lh){ if(lit<3) lh.textContent="🪔 Đã thắp "+lit+"/3 nén — chạm lư hương thắp tiếp"; else lh.hidden=true; }
-      if(lit===1){ btn.textContent="Thắp nén nhang thứ hai · 2/3"; msg.textContent="Nén nhang đầu đã thắp. Con tĩnh tâm, thắp nén thứ hai nhé."; }
+      if(lit===1){ btn.textContent="Thắp nén nhang thứ hai · 2/3"; msg.textContent=(window.__xamAlready0718?"Hôm nay con đã có quẻ của mình rồi, lắc ống thầy mở lại đúng quẻ hôm nay; lời khấn mới chưa được luận trong quẻ miễn phí hôm nay. ":"")+"Nén nhang đầu đã thắp. Con tĩnh tâm, thắp nén thứ hai nhé."; } /*khachThuLuan0718*/
       else if(lit===2){ btn.textContent="Thắp nén nhang thứ ba · 3/3"; msg.textContent="Nén thứ hai đã thắp. Con thắp nốt nén thứ ba, lòng giữ một việc thôi nhé."; }
       else { xamWarm(); btn.disabled=true; btn.textContent="Con cúi đầu khấn một việc…";
         msg.textContent="Ba nén nhang đã thắp, khói đang uốn bay. Con cúi đầu, khấn rõ một việc trong lòng nhé.";
@@ -1489,7 +1494,7 @@ function addFollowupCard(queNums,prevFu){
   card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
    +(needLogin?'<div class="fuLoginBox" style="background:linear-gradient(180deg,rgba(217,169,79,.30),rgba(217,169,79,.16));border:2.5px solid #d9a94f;border-radius:14px;padding:18px 16px;margin:4px 0 14px;text-align:center;box-shadow:0 0 0 4px rgba(217,169,79,.14)">'
    +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#ffe9b0;margin-bottom:8px">Đăng nhập để xem tiếp</div>'
-   +'<div style="font-size:17px;line-height:1.55;color:#fff3d6;margin-bottom:14px">Con đăng nhập hoặc đăng ký giúp thầy nhé. Khách mới được thầy tặng <b style="color:#ffd98a">100 điểm</b>, hỏi thêm được 10 lượt. Câu con đang hỏi thầy giữ nguyên, đăng nhập xong con quay lại hỏi tiếp ngay.</div>'
+   +'<div style="font-size:17px;line-height:1.55;color:#fff3d6;margin-bottom:14px">Con đăng nhập hoặc đăng ký giúp thầy nhé. Khách mới được thầy tặng <b style="color:#ffd98a">30 điểm</b>, hỏi thêm được 3 lượt. Câu con đang hỏi thầy giữ nguyên, đăng nhập xong con quay lại hỏi tiếp ngay.</div>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
    +'<a class="fuLoginBtn" href="tai-khoan.html?ve=index.html&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Đăng nhập</a>'
    +'<a class="fuLoginBtn" href="tai-khoan.html?ve=index.html&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Đăng ký mới · tặng 30 điểm</a>'
