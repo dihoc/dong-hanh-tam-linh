@@ -167,7 +167,7 @@ function headerShadowAndTop(){
  });
  document.body.appendChild(top);
  /*kiemKhach0620: trang khong nap ui.css thi nut mat dinh vi, kep goc duoi de menu day; tu gan inline, trang da co CSS khong doi*/
- try{if(getComputedStyle(top).position!=="fixed"){top.style.cssText="position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:59;width:50px;height:50px;border-radius:50%;border:1px solid #E4D9C4;background:#FFFBF3;color:#173831;box-shadow:0 4px 16px rgba(23,56,49,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s";var _st=document.createElement("style");_st.textContent=".dh-top.dh-show{opacity:1!important;pointer-events:auto!important}";document.head.appendChild(_st);}}catch(e){}
+ try{if(getComputedStyle(top).position!=="fixed"){top.style.cssText="position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:59;width:50px;height:50px;border-radius:50%;border:1px solid #E4D9C4;background:#FFFBF3;color:#173831;box-shadow:0 4px 16px rgba(23,56,49,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s"/*kiemKhach1223-0523*/;var _st=document.createElement("style");_st.textContent=".dh-top.dh-show{opacity:1!important;visibility:visible!important;pointer-events:auto!important}";document.head.appendChild(_st);}}catch(e){}
  var ticking=false;
  function onScroll(){
   if(ticking)return;ticking=true;

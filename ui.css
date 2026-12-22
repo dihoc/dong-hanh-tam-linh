@@ -76,8 +76,8 @@ a{transition:color .18s var(--dh-ease)}
 :focus-visible{outline:3px solid var(--dh-gold);outline-offset:2px;border-radius:6px}
 
 /* Hiện dần khi cuộn tới (chỉ khi có JS gắn lớp, không JS vẫn thấy đủ) */
-.dh-reveal{opacity:0;transform:translateY(16px)}
-.dh-reveal.dh-in{opacity:1;transform:none;transition:opacity .55s var(--dh-ease),transform .55s var(--dh-ease)}
+.dh-reveal{opacity:0;visibility:hidden;transform:translateY(16px)}/*kiemKhach1223-0523 an that khoi Tab*/
+.dh-reveal.dh-in{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--dh-ease),transform .55s var(--dh-ease),visibility .55s}
 
 /* Thanh điều hướng dưới — chuẩn app điện thoại */
 .dh-bottomnav{display:none}
@@ -112,10 +112,10 @@ a{transition:color .18s var(--dh-ease)}
  width:50px;height:50px;border-radius:50%;border:1px solid var(--dh-line);
  background:#fff;color:var(--dh-navy);box-shadow:var(--dh-shadow-lg);
  display:flex;align-items:center;justify-content:center;cursor:pointer;
- opacity:0;pointer-events:none;transform:translateY(10px);
- transition:opacity .25s var(--dh-ease),transform .25s var(--dh-ease);
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
+ transition:opacity .25s var(--dh-ease),transform .25s var(--dh-ease),visibility .25s;
 }
-.dh-top.dh-show{opacity:1;pointer-events:auto;transform:none}
+.dh-top.dh-show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .dh-top svg{width:22px;height:22px}
 @media(min-width:821px){.dh-top{bottom:22px}}
 
@@ -127,7 +127,7 @@ footer.site nav.foot a:active{background:rgba(243,217,139,.16)}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
- .dh-reveal{opacity:1;transform:none}
+ .dh-reveal{opacity:1;visibility:visible;transform:none}
 }
 @media print{.dh-bottomnav,.dh-top{display:none!important}body{padding-bottom:0;background:#fff}}
 
