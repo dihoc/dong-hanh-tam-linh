@@ -3220,7 +3220,7 @@ function abCore2112(t,thuan){
    +(luong&&coDinh?"; lương "+fmt(luong)+" triệu mỗi tháng trừ "+tenCoDinh+" "+fmt(coDinh)+" triệu"+(vay2147?" và khoản vay ngân hàng "+fmt(vay2147)+" triệu mỗi tháng con kể":"")+" thì còn dư "+fmt(luong-coDinh-vay2147)+" triệu mỗi tháng trước các chi khác con chưa kể":"")/*khachThuLuan2147*/
    +(hoanVon?"; "+(/hứa trả/.test(s)?"số hứa trả":"số hứa chia")+" "+fmt(chia)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn":"")+".";
  var lyDo=chot==="A"?"Khoản góp không quá nửa tiền con dành, dự phòng còn đủ và thế quẻ thuận, nên đường A đi được nếu giấy tờ rõ ràng."
-   :quaNua?"Khoản góp đã quá nửa tiền con dành, một lần góp là con mất phần đệm lớn nhất của mình, thế quẻ thuận cũng không bù được chỗ này."
+   :quaNua?"Khoản góp đã quá nửa tiền con dành, một lần góp là con mất phần đệm lớn nhất của mình"+(thuan?", thế quẻ thuận cũng không bù được chỗ này":", thế quẻ cũng chưa thuận để xuống tiền lúc này")+"."/*khachThuLuan2147*/
    :thieuDu?"Tiền còn lại sau khi góp chưa đủ mười hai tháng "+tenCoDinh+", nhà con chưa có đệm an toàn để mạo hiểm."
    :hoanDai?"Số hứa chia quá nhỏ so với khoản góp, tiền của con nằm lâu mới hoàn vốn, rủi ro dồn hết về phía con."
    :"Thế quẻ chưa thuận cho việc xuống tiền lúc này, con giữ nhịp chắc và chờ dấu hiệu rõ hơn.";
