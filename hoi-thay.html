@@ -1052,7 +1052,7 @@ function nhaODoiB(text,reply){
   var thangCho=(w.match(/tháng\s*(\d{1,2})\/(\d{4})/)||[]);
   if(!coc||!danh)return reply;
   var r=String(reply||"");
-  if(/lương dư|mỗi tháng con còn dư/.test(r)&&/Dấu hiệu luận đúng/.test(r)&&r.indexOf("chênh nhau "+fmt(Math.abs(danh-luong)))<0)return r;
+  if(/Thầy tính ngay số con kể/.test(r)&&/Dấu hiệu luận đúng/.test(r)/*doiC95v2: guard chi khi khoi nha da co*/&&r.indexOf("chênh nhau "+fmt(Math.abs(danh-luong)))<0)return r;
   r=r.replace(/Thầy nghe rõ việc con cần quyết: "[^"]*"\s*/,"");
   r=r.split(/(?<=[.!?])\s+/).filter(function(cau){
     if(/chênh nhau [\d.,]+ triệu/.test(cau))return false;
