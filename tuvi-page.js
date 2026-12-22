@@ -3,6 +3,17 @@
    lời luận tự viết lời thường, không chép văn của họ. */
 (function(){
 "use strict";
+function dhBoPhuDinhTien0457(s){/*tarotPhuDinhTien0457: phu dinh thang nhan dien chu de tien ba tieng*/
+ s=String(s||"");
+ var neg=/(không|đừng|chẳng|chớ)(\s+(muốn|cần|thích))?\s+(bàn|nói|hỏi|nhắc|đề cập|tư vấn|luận|xem|kể|thảo luận)[^.;!?]{0,18}?(tiền bạc|tài chính|góp vốn|góp tiền|đầu tư|học phí|chuyển tiền|ký hợp đồng|tiền|vốn)/i.test(s)
+ ||/(không|đừng)\s+(về|chuyện)\s+(tiền bạc|tài chính|tiền)/i.test(s)
+ ||/\b(don't|do not|never)\b[^.;!?]{0,24}?\b(money|finance|financial|investment|investing|tuition)\b/i.test(s)
+ ||/\b(no|not)\s+(talk|talking|mention|discussion|about)\b[^.;!?]{0,14}?\b(money|finance|financial|investment|tuition)\b/i.test(s)
+ ||/(不要|别|不用|不想|无需|禁止)[^。；！？]{0,12}?(钱|金钱|财务|投资|出资|学费)/.test(s);
+ if(!neg)return s;
+ return s.replace(/góp vốn|góp tiền|hùn vốn|hùn tiền|chung vốn|bỏ vốn|rót vốn|rút vốn|đầu tư|vay tiền|cho vay|chuyển tiền|ký hợp đồng|hợp đồng|tiền bạc|tài chính|học phí|tiền thuê|chi cố định|ngân sách|chi phí|số tiền|khoản tiền|tỷ đồng|triệu|lương|thu nhập|tiền|vốn|money|finance|financial|investment|investing|invest|tuition|contribute|borrow|lend|loan|金钱|财务|投资|出资|学费|贷款|借钱|钱/gi," ");
+}
+
 var B=window.DHTL_BASE,out=document.getElementById("laSoOut"),q=new URLSearchParams(location.search);
 var CHI=B.CHI,CAN=B.CAN;
 var HOUR_RANGES=["23:00–00:59","01:00–02:59","03:00–04:59","05:00–06:59","07:00–08:59","09:00–10:59","11:00–12:59","13:00–14:59","15:00–16:59","17:00–18:59","19:00–20:59","21:00–22:59"];
@@ -762,8 +773,8 @@ function cachCucText(fc,ds,ctx,scored){
 
 function dhCrisis1841(t){ /* khachThuLuan1841: chuan isCrisis kiemKhach0756 */ var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKhach1222-1038*/,"end my life","want to die","do not want to live","don't want to live","hurt myself","harm myself","suicide","hang myself","jump off","slit my wrist","cut my wrist","take poison","end it all","自杀","不想活","伤害自己","自残","轻生","想死","tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 /*tuViGopVonMoiDang1629: viec vay/gop von/dau tu nhan dien theo viec, khong theo dang so tien*/
-function dhTaiChinh1629(low){var s=String(low||"").replace(/đầu tư (thời gian|học|cho bản thân)/g,"").replace(/invest (time|in yourself|in learning)/g,"");return /(góp vốn|góp tiền|hùn vốn|hùn tiền|chung vốn|chung tiền|bỏ vốn|bỏ tiền|rót vốn|đưa tiền|chuyển tiền|rút tiền|đầu tư|vay tiền|vay ngân hàng|vay nợ|cho vay|cho mượn|mượn tiền|mua cổ phần|mua cổ phiếu|chứng khoán|mua vàng|làm ăn chung|kinh doanh chung|mở quán|mở cửa hàng|mở tiệm|contribute|invest|borrow|lend|loan|put money|keep the money|open a shop|出资|投资|借钱|贷款|开店|做生意)/.test(s)||/(?:^|[\s:;,.])(góp|vay|đóng|nộp|hùn)(?:\s|$|[.,;:])/.test(s);} /*tuViBoChonAB1910 khachThuLuan2125: gop von moi dang dong/nop/hun/chuyen/rut*/
-function dhVay1629(low){return /(vay|cho vay|mượn tiền|borrow|lend|loan|借钱|贷款)/.test(String(low||""));}
+function dhTaiChinh1629(low){var s=dhBoPhuDinhTien0457(String(low||"")).replace(/đầu tư (thời gian|học|cho bản thân)/g,"").replace(/invest (time|in yourself|in learning)/g,"");return /(góp vốn|góp tiền|hùn vốn|hùn tiền|chung vốn|chung tiền|bỏ vốn|bỏ tiền|rót vốn|đưa tiền|chuyển tiền|rút tiền|đầu tư|vay tiền|vay ngân hàng|vay nợ|cho vay|cho mượn|mượn tiền|mua cổ phần|mua cổ phiếu|chứng khoán|mua vàng|làm ăn chung|kinh doanh chung|mở quán|mở cửa hàng|mở tiệm|contribute|invest|borrow|lend|loan|put money|keep the money|open a shop|出资|投资|借钱|贷款|开店|做生意)/.test(dhBoPhuDinhTien0457(s))||/(?:^|[\s:;,.])(góp|vay|đóng|nộp|hùn)(?:\s|$|[.,;:])/.test(s);} /*tuViBoChonAB1910 khachThuLuan2125: gop von moi dang dong/nop/hun/chuyen/rut*/
+function dhVay1629(low){return /(vay|cho vay|mượn tiền|borrow|lend|loan|借钱|贷款)/.test(dhBoPhuDinhTien0457(String(low||"")));}
 function dhSoTien1629(raw,unit){raw=String(raw||"").replace(/\s/g,"");var u=String(unit||"").toLowerCase(),mult=null;
  if(/tỷ|ty|billion/.test(u))mult=1000;else if(/triệu|million|^tr$/.test(u))mult=1;
  else if(/nghìn|ngàn|thousand/.test(u))mult=0.001;
@@ -797,13 +808,13 @@ function viecSection1841(ctx,scored,ds95,fc95){/*doiD95: nhan la so that de neo 
  if(!segB)segB=(viec.match(/(?:path|option)\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1];
  if(!segA)segA=(viec.match(/(?:^|[.;,]\s*)A\s*(?:là|:)\s*([^.;,]+)/)||[])[1]; /*khachThuLuan1818*/
  if(!segB)segB=(viec.match(/(?:^|[.;,]\s*)B\s*(?:là|:)\s*([^.;,]+)/)||[])[1];
- if(!taiChinh1629&&(segA||segB)&&/(tiền|vốn|triệu|tỷ|đồng|money|million|钱|万)/i.test((segA||"")+" "+(segB||""))&&/(giữ|bỏ|đưa|rót|chung|hùn|mượn|vay|góp|đóng|nộp|chuyển|rút|đầu tư|keep|put|invest|保留|出)/i.test((segA||"")+" "+(segB||"")))taiChinh1629=true; /*khachThuLuan2125*/ /*tuViBoChonAB1910*/
+ if(!taiChinh1629&&(segA||segB)&&/(tiền|vốn|triệu|tỷ|đồng|money|million|钱|万)/i.test(dhBoPhuDinhTien0457((segA||"")+" "+(segB||"")))&&/(giữ|bỏ|đưa|rót|chung|hùn|mượn|vay|góp|đóng|nộp|chuyển|rút|đầu tư|keep|put|invest|保留|出)/i.test((segA||"")+" "+(segB||"")))taiChinh1629=true; /*khachThuLuan2125*/ /*tuViBoChonAB1910*/
  /*tuViLacDe2144: tra loi dung viec khach hoi, khong chen ky/chuyen tien mac dinh*/
- var _ky2144=/(ký hợp đồng|ký kết|chuyển tiền|đặt cọc|hợp đồng|contract|sign the|deposit|签合同|合同|转账)/.test(low);
+ var _ky2144=/(ký hợp đồng|ký kết|chuyển tiền|đặt cọc|hợp đồng|contract|sign the|deposit|签合同|合同|转账)/.test(dhBoPhuDinhTien0457(low));
  var _hoc2144=/(học lớp|tự học|học tiếng|khóa học|lớp ngắn hạn|học thêm|ôn thi|self-study|english class|study english|自学|学英语|课程)/.test(low);
  var _timViec2144=/(tìm việc|xin việc|phỏng vấn|đổi việc|nghỉ việc|nhận việc|job hunt|job interview|find a job|找工作|面试)/.test(low);
  var _hoa2144=/(hòa giải|hoà giải|làm hòa|làm hoà|làm lành|giận mẹ|giận cha|mẹ giận|cha giận|bất hòa|mâu thuẫn với mẹ|mâu thuẫn với cha|nói chuyện với mẹ|reconcile with|和解|妈妈|母亲)/.test(low); /*tuVi2Ca2155*/
- if(!_ky2144&&((_hoc2144||_timViec2144||_hoa2144)&&!/(triệu|tỷ đồng|góp vốn|góp tiền|vay tiền|đầu tư|chuyển tiền)/.test(low)||(!taiChinh1629&&(segA||segB)))){ /*tuViLacDe2144: nop ho so khong phai nop tien*/
+ if(!_ky2144&&((_hoc2144||_timViec2144||_hoa2144)&&!/(triệu|tỷ đồng|góp vốn|góp tiền|vay tiền|đầu tư|chuyển tiền)/.test(dhBoPhuDinhTien0457(low))||(!taiChinh1629&&(segA||segB)))){ /*tuViLacDe2144: nop ho so khong phai nop tien*/
   var _nen2144="Nền lá số để con đối chiếu: bản thân "+(scored["Mệnh"]||"–")+"/10, công việc "+(scored["Quan Lộc"]||"–")+"/10, cha mẹ và người trên "+(scored["Phụ Mẫu"]||"–")+"/10. Điểm chỉ để biết chỗ nên dựa, không quyết thay con. ";
   var _txt2144;
   if(_hoc2144&&/(tiếng anh|ngoại ngữ|phát âm|english|ielts|toeic|học tiếng|学英语|英语)/.test(low))_txt2144="Thầy chốt: con tự học thử mười bốn ngày trước, chưa cần vào lớp ngay. Mỗi ngày con học đều bốn mươi lăm phút, ghi lại số từ và câu con nói được; lớp ngắn hạn chỉ đáng khi con cần người sửa phát âm trực tiếp hoặc con không tự giữ được nhịp. "+_nen2144+"Dấu hiệu luận đúng: mười bốn ngày con giữ được ít nhất mười buổi và nói được những câu ngắn đã học, khi ấy tự học là đường hợp với con. Dấu hiệu luận sai: con bỏ dở quá nửa số buổi hoặc học mà không nói được câu nào, khi ấy con vào lớp ngắn hạn để có người kèm nhịp. Việc con làm hôm nay: chọn một bài ngắn, học và nói thành tiếng trong bốn mươi lăm phút, ghi lại kết quả. Thầy hỏi con: mỗi ngày con dành được bao nhiêu phút cố định cho việc học?"; /*tuVi2Ca2155: chi noi phat am khi khach neu ro ngoai ngu*/
@@ -913,7 +924,7 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
   ". Năm "+(fc.luuNien.lunarYear+1)+" nổi bật là "+(luuNext?luuNext.plain:"")+" ("+sc(luuNext)+"/10)"+
   (tieuNext?", tiểu hạn tuổi "+(age+1)+" rơi vào "+tieuNext.plain+" ("+sc(tieuNext)+"/10)":"")+". "; /*khachThuLuan2125: goi ten tieu han + tuoi*/
  var segA0218=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:path|option)\s*a\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:^|[.;,]\s*)A\s*(?:là|:)\s*([^.;,]+)/)||[])[1]||"",segB0218=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:path|option)\s*b\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:^|[.;,]\s*)B\s*(?:là|:)\s*([^.;,]+)/)||[])[1]||"";/*kiemKhach1222-1458*/ /*khachThuLuan0218 khachThuLuan1838*/
- if(!taiChinh0938&&(segA0218||segB0218)&&/(tiền|vốn|triệu|tỷ|đồng|money|million|钱|万)/i.test(segA0218+" "+segB0218)&&/(giữ|bỏ|đưa|rót|chung|hùn|mượn|vay|góp|đầu tư|keep|put|invest|保留|出)/i.test(segA0218+" "+segB0218))taiChinh0938=true; /*tuViBoChonAB1910*/
+ if(!taiChinh0938&&(segA0218||segB0218)&&/(tiền|vốn|triệu|tỷ|đồng|money|million|钱|万)/i.test(dhBoPhuDinhTien0457(segA0218+" "+segB0218))&&/(giữ|bỏ|đưa|rót|chung|hùn|mượn|vay|góp|đầu tư|keep|put|invest|保留|出)/i.test(segA0218+" "+segB0218))taiChinh0938=true; /*tuViBoChonAB1910*/
  var yA0218=parseInt((segA0218.match(/20\d\d/)||[])[0],10),yB0218=parseInt((segB0218.match(/20\d\d/)||[])[0],10);
  function year0218(y){var o=y-fc.luuNien.lunarYear,ln=byChi(luuChi+o),tn=ds.profile.gender?byChi(tieuChi(age+o)):null;return{y:y,ln:ln,tn:tn,score:sc(ln)+(tn?sc(tn):0)}}
  var cmp0218=(yA0218>=fc.luuNien.lunarYear&&yB0218>=fc.luuNien.lunarYear&&yA0218!==yB0218)?[year0218(yA0218),year0218(yB0218)]:null;

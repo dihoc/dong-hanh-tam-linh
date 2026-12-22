@@ -3,6 +3,17 @@
    gọi DHToolReading.mount({kind, resultEl, contextText}). */
 (function(){
 "use strict";
+function dhBoPhuDinhTien0457(s){/*tarotPhuDinhTien0457: phu dinh thang nhan dien chu de tien ba tieng*/
+ s=String(s||"");
+ var neg=/(không|đừng|chẳng|chớ)(\s+(muốn|cần|thích))?\s+(bàn|nói|hỏi|nhắc|đề cập|tư vấn|luận|xem|kể|thảo luận)[^.;!?]{0,18}?(tiền bạc|tài chính|góp vốn|góp tiền|đầu tư|học phí|chuyển tiền|ký hợp đồng|tiền|vốn)/i.test(s)
+ ||/(không|đừng)\s+(về|chuyện)\s+(tiền bạc|tài chính|tiền)/i.test(s)
+ ||/\b(don't|do not|never)\b[^.;!?]{0,24}?\b(money|finance|financial|investment|investing|tuition)\b/i.test(s)
+ ||/\b(no|not)\s+(talk|talking|mention|discussion|about)\b[^.;!?]{0,14}?\b(money|finance|financial|investment|tuition)\b/i.test(s)
+ ||/(不要|别|不用|不想|无需|禁止)[^。；！？]{0,12}?(钱|金钱|财务|投资|出资|学费)/.test(s);
+ if(!neg)return s;
+ return s.replace(/góp vốn|góp tiền|hùn vốn|hùn tiền|chung vốn|bỏ vốn|rót vốn|rút vốn|đầu tư|vay tiền|cho vay|chuyển tiền|ký hợp đồng|hợp đồng|tiền bạc|tài chính|học phí|tiền thuê|chi cố định|ngân sách|chi phí|số tiền|khoản tiền|tỷ đồng|triệu|lương|thu nhập|tiền|vốn|money|finance|financial|investment|investing|invest|tuition|contribute|borrow|lend|loan|金钱|财务|投资|出资|学费|贷款|借钱|钱/gi," ");
+}
+
 var API="https://api.lll.vn";
 /*tach3TheGioi2212: link o lai the gioi, luan gui may chu zh-tw cho /cn/*/
 var _segTR=location.pathname.split("/")[1];
@@ -43,7 +54,7 @@ window.DHToolReading={
   may tinh tien o may, loi thuong, mot cap dau duy nhat neo han + ten ben kia*/
 function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen mau tien/van ban/chot tien*/
  story=String(story||"");text=String(text||"");
- if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story))return text;
+ if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(dhBoPhuDinhTien0457(story)))return text;
  var cleanOnly=/Dấu hiệu luận đúng:\s*x\./.test(text);
  /* go khoi bo sung mau tien cua may chu + dau cu + moc chung bay ngay/hai tuan khi con da neu han */
  text=text.split(/\n\n+/).map(function(par){
@@ -82,17 +93,17 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
 /*doiA95: the chot tat dinh sau hon, echo du su viec, nguong tien chinh xac, dau dem duoc, viec 3 buoc*/
 function dhBoChenTien0446(story,text){/*tarotChenTaiChinh0446: khach khong hoi tien thi bo doan tai chinh tu chen, giu goi y dung chu de*/
  story=String(story||"");text=String(text||"");
- if(/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(story))return text;
+ if(/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(dhBoPhuDinhTien0457(story)))return text;
  return text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
-   return !/góp vốn|rút vốn|xuống tiền|giữ tiền|tiền dự phòng|khoản tiền|số tiền|văn bản đúng điều kiện|xác nhận bằng văn bản|chưa ký|chưa chuyển tiền|đầu tư tài chính|khoản đầu tư|ngân sách|chi phí|tiền bạc|ví tiền|dự phòng|triệu|học phí|giấy tờ ghi rõ điều đã hứa|đường rút lui/i.test(s);
+   return !/góp vốn|rút vốn|xuống tiền|giữ tiền|tiền dự phòng|khoản tiền|số tiền|văn bản đúng điều kiện|xác nhận bằng văn bản|chưa ký|chưa chuyển tiền|đầu tư tài chính|khoản đầu tư|ngân sách|chi phí|tiền bạc|ví tiền|dự phòng|triệu|học phí|giấy tờ ghi rõ điều đã hứa|đường rút lui/i.test(dhBoPhuDinhTien0457(s));
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n").trim();
 }
 function abCore90(t,thuan,modelText){
  t=String(t||"");var s=" "+t.toLowerCase()+" ";
  if(!/(đường\s*a|a\s*là|a\s*:)/.test(s)||!/(đường\s*b|b\s*là|b\s*:)/.test(s))return null;
- if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(t))return null;/*tarotChenTaiChinh0446: A/B hoc/gia dinh khong chen the chot tien*/
+ if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(dhBoPhuDinhTien0457(t)))return null;/*tarotChenTaiChinh0446: A/B hoc/gia dinh khong chen the chot tien*/
  function so(re){var m=s.match(re);return m?parseFloat(String(m[m.length-1]).replace(",",".")):0;}
  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
  function defOf(X){var m=t.match(new RegExp("(?:đường\\s*"+X+"|\\b"+X+"\\s*là|\\b"+X+"\\s*:)\\s*(?:là|:)?\\s*([^.;]+)","i"));
@@ -508,7 +519,7 @@ function render(data){
    /*khachThuLuan2115: A/B tien bo sung tat dinh tren toan bai, khoi moi vao muc cuoi*/
    (function(){try{
      var story2115=String(opts.contextText||"");
-     if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(story2115)){/*tarotChenTaiChinh0446: giu cau tra loi goc, bo doan tien tu chen*/       reading.opening=dhBoChenTien0446(story2115,reading.opening);reading.summary=dhBoChenTien0446(story2115,reading.summary);
+     if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(dhBoPhuDinhTien0457(story2115))){/*tarotChenTaiChinh0446: giu cau tra loi goc, bo doan tien tu chen*/       reading.opening=dhBoChenTien0446(story2115,reading.opening);reading.summary=dhBoChenTien0446(story2115,reading.summary);
        reading.closing=dhBoChenTien0446(story2115,reading.closing);reading.question=dhBoChenTien0446(story2115,reading.question);
        reading.sections.forEach(function(s){s.body=dhBoChenTien0446(story2115,s.body);});
        reading.sections=reading.sections.filter(function(s){return s.body.trim()&&!/công việc và tiền bạc|tiền bạc/i.test(s.title);});}
@@ -519,16 +530,16 @@ function render(data){
      reading.opening=clean2115(reading.opening);reading.summary=clean2115(reading.summary);
      reading.closing=clean2115(reading.closing);
      reading.sections.forEach(function(s){s.body=clean2115(s.body);});
-     if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story2115)){/*doiC90_2147: viec tien bo muc generic gia dao/diem thuan*/
+     if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(dhBoPhuDinhTien0457(story2115))){/*doiC90_2147: viec tien bo muc generic gia dao/diem thuan*/
        var _secs90=reading.sections.filter(function(s){return !/gia đạo|điểm thuận|công việc và tiền bạc|nên làm và cần tránh/i.test(s.title)/*doiC95*/&&s.body.trim();});
        if(_secs90.length)reading.sections=_secs90;}
-     if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story2115)){/*doiC90_2147: viec tien bo muc generic gia dao/diem thuan*/
+     if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(dhBoPhuDinhTien0457(story2115))){/*doiC90_2147: viec tien bo muc generic gia dao/diem thuan*/
        var _secs90=reading.sections.filter(function(s){return !/gia đạo|điểm thuận|công việc và tiền bạc|nên làm và cần tránh/i.test(s.title)/*doiC95*/&&s.body.trim();});
        if(_secs90.length)reading.sections=_secs90;}
-     if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story2115)){/*doiC90_2147: viec tien bo muc generic gia dao/diem thuan*/
+     if(/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(dhBoPhuDinhTien0457(story2115))){/*doiC90_2147: viec tien bo muc generic gia dao/diem thuan*/
        var _secs90=reading.sections.filter(function(s){return !/gia đạo|điểm thuận|công việc và tiền bạc|nên làm và cần tránh/i.test(s.title)/*doiC95*/&&s.body.trim();});
        if(_secs90.length)reading.sections=_secs90;}
-     if(!/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(story2115)){/*doiD2145: khong tien thi go muc mau tai chinh/diem thuan, doi ten Gia dao*/
+     if(!/triệu|tỷ đồng|lương|thu nhập|góp vốn|góp tiền|đầu tư|cho vay|vay tiền|chi cố định|tiền thuê/i.test(dhBoPhuDinhTien0457(story2115))){/*doiD2145: khong tien thi go muc mau tai chinh/diem thuan, doi ten Gia dao*/
        var _secs2145=reading.sections.filter(function(s){return !/công việc và tiền bạc|tiền bạc|điểm thuận/i.test(s.title)&&s.body.trim();});
        if(_secs2145.length)reading.sections=_secs2145;
        reading.sections.forEach(function(s){if(/gia đạo và tình cảm/i.test(s.title))s.title="Người thân và bạn bè";});}
