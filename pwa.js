@@ -216,6 +216,27 @@
       inApp: 'Você está vendo esta página dentro de outro aplicativo. Abra lll.vn no Safari ou no Chrome primeiro e depois terminamos a instalação juntos.',
       done: 'Pronto. Toque no ícone de lótus na sua tela quando quiser voltar.'
     },
+    zh: { /*kiemKhach1222-1642: the gioi Hoa gian the, truoc day roi tieng Viet*/
+      title: '把同行心灵放在你的手机上',
+      body: '下次只要轻点一下就能直接回到这里。老师每天都在这里等你。',
+      install: '安装应用',
+      later: '稍后再说',
+      foot: '安装应用',
+      howTitle: '安装步骤如下',
+      close: '我明白了',
+      ios: [
+        '点按画面下方的「分享」按钮，它是一个带向上箭头的方框。',
+        '稍微向下滚动，点按「添加到主屏幕」。',
+        '点按右上角的「添加」，莲花图标就会出现在你的画面上。'
+      ],
+      android: [
+        '点按 Chrome 右上角的三个点。',
+        '点按「安装应用」，如果没看到就点按「添加到主屏幕」。',
+        '点按「安装」确认，莲花图标就会出现在你的画面上。'
+      ],
+      inApp: '你正在另一个应用里看这个页面。请先用 Safari 或 Chrome 打开 lll.vn，我们再一起完成安装。',
+      done: '完成了。想回来的时候，点按画面上的莲花图标即可。'
+    },
     'zh-tw': {
       title: '把 Đồng Hành 放在您的手機上',
       body: '下次只要輕點一下就能直接回到這裡。老師每天都在這裡等您。',

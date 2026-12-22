@@ -135,9 +135,9 @@
     else if(!_wantPdf&&_pdfBtn){_pdfBtn.remove();_pdfBtn=null;}/*pdfKetQua1625: ket qua an/rong thi go nut, khong de nut trang thuong*/
     else if(_pdfBtn){_pdfBtn.onclick=function(ev){dhExportPdf(ev,false);};if(_pdfBtn.textContent!==_pdfLabel1543)_pdfBtn.textContent=_pdfLabel1543;}
     var _pdfAllBtn=bar.querySelector("[data-dh-pdf-all]");/*pdfDuLieu1543*/
-    if(_wantPdf&&_chat1543&&!_pdfAllBtn){var ab=mk("button",{type:"button","data-dh-pdf-all":""},DH_PDF_ALL1543[dhLang()]||DH_PDF_ALL1543.vi,"#fff");ab.style.width="100%";ab.style.minHeight="60px";ab.style.fontSize="18px";ab.style.marginBottom="10px";ab.style.color="#A33E22";ab.style.border="2px solid #A33E22";ab.onclick=function(ev){dhExportPdf(ev,true);};bar.insertBefore(ab,grid);}
+    if(_wantPdf&&_chat1543&&!_pdfAllBtn){var ab=mk("button",{type:"button","data-dh-pdf-all":""},DH_PDF_ALL1543[dhLang()]||DH_PDF_ALL1543.vi,"#fff");ab.style.width="100%";ab.style.minHeight="60px";ab.style.fontSize="18px";ab.style.marginBottom="10px";ab.style.setProperty("color","#A33E22","important");ab.style.setProperty("background","#fff","important");ab.style.border="2px solid #A33E22";/*khachThuLuan1638: BTN color:#fff!important de mau do thuong -> chu trang tren nen trang*/ab.onclick=function(ev){dhExportPdf(ev,true);};bar.insertBefore(ab,grid);}
     else if((!_wantPdf||!_chat1543)&&_pdfAllBtn){_pdfAllBtn.remove();}
-    else if(_pdfAllBtn){_pdfAllBtn.onclick=function(ev){dhExportPdf(ev,true);};var _al1543=DH_PDF_ALL1543[dhLang()]||DH_PDF_ALL1543.vi;if(_pdfAllBtn.textContent!==_al1543)_pdfAllBtn.textContent=_al1543;}
+    else if(_pdfAllBtn){_pdfAllBtn.style.setProperty("color","#A33E22","important");_pdfAllBtn.style.setProperty("background","#fff","important");/*khachThuLuan1638*/_pdfAllBtn.onclick=function(ev){dhExportPdf(ev,true);};var _al1543=DH_PDF_ALL1543[dhLang()]||DH_PDF_ALL1543.vi;if(_pdfAllBtn.textContent!==_al1543)_pdfAllBtn.textContent=_al1543;}
     var _vidBtn=bar.querySelector("[data-dh-video]");/*xuatVideo0537*/
     if(_wantPdf&&!_vidBtn){var vb=mk("button",{type:"button","data-dh-video":""},DH_VIDEO[dhLang()]||DH_VIDEO.vi,"#173831");vb.style.width="100%";vb.style.minHeight="60px";vb.style.fontSize="18px";vb.style.marginBottom="10px";vb.onclick=dhExportVideo;bar.insertBefore(vb,grid);}
     else if(!_wantPdf&&_vidBtn){_vidBtn.remove();}

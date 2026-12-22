@@ -94,14 +94,14 @@ function keChoCon2218(text,ten){if(typeof LANG1443!=="undefined"&&LANG1443!=="vi
  function num(x){return parseFloat(x.replace(",","."));}
  var danhM=s.match(/(?:dành|tiết kiệm|có sẵn|đang có)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*(tỷ|triệu)/);
  var danh=danhM?num(danhM[1])*(danhM[2]==="tỷ"?1000:1):null;
- function phiThang(seg){if(!seg)return null;var ms=seg.match(/(\d+(?:[.,]\d+)?)\s*triệu\s*\/\s*tháng/g);if(!ms)return null;var tong=0;ms.forEach(function(x){tong+=num(x.match(/(\d+(?:[.,]\d+)?)/)[1]);});return tong;}
+ function phiThang(seg){if(!seg)return null;var re=/(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng|\/\s*năm|một năm|mỗi năm)/g,m,tong=0,co=false;while((m=re.exec(seg))){co=true;tong+=num(m[1])/(/năm/.test(m[0])?12:1);}return co?tong:null;}/*khachThuLuan1558: phi mot nam/mot thang*/
  var iA=s.search(/đường\s*a|lựa chọn a/),iB=s.search(/đường\s*b|lựa chọn b/);
  var ab=iA>=0&&iB>=0;
  var phiA=ab?phiThang(s.slice(iA,iB>iA?iB:undefined)):null;
- var phiB=ab?phiThang(s.slice(iB,iA>iB?iA:undefined)):null;
+ var phiB=ab?phiThang(s.slice(iB,iA>iB?iA:undefined)):null;if(ab&&!phiA){var _nam1558=s.match(/(\d+(?:[.,]\d+)?)\s*triệu\s*(?:một năm|mỗi năm|\/\s*năm)/);if(_nam1558)phiA=num(_nam1558[1])/12;}/*khachThuLuan1558: phi nam neu truoc doan duong A*/if(ab&&!phiA){var _nam1558=s.match(/(\d+(?:[.,]\d+)?)\s*triệu\s*(?:một năm|mỗi năm|\/\s*năm)/);if(_nam1558)phiA=num(_nam1558[1])/12;}/*khachThuLuan1558: phi nam neu truoc doan duong A*/
  var hanM=s.match(/(?:hạn|trả lời[^.]{0,24}?trước|ký trước|quyết trước|trước(?: ngày)?)[^.]{0,16}?(\d{1,2}\/\d{1,2}\/\d{4})/);/*khachThuLuan1538*/
  var han=hanM?hanM[1]:null;
- var luongM0538=s.match(/(?:lương|thu nhập)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*triệu\s*\/\s*tháng/);var luong0538=luongM0538?num(luongM0538[1]):null;var chiM0538=s.match(/chi cố định[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*triệu\s*\/\s*tháng/);var chi0538=chiM0538?num(chiM0538[1]):null;var tuM0538=s.match(/từ\s+(\d{1,2}\/\d{4})/);var tu0538=tuM0538?tuM0538[1]:null;var benM0538=s.match(/(vợ con|chồng con|vợ|chồng|ông bà|bố mẹ)/);var ben0538=benM0538?benM0538[1]:"phía bên kia";/*khachThuLuan0538*/
+ var luong0538=null,_lm1558,_lre1558=/lương[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/g;while((_lm1558=_lre1558.exec(s))){luong0538=(luong0538||0)+num(_lm1558[1]);}var chiM0538=s.match(/(?:chi cố định|thuê nhà|tiền thuê)[^.]{0,24}?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);var chi0538=chiM0538?num(chiM0538[1]):null;/*khachThuLuan1558: luong vo chong mot thang + thue nha*/var tuM0538=s.match(/từ\s+(\d{1,2}\/\d{4})/);var tu0538=tuM0538?tuM0538[1]:null;var benM0538=s.match(/(vợ con|chồng con|vợ|chồng|ông bà|bố mẹ)/);var ben0538=benM0538?benM0538[1]:"phía bên kia";/*khachThuLuan0538*/
  if(!ab)return "<p>Về việc của "+esc(ten)/*kiemKhach2225: ten be escape nhu than chinh*/+" con vừa kể: con chưa đổi trường, chưa đóng khoản phí lớn cho bé khi chưa xem kỹ điều kiện hoàn phí và chưa cho bé thử môi trường mới; con viết ra phí mỗi tháng, hạn phải trả lời và điều kiện dừng, rồi mới quyết.</p>";
  var tinh="",chot="B",lyDo="thầy giữ nhịp chắc cho bé trước, đổi môi trường học là việc lớn với trẻ";
  if(danh&&phiA){var thangDu=danh/phiA;
