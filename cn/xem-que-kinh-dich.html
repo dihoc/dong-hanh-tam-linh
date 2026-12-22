@@ -273,7 +273,7 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
   var birth=birthForSend2214();/*riengTuHoSo2214*/
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
-   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,cast:castVals,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
+   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,useBirthProfile:!!birth,/*riengTuHaiTab2237*/method:lastMethod,cast:castVals,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(!r.ok||!d.ok||typeof d.text!=="string"||!d.text.trim()||d.fallback)throw/*kiemKhach1549*/ new Error(d.error==="crisis"?"crisis":((d.error==="agent_busy"||d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   if(sig1721()!==mySig1721){show("<h2>老师已收到上一件事的解读</h2><p>老师看时你改了事实，所以老师不把旧解读放在新事实下面。请点重看新事，这部分免费。</p>");/*kiemKhach1721*/}else{thread=[{role:"user",text:text},{role:"model",text:d.text}];
@@ -332,10 +332,10 @@ function balanceKnown(){try{if(!localStorage.getItem("dhtl_session"))return null
 function saveBalance(n){n=soDiem1549(n);if(n===null)return;try{/*kiemKhach1549*/var a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=n;localStorage.setItem("dhtl_account",JSON.stringify(a));
  var b=document.getElementById("authBtn");if(b&&a.email)b.textContent="你的账户 · "+a.email+" · "+n+" 点";}catch(e){}}
 /*riengTuHoSo2214: lua chon khong gui ho so giu suot phien/ket qua, tai lai van ton trong; chi gui khi khach chu dong bo dau*/
-function birthChoice2214(){try{var v=localStorage.getItem("dhtl_no_birth_2214");if(v==="1")return true;if(v==="0")return false;}catch(e){}var nb=document.getElementById("noBirth");return !nb||nb.checked;}
+function birthChoice2214(){/*riengTuHaiTab2237: chi o chon cua tab dang gui, khong doc lua chon luu chung giua tab; tab nao con o nao hien Khong gui thi khong dinh*/var els=["noBirth","fuNoBirth"].map(function(id){return document.getElementById(id);}).filter(Boolean);if(!els.length)return true;return els.some(function(el){return el.checked;});}
 function birthForSend2214(){if(birthChoice2214())return null;try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){return null;}}
-function setBirthChoice2214(noSend){try{localStorage.setItem("dhtl_no_birth_2214",noSend?"1":"0");}catch(e){}["noBirth","fuNoBirth"].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=noSend;});}
-(function(){function init2214(){var nb=document.getElementById("noBirth");if(!nb||nb.dataset.riengTu2214)return;nb.dataset.riengTu2214="1";nb.checked=birthChoice2214();nb.addEventListener("change",function(){setBirthChoice2214(nb.checked);});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init2214);else init2214();})();
+function setBirthChoice2214(noSend){/*riengTuHaiTab2237: chi dong bo hai o trong cung tab, khong ghi lua chon dung chung giua tab*/["noBirth","fuNoBirth"].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=noSend;});}
+(function(){function init2214(){var nb=document.getElementById("noBirth");if(!nb||nb.dataset.riengTu2214)return;nb.dataset.riengTu2214="1";nb.checked=true;/*riengTuHaiTab2237: mac dinh khong dinh moi luot xem moi*/nb.addEventListener("change",function(){setBirthChoice2214(nb.checked);});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init2214);else init2214();})();
 function followupHtml(note){
  var bal=balanceKnown();
  var sugg=["这件事什么时候该进、什么时候该慢？","这件事里我最该留意谁？","这周我该先做什么？"];
@@ -426,7 +426,7 @@ async function doSendFu(q,tkConfirm2018){/*kiemKhach2018q*/
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
-   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,cast:castVals,method:lastMethod,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
+   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,useBirthProfile:!!birth,/*riengTuHaiTab2237*/followupRef:pendingRef,cast:castVals,method:lastMethod,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(fuTk2018qq()!==tk){pendingRef=null;pendingTk2018q=null;fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("老师回答时设备上的账户刚变更，所以不在这里显示之前账户的答复。如果这一轮已扣点，点扣在发送问题的账户；重新登录那个账户再接着问老师。");/*kiemKhach2018q: dap an/so du ve muon lech phien bo qua*/}
   else if(r.status===409||d.error==="insufficient"){

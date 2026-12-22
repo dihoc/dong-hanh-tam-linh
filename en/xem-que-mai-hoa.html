@@ -169,7 +169,7 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
   var birth=birthForSend2214();/*riengTuHoSo2214*/
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
-   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,queNums:queNums,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
+   body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,useBirthProfile:!!birth,/*riengTuHaiTab2237*/method:lastMethod,queNums:queNums,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*khachThuLuan0818: abort song toi khi doc xong than phan hoi*/
   if(!r.ok||!d.ok||typeof d.text!=="string"||!d.text.trim()||d.fallback)throw/*kiemKhach1549*/ new Error(d.error==="crisis"?"crisis":((d.error==="agent_busy"||d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   if(sig1721()!==mySig1721){show("<h2>The teacher has received the reading for the earlier matter</h2><p>You changed the details while the teacher was reading, so the old reading is not placed under the new details. Press to read again for the new matter; this part is free.</p>");/*kiemKhach1721*/}else{thread=[{role:"user",text:text},{role:"model",text:d.text}];
@@ -228,10 +228,10 @@ function balanceKnown(){try{if(!localStorage.getItem("dhtl_session"))return null
 function saveBalance(n){n=soDiem1549(n);if(n===null)return;try{/*kiemKhach1549*/var a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=n;localStorage.setItem("dhtl_account",JSON.stringify(a));
  var b=document.getElementById("authBtn");if(b&&a.email)b.textContent="Your account · "+a.email+" · "+n+" points";}catch(e){}}
 /*riengTuHoSo2214: lua chon khong gui ho so giu suot phien/ket qua, tai lai van ton trong; chi gui khi khach chu dong bo dau*/
-function birthChoice2214(){try{var v=localStorage.getItem("dhtl_no_birth_2214");if(v==="1")return true;if(v==="0")return false;}catch(e){}var nb=document.getElementById("noBirth");return !nb||nb.checked;}
+function birthChoice2214(){/*riengTuHaiTab2237: chi o chon cua tab dang gui, khong doc lua chon luu chung giua tab; tab nao con o nao hien Khong gui thi khong dinh*/var els=["noBirth","fuNoBirth"].map(function(id){return document.getElementById(id);}).filter(Boolean);if(!els.length)return true;return els.some(function(el){return el.checked;});}
 function birthForSend2214(){if(birthChoice2214())return null;try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(e){return null;}}
-function setBirthChoice2214(noSend){try{localStorage.setItem("dhtl_no_birth_2214",noSend?"1":"0");}catch(e){}["noBirth","fuNoBirth"].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=noSend;});}
-(function(){function init2214(){var nb=document.getElementById("noBirth");if(!nb||nb.dataset.riengTu2214)return;nb.dataset.riengTu2214="1";nb.checked=birthChoice2214();nb.addEventListener("change",function(){setBirthChoice2214(nb.checked);});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init2214);else init2214();})();
+function setBirthChoice2214(noSend){/*riengTuHaiTab2237: chi dong bo hai o trong cung tab, khong ghi lua chon dung chung giua tab*/["noBirth","fuNoBirth"].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=noSend;});}
+(function(){function init2214(){var nb=document.getElementById("noBirth");if(!nb||nb.dataset.riengTu2214)return;nb.dataset.riengTu2214="1";nb.checked=true;/*riengTuHaiTab2237: mac dinh khong dinh moi luot xem moi*/nb.addEventListener("change",function(){setBirthChoice2214(nb.checked);});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init2214);else init2214();})();
 function followupHtml(note){
  var bal=balanceKnown();
  var sugg=["When should I move ahead in this matter, and when should I slow down?","Who should I watch most closely in this matter?","What should I do first this week?"];
@@ -322,7 +322,7 @@ async function doSendFu(q,tkConfirm2018){/*kiemKhach2018q*/
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},35000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
-   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,queNums:queNums,method:lastMethod,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
+   body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,useBirthProfile:!!birth,/*riengTuHaiTab2237*/followupRef:pendingRef,queNums:queNums,method:lastMethod,askedAt:(origAskedAt2155||(origAskedAt2155=new Date().toISOString())),queCode:queCode2155,origAskedAt:origAskedAt2155,timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*khachThuLuan0818: abort song toi khi doc xong than phan hoi*/
   if(fuTk2018qq()!==tk){pendingRef=null;pendingTk2018q=null;fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("The account on this device changed while the teacher was answering, so the previous account's answer is not shown here. If this question was charged, the points were charged to the account that sent it; please sign back into that account and ask the teacher again.");/*kiemKhach2018q: dap an/so du ve muon lech phien bo qua*/}
   else if(r.status===409||d.error==="insufficient"){
