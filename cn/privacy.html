@@ -117,7 +117,113 @@ a.guide,a.card{text-decoration:none}.guide h3,.card h3{color:var(--ink)}div.bloc
 <h2>问题与记录</h2><p>你写下的问题、对话记录与出生资料，会发送到本站服务器（api.lll.vn），再转交 Google Gemini 生成解读。登录后，记录保存在你的账户里，换设备登录仍可查看；未登录时，记录只保存在本机浏览器。</p>
 <h2>手相与面相照片</h2><p>你选择的手相、面相照片会发送到人工智能平台查看，查看后不保存。不要上传身份证件、银行卡等敏感图片。</p>
 <h2>账户与点数</h2><p>账户邮箱、点数余额与扣点记录保存在服务器，用于登录、扣点与退款核对。点数只按你确认发送的次数扣除，重复阅读已打开的内容不扣点。</p>
-<h2>你的选择</h2><p>只写真正需要的内容，不要在问题里写密码、银行卡号或身份证件号码。如需删除账户数据，写信到 <a href="mailto:hotro@lll.vn">hotro@lll.vn</a> 并注明账户邮箱。</p><div data-dh-share="同行心灵 — 每天一支免费签，来看看：" style="max-width:640px;margin:18px auto;padding:0 16px"></div><!--kiemKhach1222-1141--><footer class="legal"><p class="fbrand">同行心灵 · lll.vn</p>
+<h2>你的选择</h2><p>只写真正需要的内容，不要在问题里写密码、银行卡号或身份证件号码。如需删除账户数据，写信到 <a href="mailto:hotro@lll.vn">hotro@lll.vn</a> 并注明账户邮箱。</p><div data-dh-share="同行心灵 — 每天一支免费签，来看看：" style="max-width:640px;margin:18px auto;padding:0 16px"></div><!--kiemKhach1222-1141--><section class="card" id="duLieuMayNay" aria-label="这台设备上你的数据" style="background:#fffdf6;color:#2b2118;border:1px solid #e3d3ae;border-radius:20px;padding:22px;margin:16px 0">
+<h2 style="margin-top:0">这台设备上你的数据</h2>
+<p>这台设备可能记着你的一部分事，让你重新打开还能看到。老师在下面写清每一部分，你先预览再选要删除的。</p>
+<p>这里只删除保存在这台设备上的数据。你的点数和账户老师单独保管，在这里删除不影响点数和账户。账户里的聊天历史在页面单独删除： <a href="/cn/tai-khoan.html">你的账户</a>.</p>
+<div id="dlDanhSach"></div>
+<button class="btn" id="dlTaiVe" type="button" style="background:#fffdf6;color:#8c2f22;border:1.5px solid #8c2f22">下载这台设备上的数据副本</button>
+<button class="btn" id="dlXoaChon" type="button" disabled>先选想删除的部分</button><!--kiemKhach0509: chua chon thi nut tat-->
+<div id="dlXacNhan" hidden style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
+<b>删除前请再确认。</b>
+<p id="dlXacNhanChu"></p>
+<p>删除后老师恢复不了。重新打开页面也看不到已删部分了。</p>
+<button class="btn" id="dlXoaThat" type="button">老师真的帮我删</button>
+<button class="btn" id="dlThoi" type="button" style="background:#fffdf6;color:#8c2f22;border:1.5px solid #8c2f22">算了，老师帮我留着</button>
+</div>
+<p class="note" id="dlBao" aria-live="polite"></p>
+</section>
+<script>
+/*xoaDuLieu1832: xem truoc + chon pham vi + xac nhan rieng + xoa that khoa local, khong cham diem/tai khoan may chu*/
+(function(){
+"use strict";
+var NHOM=[
+ {id:'nhatky',ten:'你的日记',khoa:['dhtl_journal','dhtl_journal_draft','dhtl_checkin'], /*docx19p3-xoa-du*/
+  mo:function(v){var n=dem(v.dhtl_journal),p=[];if(n)p.push(n+' 条日记');if(v.dhtl_journal_draft)p.push('一条写到一半未保存的');if(dem(v.dhtl_checkin))p.push(dem(v.dhtl_checkin)+' 天心情记录');return p.length?p.join(', '):'还没有日记'}},
+ {id:'trochuyen',ten:'这台设备上的对话和你说过的事',khoa:['dhtl_guest_history','dhtl_readings','dhtl_fu_pending'],khoaTam:['dhtl_draft_hoi','dhtl_draft_composer1615','dhtl_pending_retry','dhtl_subject_confirmed','dhtl_subject_removed','dhtl_palm_reading','dhtl_face_reading'],tienToTam:['dhtl_tool_reading_'],
+  mo:function(v){var p=[];var g=dem(v.dhtl_guest_history),r=dem(v.dhtl_readings);
+   if(g)p.push(g+' 轮未登录对话');
+   if(r)p.push(r+' 件你说过的事');
+   if(v.dhtl_fu_pending||v.dhtl_draft_hoi||v.dhtl_draft_composer1615||v.dhtl_pending_retry||v.dhtl_palm_reading||v.dhtl_face_reading||Object.keys(v).some(function(k){return k.indexOf('dhtl_tool_reading_')===0&&v[k]}))p.push('一个问到一半的问题');
+   return p.length?p.join(', '):'这台设备上还没保存对话'}},
+ {id:'hososinh',ten:'这台设备上的出生资料和已打开的查看部分',khoa:['dhtl_birth','dhtl_daily_profile','dhtl_base_profile','dhtl_base_dataset','dhtl_laso_summary','dhtl_chart_unlocked'],khoaTam:['dhtl_laso_snapshot','dhtl_laso_summary','dhtl_laso_prefill'],
+  mo:function(v){return co(v)?'这台设备正保留你的出生资料':'这台设备上还没有出生资料'}},
+ {id:'dieuKhan',ten:'这台设备上你许的愿和备用签',khoa:['dhtl_xam_local'],
+  mo:function(v){var x=v.dhtl_xam_local;
+   if(!x||typeof x!=='object')return '这台设备上还没有备用签';
+   var s='备用签日期 '+(x.day||'日期未明');
+   if(x.wish)s+='，附那天你许的愿';
+   s+='。这支签只在抽签当天用。过天设备不再使用，但记录仍留在这台设备上，直到你删除，或抽新备用签覆盖。';
+   return s}}
+];
+function doc(k){try{var s=localStorage.getItem(k);if(s==null)return null;
+ try{return JSON.parse(s)}catch(e){return s}}catch(e){return null}}
+function dem(v){return Array.isArray(v)?v.length:0}
+function co(v){for(var k in v){var x=v[k];if(x!=null&&x!==''&&!(Array.isArray(x)&&!x.length)&&!(typeof x==='object'&&!Object.keys(x).length))return true}return false}/*kiemKhach1618: {} khong phai du lieu, o chon tat*//*kiemKhach0017b: mang rong la chua co du lieu, o chon tat*/
+function docTam1524(k){try{var s=sessionStorage.getItem(k);if(s==null)return null;try{return JSON.parse(s)}catch(e){return s}}catch(e){return null}}function khoaTamCua1524(nhom){var ks=(nhom.khoaTam||[]).slice();(nhom.tienToTam||[]).forEach(function(p){try{for(var i=0;i<sessionStorage.length;i++){var k=sessionStorage.key(i);if(k&&k.indexOf(p)===0&&ks.indexOf(k)<0)ks.push(k)}}catch(e){}});return ks}function giaTri(nhom){var v={};nhom.khoa.forEach(function(k){v[k]=doc(k)});khoaTamCua1524(nhom).forEach(function(k){var x=docTam1524(k);if(x!=null)v[k]=x});return v}/*xoaRiengTu1524: ban tam trong tab cung xem truoc/xuat/xoa, khong cham tai khoan/diem*/
+function coDuLieu(nhom){return co(giaTri(nhom))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var hop=document.getElementById('dlDanhSach'),bao=document.getElementById('dlBao');
+var xacNhan=document.getElementById('dlXacNhan');
+var choXoa1658=null;/*kiemKhach1658: chi xoa dung phan khach da xem xac nhan*/
+function ve(){
+ var _tv=document.getElementById('dlTaiVe');if(_tv)_tv.disabled=!NHOM.some(coDuLieu);/*kiemKhach1618: trong thi khong tai file null*/
+ hop.innerHTML=NHOM.map(function(n){
+  var v=giaTri(n),coDl=co(v);
+  return '<label style="display:flex;gap:12px;align-items:flex-start;min-height:56px;padding:14px 2px;border-bottom:1px solid #eee3c8;cursor:pointer">'+
+   '<input type="checkbox" data-dl-nhom="'+n.id+'" '+(coDl?'':'disabled')+
+   ' style="width:28px;height:28px;flex:0 0 auto;margin-top:2px" aria-label="选择删除：'+esc(n.ten)+'">'+
+   '<span><b>'+esc(n.ten)+'</b><br><small style="color:#5d5041">'+esc(n.mo(v))+'</small></span></label>'}).join('');
+}
+function daChon(){var ids=[];
+ hop.querySelectorAll('[data-dl-nhom]:checked').forEach(function(c){ids.push(c.getAttribute('data-dl-nhom'))});
+ return NHOM.filter(function(n){return ids.indexOf(n.id)>=0})}
+document.getElementById('dlTaiVe').onclick=function(){
+ if(!NHOM.some(coDuLieu)){bao.textContent='这台设备还没有保存任何可下载副本的数据。'/*kiemKhach1222-0933*/;return}/*kiemKhach1618*/
+ var du={taiVeLuc:new Date().toISOString(),
+  ghiChu:'保存在这台设备上的同行心灵数据副本。不包括老师单独保管的账户、点数和历史。'};/*kiemKhach0643*/
+ NHOM.forEach(function(n){du[n.id]={ten:n.ten,duLieu:giaTri(n)}});
+ try{var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(du,null,2)],{type:'application/json'}));
+ a.download='dong-hanh-tam-linh-du-lieu-tren-may-nay.json';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);}catch(e){/*kiemKhach1658: tai hong bao that*/
+ bao.textContent='老师还没能把副本下载到你的设备。你的数据在这台设备上完整保留，过几分钟再试。';return}
+ bao.textContent='老师已把副本下载到你的设备了。把这个文件放在你私人的地方。'};
+document.getElementById('dlXoaChon').onclick=function(){
+ var chon=daChon();
+ if(!chon.length){bao.textContent='请先勾选想删除的部分。还没勾选，老师什么都不会删。';xacNhan.hidden=true;return}
+ document.getElementById('dlXacNhanChu').textContent='老师将从这台设备删除：'+
+  chon.map(function(n){return n.ten.toLowerCase()}).join('; ')+
+  '。你的点数和账户完整保留。';/*kiemKhach0643*/
+ choXoa1658=chon.map(function(n){return n.id});/*kiemKhach1658*/
+ xacNhan.hidden=false;
+ xacNhan.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('dlThoi').onclick=function(){
+ choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;bao.textContent='老师为你原样保留。'};
+document.getElementById('dlXoaThat').onclick=function(){
+ var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
+ choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='请选择想删除的部分，再看一遍确认。老师什么都还没删。';return}
+ var _sot=0;chon.forEach(function(n){n.khoa.forEach(function(k){
+  try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}})});/*kiemKhach1618: xoa hong khong bao da xoa*/
+ xacNhan.hidden=true;ve();capNhatNutXoa();
+ bao.textContent=_sot?'老师还没能删完这台设备上的全部内容，一部分仍完整保留。过几分钟再试。你的点数和账户完整保留。':'老师已从这台设备删完你选的部分。重新打开页面也看不到那部分了。你的点数和账户完整保留。';
+ try{document.dispatchEvent(new CustomEvent('dhtl-du-lieu-da-xoa'))}catch(e){}};
+function capNhatNutXoa(){var b=document.getElementById('dlXoaChon');var n=daChon().length;
+ b.disabled=!n;b.textContent=n?'删除我选的部分':'请先选择想删除的部分';
+ /*kiemKhach1532: nut tat chot mau inline important, khong do dac nhu nut bam duoc*/
+ b.style.setProperty('background',n?'#A33E22':'#e8dcc4','important');
+ b.style.setProperty('color',n?'#fff':'#5d5041','important');
+ b.style.setProperty('cursor',n?'pointer':'default','important');}
+ hop.addEventListener('change',function(){capNhatNutXoa();
+  if(choXoa1658&&!xacNhan.hidden){var ids=daChon().map(function(n){return n.id});
+   if(ids.join(',')!==choXoa1658.join(',')){choXoa1658=null;xacNhan.hidden=true;
+    bao.textContent='你刚改了选择，所以老师什么都还没删。请点“删除我选的部分”，删除前再看一遍。'}}});/*kiemKhach1658: doi chon thi xac nhan cu het hieu luc*/
+ ve();capNhatNutXoa();
+ document.addEventListener('dhtl-nhat-ky-doi',function(){ve();capNhatNutXoa()});/*kiemKhach0017: luu/xoa dong thi muc du lieu ve lai ngay*/
+})();
+</script>
+<footer class="legal"><p class="fbrand">同行心灵 · lll.vn</p>
 <p><a href="/cn/article/">文章</a> · <a href="/cn/about.html">关于我们</a> · <a href="/cn/privacy.html">隐私</a> · <a href="/cn/terms.html">条款</a> · <a href="/cn/refund.html">点数退款</a></p>
 <p class="foot-slogan" style="margin:6px 0;font-size:15px">倾听 · 解读 · 心安。</p>
 <p class="ai-note1903" style="font-size:12px;line-height:1.5;color:#5A4A3A;margin-top:8px">本站内容由人工智能协助撰写，仅供参考。</p></footer></main><nav class="bottom" aria-label="主要导航"><a href="/cn/"><span>首页</span></a><a href="/cn/xem-que.html"><span>求签</span></a><a href="/cn/tu-vi-online.html"><span>命盘</span></a><a href="/cn/hoi-thay.html"><span>问老师</span></a><a href="/cn/tai-khoan.html"><span>账户</span></a></nav><!--kiemKhach2357--><script src="/share.js?v=20261222kiemKhach1222-1324" defer></script><!--kiemKhach1222-1358--></body></html>

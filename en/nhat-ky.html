@@ -176,13 +176,13 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 var NHOM=[
  {id:'nhatky',ten:'Your journal',khoa:['dhtl_journal','dhtl_journal_draft','dhtl_checkin'], /*docx19p3-xoa-du*/
   mo:function(v){var n=dem(v.dhtl_journal),p=[];if(n)p.push(n+' journal lines');if(v.dhtl_journal_draft)p.push('one unfinished line not yet saved');if(dem(v.dhtl_checkin))p.push(dem(v.dhtl_checkin)+' days with a feeling noted');return p.length?p.join(', '):'No journal lines yet'}},
- {id:'trochuyen',ten:'Conversations and what you shared on this device',khoa:['dhtl_guest_history','dhtl_readings','dhtl_fu_pending'],
+ {id:'trochuyen',ten:'Conversations and what you shared on this device',khoa:['dhtl_guest_history','dhtl_readings','dhtl_fu_pending'],khoaTam:['dhtl_draft_hoi','dhtl_draft_composer1615','dhtl_pending_retry','dhtl_subject_confirmed','dhtl_subject_removed','dhtl_palm_reading','dhtl_face_reading'],tienToTam:['dhtl_tool_reading_'],
   mo:function(v){var p=[];var g=dem(v.dhtl_guest_history),r=dem(v.dhtl_readings);
    if(g)p.push(g+' guest conversation turns');
    if(r)p.push(r+' matters you have shared');
-   if(v.dhtl_fu_pending)p.push('one question still being written');
+   if(v.dhtl_fu_pending||v.dhtl_draft_hoi||v.dhtl_draft_composer1615||v.dhtl_pending_retry||v.dhtl_palm_reading||v.dhtl_face_reading||Object.keys(v).some(function(k){return k.indexOf('dhtl_tool_reading_')===0&&v[k]}))p.push('one question still being written');
    return p.length?p.join(', '):'No conversation kept on this device yet'}},
- {id:'hososinh',ten:'Birth profile and opened readings on this device',khoa:['dhtl_birth','dhtl_daily_profile','dhtl_base_profile','dhtl_base_dataset','dhtl_laso_summary','dhtl_chart_unlocked'],
+ {id:'hososinh',ten:'Birth profile and opened readings on this device',khoa:['dhtl_birth','dhtl_daily_profile','dhtl_base_profile','dhtl_base_dataset','dhtl_laso_summary','dhtl_chart_unlocked'],khoaTam:['dhtl_laso_snapshot','dhtl_laso_summary','dhtl_laso_prefill'],
   mo:function(v){return co(v)?'This device is keeping your birth profile':'No birth profile on this device yet'}},
  {id:'dieuKhan',ten:'Your wish and spare reading on this device',khoa:['dhtl_xam_local'],
   mo:function(v){var x=v.dhtl_xam_local;
@@ -196,7 +196,7 @@ function doc(k){try{var s=localStorage.getItem(k);if(s==null)return null;
  try{return JSON.parse(s)}catch(e){return s}}catch(e){return null}}
 function dem(v){return Array.isArray(v)?v.length:0}
 function co(v){for(var k in v){var x=v[k];if(x!=null&&x!==''&&!(Array.isArray(x)&&!x.length)&&!(typeof x==='object'&&!Object.keys(x).length))return true}return false}/*kiemKhach1618: {} khong phai du lieu, o chon tat*//*kiemKhach0017b: mang rong la chua co du lieu, o chon tat*/
-function giaTri(nhom){var v={};nhom.khoa.forEach(function(k){v[k]=doc(k)});return v}
+function docTam1524(k){try{var s=sessionStorage.getItem(k);if(s==null)return null;try{return JSON.parse(s)}catch(e){return s}}catch(e){return null}}function khoaTamCua1524(nhom){var ks=(nhom.khoaTam||[]).slice();(nhom.tienToTam||[]).forEach(function(p){try{for(var i=0;i<sessionStorage.length;i++){var k=sessionStorage.key(i);if(k&&k.indexOf(p)===0&&ks.indexOf(k)<0)ks.push(k)}}catch(e){}});return ks}function giaTri(nhom){var v={};nhom.khoa.forEach(function(k){v[k]=doc(k)});khoaTamCua1524(nhom).forEach(function(k){var x=docTam1524(k);if(x!=null)v[k]=x});return v}/*xoaRiengTu1524: ban tam trong tab cung xem truoc/xuat/xoa, khong cham tai khoan/diem*/
 function coDuLieu(nhom){return co(giaTri(nhom))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -241,7 +241,7 @@ document.getElementById('dlXoaThat').onclick=function(){
  var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
  choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='Choose what to delete, then check the confirmation. Nothing has been deleted yet.';return}
  var _sot=0;chon.forEach(function(n){n.khoa.forEach(function(k){
-  try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}})});/*kiemKhach1618: xoa hong khong bao da xoa*/
+  try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}})});/*kiemKhach1618: xoa hong khong bao da xoa*/
  xacNhan.hidden=true;ve();capNhatNutXoa();
  bao.textContent=_sot?'Not everything could be deleted from this device; part of it remains. Please try again in a few minutes. Your points and account stay intact.':'The part you chose has been deleted from this device. Reopening this page will not show it. Your points and account stay intact.';
  try{document.dispatchEvent(new CustomEvent('dhtl-du-lieu-da-xoa'))}catch(e){}};
@@ -390,7 +390,7 @@ try{var d=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null');
  if(d&&typeof d==='object'&&(typeof d.t==='string'&&d.t||typeof d.m==='string'&&d.m)){if(typeof d.t==='string')t.value=d.t;/*kiemKhach1618: nhap sai kieu khong chen vao o/selector*/
   if(typeof d.m==='string'){document.querySelectorAll('#moods .mood').forEach(function(b){if(b.getAttribute('data-mood')===d.m)b.click();});}
   var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'Your unfinished line from last time is still here. Keep writing, or tap '+tenNutNhatKy()+'.':'The feeling you chose last time is still here. Write more, or tap '+tenNutNhatKy()+'.';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}
-})();</script><script src="../tinh-nang.js?v=20261222kiemKhach1222-1443" defer></script><!--khachThuLuan2302--><script src="../share.js?v=20261222kiemKhach1222-1324" defer></script><script>/*docx19p3-nhatky*/
+})();</script><script src="../tinh-nang.js?v=20261222kiemKhach1222-1513" defer></script><!--khachThuLuan2302--><script src="../share.js?v=20261222kiemKhach1222-1324" defer></script><script>/*docx19p3-nhatky*/
 function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
  var raw=(s||'').toLowerCase();
  if(['kill myself','end my life','want to die','do not want to live','hurt myself','harm myself','suicide','hang myself','jump off','slit my wrist','cut my wrist','take poison','end it all','tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại']/*kiemKhach1158*/.some(function(w){return raw.indexOf(w)>=0;}))return true;
