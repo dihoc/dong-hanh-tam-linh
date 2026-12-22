@@ -623,6 +623,7 @@ function dhAB2115(story,text,cleanOnly2115){
  /* go gan tam ly khach chua ke + nguoi quyet dung la con */
  text=text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
+   if(/nền tảng tài chính ổn định|chi phí phát sinh ngoài|thay đổi các điều khoản trong hợp đồng hoặc con phát hiện|dừng lại để xem xét kỹ hơn/.test(s)&&story.indexOf(s.slice(0,18))<0)return false; /*doiB95*/
    return !/(nỗi lo con giữ|nghe điều người kia sợ|muốn giúp đỡ|muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ|lo lắng nhất|cả nể|lo âu|lo sợ|an tâm hơn)/i.test(s)||story.indexOf(s.slice(0,18))>=0;
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
@@ -686,11 +687,11 @@ function dhAB2115(story,text,cleanOnly2115){
  pieces.push(gopNhan==="đặt cọc"?"đi đường B con chưa cọc, giữ nguyên "+fmt(danh)+" triệu":"đi đường B con giữ nguyên "+fmt(danh)+" triệu và lương dư mỗi tháng vẫn nguyên");/*doiE2149*/
  if(pieces.length)add.push("Thầy tính theo số con kể: "+pieces.join("; ")+".");
  if(gopNhan==="đặt cọc"&&!chotB) /*khachThuLuan2155coc*/
-  add.push("Hai ngày trên thầy xếp theo hạn trả lời và điều kiện "+ben+" đã kể, con đừng hiểu là ngày sao tốt đã kiểm chứng.\n\nĐiều duy nhất làm thầy đổi chốt: trước "+han+", "+ben+" không xác nhận bằng văn bản đúng điều kiện con đã kể ("+giayTxt2149+"), khi ấy con chưa ký và thầy đổi chốt; xác nhận đủ thì giữ nguyên chốt này.");
+  add.push("Hai ngày trên thầy xếp theo hạn trả lời và điều kiện "+ben+" đã kể, giờ ký thầy xếp theo giờ hoàng đạo của từng ngày ở trên.\n\nĐiều duy nhất làm thầy đổi chốt: trước "+han+", "+ben+" không xác nhận bằng văn bản đúng điều kiện con đã kể ("+giayTxt2149+"), khi ấy con chưa ký và thầy đổi chốt; xác nhận đủ thì giữ nguyên chốt này.");
  else if(!/đổi chốt/i.test(text)||(quaNua&&!/không quá nửa/i.test(text)))
   add.push("Điều duy nhất làm thầy đổi chốt: trước "+han+", "+ben+" đưa đủ "+giayTxt2149+" xác nhận bằng văn bản đúng điều kiện con đã kể"+(quaNua?" và khoản góp giảm còn không quá nửa số tiền con dành được (không quá "+fmt(danh/2)+" triệu)":"")+"; thiếu một điều thì giữ nguyên chốt này.");
  if(!/Việc con làm xong trước|Việc cần xong trước/i.test(text)||(giay2149.length&&text.indexOf(giay2149[0])<0))
-  add.push(gopNhan==="đặt cọc"?"Việc con làm xong trước "+han+": hỏi "+ben+" bằng tin nhắn để còn dấu vết — cọc "+fmt(gop)+" triệu ghi rõ trong hợp đồng chưa, tiền thuê và ngày ký ghi thế nào, giấy phép phía con cần xem đã đủ chưa — rồi mới trả lời dứt khoát. Hôm nay con nhắn hỏi trước, ngày ký con mang theo giấy tờ tùy thân và đọc lại điều khoản cọc, tiền thuê, thời hạn thuê trước khi đặt bút."/*khachThuLuan2218coc*/:"Việc con làm tiếp: hôm nay con nhắn "+ben+" xin giấy tờ và bảng thu chi bằng văn bản; trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; trước "+han+" con trả lời một đường cho rõ. Câu con nói được ngay: “"+(ben.charAt(0).toUpperCase()+ben.slice(1))+" cho con xem giấy ghi số tiền, mức "+huaNhan+" và cách rút vốn trước "+han+", chưa có giấy con chưa ký được.”"); /*doiB90_2147*/
+  add.push(gopNhan==="đặt cọc"?"Việc con làm tiếp: 1) hôm nay con nhắn "+ben+" xin "+giayTxt2149+" bằng văn bản để còn dấu vết; 2) trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; 3) trước "+han+" con trả lời một đường cho rõ. Câu con nói được ngay: \u201c"+(ben.charAt(0).toUpperCase()+ben.slice(1))+" cho con xem giấy ghi số cọc, tiền thuê, ngày ký và điều kiện trả cọc trước "+han+", chưa có giấy con chưa ký được.\u201d"/*doiB95*/:"Việc con làm tiếp: hôm nay con nhắn "+ben+" xin giấy tờ và bảng thu chi bằng văn bản; trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; trước "+han+" con trả lời một đường cho rõ. Câu con nói được ngay: “"+(ben.charAt(0).toUpperCase()+ben.slice(1))+" cho con xem giấy ghi số tiền, mức "+huaNhan+" và cách rút vốn trước "+han+", chưa có giấy con chưa ký được.”"); /*doiB90_2147*/
  /* mot cap dau duy nhat, dung chieu chot, neo han + ben kia */
  text=text.replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"");
  var dauDung=chotB
@@ -721,7 +722,39 @@ function dhAB2115(story,text,cleanOnly2115){
  (function(){var parts=text.split(/\n\n+/);var qi=-1,di=-1;
   parts.forEach(function(p,i){if(/^Thầy hỏi con:/.test(p.trim()))qi=i;if(/^Thầy dặn con/.test(p.trim()))di=i;});
   if(qi>=0&&di>=0&&qi<di){var q=parts.splice(qi,1)[0];di--;parts.splice(di,0,q);text=parts.join("\n\n");}})();
- return doiC95Clean(story,text);/*doiC95*/
+ /*doiB95: echo hai duong, ngay am dung lich tu solarToLunar, mot cau hoi duy nhat*/
+ (function(){var dA=(story.match(/(?:đường\s*A|A)\s*(?:là|:)\s*([^.;]+)/i)||[])[1],dB=(story.match(/(?:đường\s*B|B)\s*(?:là|:)\s*([^.;]+)/i)||[])[1];
+  if(dA&&dB&&text.indexOf("Hai đường con kể:")<0){var pp=text.split(/\n\n+/);pp.splice(1,0,"Hai đường con kể: đường A là "+dA.trim().replace(/,\s*B là.*$/,"")+"; đường B là "+dB.trim()+".");text=pp.join("\n\n");}
+  /*doiB95: gio goi y can cu gio hoang dao theo chi ngay, khong bia*/
+  if(typeof pillarDay==="function"){
+   var HD95=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
+   var GIO95=["23:00–01:00","01:00–03:00","03:00–05:00","05:00–07:00","07:00–09:00","09:00–11:00","11:00–13:00","13:00–15:00","15:00–17:00","17:00–19:00","19:00–21:00","21:00–23:00"];
+   var TEN95=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+   var tranhToi95=/tránh buổi tối|tránh tối/i.test(story);
+   text=text.replace(/([Nn]gày (\d{1,2})\/(\d{1,2})\/(\d{4})[^\n]*?)khung giờ từ \d{1,2}:\d{2} đến \d{1,2}:\d{2}(\s*(?:sáng|chiều|tối))?/g,
+    function(m,pre,d,mo,y){try{var chi=pillarDay(+d,+mo,+y).chi;var ds=HD95[chi%6].filter(function(h){return h>=4&&(!tranhToi95||h<=8);});
+     var h=ds.length?ds[0]:6;return pre+"khung giờ "+GIO95[h]+" (giờ "+TEN95[h]+" hoàng đạo của ngày "+TEN95[chi]+")";}catch(e){return m;}});
+  }
+  if(typeof solarToLunar==="function"&&/Khoảng ngày|chọn ngày|Ngày \d{1,2}\/\d{1,2}\/\d{4} \(Thứ/.test(story+text)){
+   var seen95={},luns=[];
+   (text.match(/[Nn]gày (\d{1,2})\/(\d{1,2})\/(\d{4})/g)||[]).forEach(function(m){var p=m.replace(/^[Nn]gày /,"").split("/");var k=p.join("/");
+    if(seen95[k])return;seen95[k]=1;try{var L=solarToLunar(+p[0],+p[1],+p[2]);
+     if(L&&L.day)luns.push("ngày "+k+" là ngày "+L.day+"/"+L.month+(L.leap?" nhuận":"")+" âm lịch");}catch(e){}});
+   if(luns.length&&text.indexOf("âm lịch")<0)text=text.replace(/\n\n(Thầy dặn con|Cố lên con)/,"\n\nThầy đối chiếu lịch âm cho con: "+luns.join("; ")+".\n\n$1");
+   if(luns.length&&text.indexOf("Thầy đối chiếu lịch âm")<0&&!/\n\n(Thầy dặn con|Cố lên con)/.test(text))text+="\n\nThầy đối chiếu lịch âm cho con: "+luns.join("; ")+".";
+  }
+  text=text.replace(/thuận lợi cho các giao dịch tài chính và ký kết văn bản/g,"theo lịch thầy tra, hợp cho việc ký giấy tờ").replace(/tận dụng sự minh bạch, rõ ràng/g,"giấy tờ nhìn rõ từng dòng").replace(/phù hợp cho việc cam kết lâu dài, giúp tâm thế con vững vàng hơn/g,"theo lịch thầy tra, hợp cho việc ký cam kết dài hạn").replace(/Việc con làm tiếp: hôm nay con nhắn/g,"Việc con làm tiếp: 1) hôm nay con nhắn").replace(/; trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; trước/g,"; 2) trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; 3) trước");
+  text=text.replace(/Thầy hỏi con: [^?\n]*\?/g,
+    "Thầy hỏi con: trước "+han+", điều gì phía "+ben+" chưa đưa ra giấy cho con kiểm?");
+ })();
+ var _out95=(typeof doiC95Clean==="function"?doiC95Clean(story,text):text);
+ if(ben&&ben!=="phía bên kia")_out95=_out95.split("phía bên kia").join(ben);
+ _out95=_out95.replace(/Thầy hỏi con: [^?]*\?/g,"Thầy hỏi con: trước "+han+", điều gì phía "+ben+" chưa đưa ra giấy cho con kiểm?")
+  .replace(/Việc con làm xong trước ([^:]+): một, hôm nay/g,"Việc con làm tiếp: 1) hôm nay")
+  .replace(/; hai, con đọc kỹ/g,"; 2) trong tuần này con đọc kỹ")
+  .replace(/; ba, trước/g,"; 3) trước")
+  .replace(/(ký kết:\s+)Ngày /,"$11. Ngày ");
+ return _out95; /*doiB95*/
 }
 
 function addMsg(role,text,old){
