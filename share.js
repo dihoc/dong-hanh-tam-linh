@@ -533,12 +533,14 @@
       giong rieng (4-6 lan, thu lai 3 lan moi canh) dot han muc may doc,
       mot canh hong la ca video hong. Nay goi MOT lan cho ca doan luan,
       may ban thi cho lau dan roi thu lai, khong bao hong som. */
+    /*giongDuPhong1000: may doc co giong nam du phong + kho tieng dung chung,
+      mot lan goi co the cho qua dot ban; trang cho du lau, thu lai ngan dan.*/
     function fetchVoice0903(attempt){
-      var waits=[0,10000,25000,40000];
+      var waits=[0,6000,15000,30000];
       var wait=waits[Math.min(attempt,waits.length-1)];
       return new Promise(function(r){setTimeout(r,wait);}).then(function(){
         if(attempt>0)say(T.making+"0%");
-        var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},60000);
+        var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},90000);
         return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl.signal,
           headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script})})
           .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
