@@ -909,6 +909,64 @@ function renderGuestBox(){
  box.appendChild(del);
 }
 window.DHTL_GUEST_REFRESH=renderGuestBox;
+
+/*khachThuLuanDoiB2122: nha o A/B tien - bo sung tat dinh, bo cau tinh sai cua ban du phong*/
+function nhaODoiB(text,reply){
+  try{
+  var w=String(text||""), s=" "+w.toLowerCase()+" ";
+  if(!(/nhà ở|căn hộ|căn nhà|mua nhà|ký cọc|cọc/.test(s)))return reply;
+  if(!(/a\s+là\s/.test(s)&&/b\s+là\s/.test(s)))return reply;
+  function num(re){var m=s.match(re);return m?parseFloat(m[1].replace(",",".")):0;}
+  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
+  var luong=num(/lương[^.;]*?([\d.,]+)\s*triệu/), danh=num(/(?:dành(?: được)?|để dành|tiết kiệm(?: được)?|có sẵn)\s*([\d.,]+)\s*triệu/);
+  var coc=num(/cọc\s*([\d.,]+)\s*triệu/), traVay=num(/(?:vay[^.;]*?trả|trả góp|trả ngân hàng)\s*([\d.,]+)\s*triệu\s*(?:\/|một|mỗi)?\s*tháng/);
+  var thue=num(/thuê(?: tiếp)?\s*([\d.,]+)\s*triệu\s*(?:\/|một|mỗi)?\s*tháng/);
+  var giaA=num(/căn hộ\s*([\d.,]+)\s*tỷ/)||num(/giá\s*([\d.,]+)\s*tỷ/);
+  var giaB=0; var mB=s.match(/đông nam[^.;]*?([\d.,]+)\s*tỷ/)||s.match(/căn[^.;]*?giá\s*([\d.,]+)\s*tỷ[^.;]*tháng/); if(mB)giaB=parseFloat(mB[1].replace(",","."));
+  var han=(w.match(/trả lời trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||w.match(/trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||["",""])[1];
+  var hanCoc=(w.match(/cọc[^.;]*?trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||["",""])[1];
+  var mBen=w.match(/(anh|chị|em)\s+(\S+)\s+môi giới/i);
+  var ben=mBen?(mBen[1].toLowerCase()+" "+mBen[2].toLowerCase()):"phía môi giới";
+  var thangCho=(w.match(/tháng\s*(\d{1,2})\/(\d{4})/)||[]);
+  if(!coc||!danh)return reply;
+  var r=String(reply||"");
+  if(/lương dư|mỗi tháng con còn dư/.test(r)&&/Dấu hiệu luận đúng/.test(r)&&r.indexOf("chênh nhau "+fmt(Math.abs(danh-luong)))<0)return r;
+  r=r.replace(/Thầy nghe rõ việc con cần quyết: "[^"]*"\s*/,"");
+  r=r.split(/(?<=[.!?])\s+/).filter(function(cau){
+    if(/chênh nhau [\d.,]+ triệu/.test(cau))return false;
+    if(/^Dấu hiệu luận (đúng|sai):/.test(cau.trim()))return false;
+    if(/trước trước/.test(cau))return false;
+    if(/hệ thống điện, nước|hao tán khí|Thầy chốt lại cho rõ|^Ai đỡ, ai cản|^Thầy hỏi con:/.test(cau.trim()))return false;
+    return true;}).join(" ");
+  r=r.replace(/\n*Việc làm trước[\s\S]*$/,"").trim();
+  var conLai=danh-coc, tyLe=coc/danh*100;
+  var thangThu=0;
+  if(thangCho.length&&han){var hp=han.split("/");thangThu=(parseInt(thangCho[2])-parseInt(hp[2]))*12+(parseInt(thangCho[1])-parseInt(hp[1]));}
+  var bepDoi=/bếp đối diện cửa/.test(s);
+  var chot=(bepDoi||(traVay&&thue&&traVay>thue+2))?"B":"A";
+  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
+  var tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, tiền cọc đường A là "+fmt(coc)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, đặt cọc xong con còn lại "+fmt(conLai)+" triệu"
+    +(luong&&traVay?", lương "+fmt(luong)+" triệu trừ khoản trả vay "+fmt(traVay)+" triệu mỗi tháng thì mỗi tháng con còn dư "+fmt(luong-traVay)+" triệu":"")
+    +(luong&&thue?"; nếu đi đường B thuê tiếp "+fmt(thue)+" triệu mỗi tháng thì mỗi tháng con còn dư "+fmt(luong-thue)+" triệu":"")
+    +(giaA&&giaB?", căn đường B giá "+String(giaB).replace(".",",")+" tỷ, chênh căn đường A "+String(giaA).replace(".",",")+" tỷ là "+fmt((giaB-giaA)*1000)+" triệu":"")
+    +(thangThu>0&&thue?", chờ tới tháng "+thangCho[1]+"/"+thangCho[2]+" là khoảng "+thangThu+" tháng thuê, tốn khoảng "+fmt(thangThu*thue)+" triệu tiền thuê":"")+".";
+  var dinh=(function(){var m=w.match(/A\s+là\s+([^.;]+?)[,.;]\s*B\s+là\s+([^.;]+)/i);return m?(" Con kể rõ: đường A là "+m[1].trim()+", đường B là "+m[2].trim()+"."):"";})();
+  var lyDo=chot==="B"
+    ?(bepDoi?"Bếp đối diện cửa chính là chỗ ở hằng ngày con nhìn thấy và đi qua mỗi ngày, sửa lại sau khi ký cọc tốn tiền và khó đổi; căn này chưa đáng để con vội đặt cọc.":"Khoản trả vay mỗi tháng cao hơn tiền thuê đường B khá nhiều, con giữ nhịp thuê tiếp sẽ nhẹ hơn.")
+    :"Căn đường A không có chỗ vướng con kể rõ, tiền cọc nằm trong phần con dành, con đi được nếu giấy tờ rõ ràng.";
+  var doi=chot==="B"
+    ?"Thầy chỉ đổi chốt sang đường A khi "+moc+" "+ben+" đưa đủ giấy tờ căn hộ, điều khoản hoàn cọc ghi rõ bằng văn bản"+(bepDoi?" và bếp được ngăn cách thật khỏi cửa chính trước khi con ký":"")+"."
+    :"Thầy chỉ đổi chốt sang đường B nếu giấy tờ căn hộ hoặc điều khoản hoàn cọc không rõ "+moc+".";
+  var dau=chot==="B"
+    ?"Dấu hiệu luận đúng: "+moc+", "+ben+" vẫn chưa đưa đủ giấy tờ và điều khoản hoàn cọc bằng văn bản"+(bepDoi?", bếp vẫn đối diện cửa chính chưa có cách ngăn cách thật":"")+". Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, điều khoản hoàn cọc ghi đủ"+(bepDoi?" và bếp đã có cách ngăn cách thật":"")+"; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
+    :"Dấu hiệu luận đúng: "+moc+", "+ben+" đưa đủ giấy tờ và điều khoản hoàn cọc bằng văn bản. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng hoặc hạn cọc bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
+  var block="\n\nThầy chốt: con chọn đường "+chot+" trước."+dinh+tinh+" "+lyDo+" "+doi
+    +"\n\nViệc con làm tiếp "+moc+": xin "+ben+" bản giấy tờ căn hộ và điều khoản hoàn cọc, tự đo hướng cửa chính con đi hằng ngày, nhìn lại chỗ bếp so với cửa chính, rồi trả lời một đường cho rõ ràng"+(hanCoc?"; đừng đặt cọc trước ngày "+hanCoc+" khi giấy tờ chưa rõ":"")+". "+dau
+    +"\n\nThầy hỏi con: nếu "+ben+" không đưa đủ giấy tờ rõ ràng "+moc+", con có dám nói lời chờ căn sau không, hay con ngại mất căn mà gật đầu ký cọc?";
+  if(r.indexOf("Thầy dặn con")>=0)return r.replace("Thầy dặn con",block.trim()+"\n\nThầy dặn con");
+  return (r?r+"\n":"")+block.trim();
+  }catch(e){return reply;}
+}
 async function ask(text,isRetry,voice,autoRetried,fu){
   try{$("chips").style.display="none";}catch(e){}/*kiemKhach0445: da vao viec thi an chip bat dau, ke ca vao tu ?hoi=*/
   loadLazyMedia();
@@ -1007,6 +1065,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
   }
   if(!voice)setState("answer");
   try{sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}/*kiemKhach1340*/if(window.__dhPend1858){window.__dhPend1858.err.remove();window.__dhPend1858=null;}/*matMangHoiThay1858*/try{var _dh1946=sessionStorage.getItem("dhtl_draft_hoi");if(_dh1946&&_dh1946.trim()===text.trim())sessionStorage.removeItem("dhtl_draft_hoi");if(!fu&&!voice){var _dr1946=sessionStorage.getItem("dhtl_draft_composer1615");if(_dr1946&&_dr1946.trim()===text.trim())sessionStorage.removeItem("dhtl_draft_composer1615");if(input.value.trim()===text.trim())input.value="";}}catch(e){}/*nhapHoiThay1946: gui thanh cong xoa nhap trung cau vua gui, giu cau khac dang go*/
+  reply=nhaODoiB(text,reply);/*khachThuLuanDoiB2122*/
   const replyEl=addMsg("model",reply);history.push({role:"model",text:reply});saveGuest();
   if(fu&&fu.card)fu.card.remove();
   if(replyQue){const qd=addMsg("model","");qd.innerHTML=queFigure(replyQue);
