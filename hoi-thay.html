@@ -527,7 +527,7 @@ function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/c
  var giayTxt=giay.length?giay.join(" và "):"văn bản đủ điều kiện con kể";
  var nguong=fmt95(danh/2);
  /* bo cau generic/bia/gan tam ly + cau calc trung cua may chu */
- var bo95=/(hợp đồng đầu ra|tài khoản riêng biệt|quản lý dòng tiền|ngủ đủ một đêm|cảm xúc đang dâng|quá vui hứa|quá lo bỏ cuộc|quá giận nói|chăm người quên mình|ôm trong chưa nói|gần tới đích mà đuối sức|Hôm nay con làm một việc cụ thể|ba lá trải đều|Con đừng vội kết luận cả chuyện|nhịp thì đổi được|chủ động một bước nhỏ|Con cứ đi một bước nhỏ|xem lại sau mốc thầy dặn|Sau bảy ngày con nhìn lại|Sau hai tuần con xem lại|mốc bảy ngày|Thầy chốt giúp con một đường|chưa dám hỏi thẳng|chưa hỏi thẳng phía|phần căng nhất không nằm ở kết quả xa|Việc con làm được ngay:|gửi tiết kiệm khoản|dự toán chi phí vận hành|khả năng chịu đựng tài chính|bảng tính riêng|Trong 3-7 ngày|đảm bảo an toàn tài chính|Người quyết định trực tiếp|rà soát lại sổ sách|thanh khoản được ngay|quỹ dự phòng sụt|trụ được khoảng|gặp người tốt nâng đỡ|Ba lá thầy mở cho con theo đúng thứ tự|Đọc liền ba lá|Phần khuất ở giữa chính là chỗ quyết định)/i;/*doiC95v3*/
+ var bo95=/(hợp đồng đầu ra|tài khoản riêng biệt|quản lý dòng tiền|ngủ đủ một đêm|cảm xúc đang dâng|quá vui hứa|quá lo bỏ cuộc|quá giận nói|chăm người quên mình|ôm trong chưa nói|gần tới đích mà đuối sức|Hôm nay con làm một việc cụ thể|ba lá trải đều|Con đừng vội kết luận cả chuyện|nhịp thì đổi được|chủ động một bước nhỏ|Con cứ đi một bước nhỏ|xem lại sau mốc thầy dặn|Sau bảy ngày con nhìn lại|Sau hai tuần con xem lại|mốc bảy ngày|Thầy chốt giúp con một đường|chưa dám hỏi thẳng|chưa hỏi thẳng phía|phần căng nhất không nằm ở kết quả xa|Việc con làm được ngay:|gửi tiết kiệm khoản|dự toán chi phí vận hành|khả năng chịu đựng tài chính|bảng tính riêng|Trong 3-7 ngày|đảm bảo an toàn tài chính|Người quyết định trực tiếp|rà soát lại sổ sách|thanh khoản được ngay|quỹ dự phòng sụt|trụ được khoảng|gặp người tốt nâng đỡ|Ba lá thầy mở cho con theo đúng thứ tự|Đọc liền ba lá|Phần khuất ở giữa chính là chỗ quyết định|Hai đường con kể:|chiếm khoảng|tài sản tích lũy|vượt qua một nửa)/i;/*doiC95v5*/
  text=text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){return !bo95.test(s)&&!/^\d+\.\s/.test(s.trim());}).join(" ");/*doiC95v2*/
  }).filter(function(par){return par.trim();}).join("\n\n");
@@ -542,7 +542,7 @@ function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/c
    if(/chọn đường [AB]/.test(s)&&/Thầy chốt/.test(s)){chot95++;if(chot95>1)return false;}
    return true;}).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
- text=text.replace(/Thầy dặn con\s+Con /g,"Thầy dặn con: con ").replace(/(^|\n\n)\d+\.\s+(?=[A-ZÀ-Ỹ])/g,"$1")/*doiC95: bo so thu tu mo coi*/
+ text=text.replace(/Thầy dặn con\s+Con /g,"Thầy dặn con: con ").replace(/Thầy dặn con\s+Cố lên/g,"Thầy dặn con: cố lên").replace(/(^|\n\n)\d+\.\s+(?=[A-ZÀ-Ỹ])/g,"$1")/*doiC95v5*//*doiC95: bo so thu tu mo coi*/
   .replace(/và điều kiện đổi chốt ở trên đã đủ và/g,"và")
   .replace(/xin giấy tờ và bảng thu chi/g,"xin "+giayTxt)
   .replace(/lương dư mỗi tháng vẫn nguyên/g,luong!==null&&chi!==null?("lương dư "+fmt95(luong-chi)+" triệu một tháng vẫn nguyên"):"phần lương dư mỗi tháng vẫn nguyên");
@@ -755,6 +755,7 @@ function dhAB2115(story,text,cleanOnly2115){
   .replace(/; hai, con đọc kỹ/g,"; 2) trong tuần này con đọc kỹ")
   .replace(/; ba, trước/g,"; 3) trước")
   .replace(/(ký kết:\s+)Ngày /,"$11. Ngày ");
+ if(gop>danh/2&&gopNhan==="góp")_out95=_out95.replace(/Thầy hỏi con: [^?]*\?/g,"Thầy hỏi con: trước "+han+", món giấy nào trong "+giayTxt2149+" "+ben+" chưa đưa cho con đọc, và điều kiện rút tiền ghi ra sao?").replace(/Thầy dặn con\s+Cố lên/g,"Thầy dặn con: cố lên");/*doiC95v5: cau hoi giay sau doiB*/
  _out95=_out95.replace(/xung kỵ trực tiếp với tuổi/g,"trùng tuổi con theo lịch thầy tra")
   .replace(/ngũ hành ngày tương hỗ cho việc ký kết giấy tờ suôn sẻ, không vướng triệt lộ/g,"hợp cho việc ký giấy tờ theo lịch thầy tra")
   .replace(/có sao tốt hỗ trợ việc giao dịch tài chính lớn, tuy nhiên có sự hình khắc nhẹ với tuổi/g,"theo lịch thầy tra xếp sau ngày đầu")
