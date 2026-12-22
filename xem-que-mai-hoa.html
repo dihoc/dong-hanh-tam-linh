@@ -408,7 +408,7 @@ function clean90(text,story){
    if(/Thầy chốt giúp con một đường|Sau bảy ngày|Sau hai tuần|mốc bảy ngày|Hôm nay con làm một việc cụ thể|ba lá trải đều|ngủ đủ một đêm|cảm xúc đang dâng|quá vui hứa|quá lo bỏ cuộc|quá giận nói|chăm người quên mình|ôm trong chưa nói|gần tới đích mà đuối sức|Con đừng vội kết luận cả chuyện|nhịp thì đổi được|chủ động một bước nhỏ|Tính bằng số thật con kể|Việc cần xong trước|Con cứ đi một bước nhỏ|xem lại sau mốc thầy dặn|phần căng nhất không nằm ở kết quả xa/.test(sn))return false;/*doiC95 giu nguyen*/
    if(/^Con kể:/.test(sn.trim()))return false;
    if(sn.trim().length>30&&st.indexOf(sn.trim())>=0)return false;
-   if(/muốn giúp đỡ|muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ|cả nể|nể nang|lo âu|lo sợ|an tâm tuyệt đối|trụ cột|mất ngủ|cơ thể đang báo động|áp lực phải|ngại mất lòng|người kia sợ|nỗi lo|phân vân|tâm lý|năng lượng|ngại |bất an|dè dặt|kiên nhẫn|niềm tin|cả đời|cho thấy con là người|chứng tỏ con là|sức khỏe tốt|lo lắng cho người thân|kỳ vọng cao|Đường [AB]:|thầy cảm nhận|vũ trụ|định mệnh|số phận đã|chắc chắn sẽ|nhất định sẽ|100%|phước đức|thời vận|tạo phước|thị phi|bù lỗ|chưa chuẩn bị/.test(sn)&&st.indexOf(sn.slice(0,18))<0)return false;
+   if(/muốn giúp đỡ|muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ|cả nể|nể nang|lo âu|lo sợ|an tâm tuyệt đối|trụ cột|mất ngủ|cơ thể đang báo động|áp lực phải|ngại mất lòng|người kia sợ|nỗi lo|phân vân|tâm lý|năng lượng|ngại |bất an|dè dặt|kiên nhẫn|niềm tin|cả đời|cho thấy con là người|chứng tỏ con là|sức khỏe tốt|lo lắng cho người thân|kỳ vọng cao|Đường [AB]:|thầy cảm nhận|vũ trụ|định mệnh|số phận đã|chắc chắn sẽ|nhất định sẽ|100%|phước đức|thời vận|tạo phước|thị phi|bù lỗ|chưa chuẩn bị|tính cách|khả năng quản lý|biết giữ của|sự thận trọng|thận trọng|gò thịt|gò đầy|đường sự nghiệp/.test(sn)&&st.indexOf(sn.slice(0,18))<0)return false;
    var dm=sn.match(/(?:tháng\s*\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/g)||[];
    if(!dm.every(function(d){return st.indexOf(d.replace(/^tháng\s*/,""))>=0;}))return false;
    var key=sn.toLowerCase().replace(/[^a-zà-ỹ0-9]/g,"").slice(0,90);
@@ -418,7 +418,7 @@ function clean90(text,story){
  });
  return kept.join("\n\n");
 }
-/*doiA95-end*/
+/*doiA95b doiA95-end*/
 
 function abCard2112(thuan,queObj){/*doiA90b*/
  var _mt90="";try{if(queObj&&queObj.chu){var _tn90=function(x){return x&&x.tone==="thuan"?"thuận":"cần chậm lại";};
