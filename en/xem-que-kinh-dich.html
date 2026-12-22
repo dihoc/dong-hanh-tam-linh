@@ -260,8 +260,7 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",headers:headers,signal:ctrl.signal,
    body:JSON.stringify({history:[{role:"user",text:text}],birth:birth,method:lastMethod,cast:castVals,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
-  clearTimeout(timer);
-  var d=await r.json().catch(function(){return{};});
+  var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(!r.ok||!d.ok||typeof d.text!=="string"||!d.text.trim()||d.fallback)throw/*kiemKhach1549*/ new Error(d.error==="crisis"?"crisis":((d.error==="agent_busy"||d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   if(sig1721()!==mySig1721){show("<h2>The teacher has received the reading for the earlier matter</h2><p>You changed the details while the teacher was reading, so the old reading is not placed under the new details. Press to read again for the new matter; this part is free.</p>");/*kiemKhach1721*/}else{thread=[{role:"user",text:text},{role:"model",text:d.text}];
   show("<h2>The teacher reads for you</h2>"+p2BasisHtml()+bangHtml(d.que)+p2ExplainHtml()+renderA(d.text)+p2CheckHtml()+ /*lucHaoBangHien1947 bang an que giu hien nguyen, giai thich tuy chon sau bang*/
@@ -408,8 +407,7 @@ async function doSendFu(q,tkConfirm2018){/*kiemKhach2018q*/
   var r=await fetch("https://api.lll.vn/agent",{method:"POST",signal:ctrl.signal,
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
    body:JSON.stringify({history:thread.concat([{role:"user",text:q}]),birth:birth,followupRef:pendingRef,cast:castVals,method:lastMethod,askedAt:new Date().toISOString(),timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")})});/*lucHaoThat1217*/
-  clearTimeout(timer);
-  var d=await r.json().catch(function(){return{};});
+  var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(fuTk2018qq()!==tk){pendingRef=null;pendingTk2018q=null;fuConfirmQ=null;fuConfirmTk2018q=null;fuSay("The account on this device changed while the teacher was answering, so the previous account's answer is not shown here. If this question was charged, the points were charged to the account that sent it; please sign back into that account and ask the teacher again.");/*kiemKhach2018q: dap an/so du ve muon lech phien bo qua*/}
   else if(r.status===409||d.error==="insufficient"){
    if(soDiem1549(d.balance)!==null)saveBalance(d.balance);/*kiemKhach1549*/
@@ -527,4 +525,4 @@ form.addEventListener("submit",function(e){
 
 <!--enWorld-i18n--><script>(function(){var sc=document.createElement("script");sc.src="../i18n.js?v=20261222kiemKhach1222-1303";document.body.appendChild(sc)})();</script>
 <script src="../assets/vendor/gsap.min.js" defer></script><script src="../assets/dh-motion.js?v=20261219c" defer></script><script src="../share.js?v=20261222kiemKhach1222-1324" defer></script>
-<script src="../dai-tu.js?v=20261222kiemKhach1222-1324" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach1405*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Please briefly|Please tell|Please add|Please toss|The first number|The second number/.test(n.textContent))n.textContent="";});});})();</script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="/en/diem.html#nap-diem">Top up</a><!--fixToanBo2121--><!--kiemKhach1222-0529--><!--kiemKhach1222-0953--><!--kiemKhach1222-1348--></body></html>
+<script src="../dai-tu.js?v=20261222kiemCheo1503" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach1405*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Please briefly|Please tell|Please add|Please toss|The first number|The second number/.test(n.textContent))n.textContent="";});});})();</script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="/en/diem.html#nap-diem">Top up</a><!--fixToanBo2121--><!--kiemKhach1222-0529--><!--kiemKhach1222-0953--><!--kiemKhach1222-1348--></body></html>
