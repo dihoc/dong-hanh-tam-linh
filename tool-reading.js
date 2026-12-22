@@ -644,7 +644,7 @@ function dhHinhMo95(c){
  var dream=c.story.split("Việc con đang cân nhắc:")[0].replace(/^Con vừa kể giấc mơ của con:\s*/,"").trim();
  var low=dream.toLowerCase();
  var HINH=[
-  ["hộp giấy","hộp giấy","phần con đang ôm trong tay trong mơ, hộp nhẹ dần hay nặng thêm cho biết phần con gánh đang đổi theo chiều nào","phần con ôm ấy thầy đặt cạnh khoản {gop} triệu con sắp quyết, hình hộp trong mơ không thay được số tiền thật con bỏ ra"],
+  ["hộp giấy","hộp giấy","phần con đang ôm trong tay trong mơ, hộp nhẹ dần hay nặng thêm cho biết phần con gánh đang đổi theo chiều nào","phần con ôm ấy là khoản {gop} triệu so với khoản dành {danh} triệu, {tuiSoi}"],
   ["hóa đơn","hóa đơn","từng khoản đã chi và còn phải đối chiếu, tờ nào còn nguyên là khoản ấy còn đếm được","từng tờ còn nguyên ấy thầy đối chiếu với khoản hứa {huaNhan} {hua} triệu mỗi tháng, khoản nào đếm được mới tính là tiền sắp về"],
   ["sổ sách","sổ sách","phần ghi chép con đang giữ, sổ còn nguyên là số cũ còn đối chiếu được","phần ghi chép ấy thầy đặt cạnh số thầy vừa tính, số cũ đối chiếu được thì khoản {gop} triệu mới quyết trên nền rõ"],
   ["bậc thềm","bậc thềm","ngưỡng con sắp bước qua khi trả lời, đứng ở thềm là chưa bước hẳn sang phía bên kia","ngưỡng ấy đúng là hạn {han} của con, bước qua thềm là trả lời một đường, chưa bước là còn giữ được dự phòng {conLai} triệu"],
@@ -652,7 +652,7 @@ function dhHinhMo95(c){
   ["chìa khóa","chìa khóa","điều giữ một cánh cửa, chìa trong tay ai là quyền mở việc nằm ở phía ấy","{chiaSoi}"],
   ["cây cầu","cây cầu","chỗ nối hai phía của một việc, qua được nửa cầu là đường nối đã đi một nửa","đường nối ấy là phần giữa con và {ben} trong {viec}, nửa cầu còn lại là phần ghi điều đã hứa phải rõ {moc}"],
   ["cầu","cầu","chỗ nối hai phía của một việc, qua được nửa cầu là đường nối đã đi một nửa","đường nối ấy là phần giữa con và {ben} trong {viec}, nửa cầu còn lại là phần ghi điều đã hứa phải rõ {moc}"],
-  ["nước","nước","phần việc đang dâng hoặc đang rút, mực nước cho biết việc đang ép tới hay đang lắng xuống","mực nước ấy thầy đối chiếu với dự phòng còn lại {conLai} triệu và hạn {han}, việc dâng tới đâu con cũng quyết theo hai số ấy"],
+  ["nước","nước","phần việc đang dâng hoặc đang rút, mực nước cho biết việc đang ép tới hay đang lắng xuống","mực nước ấy thầy đối chiếu với dự phòng còn lại {conLai} triệu và hạn {han}, việc dâng tới đâu con cũng giữ phần dự phòng ấy nguyên vẹn tới hạn"],
   ["sông","sông","dòng việc lớn hơn sức một người, dòng chảy mạnh hay êm cho biết nhịp việc đang cuốn tới mức nào","dòng ấy thầy đặt cạnh {viec} cùng {ben}, xuống khoản {gop} triệu lúc dòng còn mạnh thì phần đệm còn lại {conLai} triệu phải giữ nguyên"],
   ["biển","biển","dòng việc rất lớn, sóng to hay nhỏ cho biết nhịp việc ngoài kia đang động tới mức nào","sóng ấy thầy đặt cạnh hạn {han}, nhịp ngoài kia động tới đâu con vẫn quyết theo số {gop} triệu so với khoản dành {danh} triệu"],
   ["mưa","mưa","việc từ ngoài dội vào, mưa to hay nhỏ cho biết sức dội từ phía ngoài đang tới mức nào","sức dội ấy thầy đặt cạnh khoản {gop} triệu và hạn {han}, việc ngoài dội tới đâu con cũng chờ phần ghi điều đã hứa của {ben} rõ {moc} rồi mới chuyển tiền"],
@@ -731,8 +731,6 @@ function dhHinhMo95(c){
  cand.forEach(function(h){
   var ci=clauseIdx(h);
   if(picked.indexOf(h)<0&&picked.length<capHinh&&!usedClause[ci]){picked.push(h);usedClause[ci]=1;}});
- if(picked.length<capHinh)cand.forEach(function(h){
-  if(picked.indexOf(h)<0&&picked.length<capHinh)picked.push(h);});
  picked.sort(function(a,b){return a.i-b.i;});
  function detail(h){
   var cl=clauses.filter(function(x){return x.toLowerCase().indexOf(h.kw)>=0;})[0]||"";
@@ -796,18 +794,19 @@ function dhConSo95(c){
   11:["dấu hiệu nhỏ","nhạy với dấu hiệu nhỏ, dấu hiệu nào cũng kiểm lại bằng dữ kiện thật"],
   22:["dựng việc lớn trên nền thực tế","dựng việc lớn trên nền thực tế"],
   33:["nâng đỡ, dạy người khác","nâng đỡ và dạy người khác bằng việc làm rõ ràng"]};
- var intro="Con số của "+(c.ten||"con")+", thầy tính một cách duy nhất: cộng từng chữ số, tổng rơi đúng 11, 22 hay 33 thì giữ nguyên ba số ấy, còn lại rút gọn tới một chữ số; số năm cộng số ngày sinh, số tháng sinh và số năm dương lịch sau khi mỗi phần đã cộng từng chữ số theo cách ấy, số tháng cộng số năm với tháng dương lịch đã cộng từng chữ số theo cách ấy.";
+ var intro="Con số của "+(c.ten||"con")+", thầy tính một cách duy nhất: cộng từng chữ số, tổng rơi đúng 11, 22 hay 33 thì giữ nguyên ba số ấy, còn lại rút gọn tới một chữ số; số năm và số tháng cũng cộng từng phần theo cách ấy.";
+ function nghiaTxt(n,truoc){return truoc.indexOf(n)>=0?"nghĩa ấy cùng một số với phần thầy vừa đọc, thầy không đọc lặp nghĩa":"nghĩa là "+MEAN[n][1];}
  var lpTxt="Số đường đời của con là "+lp+": thầy cộng từng chữ số ngày sinh "+d+"/"+mo+"/"+y+" là "+dig(sumAll)+" được "+lpRaw
   +(lp===lpRaw?(lp>9?", giữ nguyên số "+lp+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+lp+(lp>9?", giữ nguyên số "+lp+" theo cách tính ấy":""))
   +", nghĩa của số "+lp+" là "+MEAN[lp][1]+". Soi vào "+c.viec+" cùng "+c.ben+", nghĩa ấy đặt cạnh khoản "+c.fmt(c.gop)+" triệu: "
   +(c.chot==="A"?"khoản này còn chừa dự phòng "+c.fmt(c.conLai)+" triệu nên nghĩa ấy đi cùng đường A, miễn phần ghi điều đã hứa đủ rõ "+c.moc
                 :(c.quaNua?"khoản này đã quá nửa khoản dành, nghĩa ấy chưa đủ sức kéo con sang đường A, thầy giữ đường B":"khoản này chưa đủ chắc để xuống tiền, nghĩa ấy chưa đủ sức kéo con sang đường A, thầy giữ đường B")
                   +(c.gop>c.muc?" tới khi khoản về không quá "+c.fmt(c.muc)+" triệu":"")+" và phần ghi điều đã hứa rõ "+c.moc)+".";
- var pyTxt="Số năm "+curY+" của con là "+py+": số ngày sinh "+d+" cộng từng chữ số được "+red(d)+(red(d)>9?", giữ nguyên số "+red(d):"")+", cộng số tháng sinh "+mo+" cộng từng chữ số được "+red(mo)+(red(mo)>9?", giữ nguyên số "+red(mo):"")+", cộng số năm "+curY+" cộng từng chữ số được "+red(curY)+", tổng được "+pyRaw+(py===pyRaw?(py>9?", giữ nguyên số "+py+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+py+(py>9?", giữ nguyên số "+py+" theo cách tính ấy":""))+", nghĩa là "+MEAN[py][1]+". Nhịp năm "+curY+" soi vào hạn "+(c.han||"con nêu")+": "
+ var pyTxt="Số năm "+curY+" của con là "+py+": số ngày sinh "+d+" cộng từng chữ số được "+red(d)+(red(d)>9?", giữ nguyên số "+red(d):"")+", cộng số tháng sinh "+mo+" cộng từng chữ số được "+red(mo)+(red(mo)>9?", giữ nguyên số "+red(mo):"")+", cộng số năm "+curY+" cộng từng chữ số được "+red(curY)+", tổng được "+pyRaw+(py===pyRaw?(py>9?", giữ nguyên số "+py+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+py+(py>9?", giữ nguyên số "+py+" theo cách tính ấy":""))+", "+nghiaTxt(py,[lp])+". Nhịp năm "+curY+" soi vào hạn "+(c.han||"con nêu")+": "
   +(c.chot==="A"?"năm nay hợp với việc đi đường A khi phần ghi đã rõ, tiền hứa "+c.huaNhan+" "+c.fmt(c.hua)+" triệu mỗi tháng"+(c.batDau?" từ tháng "+c.batDau:"")+" vẫn chưa về tay con thì chưa tính là tiền đã có"
                 :"năm nay thầy giữ nhịp chắc ở đường B, khoản dành "+c.fmt(c.danh)+" triệu giữ nguyên trong khi chờ "+c.ben+" đưa phần ghi rõ ràng")+".";
- var pmTxt="Số tháng của con trong tháng "+curM+"/"+curY+" này là "+pm+": số năm "+py+" cộng tháng dương lịch "+curM+(curM>9?" cộng từng chữ số "+dig(curM)+" được "+curMRed+(curMRed>9?", giữ nguyên số "+curMRed:""):"")+" được "+pmRaw+(pm===pmRaw?(pm>9?", giữ nguyên số "+pm+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+pm+(pm>9?", giữ nguyên số "+pm+" theo cách tính ấy":""))+", nghĩa là "+MEAN[pm][1]+". Tháng "+curM+"/"+curY+" này con dùng để đối chiếu phần ghi điều đã hứa của "+c.ben+" và số tiền "+c.fmt(c.gop)+" triệu, trả lời một đường "+c.moc+" thay vì để việc treo qua hạn.";
- var mach="Ba con số nối lại — "+MEAN[lp][0]+", rồi "+MEAN[py][0]+", cuối là "+MEAN[pm][0]+" — mạch ấy "
+ var pmTxt="Số tháng của con trong tháng "+curM+"/"+curY+" này là "+pm+": số năm "+py+" cộng tháng dương lịch "+curM+(curM>9?" cộng từng chữ số "+dig(curM)+" được "+curMRed+(curMRed>9?", giữ nguyên số "+curMRed:""):"")+" được "+pmRaw+(pm===pmRaw?(pm>9?", giữ nguyên số "+pm+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+pm+(pm>9?", giữ nguyên số "+pm+" theo cách tính ấy":""))+", "+nghiaTxt(pm,[lp,py])+". Tháng "+curM+"/"+curY+" này con dùng để đối chiếu phần ghi điều đã hứa của "+c.ben+" và số tiền "+c.fmt(c.gop)+" triệu, trả lời một đường "+c.moc+" thay vì để việc treo qua hạn.";
+ var mach="Ba con số nối lại — "+(lp===py?MEAN[lp][0]+" ở cả đường đời lẫn số năm":MEAN[lp][0]+", rồi "+MEAN[py][0])+", cuối là "+MEAN[pm][0]+" — mạch ấy "
   +(c.chot==="A"?"nghiêng về đường A đúng bằng phần số đã tính, khoản "+c.fmt(c.gop)+" triệu còn chừa dự phòng "+c.fmt(c.conLai)+" triệu"
                 :"chưa đủ sức đổi chốt B, vì khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu đã quyết phần lớn")
   +"; con số nhắc con kiểm khoản tiền và dự phòng ấy, không quyết thay phần ghi điều đã hứa của "+c.ben+".";
