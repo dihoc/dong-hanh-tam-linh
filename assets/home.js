@@ -394,8 +394,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       body:JSON.stringify({history:cleanHist1624(history).slice(voice?-8:-20),voice:!!voice,/*kiemKhach1624*/
         ...(fu?{followupRef:fu.ref,queNums:fu.queNums}:{}),
         birth:(()=>{try{return JSON.parse(localStorage.getItem("dhtl_birth")||"null")}catch(e){return null}})()})});
-    clearTimeout(timer);
-    const d=await r.json().catch(()=>({}));
+    const d=await r.json().catch(()=>({}));clearTimeout(timer);/*kiemCheo1503*/
     if(r.ok&&d.ok&&d.text){reply=d.text;replyQue=d.que||null;
       if(fu&&typeof d.balance==="number"){fu.balance=d.balance;fu.charged=d.charged;
         try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}}
@@ -1215,8 +1214,7 @@ async function listenRecord(){
       const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
       const r=await fetch(API+"/agent/listen",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json"},
         body:JSON.stringify({audio:b64,mime:type.split(";")[0]})});
-      clearTimeout(timer);
-      const d=await r.json().catch(()=>({}));
+      const d=await r.json().catch(()=>({}));clearTimeout(timer);/*kiemCheo1503*/
       if(!talkOn||gen!==talkGen)return;
       if(r.ok&&d.ok&&d.text)heard(d.text);
       else if(r.ok&&d.ok)heard("");
