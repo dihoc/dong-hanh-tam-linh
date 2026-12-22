@@ -958,7 +958,7 @@ let fuPendingRef=null;
   const navAsk=$("navAsk");
   if(navAsk&&document.querySelector(".stage"))navAsk.addEventListener("click",e=>{
     e.preventDefault();
-    const tb=$("talkBar"); tb.scrollIntoView({behavior:"smooth",block:"center"});
+    const tb=$("talkBar"); if(tb)tb.scrollIntoView({behavior:"smooth",block:"center"});
     tb.classList.remove("pulse"); void tb.offsetWidth; tb.classList.add("pulse");
   });
 
@@ -1039,10 +1039,10 @@ input.addEventListener("blur",()=>{if(!talkOn&&!busy&&state==="listening"&&!inpu
 let talkOn=false,rec=null,mediaStream=null,mediaRec=null,audioCtx=null,emptyRounds=0,talkGen=0,failRounds=0,listening=false,micGrantedOnce=false,listenWaitSince=0,listenSince=0;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
-function setTalkStatus(t){$("talkStatus").textContent=t;}
+function setTalkStatus(t){const e=$("talkStatus");if(e)e.textContent=t;}/*boLiveHoiThay1955*/
 function talkUi(){
-  const b=$("talkBtn");
-  b.textContent=talkOn?"⏹ Dừng nói chuyện":"🎙 Nói chuyện với thầy";
+  const b=$("talkBtn");if(!b)return;
+  b.textContent=talkOn?"":"";
   b.classList.toggle("on",talkOn);
   b.setAttribute("aria-pressed",String(talkOn));
 }
@@ -1061,12 +1061,12 @@ function stopTalk(msg){
   if("speechSynthesis" in window)speechSynthesis.cancel();
   speakGen++;
   if(teacherAudio){try{teacherAudio.pause();}catch(e){}}
-  $("talkLive").textContent="";
-  setTalkStatus(msg||"Đã dừng. Khi nào muốn nói tiếp, con bấm nút Nói chuyện với thầy nhé.");
+  if($("talkLive"))$("talkLive").textContent="";
+  setTalkStatus(msg||"");
   setState("ending");setTimeout(()=>{if(state==="ending")setState("greeting");},7000);
 }
 let talkCtx=null;
-async function startTalk(){
+async function startTalk(){return;/*boLiveHoiThay1955 bo live: khong mo micro tren web*/
   unlockAudio(); speakGen++; if(playSettle)playSettle();
   /* iPhone: AudioContext must be created+resumed inside the tap itself.
      Created after awaiting the mic it stays suspended: Live then hears
@@ -1089,7 +1089,7 @@ async function startTalk(){
     startLive(talkGen);
   else listen();
 }
-$("talkBtn").onclick=()=>{talkOn?stopTalk():startTalk();};
+if($("talkBtn"))$("talkBtn").onclick=()=>{};/*boLiveHoiThay1955*/
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden||!talkOn)return;
   if(talkCtx&&talkCtx.state!=="running")talkCtx.resume().catch(()=>{});
@@ -1116,7 +1116,7 @@ setInterval(()=>{
   if(Date.now()-idleSince>6000){idleSince=0;setTalkStatus("Thầy nghe con tiếp đây…");listen();}
 },2000);
 
-function listen(){
+function listen(){return;/*boLiveHoiThay1955*/
   if(!talkOn||listening)return;
   const g=talkGen;
   if(busy||speaking){
@@ -1126,7 +1126,7 @@ function listen(){
   }
   listenWaitSince=0;
   setState("listening");
-  $("talkLive").textContent="";
+  if($("talkLive"))$("talkLive").textContent="";
   setTalkStatus("Thầy đang nghe con nói đây…");
   listening=true;listenSince=Date.now();
   if(canRecord)listenRecord();else listenSR();
@@ -1144,7 +1144,7 @@ function heard(text){
   }
   emptyRounds=0;failRounds=0;
   if(busy){const g=talkGen;setTimeout(()=>{if(g===talkGen&&talkOn)heard(text);},700);return;}
-  $("talkLive").textContent="Con vừa nói: “"+text+"”";
+  if($("talkLive"))$("talkLive").textContent="Con vừa nói: “"+text+"”";
   setTalkStatus("Thầy đang nghĩ…");
   ask(text,false,true);
 }
@@ -1164,7 +1164,7 @@ function listenSR(){
   rec.onresult=e=>{
     let interim="";
     for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript;}
-    $("talkLive").textContent=(finalText+interim)?"Con đang nói: “"+(finalText+interim).trim()+"”":"";
+    if($("talkLive"))$("talkLive").textContent=(finalText+interim)?"Con đang nói: “"+(finalText+interim).trim()+"”":"";
   };
   rec.onerror=e=>{
     if(!talkOn||gen!==talkGen)return;
@@ -1254,7 +1254,7 @@ async function listenRecord(){
       const rms=Math.sqrt(sum/buf.length),now=Date.now();
       if(rms>maxRms)maxRms=rms;
       if(handed&&now-started>3500&&maxRms<0.0015){deadMic=true;try{myRec.stop();}catch(e){}return;}
-      if(rms>0.012){spoke=true;silenceStart=0;$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
+      if(rms>0.012){spoke=true;silenceStart=0;if($("talkLive"))$("talkLive").textContent="Thầy nghe thấy con rồi, con cứ nói tiếp…";}
       else if(spoke){if(!silenceStart)silenceStart=now;
         if(now-silenceStart>1100){try{myRec.stop();}catch(e){}return;}}
       if(now-started>30000||(!spoke&&now-started>10000)){try{myRec.stop();}catch(e){}return;}
@@ -1449,7 +1449,7 @@ function livePlayPcm(b64){
 }
 function liveFinalizeTurn(){
   const u=liveIn.trim(),m=liveOut.trim();liveIn="";liveOut="";
-  $("talkLive").textContent="";
+  if($("talkLive"))$("talkLive").textContent="";
   if(!u&&!m)return;
   if(isCrisis(u)){/*kiemKhach1624: live khung hoang khong luu/gui*/
     showCrisis1624();addMsg("user",u);
@@ -1473,7 +1473,7 @@ function liveCrisis(){
   addMsg("model",reply);
   speak(reply);
 }
-async function startLive(gen){
+async function startLive(gen){return;/*boLiveHoiThay1955*/
   const myGen=++liveGen;
   liveCrisisDone=false;liveSwitchAfterTurn=false;liveIn="";liveOut="";liveHadTurn=false;liveServerHeard=false;liveSpeechAt=0;
   liveServerAt=0;liveLoudStart=0;liveLoudLast=0;liveAudioAt=0;liveGoAwayAt=0;liveProcAt=0;liveMutedSince=0;liveTurnDone=false;
@@ -1565,13 +1565,13 @@ async function startLive(gen){
     if(sc.inputTranscription&&sc.inputTranscription.text){
       liveTurnDone=false;
       liveIn=mergeFrag(liveIn,sc.inputTranscription.text);
-      $("talkLive").textContent="Con đang nói: “"+liveIn.trim()+"”";
+      if($("talkLive"))$("talkLive").textContent="Con đang nói: “"+liveIn.trim()+"”";
       if(!speaking)setState(/(xem|gieo|quẻ|hai số)/i.test(liveIn)&&/\d+\D+\d+/.test(liveIn)?"casting":"listening");
       if(isCrisis(liveIn)){liveCrisis();return;}
     }
     if(sc.outputTranscription&&sc.outputTranscription.text){
       liveOut=mergeFrag(liveOut,sc.outputTranscription.text);
-      $("talkLive").textContent=liveOut.trim();
+      if($("talkLive"))$("talkLive").textContent=liveOut.trim();
     }
     if(sc.interrupted){liveStopPlayback();setState("listening");
       setTalkStatus("Thầy đang nghe con nói đây…");}
