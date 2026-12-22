@@ -159,10 +159,23 @@ msg=document.getElementById("palmMsg"),nameEl=document.getElementById("palmName"
 result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,confirmTok2048=null,fuTok2048=null,seq1205=0/*kiemKhach2048: xac nhan + ma luot gan phien*/,askBusy1538=false,progBound1538=false;/*kiemKhach1538*//*kiemKhach1140 kiemKhach1205*/
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function token(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return""}}
-function anLuanCu1205(notice){seq1205++;try{sessionStorage.removeItem("dhtl_palm_reading")}catch(e){}/*kiemCheo1503: xoa/an luan thi xoa ca ban luu trong tab, tai lai khong hien luan cu*/reading=null;confirmQ=null;confirmTok2048=null;if(result.innerHTML){result.innerHTML="";if(notice)/*kiemKhach2048*/msg.textContent=notice;}}/*kiemKhach1205*/
+function anLuanCu1205(notice){seq1205++;try{sessionStorage.removeItem("dhtl_palm_reading");sessionStorage.removeItem("dhtl_palm_reading_old1637")}catch(e){}/*kiemCheo1503: xoa/an luan thi xoa ca ban luu trong tab, tai lai khong hien luan cu*/reading=null;confirmQ=null;confirmTok2048=null;if(result.innerHTML){result.innerHTML="";if(notice)/*kiemKhach2048*/msg.textContent=notice;}}/*kiemKhach1205*/
 function chuanLuan1538(d){if(!d||typeof d!=="object")return null;var secs=Array.isArray(d.sections)?d.sections.filter(function(x){return x&&typeof x==="object"&&typeof x.title==="string"&&x.title.trim()&&typeof x.body==="string"&&x.body.trim()}):[];if(!secs.length)return null;return{opening:typeof d.opening==="string"?d.opening:"",summary:typeof d.summary==="string"?d.summary:"",sections:secs,closing:typeof d.closing==="string"?d.closing:"",question:typeof d.question==="string"?d.question:""}}/*kiemKhach1538: luan sai kieu khong vo render im lang*/
 function soDiem1538(v){var n=Number(v);return (isFinite(n)&&n>=0)?Math.floor(n):null}/*kiemKhach1538: so du phai la so that*/
 function anLuanKhungHoang1538(an){result.querySelectorAll(".palmSum,.palmProg,.palmChips,.palmSec,.palmCard:not(#palmFu)").forEach(function(el){el.style.display=an?"none":""});}/*kiemKhach1538: hop 115 an luan cu*/
+function danhDauLuanCu1637(){/*chiTayAnhMo1637: xem lai chua co ket qua moi thi luan cu ghi ro la cu, an hop hoi them tinh diem*/
+ if(!result||!result.querySelector(".palmSec"))return;
+ try{sessionStorage.setItem(location.pathname.indexOf("nhan-tuong")>=0?"dhtl_face_reading_old1637":"dhtl_palm_reading_old1637","1")}catch(e){}
+ var fu=document.getElementById("palmFu");if(fu)fu.style.display="none";
+ var sh=document.querySelector("[data-dh-share]"),sec=sh?(sh.closest?sh.closest("section"):sh.parentNode):null;if(sec)sec.style.display="none";
+ if(document.getElementById("palmOldNote"))return;
+ var lang=location.pathname.indexOf("/en/")===0?"en":(location.pathname.indexOf("/cn/")===0?"cn":"vi");
+ var txt=lang==="en"?"This is your previous reading. The latest photo has not produced a new reading yet, so the follow-up box is hidden until a new reading is ready.":(lang==="cn"?"这是你之前的解读。最新照片还没有新的解读，所以在新解读出来之前，追问框会先隐藏。":"Đây là lời luận cũ của con. Ảnh mới nhất chưa có lời luận mới nên thầy tạm ẩn hộp hỏi thêm, khi có lời luận mới hộp sẽ hiện lại.");
+ var note=document.createElement("div");note.id="palmOldNote";note.setAttribute("role","status");
+ note.style.cssText="background:#fff3d6;border:1.5px solid #c9a45c;border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#2b2118;font-size:17px;line-height:1.6";
+ note.textContent=txt;result.insertBefore(note,result.firstChild);}
+
+var choose1637=document.getElementById("palmChoose");if(choose1637)choose1637.addEventListener("click",function(){f.click();});/*chiTayAnhMo1637: nut chon anh dung Tab Enter Space*/
 f.addEventListener("change",function(){
  msg.textContent="";imgData=null;go.disabled=true;
  anLuanCu1205("You have changed the photo, so the teacher has hidden the previous reading to avoid confusion. Please tap to view again.");/*kiemKhach1205*/
@@ -194,7 +207,7 @@ clr.addEventListener("click",function(){
 go.addEventListener("click",function(){
  if(!imgData||go.disabled)return;
  var mySeq1205=++seq1205;/*kiemKhach1205*/
- go.disabled=true;go.textContent="The teacher is looking at your palm…";msg.textContent="";
+ danhDauLuanCu1637();go.disabled=true;go.textContent="The teacher is looking at your palm…";msg.textContent="";
  var _c1328=new AbortController();var _t1328=setTimeout(function(){_c1328.abort();},45000);/*kiemKhach1328: han cho xem anh, mang treo khong khoa nut vinh vien*/
  fetch(API+"/agent/palm",{method:"POST",signal:_c1328.signal,headers:{"Content-Type":"application/json"},
   body:JSON.stringify({image:imgData,mime:"image/jpeg",text:(document.getElementById("palmText")||{}).value?document.getElementById("palmText").value.trim().slice(0,600):"",/*khachThuLuan2038*/note:[document.getElementById("palmHand").value,document.getElementById("palmSex").value,"docx19p2: Ảnh mờ thì chỉ nói không đọc được, không điền đoạn thiếu; không đoán tuổi thọ, bệnh hay vận hạn từ đường chỉ tay"].filter(Boolean).join(", ")})})
@@ -203,7 +216,7 @@ go.addEventListener("click",function(){
   go.disabled=false;go.textContent="See my palm · Free";
   var _luan1538=x.d&&x.d.ok?chuanLuan1538(x.d):null;/*kiemKhach1538*/
    if(_luan1538){reading=_luan1538;fuRef=null;
-   try{sessionStorage.setItem("dhtl_palm_reading",JSON.stringify(reading))}catch(e){}
+   try{sessionStorage.setItem("dhtl_palm_reading",JSON.stringify(reading));sessionStorage.removeItem("dhtl_palm_reading_old1637")}catch(e){}/*chiTayAnhMo1637*/
    renderReading();return}
   if(x.d&&x.d.ok){msg.textContent="The teacher could not see clearly this time. Please tap to view again; this part is free.";msg.scrollIntoView({behavior:"smooth",block:"center"});return}/*kiemKhach1538*/
    if(x.d&&x.d.error==="photo_unclear"){/*docx19p2-chitay-unclear*/msg.textContent="This photo is not clear enough to read, and the teacher will not guess at the blurred parts. Please take another photo with the palm open flat, well lit, showing all the lines and fingers — or skip the photo and tell the teacher about the matter worrying you.";msg.scrollIntoView({behavior:"smooth",block:"center"});return}
@@ -227,6 +240,7 @@ function renderReading(){
  }).join("");
  var handSel=(document.getElementById("palmHand")||{}).value||"";
  var handLine=handSel?("The teacher is looking at "+({"Left hand":"your left hand","Right hand":"your right hand","Both hands":"both of your hands"}[handSel]||handSel.toLowerCase())+". "):"";
+ var _sh1637=document.querySelector("[data-dh-share]"),_sec1637=_sh1637?(_sh1637.closest?_sh1637.closest("section"):_sh1637.parentNode):null;if(_sec1637)_sec1637.style.display="";/*chiTayAnhMo1637*/
  result.innerHTML=
   '<div class="palmSum"><p>'+esc(handLine+reading.opening)+'</p><p><b>The teacher sums up for you:</b> '+esc(reading.summary)+'</p></div>'
   +'<div class="palmProg"><i id="palmProgBar"></i></div>'
@@ -349,7 +363,7 @@ function sendAsk(q){
 }
 try{
  var saved=sessionStorage.getItem("dhtl_palm_reading");
- if(saved){reading=chuanLuan1538(JSON.parse(saved));/*kiemKhach1538*/if(reading)renderReading();else try{sessionStorage.removeItem("dhtl_palm_reading")}catch(e){}}
+ if(saved){reading=chuanLuan1538(JSON.parse(saved));/*kiemKhach1538*/if(reading){renderReading();try{if(sessionStorage.getItem("dhtl_palm_reading_old1637"))danhDauLuanCu1637();}catch(e){}}/*chiTayAnhMo1637*/else try{sessionStorage.removeItem("dhtl_palm_reading")}catch(e){}}
  var pend=localStorage.getItem("dhtl_fu_pending");
  if(pend&&reading){var a=document.getElementById("palmAsk"),_pq="";
   try{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="palm"&&_pj.q&&Date.now()-(_pj.ts||0)<86400000)_pq=_pj.q;}
