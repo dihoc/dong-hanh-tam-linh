@@ -37,8 +37,6 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
 .login{max-width:560px;margin:24px auto}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.tabs button{flex:1 1 200px}
 .status{border-radius:12px;padding:14px 16px;margin:14px 0;font-weight:600;display:none}
 .status.show{display:block}
 .status.err{background:var(--err-bg);border:2px solid var(--down);color:#5f0f0f}
@@ -80,7 +78,7 @@ tbody tr:nth-child(even){background:#fffdf7}
   @page{size:A4 landscape;margin:12mm}
   body{background:#fff;font-size:12pt}
   .wrap{max-width:none;padding:0}
-  .no-print,#loginView,.toolbar,.presets,.tabs{display:none!important}
+  .no-print,#loginView,.toolbar,.presets{display:none!important}
   .print-head{display:block;border-bottom:2.5px solid #000;padding-bottom:8px;margin-bottom:12px}
   .print-head h1{font-size:20pt;margin:0}
   .print-head p{margin:2px 0}
@@ -100,7 +98,7 @@ tbody tr:nth-child(even){background:#fffdf7}
 <div class="wrap">
   <header class="no-print">
     <h1>Quản trị lll.vn</h1>
-    <p class="muted">Báo cáo thành viên, lượt xem, doanh thu và điểm. Chỉ quản trị viên đăng nhập mới xem được số liệu.</p>
+    <p class="muted">Báo cáo thành viên, lượt xem, doanh thu và điểm. Trang này chỉ dành riêng cho tài khoản quản trị sinhsilk@gmail.com — thầy đăng nhập bằng đúng email này mới xem được số liệu.</p>
   </header>
 
   <div id="status" class="status" role="alert" aria-live="polite"></div>
@@ -108,21 +106,13 @@ tbody tr:nth-child(even){background:#fffdf7}
   <!-- ===== Dang nhap: chua dang nhap khong hien du lieu ===== -->
   <section id="loginView" class="card login" aria-label="Đăng nhập quản trị">
     <h2 style="margin-top:0;border:0">Đăng nhập</h2>
-    <div class="tabs" role="tablist" aria-label="Cách đăng nhập">
-      <button type="button" id="tabAccount" aria-pressed="true">Tài khoản lll.vn</button>
-      <button type="button" id="tabCode" aria-pressed="false">Mã quản trị</button>
-    </div>
+    <p class="small muted">Trang quản trị này chỉ dành riêng cho <strong>sinhsilk@gmail.com</strong>. Thầy nhập đúng email này cùng mật khẩu của mình nhé.</p>
     <form id="formAccount">
-      <label for="email">Email tài khoản lll.vn</label>
-      <input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="email">Email quản trị (sinhsilk@gmail.com)</label>
+      <input id="email" name="email" type="email" autocomplete="username" maxlength="254" placeholder="sinhsilk@gmail.com" required>
       <label for="password">Mật khẩu</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required>
       <p style="margin-top:18px"><button type="submit" class="primary" style="width:100%">Đăng nhập xem báo cáo</button></p>
-    </form>
-    <form id="formCode" hidden>
-      <label for="adminCode">Mã quản trị</label>
-      <input id="adminCode" name="adminCode" type="password" autocomplete="off" required>
-      <p style="margin-top:18px"><button type="submit" class="primary" style="width:100%">Vào bằng mã quản trị</button></p>
     </form>
     <p class="small muted">Phiên quản trị chỉ lưu trong thẻ trình duyệt này (sessionStorage), đóng thẻ là hết. Mật khẩu không được lưu.</p>
   </section>
@@ -160,6 +150,8 @@ tbody tr:nth-child(even){background:#fffdf7}
 /* admin0639 */
 var API = "https://api.lll.vn";
 var TOKEN_KEY = "admin0639_token";
+/* adminSinhsilk0654: chi rieng sinhsilk@gmail.com lam admin, backend van la cong chinh */
+var ADMIN_EMAIL = "sinhsilk@gmail.com";
 var state = { from: null, to: null, data: null, previous: null, loading: false };
 
 function $(id) { return document.getElementById(id); }
@@ -283,9 +275,9 @@ function maskEmail(s) {
 /* ---------- Goi API + xu ly loi tieng Viet ---------- */
 function apiErrorMessage(status, context) {
   if (status === 401) return context === "login"
-    ? "Email, mật khẩu hoặc mã quản trị chưa đúng, hoặc phiên đã hết hạn. Thầy kiểm tra lại rồi đăng nhập lại nhé."
+    ? "Email hoặc mật khẩu chưa đúng, hoặc phiên đã hết hạn. Thầy kiểm tra lại rồi đăng nhập lại nhé."
     : "Phiên quản trị đã hết hạn. Thầy đăng nhập lại để xem số liệu.";
-  if (status === 403) return "Tài khoản này chưa được mở quyền quản trị nên phần báo cáo vẫn đang để riêng. Thầy đăng nhập bằng tài khoản quản trị của mình là xem được ngay nhé.";
+  if (status === 403) return "Tài khoản này chưa được mở quyền quản trị nên phần báo cáo vẫn đang để riêng. Thầy đăng nhập bằng sinhsilk@gmail.com là xem được ngay nhé.";
   if (status === 404 || status === 501 || status === 503)
     return "Trang quản trị đã sẵn sàng rồi thầy ạ. Phần số liệu sẽ hiện ngay khi máy chủ mở cổng báo cáo; trong lúc chờ, trang để trống phần số để mọi con số thầy thấy sau này đều là số thật.";
   if (status === 429) return "Máy chủ đang giới hạn số lần gọi. Thầy chờ ít phút rồi bấm Xem báo cáo lại.";
@@ -322,6 +314,8 @@ function openAdminSession(body, bearer) {
   });
 }
 function loginWithAccount(email, password) {
+  email = String(email || "").trim().toLowerCase();
+  if (email !== ADMIN_EMAIL) return Promise.reject({ msg: "Trang quản trị này chỉ dành riêng cho sinhsilk@gmail.com thôi thầy ạ. Thầy nhập đúng email này giúp em nhé — các email khác em xin phép chưa mở phần báo cáo." });
   return postJson("/auth/login", { email: email, password: password }).then(function (r) {
     if (!r.ok) throw { status: r.status };
     var t = tokenFrom(r.json, ["token", "accessToken", "sessionToken", "jwt"]);
@@ -329,7 +323,6 @@ function loginWithAccount(email, password) {
     return openAdminSession({}, t);
   });
 }
-function loginWithCode(code) { return openAdminSession({ token: code }, null); }
 
 function fetchReport(from, to) {
   var t = adminToken();
@@ -798,16 +791,6 @@ function handleLoginError(err) {
 }
 function init() {
   setPreset("30d");
-  $("tabAccount").addEventListener("click", function () {
-    $("tabAccount").setAttribute("aria-pressed", "true");
-    $("tabCode").setAttribute("aria-pressed", "false");
-    $("formAccount").hidden = false; $("formCode").hidden = true;
-  });
-  $("tabCode").addEventListener("click", function () {
-    $("tabCode").setAttribute("aria-pressed", "true");
-    $("tabAccount").setAttribute("aria-pressed", "false");
-    $("formCode").hidden = false; $("formAccount").hidden = true;
-  });
   $("formAccount").addEventListener("submit", function (e) {
     e.preventDefault();
     clearStatus();
@@ -815,16 +798,6 @@ function init() {
     btn.disabled = true;
     loginWithAccount($("email").value.trim(), $("password").value)
       .then(function () { $("password").value = ""; showReport(); loadReport(); })
-      .catch(handleLoginError)
-      .then(function () { btn.disabled = false; });
-  });
-  $("formCode").addEventListener("submit", function (e) {
-    e.preventDefault();
-    clearStatus();
-    var btn = e.target.querySelector("button[type=submit]");
-    btn.disabled = true;
-    loginWithCode($("adminCode").value.trim())
-      .then(function () { $("adminCode").value = ""; showReport(); loadReport(); })
       .catch(handleLoginError)
       .then(function () { btn.disabled = false; });
   });
