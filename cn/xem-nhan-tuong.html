@@ -174,46 +174,39 @@ msg=document.getElementById("palmMsg"),nameEl=document.getElementById("palmName"
 result=document.getElementById("palmResult"),url=null,imgData=null,reading=null,fuRef=null,fuRefQ="",fuBusy=false,confirmQ=null,confirmTok2048=null,fuTok2048=null,seq1205=0/*kiemKhach2048: xac nhan + ma luot gan phien*/,askBusy1538=false,progBound1538=false;/*kiemKhach1538*//*kiemKhach1140 kiemKhach1205*/
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function token(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return""}}
-function anLuanCu1205(notice){seq1205++;try{sessionStorage.removeItem("dhtl_face_reading");sessionStorage.removeItem("dhtl_face_reading_old1637")}catch(e){}/*kiemCheo1503: xoa/an luan thi xoa ca ban luu trong tab, tai lai khong hien luan cu*/reading=null;confirmQ=null;confirmTok2048=null;if(result.innerHTML){result.innerHTML="";if(notice)/*kiemKhach2048*/msg.textContent=notice;}}/*kiemKhach1205*/
+function anLuanCu1205(notice){seq1205++;try{sessionStorage.removeItem("dhtl_face_reading")}catch(e){}/*kiemCheo1503: xoa/an luan thi xoa ca ban luu trong tab, tai lai khong hien luan cu*/reading=null;confirmQ=null;confirmTok2048=null;if(result.innerHTML){result.innerHTML="";if(notice)/*kiemKhach2048*/msg.textContent=notice;}}/*kiemKhach1205*/
 function chuanLuan1538(d){if(!d||typeof d!=="object")return null;var secs=Array.isArray(d.sections)?d.sections.filter(function(x){return x&&typeof x==="object"&&typeof x.title==="string"&&x.title.trim()&&typeof x.body==="string"&&x.body.trim()}):[];if(!secs.length)return null;return{opening:typeof d.opening==="string"?d.opening:"",summary:typeof d.summary==="string"?d.summary:"",sections:secs,closing:typeof d.closing==="string"?d.closing:"",question:typeof d.question==="string"?d.question:""}}/*kiemKhach1538: luan sai kieu khong vo render im lang*/
 function soDiem1538(v){var n=Number(v);return (isFinite(n)&&n>=0)?Math.floor(n):null}/*kiemKhach1538: so du phai la so that*/
 function anLuanKhungHoang1538(an){result.querySelectorAll(".palmSum,.palmProg,.palmChips,.palmSec,.palmCard:not(#palmFu)").forEach(function(el){el.style.display=an?"none":""});}/*kiemKhach1538: hop 115 an luan cu*/
-function danhDauLuanCu1637(){/*chiTayAnhMo1637: xem lai chua co ket qua moi thi luan cu ghi ro la cu, an hop hoi them tinh diem*/
- if(!result||!result.querySelector(".palmSec"))return;
- try{sessionStorage.setItem(location.pathname.indexOf("nhan-tuong")>=0?"dhtl_face_reading_old1637":"dhtl_palm_reading_old1637","1")}catch(e){}
- var fu=document.getElementById("palmFu");if(fu)fu.style.display="none";
- var sh=document.querySelector("[data-dh-share]"),sec=sh?(sh.closest?sh.closest("section"):sh.parentNode):null;if(sec)sec.style.display="none";
- if(document.getElementById("palmOldNote"))return;
- var lang=location.pathname.indexOf("/en/")===0?"en":(location.pathname.indexOf("/cn/")===0?"cn":"vi");
- var txt=lang==="en"?"This is your previous reading. The latest photo has not produced a new reading yet, so the follow-up box is hidden until a new reading is ready.":(lang==="cn"?"这是你之前的解读。最新照片还没有新的解读，所以在新解读出来之前，追问框会先隐藏。":"Đây là lời luận cũ của con. Ảnh mới nhất chưa có lời luận mới nên thầy tạm ẩn hộp hỏi thêm, khi có lời luận mới hộp sẽ hiện lại.");
- var note=document.createElement("div");note.id="palmOldNote";note.setAttribute("role","status");
- note.style.cssText="background:#fff3d6;border:1.5px solid #c9a45c;border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#2b2118;font-size:17px;line-height:1.6";
- note.textContent=txt;result.insertBefore(note,result.firstChild);}
-
-var choose1637=document.getElementById("palmChoose");if(choose1637)choose1637.addEventListener("click",function(){f.click();});/*chiTayAnhMo1637: nut chon anh dung Tab Enter Space*/
+var prepSeq1637=0;msg.dataset.loiAnh1637="老师打不开这张照片。请选另一张正脸照片。";nameEl.dataset.chuaChon1637=nameEl.textContent;function loiAnh1637(t){/*chuanBiAnh1637: chuan bi anh loi thi mot loi bao ro, xoa anh/file, nut xem khong mo, dong nhac khong noi san sang*/imgData=null;go.dataset.imgReady1637="0";img.hidden=true;clr.hidden=true;img.removeAttribute("src");if(url){URL.revokeObjectURL(url);url=null;}f.value="";nameEl.textContent=nameEl.dataset.chuaChon1637;go.disabled=true;go.setAttribute("aria-disabled","true");msg.textContent=t;if(msg.scrollIntoView)msg.scrollIntoView({behavior:"smooth",block:"center"});}
 f.addEventListener("change",function(){
- msg.textContent="";imgData=null;go.disabled=true;
+ var myPrep1637=++prepSeq1637;go.dataset.imgReady1637="0";msg.textContent="";imgData=null;go.disabled=true;
  anLuanCu1205("你刚换了照片，老师已隐藏上一张照片的解读，免得混淆。请点重看。");/*kiemKhach1205*/
  if(url)URL.revokeObjectURL(url);
  if(!f.files||!f.files[0]){img.hidden=true;clr.hidden=true;nameEl.textContent="你还没选照片。";return}
  var file=f.files[0];
  if(file.type&&file.type.indexOf("image/")!==0){img.hidden=true;clr.hidden=true;img.removeAttribute("src");nameEl.textContent="你还没选照片。";f.value="";msg.textContent="这个文件不是照片。请选一张正脸照片。";msg.scrollIntoView({behavior:"smooth",block:"center"});return}/*kiemKhach1205*/
  nameEl.textContent="你选的照片： "+file.name;
- url=URL.createObjectURL(file);img.src=url;img.hidden=false;clr.hidden=false;
+ try{url=URL.createObjectURL(file);}catch(e){loiAnh1637(msg.dataset.loiAnh1637||"");return;}img.hidden=false;clr.hidden=false;img.src=url;
  img.onload=function(){
+  if(myPrep1637!==prepSeq1637)return;
   try{
+   if(!img.naturalWidth||!img.naturalHeight)throw new Error("empty image");
    var max=1280,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
    var cv=document.createElement("canvas");
    cv.width=Math.max(1,Math.round(img.naturalWidth*sc));cv.height=Math.max(1,Math.round(img.naturalHeight*sc));
-   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-   imgData=cv.toDataURL("image/jpeg",0.85).split(",")[1];
+   var cx1637=cv.getContext("2d");if(!cx1637)throw new Error("no canvas");
+   cx1637.drawImage(img,0,0,cv.width,cv.height);
+   var duLieu1637=cv.toDataURL("image/jpeg",0.85).split(",")[1];
+   if(!duLieu1637||duLieu1637.length<20)throw new Error("empty data");
+   imgData=duLieu1637;go.dataset.imgReady1637="1";msg.textContent="";
    go.disabled=false;go.scrollIntoView({behavior:"smooth",block:"center"});
-  }catch(e){msg.textContent="老师打不开这张照片。请选另一张。"}
+  }catch(e){if(myPrep1637===prepSeq1637)loiAnh1637("老师打不开这张照片。请选另一张。")}
  };
- img.onerror=function(){img.hidden=true;clr.hidden=true;imgData=null;go.disabled=true;nameEl.textContent="你还没选照片。";f.value="";msg.textContent="老师打不开这张照片。请选另一张正脸照片。"};/*kiemKhach1205*/
+ img.onerror=function(){if(myPrep1637===prepSeq1637)loiAnh1637("老师打不开这张照片。请选另一张正脸照片。")};/*kiemKhach1205*/
 });
 clr.addEventListener("click",function(){
- if(url)URL.revokeObjectURL(url);url=null;imgData=null;f.value="";
+ prepSeq1637++;go.dataset.imgReady1637="0";if(url)URL.revokeObjectURL(url);url=null;imgData=null;f.value="";
  img.removeAttribute("src");img.hidden=true;clr.hidden=true;go.disabled=true;
  nameEl.textContent="你还没选照片。";msg.textContent="";
  anLuanCu1205("你已删除照片，老师已隐藏那张照片的解读，免得混淆。");/*kiemKhach1205*/
@@ -222,7 +215,7 @@ clr.addEventListener("click",function(){
 go.addEventListener("click",function(){
  if(!imgData||go.disabled)return;
  var mySeq1205=++seq1205;/*kiemKhach1205*/
- danhDauLuanCu1637();go.disabled=true;go.textContent="老师正在看你的脸…";msg.textContent="";
+ go.disabled=true;go.textContent="老师正在看你的脸…";msg.textContent="";
  var _c1328=new AbortController();var _t1328=setTimeout(function(){_c1328.abort();},45000);/*kiemKhach1328: han cho xem anh, mang treo khong khoa nut vinh vien*/
  fetch(API+"/agent/face",{method:"POST",signal:_c1328.signal,headers:{"Content-Type":"application/json"},
   body:JSON.stringify({image:imgData,mime:"image/jpeg",text:(document.getElementById("palmText")||{}).value?document.getElementById("palmText").value.trim().slice(0,600):"",/*khachThuLuan2038*/note:[document.getElementById("palmHand").value,document.getElementById("palmSex").value,"docx19p2: Chỉ phản hồi quan sát chất lượng ảnh và hướng dẫn chụp, giao tiếp; không suy nhân cách, đáng tin, sức khỏe, số phận, thu nhập hay năng lực từ khuôn mặt"].filter(Boolean).join(", ")})})
@@ -231,7 +224,7 @@ go.addEventListener("click",function(){
   go.disabled=false;go.textContent="看我的面相 · 免费";
   var _luan1538=x.d&&x.d.ok?chuanLuan1538(x.d):null;/*kiemKhach1538*/
    if(_luan1538){reading=_luan1538;fuRef=null;
-   try{sessionStorage.setItem("dhtl_face_reading",JSON.stringify(reading));sessionStorage.removeItem("dhtl_face_reading_old1637")}catch(e){}/*chiTayAnhMo1637*/
+   try{sessionStorage.setItem("dhtl_face_reading",JSON.stringify(reading))}catch(e){}
    renderReading();return}
   if(x.d&&x.d.ok){msg.textContent="这次老师没看清。请点重看，这部分免费。";msg.scrollIntoView({behavior:"smooth",block:"center"});return}/*kiemKhach1538*/
    if(x.d&&x.d.error==="photo_unclear"){/*docx19p2-nhantuong-unclear*/msg.textContent="这张照片不够清楚，老师读不了，不猜模糊部分。请重拍：正对镜头、光线充足、看清额头眼睛鼻子嘴下巴；或跳过照片，把担心的情境说给老师听。";msg.scrollIntoView({behavior:"smooth",block:"center"});return}
@@ -255,7 +248,6 @@ function renderReading(){
  }).join("");
  var handSel=(document.getElementById("palmHand")||{}).value||"";
  var handLine="";
- var _sh1637=document.querySelector("[data-dh-share]"),_sec1637=_sh1637?(_sh1637.closest?_sh1637.closest("section"):_sh1637.parentNode):null;if(_sec1637)_sec1637.style.display="";/*chiTayAnhMo1637*/
  result.innerHTML=
   '<div class="palmSum"><p>'+esc(handLine+reading.opening)+'</p><p><b>老师为你总结：</b> '+esc(reading.summary)+'</p></div>'
   +'<div class="palmProg"><i id="palmProgBar"></i></div>'
@@ -378,7 +370,7 @@ function sendAsk(q){
 }
 try{
  var saved=sessionStorage.getItem("dhtl_face_reading");
- if(saved){reading=chuanLuan1538(JSON.parse(saved));/*kiemKhach1538*/if(reading){renderReading();try{if(sessionStorage.getItem("dhtl_face_reading_old1637"))danhDauLuanCu1637();}catch(e){}}/*chiTayAnhMo1637*/else try{sessionStorage.removeItem("dhtl_face_reading")}catch(e){}}
+ if(saved){reading=chuanLuan1538(JSON.parse(saved));/*kiemKhach1538*/if(reading)renderReading();else try{sessionStorage.removeItem("dhtl_face_reading")}catch(e){}}
  var pend=localStorage.getItem("dhtl_fu_pending");
  if(pend&&reading){var a=document.getElementById("palmAsk"),_pq="";
   try{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="face"&&_pj.q&&Date.now()-(_pj.ts||0)<86400000)_pq=_pj.q;}
@@ -400,7 +392,7 @@ try{
 <!--cnWorld20261222: i18n loader removed in cn world-->
 <script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222kiemKhach1222-1324" defer></script><script src="/dai-tu.js?v=20261222kiemCheo1503" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),sex=document.getElementById("palmSex");if(!need||!go)return;
-function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length,coSex=sex&&sex.value;var msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người|老师正忙/.test(msg.textContent||"");need.textContent=ban&&coAnh&&coSex?"你的照片还准备好了，老师正忙着看很多人。请等按钮上的秒数走完再点查看，不扣点。":(coAnh&&coSex)?"你的照片准备好了。请点上面这行的查看按钮。":coSex&&!coAnh?"你只需选好脸照片，上面这行的查看按钮就会打开可点。":coAnh&&!coSex?"告诉老师你是男是女，上面这行的查看按钮就会打开可点。":"选好脸照片，并告诉老师你是男是女。想细看哪部分那格留空也可以。这两件齐了，上面这行的查看按钮就会打开可点。";}
+function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length&&go.dataset.imgReady1637==="1",coSex=sex&&sex.value;var msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người|老师正忙/.test(msg.textContent||"");need.textContent=ban&&coAnh&&coSex?"你的照片还准备好了，老师正忙着看很多人。请等按钮上的秒数走完再点查看，不扣点。":(coAnh&&coSex)?"你的照片准备好了。请点上面这行的查看按钮。":coSex&&!coAnh?"你只需选好脸照片，上面这行的查看按钮就会打开可点。":coAnh&&!coSex?"告诉老师你是男是女，上面这行的查看按钮就会打开可点。":"选好脸照片，并告诉老师你是男是女。想细看哪部分那格留空也可以。这两件齐了，上面这行的查看按钮就会打开可点。";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});
 if(f)f.addEventListener("change",function(){setTimeout(capNhat,300);});if(sex)sex.addEventListener("change",capNhat);capNhat();})();</script><style>/*kiemKhach1238b*/body:not(.homeApp) main section.card:has(>[data-dh-share]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}</style><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0316--><style>/*kiemKhach1032: nut cho bam duoc de bao cho thieu, vien do dung cho*/#palmGo[aria-disabled="true"]{background:#EAD9C8!important;color:#5A3A22!important;cursor:pointer}.dhBad1032{outline:3px solid #A33E22!important;outline-offset:2px}</style><script>/*kiemKhach1032*/(function(){var go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),need=document.getElementById("palmNeed"),sex=document.getElementById("palmSex"),label=document.getElementById("palmPick"),sexReq=true,wasReady=false;if(!go||!f)return;if(label)label.addEventListener("click",function(){f.click()});function thieu(){if(!f.files||!f.files[0])return label;if(sexReq&&sex&&!sex.value)return sex;return null}function sync(){ if(go.disabled&&go.textContent.indexOf("Xem ")===0){go.disabled=false;go.setAttribute("aria-disabled","true");return} if(!go.disabled&&go.getAttribute("aria-disabled")==="true"&&!thieu()&&wasReady){go.setAttribute("aria-disabled","false")} if(!go.disabled&&go.getAttribute("aria-disabled")!=="true")wasReady=true;}new MutationObserver(sync).observe(go,{attributes:true,attributeFilter:["disabled"]});if(sex)sex.addEventListener("change",function(){sex.classList.remove("dhBad1032");sex.removeAttribute("aria-invalid"); if(sexReq&&!sex.value&&go.getAttribute("aria-disabled")!=="true")go.setAttribute("aria-disabled","true"); if(sexReq&&sex.value&&wasReady&&f.files&&f.files[0])go.setAttribute("aria-disabled","false");});f.addEventListener("change",function(){if(label)label.classList.remove("dhBad1032");wasReady=false; go.setAttribute("aria-disabled","true");setTimeout(sync,50);});var img=document.getElementById("palmPreview");if(img)img.addEventListener("load",function(){wasReady=true; if(!thieu())go.setAttribute("aria-disabled","false");});document.addEventListener("click",function(e){ if(e.target!==go||go.getAttribute("aria-disabled")!=="true")return; e.preventDefault();e.stopPropagation(); var t=thieu()||need||label; if(t){t.classList.add("dhBad1032");if(t===sex)t.setAttribute("aria-invalid","true"); t.scrollIntoView({behavior:"smooth",block:"center"}); if(t===sex||t===label)setTimeout(function(){t.focus()},350);}},true);sync();})();</script><script>/*kiemKhach1807: khung hoang an khoi chia se, het thi hien lai*/
 (function(){function shareSec(){var s=document.querySelector("[data-dh-share]");return s?(s.closest?s.closest("section"):s.parentNode):null;}
