@@ -217,11 +217,12 @@ function choNapVe2110(){
  if(!o||!o.code||!tok())return;
  var email=(accountInfo()||{}).email||'';
  if(o.email&&email&&o.email!==email)return;/*kiemKhach2110: don cua tai khoan khac khong hien*/
- if(o.ts&&Date.now()-o.ts>30*60*1000){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}return}
+ var qua30phut0515=!!(o.ts&&Date.now()-o.ts>30*60*1000);/*napDiem30Phut0515: qua 30 phut chi dung tu kiem, giu dau tra don, khong xoa khi chua ro*/
  var diemCho=o.amount?Math.round(+o.amount/1000):0;
- msg.textContent=huy1503?('Đang xác minh đơn nạp của con, con đừng nạp lại nhé. Mã đơn của con: '+o.code+'.'):('Thầy đang chờ ngân hàng báo tiền về cho con'+(diemCho?' ('+diemCho+' điểm)':'')+'… Con đừng quét nạp lại nhé, điểm sẽ tự cộng vào tài khoản của con.');
+ msg.textContent=qua30phut0515?('Đơn nạp '+o.code+' của con đã hơn 30 phút mà thầy chưa rõ ngân hàng đã báo tiền về chưa. Con đừng nạp lại khi chưa rõ trạng thái nhé. Con bấm Kiểm tra lại đơn ở dưới, hoặc viết cho thầy ở hotro@lll.vn kèm mã đơn '+o.code+' nhé.'):huy1503?('Đang xác minh đơn nạp của con, con đừng nạp lại nhé. Mã đơn của con: '+o.code+'.'):('Thầy đang chờ ngân hàng báo tiền về cho con'+(diemCho?' ('+diemCho+' điểm)':'')+'… Con đừng quét nạp lại nhé, điểm sẽ tự cộng vào tài khoản của con.');
  msg.scrollIntoView({behavior:'smooth',block:'center'});
  var t0=tok(),lan=0;
+ function hienNutTra0515(){var b=document.getElementById('traDon0515');if(!b){b=document.createElement('button');b.type='button';b.id='traDon0515';b.textContent='Kiểm tra lại đơn';b.style.cssText='display:block;width:100%;min-height:52px;margin:10px 0;font:inherit;font-size:17px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:999px;cursor:pointer';msg.parentNode.insertBefore(b,msg.nextSibling);b.onclick=function(){lan=0;msg.textContent='Thầy đang kiểm tra lại đơn nạp của con, con đừng nạp lại nhé. Mã đơn của con: '+o.code+'.';hoi2110();dungChoNap2110();_payPoll2110=setInterval(hoi2110,4000);};}b.hidden=false;}
  function hoi2110(){
   if(tok()!==t0){dungChoNap2110();msg.textContent='';return}
   lan++;
@@ -237,11 +238,11 @@ function choNapVe2110(){
     try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
     msg.textContent='Đơn nạp '+o.code+' đã huỷ rồi con ạ, con chưa bị trừ tiền đâu nhé. Khi nào muốn nạp, con chọn gói lại giúp thầy nhé.';return}
    if(lan>=15){dungChoNap2110();
-    msg.textContent='Thầy chưa thấy ngân hàng báo tiền về con ạ. Con đừng quét nạp lại nhé; con chờ ít phút rồi mở lại trang này, nếu điểm chưa vào con viết cho thầy ở hotro@lll.vn nhé. Mã đơn của con: '+o.code+'.'}
+    msg.textContent='Thầy chưa thấy ngân hàng báo tiền về con ạ. Con đừng quét nạp lại nhé; con bấm Kiểm tra lại đơn ở dưới, hoặc viết cho thầy ở hotro@lll.vn kèm mã đơn '+o.code+' nhé.';hienNutTra0515()}
   }).catch(function(){if(lan>=15){dungChoNap2110();
-   msg.textContent='Thầy chưa nối được để kiểm tra đơn nạp của con. Con đừng quét nạp lại nhé; con chờ ít phút rồi mở lại trang này giúp thầy nhé.'}});
+   msg.textContent='Thầy chưa nối được để kiểm tra đơn nạp của con. Con đừng quét nạp lại nhé; con bấm Kiểm tra lại đơn ở dưới, hoặc viết cho thầy ở hotro@lll.vn kèm mã đơn '+o.code+' nhé.';hienNutTra0515()}});
  }
- hoi2110();_payPoll2110=setInterval(hoi2110,4000);
+ hoi2110();if(qua30phut0515){hienNutTra0515()}else{_payPoll2110=setInterval(hoi2110,4000)}/*napDiem30Phut0515: qua 30 phut kiem mot lan + nut tra thu cong, khong tu kiem lien tuc*/
 }
 render();syncCheckin();choNapVe2110();
 </script>

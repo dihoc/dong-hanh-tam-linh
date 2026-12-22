@@ -217,11 +217,12 @@ function choNapVe2110(){
  if(!o||!o.code||!tok())return;
  var email=(accountInfo()||{}).email||'';
  if(o.email&&email&&o.email!==email)return;/*kiemKhach2110: don cua tai khoan khac khong hien*/
- if(o.ts&&Date.now()-o.ts>30*60*1000){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}return}
+ var qua30phut0515=!!(o.ts&&Date.now()-o.ts>30*60*1000);/*napDiem30Phut0515: qua 30 phut chi dung tu kiem, giu dau tra don, khong xoa khi chua ro*/
  var diemCho=o.amount?Math.round(+o.amount/1000):0;
- msg.textContent=huy1503?('Verifying your top-up order — please do not top up again. Your order code: '+o.code+'.'):('The teacher is waiting for the bank to confirm your payment'+(diemCho?' ('+diemCho+' points)':'')+'… Please do not pay again; the points will be added to your account automatically.');
+ msg.textContent=qua30phut0515?('Your top-up order '+o.code+' is over 30 minutes old and the bank confirmation is still unclear. Please do not top up again while the status is unclear. Tap Check my order again below, or write to hotro@lll.vn with order code '+o.code+'.'):huy1503?('Verifying your top-up order — please do not top up again. Your order code: '+o.code+'.'):('The teacher is waiting for the bank to confirm your payment'+(diemCho?' ('+diemCho+' points)':'')+'… Please do not pay again; the points will be added to your account automatically.');
  msg.scrollIntoView({behavior:'smooth',block:'center'});
  var t0=tok(),lan=0;
+ function hienNutTra0515(){var b=document.getElementById('traDon0515');if(!b){b=document.createElement('button');b.type='button';b.id='traDon0515';b.textContent='Check my order again';b.style.cssText='display:block;width:100%;min-height:52px;margin:10px 0;font:inherit;font-size:17px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:999px;cursor:pointer';msg.parentNode.insertBefore(b,msg.nextSibling);b.onclick=function(){lan=0;msg.textContent='Checking your top-up order again — please do not top up again. Your order code: '+o.code+'.';hoi2110();dungChoNap2110();_payPoll2110=setInterval(hoi2110,4000);};}b.hidden=false;}
  function hoi2110(){
   if(tok()!==t0){dungChoNap2110();msg.textContent='';return}
   lan++;
@@ -237,11 +238,11 @@ function choNapVe2110(){
     try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
     msg.textContent='Top-up order '+o.code+' was cancelled, and no money has been taken. When you want to top up, just choose a pack again.';return}
    if(lan>=15){dungChoNap2110();
-    msg.textContent='The bank has not confirmed your payment yet. Please do not scan and pay again; wait a few minutes and reopen this page, and if the points have not arrived, write to hotro@lll.vn. Your order code: '+o.code+'.'}
+    msg.textContent='The bank has not confirmed your payment yet. Please do not scan and pay again; tap Check my order again below, or write to hotro@lll.vn with order code '+o.code+'.';hienNutTra0515()}
   }).catch(function(){if(lan>=15){dungChoNap2110();
-   msg.textContent='The teacher could not connect to check your top-up order. Please do not scan and pay again; wait a few minutes and reopen this page.'}});
+   msg.textContent='The teacher could not connect to check your top-up order. Please do not scan and pay again; tap Check my order again below, or write to hotro@lll.vn with order code '+o.code+'.';hienNutTra0515()}});
  }
- hoi2110();_payPoll2110=setInterval(hoi2110,4000);
+ hoi2110();if(qua30phut0515){hienNutTra0515()}else{_payPoll2110=setInterval(hoi2110,4000)}/*napDiem30Phut0515: qua 30 phut kiem mot lan + nut tra thu cong, khong tu kiem lien tuc*/
 }
 render();syncCheckin();choNapVe2110();
 </script>
