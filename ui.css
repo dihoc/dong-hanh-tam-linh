@@ -380,6 +380,6 @@ header.site #menuBtn{order:3!important;flex:0 0 auto}
  header.site{padding:6px 10px}
  header.site .brand{font-size:15px;gap:7px;max-width:132px}
  header.site .brand img{width:32px;height:32px}
- header.site .pointsPill{font-size:14px;padding:7px 10px;min-height:44px}
+ header.site .pointsPill{font-size:14px;padding:7px 10px;min-height:48px} /* vungCham1438: pill diem >=48px */
  header.site #menuBtn{padding:8px 10px;min-height:48px;font-size:15px}
 }

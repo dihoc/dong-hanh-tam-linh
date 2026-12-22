@@ -81,7 +81,7 @@ img,video{max-width:100%;height:auto}
 .dt-toc{position:sticky;top:0;z-index:50;display:flex;gap:8px;overflow-x:auto;
   background:var(--dt-giay);padding:10px 0;scrollbar-width:none}
 .dt-toc a{flex:none;background:#fff;border:1px solid var(--dt-ke);border-radius:999px;
-  padding:10px 16px;color:var(--dt-muc)!important;text-decoration:none;font-weight:600;min-height:44px}
+  padding:10px 16px;color:var(--dt-muc)!important;text-decoration:none;font-weight:600;min-height:48px} /* vungCham1438: muc luc luan >=48px */
 .dt-progress{height:5px;background:var(--dt-ke);border-radius:99px;overflow:hidden}
 .dt-progress i{display:block;height:100%;background:var(--dt-son);width:0}
 .dt-good{border-left:5px solid var(--dt-xanh)!important}
