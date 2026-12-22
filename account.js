@@ -164,17 +164,17 @@
     if (p.indexOf('/en/') === 0) return { title: 'Top up points', note: '1 point = 1,000 VND. Points are added only when the bank confirms your payment.',
       pack: function (v, n) { return 'Top up ' + v + ' VND · get ' + n + ' points'; }, custom: 'Or enter your own amount (VND)',
       ph: 'For example: 50,000', go: 'Top up this amount', hint: 'Enter a multiple of 1,000, from 1,000 VND up.',
-      get: 'You will get {n} points.', bad: 'Please enter a multiple of 1,000 VND, from 1,000 VND up.' /*napKhongTran0827*/,
+      get: 'You will get {n} points.', fmtBad: 'That amount is not in a clear format. Please type it like 1000 or 1,000; we will not change your amount for you.', confirm: 'You are about to top up {a} VND for {n} points. Please check it, then tap Top up this amount again.', bad: 'Please enter a multiple of 1,000 VND, from 1,000 VND up.' /*napKhongTran0827*/,
       making: 'Making your QR code…', fail: 'Could not make the QR code just now. You have not been charged; please try again in a few minutes.' };
     if (p.indexOf('/cn/') === 0) return { title: '充值点数', note: '1点 = 1,000越南盾。银行确认收款后才会加点。',
       pack: function (v, n) { return '充 ' + v + '越南盾 · 得' + n + '点'; }, custom: '或输入您想充的金额（越南盾）',
       ph: '例如：50,000', go: '按这个金额充值', hint: '请输入1,000的倍数，最少1,000越南盾。',
-      get: '您将得到{n}点。', bad: '请输入1,000越南盾的倍数，最少1,000越南盾。',
+      get: '您将得到{n}点。', fmtBad: '金额格式不清楚。请按1000或1,000这样输入，我们不会替您改金额。', confirm: '您将充值{a}越南盾，得{n}点。请核对无误后，再点一次按这个金额充值。', bad: '请输入1,000越南盾的倍数，最少1,000越南盾。',
       making: '正在生成二维码…', fail: '暂时生成不了二维码，您还没有被扣款，请稍后再试。' };
     return { title: 'Nạp điểm', note: '1 điểm mua = 1.000đ. Con chọn gói sẵn hoặc gõ số tiền con muốn nạp, thầy chuyển con sang quét QR ngân hàng. Điểm chỉ cộng khi ngân hàng báo đã nhận tiền.',
       pack: function (v, n) { return 'Nạp ' + v + 'đ · nhận ' + n + ' điểm'; }, custom: 'Hoặc con gõ số tiền con muốn nạp (đồng)',
       ph: 'Ví dụ: 50.000', go: 'Nạp số tiền này', hint: 'Con gõ số tròn nghìn, từ 1.000đ trở lên nhé.',
-      get: 'Con sẽ nhận {n} điểm.', bad: 'Con gõ số tiền tròn nghìn giúp thầy nhé, từ 1.000đ trở lên.',
+      get: 'Con sẽ nhận {n} điểm.', fmtBad: 'Số tiền con gõ chưa đúng dạng. Con gõ như 1000 hoặc 1.000 giúp thầy nhé, thầy không tự đổi số tiền của con.', confirm: 'Con sắp nạp {a}đ, nhận {n} điểm. Con kiểm lại đúng rồi thì bấm Nạp số tiền này lần nữa nhé.', bad: 'Con gõ số tiền tròn nghìn giúp thầy nhé, từ 1.000đ trở lên.',
       making: 'Thầy đang tạo mã QR cho con…', fail: 'Thầy chưa tạo được mã QR lúc này con ạ. Con chưa bị trừ tiền đâu nhé. Con thử lại sau ít phút giúp thầy nhé.' };
   }
   function napHtml0721() {
@@ -823,11 +823,25 @@
       var custom = document.getElementById('acctPayCustom');
       var preview = document.getElementById('acctPayPreview');
       function fmt(n) { return n.toLocaleString(pageLocale1203()); } /*kiemKhach1222-1203*/
+      function parseNap1543(raw) { /*soTienNap1543: chi nhan 1000 hoac dang ngan dung tieng trang, dinh dang la tra null*/
+        var t = String(raw == null ? '' : raw).trim();
+        if (/^[1-9][0-9]*$/.test(t)) return Number(t);
+        var sep1543 = location.pathname.indexOf('/en/') === 0 || location.pathname.indexOf('/cn/') === 0 ? ',' : '.';
+        var re1543 = sep1543 === '.' ? /^[1-9][0-9]{0,2}(\.[0-9]{3})+$/ : /^[1-9][0-9]{0,2}(,[0-9]{3})+$/;
+        if (re1543.test(t)) return Number(t.split(sep1543).join(''));
+        return null;
+      }
       function amountOf(btn) {
         if (btn.dataset.payPack) return Number(btn.dataset.payPack);
-        return Number(String(custom.value || '').replace(/[^0-9]/g, ''));
+        return parseNap1543(custom.value);
       }
-      if (custom) custom.addEventListener('input', function () { /*tienNgan0828: go so tien tu hien dau ngan cho de nhin*/
+      if (custom) custom.addEventListener('input', function (ev) { /*tienNgan0828 soTienNap1543: dinh dang la bao loi, khong tu doi so tien*/
+        delete custom.dataset.armed1543;
+        var raw1543 = String(custom.value || '');
+        var sepOk1543 = location.pathname.indexOf('/en/') === 0 || location.pathname.indexOf('/cn/') === 0 ? /[^0-9,]/ : /[^0-9.]/;
+        if (sepOk1543.test(raw1543) || (ev && ev.inputType === 'insertFromPaste' && raw1543.trim() !== '' && parseNap1543(raw1543) === null)) {
+          custom.setAttribute('aria-invalid', 'true'); preview.textContent = L.fmtBad; return;
+        }
         custom.removeAttribute('aria-invalid');
         var sep = location.pathname.indexOf('/en/') === 0 || location.pathname.indexOf('/cn/') === 0 ? ',' : '.';
         var caret = custom.selectionStart == null ? String(custom.value || '').length : custom.selectionStart;
@@ -846,10 +860,20 @@
       document.querySelectorAll('[data-acct-pay]').forEach(function (btn) {
         btn.onclick = async function () {
           var amount = amountOf(btn);
+          if (!btn.dataset.payPack && amount === null) {
+            msg.textContent = L.fmtBad; msg.style.color = '#8c2415';
+            if (custom) { custom.setAttribute('aria-invalid', 'true'); custom.focus(); }
+            return;
+          }
           if (!Number.isInteger(amount) || amount < 1000 || amount % 1000 !== 0) {
             msg.textContent = L.bad; msg.style.color = '#8c2415';
             if (custom) { custom.setAttribute('aria-invalid', 'true'); custom.focus(); }
             return;
+          }
+          if (!btn.dataset.payPack && custom && custom.dataset.armed1543 !== String(amount)) { /*soTienNap1543: hien lai tien + diem truoc thanh toan*/
+            custom.dataset.armed1543 = String(amount);
+            msg.style.color = ''; msg.textContent = L.confirm.replace('{a}', fmt(amount)).replace('{n}', fmt(amount / 1000));
+            msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
           }
           var t = tok2020(); if (!t) return;
           var email = (session() || {}).email || '';
