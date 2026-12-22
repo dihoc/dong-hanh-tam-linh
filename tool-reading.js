@@ -267,17 +267,20 @@ function dhTheBaLa95(story,cards){
   "khoản "+fmt(gop)+" triệu con sắp quyết",
   "số tiền, thời hạn "+huaNhan+" và đường rút lui đã nằm trên giấy chưa, hay mới là lời hứa miệng",
   "phần dự phòng còn lại "+fmt(conLai)+" triệu"+(thangDu?" ("+fmt(thangDu)+" tháng "+tenChi+")":"")];
+ var _chatDaNoi={};
  var laTxt=cards.slice(0,3).map(function(c,i){
   var rev=c[1]==="ngược";var ng=dhNghiaLa95(c[0],rev);
+  var _cm=ng.nghia.match(/, (?:đặt vào phần|ở phần) [^,]+(?:, [^,]+)?$/);
+  if(_cm){if(_chatDaNoi[_cm[0]])ng={ngan:ng.ngan,nghia:ng.nghia.slice(0,ng.nghia.length-_cm[0].length)};else _chatDaNoi[_cm[0]]=1;}
   var CHIEU95=[
    [rev?"Nghĩa ngược \u201c"+ng.ngan+"\u201d là chỗ phải gỡ "+moc+": "+ben+" đổi cách ghi giấy cho khớp số thật thì chốt A mới đứng vững, chưa gỡ được thì con chưa chuyển tiền."
        :"Nghĩa \u201c"+ng.ngan+"\u201d hợp với việc này ở chỗ "+ben+" chịu đưa điều đã hứa ra giấy "+moc+"; giấy chưa đủ thì chiều thuận của lá chưa thành tiền thật của con.",
     rev?"Nghĩa ngược \u201c"+ng.ngan+"\u201d đặt cạnh khoản "+fmt(gop)+" triệu càng rõ: "+ben+" chưa gỡ được chỗ ấy "+moc+" thì con không xuống tiền, giữ nguyên đường B."
-       :"Nghĩa \u201c"+ng.ngan+"\u201d cho thấy việc có sức đi, nhưng sức đi của việc không đổi được khoản "+fmt(gop)+" triệu đã quá phần con chịu được; thầy vẫn giữ đường B."],
+       :"Nghĩa \u201c"+ng.ngan+"\u201d chưa đủ sức kéo khoản "+fmt(gop)+" triệu về phía đường A: "+ben+" giảm khoản tiền và đưa giấy tờ đủ "+moc+" thì thầy mới cân lại, lúc này thầy giữ đường B."],
    [rev?"Chỗ khuất của lá này nằm đúng ở nghĩa ngược \u201c"+ng.ngan+"\u201d: điều đã hứa còn nằm ngoài giấy, nên chốt A chỉ đứng khi phần ghi rõ cả số tiền, thời hạn "+huaNhan+" và đường rút lui "+moc+"."
        :"Chỗ khuất mở ra theo nghĩa \u201c"+ng.ngan+"\u201d khi phần ghi điều đã hứa rõ số tiền, thời hạn "+huaNhan+" và đường rút lui; đó là điều kiện của chốt A, thiếu một mục là con dừng lại.",
     rev?"Chỗ khuất của lá này là nghĩa ngược \u201c"+ng.ngan+"\u201d: điều đã hứa còn nằm ngoài giấy, chưa có gì chắc để con đặt khoản "+fmt(gop)+" triệu vào, nên đường B giữ con an toàn hơn."
-       :"Nghĩa \u201c"+ng.ngan+"\u201d nói chỗ khuất mở được bằng giấy, nhưng giấy mở rồi khoản tiền vẫn phải giảm về mức an toàn mới đổi được chốt B."],
+       :"Nghĩa \u201c"+ng.ngan+"\u201d soi đúng chỗ khuất: phần ghi rõ số tiền, thời hạn "+huaNhan+" và đường rút lui mới mở được chỗ ấy, mà khoản tiền còn phải giảm về mức an toàn mới đổi được chốt B."],
    [rev?"Hướng đi của lá ngược này là nghĩa \u201c"+ng.ngan+"\u201d: con giữ phần dự phòng "+fmt(conLai)+" triệu nguyên vẹn, không mở thêm việc mới, và chỉ đi đường A khi giấy tờ đã gỡ được chỗ lệch ấy."
        :"Hướng đi theo nghĩa \u201c"+ng.ngan+"\u201d hợp với đường A mà vẫn giữ được dự phòng "+fmt(conLai)+" triệu như đã tính, miễn giấy tờ đưa đủ trước khi con chuyển tiền.",
     rev?"Hướng đi của lá ngược này là nghĩa \u201c"+ng.ngan+"\u201d: giữ dự phòng "+fmt(conLai)+" triệu lúc này nhẹ lòng hơn xuống tiền, con chỉ cân lại đường A khi điều kiện duy nhất ở dưới xảy ra."
