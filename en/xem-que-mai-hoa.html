@@ -137,6 +137,50 @@ function p2Restore(){var s=null;try{s=JSON.parse(localStorage.getItem("dhtl_p2_m
 function say(msg,focusEl){/*kiemKhach2313: loi hien canh o sai*/[qEl,n1,n2].forEach(function(el){if(el&&el!==focusEl){el.style.removeProperty("border");el.removeAttribute("aria-invalid");}});if(focusEl){if(msg){focusEl.style.border="3px solid #b3261e";focusEl.setAttribute("aria-invalid","true");}else{focusEl.style.removeProperty("border");focusEl.removeAttribute("aria-invalid");}}/*kiemKhach0851*/var qe=document.getElementById("qErr");if(qe)qe.textContent=(focusEl===qEl&&msg)?msg:"";if(note){note.textContent=(focusEl===qEl?"":msg);if(focusEl!==qEl&&msg){note.style.setProperty("color","#b3261e","important");note.style.fontWeight="700";}else{note.style.removeProperty("color");note.style.fontWeight="";}/*kiemKhach1108b: .note co color !important, inline thuong khong thang*/}/*kiemKhach1108: loi bao mau do ro, khong xanh xam nhu ghi chu*//*kiemKhach2313c*/if(focusEl)focusEl.focus();if(msg&&note)setTimeout(function(){note.scrollIntoView({behavior:"smooth",block:"center"});},60);}
 function qCrisis2258(){/*kiemKhach2258: go khung hoang hien hop 115 + an chia se/ket qua ngay, sua an toan khoi phuc*/var cr=document.getElementById("qCrisis2258");if(!cr)return;var sh=document.querySelector("[data-dh-share]");if(crisis(qEl.value)){var was=cr.hidden;cr.hidden=false;if(sh)sh.style.display="none";if(!box.hidden)box.hidden=true;try{p2Clear();}catch(e){}if(was)cr.scrollIntoView({behavior:"smooth",block:"center"});}else if(!cr.hidden){cr.hidden=true;if(sh)sh.style.display="";}}qEl.addEventListener("input",qCrisis2258);function stale(){if(!box.hidden&&!document.getElementById("fuBox"))return;/*khachThuLuan1738: dang cho/bao ban chua co bai that thi cam an hop trang thai, tranh im lang nhu chua gui*/p2Clear();/*docx19p2-maihoa-stale khachThuLuan0818*/var _sh3=document.getElementById("dhShare0818");if(_sh3)_sh3.hidden=true;var _np3=document.getElementById("nap0818");if(_np3)_np3.hidden=true;if(!box.hidden){box.hidden=true;say("You just changed the details, so the teacher hid the old result to avoid confusion. Please press to read again.");}}[qEl,n1,n2].forEach(function(el){el.addEventListener("input",stale)});function show(html){box.hidden=false;box.innerHTML=html;box.dataset.state1738=html.indexOf("queRetry")>=0?"error":(html.indexOf("fuBox")>=0?"result":"waiting");/*khachThuLuan1738*/box.scrollIntoView({behavior:"smooth",block:"start"});}
 
+function canCu0610(q,dungThan){/*canCuQue0610: ten que + the/ung/dung than, can cu nguyen nhan*/try{
+ if(!q)return "";
+ var HEX0610=[["Qian, the Creative","Lu, Treading","Tong Ren, Fellowship","Wu Wang, Innocence","Gou, Coming to Meet","Song, Conflict","Dun, Retreat","Pi, Standstill"],["Guai, Breakthrough","Dui, the Joyous","Ge, Revolution","Sui, Following","Da Guo, Great Exceeding","Kun, Oppression","Xian, Influence","Cui, Gathering"],["Da You, Great Possession","Kui, Opposition","Li, the Clinging","Shi He, Biting Through","Ding, the Cauldron","Wei Ji, Before Completion","Lu, the Wanderer","Jin, Progress"],["Da Zhuang, Great Power","Gui Mei, the Marrying Maiden","Feng, Abundance","Zhen, the Arousing","Heng, Duration","Jie, Deliverance","Xiao Guo, Small Exceeding","Yu, Enthusiasm"],["Xiao Chu, Small Taming","Zhong Fu, Inner Truth","Jia Ren, the Family","Yi, Increase","Xun, the Gentle","Huan, Dispersion","Jian, Development","Guan, Contemplation"],["Xu, Waiting","Jie, Limitation","Ji Ji, After Completion","Zhun, Difficulty at the Beginning","Jing, the Well","Kan, the Abysmal","Jian, Obstruction","Bi, Holding Together"],["Da Chu, Great Taming","Sun, Decrease","Bi, Grace","Yi, the Corners of the Mouth","Gu, Work on the Decayed","Meng, Youthful Folly","Gen, Keeping Still","Bo, Splitting Apart"],["Tai, Peace","Lin, Approach","Ming Yi, Darkening of the Light","Fu, Return","Sheng, Pushing Upward","Shi, the Army","Qian, Modesty","Kun, the Receptive"]],TRI0610=["Qian","Dui","Li","Zhen","Xun","Kan","Gen","Kun"],EL0610=["Metal","Metal","Fire","Wood","Wood","Water","Earth","Earth"],ELI0610=[0, 0, 3, 2, 2, 1, 4, 4];
+ var TRIL=[[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
+ function triOf(l){for(var i=0;i<8;i++)if(TRIL[i].join("")===l.join(""))return i;return 7;}
+ function nameOf(h){if(!h)return "";if(h.ten)return h.ten;if(!h.lines||h.lines.length!==6)return "";
+  return HEX0610[triOf(h.lines.slice(3))][triOf(h.lines.slice(0,3))];}
+ function esc0610(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+ var THAN0610={"Phụ Mẫu":"Parents (Fu Mu)","Quan Quỷ":"Officer (Guan Gui)","Thê Tài":"Wealth (Qi Cai)","Tử Tôn":"Children (Zi Sun)","Huynh Đệ":"Siblings (Xiong Di)"},ROLEY0610={"Phụ Mẫu":"papers, news and support","Quan Quỷ":"work, responsibility and pressure","Thê Tài":"money, customers and what you can hold","Tử Tôn":"ease, relief and joy","Huynh Đệ":"friends, colleagues and those who share"};
+ var NORM0610={"父母":"Phụ Mẫu","官鬼":"Quan Quỷ","妻财":"Thê Tài","子孙":"Tử Tôn","兄弟":"Huynh Đệ"};
+ function thanOf(s){return THAN0610[s]||s||"";}
+ function normThan(s){return NORM0610[s]||s||"";}
+ dungThan=normThan(dungThan);
+ var paras=[];
+ if(q.bang&&q.bang.chu){var b=q.bang,rows=(b.rows||[]).slice().sort(function(x,y){return x.pos-y.pos;});
+  var dongs=rows.filter(function(r){return r.dong;});
+  paras.push("<b>Main hexagram:</b> "+esc0610(nameOf(b.chu))+" — "+(dongs.length?dongs.map(function(r){return "line {n} moves".replace("{n}",r.pos);}).join(", "):"no moving line")+". <b>changed hexagram (where the matter heads):</b> "+esc0610(nameOf(b.bien))+".");
+  var the=rows.filter(function(r){return r.the||/(^|[^A-Za-z])T([^A-Za-z]|$)|Thế|世/.test(r.tu||"");})[0];
+  var ung=rows.filter(function(r){return r.ung||/Ư|Ứng|应/.test(r.tu||"");})[0];
+  if(the&&the.than)paras.push("Self (Shi) sits at {line}, role {than} — Self stands for your side, so the teacher weighs your strength there first.".replace("{line}","line {n}".replace("{n}",the.pos)).replace("{than}",esc0610(thanOf(the.than))));
+  if(ung&&ung.than)paras.push("Other (Ying) sits at {line}, role {than} — Other stands for the other side or the object of the matter, so the teacher weighs that side there.".replace("{line}","line {n}".replace("{n}",ung.pos)).replace("{than}",esc0610(thanOf(ung.than))));
+  dongs.forEach(function(r){if(r.than)paras.push("The moving line is {line}, {than} {cc}, currently {vuong}; it changes into {bthan} {bcc}, so the turning point of the matter lies there.".replace("{line}","line {n}".replace("{n}",r.pos)).replace("{than}",esc0610(thanOf(r.than))).replace("{cc}",esc0610(r.canChi||"")).replace("{vuong}",esc0610(r.vuong||"")).replace("{bthan}",esc0610(thanOf(r.bThan||""))).replace("{bcc}",esc0610(r.bCanChi||"")));});
+  if(dungThan){var dr=rows.filter(function(r){return normThan(r.than)===dungThan;});
+   if(dr.length)paras.push("The useful spirit for this matter is {than} ({y}), at {where}; the teacher weighs its strength by the month and day of the cast before concluding.".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{where}",dr.map(function(r){return "line {n}".replace("{n}",r.pos)+(r.vuong?" ("+esc0610(r.vuong)+")":"");}).join(", ")));
+   else paras.push("The useful spirit for this matter is {than} ({y}) and does not show on the cast (hidden at {line}), so that side is not yet clear and the teacher does not conclude hastily there.".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{line}",""));}
+  else{var seen={},list=[];
+   rows.forEach(function(r){if(r.than&&!seen[normThan(r.than)]){seen[normThan(r.than)]=1;list.push(esc0610(thanOf(normThan(r.than)))+" ("+esc0610(ROLEY0610[normThan(r.than)]||"")+") — "+"line {n}".replace("{n}",r.pos)+(r.vuong?", "+esc0610(r.vuong):""));}});
+   if(list.length)paras.push("Roles in the cast: {list}. The teacher matches the role tied to your question, weighs whether it is strong or weak, and only then gives the advice below.".replace("{list}",list.join("; ")));}
+ }else if(q.chu&&q.chu.lines){var mv=q.moving||0;
+  paras.push("<b>Main hexagram:</b> "+esc0610(nameOf(q.chu))+" — "+(mv?"line {n} moves".replace("{n}",mv):"no moving line")+"."
+   +(q.ho?" <b>nuclear hexagram (the hidden middle):</b> "+esc0610(nameOf(q.ho))+".":"")
+   +(q.bien?" <b>changed hexagram (where the matter heads):</b> "+esc0610(nameOf(q.bien))+".":""));
+  if(mv){var loI=triOf(q.chu.lines.slice(0,3)),upI=triOf(q.chu.lines.slice(3));
+   var dungI=mv<=3?loI:upI,theI=mv<=3?upI:loI;
+   paras.push("The Body trigram is {tri}, {el} — Body stands for your side. The Use trigram is {tri2}, {el2} — Use stands for the matter and the other side.".replace("{tri}",TRI0610[theI]).replace("{el}",EL0610[theI]).replace("{tri2}",TRI0610[dungI]).replace("{el2}",EL0610[dungI]));
+   var a=ELI0610[dungI],c=ELI0610[theI],REL0610={"sinh":"Use generates Body: the matter nourishes your side, so the teacher leans favourable if the real conditions are clear.","khac":"Use controls Body: the matter presses your side, so the teacher advises slowing down and keeping a way back.","thesinh":"Body generates Use: you spend strength feeding the matter, so the teacher weighs your strength and time first.","thekhac":"Body controls Use: you can master the matter with discipline, so the teacher leans to controlled initiative.","ngang":"Body and Use are the same element: both sides share a rhythm, and the matter moves when terms are clear from the start."},key="ngang";
+   if(a!==c){if((a+1)%5===c)key="sinh";else if((a+2)%5===c)key="khac";else if((c+1)%5===a)key="thesinh";else key="thekhac";}
+   paras.push(REL0610[key]);}
+ }
+ if(!paras.length)return "";
+ paras.push("Why the teacher concludes this way: the hexagram name, the moving line and the roles above are the basis; the reading below follows from that basis together with the real matter you told, not from general words.");
+ return '<section data-can-cu0610="1" style="margin:14px 0;padding:14px 18px;background:#FFFBF3;border:1.5px solid #c9a45c;border-radius:14px;color:#2b2118"><h3 style="margin:4px 0 10px;font-size:20px;color:#173831">The basis of the cast</h3>'
+  +paras.map(function(x){return '<p style="margin:8px 0;line-height:1.65;font-size:17px;color:#2b2118">'+x+"</p>";}).join("")+"</section>";
+}catch(e){return "";}}
 function queFigure(q){
  if(!q||!q.chu||!q.ho||!q.bien||![q.chu,q.ho,q.bien].every(function(h){return Array.isArray(h.lines)&&h.lines.length===6;}))return "";/*kiemKhach1549*/
  function col(h){
@@ -152,7 +196,7 @@ function queFigure(q){
    +'<div style="padding-right:12px">'+lines+'</div>'
    +'<div style="margin-top:7px;font-size:13px;font-weight:700;color:'+(green?"#1e6b2e":"#b3261e")+'">'+(green?"Favourable":"Take care")+'</div></div>';
  }
- return '<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Three stages: past, present and what comes next">'
+ return canCu0610(q)+'<div style="display:flex;gap:8px;margin:14px 0" role="img" aria-label="Three stages: past, present and what comes next">'
   +col(q.chu)+col(q.ho)+col(q.bien)+'</div>'
   +'<p class="note">A red dot marks where the matter is changing direction. Green is favourable, red is where care is needed. The three stages are the ground of the matter; the final advice also weighs your question and real conditions, so it may differ from a stage colour.</p>';/*kiemKhach1651*/
 }

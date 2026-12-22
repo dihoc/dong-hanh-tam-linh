@@ -718,7 +718,7 @@ function abCore2112(t,thuan){
     const _top1907=_ab2112?'<div class="xaSum"><h3>Thầy chốt cho con</h3>'+_ab2112.paras.map((x,_i95)=>'<p>'+escX(_i95===0?('Lá xăm số '+st.so+' ('+st.ten+'), hạng '+st.hangTen+(st.y?(', ý chung là: '+String(st.y).split(/(?<=[.!?…])\s+/)[0]):'')+' '+x):x)+'</p>').join("")+'</div>'/*doiD95: the chot neo dung la xam*/ /*doiA2112*/
       :((_dap1907||_lam1907)?'<div class="xaSum"><h3>Quẻ nhắc gì?</h3>'+(_dap1907?'<p>'+escX(_dap1907)+'</p>':"")+(_lam1907?'<p style="margin-top:8px"><b>Việc nên làm trước:</b> '+escX(_lam1907)+'</p>':"")+'</div>':"");
     res.hidden=false;
-    res.innerHTML=_top1907+'<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+'</span>'
+    res.innerHTML=_top1907+'<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+' · '+escX(st.ten)+'</span>' /*canCuQue0610*/
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div>'
@@ -796,7 +796,7 @@ function abCore2112(t,thuan){
   }
   function showStickCard(st){
     res.hidden=false;
-    res.innerHTML='<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+'</span>'
+    res.innerHTML='<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+' · '+escX(st.ten)+'</span>' /*canCuQue0610*/
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>';

@@ -179,6 +179,50 @@ function queFigure(q){
   +'<p class="note">Chấm đỏ là chỗ việc đang đổi hướng. Xanh là thuận, đỏ là chỗ cần lưu ý. Ba chặng là nền của việc, lời khuyên cuối thầy còn xét câu hỏi và điều kiện thật của con nên có thể khác màu chặng.</p>';/*kiemKhach1651*/
 }
 
+function canCu0610(q,dungThan){/*canCuQue0610: ten que + the/ung/dung than, can cu nguyen nhan*/try{
+ if(!q)return "";
+ var HEX0610=[["Thuần Càn","Thiên Trạch Lý","Thiên Hỏa Đồng Nhân","Thiên Lôi Vô Vọng","Thiên Phong Cấu","Thiên Thủy Tụng","Thiên Sơn Độn","Thiên Địa Bĩ"],["Trạch Thiên Quải","Thuần Đoài","Trạch Hỏa Cách","Trạch Lôi Tùy","Trạch Phong Đại Quá","Trạch Thủy Khốn","Trạch Sơn Hàm","Trạch Địa Tụy"],["Hỏa Thiên Đại Hữu","Hỏa Trạch Khuê","Thuần Ly","Hỏa Lôi Phệ Hạp","Hỏa Phong Đỉnh","Hỏa Thủy Vị Tế","Hỏa Sơn Lữ","Hỏa Địa Tấn"],["Lôi Thiên Đại Tráng","Lôi Trạch Quy Muội","Lôi Hỏa Phong","Thuần Chấn","Lôi Phong Hằng","Lôi Thủy Giải","Lôi Sơn Tiểu Quá","Lôi Địa Dự"],["Phong Thiên Tiểu Súc","Phong Trạch Trung Phu","Phong Hỏa Gia Nhân","Phong Lôi Ích","Thuần Tốn","Phong Thủy Hoán","Phong Sơn Tiệm","Phong Địa Quan"],["Thủy Thiên Nhu","Thủy Trạch Tiết","Thủy Hỏa Ký Tế","Thủy Lôi Truân","Thủy Phong Tỉnh","Thuần Khảm","Thủy Sơn Kiển","Thủy Địa Tỷ"],["Sơn Thiên Đại Súc","Sơn Trạch Tổn","Sơn Hỏa Bí","Sơn Lôi Di","Sơn Phong Cổ","Sơn Thủy Mông","Thuần Cấn","Sơn Địa Bác"],["Địa Thiên Thái","Địa Trạch Lâm","Địa Hỏa Minh Di","Địa Lôi Phục","Địa Phong Thăng","Địa Thủy Sư","Địa Sơn Khiêm","Thuần Khôn"]],TRI0610=["Càn","Đoài","Ly","Chấn","Tốn","Khảm","Cấn","Khôn"],EL0610=["Kim","Kim","Hoả","Mộc","Mộc","Thuỷ","Thổ","Thổ"],ELI0610=[0, 0, 3, 2, 2, 1, 4, 4];
+ var TRIL=[[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
+ function triOf(l){for(var i=0;i<8;i++)if(TRIL[i].join("")===l.join(""))return i;return 7;}
+ function nameOf(h){if(!h)return "";if(h.ten)return h.ten;if(!h.lines||h.lines.length!==6)return "";
+  return HEX0610[triOf(h.lines.slice(3))][triOf(h.lines.slice(0,3))];}
+ function esc0610(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+ var THAN0610={},ROLEY0610={"Phụ Mẫu":"giấy tờ, tin tức, chỗ dựa","Quan Quỷ":"công việc, trách nhiệm, áp lực","Thê Tài":"tiền bạc, khách hàng, cái con nắm được","Tử Tôn":"thư thái, giải lo, niềm vui","Huynh Đệ":"bạn bè, đồng nghiệp, người cùng chia phần"};
+ var NORM0610={"父母":"Phụ Mẫu","官鬼":"Quan Quỷ","妻财":"Thê Tài","子孙":"Tử Tôn","兄弟":"Huynh Đệ"};
+ function thanOf(s){return THAN0610[s]||s||"";}
+ function normThan(s){return NORM0610[s]||s||"";}
+ dungThan=normThan(dungThan);
+ var paras=[];
+ if(q.bang&&q.bang.chu){var b=q.bang,rows=(b.rows||[]).slice().sort(function(x,y){return x.pos-y.pos;});
+  var dongs=rows.filter(function(r){return r.dong;});
+  paras.push("<b>Quẻ chính:</b> "+esc0610(nameOf(b.chu))+" — "+(dongs.length?dongs.map(function(r){return "hào {n} động".replace("{n}",r.pos);}).join(", "):"không có hào động")+". <b>quẻ biến (hướng việc đi tới):</b> "+esc0610(nameOf(b.bien))+".");
+  var the=rows.filter(function(r){return r.the||/(^|[^A-Za-z])T([^A-Za-z]|$)|Thế|世/.test(r.tu||"");})[0];
+  var ung=rows.filter(function(r){return r.ung||/Ư|Ứng|应/.test(r.tu||"");})[0];
+  if(the&&the.than)paras.push("Thế ở {line}, lục thân {than} — Thế chỉ phía con, nên thầy xét sức của con ở đó trước.".replace("{line}","hào {n}".replace("{n}",the.pos)).replace("{than}",esc0610(thanOf(the.than))));
+  if(ung&&ung.than)paras.push("Ứng ở {line}, lục thân {than} — Ứng chỉ phía bên kia hoặc đối tượng của việc, nên thầy xét thái độ phía ấy ở đó.".replace("{line}","hào {n}".replace("{n}",ung.pos)).replace("{than}",esc0610(thanOf(ung.than))));
+  dongs.forEach(function(r){if(r.than)paras.push("Hào động là {line} {than} {cc}, đang {vuong}; hào này biến thành {bthan} {bcc}, nên chỗ chuyển của việc nằm ở đó.".replace("{line}","hào {n}".replace("{n}",r.pos)).replace("{than}",esc0610(thanOf(r.than))).replace("{cc}",esc0610(r.canChi||"")).replace("{vuong}",esc0610(r.vuong||"")).replace("{bthan}",esc0610(thanOf(r.bThan||""))).replace("{bcc}",esc0610(r.bCanChi||"")));});
+  if(dungThan){var dr=rows.filter(function(r){return normThan(r.than)===dungThan;});
+   if(dr.length)paras.push("Dụng thần của việc này là {than} ({y}), ở {where}; thầy nhìn sức mạnh yếu của nó theo tháng/ngày lập quẻ rồi mới kết luận.".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{where}",dr.map(function(r){return "hào {n}".replace("{n}",r.pos)+(r.vuong?" ("+esc0610(r.vuong)+")":"");}).join(", ")));
+   else paras.push("Dụng thần của việc này là {than} ({y}) chưa hiện trên quẻ (phục thần ở {line}), nên mặt ấy chưa lộ rõ, thầy không kết luận vội ở đó.".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{line}",""));}
+  else{var seen={},list=[];
+   rows.forEach(function(r){if(r.than&&!seen[normThan(r.than)]){seen[normThan(r.than)]=1;list.push(esc0610(thanOf(normThan(r.than)))+" ("+esc0610(ROLEY0610[normThan(r.than)]||"")+") — "+"hào {n}".replace("{n}",r.pos)+(r.vuong?", "+esc0610(r.vuong):""));}});
+   if(list.length)paras.push("Các vai trong quẻ: {list}. Thầy đối chiếu vai nào gắn với việc con hỏi, vai ấy mạnh hay yếu, rồi mới tới lời khuyên ở dưới.".replace("{list}",list.join("; ")));}
+ }else if(q.chu&&q.chu.lines){var mv=q.moving||0;
+  paras.push("<b>Quẻ chính:</b> "+esc0610(nameOf(q.chu))+" — "+(mv?"hào {n} động".replace("{n}",mv):"không có hào động")+"."
+   +(q.ho?" <b>quẻ hỗ (phần giữa, việc đang ẩn):</b> "+esc0610(nameOf(q.ho))+".":"")
+   +(q.bien?" <b>quẻ biến (hướng việc đi tới):</b> "+esc0610(nameOf(q.bien))+".":""));
+  if(mv){var loI=triOf(q.chu.lines.slice(0,3)),upI=triOf(q.chu.lines.slice(3));
+   var dungI=mv<=3?loI:upI,theI=mv<=3?upI:loI;
+   paras.push("Thể quái là {tri} hành {el} — Thể chỉ phía con. Dụng quái là {tri2} hành {el2} — Dụng chỉ phía việc và người bên kia.".replace("{tri}",TRI0610[theI]).replace("{el}",EL0610[theI]).replace("{tri2}",TRI0610[dungI]).replace("{el2}",EL0610[dungI]));
+   var a=ELI0610[dungI],c=ELI0610[theI],REL0610={"sinh":"Dụng sinh Thể: phía việc nuôi phía con, nên thầy nghiêng về thuận nếu điều kiện thật rõ ràng.","khac":"Dụng khắc Thể: phía việc ép phía con, nên thầy dặn chậm và giữ đường lui.","thesinh":"Thể sinh Dụng: con hao sức nuôi việc, nên thầy cân nhắc sức và thời gian của con trước.","thekhac":"Thể khắc Dụng: con chế được việc nếu giữ kỷ luật, nên thầy nghiêng về chủ động có kiểm soát.","ngang":"Thể và Dụng ngang hành: hai phía cùng nhịp, việc đi được khi nói rõ từ đầu."},key="ngang";
+   if(a!==c){if((a+1)%5===c)key="sinh";else if((a+2)%5===c)key="khac";else if((c+1)%5===a)key="thesinh";else key="thekhac";}
+   paras.push(REL0610[key]);}
+ }
+ if(!paras.length)return "";
+ paras.push("Vì sao thầy kết luận vậy: tên quẻ, hào động và các vai trên là căn cứ; lời luận ở dưới đi từ căn cứ ấy cùng việc thật con kể, không phải nói chung chung.");
+ return '<section data-can-cu0610="1" style="margin:14px 0;padding:14px 18px;background:#FFFBF3;border:1.5px solid #c9a45c;border-radius:14px;color:#2b2118"><h3 style="margin:4px 0 10px;font-size:20px;color:#173831">Căn cứ quẻ thầy đã lập</h3>'
+  +paras.map(function(x){return '<p style="margin:8px 0;line-height:1.65;font-size:17px;color:#2b2118">'+x+"</p>";}).join("")+"</section>";
+}catch(e){return "";}}
 function bangHtml(q){ /* bangChiTiet2014: bang an que chi tiet thuat ngu nhu mau, thay duyet 20:14 */
  if(!q||!q.bang||!q.bang.rows||!q.bang.rows[0]||!q.bang.rows[0].than)return bangThuongHtml(q);
  var b=q.bang;
@@ -199,7 +243,7 @@ function bangHtml(q){ /* bangChiTiet2014: bang an que chi tiet thuat ngu nhu mau
    +'<td '+td+'>'+esc(r.bTu||"")+'</td><td '+td+'>'+bar(r.bYang,false)+'</td></tr>'
    +'<tr><td colspan="6" style="padding:12px 6px;border-bottom:1px solid #efe3c2;font-size:17px;line-height:1.5;color:#6b5a44">Hào '+r.pos+': '+esc(r.canChi.split("-")[0])+' · '+esc(r.vuong||"")+(r.sat?" · "+esc(r.sat):"")+'</td>'
    +'<td colspan="6" style="padding:12px 6px;border-bottom:1px solid #efe3c2;font-size:17px;line-height:1.5;color:#6b5a44">'+esc(r.bCanChi.split("-")[0])+' · '+esc(r.bVuong||"")+(r.bSat?" · "+esc(r.bSat):"")+'</td></tr>';}).join("");
- return '<section style="margin-top:16px;padding:14px 18px;background:#FFFBF3;border-radius:14px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">Bảng an quẻ</h3>'/*kiemKhach2132*/
+ return canCu0610(q)+'<section style="margin-top:16px;padding:14px 18px;background:#FFFBF3;border-radius:14px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">Bảng an quẻ</h3>'/*kiemKhach2132*/
   +'<div style="background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:16px;line-height:1.6">'
   +'<p style="margin:2px 0"><b>Thời gian lập quẻ:</b> '+esc(b.thoiGian)+'</p>'
   +'<p style="margin:2px 0"><b>Can Chi:</b> '+esc(b.canChi||"")+'</p>'
@@ -226,7 +270,7 @@ function bangThuongHtml(q){ /* bangThuong1959: loi thuong mat khach, phuong phap
   return '<div style="display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid #e5d9b8;font-size:17px">'
    +bar(r.yang,r.dong)+'<span>'+names[r.pos]+": "+(r.yang?"vạch liền":"vạch đứt")
    +(r.dong?' — <b style="color:#b3261e">chỗ đang chuyển</b>':"")+"</span></div>";}).join("");
- return '<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">'+(b.chuaLuan0515?"Quẻ của con — thầy chưa tải được lời luận":"Thầy đã xem kỹ cho con")+'</h3>'
+ return canCu0610(q)+'<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">'+(b.chuaLuan0515?"Quẻ của con — thầy chưa tải được lời luận":"Thầy đã xem kỹ cho con")+'</h3>'
   +'<div style="background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:17px;line-height:1.6">'
   +'<p style="margin:2px 0">'+(b.chuaLuan0515?"Giờ lập quẻ gốc: ":"Thầy xem cho con lúc ")+esc(b.thoiGian)+'.</p>'
   +'<div style="display:flex;gap:16px;margin:14px 0">'+col(b.chu,"Việc của con lúc này")+col(b.bien,"Hướng việc đi tới")+'</div>'

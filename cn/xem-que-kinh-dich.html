@@ -193,6 +193,50 @@ function queFigure(q){
   +'<p class="note">红点是事情正在转向处。绿是顺，红是需留意处。三阶段是事情的根基，最后建议老师还结合你的问题和真实条件，可能与阶段颜色不同。</p>';/*kiemKhach1651*/
 }
 
+function canCu0610(q,dungThan){/*canCuQue0610: ten que + the/ung/dung than, can cu nguyen nhan*/try{
+ if(!q)return "";
+ var HEX0610=[["乾为天","天泽履","天火同人","天雷无妄","天风姤","天水讼","天山遁","天地否"],["泽天夬","兑为泽","泽火革","泽雷随","泽风大过","泽水困","泽山咸","泽地萃"],["火天大有","火泽睽","离为火","火雷噬嗑","火风鼎","火水未济","火山旅","火地晋"],["雷天大壮","雷泽归妹","雷火丰","震为雷","雷风恒","雷水解","雷山小过","雷地豫"],["风天小畜","风泽中孚","风火家人","风雷益","巽为风","风水涣","风山渐","风地观"],["水天需","水泽节","水火既济","水雷屯","水风井","坎为水","水山蹇","水地比"],["山天大畜","山泽损","山火贲","山雷颐","山风蛊","山水蒙","艮为山","山地剥"],["地天泰","地泽临","地火明夷","地雷复","地风升","地水师","地山谦","坤为地"]],TRI0610=["乾","兑","离","震","巽","坎","艮","坤"],EL0610=["金","金","火","木","木","水","土","土"],ELI0610=[0, 0, 3, 2, 2, 1, 4, 4];
+ var TRIL=[[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
+ function triOf(l){for(var i=0;i<8;i++)if(TRIL[i].join("")===l.join(""))return i;return 7;}
+ function nameOf(h){if(!h)return "";if(h.ten)return h.ten;if(!h.lines||h.lines.length!==6)return "";
+  return HEX0610[triOf(h.lines.slice(3))][triOf(h.lines.slice(0,3))];}
+ function esc0610(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+ var THAN0610={"Phụ Mẫu":"父母","Quan Quỷ":"官鬼","Thê Tài":"妻财","Tử Tôn":"子孙","Huynh Đệ":"兄弟"},ROLEY0610={"Phụ Mẫu":"文件、消息、靠山","Quan Quỷ":"工作、责任、压力","Thê Tài":"钱财、客户、你能握住的东西","Tử Tôn":"舒坦、解忧、喜悦","Huynh Đệ":"朋友、同事、一起分担的人"};
+ var NORM0610={"父母":"Phụ Mẫu","官鬼":"Quan Quỷ","妻财":"Thê Tài","子孙":"Tử Tôn","兄弟":"Huynh Đệ"};
+ function thanOf(s){return THAN0610[s]||s||"";}
+ function normThan(s){return NORM0610[s]||s||"";}
+ dungThan=normThan(dungThan);
+ var paras=[];
+ if(q.bang&&q.bang.chu){var b=q.bang,rows=(b.rows||[]).slice().sort(function(x,y){return x.pos-y.pos;});
+  var dongs=rows.filter(function(r){return r.dong;});
+  paras.push("<b>本卦:</b> "+esc0610(nameOf(b.chu))+" — "+(dongs.length?dongs.map(function(r){return "第{n}爻动".replace("{n}",r.pos);}).join(", "):"无动爻")+". <b>变卦（事情走向）:</b> "+esc0610(nameOf(b.bien))+".");
+  var the=rows.filter(function(r){return r.the||/(^|[^A-Za-z])T([^A-Za-z]|$)|Thế|世/.test(r.tu||"");})[0];
+  var ung=rows.filter(function(r){return r.ung||/Ư|Ứng|应/.test(r.tu||"");})[0];
+  if(the&&the.than)paras.push("世爻在{line}，六亲{than}——世指你这一方，所以老师先看你在那里的力量。".replace("{line}","第{n}爻".replace("{n}",the.pos)).replace("{than}",esc0610(thanOf(the.than))));
+  if(ung&&ung.than)paras.push("应爻在{line}，六亲{than}——应指对方或事情的对象，所以老师在那里看对方的态度。".replace("{line}","第{n}爻".replace("{n}",ung.pos)).replace("{than}",esc0610(thanOf(ung.than))));
+  dongs.forEach(function(r){if(r.than)paras.push("动爻是{line}{than}{cc}，当前{vuong}；此爻变成{bthan}{bcc}，所以事情的转折就在那里。".replace("{line}","第{n}爻".replace("{n}",r.pos)).replace("{than}",esc0610(thanOf(r.than))).replace("{cc}",esc0610(r.canChi||"")).replace("{vuong}",esc0610(r.vuong||"")).replace("{bthan}",esc0610(thanOf(r.bThan||""))).replace("{bcc}",esc0610(r.bCanChi||"")));});
+  if(dungThan){var dr=rows.filter(function(r){return normThan(r.than)===dungThan;});
+   if(dr.length)paras.push("这件事的用神是{than}（{y}），在{where}；老师先按起卦的月日看它强弱，再下结论。".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{where}",dr.map(function(r){return "第{n}爻".replace("{n}",r.pos)+(r.vuong?" ("+esc0610(r.vuong)+")":"");}).join(", ")));
+   else paras.push("这件事的用神是{than}（{y}），卦上不现（伏神在{line}），所以那一面还没显明，老师不在那里急着下结论。".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{line}",""));}
+  else{var seen={},list=[];
+   rows.forEach(function(r){if(r.than&&!seen[normThan(r.than)]){seen[normThan(r.than)]=1;list.push(esc0610(thanOf(normThan(r.than)))+" ("+esc0610(ROLEY0610[normThan(r.than)]||"")+") — "+"第{n}爻".replace("{n}",r.pos)+(r.vuong?", "+esc0610(r.vuong):""));}});
+   if(list.length)paras.push("卦中各角色：{list}。老师对照哪个角色与你问的事相连、它强还是弱，然后才给下面的建议。".replace("{list}",list.join("; ")));}
+ }else if(q.chu&&q.chu.lines){var mv=q.moving||0;
+  paras.push("<b>本卦:</b> "+esc0610(nameOf(q.chu))+" — "+(mv?"第{n}爻动".replace("{n}",mv):"无动爻")+"."
+   +(q.ho?" <b>互卦（中间隐藏的部分）:</b> "+esc0610(nameOf(q.ho))+".":"")
+   +(q.bien?" <b>变卦（事情走向）:</b> "+esc0610(nameOf(q.bien))+".":""));
+  if(mv){var loI=triOf(q.chu.lines.slice(0,3)),upI=triOf(q.chu.lines.slice(3));
+   var dungI=mv<=3?loI:upI,theI=mv<=3?upI:loI;
+   paras.push("体卦是{tri}，属{el}——体指你这一方。用卦是{tri2}，属{el2}——用指事情和对方。".replace("{tri}",TRI0610[theI]).replace("{el}",EL0610[theI]).replace("{tri2}",TRI0610[dungI]).replace("{el2}",EL0610[dungI]));
+   var a=ELI0610[dungI],c=ELI0610[theI],REL0610={"sinh":"用生体：事情滋养你这一方，若真实条件清楚，老师倾向顺利。","khac":"用克体：事情压你这一方，老师劝你放慢并留好退路。","thesinh":"体生用：你耗力滋养事情，老师先权衡你的精力和时间。","thekhac":"体克用：你守纪律就能驾驭事情，老师倾向有控制地主动。","ngang":"体用同行：两边同节奏，开头说清就能推进。"},key="ngang";
+   if(a!==c){if((a+1)%5===c)key="sinh";else if((a+2)%5===c)key="khac";else if((c+1)%5===a)key="thesinh";else key="thekhac";}
+   paras.push(REL0610[key]);}
+ }
+ if(!paras.length)return "";
+ paras.push("老师为什么这样结论：卦名、动爻和上面的角色就是依据；下面的解读从这个依据加上你说的真实情况而来，不是泛泛而谈。");
+ return '<section data-can-cu0610="1" style="margin:14px 0;padding:14px 18px;background:#FFFBF3;border:1.5px solid #c9a45c;border-radius:14px;color:#2b2118"><h3 style="margin:4px 0 10px;font-size:20px;color:#173831">起卦依据</h3>'
+  +paras.map(function(x){return '<p style="margin:8px 0;line-height:1.65;font-size:17px;color:#2b2118">'+x+"</p>";}).join("")+"</section>";
+}catch(e){return "";}}
 function bangHtml(q){ /* bangChiTiet2014: bang an que chi tiet thuat ngu nhu mau, thay duyet 20:14 */
  if(!q||!q.bang||!q.bang.rows||!q.bang.rows[0]||!q.bang.rows[0].than)return bangThuongHtml(q);
  var b=q.bang;
@@ -213,7 +257,7 @@ function bangHtml(q){ /* bangChiTiet2014: bang an que chi tiet thuat ngu nhu mau
    +'<td '+td+'>'+esc(r.bTu||"")+'</td><td '+td+'>'+bar(r.bYang,false)+'</td></tr>'
    +'<tr><td colspan="6" style="padding:12px 6px;border-bottom:1px solid #efe3c2;font-size:17px;line-height:1.5;color:#6b5a44">第'+r.pos+'爻：'+esc(r.canChi.split("-")[0])+' · '+esc(r.vuong||"")+(r.sat?" · "+esc(r.sat):"")+'</td>'
    +'<td colspan="6" style="padding:12px 6px;border-bottom:1px solid #efe3c2;font-size:17px;line-height:1.5;color:#6b5a44">'+esc(r.bCanChi.split("-")[0])+' · '+esc(r.bVuong||"")+(r.bSat?" · "+esc(r.bSat):"")+'</td></tr>';}).join("");
- return '<section style="margin-top:16px;padding:14px 18px;background:#FFFBF3;border-radius:14px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">卦表</h3>'/*kiemKhach2132*/
+ return canCu0610(q)+'<section style="margin-top:16px;padding:14px 18px;background:#FFFBF3;border-radius:14px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">卦表</h3>'/*kiemKhach2132*/
   +'<div style="background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:16px;line-height:1.6">'
   +'<p style="margin:2px 0"><b>起卦时间：</b> '+esc(b.thoiGian)+'</p>'
   +'<p style="margin:2px 0"><b>干支：</b> '+esc(b.canChi||"")+'</p>'
@@ -240,7 +284,7 @@ function bangThuongHtml(q){ /* bangThuong1959: loi thuong mat khach, phuong phap
   return '<div style="display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid #e5d9b8;font-size:17px">'
    +bar(r.yang,r.dong)+'<span>'+names[r.pos]+": "+(r.yang?"阳爻":"阴爻")
    +(r.dong?' — <b style="color:#b3261e">正在变化处</b>':"")+"</span></div>";}).join("");
- return '<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">'+(b.chuaLuan0515?"你的卦 — 解读还没加载出来":"老师已为你细看")+'</h3>'
+ return canCu0610(q)+'<section class="banBSec" style="margin-top:16px;padding:14px 18px"><h3 style="margin:4px 0 10px;font-size:21px;color:#173831">'+(b.chuaLuan0515?"你的卦 — 解读还没加载出来":"老师已为你细看")+'</h3>'
   +'<div style="background:#fffdf6;border:1px solid #e5d9b8;border-radius:12px;padding:16px;color:#2b2118;font-size:17px;line-height:1.6">'
   +'<p style="margin:2px 0">'+(b.chuaLuan0515?"起卦原时间：":"老师为你看的时间 ")+esc(b.thoiGian)+'.</p>'
   +'<div style="display:flex;gap:16px;margin:14px 0">'+col(b.chu,"你此刻的事")+col(b.bien,"事情走向")+'</div>'
