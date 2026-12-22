@@ -530,13 +530,26 @@ function dhAB2115(story,text,cleanOnly2115){
  /* go gan tam ly khach chua ke + nguoi quyet dung la con */
  text=text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
-   return !/(nỗi lo con giữ|nghe điều người kia sợ|muốn giúp đỡ|muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ|lo lắng nhất)/i.test(s)||story.indexOf(s.slice(0,18))>=0;
+   return !/(nỗi lo con giữ|nghe điều người kia sợ|muốn giúp đỡ|muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|ích kỷ|lo lắng nhất|cả nể|lo âu|lo sợ|an tâm hơn)/i.test(s)||story.indexOf(s.slice(0,18))>=0;
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
  text=text.replace(/Người quyết định là [^,.\n]+/g,"Người quyết định là con")
           .replace(/người quyết là [^,.\n]+/g,"người quyết là con");
  /* dieu kien doi bia (hoan tra/6 thang khach chua ke) go khoi cau chot */
  text=text.replace(/,\s*trừ khi[^.\n]*(hoàn trả|6 tháng|sáu tháng)[^.\n]*/i,"");
+
+ /*khachThuLuan2155: mot chot/mot dieu kien/mot cau hoi cuoi, moc chi tu loi ke*/
+ text=text.replace(/\n\nThầy chốt lại cho rõ:[\s\S]*?(?=\n\n|$)/,"")
+  .replace(/\n\nThầy hỏi con: trước trước[^\n]*/,"")
+  .replace(/, điều kiện duy nhất để thầy đổi chốt là[^.\n]*hoàn trả[^.\n]*/i,"")
+  .replace(/Ai quyết:[^.\n]*\./,"Ai quyết: con là người quyết định việc chi tiền của con.")
+  .replace(/trước trước/g,"trước");
+ text=text.split(/\n\n+/).map(function(par){
+  return par.split(/(?<=[.!?])\s+/).filter(function(s){
+   var dm=s.match(/(?:tháng\s*\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/g)||[];
+   return dm.every(function(d){return story.indexOf(d.replace(/^tháng\s*/,""))>=0||story.indexOf(d)>=0;});
+  }).join(" ");
+ }).filter(function(par){return par.trim();}).join("\n\n");
  if(cleanOnly2115)return text.replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"");
  var quaNua=gop>danh/2;
  var chotB=/chọn đường B|giữ tiền|giữ số tiền/i.test(text)||quaNua;
@@ -579,6 +592,10 @@ function dhAB2115(story,text,cleanOnly2115){
   if(lastQ&&text.lastIndexOf(lastQ)>text.length-2500)text=text.slice(0,text.lastIndexOf(lastQ))+q+text.slice(text.lastIndexOf(lastQ)+lastQ.length);
   else text=text.replace(/\s+$/,"")+"\n\nThầy hỏi con: "+q;
  }
+ /*khachThuLuan2155: bo cau hoi trung truoc cau hoi cuoi kem han*/
+ (function(){var parts=text.split(/\n\n+/);var qi=-1;
+  parts.forEach(function(p,i){if(p.indexOf("?")>=0&&p.indexOf(han)>=0)qi=i;});
+  if(qi>0)text=parts.filter(function(p,i){return i===qi||p.indexOf("?")<0;}).join("\n\n");})();
  return text;
 }
 
