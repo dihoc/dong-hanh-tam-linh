@@ -62,6 +62,8 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
  text=text.replace(/Người quyết định (?:việc này )?là [^,.\n]+/g,"Người quyết định việc này là con")
           .replace(/người quyết là [^,.\n]+/g,"người quyết là con")
           .replace(/Bài toàn lá nhỏ[^.!?\n]*[.!?]/g,"")
+          .replace(/ ?\d*\.? ?Kiểm tra lại ngân sách[^.!?\n]*[.!?]/gi,"")/*doiD2145c*/
+          .replace(/vì sợ [^.!?,]{1,30} giận/g,"vì ngại nói thẳng")
           .replace(/[ \t]{2,}/g," ").replace(/\n{3,}/g,"\n\n").trim();
  if(cleanOnly||!han)return text;
  var ben=(story.match(/(bạn lớp trưởng|lớp trưởng|mẹ|bố|cha|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|sếp|cô giáo|thầy giáo)/i)||[])[1]||"người đang chờ con trả lời";
