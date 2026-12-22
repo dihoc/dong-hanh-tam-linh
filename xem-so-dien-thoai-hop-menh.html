@@ -535,8 +535,8 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
  }).join("");
  return "<div class='lh-sum' data-ket-luan='"+levelKey+"'>"/*khachThuLuan2018*/+decisionSum2018+"<p>"/*khachThuLuan0338: cam lo ma noi bo ra tom tat*/+frameOpen+"</p><p class='lh-sum-title'>"+levelTitle+"</p>"
   +"<p>Số "+masked+" · mặt con chọn: "+pur[0]+". "+levelWhy+"</p>"
-  +"<p>"+levelNext+" "+levelRetry+"</p>"
-  +(nearNote?"<p>"+nearNote+"</p>":"")
+  +"<p>"+(decision2018?"Việc làm ngay: con làm ba việc ở mục Việc con đang cân nhắc trước hạn con nêu, ghi lại số khách quen đáp lại và chưa trả tiền mua số mới khi chưa gửi dãy số mới cho thầy xét.":levelNext+" "+levelRetry)+"</p>"/*doiC95v3*/
+  +(nearNote?"<p>"+(decision2018?"Kết luận dãy số xét cùng nhịp ngày con xem; phần chốt việc ở mục dưới theo số tiền thật con kể, không đổi theo nhịp ngày.":nearNote)+"</p>":"")/*doiC95v3*/
   +"<p><span class='lh-tag lh-tag-thuan'>Thuận "+thuan.length+"</span> <span class='lh-tag lh-tag-luu'>Lưu ý "+luu.length+"</span></p></div>"
   +"<nav class='lh-chips' aria-label='Mục kết quả'>"+chips+"</nav>"+body;
 }
