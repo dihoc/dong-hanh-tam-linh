@@ -597,7 +597,7 @@ let fuPendingRef=null;
     });
     return parts.length?parts:[{i:-1,title:"Lời luận của thầy",short:"Lời luận",cls:"",body:t}];
   }
-  function xamLuanA(st,reading){
+  function xamLuanA(st,reading,skipSum1907){ /*nhomA1907*/
     const parts=xamSplitReading(reading||"Thầy đang mở lời luận cho con, con chờ một chút rồi bấm hỏi thầy thêm ở dưới nhé.");
     const nen=parts.find(p=>p.i===6);
     const cauNen=nen?nen.body.split(/(?<=[.!?])\s+/)[0]:"";
@@ -607,7 +607,7 @@ let fuPendingRef=null;
     const pre=isFinite(firstAt)?String(reading||"").slice(0,firstAt).trim():"";
     let h='<div id="xaBar" aria-hidden="true"><i></i></div>';
     if(pre&&pre.length>20&&!pre.includes("Lời xăm nói gì"))h+='<div class="xaFrame"><b>Thầy mở lời.</b> '+escX(pre)+'</div>';
-    h+='<div class="xaSum"><h3>Thầy tóm tắt cho con</h3><p>'+escX(sum)+'</p></div>';
+    if(!skipSum1907)h+='<div class="xaSum"><h3>Thầy tóm tắt cho con</h3><p>'+escX(sum)+'</p></div>';
     h+='<nav class="xaChips" aria-label="Mục lục lời luận">'+secs.map((p,k)=>'<button type="button" class="xaChip" data-xa="'+k+'">'+escX(p.short)+'</button>').join("")+'</nav>';
     h+=secs.map((p,k)=>((dan&&k===secs.length-1)?'<div class="xaFrame"><b>Thầy dặn con.</b> '+escX(dan.body)+'</div>':"")
       +'<section class="xaSec '+p.cls+'" id="xaSec'+k+'"><button type="button" class="xaSecH" aria-expanded="false"><span>'+(p.i>0?(p.i)+". ":"")+escX(p.title)+'</span><span class="xaChev" aria-hidden="true">Mở đọc</span></button><div class="xaSecB">'
@@ -624,19 +624,32 @@ let fuPendingRef=null;
   function show(d,already){ xamPhase="show"; hideStick(); unlockScroll(); document.body.classList.remove("xamOpen"); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
     drawn=d; const st=d.stick;
     btn.hidden=true; $("xamWish").hidden=true; const xc=document.querySelector(".xamControls"); if(xc){xc.style.position="static";xc.style.display="none";} const xh=document.querySelector(".xamHint"); if(xh)xh.hidden=true; /* xamFix1440 */
+    const _p1907=xamSplitReading(d.reading||"");const _cau1907=x=>{const t=String(x||"").trim();const m=t.match(/^[^.!?…]+[.!?…]/);return m?m[0]:t.slice(0,220);};
+    const _dap1907=_cau1907(((_p1907.find(x=>x.i===1)||_p1907.find(x=>x.i===0)||{}).body)||st.y||"");
+    const _lam1907=_cau1907(((_p1907.find(x=>x.i===6)||{}).body)||"");
+    const _top1907=(_dap1907||_lam1907)?'<div class="xaSum"><h3>Quẻ nhắc gì?</h3>'+(_dap1907?'<p>'+escX(_dap1907)+'</p>':"")+(_lam1907?'<p style="margin-top:8px"><b>Việc nên làm trước:</b> '+escX(_lam1907)+'</p>':"")+'</div>':"";
     res.hidden=false;
-    res.innerHTML='<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+'</span>'
+    res.innerHTML=_top1907+'<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+'</span>'
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div>'
       +(st.y?'<div class="xaY"><b>Ý chung của lá xăm:</b> '+escX(st.y)+'</div>':'')+'</div>'
-      +'<div id="xamReadBox">'+xamLuanA(st,d.reading)+'</div>'
+      +'<div id="xamReadBox">'+xamLuanA(st,d.reading,true)+'</div>'
+      +((d.local||d.fallback1907)?'<div class="xamTich" style="margin-top:10px;text-align:center">Lời luận này thầy mở ngay trên máy của con vì chưa nối được tới thầy. Quẻ số '+st.so+' và lời khấn của con thầy giữ nguyên, con thử lại đúng quẻ này nhé, không rút quẻ mới, không trừ điểm.</div><button type="button" id="xamRetryBtn" style="display:block;width:100%;min-height:54px;font:inherit;font-size:17px;font-weight:700;background:transparent;color:#f3dfae;border:1.5px solid #d9a94f;border-radius:10px;cursor:pointer;margin-top:10px">Thử lại đúng quẻ này với thầy · Miễn phí</button><p id="xamRetryMsg" aria-live="polite" style="text-align:center;color:#f3dfae"></p>':"")
       +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>'
       +'<button type="button" id="xamNewBtn" style="display:block;width:100%;min-height:54px;font:inherit;font-size:17px;font-weight:700;background:transparent;color:#f3dfae;border:1.5px solid #d9a94f;border-radius:10px;cursor:pointer;margin-top:10px">Xin quẻ khác · 10 điểm</button>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Mỗi ngày thầy tặng một quẻ miễn phí, xin lại trong ngày vẫn là quẻ hôm nay. Muốn xin quẻ khác ngay, con dùng 10 điểm, quẻ mới ngẫu nhiên và khác quẻ này.</div>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Con trả lời câu thầy hỏi ở cuối bài, hoặc bấm nút trên để hỏi sâu thêm về quẻ này nhé.</div>'
       +(window.dhShareBar?window.dhShareBar("Con vừa xin được xăm số "+st.so+" "+st.ten+" hạng "+st.hangTen+" ở Đồng Hành Tâm Linh. Mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:"):"");
     xamLuanABind();
+    const _rb1907=$("xamRetryBtn");
+    if(_rb1907)_rb1907.onclick=async()=>{ _rb1907.disabled=true; _rb1907.textContent="Thầy đang nối lại cho con…";
+      const _m1907=$("xamRetryMsg");
+      try{ const r=await call(true);
+        if(r&&r.reading&&r.stick&&r.stick.so===st.so){ show({...r,already:true},true); return; }
+        if(_m1907)_m1907.textContent="Thầy chưa nối lại được con ạ. Quẻ số "+st.so+" và lời khấn của con vẫn giữ nguyên ở đây, con chờ ít phút rồi bấm thử lại đúng quẻ này nhé.";
+      }catch(e){ if(_m1907)_m1907.textContent="Thầy chưa nối lại được con ạ. Quẻ số "+st.so+" và lời khấn của con vẫn giữ nguyên ở đây, con chờ ít phút rồi bấm thử lại đúng quẻ này nhé."; }
+      _rb1907.disabled=false; _rb1907.textContent="Thử lại đúng quẻ này với thầy · Miễn phí"; };
     if(window.dhShareBind)window.dhShareBind(res);
     requestAnimationFrame(()=>res.scrollIntoView({behavior:"smooth",block:"start"}));
     setTimeout(()=>{const rb=$("xamReadBox"); if(rb)rb.scrollIntoView({behavior:"smooth",block:"start"});},650);
@@ -690,7 +703,7 @@ let fuPendingRef=null;
         if(r&&r.reading&&r.stick&&r.stick.so===d.stick.so){ show({...d,reading:r.reading},!!d.already); return; }
         throw new Error("reading");
       }catch(e){
-        try{ show({...d,reading:xamLocalReading(d.stick,$("xamWish").value.trim())},!!d.already); }
+        try{ show({...d,fallback1907:true,reading:xamLocalReading(d.stick,$("xamWish").value.trim())},!!d.already); }
         catch(_){ show(d,!!d.already); }
       } })();
   }
