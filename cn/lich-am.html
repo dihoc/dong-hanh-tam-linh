@@ -165,6 +165,9 @@ function laScore2138(d,m,y,birthYear){var i=info(d,m,y),wd=new Date(y,m-1,d).get
   if(groups.some(function(g){return g.indexOf(bchi)>=0&&g.indexOf(dchi)>=0&&bchi!==dchi;})){score+=2;why.push("属"+CHI[bchi]+"与这一天节奏相合 "+i.day);}}
  return{info:i,score:score,why:why,dayHours:dayHours};}
 function laChot2138(matter,a,b,birthYear){
+ /*chanPhauThuatEnCn1456: medical matters stop before scoring, no good hours, no top-up invite*/
+ if(/手术|手術|开刀|開刀|看病|就医|就醫|门诊|門診|体检|體檢|治疗|治療|化疗|化療|放疗|放療|内镜|內鏡|胃镜|肠镜|生孩子|分娩|待产|住院|复诊|複診|surgery|phẫu thuật|chữa bệnh|khám bệnh|điều trị/i.test(String(matter||''))){window.__laYTe1252=true;return "<p><strong>老师不用农历为你选看病、治疗或手术的日子。</strong></p><p>这件事请按医疗机构的安排和正在为你治疗的医生的医嘱。这一页的农历只是让你按文化看日期，不能代替治疗安排。</p><p>如果你疼得厉害、呼吸困难、出血，或觉得情况危急，请马上去急诊，不要等任何日子。</p>";}
+ window.__laYTe1252=false;
  var A=laScore2138(a.d,a.m,a.y,birthYear),B=laScore2138(b.d,b.m,b.y,birthYear);
  var pickA=A.score>=B.score,pick=pickA?A:B,other=pickA?B:A,pa=pickA?a:b,po=pickA?b:a;
  var thu=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
@@ -213,7 +216,7 @@ function laIso2138(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).p
   if(a.d===b.d&&a.m===b.m&&a.y===b.y)return bad(dB,"你选的两个日期重合。请选择与A方案不同的B方案日期。");
   var by=ns.value.trim()?parseInt(ns.value,10):null;
   if(by&&(!/^\d{4}$/.test(ns.value.trim())||by<1900||by>now.getFullYear()))return bad(ns,"出生年份请填满四位数字，例如1989。");
-  msg.textContent="";out.innerHTML=laChot2138(ke.value.trim(),a,b,by);out.hidden=false;out.dataset.done="1";document.getElementById("laNap0503").hidden=false;/*khachThuLuan0503*/
+  msg.textContent="";out.innerHTML=laChot2138(ke.value.trim(),a,b,by);out.hidden=false;out.dataset.done="1";document.getElementById("laNap0503").hidden=!!window.__laYTe1252;/*chanPhauThuatEnCn1456*/
   document.getElementById("laDetail").dataset.done="1";
   out.scrollIntoView({behavior:"smooth",block:"start"});};
  document.getElementById("laAsk").addEventListener("click",function(ev){

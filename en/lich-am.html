@@ -140,6 +140,9 @@ function laScore2138(d,m,y,birthYear){var i=info(d,m,y),wd=new Date(y,m-1,d).get
   if(groups.some(function(g){return g.indexOf(bchi)>=0&&g.indexOf(dchi)>=0&&bchi!==dchi;})){score+=2;why.push("your "+CHI[bchi]+" age moves in rhythm with the "+i.day+" day");}}
  return{info:i,score:score,why:why,dayHours:dayHours};}
 function laChot2138(matter,a,b,birthYear){
+ /*chanPhauThuatEnCn1456: medical matters stop before scoring, no good hours, no top-up invite*/
+ if(/\b(surgery|surgical|medical appointment|doctor'?s appointment|see (a|the) doctor|hospital appointment|clinic appointment|health check|medical check|check-?up|treatment|chemotherapy|radiation therapy|radiotherapy|endoscopy|medical procedure|give birth|childbirth)\b|phẫu thuật|chữa bệnh|khám bệnh|đi khám|điều trị|thủ thuật|nội soi|hóa trị|xạ trị|sinh con|đi đẻ/i.test(String(matter||''))){window.__laYTe1252=true;return "<p><strong>The teacher does not choose a day for a medical appointment, treatment or surgery by the lunar calendar.</strong></p><p>For this, follow the schedule of your medical facility and the advice of the doctor who is treating you. The lunar calendar on this page is only for viewing dates in a cultural sense; it cannot replace a treatment schedule.</p><p>If you are in severe pain, short of breath, bleeding, or feel you are in an emergency, go to emergency care right away, do not wait for any day.</p>";}
+ window.__laYTe1252=false;
  var A=laScore2138(a.d,a.m,a.y,birthYear),B=laScore2138(b.d,b.m,b.y,birthYear);
  var pickA=A.score>=B.score,pick=pickA?A:B,other=pickA?B:A,pa=pickA?a:b,po=pickA?b:a;
  var thu=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -188,7 +191,7 @@ function laIso2138(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).p
   if(a.d===b.d&&a.m===b.m&&a.y===b.y)return bad(dB,"The two days you chose are the same. Please choose an option B day different from option A.");
   var by=ns.value.trim()?parseInt(ns.value,10):null;
   if(by&&(!/^\d{4}$/.test(ns.value.trim())||by<1900||by>now.getFullYear()))return bad(ns,"Please write your birth year with all four digits, for example 1989.");
-  msg.textContent="";out.innerHTML=laChot2138(ke.value.trim(),a,b,by);out.hidden=false;out.dataset.done="1";document.getElementById("laNap0503").hidden=false;/*khachThuLuan0503*/
+  msg.textContent="";out.innerHTML=laChot2138(ke.value.trim(),a,b,by);out.hidden=false;out.dataset.done="1";document.getElementById("laNap0503").hidden=!!window.__laYTe1252;/*chanPhauThuatEnCn1456*/
   document.getElementById("laDetail").dataset.done="1";
   out.scrollIntoView({behavior:"smooth",block:"start"});};
  document.getElementById("laAsk").addEventListener("click",function(ev){
