@@ -457,3 +457,13 @@ ready(function(){
   a.style.cssText="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;font-weight:700";
   nav.appendChild(a);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();})();
+
+/*admin0639: nap do luong rieng tu (dem truy cap/luan, khong noi dung)*/
+(function(){try{
+if(document.querySelector('script[src*="do-luong0639"]'))return;
+var sc=document.createElement("script");
+sc.src="/assets/do-luong0639.js?v=admin0639";
+sc.defer=true;
+(document.body||document.head).appendChild(sc);
+}catch(e){}})();
+/*admin0639*/
