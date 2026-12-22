@@ -49,7 +49,7 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
  text=text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
    return !/Thầy chốt lại cho rõ|chốt tiền|tiến thêm tiền|không tiến thêm|văn bản đúng điều kiện|xác nhận bằng văn bản|tin nhắn hoặc văn bản|Dấu hiệu luận (đúng|sai):|ai đỡ, ai cản, ai quyết/i.test(s)
-   &&!/chi phí|tốn kém|tiết kiệm được|khoản tiền|tiền mặt|vé xe|quà cáp|chi tiêu|đầu tư cho|khóa học ngắn hạn/i.test(s)/*doiD2145*/
+   &&!/chi phí|tốn kém|tiết kiệm được|khoản tiền|tiền mặt|chi tiêu|đầu tư cho/i.test(s)/*tarotChenTaiChinh0446: giu goi y hoc/gia dinh*/
    &&(/đánh giá|tội lỗi|thất vọng/.test(story)||!/sợ mình bị đánh giá|sợ bị đánh giá|cảm giác tội lỗi|nút thắt tâm lý/i.test(s))
    &&!/tiền bạc|ví tiền|đầu tư tài chính|khoản đầu tư|khoản dư|khoản cố định|dự phòng|xuống tiền|giữ tiền trong tay|dư dả|số tiền còn lại|giấy tờ thì con đừng/i.test(s)/*doiD2145b*/
    &&(/sợ/.test(story)||!/con sợ|sợ làm|sợ bản thân/i.test(s));
@@ -80,9 +80,19 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
 }
 
 /*doiA95: the chot tat dinh sau hon, echo du su viec, nguong tien chinh xac, dau dem duoc, viec 3 buoc*/
+function dhBoChenTien0446(story,text){/*tarotChenTaiChinh0446: khach khong hoi tien thi bo doan tai chinh tu chen, giu goi y dung chu de*/
+ story=String(story||"");text=String(text||"");
+ if(/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(story))return text;
+ return text.split(/\n\n+/).map(function(par){
+  return par.split(/(?<=[.!?])\s+/).filter(function(s){
+   return !/góp vốn|rút vốn|xuống tiền|giữ tiền|tiền dự phòng|khoản tiền|số tiền|văn bản đúng điều kiện|xác nhận bằng văn bản|chưa ký|chưa chuyển tiền|đầu tư tài chính|khoản đầu tư|ngân sách|chi phí|tiền bạc|ví tiền|dự phòng|triệu|học phí|giấy tờ ghi rõ điều đã hứa|đường rút lui/i.test(s);
+  }).join(" ");
+ }).filter(function(par){return par.trim();}).join("\n\n").trim();
+}
 function abCore90(t,thuan,modelText){
  t=String(t||"");var s=" "+t.toLowerCase()+" ";
  if(!/(đường\s*a|a\s*là|a\s*:)/.test(s)||!/(đường\s*b|b\s*là|b\s*:)/.test(s))return null;
+ if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(t))return null;/*tarotChenTaiChinh0446: A/B hoc/gia dinh khong chen the chot tien*/
  function so(re){var m=s.match(re);return m?parseFloat(String(m[m.length-1]).replace(",",".")):0;}
  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
  function defOf(X){var m=t.match(new RegExp("(?:đường\\s*"+X+"|\\b"+X+"\\s*là|\\b"+X+"\\s*:)\\s*(?:là|:)?\\s*([^.;]+)","i"));
@@ -498,6 +508,10 @@ function render(data){
    /*khachThuLuan2115: A/B tien bo sung tat dinh tren toan bai, khoi moi vao muc cuoi*/
    (function(){try{
      var story2115=String(opts.contextText||"");
+     if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(story2115)){/*tarotChenTaiChinh0446: giu cau tra loi goc, bo doan tien tu chen*/       reading.opening=dhBoChenTien0446(story2115,reading.opening);reading.summary=dhBoChenTien0446(story2115,reading.summary);
+       reading.closing=dhBoChenTien0446(story2115,reading.closing);reading.question=dhBoChenTien0446(story2115,reading.question);
+       reading.sections.forEach(function(s){s.body=dhBoChenTien0446(story2115,s.body);});
+       reading.sections=reading.sections.filter(function(s){return s.body.trim()&&!/công việc và tiền bạc|tiền bạc/i.test(s.title);});}
      if(!/đường\s*a/i.test(story2115))return;
      function clean2115(s){return dhAB2115(story2115,s+"\n\nDấu hiệu luận đúng: x. Dấu hiệu luận sai: y.",true)/*doiD2130b*/.replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"").trim();}
      var all2115=[reading.opening,reading.summary].concat(reading.sections.map(function(s){return s.title+"\n"+s.body;})).concat([reading.closing,"Thầy hỏi con: "+reading.question]).join("\n\n");
