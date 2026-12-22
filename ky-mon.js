@@ -112,7 +112,7 @@ function lapBan(dt){ /* dt: Date giờ Việt Nam (đã quy đổi múi giờ �
 
 /* qt73bfLuan: luan bam dung ban vua lap, khong bia nguoi/so/moc ngoai loi ke */
 var MON_Y={Khai:'cửa mở, việc thông, hợp khởi sự và gặp người quyết',Hưu:'cửa nghỉ, hợp chờ, dưỡng sức, gặp gỡ nhẹ',Sinh:'cửa sinh tài, hợp làm ăn, cầu tài, khởi việc có lợi',Thương:'cửa thương tổn, dễ va chạm, tranh cãi, hợp đòi nợ nhưng kỵ ký kết vội',Đỗ:'cửa đóng, việc tắc, hợp giữ kín, phòng thủ',Cảnh:'cửa cảnh, hợp trình bày, thi cử, giấy tờ nhưng dễ phô trương quá mức',Tử:'cửa tử, việc ngưng trệ, kỵ khởi sự lớn',Kinh:'cửa kinh sợ, dễ lo lắng, thị phi, hợp kiện tụng đòi quyền'};
-var SAO_Y={'Thiên Bồng':'sao mạo hiểm, liều và biến động','Thiên Nhuế':'sao bệnh tật, trì trệ, cần chăm gốc','Thiên Xung':'sao xung động, nhanh, hợp hành động dứt khoát','Thiên Phụ':'sao văn thư, học hành, người đỡ','Thiên Cầm':'sao trung chính, giữ trục','Thiên Tâm':'sao y dược, mưu trí, người quyết sáng','Thiên Trụ':'sao phá hoại, miệng lưỡi, tranh chấp','Thiên Nhậm':'sao gánh vác, bền bỉ, tài lộc chậm chắc','Thiên Anh':'sao hỏa, danh tiếng, nóng vội'};
+var SAO_Y={'Thiên Bồng':'sao biến động, cần kiểm chứng','Thiên Nhuế':'sao trì trệ, cần chăm gốc','Thiên Xung':'sao nhanh, hợp việc dứt khoát khi giấy tờ rõ','Thiên Phụ':'sao văn thư, học hành, người đỡ','Thiên Cầm':'sao trung chính, giữ trục','Thiên Tâm':'sao y dược, mưu trí, người quyết sáng','Thiên Trụ':'sao miệng lưỡi, cần nói rõ bằng giấy','Thiên Nhậm':'sao gánh vác, bền bỉ, tài lộc chậm chắc','Thiên Anh':'sao danh tiếng, cần giữ nhịp chậm'};
 var THAN_Y={'Trực Phù':'thần chủ việc, nơi quyền quyết tụ lại','Đằng Xà':'thần dây dưa, việc dễ vòng vo khó dứt','Thái Âm':'thần ẩn, hợp làm kín, nhờ người sau màn','Lục Hợp':'thần hòa hợp, hợp đàm phán, ký kết, mai mối','Bạch Hổ':'thần cứng rắn, dễ va chạm quyền lực','Huyền Vũ':'thần mờ ám, coi chừng lời hứa thiếu giấy tờ','Cửu Địa':'thần giữ, hợp thủ, tích lũy, chờ thời','Cửu Thiên':'thần bay cao, hợp mở rộng, đi xa, phô trương'};
 
 /* kiemKhach1222-1433: luan EN/ZH + dich thuat ngu ban */
@@ -194,17 +194,17 @@ function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,l
  if(hCon&&hViec&&KHAC[hCon]===hViec)diem+=1;
  if(hCon&&hViec&&KHAC[hViec]===hCon)diem-=1;
  var v=String(viec||'');
- var ab=/đường\s*A/i.test(v)&&/đường\s*B/i.test(v);
+ var ab=(/đường\s*A/i.test(v)||/(^|[\s.])A là(?=[\s,])/.test(v))&&(/đường\s*B/i.test(v)||/(^|[\s.])B là(?=[\s,])/.test(v)); /*doiB90_2147*/
  var han=(v.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/)||[])[0]||'';
  var so=function(re){var m=v.match(re);return m?parseFloat(String(m[1]).replace(',','.')):null;};
  var danh=so(/dành(?: được)?\s*([\d.,]+)\s*triệu/i);
  var gop=so(/góp\s*([\d.,]+)\s*triệu/i);
- var chia=so(/chia\s*([\d.,]+)\s*triệu/i);
+ var chia=so(/(?:hứa\s*(?:trả|chia)|chia|trả)\s*([\d.,]+)\s*triệu/i); var huaNhan=/hứa\s*trả/i.test(v)&&!/hứa\s*chia/i.test(v)?'trả':'chia'; /*doiB90_2147*/
  var chi=so(/chi cố định[^0-9]{0,24}([\d.,]+)\s*triệu/i); var chiTen='khoản chi cố định'; /* khachThuLuan0858 */
  if(chi===null){chi=so(/(?:thuê nhà|nhà con thuê|thuê)[^0-9]{0,16}([\d.,]+)\s*triệu/i); if(chi!==null)chiTen='tiền thuê nhà';}
  if(chi===null){chi=so(/trả góp[^0-9]{0,16}([\d.,]+)\s*triệu/i); if(chi!==null)chiTen='khoản trả góp';}
  var luong=so(/lương[^0-9]{0,16}([\d.,]+)\s*triệu/i);
- var benKia=(v.match(/(em chồng|chị dâu|anh rể|chị gái|em trai|anh trai|em gái|chị họ|anh họ|em họ|bạn thân|bạn học cũ|đối tác|sếp cũ)/i)||[])[1]||'phía bên kia'; benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1);
+ var benKia=(v.match(/(cậu ruột|dì ruột|mợ|thím|dượng|cậu|dì|chú|bác|cô|anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|trưởng phòng|sếp cũ|đối tác|người quen)/i)||[])[1]||'phía bên kia'; /*doiB90_2147*/ var tenCon=(v.match(/tên\s+([A-ZÀ-Ỹ][a-zà-ỹ]+)/)||[])[1]||''; var viecTen=(v.match(/mở\s+([^,.;]{3,40}?)(?:,| hứa| A là| B là|$)/i)||[])[1]||''; var defA=(v.match(/(?:đường\s*A|A)\s*(?:là|:)\s*([^.;]+)/i)||[])[1]||''; var defB=(v.match(/(?:đường\s*B|B)\s*(?:là|:)\s*([^.;]+)/i)||[])[1]||''; benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1);
  var fmt=function(n){return (Math.round(n*10)/10).toString().replace('.',',');};
  var tinh=[];
  if(danh!==null&&gop!==null&&danh>=gop){
@@ -212,16 +212,16 @@ function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,l
   if(chi) tinh.push(chiTen+' '+fmt(chi)+' triệu mỗi tháng con kể thì phần còn lại đủ khoảng '+fmt((danh-gop)/chi)+' tháng '+chiTen); /* khachThuLuan0858 */
  }
  if(luong&&chi) tinh.push('lương '+fmt(luong)+' triệu trừ '+chiTen+' '+fmt(chi)+' triệu thì mỗi tháng con còn dư '+fmt(luong-chi)+' triệu trước chi khác'); /* khachThuLuan0858 */
- var mocChia=(v.match(/chia[^.]{0,40}?từ tháng\s*(\d{1,2})\/(\d{4})/i)||[]); /* khachThuLuan0858 */
- if(gop!==null&&chia) tinh.push('lời hứa chia '+fmt(chia)+' triệu mỗi tháng'+(mocChia[1]?' từ tháng '+mocChia[1]+'/'+mocChia[2]:'')+' thì khoảng '+fmt(gop/chia)+' tháng mới hoàn đủ số tiền góp, chưa tính rủi ro');
+ var mocChia=(v.match(/(?:chia|trả)[^.]{0,40}?(?:kể từ|từ) tháng\s*(\d{1,2})\/(\d{4})/i)||[]); /*doiB90_2147*/ /* khachThuLuan0858 */
+ if(gop!==null&&chia) tinh.push('lời hứa '+huaNhan+' '+fmt(chia)+' triệu mỗi tháng'+(mocChia[1]?' từ tháng '+mocChia[1]+'/'+mocChia[2]:'')+' thì khoảng '+fmt(gop/chia)+' tháng mới hoàn đủ số tiền góp, chưa tính rủi ro');
  var cua=function(mon){return {'Sinh':'cửa tiền và sự sinh sôi','Khai':'cửa mở việc, gặp người quyết','Hưu':'cửa nghỉ, hợp chờ và dưỡng sức','Thương':'cửa buôn bán nhưng dễ va chạm phần của ai','Đỗ':'cửa đóng, việc dễ tắc','Cảnh':'cửa trình bày, dễ nói cho đẹp hơn số thật','Tử':'cửa ngưng trệ, kỵ chốt việc lớn','Kinh':'cửa lo lắng, cần nói rõ và kiểm tra giấy tờ'}[mon]||'một cửa cần con kiểm chứng bằng việc thật';};
  var p=[];
  if(ab){
   var quaNua=(danh!==null&&gop!==null&&danh>0&&gop>danh/2); /* khachThuLuan0858: gop qua nua khoan danh chot duong giu */
   var chonA=diem>=2&&!quaNua;
-  p.push('Thầy chốt: con chọn đường '+(chonA?'A':'B')+' trước. '+(chonA
-   ?'Thế bàn nghiêng về phía việc có đường đi, nhưng con chỉ gật đầu khi giấy tờ và số liệu kiểm chứng được đã nằm trong tay con'+(han?' trước ngày '+han:'')+'. Điều duy nhất làm thầy đổi chốt: tới hạn ấy mà phía bên kia chưa đưa được giấy tờ, số liệu rõ ràng thì con quay về đường B, không gia hạn bằng lời hứa miệng.'
-   :(quaNua?'Số tiền góp đã quá nửa khoản dành của con, thầy xét lại số tiền thì đường giữ tiền an toàn hơn lúc này, con giữ tiền và giữ quyền quyết trước. ':'Thế bàn chưa sáng cho việc dồn tiền lúc này, con giữ tiền và giữ quyền quyết trước. ')+'Điều duy nhất làm thầy đổi chốt: phía bên kia đưa được giấy tờ và số liệu kiểm chứng được'+(han?' trước ngày '+han:'')+', ghi rõ phần của con và cách rút ra khi việc không như hứa, khi ấy con mới xét lại đường A.'));
+  p.push('Thầy chốt: '+(tenCon?'con '+tenCon+' ':'con ')+'chọn đường '+(chonA?'A':'B')+' trước'+((chonA?defA:defB)?' ('+(chonA?defA:defB).trim()+')':'')+(viecTen?' trong việc mở '+viecTen.trim()+' với '+benKia:'')+'. '+(chonA
+   ?'Thế bàn nghiêng về phía việc có đường đi, nhưng con chỉ gật đầu khi giấy tờ và số liệu kiểm chứng được đã nằm trong tay con'+(han?' trước ngày '+han:'')+'. Điều duy nhất làm thầy đổi chốt: tới hạn ấy mà '+benKia+' chưa đưa được giấy tờ ghi rõ số tiền, mức '+huaNhan+' và đường rút vốn thì con quay về đường B, không gia hạn bằng lời hứa miệng.'
+   :(quaNua?'Số tiền góp đã quá nửa khoản dành của con, thầy xét lại số tiền thì đường giữ tiền an toàn hơn lúc này, con giữ tiền và giữ quyền quyết trước. ':'Thế bàn chưa sáng cho việc dồn tiền lúc này, con giữ tiền và giữ quyền quyết trước. ')+'Điều duy nhất làm thầy đổi chốt: '+benKia+' đưa được giấy tờ ghi rõ số tiền, mức '+huaNhan+', ngày bắt đầu và đường rút vốn'+(danh!==null?', và khoản góp giảm còn không quá '+fmt(danh/2)+' triệu (không quá nửa tiền con dành)':'')+(han?' trước ngày '+han:'')+', ghi rõ phần của con và cách rút ra khi việc không như hứa, khi ấy con mới xét lại đường A.'));
  }else{
   p.push('Kết luận trước (bàn này không chắc 100%, thầy luận tối đa theo thế bàn): '+(diem>=2
    ?'việc con hỏi có đường đi, nhưng con chỉ tiến khi điều kiện kiểm chứng được đã rõ trước lúc gật đầu.'
@@ -229,18 +229,18 @@ function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,l
    :'việc con hỏi ở thế giằng co, được hay không nằm ở điều kiện con đặt ra, không nằm ở lời hứa của bên kia.'));
  }
  if(tinh.length) p.push('Thầy tính bằng đúng số con kể: '+tinh.join('; ')+'. Con nhìn các con số ấy trước khi nghe bất kỳ lời hứa nào, vì đó là phần con thật sự đặt lên bàn.');
- p.push('Phía con đang ở '+cua(ngay.mon)+'. '+(KHAC[hCon]===hViec
+ p.push('Phía con ở cung '+b.canNgayCung+', '+cua(ngay.mon)+', '+(SAO_Y[ngay.sao]||'sao cần kiểm chứng bằng việc thật')+' (tên riêng trong bảng chi tiết, con không cần nhớ). '+(KHAC[hCon]===hViec
   ?'Thế của con chủ động hơn phía việc, con giữ được quyền quyết nếu con không để ai thúc ép.'
   :KHAC[hViec]===hCon?'Phía việc đang ép thế của con, con càng phải giữ tiền, giữ giấy tờ và không trả lời khi đang bị thúc.'
   :'Thế của con và phía việc ngang nhau, bên nào có giấy tờ rõ hơn thì bên ấy giữ quyền quyết.'));
- p.push('Phía việc và '+benKia+' đang ở '+cua(gio.mon)+'. Nhịp việc lúc này là '+cua(b.trucSu)+(ab&&!chonA?'; cửa ấy là đường lui để con kiểm tra kỹ trước hạn, không phải dấu hiệu gật đầu góp tiền ngay':'')+', nên con quay về giấy tờ, con số và ngày hẹn cụ thể, không quyết chỉ bằng cảm xúc hay lời trình bày.'); /* khachThuLuan0138 */
- p.push('Việc con làm tiếp'+(han?' trước ngày '+han:'')+': một, yêu cầu phía bên kia đưa giấy tờ và số liệu kiểm tra được, ghi rõ phần của con; hai, viết điều kiện được và chưa được thành con số của chính con; ba, chưa đủ hai điều trên thì con giữ phương án hiện tại, không dồn hết tiền vào một phía.');
+ p.push('Phía việc'+(viecTen?' mở '+viecTen.trim():'')+' và '+benKia+' ở cung '+b.canGioCung+', '+cua(gio.mon)+', '+(SAO_Y[gio.sao]||'sao cần kiểm chứng bằng việc thật')+'. Nhịp việc lúc này là '+cua(b.trucSu)+(ab&&!chonA?'; cửa ấy là đường lui để con kiểm tra kỹ trước hạn, không phải dấu hiệu gật đầu góp tiền ngay':'')+', nên con quay về giấy tờ, con số và ngày hẹn cụ thể, không quyết chỉ bằng cảm xúc hay lời trình bày.'); /* khachThuLuan0138 */
+ p.push('Việc con làm tiếp: hôm nay con nhắn '+benKia+' xin giấy tờ và bảng thu chi bằng văn bản; trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; '+(han?'trước ngày '+han:'trước hạn con nêu')+' con trả lời một đường cho rõ. Câu con nói được ngay: “'+(benKia.charAt(0).toUpperCase()+benKia.slice(1))+' cho con xem giấy ghi số tiền, mức '+huaNhan+' và cách rút vốn trước '+(han||'hạn con phải trả lời')+', chưa có giấy con chưa góp được.”'); /*doiB90_2147*/
  p.push('Dấu hiệu luận đúng: '+(ab&&!chonA
-   ?'tới '+(han?'ngày '+han:'hạn con đặt')+' phía bên kia vẫn chưa đưa được giấy tờ, số liệu rõ ràng, hoặc cứ thúc con trả lời trước khi con kịp kiểm tra.'
-   :'phía bên kia đưa được cam kết có giấy tờ, con số và ngày hẹn rõ ràng đúng như đã hứa.')
+   ?'tới '+(han?'ngày '+han:'hạn con đặt')+' '+benKia+' vẫn chưa đưa đủ bốn mục trên giấy (số tiền, mức '+huaNhan+', ngày bắt đầu, đường rút vốn)'+(danh!==null?', hoặc khoản góp vẫn quá '+fmt(danh/2)+' triệu':'')+', đó là dấu giữ đường B.'
+   :benKia+' đưa đủ bốn mục trên giấy đúng như đã hứa.')
   +' Dấu hiệu luận sai: '+(ab&&!chonA
-   ?'phía bên kia đưa đủ giấy tờ, số liệu minh bạch và giữ đúng mọi mốc đã hẹn ngay từ đầu, khi ấy con báo lại để thầy xem lại bàn.'
-   :'tới hạn phía bên kia vẫn chưa đưa được giấy tờ, số liệu rõ ràng như đã hứa, khi ấy con báo lại để thầy xem lại bàn.')); /* khachThuLuan0858 */
+   ?benKia+' đưa đủ bốn mục trên giấy và khoản góp giảm còn mức con chịu được, khi ấy con báo lại để thầy xem lại bàn, thầy không giữ chốt cũ.'
+   :'tới hạn '+benKia+' vẫn chưa đưa đủ bốn mục trên giấy như đã hứa, khi ấy con dừng lại và báo thầy xem lại bàn.')); /* khachThuLuan0858 */
  p.push('Thầy hỏi con một điều: trong việc này, người giữ quyền quyết cuối là ai, và '+benKia+' đã hứa điều gì có thể kiểm chứng được bằng giấy tờ'+(han?' trước ngày '+han:'')+'?'); /* khachThuLuan0138 */
  return p;}
 root.KyMon={lapBan:lapBan,luan:luan,CUNG:CUNG,dich:dich};

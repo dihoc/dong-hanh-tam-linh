@@ -241,12 +241,14 @@ function readingText(){
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 function renderReading(){
  /*khachThuLuan2044: ban ba loi thuong + tinh so + dau dung/sai tat dinh*/
- function thuong2044(t){return String(t||"").replace(/là phúc khí, con có hậu vận tốt nếu biết giữ gìn/g,"là nét nhìn thấy rõ trong ảnh").replace(/hậu vận sẽ mỉm cười với con/g,"con giữ được nền tiền vững cho những năm sau").replace(/Hậu vận và sức bền/g,"Những năm sau và sức bền").replace(/hậu vận/g,"những năm sau").replace(/phúc khí/g,"nét đầy đặn").replace(/cả nể tình thân/g,"ngại mất lòng người thân").replace(/cả nể/g,"ngại mất lòng").replace(/những canh bạc kinh doanh/g,"việc góp tiền chưa rõ giấy tờ").replace(/chứng tỏ con đang có sức khỏe tốt/g,"thầy chỉ nhìn nét ngoài trong ảnh");}
+ function thuong2044(t){t=String(t||"").replace(/\/\*[^*]*\*\//g,"")
+  .split(/(?<=[.!?])\s+/).filter(function(x){return !/(cho thấy con là người|cho thấy con có|thể hiện (sự|ý chí|tính cách)|là nét của người|là dấu hiệu tốt cho|hợp với việc làm chủ|có khả năng chịu áp lực|biết cách giữ tiền|kiểm soát chi tiêu rất tốt|tư duy logic|ham học hỏi|tâm trí minh mẫn|sức khỏe tốt|đủ sức khỏe|minh mẫn|nể nang|cả nể|dễ gần, tạo được niềm tin|biết giữ lời|ổn định của gia đạo|bền bỉ về sau)/.test(x);}).join(" "); /*doiB90_2147: chi ghi net nhin thay, khong suy tinh cach/suc khoe tu anh*/
+ return t.replace(/là phúc khí, con có hậu vận tốt nếu biết giữ gìn/g,"là nét nhìn thấy rõ trong ảnh").replace(/hậu vận sẽ mỉm cười với con/g,"con giữ được nền tiền vững cho những năm sau").replace(/Hậu vận và sức bền/g,"Những năm sau và sức bền").replace(/hậu vận/g,"những năm sau").replace(/phúc khí/g,"nét đầy đặn").replace(/cả nể tình thân/g,"ngại mất lòng người thân").replace(/cả nể/g,"ngại mất lòng").replace(/những canh bạc kinh doanh/g,"việc góp tiền chưa rõ giấy tờ").replace(/chứng tỏ con đang có sức khỏe tốt/g,"thầy chỉ nhìn nét ngoài trong ảnh");}
  reading.summary=thuong2044(reading.summary);reading.opening=thuong2044(reading.opening);reading.closing=thuong2044(reading.closing);
  reading.sections.forEach(function(x){x.title=thuong2044(x.title);x.body=thuong2044(x.body).replace(/\s*Tính bằng số thật[^.]*\./g,"").replace(/\s*Dấu hiệu luận đúng:[\s\S]*$/,"");});/*khachThuLuan2044 ban ba*/
  var dau2044="";
  (function(){var st=((document.getElementById("palmText")||{}).value||"");
-  if(!/đường\s*A/i.test(st)||!/đường\s*B/i.test(st))return;
+  if(!(/đường\s*A/i.test(st)||/(^|[\s.])A là(?=[\s,])/.test(st))||!(/đường\s*B/i.test(st)||/(^|[\s.])B là(?=[\s,])/.test(st)))return; /*doiB90_2147*/
   if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|số tiền/i.test(st))return;/*chiTayNhanTuong2105: chi ban tien khi khach tu hoi tien*/
   reading.summary=reading.summary.replace(/\s*Dấu hiệu luận đúng:[\s\S]*$/,"");/*khachThuLuan2044: bo dau may chu dao chieu, the tat dinh thay*/
   function num(re){var m=st.match(re);return m?parseFloat(m[1].replace(",",".")):null;}
@@ -257,17 +259,22 @@ function renderReading(){
       luong=num(/lương[^0-9]{0,16}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i),
       hua=num(/hứa(?:\s+trả|\s+chia)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i),
       han=(st.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con phải trả lời",
-      ben=(st.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1]||"phía bên kia";
+      ben=(st.match(/(cậu ruột|dì ruột|mợ|thím|dượng|cậu|dì|chú|bác|cô|anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|trưởng phòng|sếp cũ|đối tác|người quen)/i)||[])[1]||'phía bên kia'; /*doiB90_2147*/
   ben=ben.charAt(0).toLowerCase()+ben.slice(1);
   var tinh=[];
   if(danh&&gop){tinh.push("khoản góp "+fmt(gop)+" triệu là "+fmt(gop/danh*100)+"% của "+fmt(danh)+" triệu con dành được, góp xong con còn "+fmt(danh-gop)+" triệu");
    if(chi)tinh.push("số còn lại đủ khoảng "+fmt((danh-gop)/chi)+" tháng chi cố định "+fmt(chi)+" triệu");
    if(luong&&chi)tinh.push("lương "+fmt(luong)+" triệu trừ chi cố định còn dư "+fmt(luong-chi)+" triệu một tháng");
    if(hua)tinh.push("mức hứa "+fmt(hua)+" triệu một tháng thì khoảng "+fmt(gop/hua)+" tháng mới hoàn đủ vốn góp, chưa kể tháng nào chậm");}
+  var quaNua2044=danh&&gop&&gop>danh/2, chot2044=quaNua2044?"B":"A";
+  var huaNhan2044=/hứa\s*trả/i.test(st)&&!/hứa\s*chia/i.test(st)?"trả":"chia";
+  reading.question="Trước "+han+", điều gì phía "+ben+" chưa đưa ra giấy cho con kiểm?"; /*doiB90_2147*/
   dau2044='<div class="palmCard" data-khach-thu-luan-2044="1"><p style="font-size:18px;line-height:1.75;color:#2b2118">'
+   +"Thầy chốt: con chọn đường "+chot2044+" trước"+(quaNua2044?" — giữ tiền, chưa góp khi khoản góp còn quá nửa tiền con dành":" — đi tiếp khi giấy tờ rõ ràng")+". Thầy chốt theo số tiền con kể, không suy tính cách hay sức khỏe từ khuôn mặt. Điều kiện duy nhất làm thầy đổi chốt: trước "+esc(han)+", "+esc(ben)+(quaNua2044?" đưa đủ giấy ghi rõ số tiền, mức "+huaNhan2044+", ngày bắt đầu và đường rút vốn, và khoản góp giảm còn không quá "+fmt(danh/2)+" triệu":" không đưa được giấy ghi rõ số tiền, mức "+huaNhan2044+", ngày bắt đầu và đường rút vốn")+"; thiếu một điều thì con giữ nguyên đường "+chot2044+". "
    +(tinh.length?("Thầy tính lại bằng số con kể: "+esc(tinh.join("; ")+". ")): "")
    +"Dấu hiệu luận đúng: trước "+esc(han)+", "+esc(ben)+" chưa đưa giấy ghi rõ số tiền, mức chia và ngày bắt đầu kèm đường rút vốn, thì con giữ nguyên chốt của thầy ở trên.</p>"
-   +'<p style="font-size:18px;line-height:1.75;color:#2b2118">Dấu hiệu luận sai: trước '+esc(han)+", "+esc(ben)+" đưa đủ giấy tờ ấy và khoản góp giảm xuống mức con còn giữ được dự phòng vững, thì chốt cũ không còn đúng nữa, con quay lại để thầy tính lại trước khi trả lời.</p></div>";
+   +'<p style="font-size:18px;line-height:1.75;color:#2b2118">Dấu hiệu luận sai: trước '+esc(han)+", "+esc(ben)+" đưa đủ giấy tờ ấy"+(quaNua2044?" và khoản góp giảm còn không quá "+fmt(danh/2)+" triệu":"")+", thì chốt cũ không còn đúng nữa, con quay lại để thầy tính lại trước khi trả lời.</p>"
+   +'<p style="font-size:18px;line-height:1.75;color:#2b2118">Việc con làm tiếp: hôm nay con nhắn '+esc(ben)+' xin giấy tờ và bảng thu chi bằng văn bản; trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; trước '+esc(han)+' con trả lời một đường cho rõ. Câu con nói được ngay: “'+esc(ben.charAt(0).toUpperCase()+ben.slice(1))+' cho con xem giấy ghi số tiền, mức '+huaNhan2044+' và cách rút vốn trước '+esc(han)+', chưa có giấy con chưa góp được.”</p></div>'; /*doiB90_2147*/
  })();
  var chips=reading.sections.map(function(s,i){return '<button type="button" data-sec="'+i+'">'+esc(s.title)+'</button>'}).join("");
  var secs=reading.sections.map(function(s,i){
@@ -280,7 +287,7 @@ function renderReading(){
  result.innerHTML=
   '<div class="palmSum"><p>'+esc(handLine+reading.opening)+'</p><p><b>Thầy tóm tắt cho con:</b> '+esc(reading.summary)+'</p></div>'
   +'<div class="palmProg"><i id="palmProgBar"></i></div>'
-  +'<div class="palmChips">'+chips+'</div>'+secs+dau2044/*khachThuLuan2044*/
+  +dau2044+'<div class="palmChips">'+chips+'</div>'+secs/*khachThuLuan2044 doiB90_2147*/
   +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'+esc(reading.closing)+'</p>'
   +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>Thầy hỏi con:</b> '+esc(reading.question)+'</p></div>'
   +'<div class="palmCard" id="palmFu"><h2>Con muốn hỏi thầy thêm không?</h2>'

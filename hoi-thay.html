@@ -520,11 +520,15 @@ function dhAB2115(story,text,cleanOnly2115){
  if(chi===null){chi=num(/(?:tiền nhà|thuê nhà|tiền thuê)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);chiNhan=/thuê/i.test(story)?"tiền thuê nhà":"tiền nhà";}
  var hua=num(/hứa\s*(trả|chia)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
  var huaNhan=/hứa\s*chia/i.test(story)&&!/hứa\s*trả/i.test(story)?"chia":"trả";
- var ben=(story.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1]||"phía bên kia";
+ var ben=(story.match(/(cậu ruột|dì ruột|mợ|thím|dượng|cậu|dì|chú|bác|cô|anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|trưởng phòng|sếp cũ|đối tác|người quen)/i)||[])[1]||'phía bên kia'; /*doiB90_2147*/
  ben=ben.charAt(0).toLowerCase()+ben.slice(1);
  var hanM=story.match(/(?:trả lời trước|phải xong trước|hạn[^0-9]{0,40}trước|trước ngày)\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);/*khachThuLuan2128b*/
  var han=hanM?hanM[1]:((story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con nêu");
  text=text.replace(/trước trước/g,"trước").replace(/phía bên kia chưa xác nhận/g,ben+" chưa xác nhận");/*khachThuLuan2128b*/
+ text=text.replace(/Thầy chốt: con chọn đường A trước hoặc Thầy chốt: con chọn đường B trước\?\s*/g,"")
+  .replace(/\((?:\d+(?:[.,]\d+)?\s*triệu[,\s]*)+\)/g,"")
+  .replace(/\n\nĐiều kiện duy nhất làm thầy đổi chốt:[^\n]*(?=\n\n|$)/g,""); /*doiB90_2147: mot chot, mot dieu kien o the tat dinh*/
+ if(ben!=="phía bên kia")text=text.split("phía bên kia").join(ben);
  /* nhan dung loi ke */
  if(chiNhan==="chi cố định")text=text.replace(/tiền thuê nhà/g,"chi cố định").replace(/trừ thuê nhà/g,"trừ chi cố định");
  if(huaNhan==="trả")text=text.replace(/lời hứa chia/g,"lời hứa trả").replace(/chậm chia/g,"chậm trả");
@@ -551,6 +555,7 @@ function dhAB2115(story,text,cleanOnly2115){
  text=text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
    var dm=s.match(/(?:tháng\s*\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/g)||[];
+   if(/Phương án ngày|Giờ gợi ý|chọn ngày .* trước, ngày .* dự phòng|ngày .* là ngày thầy chọn trước/.test(s))return true; /*doiB90_2147*/
    return dm.every(function(d){return story.indexOf(d.replace(/^tháng\s*/,""))>=0||story.indexOf(d)>=0;});
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
@@ -576,7 +581,7 @@ function dhAB2115(story,text,cleanOnly2115){
  var chotB=/chọn đường B|giữ tiền|giữ số tiền/i.test(text)||quaNua;
  if(quaNua)text=text.replace(/Thầy chốt: [Cc]on chọn ngày (\d{1,2}\/\d{1,2}\/\d{4}) trước, ngày (\d{1,2}\/\d{1,2}\/\d{4}) để dự phòng\./,"Nếu điều kiện đổi chốt đủ giấy tờ trước "+han+" thì ngày $1 là ngày thầy chọn trước để ký, ngày $2 để dự phòng; chưa đủ giấy tờ thì con chưa ký vào hai ngày ấy.");/*khachThuLuan2128b*/
  text=text.replace(/Thầy sẽ đổi chốt nếu[^.\n]*\./,"").replace(/Thầy chỉ thay đổi chốt nếu[^.\n]*\./,"");/*khachThuLuan2128b: mot dieu kien doi duy nhat o the chot*/
- if(chotB&&text.slice(0,500).indexOf("đường B")<0)text="Thầy chốt cho con: con chọn đường B — giữ tiền tiết kiệm, chưa góp "+fmt(gop)+" triệu với "+ben+" lúc này. "+"Điều kiện duy nhất để thầy đổi chốt: trước "+han+", "+ben+" đưa đủ "+giayTxt2149+" xác nhận bằng văn bản đúng điều kiện con đã kể"+(quaNua?" và khoản góp giảm còn không quá nửa số tiền con dành được":"")+"; thiếu một điều thì con giữ nguyên đường B.\n\n"+text;/*khachThuLuan2128b*/
+ if(chotB&&(quaNua||text.slice(0,500).indexOf("đường B")<0)) /*doiB90_2147*/text="Thầy chốt cho con: con chọn đường B — giữ tiền tiết kiệm, chưa góp "+fmt(gop)+" triệu với "+ben+" lúc này. "+"Điều kiện duy nhất để thầy đổi chốt: trước "+han+", "+ben+" đưa đủ "+giayTxt2149+" xác nhận bằng văn bản đúng điều kiện con đã kể"+(quaNua?" và khoản góp giảm còn không quá nửa số tiền con dành được (không quá "+fmt(danh/2)+" triệu)":"")+"; thiếu một điều thì con giữ nguyên đường B.\n\n"+text;/*khachThuLuan2128b*/
  else if(!/Thầy chốt/i.test(text))text="Thầy chốt: con chọn đường "+(chotB?"B":"A")+" trước.\n\n"+text;
  var pieces=[];
  function has(v){return text.indexOf(v)>=0;}
@@ -589,16 +594,16 @@ function dhAB2115(story,text,cleanOnly2115){
  pieces.push("đi đường B con giữ nguyên "+fmt(danh)+" triệu và lương dư mỗi tháng vẫn nguyên");/*doiE2149*/
  if(pieces.length)add.push("Thầy tính theo số con kể: "+pieces.join("; ")+".");
  if(!/đổi chốt/i.test(text)||(quaNua&&!/không quá nửa/i.test(text)))
-  add.push("Điều duy nhất làm thầy đổi chốt: trước "+han+", "+ben+" đưa đủ "+giayTxt2149+" xác nhận bằng văn bản đúng điều kiện con đã kể"+(quaNua?" và khoản góp giảm còn không quá nửa số tiền con dành được":"")+"; thiếu một điều thì giữ nguyên chốt này.");
+  add.push("Điều duy nhất làm thầy đổi chốt: trước "+han+", "+ben+" đưa đủ "+giayTxt2149+" xác nhận bằng văn bản đúng điều kiện con đã kể"+(quaNua?" và khoản góp giảm còn không quá nửa số tiền con dành được (không quá "+fmt(danh/2)+" triệu)":"")+"; thiếu một điều thì giữ nguyên chốt này.");
  if(!/Việc con làm xong trước|Việc cần xong trước/i.test(text)||(giay2149.length&&text.indexOf(giay2149[0])<0))
-  add.push("Việc con làm xong trước "+han+": xin "+ben+" "+giayTxt2149+" ghi rõ số tiền góp, hứa "+huaNhan+" thế nào từ tháng nào, thời hạn và điều kiện rút lui khi việc chậm; con tự tính lại phần còn lại sau khi góp, chưa đủ các điều ấy thì trả lời giữ đường "+(chotB?"B":"A")+" trước hạn, chưa chuyển tiền.");/*doiE2149*/
+  add.push("Việc con làm tiếp: hôm nay con nhắn "+ben+" xin giấy tờ và bảng thu chi bằng văn bản; trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; trước "+han+" con trả lời một đường cho rõ. Câu con nói được ngay: “"+(ben.charAt(0).toUpperCase()+ben.slice(1))+" cho con xem giấy ghi số tiền, mức "+huaNhan+" và cách rút vốn trước "+han+", chưa có giấy con chưa ký được.”"); /*doiB90_2147*/
  /* mot cap dau duy nhat, dung chieu chot, neo han + ben kia */
  text=text.replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"");
  var dauDung=chotB
-  ?"Dấu hiệu luận đúng: trước "+han+", "+ben+" chưa đưa đủ "+giayTxt2149+" như điều kiện trên"+(quaNua?" hoặc khoản góp vẫn quá nửa tiền con dành":"")+", nên giữ tiền là đúng."
+  ?"Dấu hiệu luận đúng: trước "+han+", "+ben+" chưa đưa đủ "+giayTxt2149+" như điều kiện trên"+(quaNua?" hoặc khoản góp vẫn quá nửa tiền con dành (quá "+fmt(danh/2)+" triệu)":"")+", nên giữ tiền là đúng."
   :"Dấu hiệu luận đúng: trước "+han+", mọi điều hứa đã rõ bằng văn bản và khoản góp vẫn trong phần con dành được, nên đi tiếp là đúng.";
  var dauSai=chotB
-  ?"Dấu hiệu luận sai: trước "+han+", "+ben+" đưa đủ "+giayTxt2149+" và điều kiện đổi chốt ở trên đã đủ"+(quaNua?" và khoản góp giảm còn không quá nửa tiền con dành":"")+", khi ấy con quay lại kể thầy nghe để đổi chốt."
+  ?"Dấu hiệu luận sai: trước "+han+", "+ben+" đưa đủ "+giayTxt2149+" và điều kiện đổi chốt ở trên đã đủ"+(quaNua?" và khoản góp giảm còn không quá nửa tiền con dành (không quá "+fmt(danh/2)+" triệu)":"")+", khi ấy con quay lại kể thầy nghe để đổi chốt."
   :"Dấu hiệu luận sai: trước "+han+", văn bản thiếu điều đã hứa hoặc khoản góp đội lên quá nửa tiền con dành, khi ấy con dừng lại, đừng chốt tiếp.";
  add.push(dauDung+" "+dauSai);
  var block=add.join("\n\n");
