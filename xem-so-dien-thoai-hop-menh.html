@@ -83,7 +83,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <button type="button" class="btn" id="sdtComboBtn" data-sdt-mo="sdtMo2020" style="border:0;cursor:pointer">Xem kỹ cho riêng con · 10 điểm</button>
 <p id="sdtComboMsg" aria-live="polite" style="font-weight:700"></p>
 <div id="sdtComboResult" aria-live="polite" data-kk1628="1" style="white-space:pre-wrap;font-size:18px;line-height:1.75"></div>
-</div></div><div data-dh-share=""></div><h2>Con hay hỏi thầy</h2><details><summary>Xem số điện thoại hợp mệnh ở đây có mất phí không?</summary><p>Lượt đầu miễn phí. Nếu con muốn hỏi thầy thêm, con dùng 10 điểm.</p></details><details><summary>Số chưa hợp thì con có phải đổi số ngay không?</summary><p>Không cần đổi vội. Con đọc gợi ý trước rồi tự cân nhắc, vì đổi số còn nhiều việc đi kèm.</p></details>
+</div></div><div data-dh-share="" hidden style="display:none"></div><!--khachThuLuan1958: chia se chi sau ket qua--><h2>Con hay hỏi thầy</h2><details><summary>Xem số điện thoại hợp mệnh ở đây có mất phí không?</summary><p>Lượt đầu miễn phí. Nếu con muốn hỏi thầy thêm, con dùng 10 điểm.</p></details><details><summary>Số chưa hợp thì con có phải đổi số ngay không?</summary><p>Không cần đổi vội. Con đọc gợi ý trước rồi tự cân nhắc, vì đổi số còn nhiều việc đi kèm.</p></details>
 </main><footer>Lắng nghe · Luận giải · Lòng an. · <a href="baiviet/">Bài viết</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a> · <a href="hoan-tien.html">Hoàn tiền</a><p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer><script>
 /* Sự kiện ẩn danh: chỉ gửi tên sự kiện + tên trang tới api.lll.vn/event,
    không gửi nội dung con kể, không email/tên/số điện thoại.
@@ -577,7 +577,7 @@ function clearCombo(){
 function invalidate(notice){
  comboSeq++;comboConfirmedFor="";comboOpenedFor="";/*kiemKhach1519: xac nhan cu khong dung cho nhap moi*/
  confirmed="";confirmedPurpose="";
- res.hidden=true;res.innerHTML="";
+ res.hidden=true;res.innerHTML="";var nap58=document.getElementById("sdtNapCuoi1118");if(nap58)nap58.hidden=true;var sh58=document.querySelector("[data-dh-share]");if(sh58){sh58.hidden=true;sh58.style.display="none";}/*khachThuLuan1958*/
  combo.hidden=true;clearCombo();if(!notice)delete msg.dataset.stale;/*kiemKhach2214: loi sai moi thi go tiep xoa nhu cu*/
  if(notice){msg.dataset.stale="1";/*kiemKhach2214: loi bao an luan cu khong bi phim go sau xoa*/msg.style.removeProperty("color");msg.textContent=notice;msg.scrollIntoView({behavior:"smooth",block:"center"});}/*kiemKhach1108 kiemKhach1651: loi bao duoi o so phai cuon vao mat khach dang o cuoi trang*/
 }
@@ -627,7 +627,7 @@ btn.onclick=function(){
  var sum=function(t){return t.split("").reduce(function(a,c){return a+Number(c);},0);};
  var a=sum(d.slice(0,half)),b=sum(d.slice(half));
  var up=a%8||8,lo=b%8||8,moving=(a+b)%6||6;
- res.hidden=false;
+ res.hidden=false;var nap58=document.getElementById("sdtNapCuoi1118");if(nap58)nap58.hidden=false;var sh58=document.querySelector("[data-dh-share]");if(sh58){sh58.hidden=false;sh58.style.display="";}/*khachThuLuan1958*/
  res.innerHTML=renderLuan(d,a,b,up,lo,moving,confirmedPurpose,story2018);/*khachThuLuan2018*/
  combo.hidden=false;
  var restored=sdtRestoreOpened(d);
