@@ -241,7 +241,7 @@ body.kb .composer{bottom:0!important}
 
   <form class="composer" id="form">
     <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Tell the teacher one matter, for example: will I find a job next month?" aria-label="Tell the teacher"></textarea>
-    <button class="big" id="send" type="submit" aria-label="Send" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Send</button>
+    <button class="big" id="send" type="submit" aria-label="Send, first turn free" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Send · First turn free</button>
   </form>
   <p id="composerMsg" aria-live="polite"></p><script>/*khachThuLuan0018: khong bao gio gui native tai lai trang xoa loi ke; o trong bao loi tai cho; script chinh chua san sang thi giu loi ke va tu gui lai khi san sang; o ke tu cao theo chu (thay khachThuLuan2326)*/var __dhForm0018=document.getElementById("form"),__dhInput0018=document.getElementById("input"),__dhCho0018=0;
 function __dhMsg0018(t){var m=document.getElementById("composerMsg");if(m){m.style.color="#A33E22";m.textContent=t;}}
@@ -264,7 +264,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <button id="replayBtn" type="button" style="display:none">🔊 Hear the teacher</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
   <div data-dh-share="Calm Heart Guidance — one free fortune stick every day:" style="max-width:640px;margin:18px auto;padding:0 16px"></div><!--khachThuLuan1458: share + top-up right after the result, not inside the folded section-->
   <p style="margin:10px auto;max-width:640px;padding:0 16px;box-sizing:border-box"><!--khachThuLuan1638--><a class="dh-nap-cuoi" href="/en/diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Top up</a></p>
-  <details class="gonPhu" id="viecKhac"><summary>More: sign in, your day today, privacy</summary>
+  <script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"});}catch(e){}send.textContent=paid?"Send · follow-up 10 points":"Send · First turn free";send.setAttribute("aria-label",paid?"Send follow-up, 10 points per turn":"Send, first turn free");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script><details class="gonPhu" id="viecKhac"><summary>More: sign in, your day today, privacy</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Sign in so the teacher remembers you</button>
     <button id="todayBtn" type="button" aria-expanded="false" aria-controls="todayBox">Your day today</button>
