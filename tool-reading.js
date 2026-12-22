@@ -48,7 +48,7 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
  /* go khoi bo sung mau tien cua may chu + dau cu + moc chung bay ngay/hai tuan khi con da neu han */
  text=text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
-   return !/Thầy chốt lại cho rõ|chốt tiền|tiến thêm tiền|không tiến thêm|văn bản đúng điều kiện|phía bên kia xác nhận bằng văn bản|chưa xác nhận bằng văn bản|Dấu hiệu luận (đúng|sai):|ai đỡ, ai cản, ai quyết/i.test(s);
+   return !/Thầy chốt lại cho rõ|chốt tiền|tiến thêm tiền|không tiến thêm|văn bản đúng điều kiện|xác nhận bằng văn bản|tin nhắn hoặc văn bản|Dấu hiệu luận (đúng|sai):|ai đỡ, ai cản, ai quyết/i.test(s);
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
  var hanM=story.match(/trước(?: ngày)?\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
@@ -68,7 +68,8 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
  if(!/Thầy chốt/i.test(text))text="Thầy chốt: con chọn đường "+chot+" trước.\n\n"+text;
  var add="Việc con làm xong trước "+han+": con nhắn "+ben+" xác nhận rõ con chọn đường "+chot+", để "+ben+" chủ động sắp xếp phần việc phía ấy; chưa nhắn thì việc vẫn treo, con đừng để qua hạn mới trả lời."
   +"\n\nDấu hiệu luận đúng: trước "+han+", "+ben+" xác nhận lại được lịch và phần việc như con đã kể, nên đường "+chot+" đi được. Dấu hiệu luận sai: trước "+han+", "+ben+" báo lịch hoặc điều kiện đã đổi khác hẳn điều con kể, khi ấy thầy đổi chốt sang đường "+conLai+", con quay lại kể thầy nghe dữ kiện mới."
-  +"\n\nĐiều duy nhất làm thầy đổi chốt là dữ kiện mới ấy trước "+han+"; chưa có dữ kiện mới thì con giữ nguyên đường "+chot+".";
+  +"\n\nĐiều duy nhất làm thầy đổi chốt là dữ kiện mới ấy trước "+han+"; chưa có dữ kiện mới thì con giữ nguyên đường "+chot+"."/*doiD2130b*/
+  +"\n\nThầy hỏi con: trước "+han+", "+ben+" đã trả lời rõ chưa, và điều gì mới làm con đổi ý?";
  return text+"\n\n"+add;
 }
 function dhAB2115(story,text,cleanOnly2115){
@@ -101,6 +102,8 @@ function dhAB2115(story,text,cleanOnly2115){
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
  text=text.replace(/Người quyết định là [^,.\n]+/g,"Người quyết định là con")
+          .replace(/Ai quyết: [^.\n]+\./g,"Ai quyết: con là người quyết chọn đường nào.")/*doiD2130b*/
+          .replace(/Ai đỡ: Chưa có người đỡ[^.\n]*\.\s*/g,"")
           .replace(/người quyết là [^,.\n]+/g,"người quyết là con");
  /* dieu kien doi bia (hoan tra/6 thang khach chua ke) go khoi cau chot */
  text=text.replace(/,\s*trừ khi[^.\n]*(hoàn trả|6 tháng|sáu tháng)[^.\n]*/i,"");
@@ -172,7 +175,7 @@ function render(data){
    (function(){try{
      var story2115=String(opts.contextText||"");
      if(!/đường\s*a/i.test(story2115))return;
-     function clean2115(s){return dhAB2115(story2115,s+"\n\nDấu hiệu luận đúng: x. Dấu hiệu luận sai: y.").replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"").trim();}
+     function clean2115(s){return dhAB2115(story2115,s+"\n\nDấu hiệu luận đúng: x. Dấu hiệu luận sai: y.",true)/*doiD2130b*/.replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"").trim();}
      var all2115=[reading.opening,reading.summary].concat(reading.sections.map(function(s){return s.title+"\n"+s.body;})).concat([reading.closing,"Thầy hỏi con: "+reading.question]).join("\n\n");
      var fixed2115=dhAB2115(story2115,all2115);
      reading.opening=clean2115(reading.opening);reading.summary=clean2115(reading.summary);
