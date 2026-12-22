@@ -120,7 +120,7 @@ function dhSach95(s){return String(s||"").replace(/\/\*[\s\S]*?\*\//g," ").repla
 function dhGiay95(t){
  var seg=String(t||"").split("Việc con đang cân nhắc:").pop();
  var head="(?:giấy chứng nhận|giấy đăng ký|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng dự toán|bảng kê|bản kê|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
- var re=new RegExp(head+"(?:\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+){0,12}","gi");
+ var re=new RegExp(head+"(?:\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:[-–][0-9A-Za-zÀ-ỹ]+)*){0,12}","gi");
  var out=[],m;
  while((m=re.exec(seg))!==null){
   var g=dhSach95(m[0]).replace(/\s+(?:rồi|trước|để|kèm|ghi).*$/,"").trim();
@@ -209,6 +209,7 @@ function dhAssertBaLa95(text,ctx){
  if((x.split(ctx.ben).length-1)<3)v.push("ben-kia-3");
  if(ctx.han&&(x.split(ctx.han).length-1)<3)v.push("han-3");
  ctx.giay.forEach(function(g){if(/\s+và\s+(giấy|bảng|bản|sổ|hợp đồng|biên bản|báo giá)/.test(g))v.push("giay-gop:"+g);
+  var _storyLow95=String(ctx.story||"").toLowerCase();if(_storyLow95.indexOf(g.toLowerCase())<0)v.push("giay-khong-nguyen-van:"+g);if(_storyLow95.indexOf(g.toLowerCase()+"-")>=0||_storyLow95.indexOf(g.toLowerCase()+"–")>=0)v.push("giay-cat-gach-noi:"+g);/*giacMoConSoTren95v2_0640g*/
   var n=x.split(g).length-1;
   if(n<3||n>5)v.push("giay-count:"+g+"="+n);
   ["Điều kiện duy nhất","Dấu hiệu luận đúng:","Việc con làm tiếp"].forEach(function(mark){
@@ -428,7 +429,7 @@ function dhTheBaLa95(story,cards){
  }
  return{chot:chot,paras:paras,ben:ben,han:han,opening:opening,summary:summary,closing:closing,question:question,sugs:sugs,violations:viol,ctx:ctx};
 }
-/*giacMoConSoTren95_0630: the giac mo + con so tat dinh phia trang - ap ho Tarot/Xin xam >95 (the chot calc du, giay nguyen van x5 dieu kien/dau dung/dau sai/viec/cau hoi, hai duong re theo chot, dieu kien B so moi, mot cau khong chac 100% + dong AI, assert render cam khuon loi/marker/thuat ngu/gan tam ly); giac mo nghia rieng hinh mo + chi tiet con ke soi ca, khong nhiem giay vao hinh mo, khong gan tam ly qua mo, khong tom tat ba la; con so tinh dung duong doi mot cach duy nhat giu 11/22/33 + so nam/thang kem thang nam duong lich hien tai, khong thang ca nhan doc thanh thang duong, khong chang bia, khong gan bao dung/om dom/phan tam. Khong A/B tien/phu dinh tien giu duong cu.*/
+/*giacMoConSoTren95v2_0640: the giac mo + con so tat dinh phia trang - ap ho Tarot/Xin xam >95 (the chot calc du, giay nguyen van x5 dieu kien/dau dung/dau sai/viec/cau hoi, hai duong re theo chot, dieu kien B so moi, mot cau khong chac 100% + dong AI, assert render cam khuon loi/marker/thuat ngu/gan tam ly); giac mo nghia rieng hinh mo + chi tiet con ke soi ca, khong nhiem giay vao hinh mo, khong gan tam ly qua mo, khong tom tat ba la; con so tinh dung duong doi mot cach duy nhat giu 11/22/33 + so nam/thang kem thang nam duong lich hien tai, khong thang ca nhan doc thanh thang duong, khong chang bia, khong gan bao dung/om dom/phan tam. Khong A/B tien/phu dinh tien giu duong cu.*/
 function dhParse95(story){
  if(typeof _worldTR!=="undefined"&&_worldTR!=="vi")return null;
  var t=String(story||"");
@@ -552,6 +553,9 @@ function dhAssertMoSo95(text,ctx){
  if(ctx.viec&&x.indexOf(ctx.viec)<0)v.push("viec-dung-ten");
  var _q=(x.match(/[^?\n]*\?/g)||[]).pop()||"";
  ctx.giay.forEach(function(g){if(/\s+và\s+(giấy|bảng|bản|sổ|hợp đồng|biên bản|báo giá)/.test(g))v.push("giay-gop:"+g);
+  var _storyLow=String(ctx.story||"").toLowerCase();
+  if(_storyLow.indexOf(g.toLowerCase())<0)v.push("giay-khong-nguyen-van:"+g);
+  if(_storyLow.indexOf(g.toLowerCase()+"-")>=0||_storyLow.indexOf(g.toLowerCase()+"–")>=0)v.push("giay-cat-gach-noi:"+g);
   var n=x.split(g).length-1;
   if(n<3||n>5)v.push("giay-count:"+g+"="+n);
   [["dieu-kien",_dk],["dau-dung",_dd],["dau-sai",_ds],["viec",_vt],["cau-hoi",_q]].forEach(function(pr){
@@ -570,6 +574,13 @@ function dhAssertMoSo95(text,ctx){
   ctx.giay.forEach(function(g){if(_mpSach.indexOf(g)>=0)v.push("giay-nhiem-hinh-mo:"+g);});
   if(/giấy tờ/.test(_mpSach))v.push("giay-to-trong-hinh-mo");
   if(/cảm xúc|lòng con|áp lực|nỗi lo|lo lắng/.test(_mp))v.push("gan-tam-ly-qua-mo");
+  var _dreamLow=String(ctx.story||"").split("Việc con đang cân nhắc:")[0].toLowerCase();
+  ["mẹ","cha","bố","ông nội","bà nội","ông ngoại","bà ngoại","anh trai","chị gái","em gái","em trai","con gái","con trai","vợ","chồng","người lạ","người đàn ông","người phụ nữ","em bé"].forEach(function(ng){
+   var _re=new RegExp("(^|[^a-zà-ỹ])"+ng+"([^a-zà-ỹ]|$)");
+   if(_re.test(_dreamLow)&&_mp.toLowerCase().indexOf(ng)<0)v.push("hinh-nguoi-thieu:"+ng);});
+  if(/chìa khóa[^.,;]*(trong túi|tay con|con cầm|con giữ)|con (cầm|giữ)[^.,;]*chìa/.test(_dreamLow)){
+   if(/đường vào ấy nằm ở phía|quyền mở ấy thầy hỏi thẳng ở|chìa chưa rõ trong tay ai/.test(_mp))v.push("cua-chia-trai-chi-tiet");
+   if(_mp.indexOf("chìa đang ở phía con")<0&&_mp.indexOf("chìa khóa đang ở phía con")<0)v.push("cua-chia-thieu-phia-con");}
  }
  if(ctx.kind==="numbers"){
   var _lps=x.match(/đường đời (\d+)/g)||[];
@@ -580,6 +591,11 @@ function dhAssertMoSo95(text,ctx){
   var _tm=x.match(/Tháng (\d{1,2}) này/g)||[];
   _tm.forEach(function(m){if(+m.replace(/\D/g,"")!==ctx.curM)v.push("thang-sai-mua:"+m);});
   if(/tháng \d+ và ngày \d+ là nhịp/.test(x))v.push("thang-ngay-tran");
+  function _red(n){while(n>9&&n!==11&&n!==22&&n!==33){n=String(n).split("").reduce(function(a,ch){return a+ +ch;},0);}return n;}
+  if(ctx.py!==undefined&&ctx.pm!==_red(ctx.py+_red(ctx.curM)))v.push("so-thang-sai-phep:"+ctx.pm);
+  if(ctx.curM>9&&x.indexOf("cộng tháng dương lịch "+ctx.curM+" được "+(ctx.py+ctx.curM))>=0)v.push("so-thang-cong-tran");
+  if(ctx.pm>9&&x.indexOf("giữ nguyên số "+ctx.pm)<0)v.push("so-thang-master-thieu-giu");
+  if(ctx.py>9&&x.indexOf("giữ nguyên số "+ctx.py)<0)v.push("so-nam-master-thieu-giu");
  }
  return v;
 }
@@ -633,22 +649,40 @@ function dhHinhMo95(c){
   ["sổ sách","sổ sách","phần ghi chép con đang giữ, sổ còn nguyên là số cũ còn đối chiếu được","phần ghi chép ấy thầy đặt cạnh số thầy vừa tính, số cũ đối chiếu được thì khoản {gop} triệu mới quyết trên nền rõ"],
   ["bậc thềm","bậc thềm","ngưỡng con sắp bước qua khi trả lời, đứng ở thềm là chưa bước hẳn sang phía bên kia","ngưỡng ấy đúng là hạn {han} của con, bước qua thềm là trả lời một đường, chưa bước là còn giữ được dự phòng {conLai} triệu"],
   ["máy giặt","máy giặt","việc đang quay mà đầu vào chưa rõ, máy quay không nước là việc chạy mà chưa có gì vào thật","đầu vào của việc quay ấy chưa rõ thì khoản {gop} triệu chưa nên xuống, {ben} đưa đầu vào ra rõ {moc} mới tính tiếp"],
-  ["chìa khóa","chìa khóa","điều giữ một cánh cửa, chìa trong tay ai là quyền mở việc nằm ở phía ấy","quyền mở ấy thầy hỏi thẳng ở {ben}, chìa chưa rõ trong tay ai thì con chưa đặt khoản {gop} triệu"],
+  ["chìa khóa","chìa khóa","điều giữ một cánh cửa, chìa trong tay ai là quyền mở việc nằm ở phía ấy","{chiaSoi}"],
   ["cây cầu","cây cầu","chỗ nối hai phía của một việc, qua được nửa cầu là đường nối đã đi một nửa","đường nối ấy là phần giữa con và {ben} trong {viec}, nửa cầu còn lại là phần ghi điều đã hứa phải rõ {moc}"],
   ["cầu","cầu","chỗ nối hai phía của một việc, qua được nửa cầu là đường nối đã đi một nửa","đường nối ấy là phần giữa con và {ben} trong {viec}, nửa cầu còn lại là phần ghi điều đã hứa phải rõ {moc}"],
   ["nước","nước","phần việc đang dâng hoặc đang rút, mực nước cho biết việc đang ép tới hay đang lắng xuống","mực nước ấy thầy đối chiếu với dự phòng còn lại {conLai} triệu và hạn {han}, việc dâng tới đâu con cũng quyết theo hai số ấy"],
-  ["sông","sông","dòng việc lớn hơn sức một người, bờ bên kia là phía con đang hướng tới","bờ bên kia ấy là {viec} cùng {ben}, qua sông bằng khoản {gop} triệu thì phần đệm còn lại {conLai} triệu phải giữ nguyên"],
+  ["sông","sông","dòng việc lớn hơn sức một người, dòng chảy mạnh hay êm cho biết nhịp việc đang cuốn tới mức nào","dòng ấy thầy đặt cạnh {viec} cùng {ben}, xuống khoản {gop} triệu lúc dòng còn mạnh thì phần đệm còn lại {conLai} triệu phải giữ nguyên"],
   ["biển","biển","dòng việc rất lớn, sóng to hay nhỏ cho biết nhịp việc ngoài kia đang động tới mức nào","sóng ấy thầy đặt cạnh hạn {han}, nhịp ngoài kia động tới đâu con vẫn quyết theo số {gop} triệu so với khoản dành {danh} triệu"],
-  ["mưa","mưa","việc từ ngoài dội vào, mưa to hay nhỏ cho biết sức dội từ phía ngoài đang tới mức nào","sức dội ấy không đổi được số đã tính, khoản {gop} triệu vẫn phải qua phần ghi điều đã hứa của {ben} {moc}"],
+  ["mưa","mưa","việc từ ngoài dội vào, mưa to hay nhỏ cho biết sức dội từ phía ngoài đang tới mức nào","sức dội ấy thầy đặt cạnh khoản {gop} triệu và hạn {han}, việc ngoài dội tới đâu con cũng chờ phần ghi điều đã hứa của {ben} rõ {moc} rồi mới chuyển tiền"],
+  ["gió","gió","nhịp việc từ ngoài thổi tới, gió mạnh hay nhẹ cho biết việc đang bị đẩy nhanh tới mức nào","nhịp bị đẩy ấy thầy giữ lại ở hạn {han}, gió thổi mạnh tới đâu con cũng quyết theo khoản {gop} triệu so với khoản dành {danh} triệu"],
   ["lửa","lửa","việc đang nóng và cần quyết nhanh, càng nóng càng phải nhìn số thật trước khi gật đầu","việc nóng ấy thầy giữ nhịp chậm lại ở hạn {han}, nóng tới đâu con cũng chỉ chuyển tiền khi phần ghi đã rõ"],
   ["nhà","nhà","chỗ ở và phần dự phòng của nhà con, nước hay lửa vào nhà là dấu nhắc kiểm lại phần đệm ấy","phần đệm ấy là {conLai} triệu còn lại sau khoản {gop} triệu, nhà yên là phần đệm ấy còn nguyên"],
-  ["cửa","cửa","lối vào của một việc, cửa mở hay khóa cho biết đường vào đã thông hay còn bị giữ ở phía bên kia","đường vào ấy nằm ở phía {ben}, cửa chưa mở rõ {moc} thì con chưa bước vào đường A"],
+  ["cửa","cửa","lối vào của một việc, cửa mở hay khóa cho biết đường vào đã thông hay còn chưa thông","{cuaSoi}"],
   ["gác","gác","chỗ con đưa phần quan trọng lên cao cho khỏi ướt, phần đưa lên gác là phần con muốn giữ nguyên","phần giữ nguyên ấy là dự phòng {conLai} triệu, đưa lên cao rồi thì không rút xuống bù cho khoản {gop} triệu"],
   ["thang","thang","đường đi lên từng bậc, bậc nào gãy là bước ấy chưa đặt chân được","từng bậc ấy là từng mục trong phần ghi điều đã hứa, bậc nào thiếu {moc} là bước ấy chưa đi được"],
   ["răng","răng","điều sắp phải nói ra hoặc một khoản sắp phải chi, thầy không phán bệnh từ giấc mơ","điều sắp nói ra ấy là câu trả lời của con {moc}, nói rõ một đường với {ben} thay vì để việc treo qua hạn"],
   ["bay","bay","mong muốn nhẹ gánh, bay cao hay thấp cho biết đường nào giúp con nhẹ gánh mà vẫn giữ được dự phòng","đường nhẹ gánh ấy thầy cân bằng số thật, dự phòng {conLai} triệu còn nguyên thì gánh mới nhẹ được"],
   ["rơi","rơi","chỗ hụt chân khi một điều chưa có điểm tựa, điểm tựa ở việc này là số tiền còn lại và hạn con phải trả lời","điểm tựa ấy là {conLai} triệu còn lại, điểm tựa còn chắc thì khoản {gop} triệu mới đặt xuống được"],
-  ["mẹ","người mẹ","hình người thân trong nhà, thầy đọc đúng hình ấy trong mơ, không đọc thành lời của người thật khi con chưa kể","hình người thân ấy thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và phần ghi của {ben}"],
+  ["mẹ","mẹ","hình người thân trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình mẹ trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["cha","cha","hình người thân lớn tuổi trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình cha trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["bố","bố","hình người thân lớn tuổi trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình bố trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["ông nội","ông nội","hình người thân lớn tuổi trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình ông nội trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["bà nội","bà nội","hình người thân lớn tuổi trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình bà nội trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["ông ngoại","ông ngoại","hình người thân lớn tuổi trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình ông ngoại trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["bà ngoại","bà ngoại","hình người thân lớn tuổi trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình bà ngoại trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["anh trai","anh trai","hình người anh trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình anh trai trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["chị gái","chị gái","hình người chị trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình chị gái trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["em gái","em gái","hình người em trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình em gái trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["em trai","em trai","hình người em trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình em trai trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["con gái","con gái","hình người con trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình con gái trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["con trai","con trai","hình người con trong nhà hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình con trai trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["vợ","vợ","hình người bạn đời hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình vợ trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["chồng","chồng","hình người bạn đời hiện trong mơ, thầy đọc đúng hình ấy, không đọc thành lời của người thật ngoài đời khi con chưa kể lời ấy","hình chồng trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["người lạ","người lạ","hình người con chưa quen hiện trong mơ, thầy đọc đúng hình ấy, không gán người ấy thành phía bên kia khi con chưa kể","hình người lạ trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["người đàn ông","người đàn ông","hình một người đàn ông hiện trong mơ, thầy đọc đúng hình ấy, không gán người ấy thành phía bên kia khi con chưa kể","hình người đàn ông trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
+  ["người phụ nữ","người phụ nữ","hình một người phụ nữ hiện trong mơ, thầy đọc đúng hình ấy, không gán người ấy thành phía bên kia khi con chưa kể","hình người phụ nữ trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
   ["rắn","rắn","điều đang bò sát mặt đất, khó nhìn thấy hết một lần, phải nhìn kỹ từng đoạn mới rõ","từng đoạn ấy là từng mục con đối chiếu {moc}, đoạn nào chưa rõ thì khoản {gop} triệu chưa xuống"],
   ["cá","cá","phần thu đang bơi trong dòng việc, cá vào tay hay trượt khỏi tay cho biết khoản thu ấy đã chắc hay chưa","khoản thu ấy là tiền hứa {huaNhan} {hua} triệu mỗi tháng, chưa vào tay con thì chưa tính là tiền đã có"],
   ["xe","xe","phương tiện đưa việc đi tiếp, xe chạy hay đứng cho biết nhịp việc đang chuyển hay đang dừng","nhịp việc ấy thầy đặt cạnh hạn {han}, xe chưa chạy rõ thì con chưa đặt khoản {gop} triệu vào {viec}"],
@@ -661,7 +695,7 @@ function dhHinhMo95(c){
   ["điện thoại","điện thoại","lời nhắn sắp tới hoặc đang chờ, chuông reo mà chưa nghe là một câu trả lời còn treo","câu trả lời còn treo ấy là của {ben} trước hạn {han}, treo qua hạn thì con giữ nguyên đường thầy chốt"],
   ["trường","trường học","nơi phải học lại một điều trước khi làm thật, bài chưa thuộc là phần việc con chưa nắm rõ","phần chưa nắm rõ ấy con hỏi thẳng {ben} {moc}, nắm rõ rồi mới quyết khoản {gop} triệu"],
   ["đám cưới","đám cưới","lời hứa gắn hai phía lại với nhau, hứa trong mơ vẫn phải đối chiếu với điều ghi xuống ngoài đời","lời hứa ấy là điều {ben} đã hứa trong {viec}, ghi xuống rõ ba phần số tiền, thời hạn và đường rút lui mới tính là chắc"],
-  ["em bé","em bé","phần việc mới còn nhỏ, phải nuôi từng bước mới lớn được","phần việc mới ấy là {viec}, nuôi từng bước là xuống tiền từng đợt sau khi phần ghi đã rõ, không dồn một lần {gop} triệu"],
+  ["em bé","em bé","hình em bé trong mơ là phần việc mới còn nhỏ, phải nuôi từng bước mới lớn được","phần việc mới ấy là {viec}, nuôi từng bước là xuống tiền từng đợt sau khi phần ghi đã rõ, không dồn một lần {gop} triệu"],
   ["chó","con chó","con vật gần nhà, nó đi theo hay bỏ đi cho biết nhịp việc trong nhà đang yên hay đang động","nhịp trong nhà ấy thầy để cạnh dự phòng {conLai} triệu, nhà yên là phần đệm ấy còn nguyên"],
   ["mèo","con mèo","con vật gần nhà, nó ở yên hay bỏ đi cho biết nhịp việc trong nhà đang yên hay đang động","nhịp trong nhà ấy thầy để cạnh dự phòng {conLai} triệu, nhà yên là phần đệm ấy còn nguyên"],
   ["cây","cây","phần việc lớn lên theo mùa, rễ sâu hay nông cho biết nền của việc đã chắc hay chưa","nền của {viec} là phần ghi điều đã hứa của {ben}, nền chưa chắc {moc} thì khoản {gop} triệu chưa đặt xuống"],
@@ -684,14 +718,21 @@ function dhHinhMo95(c){
  hits.sort(function(a,b){return a.i-b.i;});
  var clauses=dream.split(/[,;.]/).map(function(x){return x.trim();}).filter(Boolean);
  function clauseIdx(h){for(var ci=0;ci<clauses.length;ci++){if(clauses[ci].toLowerCase().indexOf(h.kw)>=0)return ci;}return -1;}
- var picked=[],usedClause={};
+ var NGUOI95={"mẹ":1,"cha":1,"bố":1,"ông nội":1,"bà nội":1,"ông ngoại":1,"bà ngoại":1,"anh trai":1,"chị gái":1,"em gái":1,"em trai":1,"con gái":1,"con trai":1,"vợ":1,"chồng":1,"người lạ":1,"người đàn ông":1,"người phụ nữ":1,"em bé":1};
+ hits.sort(function(a,b){return a.i-b.i||b.kw.length-a.kw.length;});
+ var cand=[];
  hits.forEach(function(h){
-  var overlap=picked.some(function(p){return h.i<p.i+p.kw.length&&p.i<h.i+h.kw.length;});
+  var overlap=cand.some(function(p){return h.i<p.i+p.kw.length&&p.i<h.i+h.kw.length;});
+  if(!overlap&&!cand.some(function(p){return p.kw===h.kw;}))cand.push(h);});
+ var nguoi=cand.filter(function(h){return NGUOI95[h.kw];});
+ var capHinh=nguoi.length?Math.max(4,nguoi.length):3;
+ var picked=nguoi.slice(),usedClause={};
+ picked.forEach(function(h){usedClause[clauseIdx(h)]=1;});
+ cand.forEach(function(h){
   var ci=clauseIdx(h);
-  if(!overlap&&picked.length<3&&!usedClause[ci]){picked.push(h);usedClause[ci]=1;}});
- if(picked.length<3)hits.forEach(function(h){
-  var overlap=picked.some(function(p){return h.i<p.i+p.kw.length&&p.i<h.i+h.kw.length;});
-  if(!overlap&&picked.indexOf(h)<0&&picked.length<3)picked.push(h);});
+  if(picked.indexOf(h)<0&&picked.length<capHinh&&!usedClause[ci]){picked.push(h);usedClause[ci]=1;}});
+ if(picked.length<capHinh)cand.forEach(function(h){
+  if(picked.indexOf(h)<0&&picked.length<capHinh)picked.push(h);});
  picked.sort(function(a,b){return a.i-b.i;});
  function detail(h){
   var cl=clauses.filter(function(x){return x.toLowerCase().indexOf(h.kw)>=0;})[0]||"";
@@ -700,18 +741,22 @@ function dhHinhMo95(c){
   if(cl.length>95)cl=cl.slice(0,95).replace(/\s+\S*$/,"")+"…";
   return cl;
  }
- function fill(s){return s.replace(/\{gop\}/g,c.fmt(c.gop)).replace(/\{conLai\}/g,c.fmt(c.conLai))
+ var chiaPhiaCon=/chìa khóa[^.,;]*(trong túi|tay con|con cầm|con giữ)|con (cầm|giữ)[^.,;]*chìa/.test(low);
+ function fill(s){return s
+  .replace(/\{chiaSoi\}/g,chiaPhiaCon?"chìa đang ở phía con theo đúng chi tiết con kể, quyền mở bước đầu nằm ở phía con, phần còn chờ là điều đã hứa của {ben} phải rõ {moc} rồi con mới đặt khoản {gop} triệu":"thầy đối chiếu chi tiết con kể về người giữ chìa, không gán chìa cho phía nào khi con chưa kể rõ, khoản {gop} triệu chỉ xuống khi điều đã hứa của {ben} đã rõ {moc}")
+  .replace(/\{cuaSoi\}/g,chiaPhiaCon?"chìa đang ở phía con theo đúng chi tiết con kể, đường vào chưa mở không phải vì {ben} giữ chìa, phần còn chờ là điều đã hứa của {ben} phải rõ {moc} rồi con mới bước vào đường A":"đường vào ấy chưa thông hẳn, thầy đối chiếu với điều đã hứa của {ben} phải rõ {moc}, cửa chưa mở rõ thì con chưa bước vào đường A")
+  .replace(/\{gop\}/g,c.fmt(c.gop)).replace(/\{conLai\}/g,c.fmt(c.conLai))
   .replace(/\{danh\}/g,c.fmt(c.danh)).replace(/\{muc\}/g,c.fmt(c.muc)).replace(/\{hua\}/g,c.fmt(c.hua))
   .replace(/\{huaNhan\}/g,c.huaNhan).replace(/\{hoanVon\}/g,c.fmt(c.hoanVon))
   .replace(/\{ben\}/g,c.ben).replace(/\{viec\}/g,c.viec).replace(/\{han\}/g,c.han||"hạn con nêu")
   .replace(/\{moc\}/g,c.moc)
   .replace(/\{tuiSoi\}/g,c.chot==="A"?"chưa quá nửa nên gánh này con mang được khi phần ghi điều đã hứa đã rõ":"đã quá nửa nên thầy giữ con ở đường B tới khi khoản về mức an toàn");}
- var intro="Giấc mơ của "+(c.ten||"con")+", thầy đọc đúng từng hình con kể trong mơ và soi vào việc thật của con.";
+ var intro="Giấc mơ của "+(c.ten||"con")+", thầy đọc "+(nguoi.length?"hình người con kể cùng các hình rõ nhất trong mơ":"các hình rõ nhất con kể trong mơ")+" và soi vào việc thật của con.";
  var body;
  if(picked.length){
   body=picked.map(function(h){
    var d=detail(h);
-   return "Hình "+h.ten+" — "+h.nghia+(d?"; chi tiết con kể “"+d+"”":"")+"; soi vào "+c.viec+" cùng "+c.ben+", "+fill(h.soi)+".";
+   return "Hình "+h.ten+" — "+h.nghia+(d?"; chi tiết con kể “"+d+"”":"")+"; soi vào việc thật, "+fill(h.soi)+".";
   }).join(" ");
   var ngan=picked.map(function(h){return h.ten;});
   body+=" Nối các hình lại — "+ngan.join(", rồi ")+" — mạch ấy "
@@ -725,7 +770,7 @@ function dhHinhMo95(c){
  return {para:intro+" "+body,
   opening:(c.ten?c.ten+", thầy":"Thầy")+" đọc giấc mơ cho việc "+c.viec+".",
   summary:"Thầy chốt đường "+c.chot+" trước; hình trong mơ soi việc này ở mục dưới đây, phần quyết định nằm ở khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu con đã kể.",
-  extra:{hinh:picked.map(function(h){return h.ten;})}};
+  extra:{hinh:picked.map(function(h){return h.ten;}),hinhNguoi:nguoi.map(function(h){return h.ten;})}};
 }
 function dhConSo95(c){
  var m=c.story.match(/ngày sinh\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/);
@@ -738,30 +783,30 @@ function dhConSo95(c){
  var lp=red(lpRaw);
  var now=new Date(),curY=now.getFullYear(),curM=now.getMonth()+1;
  var pyRaw=red(d)+red(mo)+red(curY),py=red(pyRaw);
- var pmRaw=py+curM,pm=red(pmRaw);
- var MEAN={1:["mở đường mới","mở việc mới bằng một bước rõ ràng, bước đầu nhỏ mà chắc"],
-  2:["đi từng bước","đi từng bước và chờ đủ dữ kiện mới gật đầu"],
-  3:["nói rõ điều mình muốn","nói rõ điều mình muốn bằng lời dễ hiểu, nói một lần cho rõ"],
-  4:["giữ nền chắc","giữ nền chắc, phần dự phòng đặt trước hết"],
-  5:["đổi nhịp còn đường lui","đổi nhịp chỉ khi còn đường lui, đổi mà không mất phần đệm"],
-  6:["sắp xếp phần nhà cho yên","sắp xếp phần nhà cửa và người thân cho yên rồi mới mở việc mới"],
-  7:["kiểm kỹ trước khi gật đầu","kiểm kỹ một mình trước khi gật đầu, số nào chưa rõ thì chưa quyết"],
-  8:["tiền bạc rõ số rõ hạn","tiền bạc phải rõ số, rõ hạn, rõ phần ghi xuống"],
-  9:["khép việc cũ cho xong","khép việc cũ cho xong rồi mới mở việc mới, không để hai việc chồng nhau"],
-  11:["kiểm dấu hiệu nhỏ bằng việc thật","kiểm dấu hiệu nhỏ bằng việc thật trước khi gật đầu, dấu hiệu nào cũng đối chiếu được"],
-  22:["dựng việc lớn bằng nền rõ ràng","dựng việc lớn bằng nền số và phần ghi rõ ràng, nền chưa rõ thì chưa dựng"],
-  33:["giữ hai phía cùng rõ ràng","giữ phần người thân và phần tiền cùng rõ ràng trước khi quyết, phía nào mờ thì làm rõ phía ấy trước"]};
- var intro="Con số của "+(c.ten||"con")+", thầy tính một cách duy nhất từ ngày sinh con ghi: cộng từng chữ số, tổng rơi đúng 11, 22 hay 33 thì giữ nguyên ba số ấy, còn lại rút gọn tới một chữ số.";
+ var curMRed=red(curM),pmRaw=py+curMRed,pm=red(pmRaw);
+ var MEAN={1:["mở đầu độc lập","mở đầu một việc bằng bước đi của chính mình"],
+  2:["hợp tác, chờ dữ kiện","hợp tác với phía bên kia và chờ đủ dữ kiện mới gật đầu"],
+  3:["diễn đạt rõ","diễn đạt điều mình muốn bằng lời dễ hiểu"],
+  4:["nền nếp ổn định","nền nếp và phần dự phòng đặt trước hết"],
+  5:["thay đổi, di chuyển","thay đổi nhịp và di chuyển khi điều kiện đã đổi"],
+  6:["trách nhiệm nhà cửa","trách nhiệm với nhà cửa và người thân trong nhà"],
+  7:["kiểm chứng một mình","kiểm chứng kỹ một mình trước khi gật đầu"],
+  8:["tiền bạc, quyền quyết","tiền bạc và quyền quyết trong một việc"],
+  9:["khép vòng việc cũ","khép vòng việc cũ cho xong rồi mới mở việc mới"],
+  11:["dấu hiệu nhỏ","nhạy với dấu hiệu nhỏ, dấu hiệu nào cũng kiểm lại bằng dữ kiện thật"],
+  22:["dựng việc lớn trên nền thực tế","dựng việc lớn trên nền thực tế"],
+  33:["nâng đỡ, dạy người khác","nâng đỡ và dạy người khác bằng việc làm rõ ràng"]};
+ var intro="Con số của "+(c.ten||"con")+", thầy tính một cách duy nhất: cộng từng chữ số, tổng rơi đúng 11, 22 hay 33 thì giữ nguyên ba số ấy, còn lại rút gọn tới một chữ số; số năm cộng số ngày sinh, số tháng sinh và số năm dương lịch sau khi mỗi phần đã cộng từng chữ số theo cách ấy, số tháng cộng số năm với tháng dương lịch đã cộng từng chữ số theo cách ấy.";
  var lpTxt="Số đường đời của con là "+lp+": thầy cộng từng chữ số ngày sinh "+d+"/"+mo+"/"+y+" là "+dig(sumAll)+" được "+lpRaw
-  +(lp===lpRaw?(lp>9?", giữ nguyên số "+lp+" theo cách tính ấy":""):", rút gọn tiếp được "+lp)
+  +(lp===lpRaw?(lp>9?", giữ nguyên số "+lp+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+lp+(lp>9?", giữ nguyên số "+lp+" theo cách tính ấy":""))
   +", nghĩa của số "+lp+" là "+MEAN[lp][1]+". Soi vào "+c.viec+" cùng "+c.ben+", nghĩa ấy đặt cạnh khoản "+c.fmt(c.gop)+" triệu: "
   +(c.chot==="A"?"khoản này còn chừa dự phòng "+c.fmt(c.conLai)+" triệu nên nghĩa ấy đi cùng đường A, miễn phần ghi điều đã hứa đủ rõ "+c.moc
                 :(c.quaNua?"khoản này đã quá nửa khoản dành, nghĩa ấy chưa đủ sức kéo con sang đường A, thầy giữ đường B":"khoản này chưa đủ chắc để xuống tiền, nghĩa ấy chưa đủ sức kéo con sang đường A, thầy giữ đường B")
                   +(c.gop>c.muc?" tới khi khoản về không quá "+c.fmt(c.muc)+" triệu":"")+" và phần ghi điều đã hứa rõ "+c.moc)+".";
- var pyTxt="Số năm "+curY+" của con là "+py+": số ngày sinh "+d+" rút gọn "+red(d)+" cộng số tháng sinh "+mo+" rút gọn "+red(mo)+" cộng số năm "+curY+" rút gọn "+red(curY)+" được "+pyRaw+", rút gọn là "+py+", nghĩa là "+MEAN[py][1]+". Nhịp năm "+curY+" soi vào hạn "+(c.han||"con nêu")+": "
+ var pyTxt="Số năm "+curY+" của con là "+py+": số ngày sinh "+d+" cộng từng chữ số được "+red(d)+(red(d)>9?", giữ nguyên số "+red(d):"")+", cộng số tháng sinh "+mo+" cộng từng chữ số được "+red(mo)+(red(mo)>9?", giữ nguyên số "+red(mo):"")+", cộng số năm "+curY+" cộng từng chữ số được "+red(curY)+", tổng được "+pyRaw+(py===pyRaw?(py>9?", giữ nguyên số "+py+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+py+(py>9?", giữ nguyên số "+py+" theo cách tính ấy":""))+", nghĩa là "+MEAN[py][1]+". Nhịp năm "+curY+" soi vào hạn "+(c.han||"con nêu")+": "
   +(c.chot==="A"?"năm nay hợp với việc đi đường A khi phần ghi đã rõ, tiền hứa "+c.huaNhan+" "+c.fmt(c.hua)+" triệu mỗi tháng"+(c.batDau?" từ tháng "+c.batDau:"")+" vẫn chưa về tay con thì chưa tính là tiền đã có"
                 :"năm nay thầy giữ nhịp chắc ở đường B, khoản dành "+c.fmt(c.danh)+" triệu giữ nguyên trong khi chờ "+c.ben+" đưa phần ghi rõ ràng")+".";
- var pmTxt="Số tháng của con trong tháng "+curM+"/"+curY+" này là "+pm+": số năm "+py+" cộng tháng dương lịch "+curM+" được "+pmRaw+", rút gọn là "+pm+", nghĩa là "+MEAN[pm][1]+". Tháng "+curM+"/"+curY+" này con dùng để đối chiếu phần ghi điều đã hứa của "+c.ben+" và số tiền "+c.fmt(c.gop)+" triệu, trả lời một đường "+c.moc+" thay vì để việc treo qua hạn.";
+ var pmTxt="Số tháng của con trong tháng "+curM+"/"+curY+" này là "+pm+": số năm "+py+" cộng tháng dương lịch "+curM+(curM>9?" cộng từng chữ số "+dig(curM)+" được "+curMRed+(curMRed>9?", giữ nguyên số "+curMRed:""):"")+" được "+pmRaw+(pm===pmRaw?(pm>9?", giữ nguyên số "+pm+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+pm+(pm>9?", giữ nguyên số "+pm+" theo cách tính ấy":""))+", nghĩa là "+MEAN[pm][1]+". Tháng "+curM+"/"+curY+" này con dùng để đối chiếu phần ghi điều đã hứa của "+c.ben+" và số tiền "+c.fmt(c.gop)+" triệu, trả lời một đường "+c.moc+" thay vì để việc treo qua hạn.";
  var mach="Ba con số nối lại — "+MEAN[lp][0]+", rồi "+MEAN[py][0]+", cuối là "+MEAN[pm][0]+" — mạch ấy "
   +(c.chot==="A"?"nghiêng về đường A đúng bằng phần số đã tính, khoản "+c.fmt(c.gop)+" triệu còn chừa dự phòng "+c.fmt(c.conLai)+" triệu"
                 :"chưa đủ sức đổi chốt B, vì khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu đã quyết phần lớn")

@@ -177,7 +177,7 @@ window.__deckSel=function(){return sel};
 window.__deckFlip=function(cards){sel.forEach(function(el,i){var c=cards[i];el.classList.add("flip");if(c){el.setAttribute("aria-label","已翻开的牌 — "+["第一张牌","第二张牌","第三张牌"][i]+": "+c.name+" · "+(c.reversed?"逆位":"正位"));el.removeAttribute("aria-pressed");el.innerHTML='<img data-tarot="'+window.__tarotImg(c)+'" alt="" class="'+(c.reversed?"revImg":"")+'" decoding="async" data-kk0313="1" loading="lazy" data-kk0323="1" width="220" height="376" data-kk0333="1"><span class="dcCap">'+c.name+(c.reversed?" · 逆位":" · 正位")+"</span>";}else{el.innerHTML="✿";}});};/*kyMonTarot1516: la da lat mang ten la cho trinh doc man hinh*//*tarotTranh0603*/
 })();
 </script>
-<script src="/tool-reading.js?v=20261223giacMoConSoTren95_0630"></script>
+<script src="/tool-reading.js?v=20261223giacMoConSoTren95v2_0640"></script>
 <script>/*toolReading2104*/
 (function(){"use strict";
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","自杀","不想活","伤害自己","自残","轻生","想死","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
