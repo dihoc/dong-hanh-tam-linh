@@ -905,7 +905,7 @@ function abCore2112(t,thuan){
     r=r.split("\n").map(line=>line.split(/(?<=[.!?])\s+/).filter(cau=>{
       const ds=cau.match(/\d{1,2}\/\d{1,2}(?:\/\d{4})?/g)||[];
       if(ds.some(d=>!ngayKhan.has(d)&&!ngayKhan.has(d.replace(/\/\d{4}$/,""))))return false;
-      if(/^Dấu hiệu luận (đúng|sai):/.test(cau.trim()))return false;
+      if(/^Dấu hiệu luận (đúng|sai):/.test(cau.trim()))return false;/*khachThuLuan2147: viec tien A/B go cau gan suc khoe/tinh cam/dau da khach chua ke*/if(/(huyết áp|đau đầu|cáu gắt|quên việc|đấu đá|hai phe|bảo lãnh|giữ tiền hộ|thị phi|chuyện hai người|thử lòng|người kia càng đoán)/i.test(cau)&&!/(huyết áp|đau đầu|bảo lãnh|thị phi|tình cảm|người yêu)/i.test(w))return false;
       return true;}).join(" ")).join("\n");
     r=r.replace(/việc con khấn hỏi: [^.;]{0,70}?(?= chưa quyết| cũng đang| có cửa| chưa nên)/g,"việc con vừa khấn");
     if(typeof abCore2112==="function"&&abCore2112(w,true)){/*khachThuLuanDoiB2122: the chot san o dau, chi go cau sai*/
