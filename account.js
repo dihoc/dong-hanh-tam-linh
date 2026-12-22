@@ -574,7 +574,7 @@
         '<button type="button" id="modeRegister" aria-pressed="false">Đăng ký mới · tặng 30 điểm</button></div>' +
         '<p class="note" id="acctPendingNote" hidden>Thầy giữ nguyên câu hỏi của con rồi. Con đăng nhập xong, thầy đưa con quay lại hỏi tiếp ngay nhé.</p>' +
         '<label for="acctEmail">Email của con</label>' +
-        '<input type="email" id="acctEmail" autocomplete="email" placeholder="Ví dụ: con@example.com">' +
+        '<input type="email" id="acctEmail" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ví dụ: con@example.com">' +
         '<label for="acctPass" id="acctPassLabel">Mật khẩu của con</label>' + /*kiemKhach1038: nhan theo che do, dang nhap khong doi 8 ky tu*/
         '<input type="password" id="acctPass" autocomplete="current-password" minlength="8">' +
         '<button type="button" id="acctPassToggle" aria-pressed="false" style="min-height:48px;padding:10px 16px;margin-top:8px;border-radius:12px;border:1.5px solid #cbbd8f;background:#fffdf6;color:#173831;font:inherit;font-weight:700;cursor:pointer">Hiện mật khẩu</button>' + /*kiemKhach1416: dien thoai go mat khau de sai, cho con xem lai*/
@@ -587,9 +587,9 @@
         '<details id="acctRecoverBox"><summary>Con quên mật khẩu?</summary>' + /*kiemKhach1610*/
         '<p>Con ghi email, mã khôi phục và mật khẩu mới giúp thầy nhé. Mã khôi phục là mã thầy đã hiện cho con một lần khi con đăng ký. Mã cũ sẽ hết dùng được, thầy hiện mã mới cho con một lần.</p>' + /*kiemKhach0343: noi ro ma o dau ra*/
         '<p class="note">Nếu con đã mất mã khôi phục, con viết thư cho thầy ở <a href="mailto:hotro@lll.vn" style="display:inline-flex;align-items:center;min-height:48px">hotro@lll.vn</a> nhé.</p>' +
-        '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email">' +
+        '<label for="recEmail">Email của con</label><input type="email" id="recEmail" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">' +
         '<p class="tk-msg" id="recoverMsgEmail" aria-live="polite"></p>' + /*kiemKhach1743: loi khoi phuc duoi dung o, bao du mot luot*/
-        '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" placeholder="DH-XXXX-XXXX-XXXX">' +
+        '<label for="recCode">Mã khôi phục của con</label><input type="text" id="recCode" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="DH-XXXX-XXXX-XXXX">' +
         '<p class="tk-msg" id="recoverMsgCode" aria-live="polite"></p>' + /*kiemKhach1743*/
         '<label for="recPass">Mật khẩu mới của con (ít nhất 8 ký tự)</label><input type="password" id="recPass" autocomplete="new-password" minlength="8">' +
         '<p class="tk-msg" id="recoverMsgPass" aria-live="polite"></p>' + /*kiemKhach1743*/
@@ -772,7 +772,7 @@
       '<h3>Xoá tài khoản</h3>' +
       '<p>Con xoá tài khoản thì điểm, lịch sử điểm và hồ sơ của con bị xoá hẳn, không khôi phục được.</p>' +
       '<label for="delPass">Mật khẩu của con (tài khoản Gmail thì con để trống cũng được)</label><input type="password" id="delPass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
-      '<label for="delConfirm">Con gõ chữ XOA để xác nhận nhé</label><input type="text" id="delConfirm" autocomplete="off" placeholder="XOA" style="width:100%;box-sizing:border-box">' +
+      '<label for="delConfirm">Con gõ chữ XOA để xác nhận nhé</label><input type="text" id="delConfirm" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XOA" style="width:100%;box-sizing:border-box">' +
       '<button type="button" class="ghost" id="acctDelete">Xoá tài khoản của con</button></details>' +
       '<div id="recoveryOnce" hidden></div>' +
       '<p class="tk-msg" id="accountMsg" aria-live="polite"></p>';

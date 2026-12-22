@@ -258,3 +258,6 @@ html:has(body:not(.homeApp)){scroll-padding-bottom:150px}
 /*oNgay0552: o ngay iPhone co be rong toi thieu rieng, cot luoi khong co duoc nen tran khoi the*/
 input[type="date"],input[type="time"],input[type="month"],input[type="week"]{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;-webkit-appearance:none;appearance:none}
 input[type="date"]::-webkit-date-and-time-value{text-align:left}
+
+/*kiemKhach1222-1708: in ket qua khong menu day/dau trang/chia se de noi dung*/
+@media print{.dh-bottomnav,.dh-top,nav.bottom,[data-dh-share]{display:none!important}body{padding-bottom:0!important;background:#fff!important}}
