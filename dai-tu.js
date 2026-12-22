@@ -272,7 +272,7 @@ document.addEventListener("click",function(ev){
     mach.innerHTML+='<div style="border-top:1px solid #E4D9C4;padding:12px 0"><p style="margin:0 0 8px"><b>'+T.youAsk+'</b> '+esc(q)+'</p>'
      +txt.split(/\n+/).filter(Boolean).map(function(y){return '<p style="margin:0 0 8px">'+esc(y.replace(/\*\*/g,""))+'</p>';}).join("")
      +'<p style="margin:0;color:#5A4A3A">'+((x.d.charged===true||x.d.charged>0)?T.charged:T.notCharged)+((typeof x.d.balance==="number"&&isFinite(x.d.balance))?T.balance(x.d.balance):"")/*tach3TheGioi2212*/+'</p></div>';
-    ref=null;ta.value="";box.innerHTML='<p>'+T.more+'</p>';
+    try{var _dr1946=sessionStorage.getItem("dhtl_draft_hoi");if(_dr1946&&_dr1946.trim()===q.trim())sessionStorage.removeItem("dhtl_draft_hoi");var _pd1946=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");if(_pd1946&&_pd1946.kind==="fu"&&String(_pd1946.q||"").trim()===q.trim())localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*nhapHoiThay1946: hoi them thanh cong xoa nhap trung cau vua gui*/ref=null;ta.value="";box.innerHTML='<p>'+T.more+'</p>';
     mach.lastElementChild.scrollIntoView({behavior:"smooth",block:"start"});return;
    }
    if(x.s===401){box.innerHTML='<p>'+T.relogin+'</p>';return;}
