@@ -58,6 +58,14 @@ function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return
   + aria-label/title, giu data-palace/value/logic/gia/diem; VI nguyen van*/
 var LANG1458=(function(){try{return location.pathname.indexOf("/en/")===0?"en":"vi"}catch(e){return "vi"}})();
 var DICT1458={
+"Một việc nên làm":"One thing to do",
+"Mở lá số 12 cung":"Open the 12-palace chart",
+"Chạm để mở đọc, chạm nữa để thu lại":"Tap to open, tap again to close",
+"Người lớn cố định giờ đi ngủ cho bé trong tuần này và giữ đều mỗi tối.":"Adults, set a fixed bedtime for your child this week and keep it every night.",
+"Con chọn một việc nhỏ thuộc phần thuận nhất của con là ":"Choose one small task in your smoothest area, ",
+" chọn một việc nhỏ thuộc phần thuận nhất là ":" chooses one small task in the smoothest area, ",
+", làm đều trong tuần này và ghi lại kết quả. Làm xong một việc nhỏ rồi mới tính việc lớn tiếp theo.":", do it steadily this week and note the result. Finish one small thing before planning the next big one.",
+"Lá số là nền để cân nhắc, không thay ai quyết định.":"The chart is a basis for reflection; it does not decide for anyone.",
 "Điều khoản con cần kiểm trước khi tự quyết: giấy tờ ghi rõ phần vốn của con, phần lãi và phần lỗ chia ra sao, cách rút vốn và hạn rút, bảng chi phí thật, ai giữ tiền và ai quyết chi. Thiếu một điều trên giấy thì con chưa đủ căn cứ, dù lá số thuận hay không. ":"Terms to check before you decide yourself: paperwork stating your share of the capital, how profit and loss are split, how and when you can withdraw, the real cost table, who holds the money and who decides spending. Missing any of these on paper means you do not yet have enough basis, whatever the chart says. ",
 " Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.":" Each palace score is a guide the teacher sets: the brighter the main stars, the higher the score; supporting stars lift it, difficult stars pull it down, and where a palace has no main star the teacher also reads the opposite palace. Scores are rounded to whole numbers from 3 to 10, because this is not an exact measure, not a probability and not a verdict on a life.",
 "Khoảng giờ sinh con nhớ được, khi thầy quy đổi từ múi giờ nơi sinh về giờ Việt Nam, rơi vào hai khoảng giờ khác nhau nên thầy chưa lập một lá số duy nhất được, vì chọn một trong hai là đoán giờ. Con ghi giờ sinh đúng (giờ và phút) ở ô trên giúp thầy, hoặc hỏi lại người có mặt lúc sinh để thu hẹp khoảng giờ nhé.":"The birth hour range you remember, converted from the birthplace time zone to Vietnam time, falls into two different hour ranges, so the teacher cannot draw one single chart yet, because choosing either would be guessing the hour. Enter the exact birth time (hour and minute) above, or ask someone present at the birth to narrow the range.",
@@ -796,7 +804,7 @@ function viecSection1841(ctx,scored){ /* khachThuLuan1841 */
    :("Điều khoản con cần kiểm trước khi tự quyết: giấy tờ ghi rõ phần vốn của con, phần lãi và phần lỗ chia ra sao, cách rút vốn và hạn rút, bảng chi phí thật, ai giữ tiền và ai quyết chi. Thiếu một điều trên giấy thì con chưa đủ căn cứ, dù lá số thuận hay không. Việc con làm tiếp: một, xin đủ giấy tờ và bảng chi phí bằng văn bản"+(benKia?" từ phía "+benKia:"")+"; hai, đối chiếu khoản còn lại và số tháng dự phòng ở trên; ba, tự trả lời trước "+(han||"hạn con đã nêu")+" khi đã kiểm đủ, không để việc treo qua hạn.");
   var phan1524=[["Tài Bạch","tiền bạc và cách con giữ tiền"],["Quan Lộc","công việc"],["Mệnh","bản thân con"],["Huynh Đệ","anh chị em và người ngang hàng"]];
   var ngam1524="Riêng phần lá số để con đối chiếu thêm: "+phan1524.map(function(x){return x[1]+" "+(scored[x[0]]||"–")+"/10"}).join(", ")+". Thầy hỏi con: trước "+(han||"hạn con phải trả lời")+", điều gì phía "+(benKia||"bên kia")+" chưa đưa ra giấy cho con kiểm, mà con đang ngại hỏi thẳng?";
-  return "<section id=\"ls-viec-can-nhac\"><h3>Việc con đang cân nhắc</h3><p>"+esc(tien1524)+"</p><p>"+esc(dieu1524)+"</p><p>"+esc(ngam1524)+"</p></section>";
+  return "<section id=\"ls-viec-con-dang-can-nhac\"><h3>Việc con đang cân nhắc</h3><p>"+esc(tien1524)+"</p><p>"+esc(dieu1524)+"</p><p>"+esc(ngam1524)+"</p></section>";
  }
  var phan=[["Tài Bạch","tiền bạc và cách con giữ tiền"],["Quan Lộc","công việc"],["Mệnh","bản thân con"],["Huynh Đệ","anh chị em và người ngang hàng"]];
  var diemTB=phan.reduce(function(a,p){return a+(scored[p[0]]||5)},0)/phan.length;
@@ -821,7 +829,7 @@ function viecSection1841(ctx,scored){ /* khachThuLuan1841 */
    :"Dấu hiệu luận sai: tới "+(han||"hạn con nêu")+" giấy tờ và số liệu vẫn chưa rõ, khi ấy con đổi sang đường B, thầy không giữ chốt cũ. ");
  txt+="Việc con làm tiếp: một, xin bản giấy tờ và bảng chi phí bằng văn bản; hai, tự tính lại khoản còn lại sau khi góp và số tháng dự phòng; ba, trả lời dứt khoát trước "+(han||"hạn con đã nêu")+", không để việc treo qua hạn. ";
  txt+="Thầy hỏi con: trước "+(han||"hạn con phải trả lời")+", điều gì phía "+(benKia||"bên kia")+" chưa đưa ra giấy cho con kiểm, mà con đang ngại hỏi thẳng?"; /*khachThuLuan0918*/
- return "<section id=\"ls-viec-can-nhac\"><h3>Việc con đang cân nhắc</h3><p>"+esc(txt)+"</p></section>";
+ return "<section id=\"ls-viec-con-dang-can-nhac\"><h3>Việc con đang cân nhắc</h3><p>"+esc(txt)+"</p></section>";
 }
 
 function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
@@ -898,35 +906,35 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
   (ds.lunarBirth.leap?" nhuận":"")+"</b>, giờ "+CHI[ds.profile.hourChi-1]+". Thầy lập lá số dựa đúng nền này, luận bằng lời thường.</p>";
  if(ds.lunarBirth.leap){var effM=ds.lunarBirth.month+(ds.lunarBirth.day>15?1:0);if(effM>12)effM-=12;
   html+="<p>Sinh tháng "+ds.lunarBirth.month+" nhuận. Lá số chỉ có mười hai tháng nên thầy tính rõ: ngày 1 đến 15 tháng nhuận an sao theo tháng "+ds.lunarBirth.month+", từ ngày 16 an theo tháng kế tiếp. Sinh ngày "+ds.lunarBirth.day+" nên lá số này an theo tháng "+effM+".</p>";}
- html+=gridHTML(ds,ctx); /*tuViDuoi181528*/
- var tocNames=["Tổng quan"].concat(String(ctx.viec||"").trim().length>=10&&!ctx.young&&ctx.subject==="self"?["Việc con đang cân nhắc"]:[]) /* khachThuLuan1841 */.concat(ctx.young?["Sinh hoạt và sở thích của bé"]:["Nền lá số của con"]).concat(ORDER.filter(function(n){return !(ctx.young&&HIDDEN_FOR_CHILD.indexOf(n)>=0)})).concat(["Lời khuyên","Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"]);
- html+="<nav class=\"lsToc\" aria-label=\"Mục lục lá số\"><b>Mục lục:</b> "+
+ var head1902=html;html="";var grid1902=gridHTML(ds,ctx); /*tuViThuTu1902*/
+ var tocNames=(String(ctx.viec||"").trim().length>=10&&!ctx.young&&ctx.subject==="self"?["Việc con đang cân nhắc"]:[]).concat(["Tổng quan","Một việc nên làm"]).concat(ctx.young?["Sinh hoạt và sở thích của bé"]:["Nền lá số của con"]).concat(ORDER.filter(function(n){return !(ctx.young&&HIDDEN_FOR_CHILD.indexOf(n)>=0)})).concat(["Đại vận từng 10 năm","Vận năm nay và 12 tháng","Phụ lục thống kê cung"]); /*tuViThuTu1902*/
+ var toc1902="<nav class=\"lsToc\" aria-label=\"Mục lục lá số\"><b>Mục lục:</b> "+
   tocNames.map(function(t){return "<a href=\"#ls-"+slug(t)+"\">"+t+"</a>"}).join(" · ")+"</nav>";
  var rankPool=ctx.young?sorted.filter(function(p){return HIDDEN_FOR_CHILD.indexOf(p.name)<0}):sorted;
- html+="<section id=\"ls-tong-quan\"><h3>Tổng quan</h3><p>Phần thuận nhất của "+esc(who)+" là <b>"+
+ var tongQuan1902="<section id=\"ls-tong-quan\"><h3>Tổng quan</h3><p>Phần thuận nhất của "+esc(who)+" là <b>"+
   rankPool.slice(0,3).map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
   "</b>. Phần cần chăm hơn là <b>"+rankPool.slice(-3).reverse().map(function(p){return p.name.toLowerCase()+" ("+scored[p.name]+"/10)"}).join(", ")+
   "</b>. Điểm chỉ để biết chỗ nào nên dựa, chỗ nào nên chậm lại, không phải phán quyết về đời người. Thầy làm tròn điểm thành số nguyên, vì đây chỉ là mức tham khảo, không phải số đo chính xác."+
   (ctx.young?" Bé còn nhỏ nên thầy không xếp hạng chuyện hôn nhân, tiền bạc và nghề nghiệp cho bé. Thầy xem sinh hoạt, sở thích và cách bé giao tiếp trước.":" Thầy mời con đối chiếu một mốc thật trong đời, như năm đổi việc, năm chuyển nhà hay năm cưới, xem có khớp với chặng mười năm ở dưới không; khớp hay không con cứ nói thẳng khi hỏi thầy, thầy nghiệm lý cùng con chứ không bẻ nghĩa cho thành đúng.")+"</p></section>";
- html+=viecSection1841(ctx,scored); /* khachThuLuan1841 */
- var ccTxt=cachCucText(fc,ds,ctx,scored);if(ccTxt)html+="<section id=\"ls-cach-cuc\"><h3>Nền lá số của con</h3><p>"+esc(ccTxt)+"</p></section>";
- if(ctx.young){
-  html+="<section id=\"ls-sinh-hoat-va-so-thich-cua-be\"><h3>Sinh hoạt và sở thích của bé</h3>"+
+ var viec1902=viecSection1841(ctx,scored); /*tuViThuTu1902*/
+ var ccTxt=cachCucText(fc,ds,ctx,scored);var nen1902=ccTxt?"<section id=\"ls-cach-cuc\"><h3>Nền lá số của con</h3><p>"+esc(ccTxt)+"</p></section>":""; /*tuViThuTu1902*/
+ var young1902="";if(ctx.young){
+  young1902="<section id=\"ls-sinh-hoat-va-so-thich-cua-be\"><h3>Sinh hoạt và sở thích của bé</h3>"+
   "<p><b>Sinh hoạt:</b> giữ giờ ngủ, giờ ăn và giờ chơi đều đặn mỗi ngày. Bé ngủ đủ thì ban ngày tỉnh táo, ít cáu và học nhanh hơn.</p>"+
   "<p><b>Sở thích:</b> cho bé thử vẽ, hát, xếp hình, vận động ngoài trời và kể chuyện. Bé tự quay lại trò nào nhiều lần, đó là chỗ người lớn nên nuôi dưỡng trước.</p>"+
   "<p><b>Giao tiếp:</b> nghe bé nói hết câu, hỏi lại điều bé vừa kể và cho bé chơi với bạn cùng lứa. Bé được nghe đủ sẽ dạn nói và biết chờ lượt.</p>"+
   "<p><b>Việc người lớn nên làm ngay:</b> cố định giờ đi ngủ trong tuần này, dành mỗi ngày một khoảng chơi không điện thoại cùng bé, và khen đúng việc bé vừa làm tốt.</p></section>";
  }
- ORDER.forEach(function(name){
+ var deep1902="";ORDER.forEach(function(name){ /*tuViThuTu1902*/
   var pl=name==="Thân"?thanPl:fc.palaces.find(function(p){return p.name===name});
   if(!pl)return;
   var txt=(name==="Thân")?(anDiem1528(ctx,pl.name)?("Thân cư cung "+pl.name+", phần này thầy chưa luận khi bé còn nhỏ. Phần Thân nói về cách bé lớn lên bằng thói quen nhỏ đều đặn mỗi ngày. "+adviceFor("Thân",ctx)):("Thân cư cung "+pl.name+", nên sao trong cung thầy luận ở phần "+pl.name+(pl.name==="Mệnh"?" phía trên":" phía dưới")+", không lặp lại ở đây. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào nền cung "+pl.name+" của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+adviceFor("Thân",ctx))) /*tuViDuoi181528*//*kiemKhach1340: Than cu cung nao cung khong lap nguyen van phan cung do*/:palaceText(pl,fc,ds,ctx);
   if(ctx.young&&HIDDEN_FOR_CHILD.indexOf(name)>=0){
-   html+="<details id=\"ls-"+slug(name)+"\"><summary>"+name+" — thầy để ẩn khi bé còn nhỏ, chạm để mở nếu con thật cần</summary><p>Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.</p></details>";return;}
-  html+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+(anDiem1528(ctx,pl.name)?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+esc(txt)+"</p></section>";}); /*tuViDuoi181528*/
- html+="<section id=\"ls-loi-khuyen\"><h3>Lời khuyên của thầy</h3><p>"+(ctx.young?"Người lớn dựa vào phần thuận của bé để nuôi dưỡng, chăm phần yếu bằng thói quen nhỏ đều đặn mỗi ngày.":(ctx.subject==="self"?"Con dựa vào phần thuận để đi, chăm phần yếu bằng thói quen nhỏ đều đặn.":"Dựa vào phần thuận của "+esc(who)+" để đi, chăm phần yếu bằng thói quen nhỏ đều đặn."))+" Lá số là nền để cân nhắc, không thay ai quyết định. Việc cụ thể trước mắt, con quay lại trò chuyện, thầy đối chiếu đúng nền này rồi xem việc nhỏ cùng con.</p></section>";
+   deep1902+="<details id=\"ls-"+slug(name)+"\"><summary>"+name+" — thầy để ẩn khi bé còn nhỏ, chạm để mở nếu con thật cần</summary><p>Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.</p></details>";return;}
+  deep1902+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+(anDiem1528(ctx,pl.name)?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+esc(txt)+"</p></section>";}); /*tuViDuoi181528*/
+ var motViec1902="<section id=\"ls-mot-viec-nen-lam\"><h3>Một việc nên làm</h3><p>"+(ctx.young?"Người lớn cố định giờ đi ngủ cho bé trong tuần này và giữ đều mỗi tối.":(ctx.subject==="self"?"Con chọn một việc nhỏ thuộc phần thuận nhất của con là <b>"+esc(rankPool[0].name.toLowerCase())+"</b>, làm đều trong tuần này và ghi lại kết quả. Làm xong một việc nhỏ rồi mới tính việc lớn tiếp theo.":esc(who)+" chọn một việc nhỏ thuộc phần thuận nhất là <b>"+esc(rankPool[0].name.toLowerCase())+"</b>, làm đều trong tuần này và ghi lại kết quả. Làm xong một việc nhỏ rồi mới tính việc lớn tiếp theo."))+" Lá số là nền để cân nhắc, không thay ai quyết định.</p></section>"; /*tuViThuTu1902*/
  var timing1900v=timing1900(ds,fc,scored,ctx); /* khachThuLuan1900 */
- html+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><p>Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ đâu nhé.</p>"+
+ deep1902+="<section id=\"ls-dai-van-tung-10-nam\"><h3>Đại vận từng 10 năm</h3><p>Thầy liệt kê đủ mười hai chặng để tuổi nào của con cũng có chặng tương ứng. Mốc tuổi cuối trong danh sách không phải tuổi thọ đâu nhé.</p>"+
   (timing1900v?"<p>"+esc(timing1900v.txt)+"</p>":"")+"<ul>"+
   fc.daiVans.map(function(d){var pl1900=fc.palaces.find(function(p){return p.chi===d.chi});
    return "<li><b>Tuổi "+d.fromAge+"–"+d.toAge+"</b>"+
@@ -938,7 +946,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
  dauQuan=((dauQuan%12)+12)%12;
  var luuNext1900=fc.palaces.find(function(p){return p.chi===(CHI.indexOf(fc.luuNien.chiName)+1)%12}); /* khachThuLuan1900 */
  var luuNext2_0938=fc.palaces.find(function(p){return p.chi===(CHI.indexOf(fc.luuNien.chiName)+2)%12}); /*khachThuLuan0938*/
- html+="<section id=\"ls-van-nam-nay-va-12-thang\"><h3>Vận năm nay và 12 tháng</h3><p><b>Năm "+fc.luuNien.lunarYear+
+ deep1902+="<section id=\"ls-van-nam-nay-va-12-thang\"><h3>Vận năm nay và 12 tháng</h3><p><b>Năm "+fc.luuNien.lunarYear+
   "</b>: nổi bật là "+esc(fc.luuNien.plain)+". <b>Năm "+(fc.luuNien.lunarYear+1)+
   "</b> để con so nhịp: nổi bật là "+esc(luuNext1900?luuNext1900.plain:"")+
   ". <b>Năm "+(fc.luuNien.lunarYear+2)+"</b>: nổi bật là "+esc(luuNext2_0938?luuNext2_0938.plain:"")+ /*khachThuLuan0938*/
@@ -947,11 +955,15 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
    var chi=(dauQuan+i)%12,pl=fc.palaces.find(function(p){return p.chi===chi});
    return "<li>Tháng "+(i+1)+" âm: nổi bật là "+esc(pl?pl.plain:"")+
     (pl&&pl.mainStars.length?", với "+esc(pl.mainStars.map(function(s){return s.name}).join(", ")):"")+".</li>"}).join("")+"</ul></section>";
- html+="<section id=\"ls-phu-luc-thong-ke-cung\"><h3>Phụ lục thống kê cung</h3><ul>"+/*kiemKhach0434e: hien san, khong nut mo thu*/
+ deep1902+="<section id=\"ls-phu-luc-thong-ke-cung\"><h3>Phụ lục thống kê cung</h3><ul>"+/*kiemKhach0434e: hien san, khong nut mo thu*/
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+(anDiem1528(ctx,p.name)?" · thầy chưa xếp hạng khi bé còn nhỏ":" · điểm "+scored[p.name]+"/10")+"</li>" /*tuViDuoi181528*/}).join("")+
   "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></section>";
+ html=(viec1902||tongQuan1902)+motViec1902+"<div id=\"lsAskSlot1902\"></div>" /*tuViThuTu1902: tra loi viec hoi -> mot viec nen lam -> hoi tiep (nut askBtn keo vao slot, gia tren nut) -> mo la so 12 cung*/
+  +"<details id=\"lsMoLaSo1902\"><summary>Mở lá số 12 cung · Chạm để mở đọc, chạm nữa để thu lại</summary>"+head1902+grid1902+toc1902+(viec1902?tongQuan1902:"")+nen1902+young1902+deep1902+"</details>";
+ if(askBtn&&out.contains(askBtn))out.parentNode.insertBefore(askBtn,out.nextSibling); /*tuViThuTu1902: cuu nut hoi truoc khi ghi de ket qua*/
  out.innerHTML=dich1458(html);/*kiemKhach1222-1458*/
+ var slot1902=document.getElementById("lsAskSlot1902");if(slot1902&&askBtn)slot1902.appendChild(askBtn); /*tuViThuTu1902*/
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
  /*kiemKhach0434e: phu luc hien san*/
  out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
