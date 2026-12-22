@@ -883,7 +883,7 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
   (tieuNow?", phần việc riêng của năm nay rơi vào "+tieuNow.plain+" ("+sc(tieuNow)+"/10)":"")+
   ". Năm "+(fc.luuNien.lunarYear+1)+" nổi bật là "+(luuNext?luuNext.plain:"")+" ("+sc(luuNext)+"/10)"+
   (tieuNext?", phần việc riêng của năm tới rơi vào "+tieuNext.plain+" ("+sc(tieuNext)+"/10)":"")+". ";
- var segA0218=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:path|option)\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1]||"",segB0218=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:path|option)\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1]||"";/*kiemKhach1222-1458*/ /*khachThuLuan0218*/
+ var segA0218=(viec.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:path|option)\s*a\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:^|[.;,]\s*)A\s*(?:là|:)\s*([^.;,]+)/)||[])[1]||"",segB0218=(viec.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:path|option)\s*b\s*[:：]?\s*([^.;]+)/i)||viec.match(/(?:^|[.;,]\s*)B\s*(?:là|:)\s*([^.;,]+)/)||[])[1]||"";/*kiemKhach1222-1458*/ /*khachThuLuan0218 khachThuLuan1838*/
  if(!taiChinh0938&&(segA0218||segB0218)&&/(tiền|vốn|triệu|tỷ|đồng|money|million|钱|万)/i.test(segA0218+" "+segB0218)&&/(giữ|bỏ|đưa|rót|chung|hùn|mượn|vay|góp|đầu tư|keep|put|invest|保留|出)/i.test(segA0218+" "+segB0218))taiChinh0938=true; /*tuViBoChonAB1910*/
  var yA0218=parseInt((segA0218.match(/20\d\d/)||[])[0],10),yB0218=parseInt((segB0218.match(/20\d\d/)||[])[0],10);
  function year0218(y){var o=y-fc.luuNien.lunarYear,ln=byChi(luuChi+o),tn=ds.profile.gender?byChi(tieuChi(age+o)):null;return{y:y,ln:ln,tn:tn,score:sc(ln)+(tn?sc(tn):0)}}
@@ -907,7 +907,7 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
 
  txt+=(cmp0218||taiChinh0938)?("Việc làm tiếp: một, xin bản giấy tờ và bảng chi phí bằng văn bản"+(benKia0938?" từ phía "+benKia0938:"")+"; hai, đối chiếu một mốc thật đã qua với chặng mười năm tương ứng; ba, trả lời dứt khoát trước "+(han||"hạn con đã nêu")+", không để việc treo qua hạn.") /*khachThuLuan0938*/
   :("Việc làm tiếp: một, đối chiếu một mốc thật đã qua với chặng mười năm tương ứng; hai, ghi rõ việc lớn định chốt vào năm nào kèm số tiền dự phòng; ba, cuối năm "+fc.luuNien.lunarYear+" nhìn lại dấu hiệu trên rồi mới quyết việc của năm tới.");
- return{cur:cur,txt:txt,nhip:nhip};
+ /*khachThuLuan1838: viec tien cung nam van neo han/ben kia*/ return{cur:cur,txt:txt,nhip:nhip};
 }
 
 function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf(ctx);
