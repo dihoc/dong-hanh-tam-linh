@@ -327,142 +327,14 @@ window.addEventListener("storage",e=>{
   try{renderGuestBox();renderSubjectCard();}catch(_){}
 });
 
-const videos={greeting:$("vGreeting"),listening:$("vListening"),thinking:$("vThinking"),casting:$("vCasting"),answer:$("vAnswer"),comfort:$("vComfort"),ending:$("vEnding")};
-function mediaUrl(key){
-  const b64=(window.TEACHER_MEDIA||{})[key];if(!b64)return "";
-  const bin=atob(b64),bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  return URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
-}
-/* QT72ob: greeting video (553KB) loads lazily after the page is shown
-   (poster image is inline and paints first), on idle or first
-   interaction. Weak network / data saver: keep the static poster. */
-function weakNet(){const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")));}
-const reduceMotion=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
-const mediaLoaded={},mediaLoading={},mediaQueue=[];
-let mediaBusy=false;
-/* Tai tuan tu theo uu tien trang thai dang can: 3 video cung luc (~1,7MB)
-   tranh bang thong voi tieng noi; trang thai hien tai nhay len dau hang. */
-let state="",stateSince=0,pendingState=null,pendingTimer=null;/*khachThuLuan0638*/
-function loadMedia(k){return;/*hoiThayThietKeLai0536 bo anh/video thay*/
-  if(mediaLoaded[k]||mediaLoading[k]||weakNet()||reduceMotion)return;
-  if(state===k)mediaQueue.unshift(k);else if(!mediaQueue.includes(k))mediaQueue.push(k);
-  pumpMedia();
-}
-function pumpMedia(){
-  if(mediaBusy||!mediaQueue.length)return;
-  const k=mediaQueue.shift();
-  if(mediaLoaded[k]||mediaLoading[k]){pumpMedia();return;}
-  mediaBusy=true;mediaLoading[k]=true;
-  const sc=document.createElement("script");
-  sc.src="/assets/teacher/media-"+k+".js?v=20261221videoThay1629";
-  sc.onload=()=>{mediaBusy=false;mediaLoaded[k]=true;videos[k].src=mediaUrl(k+".mp4");
-    if(state===k)applyState(k);pumpMedia();};
-  sc.onerror=()=>{mediaBusy=false;mediaLoading[k]=false;
-    if(state===k)showStill(stillFor[k]||"front");pumpMedia();};
-  document.head.appendChild(sc);
-}
-function loadGreeting(){loadMedia("greeting");}
-function scheduleGreeting(){loadGreeting();}
-scheduleGreeting();
-["pointerdown","keydown","focusin"].forEach(ev=>document.addEventListener(ev,loadGreeting,{once:true,passive:true}));
-let lazyLoaded=false;
-function loadLazyMedia(){return;/*hoiThayThietKeLai0536 bo anh/video thay*/
-  if(lazyLoaded||weakNet())return;lazyLoaded=true;
-  for(const k of ["listening","thinking","answer","comfort","ending"])loadMedia(k);
-}
-["focus","pointerdown","keydown"].forEach(ev=>input.addEventListener(ev,loadLazyMedia,{once:true}));
-document.querySelectorAll("#chips button").forEach(b=>b.addEventListener("pointerdown",loadLazyMedia,{once:true}));
-/* Bo anh chuan 4 goc (thay gui 15:46): chinh dien poster + ba phan tu +
-   nghieng + toan canh dinh. Anh goc tai luoi luc ranh; man cho luan phien
-   chuyen canh mem, moi trang thai mot goc anh khop khi video chua san sang
-   hoac mang yeu. Khong chan vong noi. */
-const stillEls={front:$("poster"),threeQuarter:$("stillThreeQuarter"),side:$("stillSide"),wide:$("stillWide")};
-const stillFor={greeting:"front",listening:"threeQuarter",thinking:"side",casting:"side",answer:"front",comfort:"threeQuarter",ending:"wide"};
-let stillsReady=false,stillsLoading=false,slideIdx=0,slideTimer=null;
-const slideOrder=["front","threeQuarter","side","wide"];
-function showStill(key){return;/*hoiThayThietKeLai0536 bo anh/video thay*/
-  for(const k of Object.keys(stillEls))stillEls[k].classList.toggle("on",k===key);
-}
-function loadStills(){return;/*hoiThayThietKeLai0536 bo anh/video thay*/
-  if(stillsReady||stillsLoading||weakNet())return;stillsLoading=true;
-  const sc=document.createElement("script");
-  sc.src="/assets/teacher/stills.js?v=20261218c";
-  sc.onload=()=>{stillsReady=true;const d=window.TEACHER_STILLS||{};
-    stillEls.threeQuarter.src=d.threeQuarter||"";stillEls.side.src=d.side||"";stillEls.wide.src=d.wide||"";
-    startSlideshow();};
-  sc.onerror=()=>{stillsLoading=false;};
-  document.head.appendChild(sc);
-}
-function videoShowing(){return Object.values(videos).some(v=>v.classList.contains("on"));}
-function startSlideshow(){
-  if(slideTimer||!stillsReady)return;
-  slideTimer=setInterval(()=>{
-    if(reduceMotion||state!=="greeting"||videoShowing()||document.hidden)return;
-    slideIdx=(slideIdx+1)%slideOrder.length;showStill(slideOrder[slideIdx]);
-  },7000);
-}
-if("requestIdleCallback" in window)requestIdleCallback(loadStills,{timeout:4000});
-else setTimeout(loadStills,1800);
-/*khachThuLuan0638: state khai bao truoc loadMedia o tren*/
-/* Chuyen canh doi that (thay gop y 16:42): crossfade 1,05s chong hai lop,
-   chi doi trang thai o diem yen (ranh gioi nhip ~2,4s) sau khi giu toi thieu
-   2,6s, khong cat giua cu dong, khong nhay lien tuc. Chen loi/khung hoang
-   duoc uu tien hon (giu toi thieu 0,7s) nhung van mem. Video ra tiep tuc
-   chay suot crossfade roi moi dung; toc do phat tu nhien 1x; lap mem o
-   cuoi doan bang giam sang nhe truoc diem noi. */
-const URGENT={listening:700,thinking:800,casting:800,answer:800,comfort:700,ending:700};
-function applyState(s){state=s;return;/*hoiThayThietKeLai0536*/
-  state=s;stateSince=Date.now();loadMedia(s);
-  for(const k of Object.keys(videos)){
-    const v=videos[k],on=k===s;
-    v.playbackRate=1;
-    if(on&&reduceMotion){v.classList.remove("on");showStill(stillFor[s]||"front");}
-    else if(on&&v.readyState>=2){v.addEventListener("playing",()=>{if(state===k){v.classList.add("on");showStill("__none__");}},{once:true});v.play().catch(()=>{});}
-    else if(on){showStill(stillFor[s]||"front");
-      v.addEventListener("canplay",()=>{v.addEventListener("playing",()=>{if(state===k){v.classList.add("on");showStill("__none__");}},{once:true});v.play().catch(()=>{});},{once:true});
-      v.addEventListener("error",()=>{if(state===k)showStill(stillFor[k]||"front");v.classList.remove("on");},{once:true});}
-    else if(v.classList.contains("on")){v.classList.remove("on");
-      setTimeout(()=>{if(state!==k)v.pause();},1150);}
-  }
-}
-function setState(s){
-  if(s===state){pendingState=null;if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null;}loadMedia(s);return;}
-  pendingState=s;loadMedia(s);
-  if(pendingTimer)return;
-  const tick=()=>{
-    pendingTimer=null;
-    if(!pendingState||pendingState===state)return;
-    const held=Date.now()-stateSince,minHold=URGENT[pendingState]||2600;
-    const phase=held%2400,calm=phase<450||held>=5200;
-    if(held>=minHold&&(calm||URGENT[pendingState])){
-      const next=pendingState;pendingState=null;applyState(next);return;
-    }
-    pendingTimer=setTimeout(tick,Math.min(450,Math.max(80,minHold-held)));
-  };
-  tick();
-}
-for(const v of Object.values(videos)){
-  v.addEventListener("timeupdate",()=>{
-    if(!v.duration||!v.classList.contains("on"))return;
-    const left=v.duration-v.currentTime;
-    v.style.opacity=left<0.55?"0.72":"";
-  });
-}
+/*hoiThayVideo0600: khung video thay da bo han — khong khoi tao phan tu
+   video/anh nao, chi giu trang thai chu de luong nhan tin chay tron.
+   Bo khung DOM thi phai bo ma khoi tao tuong ung + ra getElementById null.*/
+let state="",stateSince=0,pendingState=null,pendingTimer=null;
+function loadLazyMedia(){}
+function setState(s){state=s;stateSince=Date.now();pendingState=null;
+  if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null;}}
 setState("greeting");
-/* Khung thay cuon khoi man hinh hoac tab an: dung video tiet kiem pin,
-   quay lai thi chay tiep dung trang thai dang hien. */
-let stageVisible=true;
-function syncVideoPlayback(){
-  const v=videos[state];if(!v)return;
-  if(document.hidden||!stageVisible){if(!v.paused)v.pause();}
-  else if(v.classList.contains("on")&&v.paused)v.play().catch(()=>{});
-}
-document.addEventListener("visibilitychange",syncVideoPlayback);
-if("IntersectionObserver" in window){
-  new IntersectionObserver(es=>{stageVisible=es[0].isIntersecting;syncVideoPlayback();},
-    {threshold:0.15}).observe(document.querySelector(".stage"));
-}
 
 /*lichSuHoi2155: nut Lich su hoi chi hien khi co tin cu, bam moi xo/thu*/
 function syncHistBtn(){const b=$("histBtn");if(!b)return;const n=log.querySelectorAll(".msg.old").length;b.hidden=!n;if(!n){log.classList.remove("showHist");b.setAttribute("aria-expanded","false");b.textContent="提问历史";}}
