@@ -434,7 +434,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
   var defA2018=(story2018.match(/đường\s*a\s*là\s*([^.,;]+)/i)||[])[1]||"";
   var defB2018=(story2018.match(/đường\s*b\s*là\s*([^.,;]+)/i)||[])[1]||"";
   var phoneAB2018=/giữ số|đổi số|số cũ|số mới/i.test(defA2018+" "+defB2018)||(!defA2018&&!defB2018&&/giữ số cũ|đổi số mới|đổi sang số/i.test(story2018));
-  if(isAB2018&&!phoneAB2018){
+  if(isAB2018&&!phoneAB2018&&/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|số tiền/i.test(story2018)){/*chiTayNhanTuong2105*/
    /* Viec A/B that con ke (gop von, doi viec...): chot theo so tien that, so dien thoai chi la nen phu */
    var danh2018=num2018(/dành(?: được)?[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
    var gopM2018=(defA2018+" "+defB2018).match(/([0-9]+(?:[.,][0-9]+)?)\s*triệu/);
