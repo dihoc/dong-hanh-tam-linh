@@ -610,6 +610,7 @@ function dhAB2115(story,text,cleanOnly2115){
  var hanM=story.match(/(?:trả lời trước|phải xong trước|hạn[^0-9]{0,40}trước|trước ngày)\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);/*khachThuLuan2128b*/
  var han=hanM?hanM[1]:((story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con nêu");
  var duPhong0458=(text.match(/dự phòng (?:là )?(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||null;/*khachThuLuan0458: giu ngay du phong may chu de xuat truoc bo loc moc*/
+ var chotB0458=/chọn đường B/i.test(text);/*khachThuLuan0458c: huong chot may chu truoc bo loc ngay xoa cau chot*/
  text=text.replace(/trước trước/g,"trước").replace(/phía bên kia chưa xác nhận/g,ben+" chưa xác nhận");/*khachThuLuan2128b*/
  if(gopNhan==="đặt cọc")text=text.replace(/Điều kiện duy nhất để thầy đổi chốt là[^.]*\.\s*/g,"").replace(/nỗi lo của con về/g,"việc của con về").replace(/giúp con an tâm về vị trí,? ?/g,"giữ được vị trí, ").replace(/mà con chưa dám hỏi thẳng/g,"").replace(/thấu hiểu việc của con về việc/g,"nghe rõ việc").replace(/ \?/g,"?");/*khachThuLuan2218coc*/
  text=text.replace(/\s*\(tức [^)]*\)/g,"").replace(/\s*\(giờ [^)]*\)/g,"").replace(/^Thay chot:/m,"Thầy chốt:");/*khachThuLuan2155coc: am lich/gio can chi khong kiem chung thi bo*/
@@ -787,6 +788,7 @@ function dhAB2115(story,text,cleanOnly2115){
  /*khachThuLuan0458: chon ngay co ngay A/B - chot dung nghia duong, mot dieu kien, dau/viec goi ten giay, gio hoang dao*/
  (function(){
   if(!/Thầy xem ngày|Khoảng ngày dương lịch/.test(story))return;
+  var chotB=chotB||(typeof chotB0458!=="undefined"&&chotB0458);/*khachThuLuan0458c*/
   var segA=(story.match(/(?:đường\s*A|A)\s*(?:là|:)\s*([^.;]+)/i)||[])[1]||"",segB=(story.match(/(?:đường\s*B|B)\s*(?:là|:)\s*([^.;]+)/i)||[])[1]||"";
   var dateA=(segA.match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[])[0],dateB=(segB.match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[])[0];
   var giay=giayTxt2149;
