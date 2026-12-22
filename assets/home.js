@@ -668,6 +668,9 @@ function dhDichSacX95(s){
   .replace(/thăng quan/g,"lên vị trí cao hơn")
   .replace(/bảo toàn dòng vốn/g,"giữ tiền dự phòng")
   .replace(/bảo toàn người trước khi bảo toàn danh/g,"giữ người và tiền trước khi giữ tiếng")
+  .replace(/nợ ân tình\/lời hứa cũ/g,"điều đã hứa còn chưa rõ")
+  .replace(/gặp đúng người mở cửa/g,"gặp đúng người đưa được giấy rõ ràng")
+  .replace(/người mở cửa/g,"người đưa được giấy rõ ràng")
   .replace(/[.\s]+$/,"");
 }
 function dhAssertXam95(text,ctx){
@@ -675,8 +678,8 @@ function dhAssertXam95(text,ctx){
  if(/\/\*|\*\/|##|\b(?:khachThuLuan|kiemKhach|doi[A-E]\d)\w*/.test(x))v.push("marker");
  if(/hào (dương|âm|động)|sinh đạo|tâm đạo|trí đạo|gò cái|định mệnh đã|số phận đã định|cung \d|bảo toàn dòng vốn/.test(x))v.push("thuat-ngu");
  if(/Thầy mỉm cười|rót thêm một chén trà|đặt chén trà|lòng con cứ thấp thỏm|chán việc|Thời vận hôm nay|Công việc và tiền bạc|bảng thu chi|quỹ dự phòng 3 tháng|lập quỹ dự phòng ba tháng|ba tháng khoản trả cố định/.test(x))v.push("generic-san-khau");
- if((x.match(/cao nhân/g)||[]).length>2)v.push("cao-nhan-lap");
- if((x.match(/ý chung/g)||[]).length>1)v.push("y-chung-lap");
+ if((x.match(/cao nhân/g)||[]).length>0)v.push("cao-nhan-ngoai-the-que");
+ if((x.match(/ý chung/g)||[]).length>0)v.push("y-chung-lap-ngoai-the-que");
  if(/trước trước ngày/.test(x))v.push("lap-truoc-ngay");
  if((x.match(/giấy tờ/g)||[]).length>6)v.push("lap-giay-to");
  if((x.match(/ba mục/g)||[]).length>5)v.push("lap-ba-muc");
@@ -848,7 +851,7 @@ function dhTheXam95(story,stick){
  var stickCard="Xăm số "+stick.so+" Hạng "+(stick.hangTen||stick.hang)+"\n"+thoLines.join("\n")+"\nĐiển tích "+stick.ten+". "+dhSachX95(stick.tich||"")+(yTxt?"\nÝ chung của lá xăm: "+yTxt:"");
  var aiLine="Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo. Lời xăm không thay lời khuyên của bác sĩ, luật sư hay người làm tài chính.";
  var ctx={story:t,chot:chot,ten:ten,ben:ben,han:han,giay:giay,ngayNhac:ngayNhac,gop:gop,muc:mucAnToan,danh:danh,conLai:conLai,viec:viec,tenQue:stick.ten,gopTxt:fmt(gop),mucTxt:fmt(mucAnToan),conLaiTxt:fmt(conLai),duPhongMoiTxt:fmt(danh-mucAnToan),huaMoiTxt:huaMoi?fmt(huaMoi):"",sugsTxt:sugs.join(" ")};
- function fullText(){return "Thầy chốt cho con\n"+paras.join("\n")+"\n\n"+stickCard+"\n\n"+reading+"\n\n"+aiLine;}
+ function fullText(){return "Thầy chốt cho con\n"+paras.join("\n")+"\n\n"+reading+"\n\n"+aiLine;}/*xinXamTren95_0625: assert ngoai the que goc tho/dien tich/y chung*/
  var viol=dhAssertXam95(fullText(),ctx);
  if(viol.length){
   var sach=function(x){return x.split(/(?<=[.!?])\s+/).filter(function(sn){
