@@ -137,7 +137,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <h1>看你的面相</h1><!--khachThuLuan2038: nut nap trong luong--><a class="dh-nap-trong" href="/cn/diem.html#nap-diem">充值点数</a>
 <p>上传正脸照片，老师点评照片中看得见的表情、气度和沟通方式，再按你说的情况建议下一步。老师不从脸推断人格、健康、收入或能力。首问免费，第一次不用登录。追问每轮10点，新用户注册赠送30点。</p>
 <button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'隐藏样本报告 · 不扣点':'看样本报告 · 不扣点'/*kiemKhach1222-0913*/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">看样本报告 · 不扣点</button>
-<section id="samplePanel" hidden aria-label="样本报告（简版）" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">样本报告（简版）— 看面相</h2><p><i>这是样本，让你先看老师怎么写，不是你的结果。看样本不扣点。正式版依据你自己写的情况，比样本更长、更细。</i></p><p><b>思虑：</b> 样本中额头开阔，提示常想得远、喜欢自己做主。</p><p><b>工作：</b> 目光正，适合与客户见面、直接交流的工作。</p><p><b>家宅：</b> 嘴常带笑但下巴收，此人爱家却少说甜话。</p><p><b>钱财：</b> 鼻和颧骨匀称，有明确计划时守得住钱，高兴时容易大手大脚。</p><p>这份样本不是取自你的脸照片；你的版本老师按你发的照片解读。</p></section>
+<section id="samplePanel" hidden aria-label="样本报告（简版）" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">样本报告（简版）— 看面相</h2><p><i>这是样本，让你先看老师怎么写，不是你的结果。看样本不扣点。正式版依据你自己写的情况，比样本更长、更细。</i></p><p><b>样本照片中能看到的：</b>额头开阔、目光直视镜头、嘴角微笑、下巴收。老师只描述看得见的，不从面孔推断性格、能力或钱财。</p><p><b>你讲述的事情：</b>如果你讲述正在权衡的一件事，建议会依据你自己的情况——事情清楚到什么程度、由谁决定、你的期限——而不是用面相代替事实。</p><p><b>一件该做的事：</b>在期限前，向相关的人问一个清楚的问题并记下答复，让决定建立在已确认的事实上。</p><p>这份样本不是取自你的脸照片；你的版本老师按你发的照片解读。</p></section>
 <div class="palmCard">
 <h2>把脸拍清楚</h2>
 <p>正对镜头拍<!--kiemKhach1213b: bo the b lam dinh chu-->，脸在照片中间，看清额头、眼睛、鼻子、嘴和下巴。</p>
@@ -381,10 +381,10 @@ try{
 </footer>
 <script>try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("你的账户 · "+a.email+(a.points?" · "+a.points+" 点":"")):"你的账户";}}catch(e){}</script>
 <script src="/pwa.js?v=20261221kiemKhach1425" defer></script>
-<script src="/ui.js?v=20261222kiemKhach1222-1148" data-base="/cn/" defer></script>
+<script src="/ui.js?v=20261222p0p1ChuyenGia1252" data-base="/cn/" defer></script>
 
 <!--cnWorld20261222: i18n loader removed in cn world-->
-<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222videoTrietDe1146" defer></script><script src="/dai-tu.js?v=20261222kiemKhach1038" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
+<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222p0p1ChuyenGia1252" defer></script><script src="/dai-tu.js?v=20261222kiemKhach1038" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),sex=document.getElementById("palmSex");if(!need||!go)return;
 function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length,coSex=sex&&sex.value;var msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người|老师正忙/.test(msg.textContent||"");need.textContent=ban&&coAnh&&coSex?"你的照片还准备好了，老师正忙着看很多人。请等按钮上的秒数走完再点查看，不扣点。":(coAnh&&coSex)?"你的照片准备好了。请点上面这行的查看按钮。":coSex&&!coAnh?"你只需选好脸照片，上面这行的查看按钮就会打开可点。":coAnh&&!coSex?"告诉老师你是男是女，上面这行的查看按钮就会打开可点。":"选好脸照片，并告诉老师你是男是女。想细看哪部分那格留空也可以。这两件齐了，上面这行的查看按钮就会打开可点。";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});
