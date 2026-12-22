@@ -668,7 +668,7 @@ function dhHinhMo95(c){
   ["hoa","hoa","phần đẹp của một việc sắp nở, hoa nở sớm hay muộn cho biết việc chín tới đâu","việc chín tới đâu thầy cân bằng hoàn vốn {hoanVon} tháng, chín chưa tới hạn {han} thì con chưa gật đầu vội"],
   ["đồng hồ","đồng hồ","hạn đang tới gần, kim chạy nhanh hay chậm cho biết con còn bao nhiêu nhịp để quyết","nhịp còn lại ấy tính tới hạn {han}, con dùng nhịp ấy đối chiếu phần ghi của {ben} rồi trả lời một đường"],
   ["giày","đôi giày","bước chân con sắp đi, giày vừa chân là bước đi được, giày chật là bước ấy còn vướng","bước ấy là câu trả lời {moc}, bước vừa sức là khoản {gop} triệu còn chừa dự phòng {conLai} triệu"],
-  ["túi","chiếc túi","phần con mang theo bên người, túi nặng hay nhẹ cho biết phần con gánh đang đổi","phần con gánh ấy là khoản {gop} triệu so với khoản dành {danh} triệu, nặng quá nửa là thầy giữ con ở đường B"]];
+  ["túi","chiếc túi","phần con mang theo bên người, túi nặng hay nhẹ cho biết phần con gánh đang đổi","phần con gánh ấy là khoản {gop} triệu so với khoản dành {danh} triệu, {tuiSoi}"]];
  function findKw(kw){
   var i=0;
   while(true){i=low.indexOf(kw,i);if(i<0)return -1;
@@ -704,7 +704,8 @@ function dhHinhMo95(c){
   .replace(/\{danh\}/g,c.fmt(c.danh)).replace(/\{muc\}/g,c.fmt(c.muc)).replace(/\{hua\}/g,c.fmt(c.hua))
   .replace(/\{huaNhan\}/g,c.huaNhan).replace(/\{hoanVon\}/g,c.fmt(c.hoanVon))
   .replace(/\{ben\}/g,c.ben).replace(/\{viec\}/g,c.viec).replace(/\{han\}/g,c.han||"hạn con nêu")
-  .replace(/\{moc\}/g,c.moc);}
+  .replace(/\{moc\}/g,c.moc)
+  .replace(/\{tuiSoi\}/g,c.chot==="A"?"chưa quá nửa nên gánh này con mang được khi phần ghi điều đã hứa đã rõ":"đã quá nửa nên thầy giữ con ở đường B tới khi khoản về mức an toàn");}
  var intro="Giấc mơ của "+(c.ten||"con")+", thầy đọc đúng từng hình con kể trong mơ và soi vào việc thật của con.";
  var body;
  if(picked.length){
