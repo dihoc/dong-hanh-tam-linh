@@ -1389,7 +1389,7 @@ function addFollowupCard(queNums,prevFu){
    +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
    +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
    +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
-   +'<textarea class="fuText" rows="2" maxlength="1200" aria-label="Hoặc con tự hỏi thầy điều đang băn khoăn nhất" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #8B795F;border-radius:10px;background:#fffdf6;margin-bottom:8px" autocomplete="off" data-kk0143="1"></textarea>'
+   +'<textarea class="fuText" rows="2" maxlength="1200" aria-label="Hoặc con tự hỏi thầy điều đang băn khoăn nhất" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #8B795F;border-radius:10px;background:#fffdf6;margin-bottom:8px" autocomplete="off" data-kk0143="1" enterkeyhint="enter" data-kk0343="1"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<div class="fuConfirm" hidden style="background:#fffdf6;color:#2b2118;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin-bottom:8px">'
    +'<div style="font-weight:800;font-size:17px;margin-bottom:6px;color:#2b2118">Con xem lại trước khi gửi nhé</div>'
@@ -2233,7 +2233,7 @@ async function loadHistory(justLoggedIn){
 })();
 </script>
 <script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};/*kiemKhach1222-0605*/function __dhMoHomNay0605(){if(location.hash!=="#todayBtn")return;var d=document.getElementById("viecKhac"),n=document.getElementById("todayBtn"),b=document.getElementById("todayBox");if(d)d.open=true;if(n&&b&&b.hidden)n.click();else if(n)n.scrollIntoView({behavior:"smooth",block:"center"});}window.addEventListener("hashchange",__dhMoHomNay0605);__dhMoHomNay0605();</script>
-<script src="assets/teacher/lunar.js?v=20261219b"></script><script src="assets/teacher/birth.js?v=20261223kiemKhach1223-0143"></script><!--amDuong2136-->
+<script src="assets/teacher/lunar.js?v=20261219b"></script><script src="assets/teacher/birth.js?v=20261223kiemKhach1223-0343"></script><!--amDuong2136-->
 <script>/*goSw0736 go han SW + xoa cache*/if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}</script>
 <nav class="dh-bottomnav" aria-label="Điều hướng chính">
   <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Trang chủ</span></a>
@@ -2243,5 +2243,5 @@ async function loadHistory(justLoggedIn){
   <a href="tai-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Tài khoản của con</span></a>
 </nav>
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261222hoanTienPdf1904" defer></script>
-<script src="dai-tu.js?v=20261223kiemKhach1223-0143" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--kiemKhach0359--></body>
+<script src="dai-tu.js?v=20261223kiemKhach1223-0343" defer></script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--kiemKhach0359--></body>
 </html>

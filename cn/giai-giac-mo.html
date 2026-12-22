@@ -111,9 +111,9 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <section id="samplePanel" hidden aria-label="样本报告（简版）" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">样本报告（简版）— 你的梦</h2><p><i>这是样本，让你先看老师怎么写，不是你的结果。看样本不扣点。正式版依据你自己的情况，比样本更长、更细。</i></p><p><b>样本梦境：</b> “我梦见水涨进家里，醒来很担心。”</p><p><b>老师提示：</b> 梦里水涨通常提示情绪满了没处释放，而不是什么确定的预兆。</p><p><b>你心里可能在意：</b> 家里有一件事等你说清，拖得越久心里越重。</p><p><b>睡前小事：</b> 把最担心的事和明天能做的一件小事写在纸上，然后比平时早点关手机。</p></section>
 <div class="palmCard">
 <label for="dreamText" style="font-weight:700">你梦见了什么？</label>
-<textarea class="toolInput" id="dreamText" rows="5" maxlength="2000" placeholder="说记得的部分：梦见谁、在哪里、醒来时心情怎样" autocomplete="off" data-kk0143="1"></textarea>
+<textarea class="toolInput" id="dreamText" rows="5" maxlength="2000" placeholder="说记得的部分：梦见谁、在哪里、醒来时心情怎样" autocomplete="off" data-kk0143="1" enterkeyhint="enter" data-kk0343="1"></textarea>
 <label for="dreamMatter" style="font-weight:700">你正在考虑的事情（可选）</label>
-<textarea class="toolInput" id="dreamMatter" rows="3" maxlength="600" placeholder="如果梦与一件要决定的事有关，请在这里简短写下：什么事、多少钱、答复期限、两个选择" autocomplete="off" data-kk0143="1"></textarea><!--khachThuLuan1924-->
+<textarea class="toolInput" id="dreamMatter" rows="3" maxlength="600" placeholder="如果梦与一件要决定的事有关，请在这里简短写下：什么事、多少钱、答复期限、两个选择" autocomplete="off" data-kk0143="1" enterkeyhint="enter" data-kk0343="1"></textarea><!--khachThuLuan1924-->
 <p id="toolMsg" aria-live="polite"></p><!--kiemKhach1508: loi bao ngay duoi o sai, tren nut gui--> <button class="palmBtn" id="toolGo" type="button">老师解梦 · 免费</button>
 </div>
 <div id="toolCrisis" role="alert" data-kk1638="1" class="crisisBox" hidden><b>老师在这里陪你。此刻请不要一个人待着。</b>
@@ -146,8 +146,8 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
   }catch(e){}
 })();
 </script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("你的账户 · "+a.email):"你的账户";}}catch(e){}</script><script src="/ui.js?v=20261222kiemKhach1222-1603" data-base="/cn/" defer></script><!--cnWorld20261222: i18n loader removed in cn world-->
-<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222kiemKhach1222-1603" defer></script><script src="/dai-tu.js?v=20261223kiemKhach1223-0143" defer></script><script src="/pwa.js?v=20261222kiemKhach1222-1642" defer></script>
-<script src="/tool-reading.js?v=20261223khachThuLuan0238giacmo"></script>
+<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/dh-motion.js?v=20261219c" defer></script><script src="/share.js?v=20261222kiemKhach1222-1603" defer></script><script src="/dai-tu.js?v=20261223kiemKhach1223-0343" defer></script><script src="/pwa.js?v=20261222kiemKhach1222-1642" defer></script>
+<script src="/tool-reading.js?v=20261223kiemKhach1223-0343"></script>
 <script>/*toolReading2104*/
 (function(){"use strict";
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","自杀","不想活","伤害自己","自残","轻生","想死","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}

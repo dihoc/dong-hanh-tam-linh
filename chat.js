@@ -27,7 +27,7 @@ box.innerHTML=
  '<div id="chatLog" aria-live="polite"></div>'+
  '<form id="chatForm"><label class="sr-only" for="chatInput" style="position:absolute;left:-9999px">'+
  'Kể việc của bạn</label>'+
- '<textarea id="chatInput" rows="2" placeholder="Ví dụ: Mình có nên nhận công việc mới này không?" autocomplete="off" data-kk0143="1"></textarea>'+
+ '<textarea id="chatInput" enterkeyhint="enter" data-kk0343="1" rows="2" placeholder="Ví dụ: Mình có nên nhận công việc mới này không?" autocomplete="off" data-kk0143="1"></textarea>'+
  '<div class="topicChips" aria-label="Chủ đề gợi ý">'+
  '<button type="button" data-topic="Mình có nên nhận công việc mới này không?">Công việc</button>'+
  '<button type="button" data-topic="Chuyện tình cảm của mình sắp tới ra sao?">Tình cảm</button>'+
