@@ -655,26 +655,26 @@ function abCore2112(t,thuan){
  if(!defB)defB=(String(t).match(/B\s+là\s+([^.;]+?)(?=[.;]|$)/i)||["",""])[1].trim().slice(0,90);
  var danh=so(/(?:dành được|để dành|dành|tiết kiệm được|tiết kiệm|có sẵn|đang có)\s*([\d.,]+)\s*triệu/);
  var gop=so(/(?:hùn vốn|hùn|góp vốn|góp|đóng|nộp|đầu tư|bỏ vào|chi)\s*([\d.,]+)\s*triệu/);
- var luong=so(/(?:lương|thu nhập)[^.;]*?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/)
+ var luong=so(/(?:lương|thu nhập)\s*(?:là\s*)?([\d.,]+)\s*triệu/)/*khachThuLuan2147: luong bat so ngay sau chu luong, khong vot tien thue*/||so(/(?:lương|thu nhập)[^.;,]*?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/)
    ||so(/(?:mỗi tháng làm ra|làm ra|kiếm được)\s*([\d.,]+)\s*triệu/)||so(/lương[^.;]*?([\d.,]+)\s*triệu/);/*khachThuLuanDoiB2122*/
  var coDinh=so(/(?:tiền nhà|tiền thuê nhà|tiền thuê|thuê nhà|nhà con thuê)\s*(?:mỗi tháng|một tháng)?\s*([\d.,]+)\s*triệu/)
    ||so(/(?:thuê nhà|nhà con thuê|tiền thuê|chi cố định|trả góp|tiền nhà)[^.;]*?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
- var tenCoDinh=/thuê/.test(s)?"tiền thuê nhà":/tiền nhà/.test(s)?"tiền nhà":"chi cố định";/*khachThuLuanDoiB2122*/
+ var tenCoDinh=/chi cố định\s*[\d]/.test(s)?"chi cố định":/(?:thuê nhà|tiền thuê|nhà con thuê)\s*(?:mỗi tháng|một tháng)?\s*[\d]/.test(s)?"tiền thuê nhà":/tiền nhà\s*[\d]/.test(s)?"tiền nhà":"chi cố định";/*khachThuLuan2147*//*khachThuLuanDoiB2122*/
  var chia=so(/(?:mỗi tháng chia|chia mỗi tháng|hứa chia|hứa trả|chia|trả)\s*([\d.,]+)\s*triệu/)
    ||so(/chia\s*([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
  var batDau=(String(t).match(/(?:kể từ|từ)\s*tháng\s*(\d{1,2}\/\d{4})/i)||["",""])[1];
  var benKia=(String(t).match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|người quen)/i)||["","phía bên kia"])[1].toLowerCase();
  var han=(String(t).match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
- var coTien=!!(danh&&gop),conLai=coTien?danh-gop:0,tyLe=coTien?gop/danh*100:0;
- var thangDu=conLai>0&&coDinh?conLai/coDinh:0,hoanVon=gop&&chia?gop/chia:0;
+ var vay2147=so(/(?:vay ngân hàng|nợ ngân hàng|trả nợ ngân hàng|vay)[^.;,]{0,20}?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);/*khachThuLuan2147*/var coTien=!!(danh&&gop),conLai=coTien?danh-gop:0,tyLe=coTien?gop/danh*100:0;
+ var thangDu=conLai>0&&(coDinh+vay2147)?conLai/(coDinh+vay2147):0,hoanVon=gop&&chia?gop/chia:0;/*khachThuLuan2147: dem ca khoan vay*/
  var quaNua=tyLe>50,thieuDu=thangDu>0&&thangDu<12,hoanDai=hoanVon>24;
  var ruiRo=quaNua||thieuDu||hoanDai;
  var chot=ruiRo?"B":(thuan?"A":"B");
  var tinh="";
  if(coTien)tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, đường A tốn "+fmt(gop)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, còn lại "+fmt(conLai)+" triệu"
-   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenCoDinh+" "+fmt(coDinh)+" triệu mỗi tháng":"")
-   +(luong&&coDinh?"; lương "+fmt(luong)+" triệu mỗi tháng trừ "+tenCoDinh+" còn dư "+fmt(luong-coDinh)+" triệu mỗi tháng trước các chi khác con chưa kể":"")
+   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+(vay2147?tenCoDinh+" và khoản vay cộng lại":tenCoDinh+" "+fmt(coDinh)+" triệu mỗi tháng"):"")/*khachThuLuan2147*/
+   +(luong&&coDinh?"; lương "+fmt(luong)+" triệu mỗi tháng trừ "+tenCoDinh+" "+fmt(coDinh)+" triệu"+(vay2147?" và khoản vay ngân hàng "+fmt(vay2147)+" triệu mỗi tháng con kể":"")+" thì còn dư "+fmt(luong-coDinh-vay2147)+" triệu mỗi tháng trước các chi khác con chưa kể":"")/*khachThuLuan2147*/
    +(hoanVon?"; "+(/hứa trả/.test(s)?"số hứa trả":"số hứa chia")+" "+fmt(chia)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn":"")+".";
  var lyDo=chot==="A"?"Khoản góp không quá nửa tiền con dành, dự phòng còn đủ và thế quẻ thuận, nên đường A đi được nếu giấy tờ rõ ràng."
    :quaNua?"Khoản góp đã quá nửa tiền con dành, một lần góp là con mất phần đệm lớn nhất của mình, thế quẻ thuận cũng không bù được chỗ này."
@@ -700,7 +700,7 @@ function abCore2112(t,thuan){
    ?"Dấu hiệu luận đúng: "+moc+", "+benKia+" vẫn chưa đưa được giấy tờ ghi rõ số tiền, thời hạn "+(/hứa trả/.test(s)?"trả":"chia")+" và điều kiện dừng"+(quaNua?", hoặc khoản góp vẫn quá nửa tiền con dành":"")+". Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, khoản góp đã giảm xuống mức con chịu được và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
    :"Dấu hiệu luận đúng: "+moc+", "+benKia+" đưa được giấy tờ ghi rõ số tiền, thời hạn "+(/hứa trả/.test(s)?"trả":"chia")+" và điều kiện dừng, và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng, số tiền bị đòi tăng, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
  var viec="Việc con làm tiếp "+moc+": xin "+benKia+" bản giấy tờ và bảng thu chi, tự tính lại tiền còn lại sau khi góp, rồi trả lời một đường cho rõ ràng, đừng để qua hạn mới quyết. Thầy hỏi con: "+(chot==="B"?"nếu "+benKia+" không đưa được giấy tờ rõ ràng "+moc+", con có dám nói lời giữ tiền không, hay con ngại mất lòng mà gật đầu?":"nếu "+benKia+" đưa giấy tờ rõ ràng "+moc+", con đã sẵn sàng xuống tiền theo đúng số đã tính chưa, hay còn điều gì con chưa dám nói ra?");
- return {chot:chot,paras:[p1,p2,doi,dau,viec]};
+ var giay2147=(String(t).match(/(bảng kê[^.,;]{0,30}|bản kê[^.,;]{0,30}|hợp đồng[^.,;]{0,30}|sổ chi|giấy phép[^.,;]{0,24})/i)||["",""])[1].trim();var moc2147="Ba mốc con tự kiểm chứng: một, "+moc+", "+benKia+" đưa"+(giay2147?" "+giay2147+" kèm":"")+" bản ghi rõ số tiền, thời hạn "+(/hứa trả/.test(s)?"trả":"chia")+" và đường rút lui; hai, đúng hạn "+(han||"con phải trả lời")+" con trả lời một đường cho rõ, không để im lặng thay câu trả lời; ba, "+(batDau?("tháng "+batDau+" con nhận đủ "+fmt(chia)+" triệu đầu tiên như đã hứa, thiếu một tháng là dấu phải dừng lại hỏi rõ"):"ba mươi ngày sau hạn con nhìn lại tiền dự phòng còn nguyên như đã tính hay đã hụt")+". Ba mốc ấy nhìn thấy được, thầy không đoán thay con.";/*khachThuLuan2147*/return {chot:chot,paras:[p1,p2,doi,dau,moc2147,viec]};
 }
 /*doiA2112-end*/
   function show(d,already){ if(!xamDataOk2043(d)){xamRetryDraw2043();return;} xamPhase="show"; /*xamThieuQueNhaO2043*/ hideStick(); unlockScroll(); document.body.classList.remove("xamOpen"); document.body.classList.add("xamShowResult"); const lh0=document.getElementById("luHint"); if(lh0) lh0.hidden=true;
