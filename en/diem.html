@@ -211,15 +211,14 @@ function choNapVe2110(){
  var msg=document.getElementById('payMsg');if(!msg)return;
  var q;try{q=new URLSearchParams(location.search)}catch(e){q=null}
  var o=null;try{o=JSON.parse(localStorage.getItem('dhtl_pay_order')||'null')}catch(e){}
- if(q&&q.get('cancel')==='true'){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
-  msg.textContent='You cancelled at the QR step, so no money has been taken. When you want to top up, just choose a pack again.';
-  msg.scrollIntoView({behavior:'smooth',block:'center'});return}
+ var huy1503=!!(q&&q.get('cancel')==='true');/*kiemCheo1503: quay ve tu man hinh huy chua phai bang chung chua tru tien, giu ma don + hoi trang thai don that truoc khi ket luan*/
+ if(huy1503&&(!o||!o.code||!tok())){msg.textContent='Verifying your top-up order — please do not top up again.';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!o||!o.code||!tok())return;
  var email=(accountInfo()||{}).email||'';
  if(o.email&&email&&o.email!==email)return;/*kiemKhach2110: don cua tai khoan khac khong hien*/
  if(o.ts&&Date.now()-o.ts>30*60*1000){try{localStorage.removeItem('dhtl_pay_order')}catch(e){}return}
  var diemCho=o.amount?Math.round(+o.amount/1000):0;
- msg.textContent='The teacher is waiting for the bank to confirm your payment'+(diemCho?' ('+diemCho+' points)':'')+'… Please do not pay again; the points will be added to your account automatically.';
+ msg.textContent=huy1503?('Verifying your top-up order — please do not top up again. Your order code: '+o.code+'.'):('The teacher is waiting for the bank to confirm your payment'+(diemCho?' ('+diemCho+' points)':'')+'… Please do not pay again; the points will be added to your account automatically.');
  msg.scrollIntoView({behavior:'smooth',block:'center'});
  var t0=tok(),lan=0;
  function hoi2110(){
@@ -233,8 +232,11 @@ function choNapVe2110(){
     try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
     msg.textContent='The bank has confirmed your payment. The teacher has added '+(don.points||diemCho)+' points to your account.';
     syncCheckin();return}
+   if(don&&/cancel|fail|expired/i.test(String(don.status||''))){dungChoNap2110();/*kiemCheo1503: chi khi don that bao huy moi noi chua tru tien*/
+    try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
+    msg.textContent='Top-up order '+o.code+' was cancelled, and no money has been taken. When you want to top up, just choose a pack again.';return}
    if(lan>=15){dungChoNap2110();
-    msg.textContent='The bank has not confirmed your payment yet. Please do not scan and pay again; wait a few minutes and reopen this page, and if the points have not arrived, write to hotro@lll.vn.'}
+    msg.textContent='The bank has not confirmed your payment yet. Please do not scan and pay again; wait a few minutes and reopen this page, and if the points have not arrived, write to hotro@lll.vn. Your order code: '+o.code+'.'}
   }).catch(function(){if(lan>=15){dungChoNap2110();
    msg.textContent='The teacher could not connect to check your top-up order. Please do not scan and pay again; wait a few minutes and reopen this page.'}});
  }
