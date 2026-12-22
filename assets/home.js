@@ -704,7 +704,7 @@ let fuPendingRef=null;
   let xamDataP=null;
   function loadXamData(){ if(XAM_LOCAL.length&&XAM_SAC.length&&XAM_FRAME_LOCAL)return Promise.resolve(true);
     if(xamDataP)return xamDataP;
-    xamDataP=new Promise(res=>{const sc=document.createElement("script");sc.src="assets/xam-data.js?v=20261221tocDo1629";
+    xamDataP=new Promise(res=>{const sc=document.createElement("script");sc.src="assets/xam-data.js?v=20261222pdfXinXamDuPhong1601";
       sc.onload=()=>{XAM_LOCAL=window.XAM_LOCAL||[];XAM_SAC=window.XAM_SAC||[];XAM_FRAME_LOCAL=window.XAM_FRAME_LOCAL||null;res(!!XAM_LOCAL.length);};
       sc.onerror=()=>{xamDataP=null;res(false);};document.body.appendChild(sc);});
     return xamDataP; }
@@ -758,38 +758,40 @@ let fuPendingRef=null;
     const chotTien = (thangDu && thangDu < 12) || (hoanVon && hoanVon > 24) ? "B" : "";
     return { han, tinh, chotTien };
   };
-  const xamSacClean0006 = (line, w) => {
+  const xamSacClean0006 = (line, w) => { /*pdfXinXamDuPhong1601: du phong khong tu gan trieu chung/benh/hoi phuc/moc ngay*/
     const wish = String(w||"").toLowerCase();
-    return String(line||"").split(/(?<=[.!?])\s+/).filter((cau) => {
+    const wishDate1601 = /\d{1,2}\/\d{1,2}(\/\d{2,4})?/.test(wish);
+    return String(line||"").split(/(?<=[.!?])\s+/).map((cau) => cau
+      .replace(/^Coi chừng bỏng[^;]*;/, "Thầy không đoán sức khoẻ từ lá xăm; con để ý ăn ngủ và đi lại chậm hơn thường ngày,")
+      .replace(/\bbạn\b(?! bè)/g, "con")).filter((cau) => {
       if (/^Cặp đôi/.test(cau) && !/(người yêu|vợ|chồng|cưới|chia tay|tình cảm)/.test(wish)) return false;
       if (/^Công ty\/nhóm gặp khủng hoảng/.test(cau) && !/(công ty|nhóm làm|nơi làm)/.test(wish)) return false;
+      if (/(bệnh cũ|thuyên giảm|hồi phục|khỏi bệnh|mất ngủ|không ngủ được|ngủ chập chờn|chán ăn|nặng ngực|đau mỏi|đau dạ dày|đau đầu|nhức đầu|tim đập nhanh|sốt cao|viêm nhiễm|thuốc men|sức khỏe ổn|sức khoẻ ổn)/i.test(cau)) return false;
+      if (!wishDate1601 && /(trong\s+\d+[–-]\d+\s*(tuần|tháng)|trong\s+\d+\s*(ngày|tuần|tháng)\s+tới|sau\s+\d+[–-]\d+\s*(tuần|tháng)\s+(sẽ|có|gặp)|trước cuối tháng|cuối tháng này|trong 48 giờ đầu)/i.test(cau)) return false;
       return true;
-    }).map((cau) => cau
-      .replace(/^Coi chừng bỏng[^;]*;/, "Thầy không đoán sức khoẻ từ lá xăm; con để ý ăn ngủ và đi lại chậm hơn thường ngày,")
-      .replace(/\bbạn\b(?! bè)/g, "con")).join(" ").trim();
+    }).join(" ").trim();
   };
   function xamLocalReading(st,wish){ const fr=xamFrameLocal(st,wish); /* xamLuanDai1715: du phong may khach du chuan 1150-1350 tu xamSau1934, 8 muc, bam la xam + loi khan nhu may chu */
     const w=String(wish||"").trim();
     const viec=w?("việc con khấn hỏi: "+w.slice(0,60)):"thời vận hôm nay của con";
     const soLieu=(w.match(/\d[\d.,/\-]*/g)||[]).slice(0,3).join(", ");
-    const mocD=new Date(Date.now()+(st.hang==="thuong"?3:7)*86400000);
-    const moc=String(mocD.getDate()).padStart(2,"0")+"/"+String(mocD.getMonth()+1).padStart(2,"0");
+    const moc=""; /*pdfXinXamDuPhong1601: khong tu che moc ngay, chi dung han khach tu neu*/
     const nhanDinh=st.hang==="thuong"
-      ?"Nhận định của thầy: "+viec+" có cửa mở rõ nhất từ nay tới "+moc+", với điều kiện con chốt bằng giấy tờ hoặc lời xác nhận cụ thể, không dựa vào hứa miệng."+(soLieu?" Con nhắc tới "+soLieu+" — lấy đúng con số/mốc đó làm điểm kiểm chứng, lệch khỏi nó thì dừng lại tính lại.":"")
+      ?"Nhận định của thầy: "+viec+" có cửa mở rõ nhất khi con chốt được bằng giấy tờ hoặc lời xác nhận cụ thể, không dựa vào hứa miệng."+(soLieu?" Con nhắc tới "+soLieu+" — lấy đúng con số/mốc đó làm điểm kiểm chứng, lệch khỏi nó thì dừng lại tính lại.":"")
       :st.hang==="trung"
-      ?"Nhận định của thầy: "+viec+" chưa quyết được hôm nay vì còn thiếu đúng một điều kiện, và điều kiện ấy sẽ lộ diện từ nay tới "+moc+" dưới dạng một tin nhắn, một người liên quan lên tiếng, hoặc một giấy tờ còn thiếu."+(soLieu?" Con nhắc tới "+soLieu+" — thầy lấy đúng chi tiết đó làm mốc soi, không nói vòng quanh.":"")
-      :"Nhận định của thầy: "+viec+" chưa nên quyết việc lớn trước "+moc+"; trước mốc đó việc đúng nhất là giữ sức, giữ giấy tờ và chỉ xử lý phần nhỏ chắc chắn."+(soLieu?" Con nhắc tới "+soLieu+" — con số/mốc đó là điểm thầy dặn con theo dõi sát nhất.":"");
-    const so0006=xamSo0006(w); const mocHan0006=so0006.han||moc;
+      ?"Nhận định của thầy: "+viec+" chưa quyết được hôm nay vì còn thiếu đúng một điều kiện; điều kiện ấy cần lộ diện thành một tin nhắn, một người liên quan lên tiếng, hoặc một giấy tờ còn thiếu rồi con mới chốt."+(soLieu?" Con nhắc tới "+soLieu+" — thầy lấy đúng chi tiết đó làm mốc soi, không nói vòng quanh.":"")
+      :"Nhận định của thầy: "+viec+" chưa nên quyết việc lớn lúc này; việc đúng nhất là giữ sức, giữ giấy tờ và chỉ xử lý phần nhỏ chắc chắn."+(soLieu?" Con nhắc tới "+soLieu+" — con số/mốc đó là điểm thầy dặn con theo dõi sát nhất.":"");
+    const so0006=xamSo0006(w); const mocHan0006=so0006.han; const truocHan1601=mocHan0006?("trước ngày "+mocHan0006):"trước khi con phải trả lời"; /*pdfXinXamDuPhong1601*/
     const chotAB1622=/\bA\b[\s\S]*\bB\b/.test(w)?(so0006.chotTien==="B"
-      ?" Thầy chốt: con chọn đường B trước."+so0006.tinh+" Dự phòng dưới mười hai tháng khoản cố định hoặc hoàn vốn quá hai mươi bốn tháng thì chưa dồn tiền. Đường A chỉ mở lại khi trước ngày "+mocHan0006+" phía bên kia đưa giấy tờ ghi rõ số tiền, thời hạn chia và đường rút lui, và số tiền góp giảm xuống mức phần còn lại vẫn đủ mười hai tháng khoản cố định. "
+      ?" Thầy chốt: con chọn đường B trước."+so0006.tinh+" Dự phòng dưới mười hai tháng khoản cố định hoặc hoàn vốn quá hai mươi bốn tháng thì chưa dồn tiền. Đường A chỉ mở lại khi "+truocHan1601+" phía bên kia đưa giấy tờ ghi rõ số tiền, thời hạn chia và đường rút lui, và số tiền góp giảm xuống mức phần còn lại vẫn đủ mười hai tháng khoản cố định. "
       :st.hang==="thuong"
       ?" Thầy chốt: con chọn đường A, nhưng chỉ giao khi giấy tờ và mốc trả ghi rõ trước ngày con phải trả lời; thiếu giấy tờ thì chốt này tự đổi sang đường B. "
-      :" Thầy chốt: con chọn đường B trước."+so0006.tinh+" Đường A chỉ mở lại khi trước ngày "+mocHan0006+" có xác nhận bằng văn bản và con vẫn giữ đủ ba tháng khoản trả cố định; chưa đủ hai điều ấy thì không đổi chốt vì nể nang. "):so0006.tinh; /* khachThuLuan1622 khachThuLuan0006 */
+      :" Thầy chốt: con chọn đường B trước."+so0006.tinh+" Đường A chỉ mở lại khi "+truocHan1601+" có xác nhận bằng văn bản và con vẫn giữ đủ ba tháng khoản trả cố định; chưa đủ hai điều ấy thì không đổi chốt vì nể nang. "):so0006.tinh; /* khachThuLuan1622 khachThuLuan0006 */
     const dauHieu=st.hang==="thuong"
-      ?"Dấu hiệu luận đúng: trước "+mocHan0006+" có một xác nhận cụ thể đến với con và việc tiến thêm một bước nhìn thấy được. Dấu hiệu luận sai: chỉ có lời hứa miệng, không giấy tờ, không mốc hẹn — gặp vậy con hoãn quyết định lớn và hỏi lại thầy." /*khachThuLuan0006*/
+      ?"Dấu hiệu luận đúng: "+truocHan1601+" có một xác nhận cụ thể đến với con và việc tiến thêm một bước nhìn thấy được. Dấu hiệu luận sai: chỉ có lời hứa miệng, không giấy tờ, không mốc hẹn — gặp vậy con hoãn quyết định lớn và hỏi lại thầy." /*khachThuLuan0006*/
       :st.hang==="trung"
-      ?"Dấu hiệu luận đúng: trước "+mocHan0006+" điều kiện còn thiếu tự lộ ra, con sẽ biết rõ mình đang chờ ai, chờ tin gì hoặc chờ giấy gì. Dấu hiệu luận sai: tới "+mocHan0006+" vẫn không một tin tức nào mới — khi đó đừng chờ tiếp, con chủ động hỏi thẳng một lần hoặc đổi cách làm." /*khachThuLuan0006*/
-      :"Dấu hiệu luận đúng: trước "+mocHan0006+" áp lực giảm dần nếu con đi chậm và giữ sức, việc nhỏ xong từng việc. Dấu hiệu luận sai: càng cố quyết nhanh càng rối thêm — gặp vậy con dừng việc lớn ngay, chỉ giữ ăn ngủ và giấy tờ cho yên."; /*khachThuLuan0006*/
+      ?"Dấu hiệu luận đúng: điều kiện còn thiếu tự lộ ra, con sẽ biết rõ mình đang chờ ai, chờ tin gì hoặc chờ giấy gì. Dấu hiệu luận sai: vẫn không một tin tức nào mới — khi đó đừng chờ tiếp, con chủ động hỏi thẳng một lần hoặc đổi cách làm." /*khachThuLuan0006*/
+      :"Dấu hiệu luận đúng: áp lực giảm dần nếu con đi chậm và giữ sức, việc nhỏ xong từng việc. Dấu hiệu luận sai: càng cố quyết nhanh càng rối thêm — gặp vậy con dừng việc lớn ngay, chỉ giữ ăn ngủ và giấy tờ cho yên."; /*khachThuLuan0006*/
     const nhip=st.hang==="thuong"
       ?"Nhịp việc đang thuận, có chỗ đỡ, con làm tới đâu chắc tới đó. Thuận thì càng giữ lòng khiêm tốn, đừng khoe khoang hay chủ quan. Việc đã rõ con cứ tiến, việc còn mờ hỏi thêm một người tin cậy rồi mới quyết."
       :st.hang==="trung"
@@ -806,25 +808,25 @@ let fuPendingRef=null;
       ?"Trong nhà, con nói lời nhẹ nhàng, tránh nhắc lại chuyện cũ khi mọi người đang mệt. Con chọn một người tin cậy nhất mà kể ngắn gọn, đừng ôm hết trong lòng. Tối nay hỏi thăm cha mẹ hoặc người thân một câu."
       :"Trong nhà, con giữ lời nói nhẹ nhàng và rõ ràng, việc gì hiểu lầm thì gỡ ngay bằng một câu hỏi thẳng mà hiền. Hỏi thăm một người thân lâu chưa gặp. Chuyện tình cảm con cứ chân thành, đừng thử lòng nhau.";
     const suc=st.hang==="ha"
-      ?"Sức khoẻ là vốn quý nhất của chặng này. Con ngủ đủ giấc, ăn đúng bữa, uống nước đều, đi lại cẩn thận chỗ đông người và khi trời tối. Việc nặng con chia nhỏ ra làm, mệt thì nghỉ một nhịp. Chỗ khó chịu kéo dài thì con đi khám, đừng tự đoán bệnh."
-      :"Con giữ nếp ngủ đủ giấc, dậy sớm đón nắng nhẹ, vận động vừa sức cho người khoan khoái. Đi lại cẩn thận, việc gấp cũng đừng làm ẩu. Tối nay con buông điện thoại sớm một chút cho mắt và lòng được nghỉ.";
+      ?"Quẻ không cho biết tình trạng bệnh hay thời điểm hồi phục của con. Con ăn ngủ điều độ, uống nước đều, đi lại cẩn thận; việc nặng chia nhỏ ra làm. Có dấu hiệu bất thường hoặc kéo dài thì con đi khám theo lịch cơ sở y tế, đừng tự đoán bệnh từ lá xăm."
+      :"Quẻ không cho biết tình trạng bệnh hay thời điểm hồi phục của con. Con giữ nếp ăn ngủ điều độ, vận động vừa sức, đi lại cẩn thận; việc gấp cũng đừng làm ẩu. Có dấu hiệu bất thường hoặc kéo dài thì con đi khám theo lịch cơ sở y tế.";
     const nen=st.hang==="thuong"
       ?"Hôm nay con chọn một việc quan trọng nhất và làm cho xong hẳn, đừng chia sức ra nhiều hướng. Viết ra ba việc nhỏ của ngày mai, làm một việc thiện nhỏ trong khả năng của mình, tối ghi một điều mình làm tốt rồi ngủ yên."
       :st.hang==="trung"
-      ?"Hôm nay con làm một việc nhỏ cho xong hẳn để lòng có điểm tựa. Viết ra điều kiện còn thiếu của việc này và một bước nhỏ bổ sung được ngay trong bảy ngày tới. Gọi hỏi thăm một người có thể giúp con rõ thêm thông tin, đừng ép mình quyết cho xong trong hôm nay."
+      ?"Hôm nay con làm một việc nhỏ cho xong hẳn để lòng có điểm tựa. Viết ra điều kiện còn thiếu của việc này và một bước nhỏ bổ sung được ngay. Gọi hỏi thăm một người có thể giúp con rõ thêm thông tin, đừng ép mình quyết cho xong trong hôm nay."
       :"Hôm nay con chỉ làm những việc nhỏ và chắc: dọn một góc nhà, sắp xếp giấy tờ, trả một khoản nhỏ nếu có, hỏi thăm người thân. Viết những điều đang lo thành từng dòng ngắn, dòng nào xử lý được thì xử lý trước. Ăn ngủ cho đều, giữ sức là việc quan trọng nhất lúc này.";
     const tranh=st.hang==="thuong"
       ?"Điều cần tránh là tự mãn khi việc đang thuận. Đừng hứa điều quá khả năng, đừng chi tiêu lớn chỉ vì đang vui, tránh tranh hơn thua chuyện nhỏ."
       :"Điều cần tránh là quyết việc lớn lúc lòng đang nóng hoặc đang quá lo. Đừng vay mượn vội, đừng hứa điều chưa chắc làm được, đừng nghe lời đồn rồi đổi hướng liên tục. Tránh thức khuya suy nghĩ vòng quanh và nói lời nặng với người thân khi mệt.";
 
-    const sau1=" Nút thắt của lá này nằm ở điều kiện con chưa nhìn rõ. Điển tích "+st.ten+" kể người tưởng hết đường, nhưng bước ngoặt chỉ đến khi đổi cách đi, gặp đúng người hoặc chờ đúng lúc. Soi vào "+viec+", con cũng đang ở ngưỡng ấy: một câu trả lời thẳng, một giấy tờ rõ hoặc một việc nhỏ dám làm trước "+moc+" sẽ làm thế việc đổi khác.";
-    const sau2=" Trong hai mươi bốn giờ tới, dấu hiệu đầu tiên thường rất nhỏ: một tin nhắn, một người nhắc lại chuyện cũ, hoặc chính con chợt thấy chỗ mình bỏ sót. Đừng xem nhẹ nó. Tới "+moc+", có xác nhận cụ thể thì nhịp đang mở thật; chỉ có lời nói miệng thì đó là dấu hiệu chờ thêm, không phải thất bại.";
+    const sau1=" Nút thắt của lá này nằm ở điều kiện con chưa nhìn rõ. Điển tích "+st.ten+" kể người tưởng hết đường, nhưng bước ngoặt chỉ đến khi đổi cách đi, gặp đúng người hoặc chờ đúng lúc. Soi vào "+viec+", con cũng đang ở ngưỡng ấy: một câu trả lời thẳng, một giấy tờ rõ hoặc một việc nhỏ dám làm cho rõ sẽ làm thế việc đổi khác.";
+    const sau2=" Dấu hiệu đầu tiên thường rất nhỏ: một tin nhắn, một người nhắc lại chuyện cũ, hoặc chính con chợt thấy chỗ mình bỏ sót. Đừng xem nhẹ nó. Có xác nhận cụ thể thì nhịp đang mở thật; chỉ có lời nói miệng thì đó là dấu hiệu chờ thêm, không phải thất bại."; /*pdfXinXamDuPhong1601*/
     const sau3=" Quanh việc này thường có ba vai: người đỡ con bằng thông tin hay cơ hội, người làm con chậm lại vì chưa rõ ý, và người giữ quyền quyết cuối cùng. Con nhận đúng sự giúp đỡ, hỏi thẳng người mập mờ một câu duy nhất, và chỉ chốt khi người quyết nói rõ điều kiện. Tiền chưa có giấy tờ thì chưa tính là của mình.";
     const sau4=" Điều chưa nói ra mới là phần nặng nhất trong nhà và tình cảm. Con càng giấu để người thân khỏi lo, người kia càng đoán sai ý. Hãy nói ngắn mà thật: điều con cần, điều người kia sợ, rồi chốt một việc nhỏ cả hai làm được trong tuần này. Đừng thử lòng bằng im lặng; mập mờ kéo dài cũng là một câu trả lời.";
-    const sau5=" Cơ thể con cũng đang gửi tín hiệu: ngủ không sâu, vai gáy nặng, ăn không ngon hay bồn chồn vào một giờ cố định. Thầy không đoán bệnh từ lá xăm, nhưng ba ngày tới con giữ giờ ngủ, ăn đủ bữa, đi lại chậm hơn và đừng quyết việc lớn lúc đêm khuya. Khó chịu kéo dài thì đi khám cho yên tâm.";
-    const caoTrao=" Cao trào nằm ở lựa chọn hôm nay và ngày mai. Một đường là chờ trong mơ hồ, hy vọng người khác tự hiểu. Đường còn lại là chủ động một bước nhỏ mà rõ: hỏi một câu, gửi một giấy tờ, hẹn một mốc, nói thẳng điều mình cần. Lá xăm nghiêng về đường thứ hai, làm bình tĩnh và giữ bằng chứng. Tới "+moc+", có xác nhận thì đi tiếp, chưa có thì đổi cách hỏi.";
+    const sau5=" Quẻ không cho biết tình trạng bệnh hay thời điểm hồi phục của con, thầy không đoán sức khoẻ từ lá xăm. Con giữ nếp ăn ngủ điều độ, đi lại cẩn thận và đừng quyết việc lớn lúc đêm khuya; có dấu hiệu bất thường hoặc kéo dài thì đi khám theo lịch cơ sở y tế cho yên tâm."; /*pdfXinXamDuPhong1601*/
+    const caoTrao=" Cao trào nằm ở lựa chọn hôm nay và ngày mai. Một đường là chờ trong mơ hồ, hy vọng người khác tự hiểu. Đường còn lại là chủ động một bước nhỏ mà rõ: hỏi một câu, gửi một giấy tờ, hẹn một mốc, nói thẳng điều mình cần. Lá xăm nghiêng về đường thứ hai, làm bình tĩnh và giữ bằng chứng. Có xác nhận thì đi tiếp, chưa có thì đổi cách hỏi.";
     const sau7=" Bẫy lớn nhất là quyết lúc cảm xúc dâng cao nhất: quá vui hứa quá tay, quá lo bỏ cuộc ngay trước lúc điều kiện sắp lộ, quá giận nói câu hỏng một mối quan hệ còn cứu được. Trước quyết định lớn con tự hỏi: giấy tờ rõ chưa, người quyết nói thẳng chưa, sáng mai còn thấy đúng không. Thiếu một điều, chậm lại một nhịp để rõ."; /* xamSau1934 */
-    return fr.open+"\n\nLời xăm nói gì\nLá xăm số "+st.so+" "+st.ten+", hạng "+st.hangTen+", chủ đề "+st.chuDe+". Cốt lõi riêng của lá này: "+sac[0]+" "+st.tich
+    return xamSacClean0006(fr.open,w)+"\n\nLời xăm nói gì\nLá xăm số "+st.so+" "+st.ten+", hạng "+st.hangTen+", chủ đề "+st.chuDe+". Cốt lõi riêng của lá này: "+xamSacClean0006(sac[0],w)+" "+st.tich
       +" Thơ xăm nhắc con: "+st.tho.join(", ").toLowerCase()+"."
       + " " + nhanDinh+chotAB1622+sau1
       +"\nThời vận hôm nay\n"+nhip+sau2
@@ -833,7 +835,7 @@ let fuPendingRef=null;
       +"\nSức khoẻ và đi lại\n"+xamSacClean0006(sac[5],w)+" "+suc+sau5 /*khachThuLuan0006*/
       +"\nViệc nên làm hôm nay\n"+nen+" "+dauHieu+caoTrao
       +"\nĐiều cần tránh\n"+tranh+sau7
-      +"\nThầy dặn con\n"+fr.close
+      +"\nThầy dặn con\n"+xamSacClean0006(fr.close,w)
       +"\nThầy hỏi con\nTrong việc con vừa khấn, ai là người đang giữ quyền quyết cuối cùng, và con đã nghe người ấy nói thẳng điều kiện của họ chưa? Con kể thầy nghe đúng chỗ ấy, thầy gỡ cùng con bước tiếp theo nhé."; }
   function xamLocalRand(n){ const lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);
     do{crypto.getRandomValues(a);}while(a[0]>=lim); return a[0]%n; }

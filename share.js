@@ -72,7 +72,7 @@
   };
   var DH_PDF={vi:"Xuất PDF kết quả luận",en:"Export reading as PDF",th:"ส่งออกผลเป็น PDF",ko:"결과를 PDF로 내보내기",ja:"結果をPDFで保存",es:"Exportar resultado en PDF",fil:"I-export ang resulta bilang PDF",fr:"Exporter le résultat en PDF",hi:"परिणाम PDF में निकालें",pt:"Exportar resultado em PDF","zh-tw":"將結果匯出為 PDF",zh:"将结果导出为 PDF"};/*tach3TheGioi2212 xuatPdf1214*/
   var DH_VIDEO={vi:"Xuất video đăng Facebook / TikTok",en:"Make a video for Facebook / TikTok",zh:"制作视频发到 Facebook / TikTok"};/*xuatVideo0537*/
-  var DH_PDF_LATEST1543={vi:"Xuất PDF lời luận mới nhất",en:"Export latest reading as PDF",zh:"将最新解读导出为 PDF"};/*pdfDuLieu1543: Hoi thay mac dinh chi loi luan moi nhat*/
+  var DH_PDF_LATEST1543={vi:"Xuất PDF lời luận đã hoàn tất gần nhất",en:"Export most recent completed reading as PDF",zh:"将最近完成的一篇解读导出为 PDF"};/*pdfDuLieu1543 pdfXinXamDuPhong1601: luot dang cho chua phai loi luan moi nhat*/
   var DH_PDF_ALL1543={vi:"Xuất PDF cả cuộc trò chuyện",en:"Export whole conversation as PDF",zh:"将整个对话导出为 PDF"};
   function dhChatLog1543(){var log=document.getElementById("log");if(!log)return null;return (log.querySelector(".msg.user")&&log.querySelector(".msg.teacher"))?log:null;}
   /*pdfKetQua1625: thay 16:25 21/12 — chi xuat PDF khi co ket qua luan, trang thuong khong gan nut PDF*/
@@ -170,9 +170,19 @@
    zh:{save:"保存 / 打印 PDF",hint:"在手机上：点按按钮，然后选择“保存到文件”或“分享 → 打印”。",none:"画面上还没有可导出的结果。请先完成一次解读，再点按一次。",blocked:"你的设备拦截了打印窗口，因此尚未生成 PDF。请允许此页面打开新窗口，再点按一次。",foot:"仅供参考反思，不保证未来。由人工智能协助撰写。lll.vn"}/*tach3TheGioi2212*/
   };
   var DH_PDF_SCOPE1543={/*pdfDuLieu1543: ban xem truoc ghi ro pham vi truoc khi luu*/
-   vi:{latest:"Bản xem trước này chỉ gồm lời luận mới nhất, không gồm câu con đã gõ hay tin nhắn cũ. Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra rồi mới bấm Lưu / In PDF nhé.",all:"Bản xem trước này gồm cả câu con đã gõ và tin nhắn cũ trong cuộc trò chuyện. Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra kỹ phần riêng tư rồi mới bấm Lưu / In PDF nhé.",plain:"Bản xem trước này gồm kết quả luận đang hiện. Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra rồi mới bấm Lưu / In PDF nhé.",you:"Con hỏi",teacher:"Thầy luận"},
-   en:{latest:"This preview contains only the latest reading, not what you typed or older messages. The file is made on your device and is not posted publicly. Please check it, then tap Save / Print PDF.",all:"This preview contains what you typed and the older messages in this conversation. The file is made on your device and is not posted publicly. Please check it for anything private, then tap Save / Print PDF.",plain:"This preview contains the reading on screen. The file is made on your device and is not posted publicly. Please check it, then tap Save / Print PDF.",you:"You asked",teacher:"The reading"},
-   zh:{latest:"这份预览只包含最新解读，不包含你输入的内容或旧消息。文件在这台设备上生成，不会自动公开。请检查后再点“保存 / 打印 PDF”。",all:"这份预览包含你输入的内容和这段对话的旧消息。文件在这台设备上生成，不会自动公开。请仔细检查私人内容，再点“保存 / 打印 PDF”。",plain:"这份预览包含画面上的解读。文件在这台设备上生成，不会自动公开。请检查后再点“保存 / 打印 PDF”。",you:"你的问题",teacher:"老师的解读"}};
+   vi:{latest:"Bản xem trước này chỉ gồm lời luận đã hoàn tất gần nhất{time}, không gồm câu con đã gõ hay tin nhắn cũ.{pending} Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra rồi mới bấm Lưu / In PDF nhé.",doneAt:", hoàn tất lúc ",noTime:". Trang này chưa ghi lại thời điểm hoàn tất của lời luận đó",pending:" Lượt con vừa hỏi đang chờ trả lời nên chưa nằm trong tệp này.",all:"Bản xem trước này gồm cả câu con đã gõ và tin nhắn cũ trong cuộc trò chuyện. Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra kỹ phần riêng tư rồi mới bấm Lưu / In PDF nhé.",plain:"Bản xem trước này gồm kết quả luận đang hiện. Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra rồi mới bấm Lưu / In PDF nhé.",you:"Con hỏi",teacher:"Thầy luận"},
+   en:{latest:"This preview contains only the most recent completed reading{time}, not what you typed or older messages.{pending} The file is made on your device and is not posted publicly. Please check it, then tap Save / Print PDF.",doneAt:", completed at ",noTime:". This page did not record when that reading was completed",pending:" The turn you just asked is still waiting for its reply, so it is not in this file.",all:"This preview contains what you typed and the older messages in this conversation. The file is made on your device and is not posted publicly. Please check it for anything private, then tap Save / Print PDF.",plain:"This preview contains the reading on screen. The file is made on your device and is not posted publicly. Please check it, then tap Save / Print PDF.",you:"You asked",teacher:"The reading"},
+   zh:{latest:"这份预览只包含最近完成的一篇解读{time}，不包含你输入的内容或旧消息。{pending}文件在这台设备上生成，不会自动公开。请检查后再点“保存 / 打印 PDF”。",doneAt:"，完成于",noTime:"。此页面没有记录那篇解读的完成时间",pending:"你刚问的这一轮还在等待回复，因此不在这份文件里。",all:"这份预览包含你输入的内容和这段对话的旧消息。文件在这台设备上生成，不会自动公开。请仔细检查私人内容，再点“保存 / 打印 PDF”。",plain:"这份预览包含画面上的解读。文件在这台设备上生成，不会自动公开。请检查后再点“保存 / 打印 PDF”。",you:"你的问题",teacher:"老师的解读"}};
+  var dhPdfSeen1601=(typeof WeakSet!=="undefined")?new WeakSet():null;var dhPdfInit1601=false;/*pdfXinXamDuPhong1601*/
+  function dhPdfWaiting1601(t){return /Thầy đang lắng nghe|Thầy đang xem|Thầy đang thử lại|Thầy đang tiếp|Con chờ thầy|teacher is listening|please wait a moment|老师正在听|请稍等/i.test(t||"");}
+  function dhStampPdf1601(initial){var log=document.getElementById("log");if(!log||!dhPdfSeen1601)return;
+    Array.prototype.forEach.call(log.querySelectorAll(".msg.teacher"),function(m){
+      if(dhPdfSeen1601.has(m))return;
+      var t=(m.textContent||"").replace(/\s+/g," ").trim();
+      if(!initial&&!m.classList.contains("old")&&t.length>=100&&!dhPdfWaiting1601(t)&&!m.getAttribute("data-dh-done-at"))
+        m.setAttribute("data-dh-done-at",String(Date.now()));
+      if(initial||t.length>=100||m.classList.contains("old"))dhPdfSeen1601.add(m);
+    });}
   function dhPdfMsg2130(ev,text){
     var btn=ev&&ev.currentTarget?ev.currentTarget:null;
     var bar=btn&&btn.closest?btn.closest(".dhShare"):null;
@@ -205,6 +215,14 @@
           }
         }
         if(!pick1543){dhPdfMsg2130(ev,T.none);return;}
+        var pickIdx1601=msgs1543.indexOf(pick1543);var pending1601=false;/*pdfXinXamDuPhong1601: luot moi dang cho thi noi ro chua nam trong tep*/
+        for(var pi1601=pickIdx1601+1;pi1601<msgs1543.length;pi1601++){var pm1601=msgs1543[pi1601];
+          if(pm1601.classList.contains("user")||dhPdfWaiting1601(pm1601.textContent)){pending1601=true;break;}}
+        var doneAt1601=parseInt(pick1543.getAttribute("data-dh-done-at")||"",10);
+        var time1601=SC1543.noTime||"";
+        if(doneAt1601>0){var loc1601={vi:"vi-VN",en:"en-GB",zh:"zh-CN"}[lang]||"vi-VN";
+          time1601=(SC1543.doneAt||"")+new Date(doneAt1601).toLocaleString(loc1601,{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Asia/Ho_Chi_Minh"});}
+        scope1543=SC1543.latest.replace("{time}",time1601).replace("{pending}",pending1601?(SC1543.pending||""):"");
         msgs1543.forEach(function(m){if(m!==pick1543)m.remove();});
         pick1543.removeAttribute("class");pick1543.style.cssText="white-space:pre-line";
       }
@@ -990,6 +1008,7 @@
     });
   };
   function auto() {
+    dhStampPdf1601(!dhPdfInit1601);dhPdfInit1601=true;/*pdfXinXamDuPhong1601*/
     var slots = document.querySelectorAll("[data-dh-share]");
     Array.prototype.forEach.call(slots, function (el) {
       /* tuongPhan2227: bo tieu de trung khi trang da co h2 cung chu */
