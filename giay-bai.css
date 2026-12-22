@@ -119,3 +119,11 @@ body:not(.homeApp) footer.site>*{max-width:720px;margin-left:auto!important;marg
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 /*kiemKhach0427: menu day khong phu nut/ket qua khi cuon giua bai*/
 html{scroll-padding-bottom:150px}
+
+/*kiemKhach1223-0503: 200 bai moi thieu khung DHTL-FRAME inline nen skip-link
+  hien nguyen van tren dau trang (ui.css chi co mau nen) va nut Chu to hon
+  bat class bigfont khong co rule nao. Dat ca hai o CSS dung chung bai viet
+  de dot sinh bai sau khong troi khuon lai. Gia tri giong khung chuan. */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#101a3a;color:#f3d98b;padding:12px 18px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none;min-height:48px;box-sizing:border-box}
+.skip-link:focus{top:0}
+body.bigfont{font-size:20px}
