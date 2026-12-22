@@ -157,7 +157,7 @@ function clean90(text,story){
  var ben=(st.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|cậu|mợ|dì|chú|bác)/i)||[])[1];
  if(ben){x=x.replace(/phía bên kia/gi,ben.toLowerCase());
   var _sh90=ben.toLowerCase().split(" ").slice(1).join(" ");
-  if(_sh90==="vợ"||_sh90==="chồng"){var _bl=ben.toLowerCase();x=x.split(_bl).join("").split(_sh90).join(_bl).split("").join(_bl);}}
+  if(_sh90==="vợ"||_sh90==="chồng"){var _bl=ben.toLowerCase();x=x.replace(new RegExp(_bl,"gi"),"").split(_sh90).join(_bl).split("").join(_bl);/*khachThuLuan0238giacmob: khong trung Em em chong*/}}
  if(/chi cố định/.test(st))x=x.replace(/tiền thuê nhà/g,"chi cố định");
  if(/hứa\s*trả/.test(st))x=x.replace(/lời hứa chia/g,"lời hứa trả").replace(/chậm chia/g,"chậm trả");
  if(/hứa\s*chia/.test(st)&&!/hứa\s*trả/.test(st))x=x.replace(/lời hứa trả/g,"lời hứa chia");
@@ -204,7 +204,7 @@ function model90(kind,story){/*doiA95: dung mo hinh bang du kien con ke theo thu
    ["thềm","bậc thềm trong mơ là ngưỡng con sắp bước qua khi trả lời, thầy giữ mốc hạn và giấy tờ ở ngưỡng ấy"],
    ["gác","gác trong mơ là chỗ con đưa phần quan trọng lên cao cho khỏi ướt, thầy đối chiếu với tiền dự phòng con còn giữ"]];/*khachThuLuan0238giacmo*/
   var low=story.split("Việc con đang cân nhắc:")[0].toLowerCase();/*khachThuLuan0238giacmo: hinh chi o phan mo*/
-  var hit=imgs.map(function(x){return {k:x[0],v:x[1],i:low.indexOf(x[0])};}).filter(function(x){return x.i>=0;})
+  var hit=imgs.map(function(x){return {k:x[0],v:x[1],i:low.indexOf(x[0])};}).filter(function(x){return x.i>=0&&!/không\s*$|chưa\s*$/.test(low.slice(Math.max(0,x.i-6),x.i));})/*khachThuLuan0238giacmob: hinh phu dinh khong bat*/
    .sort(function(a,b){return a.i-b.i;}).slice(0,4);
   if(!hit.length)return "Thầy đọc giấc mơ theo đúng hình con kể, không thêm hình nào con không thấy trong mơ. Hình trong mơ chỉ nhắc con kiểm lại việc thật, không quyết thay giấy tờ và số tiền.";
   return "Thầy đọc đúng thứ tự hình con kể trong mơ: "+hit.map(function(x,n){return "hình "+(n+1)+" là "+x.k+", "+x.v;}).join("; ")
