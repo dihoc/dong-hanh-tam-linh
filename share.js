@@ -441,24 +441,36 @@
     ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.textAlign="center";
     ctx.globalAlpha=1;
   }
+  /*videoKhongTreo1046: thay bao 10:46 22/12/2026 iPhone Safari xuat video
+    dung 0% khong chay. Goc: cho giong doc thu lai toi ~7 phut ma tien do
+    dung nguyen 0%, khong nut huy, khong duong lui, AudioContext dung sau
+    hop xac nhan thi bao hong thang. Nay: tien do chay that theo tung chang
+    kem so giay da cho, nut Huy, giong cham/hong thi khach chon Thu lai giong
+    doc hoac Lam video chu chay khong tieng, may khong ghi duoc thi tai anh
+    + tieng rieng; tuyet doi khong treo 0% im lang. Quy tac 163 giu nguyen:
+    chi than luan cho ca chu hien lan loi doc. */
   function dhExportVideo(ev){
     var lang=dhLang(),T=DH_VIDEO_T0537[lang]||DH_VIDEO_T0537.vi;
+    var L={
+      vi:{voice:"Thầy đang chuẩn bị giọng đọc cho con, con giữ trang này mở nhé… ",rec:"Thầy đang ghi video dọc cho con, con giữ trang này mở nhé… ",waited:" (đã chờ ",sec:" giây)",cancel:"Hủy làm video",cancelled:"Con đã hủy làm video. Con bấm Xuất video khi muốn làm lại nhé.",choice:"Giọng đọc đang chậm nên thầy chưa ghi được video có tiếng. Con chọn một cách dưới đây nhé: thử lại giọng đọc, hoặc làm video chữ chạy không tiếng ngay bây giờ.",retryVoice:"Thử lại giọng đọc",silent:"Làm video chữ chạy, không tiếng",poster:"Tải ảnh lời luận về máy",audio:"Tải tiếng đọc về máy",noRec:"Máy của con chưa ghi được video trực tiếp. Thầy để sẵn ảnh lời luận để con tải về đăng kèm nhé.",doneSilent:"Video chữ chạy xong rồi con nhé, video này không có tiếng. Con chọn Facebook hoặc TikTok trong bảng chia sẻ, hoặc mở tệp vừa tải về rồi đăng lên nhé."},
+      en:{voice:"Preparing the reading voice, please keep this page open… ",rec:"Recording your vertical video, please keep this page open… ",waited:" (waited ",sec:"s)",cancel:"Cancel video",cancelled:"Video cancelled. Tap Export video whenever you want to try again.",choice:"The reading voice is slow, so the video with sound is not ready yet. Choose below: try the voice again, or make a silent video with moving text now.",retryVoice:"Try the voice again",silent:"Make silent video with moving text",poster:"Download the reading image",audio:"Download the reading audio",noRec:"This device cannot record video directly. Here is the reading image to download and post.",doneSilent:"Your silent video with moving text is ready. Choose Facebook or TikTok in the share sheet, or open the downloaded file and post it."},
+      zh:{voice:"正在准备朗读声音，请保持此页面打开… ",rec:"正在录制竖屏视频，请保持此页面打开… ",waited:"（已等待 ",sec:" 秒）",cancel:"取消制作视频",cancelled:"已取消制作视频。想再试时点导出视频即可。",choice:"朗读声音较慢，带声音的视频还没准备好。请选择：再试一次声音，或现在制作无声文字视频。",retryVoice:"再试一次声音",silent:"制作无声文字视频",poster:"下载解读图片",audio:"下载朗读音频",noRec:"这台设备无法直接录制视频。这里有解读图片，可下载后发布。",doneSilent:"无声文字视频做好了。在分享菜单中选择 Facebook 或 TikTok，或打开下载的文件发布。"}
+    }[lang]||null;
+    if(!L)L={voice:T.making,rec:T.making,waited:" (",sec:"s)",cancel:"Cancel",cancelled:T.fail,choice:T.voiceFail,retryVoice:"Retry",silent:"Silent video",poster:"Download image",audio:"Download audio",noRec:T.fail,doneSilent:T.done};
     var btn=ev&&ev.currentTarget?ev.currentTarget:null;
     var bar=btn&&btn.closest?btn.closest(".dhShare"):null;
     var msg=bar?bar.querySelector("[data-dh-share-msg]"):null;
-    function say(t){if(msg){msg.textContent=t;var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});}}
+    var scrolled=false;
+    function say(t){if(msg){msg.textContent=t;if(!scrolled){scrolled=true;var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});}}}
     var src=dhReadingEl2130();
     if(!src){say(T.none);return;}
-    if(!window.MediaRecorder||!document.createElement("canvas").captureStream){say(T.fail);return;}
     if(btn&&btn.disabled)return;
-    /*videoGhi0636: mo tieng ngay trong cu bam cua khach. Tao AudioContext sau
-      khi tai giong xong thi Safari giu no o trang thai dung, duong tieng chen
-      vao lam may ghi ra tep rong roi bao hong nhu anh thay 06:35 22/12.*/
+    var scenes=dhVideoScenes0537(src,T);
+    if(!scenes.length){say(T.none);return;}
+    var script=scenes.map(function(s){return s.text;}).join(" ");/*videoChiLuan0600*/
+    var canRec=!!(window.MediaRecorder&&document.createElement("canvas").captureStream);
+    /* Mo tieng ngay trong cu bam cua khach, truoc hop xac nhan. */
     var actx0=null,dest0=null,unlockOsc=null;
-    /*videoTieng0706: thay 07:06 video khong tieng. Goc: tieng bi bo IM LANG
-      khi AudioContext con dung sau hop xac nhan/tai giong, hoac giong tai
-      cham qua 15 giay. Nay mo tieng + duong ghi tieng ngay trong cu bam,
-      keo bang gain 0, va KHONG BAO GIO xuat video cam.*/
     try{
       actx0=new (window.AudioContext||window.webkitAudioContext)();
       dest0=actx0.createMediaStreamDestination();
@@ -471,21 +483,15 @@
     if(!window.confirm(T.confirm)){try{if(unlockOsc)unlockOsc.stop();}catch(e){} if(actx0&&actx0.close)actx0.close();return;}
     if(actx0&&actx0.resume)actx0.resume();
     if(btn)btn.disabled=true;
-    var scenes=dhVideoScenes0537(src,T);
-    if(!scenes.length){if(btn)btn.disabled=false;if(actx0&&actx0.close)actx0.close();say(T.none);return;}
-    var script=scenes.map(function(s){return s.text;}).join(" ");/*videoChiLuan0600: loi doc dung nguyen canh luan, khong intro/outro*/
-    say(T.making+"0%");
-    /*videoGhi0636: khung hinh phai nam trong trang khi ghi — Safari khong
-      cap hinh tu khung roi khoi trang, ghi xong ra tep rong. Khach thay
-      luon canh dang lam ngay duoi nut.*/
+    var cancelled=false,finishedAll=false,abortCtrl=null,tickTimer=null,recRef=null,frameTimerRef=null,sourceRef=null;
+    var scenesTotal=0;scenes.forEach(function(s){scenesTotal+=Math.max(2.2,Math.min(4.8,s.text.length/17));});
+    var total=scenesTotal+2.2;
     var cv=document.createElement("canvas");cv.width=720;cv.height=1280;
-    cv.style.cssText="display:block;width:100%;max-height:440px;border-radius:12px;background:#000;margin-top:10px";
-    var liveBox=null;
-    /*nenVideo0934: video nen thay gui, tat tieng goc, lap trong luc ghi;
-      loi tai thi tu ve nen son mai cu, khong chan xuat video.*/
+    cv.style.cssText="display:block;width:min(100%,248px);aspect-ratio:9/16;height:auto;margin:10px auto 0;border-radius:12px;background:#000";
     var bgVideo=document.createElement("video");
-    /* Kho day chi nhan tep chu: video nen luu dang ma hoa chu, trang tu
-       giai ma thanh tep video tren may khach truoc khi ghi. */
+    bgVideo.muted=true;bgVideo.defaultMuted=true;bgVideo.loop=true;bgVideo.playsInline=true;
+    bgVideo.setAttribute("playsinline","");bgVideo.setAttribute("muted","");bgVideo.preload="auto";
+    bgVideo.style.cssText="position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none";
     fetch("/assets/nen-video-luan.b64.txt?v=20261222nenVideo0934").then(function(r){
       if(!r.ok)throw new Error("bg");return r.text();
     }).then(function(b64){
@@ -493,34 +499,45 @@
       for(var bi=0;bi<bin.length;bi++)bytes[bi]=bin.charCodeAt(bi);
       bgVideo.src=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
       var bp=bgVideo.play();if(bp&&bp.catch)bp.catch(function(){});
-    }).catch(function(){bgVideo.dispatchEvent(new Event("error"));});
-    bgVideo.muted=true;bgVideo.defaultMuted=true;bgVideo.loop=true;bgVideo.playsInline=true;
-    bgVideo.setAttribute("playsinline","");bgVideo.setAttribute("muted","");bgVideo.preload="auto";
-    bgVideo.style.cssText="position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none";
-    var bgReady=new Promise(function(resolve){
-      var done=false;function fin(){if(!done){done=true;resolve(true);}}
-      bgVideo.addEventListener("loadeddata",fin);bgVideo.addEventListener("canplay",fin);
-      bgVideo.addEventListener("error",fin);setTimeout(fin,12000);
-    });
+    }).catch(function(){});
+    var liveBox=null,choiceBox=null,cancelBtn=null,barEl=null;
     if(msg&&msg.parentNode){
       var oldLive=msg.parentNode.querySelector("[data-dh-video-live]");if(oldLive)oldLive.remove();
+      var oldDone=msg.parentNode.querySelector("[data-dh-video-done]");if(oldDone)oldDone.remove();
       liveBox=document.createElement("div");liveBox.setAttribute("data-dh-video-live","");
-      liveBox.style.position="relative";
-      liveBox.appendChild(bgVideo);liveBox.appendChild(cv);msg.parentNode.insertBefore(liveBox,msg.nextSibling);
+      liveBox.style.cssText="position:relative;text-align:center;background:#FFFBF3!important;color:#173831!important;border:1px solid #e8dcc4;border-radius:14px;padding:12px;margin-top:10px";if(msg){msg.style.setProperty("color","#173831","important");msg.style.setProperty("background","#FFFBF3","important");msg.style.setProperty("padding","10px 12px","important");msg.style.setProperty("border-radius","10px","important");msg.setAttribute("aria-live","polite");}
+      barEl=document.createElement("div");
+      barEl.style.cssText="height:10px;border-radius:6px;background:rgba(127,127,127,.35);margin:10px 0 0;overflow:hidden";
+      var fill=document.createElement("div");fill.setAttribute("data-dh-video-fill","");
+      fill.style.cssText="height:100%;width:0%;background:#A33E22;border-radius:6px;transition:width .3s";
+      barEl.appendChild(fill);
+      cancelBtn=document.createElement("button");cancelBtn.type="button";cancelBtn.textContent=L.cancel;
+      cancelBtn.style.cssText="display:block;width:100%;min-height:56px;margin-top:10px;padding:8px 12px;box-sizing:border-box;border:2px solid #A33E22;border-radius:12px;background:#FFFBF3!important;color:#A33E22!important;font-size:17px;font-weight:800;cursor:pointer";
+      cancelBtn.onclick=function(){cancelAll();};
+      barEl.setAttribute("role","progressbar");barEl.setAttribute("aria-valuemin","0");barEl.setAttribute("aria-valuemax","100");liveBox.appendChild(bgVideo);liveBox.appendChild(barEl);liveBox.appendChild(cancelBtn);liveBox.appendChild(cv);
+      msg.parentNode.insertBefore(liveBox,msg.nextSibling);
     }
     var ctx=cv.getContext("2d");
-    var scenesTotal=0;scenes.forEach(function(s){scenesTotal+=Math.max(2.2,Math.min(4.8,s.text.length/17));});
-    var total=scenesTotal+2.2;/*videoCuon0651: them the cuoi 2,2 giay*/
     dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);
-    bgVideo.addEventListener("loadeddata",function(){dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);});
-    var stream=cv.captureStream(30);
-    var vtrack=stream.getVideoTracks?stream.getVideoTracks()[0]:null;
-    function dropLive(){try{bgVideo.pause();bgVideo.removeAttribute("src");bgVideo.load();}catch(e){} if(liveBox&&liveBox.parentNode)liveBox.remove();liveBox=null;}
-    /* giong doc: thu may luan, hong thi video chu (khong chan xuat) */
-    /*giongDoc0718: thay 07:18 van bao chua co giong doc. Hai goc: (1) may
-      doc tra WAV boc hai lop, iPhone giai ma hong; (2) doc ca doan dai mot
-      lan cham/het han. Nay tach tung canh ngan, thu lai 3 lan moi canh, va
-      tu go lop WAV thua cua ban may cu truoc khi giai ma.*/
+    bgVideo.addEventListener("loadeddata",function(){if(!finishedAll)dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);});
+    function setPct(p){if(barEl){var f=barEl.querySelector("[data-dh-video-fill]");if(f)f.style.width=Math.max(0,Math.min(100,p))+"%";}}
+    function cleanup(){
+      if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
+      if(frameTimerRef){clearInterval(frameTimerRef);frameTimerRef=null;}
+      try{if(sourceRef)sourceRef.stop();}catch(e){}sourceRef=null;
+      if(actx0&&actx0.close)try{actx0.close();}catch(e){}actx0=null;dest0=null;
+      try{if(unlockOsc)unlockOsc.stop();}catch(e){}
+      try{bgVideo.pause();bgVideo.removeAttribute("src");bgVideo.load();}catch(e){}
+      if(liveBox&&liveBox.parentNode)liveBox.remove();liveBox=null;
+      if(choiceBox&&choiceBox.parentNode)choiceBox.remove();choiceBox=null;
+      if(btn)btn.disabled=false;
+    }
+    function cancelAll(){
+      if(finishedAll)return;cancelled=true;finishedAll=true;
+      if(abortCtrl)try{abortCtrl.abort();}catch(e){}
+      if(recRef&&recRef.state&&recRef.state!=="inactive")try{recRef.stop();}catch(e){}
+      cleanup();say(L.cancelled);
+    }
     function unwrapVoice0718(buf){
       try{
         var u=new Uint8Array(buf);
@@ -535,170 +552,248 @@
       }catch(e){}
       return buf;
     }
-    /*giongVideo0903: thay 09:03 van bao giong chua san. Goc: moi canh goi
-      giong rieng (4-6 lan, thu lai 3 lan moi canh) dot han muc may doc,
-      mot canh hong la ca video hong. Nay goi MOT lan cho ca doan luan,
-      may ban thi cho lau dan roi thu lai, khong bao hong som. */
-    /*giongDuPhong1000: may doc co giong nam du phong + kho tieng dung chung,
-      mot lan goi co the cho qua dot ban; trang cho du lau, thu lai ngan dan.*/
-    function fetchVoice0903(attempt){
-      var waits=[0,6000,15000,30000];
-      var wait=waits[Math.min(attempt,waits.length-1)];
-      return new Promise(function(r){setTimeout(r,wait);}).then(function(){
-        if(attempt>0)say(T.making+"0%");
-        var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},90000);
-        return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl.signal,
-          headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script})})
-          .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
-          .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");return b;});
-      }).catch(function(){
-        if(attempt<3)return fetchVoice0903(attempt+1);
-        return null;
+    /* Chang giong doc: tien do chay that + so giay da cho, toi da 2 lan goi
+       45 giay, hong thi khach chon duong lui, khong dung 0% im lang. */
+    var voiceBlob=null,decoded0706=null,voiceT0=0;
+    function fetchVoice(attempt){
+      if(!voiceT0)voiceT0=Date.now();var t0=voiceT0;
+      if(tickTimer)clearInterval(tickTimer);
+      tickTimer=setInterval(function(){
+        if(cancelled||finishedAll)return;
+        var el=(Date.now()-t0)/1000;
+        var p=Math.min(34,Math.round(el/50*34));
+        setPct(p);say(L.voice+p+"%"+L.waited+Math.round(el)+L.sec);
+      },300);
+      abortCtrl=(window.AbortController?new AbortController():null);
+      var timer=setTimeout(function(){if(abortCtrl)abortCtrl.abort();},45000);
+      return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:abortCtrl?abortCtrl.signal:undefined,
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script})})
+        .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
+        .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");return b;})
+        .catch(function(err){
+          clearTimeout(timer);
+          if(cancelled)throw err;
+          if(attempt<1)return new Promise(function(r){setTimeout(r,5000);}).then(function(){if(cancelled||finishedAll)throw err;return fetchVoice(attempt+1);});
+          throw err;
+        });
+    }
+    function decodeVoice(blob){
+      return blob.arrayBuffer().then(function(buf){
+        buf=unwrapVoice0718(buf);
+        return new Promise(function(resolve,reject){
+          var done=false;var to=setTimeout(function(){if(!done){done=true;reject(new Error("decode-timeout"));}},15000);
+          function ok(b){if(!done){done=true;clearTimeout(to);resolve(b);}}
+          function bad(e){if(!done){done=true;clearTimeout(to);reject(e||new Error("decode"));}}
+          try{
+            var p=actx0.decodeAudioData(buf.slice(0),ok,bad);
+            if(p&&p.then)p.then(ok,bad);
+          }catch(e){bad(e);}
+        });
       });
     }
-    var audioP=fetchVoice0903(0).then(function(b){
-      if(!b)return null;
-      return b.arrayBuffer().then(function(buf){return [unwrapVoice0718(buf)];});
-    }).catch(function(){return null;});
-    Promise.all([audioP,bgReady]).then(function(pair){var audioBlob=pair[0];
-      var source=null,decoded0706=null;
-      /*videoGhi0636: ghi co tieng ra tep rong thi tu ghi lai chi hinh, khong
-        bao hong; dinh dang nao may ghi tu choi thi thu dinh dang ke tiep va
-        thu khong ep toc do, khong dung im o loi dau tien.*/
-      var recAttempt0706=0;
-      function startRec(withAudio){
-        var pool=recAttempt0706===0
-          ?["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]
-          :["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];
-        var candidates=pool.filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}});
-        candidates.push("");
-        var rec=null,mime="";
-        for(var ci=0;ci<candidates.length&&!rec;ci++){
-          var m=candidates[ci];
-          try{rec=new MediaRecorder(stream,m?{mimeType:m,videoBitsPerSecond:2500000,audioBitsPerSecond:128000}:undefined);mime=m;}
-          catch(e){try{rec=new MediaRecorder(stream,m?{mimeType:m}:undefined);mime=m;}catch(e2){rec=null;}}
-        }
-        if(!rec||!stream.getAudioTracks().length){
-          if(recAttempt0706<1){recAttempt0706++;startRec(true);return;}
-          dropLive();if(btn)btn.disabled=false;say(T.voiceFail||T.fail);return;
-        }
-        mime=rec.mimeType||mime||"video/mp4";
-        var chunks=[],finished=false,watchdog=null;
-        rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
-        rec.onerror=function(){finishVideo(false);};
-        function dropAudio(){
-          try{stream.getAudioTracks().forEach(function(tr){stream.removeTrack(tr);try{tr.stop();}catch(e){}});}catch(e){}
-        }
-        /*xuatVideo0544: xong hien nut bam tay, watchdog neu onstop khong ve
-          thi dung phan da ghi, khong dung im vo han.*/
-        function finishVideo(retry){
-          if(finished)return;
-          var blob=new Blob(chunks,{type:mime});
-          /*xuatVideo0550: Safari giao phan cuoi cham; cho them mot nhip*/
-          if(!blob.size&&!retry){setTimeout(function(){finishVideo(true);},1800);return;}
-          finished=true;
-          if(watchdog)clearTimeout(watchdog);
-          if(!blob.size){
-            if(recAttempt0706<1){recAttempt0706++;say(T.making+"0%");startRec(true);return;}
-            dropLive();if(btn)btn.disabled=false;say(T.voiceFail||T.fail);return;
-          }
-          dropLive();
-          if(btn)btn.disabled=false;
-          var name="lll-vn-video-luan."+(mime.indexOf("mp4")>=0?"mp4":"webm");
-          var file=null;
-          try{file=new File([blob],name,{type:mime});}catch(e){}
-          say(T.done);
-          if(!msg||!msg.parentNode)return;
-          var old=msg.parentNode.querySelector("[data-dh-video-done]");if(old)old.remove();
-          /*xuatVideo0550: hien video xem truoc ngay tai cho + nut chia se/luu*/
-          var box=document.createElement("div");box.setAttribute("data-dh-video-done","");
-          box.style.cssText="margin-top:10px";
-          var prev=document.createElement("video");
-          prev.src=URL.createObjectURL(blob);prev.controls=true;prev.playsInline=true;
-          prev.setAttribute("playsinline","");prev.preload="metadata";
-          prev.style.cssText="display:block;width:100%;max-height:440px;border-radius:12px;background:#000";
-          box.appendChild(prev);
-          var go=document.createElement("button");go.type="button";
-          go.textContent=lang==="en"?"Share / save the video":lang==="zh"?"分享 / 保存视频":"Chia sẻ / lưu video này";
-          go.style.cssText="display:block;width:100%;min-height:60px;margin-top:10px;border:0;border-radius:12px;background:#173831;color:#fff;font-size:18px;font-weight:800;cursor:pointer";
-          go.onclick=function(){
-            if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-              navigator.share({files:[file],title:T.brand,text:T.caption||T.outro}).then(function(){say(T.done);},function(err){
-                if(err&&err.name==="AbortError")return;
-                var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.target="_blank";a.rel="noopener";
-                document.body.appendChild(a);a.click();a.remove();say(T.done);
-              });
-            }else{
-              var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.target="_blank";a.rel="noopener";
-              document.body.appendChild(a);a.click();a.remove();say(T.done);
-            }
-          };
-          box.appendChild(go);
-          var dl=document.createElement("a");dl.href=prev.src;dl.download=name;
-          dl.textContent=lang==="en"?"Download the video file":lang==="zh"?"下载视频文件":"Tải tệp video về máy";
-          dl.style.cssText="display:block;text-align:center;margin-top:8px;min-height:48px;line-height:48px;color:#f3dfae;font-size:17px;font-weight:700";
-          box.appendChild(dl);
-          msg.parentNode.insertBefore(box,msg.nextSibling);
-          box.scrollIntoView({behavior:"smooth",block:"center"});
-        }
-        rec.onstop=function(){finishVideo(false);};
-        try{bgVideo.currentTime=0;var bp2=bgVideo.play();if(bp2&&bp2.catch)bp2.catch(function(){});}catch(e){}
-        dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);
-        if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
-        /*videoTieng0706: BufferSource chi phat 1 lan — moi lan ghi tao nguon moi*/
+    function showChoice(){
+      if(cancelled||finishedAll)return;
+      if(btn)btn.disabled=true;
+      if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
+      setPct(0);say(L.choice);
+      if(!msg||!msg.parentNode){cleanup();return;}
+      if(choiceBox&&choiceBox.parentNode)choiceBox.remove();
+      choiceBox=document.createElement("div");choiceBox.setAttribute("data-dh-video-choice","");choiceBox.style.cssText="background:#FFFBF3!important;color:#173831!important;border:1px solid #e8dcc4;border-radius:14px;padding:12px;margin-top:10px";
+      function mkBtn(text,bg,fn){
+        var b=document.createElement("button");b.type="button";b.textContent=text;
+        b.style.cssText="display:block;width:100%;min-height:60px;margin-top:10px;padding:10px 14px;box-sizing:border-box;border:0;border-radius:12px;background:"+bg+"!important;color:#fff!important;font-size:18px;font-weight:800;cursor:pointer";
+        b.onclick=fn;choiceBox.appendChild(b);return b;
+      }
+      mkBtn(L.retryVoice,"#A33E22",function(){
+        if(choiceBox&&choiceBox.parentNode)choiceBox.remove();choiceBox=null;
+        if(!actx0){try{actx0=new (window.AudioContext||window.webkitAudioContext)();dest0=actx0.createMediaStreamDestination();}catch(e){actx0=null;dest0=null;}}
+        if(actx0&&actx0.resume)actx0.resume();/* cu bam cua khach mo lai tieng */
+        startVoice();
+      });
+      if(canRec)mkBtn(L.silent,"#173831",function(){
+        if(choiceBox&&choiceBox.parentNode)choiceBox.remove();choiceBox=null;
+        startRec(false,0);
+      });
+      mkBtn(L.poster,"#5A4A3A",function(){downloadPoster();});
+      if(voiceBlob)mkBtn(L.audio,"#5A4A3A",function(){downloadBlob(voiceBlob,"lll-vn-tieng-luan.mp3");});
+      mkBtn(L.cancel,"#8c2f22",function(){cancelAll();});
+      msg.parentNode.insertBefore(choiceBox,liveBox?liveBox.nextSibling:msg.nextSibling);
+      choiceBox.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    function downloadBlob(blob,name){
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.target="_blank";a.rel="noopener";
+      document.body.appendChild(a);a.click();a.remove();
+    }
+    function downloadPoster(){
+      dhDrawVideo0537(ctx,scenes,Math.min(1,total),total,T,bgVideo);
+      if(cv.toBlob)cv.toBlob(function(b){if(b)downloadBlob(b,"lll-vn-anh-luan.png");},"image/png");
+      else downloadBlob(new Blob([],{type:"image/png"}),"lll-vn-anh-luan.png");
+    }
+    function startVoice(){
+      if(cancelled||finishedAll)return;
+      voiceT0=0;
+      if(!actx0||!dest0){showChoice();return;}
+      fetchVoice(0).then(function(blob){
+        if(cancelled||finishedAll)return null;
+        voiceBlob=blob;
+        if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
+        setPct(35);say(L.voice+"35%");
+        return decodeVoice(blob);
+      }).then(function(decoded){
+        if(!decoded||cancelled||finishedAll)return;
+        decoded0706=decoded;
+        var resumed=actx0.resume?actx0.resume():Promise.resolve();
+        return Promise.race([resumed,new Promise(function(r){setTimeout(r,2000);})]).then(function(){
+          if(cancelled||finishedAll)return;
+          if(actx0.state!=="running"){showChoice();return;}
+          total=Math.max(8,Math.min(65,decoded.duration+2.2));
+          if(!canRec){finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();return;}
+          startRec(true,0);
+        });
+      }).catch(function(){
+        if(cancelled||finishedAll)return;
+        showChoice();
+      });
+    }
+    function showDownloadsOnly(){
+      if(!msg||!msg.parentNode)return;
+      var box=document.createElement("div");box.setAttribute("data-dh-video-done","");
+      function mkBtn(text,fn){
+        var b=document.createElement("button");b.type="button";b.textContent=text;
+        b.style.cssText="display:block;width:100%;min-height:60px;margin-top:10px;padding:10px 14px;box-sizing:border-box;border:0;border-radius:12px;background:#173831!important;color:#fff!important;font-size:18px;font-weight:800;cursor:pointer";
+        b.onclick=fn;box.appendChild(b);
+      }
+      mkBtn(L.poster,function(){downloadPoster();});
+      if(voiceBlob)mkBtn(L.audio,function(){downloadBlob(voiceBlob,"lll-vn-tieng-luan.mp3");});
+      msg.parentNode.insertBefore(box,msg.nextSibling);
+      box.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    function startRec(withAudio,candIdx){
+      if(cancelled||finishedAll)return;
+      if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
+      var pool=withAudio
+        ?["video/mp4","video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm",""]
+        :["video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm",""];
+      var candidates=pool.filter(function(m){if(!m)return true;try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}});
+      if(candIdx>=candidates.length){
+        if(withAudio){showChoice();return;}
+        finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();return;
+      }
+      var stream;
+      try{stream=cv.captureStream(30);}catch(e){finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();return;}
+      var vtrack=stream.getVideoTracks?stream.getVideoTracks()[0]:null;
+      if(withAudio&&dest0){
+        dest0.stream.getAudioTracks().forEach(function(tr){if(stream.getAudioTracks().indexOf(tr)<0)stream.addTrack(tr);});
+        if(!stream.getAudioTracks().length){showChoice();return;}
+      }
+      var mime=candidates[candIdx],rec=null;
+      try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:2500000,audioBitsPerSecond:128000}:undefined);}
+      catch(e){try{rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);}catch(e2){rec=null;}}
+      if(!rec){startRec(withAudio,candIdx+1);return;}
+      recRef=rec;mime=rec.mimeType||mime||"video/mp4";
+      var chunks=[],done=false,startedAt=Date.now(),watchdog=null,frameTimer=null;
+      function failNext(){
+        if(done)return;done=true;
+        try{if(rec.state!=="inactive")rec.stop();}catch(e){}
+        try{if(sourceRef)sourceRef.stop();}catch(e){}sourceRef=null;
+        if(frameTimer)clearInterval(frameTimer);
+        if(watchdog)clearTimeout(watchdog);
+        if(cancelled||finishedAll)return;
+        startRec(withAudio,candIdx+1);
+      }
+      rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+      rec.onerror=function(){if(cancelled||finishedAll)return;if(!chunks.length&&Date.now()-startedAt<3000)failNext();else finishVideo();};
+      function finishVideo(){
+        if(done||cancelled||finishedAll)return;
+        var blob=new Blob(chunks,{type:mime});
+        if(!blob.size){failNext();return;}
+        done=true;finishedAll=true;
+        if(frameTimer)clearInterval(frameTimer);
+        if(watchdog)clearTimeout(watchdog);
+        cleanup();
+        setPct(100);
+        var name="lll-vn-video-luan."+(mime.indexOf("mp4")>=0?"mp4":"webm");
+        var file=null;try{file=new File([blob],name,{type:mime});}catch(e){}
+        say(withAudio?T.done:L.doneSilent);
+        if(!msg||!msg.parentNode)return;
+        var old=msg.parentNode.querySelector("[data-dh-video-done]");if(old)old.remove();
+        var box=document.createElement("div");box.setAttribute("data-dh-video-done","");
+        box.style.cssText="margin-top:10px;text-align:center";
+        var prev=document.createElement("video");
+        prev.src=URL.createObjectURL(blob);prev.controls=true;prev.playsInline=true;
+        prev.setAttribute("playsinline","");prev.preload="metadata";
+        prev.style.cssText="display:block;width:min(100%,248px);aspect-ratio:9/16;height:auto;margin:0 auto;border-radius:12px;background:#000";
+        box.appendChild(prev);
+        var go=document.createElement("button");go.type="button";
+        go.textContent=lang==="en"?"Share / save the video":lang==="zh"?"分享 / 保存视频":"Chia sẻ / lưu video này";
+        go.style.cssText="display:block;width:100%;min-height:60px;margin-top:10px;border:0;border-radius:12px;background:#173831;color:#fff;font-size:18px;font-weight:800;cursor:pointer";
+        go.onclick=function(){
+          if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+            navigator.share({files:[file],title:T.brand,text:T.caption||T.outro}).then(function(){},function(err){
+              if(err&&err.name==="AbortError")return;
+              downloadBlob(blob,name);
+            });
+          }else downloadBlob(blob,name);
+        };
+        box.appendChild(go);
+        var dl=document.createElement("a");dl.href=prev.src;dl.download=name;
+        dl.textContent=lang==="en"?"Download the video file":lang==="zh"?"下载视频文件":"Tải tệp video về máy";
+        dl.style.cssText="display:block;text-align:center;margin-top:8px;min-height:48px;line-height:48px;background:#FFFBF3!important;color:#A33E22!important;border-radius:10px;font-size:17px;font-weight:700";
+        box.appendChild(dl);
+        msg.parentNode.insertBefore(box,msg.nextSibling);
+        box.scrollIntoView({behavior:"smooth",block:"center"});
+      }
+      rec.onstop=function(){if(!cancelled)finishVideo();};
+      try{bgVideo.currentTime=0;var bp2=bgVideo.play();if(bp2&&bp2.catch)bp2.catch(function(){});}catch(e){}
+      dhDrawVideo0537(ctx,scenes,0,total,T,bgVideo);
+      if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
+      var source=null;
+      if(withAudio){
         try{
           source=actx0.createBufferSource();source.buffer=decoded0706;
           source.connect(dest0);
-          var pull0706=actx0.createGain();pull0706.gain.value=0;
-          source.connect(pull0706);pull0706.connect(actx0.destination);
+          var pull=actx0.createGain();pull.gain.value=0;
+          source.connect(pull);pull.connect(actx0.destination);
         }catch(e){source=null;}
-        try{rec.start();}catch(e){finishVideo(true);return;}
-        if(source){try{source.start(actx0.currentTime+0.12);}catch(e){}}
-        var t0=performance.now(),lastPct=-1;
-        (function frame(now){
-          if(finished)return;
-          var el=(now-t0)/1000;
-          dhDrawVideo0537(ctx,scenes,Math.min(el,total),total,T,bgVideo);
-          if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
-          var pct=Math.min(100,Math.round(el/total*100));
-          if(pct!==lastPct){lastPct=pct;say(T.making+pct+"%");}
-          if(el<total)requestAnimationFrame(frame);
-          else{
-            try{if(rec.requestData)rec.requestData();}catch(e){}
-            setTimeout(function(){
-              try{if(rec.state!=="inactive")rec.stop();else finishVideo(false);}catch(e){finishVideo(false);}
-              watchdog=setTimeout(function(){finishVideo(false);},4000);
-            },350);
-          }
-        })(t0);
+        sourceRef=source;
       }
-      if(audioBlob&&actx0){
-        Promise.all(audioBlob.map(function(buf){return actx0.decodeAudioData(buf.slice(0));}))
-        .then(function(buffers){
-          if(buffers.length===1)return buffers[0];
-          var rate=buffers[0].sampleRate,totalLen=0;
-          buffers.forEach(function(b){totalLen+=b.length;});
-          var joined=actx0.createBuffer(1,totalLen,rate),ch=joined.getChannelData(0),off=0;
-          buffers.forEach(function(b){ch.set(b.getChannelData(0),off);off+=b.length;});
-          return joined;
-        })
-        .then(function(decoded){
-          var resumed=actx0.resume?actx0.resume():Promise.resolve();
-          return Promise.race([resumed,new Promise(function(r){setTimeout(r,2500);})]).then(function(){
-            if(actx0.state!=="running"&&actx0.resume)return actx0.resume().catch(function(){});
-          }).then(function(){
-            if(actx0.state!=="running"){dropLive();if(btn)btn.disabled=false;say(T.voiceFail||T.fail);return;}
-            total=Math.max(8,Math.min(65,decoded.duration+2.2));
-            decoded0706=decoded;
-            dest0.stream.getAudioTracks().forEach(function(tr){if(stream.getAudioTracks().indexOf(tr)<0)stream.addTrack(tr);});
-            if(!stream.getAudioTracks().length){dropLive();if(btn)btn.disabled=false;say(T.voiceFail||T.fail);return;}
-            startRec(true);
-          });
-        }).catch(function(){dropLive();if(btn)btn.disabled=false;say(T.voiceFail||T.fail);});
-      }else{
-        dropLive();if(btn)btn.disabled=false;say(T.voiceFail||T.fail);
+      try{rec.start(1000);}catch(e){failNext();return;}
+      if(source){try{source.start(actx0.currentTime+0.15);}catch(e){}}
+      var t0=performance.now(),lastPct=-1,stopped=false;
+      function frame(){
+        if(done||cancelled||finishedAll)return;
+        var el=(performance.now()-t0)/1000;
+        dhDrawVideo0537(ctx,scenes,Math.min(el,total),total,T,bgVideo);
+        if(vtrack&&vtrack.requestFrame)try{vtrack.requestFrame();}catch(e){}
+        var pct=35+Math.min(65,Math.round(el/total*65));
+        if(pct!==lastPct){lastPct=pct;setPct(pct);say(L.rec+pct+"%");}
+        if(el>=total&&!stopped){
+          stopped=true;
+          try{if(rec.requestData)rec.requestData();}catch(e){}
+          setTimeout(function(){
+            try{if(rec.state!=="inactive")rec.stop();else finishVideo();}catch(e){finishVideo();}
+            watchdog=setTimeout(function(){finishVideo();},4000);
+          },350);
+        }
       }
-    });
+      /* rAF dung khi tab nen: nhip interval du phong giu tien do + dung dung han */
+      frameTimer=setInterval(frame,200);frameTimerRef=frameTimer;
+      (function raf(){if(!done&&!cancelled&&!finishedAll){frame();requestAnimationFrame(raf);}})();
+      frame();
+    }
+    if(!canRec){
+      /* May khong ghi video truc tiep: van lay tieng + anh de tai ve */
+      say(L.voice+"0%");
+      fetchVoice(0).then(function(blob){
+        if(cancelled||finishedAll)return;
+        voiceBlob=blob;finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();
+      }).catch(function(){
+        if(cancelled||finishedAll)return;
+        finishedAll=true;cleanup();say(L.noRec);showDownloadsOnly();
+      });
+      return;
+    }
+    startVoice();
   }
   window.dhExportVideo=dhExportVideo;
 
