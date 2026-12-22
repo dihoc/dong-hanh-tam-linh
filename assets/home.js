@@ -489,7 +489,11 @@ let fuPendingRef=null;
     &&Array.isArray(st.tho)&&st.tho.length&&String(st.tich||"").trim()); }
   function xamDataOk2043(d){ return !!(d&&d.ok&&xamStickOk2043(d.stick)
     &&(d.reading==null||typeof d.reading==="string")); }
+  let xamWatch2105=0; /*xamKet2105*/
   function xamRetryDraw2043(){ drawing=false; xamPhase="ritual"; wrap.classList.remove("shaking");
+    clearTimeout(xamWatch2105); try{unlockScroll();}catch(e){} try{hideStick();}catch(e){}
+    try{$("xamFall").classList.remove("drop");}catch(e){}
+    try{const xc=document.querySelector(".xamControls"); if(xc){xc.style.display="";xc.style.position="";} $("xamWish").hidden=false;}catch(e){}
     btn.hidden=false; btn.disabled=false; btn.textContent="Thử lại xin quẻ hôm nay · Miễn phí";
     btn.onclick=()=>drawXam();
     msg.textContent="Thầy chưa mở được quẻ của con lúc này. Quẻ miễn phí hôm nay của con thầy giữ nguyên, chưa đổi quẻ và không trừ điểm đâu. Con bấm Thử lại giúp thầy nhé.";
@@ -582,7 +586,7 @@ let fuPendingRef=null;
        boc try rieng: loi hieu ung khong bao gio chan gieo keo/luan. */
     btn.disabled=true; btn.textContent="Quẻ đã rơi ra, con xem tên quẻ nhé";
     msg.textContent="Quẻ xăm của con đây: số "+d.stick.so+", "+d.stick.ten+", hạng "+d.stick.hangTen+".";
-    setTimeout(next,window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:(ms||4600));
+    setTimeout(()=>{try{next();}catch(e){xamRetryDraw2043();}},window.matchMedia("(prefers-reduced-motion: reduce)").matches?900:(ms||4600)); /*xamKet2105*/
     try{ document.getElementById("xamScene").scrollIntoView({behavior:"auto",block:"center"}); }catch(e){}
     try{ lockScroll(); }catch(e){}
     try{ dispatchEvent(new CustomEvent("dhtl-xam-hero",{detail:d.stick})); }catch(e){} }
@@ -741,8 +745,10 @@ let fuPendingRef=null;
         if(r&&r.reading&&r.stick&&r.stick.so===d.stick.so){ show({...d,reading:r.reading},!!d.already); return; }
         throw new Error("reading");
       }catch(e){
-        try{ show({...d,fallback1907:true,reading:xamLocalReading(d.stick,$("xamWish").value.trim())},!!d.already); }
-        catch(_){ show(d,!!d.already); }
+        try{ const _rd2105=xamLocalReading(d.stick,$("xamWish").value.trim());
+          if(_rd2105){ show({...d,fallback1907:true,reading:_rd2105},!!d.already); return; }
+          throw new Error("xamKet2105");
+        }catch(_){ try{hideResult();}catch(_2){} xamRetryDraw2043(); } /*xamKet2105*/
       } })();
   }
   /* xamLocal1728: du phong tren may khach khi khong cham duoc may chu
@@ -756,8 +762,10 @@ let fuPendingRef=null;
   function loadXamData(){ if(XAM_LOCAL.length&&XAM_SAC.length&&XAM_FRAME_LOCAL)return Promise.resolve(true);
     if(xamDataP)return xamDataP;
     xamDataP=new Promise(res=>{const sc=document.createElement("script");sc.src="assets/xam-data.js?v=20261222pdfXinXamDuPhong1601";
-      sc.onload=()=>{XAM_LOCAL=window.XAM_LOCAL||[];XAM_SAC=window.XAM_SAC||[];XAM_FRAME_LOCAL=window.XAM_FRAME_LOCAL||null;res(!!XAM_LOCAL.length);};
-      sc.onerror=()=>{xamDataP=null;res(false);};document.body.appendChild(sc);});
+      let done2105=false; const fin2105=v=>{if(done2105)return;done2105=true;if(!v)xamDataP=null;res(v);}; /*xamKet2105*/
+      setTimeout(()=>fin2105(!!(window.XAM_LOCAL&&window.XAM_LOCAL.length&&window.XAM_SAC&&window.XAM_SAC.length&&window.XAM_FRAME_LOCAL)),8000);
+      sc.onload=()=>{XAM_LOCAL=window.XAM_LOCAL||[];XAM_SAC=window.XAM_SAC||[];XAM_FRAME_LOCAL=window.XAM_FRAME_LOCAL||null;fin2105(!!(XAM_LOCAL.length&&XAM_SAC.length&&XAM_FRAME_LOCAL));};
+      sc.onerror=()=>fin2105(false);document.body.appendChild(sc);});
     return xamDataP; }
   /*banTho3D2017-raDu: du kien que chi tai khi bat dau thap nhang, du thoi gian trong nghi thuc*/["xamBtn","xamScene"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("pointerdown",()=>loadXamData(),{once:true,passive:true});});
   function xamLocalDay(){ const vn=new Date(Date.now()+7*3600*1000);
@@ -821,7 +829,7 @@ let fuPendingRef=null;
       return true;
     }).join(" ").trim();
   };
-  function xamLocalReading(st,wish){ const fr=xamFrameLocal(st,wish); /* xamLuanDai1715: du phong may khach du chuan 1150-1350 tu xamSau1934, 8 muc, bam la xam + loi khan nhu may chu */
+  function xamLocalReading(st,wish){ if(!st||!XAM_FRAME_LOCAL||!(st.sac||XAM_SAC[st.so-1]))return ""; const fr=xamFrameLocal(st,wish); /*xamKet2105*/ /* xamLuanDai1715: du phong may khach du chuan 1150-1350 tu xamSau1934, 8 muc, bam la xam + loi khan nhu may chu */
     const w=String(wish||"").trim();
     const viec=w?("việc con khấn hỏi: "+w.slice(0,60)):"thời vận hôm nay của con";
     const soLieu=(w.match(/\d[\d.,/\-]*/g)||[]).slice(0,3).join(", ");
@@ -889,15 +897,19 @@ let fuPendingRef=null;
       +"\nThầy hỏi con\nTrong việc con vừa khấn, ai là người đang giữ quyền quyết cuối cùng, và con đã nghe người ấy nói thẳng điều kiện của họ chưa? Con kể thầy nghe đúng chỗ ấy, thầy gỡ cùng con bước tiếp theo nhé."; }
   function xamLocalRand(n){ const lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);
     do{crypto.getRandomValues(a);}while(a[0]>=lim); return a[0]%n; }
-  function xamLocalDraw(wish){
+  function xamLocalDraw(wish){ /*xamKet2105: du phong loi/thieu du lieu tra null de duong goi mo nut Thu lai, khong nem loi lam ket lac*/
+    try{
     let st=xamLocalState();
-    if(st){ const stick=xamLocalStick(st.so);
-      return {ok:true,already:true,local:true,day:st.day,stick:stick,
-        reading:xamLocalReading(stick,st.wish||wish)}; }
+    if(st){ const stick=xamLocalStick(st.so); if(!stick)return null;
+      const rd=xamLocalReading(stick,st.wish||wish); if(!rd)return null;
+      return {ok:true,already:true,local:true,day:st.day,stick:stick,reading:rd}; }
     const n=1+xamLocalRand(100);
+    const stick=xamLocalStick(n); if(!stick)return null;
+    const rd=xamLocalReading(stick,wish); if(!rd)return null;
     st={day:xamLocalDay(),so:n,keoOk:true,tries:0,redraws:0,wish:wish||""};
     xamLocalSave(st);
-    const stick=xamLocalStick(n); return {ok:true,already:false,local:true,day:st.day,stick:stick,reading:xamLocalReading(stick,wish)};
+    return {ok:true,already:false,local:true,day:st.day,stick:stick,reading:rd};
+    }catch(e){ return null; }
   }
   async function call(checkOnly){
     const d=await xamFetch("/agent/xam",{deviceId:dev,checkOnly:!!checkOnly,
@@ -915,24 +927,26 @@ let fuPendingRef=null;
       btn.textContent=lit===0?"Thắp nén nhang đầu tiên · 1/3":(lit===1?"Thắp nén nhang thứ hai · 2/3":"Thắp nén nhang thứ ba · 3/3");
       btn.onclick=ritual; return; }
     drawing=true; xamPhase="drawing"; btn.hidden=false; btn.disabled=true; btn.textContent="Thầy đang lắc ống xăm…"; wrap.classList.add("shaking");
+    clearTimeout(xamWatch2105); xamWatch2105=setTimeout(()=>{if(drawing)xamRetryDraw2043();},30000); /*xamKet2105: qua 30 giay con lac thi mo Thu lai ngay, khong bat tai lai trang*/
     msg.textContent="Con tĩnh tâm, thầy lắc ống xăm cho con…";
     try{
       const localToday=xamLocalState();
       const wishNow0718=$("xamWish").value.trim(); /*khachThuLuan0718*/
-      const [d]=await Promise.all([localToday?loadXamData().then(()=>xamLocalDraw(wishNow0718)):call(false),
+      const [d]=await Promise.all([(async()=>{ if(localToday){ await loadXamData(); const dl2105=xamLocalDraw(wishNow0718); if(xamDataOk2043(dl2105))return dl2105; } return call(false); })(), /*xamKet2105*/
         new Promise(r=>setTimeout(r,900))]);
       if(!xamDataOk2043(d)) throw new Error("xamThieuQue2043"); /*xamThieuQueNhaO2043*/
-      wrap.classList.remove("shaking");
+      wrap.classList.remove("shaking"); clearTimeout(xamWatch2105); /*xamKet2105*/
       if(d.already&&wishNow0718&&localToday&&localToday.wish&&wishNow0718!==String(localToday.wish).trim())d.wishIgnored0718=true; /*khachThuLuan0718*/
       drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
       heroShow(d,()=>openReading(d),2600);
     }catch(e){
+      try{ /*xamKet2105: du phong cung loi thi van phai thoat lac + nut Thu lai, khong nem loi ra ngoai*/
       if(e&&e.message==="xamThieuQue2043"){ /*xamThieuQueNhaO2043*/
         drawn=null;
         if(xamLocalState()){ await loadXamData(); const dl=xamLocalDraw($("xamWish").value.trim());
-          if(xamDataOk2043(dl)){ wrap.classList.remove("shaking"); drawn=dl; drawing=false;
+          if(xamDataOk2043(dl)){ wrap.classList.remove("shaking"); clearTimeout(xamWatch2105); drawn=dl; drawing=false;
             $("xamFall").classList.add("drop");
             if(dl.already&&dl.reading){ heroShow(dl,()=>show(dl,true),2600); return; }
             heroShow(dl,()=>openReading(dl),2600); return; } }
@@ -945,12 +959,13 @@ let fuPendingRef=null;
          que van hien, khong bao mang chap chon. Ghi ma loi nho de doi chieu. */
       await loadXamData(); /*tocDo1629*/ const d=xamLocalDraw($("xamWish").value.trim());
       if(!xamDataOk2043(d)){ xamRetryDraw2043(); return; } /*xamThieuQueNhaO2043*/
-      wrap.classList.remove("shaking");
+      wrap.classList.remove("shaking"); clearTimeout(xamWatch2105); /*xamKet2105*/
       drawn=d; drawing=false;
       $("xamFall").classList.add("drop");
       msg.textContent="Thầy đang bận, thầy vẫn lắc ống cho con ngay tại đây. (mã "+String((e&&e.message)||e||"mang").slice(0,24)+")";
       if(d.already&&d.reading){ heroShow(d,()=>show(d,true),2600); return; }
       heroShow(d,()=>openReading(d),2600);
+      }catch(_e2105){ xamRetryDraw2043(); } /*xamKet2105*/
     }
   }
   let lit=0,wantShake=false;
