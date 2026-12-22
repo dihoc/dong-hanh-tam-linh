@@ -283,7 +283,17 @@ function clean2112(text,story){/*khachThuLuan2128: go chot trung the tat dinh, l
   .replace(/người đang giữ nguồn lực là/g,"phía cần đưa giấy tờ là")
   .replace(/hao hụt nguồn lực/g,"hao hụt tiền dành")
   .replace(/nắm thế chủ động nếu giữ được sự bình tĩnh, không vội vàng/g,"giữ quyền quyết nếu không vội vàng")
-  .replace(/càng làm đúng nhịp thì càng nhẹ nhàng, nhưng/g,"") /*doiB90_2147*/
+  .replace(/càng làm đúng nhịp thì càng nhẹ nhàng, nhưng/g,"")
+  .replace(/mang tính cứng rắn, muốn dẫn đầu và quyết nhanh/g,"đang cân nhắc kỹ")
+  .replace(/Mặt gần con nhất mang tính trao đổi, có chỗ dựa cùng cảnh, nhưng mặt phía việc/g,"Phía con đang cân nhắc, phía việc")
+  .replace(/mặt gần/gi,"phía gần")
+  .replace(/là được nâng đỡ, thuận cho con/g,"là thân quen")
+  .replace(/được nâng đỡ, thuận cho con/g,"thân quen")
+  .replace(/nắm thế chủ động nếu giữ bình tĩnh, đừng để/g,"giữ quyền quyết, đừng để")
+  .replace(/Khoảng [^.]*mùa[^.]*\./g,"Tới hạn con nêu mà giấy tờ chưa rõ thì chưa chốt.")
+  .replace(/càng làm đúng nhịp, đúng quy trình thì càng nhẹ nhàng/g,"giấy tờ rõ thì mới chốt")
+  .replace(/nền tảng tài chính của con hiện tại khá vững vàng nhờ sự tích lũy kỷ luật/g,"nền tảng tài chính con kể là khoản dành được")
+  .replace(/bị chèn ép nếu con càng vội vàng chốt/g,"khó xử nếu con vội vàng chốt") /*doiB90_2147b*/
   .replace(/\((?:\d+(?:[.,]\d+)?\s*triệu[,\s]*)+\)/g,"");
  var i=x.indexOf("Thầy chốt lại cho rõ");
  if(i>0)x=x.slice(0,i).trim();
@@ -331,7 +341,7 @@ function abCore90(t,thuan,modelText){
    ||so(/(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(t.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
- var ben=(t.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1].toLowerCase();
+ var ben=(t.match(/(cậu ruột|dì ruột|thím|dượng|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|trưởng phòng|người quen|cậu|mợ|dì|chú|bác|cô) /*doiB90_2147b*//i)||["","phía bên kia"])[1].toLowerCase();
  var han="";var dates=[...t.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];
  for(var i=0;i<dates.length;i++){var pre=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
   if(/trả lời|trước|hạn|chốt|quyết|ký|nộp|hẹn/i.test(pre)&&!/ngày sinh|sinh ngày/i.test(pre)){han=dates[i][1];break;}}

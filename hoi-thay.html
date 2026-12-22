@@ -555,7 +555,7 @@ function dhAB2115(story,text,cleanOnly2115){
  text=text.split(/\n\n+/).map(function(par){
   return par.split(/(?<=[.!?])\s+/).filter(function(s){
    var dm=s.match(/(?:tháng\s*\d{1,2}\/\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/g)||[];
-   if(/Phương án ngày|Giờ gợi ý|chọn ngày .* trước, ngày .* dự phòng|ngày .* là ngày thầy chọn trước/.test(s))return true; /*doiB90_2147*/
+   if(/Phương án ngày|Giờ gợi ý|chọn ngày .* trước, ngày .* dự phòng|ngày .* là ngày thầy chọn trước|Ngày \d{1,2}\/\d{1,2}\/\d{4} \(Thứ|khung giờ từ/.test(s))return true; /*doiB90_2147b*/
    return dm.every(function(d){return story.indexOf(d.replace(/^tháng\s*/,""))>=0||story.indexOf(d)>=0;});
   }).join(" ");
  }).filter(function(par){return par.trim();}).join("\n\n");
