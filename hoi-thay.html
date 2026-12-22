@@ -505,7 +505,7 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
 function dhAB2115(story,text,cleanOnly2115){
  story=String(story||""); text=String(text||"");
  text=text.replace(/\/\*[^*]*\*\//g,"").replace(/[ \t]+\n/g,"\n");
- if(!/đường\s*a/i.test(story)||!/đường\s*b/i.test(story))return text;
+ if(!(/đường\s*a/i.test(story)&&/đường\s*b/i.test(story))&&!(/(^|[\s.])A là(?=[\s,])/.test(story)&&/(^|[\s.])B là(?=[\s,])/.test(story)))return text;/*khachThuLuan2128b*/
  function num(re){var m=story.match(re);return m?parseFloat(String(m[m.length-1]).replace(",",".")):null;}/*khachThuLuan2115*/
  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
  var danh=num(/(?:để dành|dành(?: được)?)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
@@ -520,7 +520,9 @@ function dhAB2115(story,text,cleanOnly2115){
  var huaNhan=/hứa\s*chia/i.test(story)&&!/hứa\s*trả/i.test(story)?"chia":"trả";
  var ben=(story.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1]||"phía bên kia";
  ben=ben.charAt(0).toLowerCase()+ben.slice(1);
- var han=(story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con nêu";
+ var hanM=story.match(/(?:trả lời trước|phải xong trước|hạn[^0-9]{0,40}trước|trước ngày)\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);/*khachThuLuan2128b*/
+ var han=hanM?hanM[1]:((story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con nêu");
+ text=text.replace(/trước trước/g,"trước").replace(/phía bên kia chưa xác nhận/g,ben+" chưa xác nhận");/*khachThuLuan2128b*/
  /* nhan dung loi ke */
  if(chiNhan==="chi cố định")text=text.replace(/tiền thuê nhà/g,"chi cố định").replace(/trừ thuê nhà/g,"trừ chi cố định");
  if(huaNhan==="trả")text=text.replace(/lời hứa chia/g,"lời hứa trả").replace(/chậm chia/g,"chậm trả");
@@ -538,7 +540,10 @@ function dhAB2115(story,text,cleanOnly2115){
  if(cleanOnly2115)return text.replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"");
  var quaNua=gop>danh/2;
  var chotB=/chọn đường B|giữ tiền|giữ số tiền/i.test(text)||quaNua;
- if(!/Thầy chốt/i.test(text))text="Thầy chốt: con chọn đường "+(chotB?"B":"A")+" trước.\n\n"+text;
+ if(quaNua)text=text.replace(/Thầy chốt: [Cc]on chọn ngày (\d{1,2}\/\d{1,2}\/\d{4}) trước, ngày (\d{1,2}\/\d{1,2}\/\d{4}) để dự phòng\./,"Nếu điều kiện đổi chốt đủ giấy tờ trước "+han+" thì ngày $1 là ngày thầy chọn trước để ký, ngày $2 để dự phòng; chưa đủ giấy tờ thì con chưa ký vào hai ngày ấy.");/*khachThuLuan2128b*/
+ text=text.replace(/Thầy sẽ đổi chốt nếu[^.\n]*\./,"").replace(/Thầy chỉ thay đổi chốt nếu[^.\n]*\./,"");/*khachThuLuan2128b: mot dieu kien doi duy nhat o the chot*/
+ if(chotB&&text.slice(0,500).indexOf("đường B")<0)text="Thầy chốt cho con: con chọn đường B — giữ tiền tiết kiệm, chưa góp "+fmt(gop)+" triệu với "+ben+" lúc này. "+"Điều kiện duy nhất để thầy đổi chốt: trước "+han+", "+ben+" xác nhận bằng văn bản đúng điều kiện con đã kể"+(quaNua?" và khoản góp giảm còn không quá nửa số tiền con dành được":"")+"; thiếu một điều thì con giữ nguyên đường B.\n\n"+text;/*khachThuLuan2128b*/
+ else if(!/Thầy chốt/i.test(text))text="Thầy chốt: con chọn đường "+(chotB?"B":"A")+" trước.\n\n"+text;
  var pieces=[];
  function has(v){return text.indexOf(v)>=0;}
  var pct=fmt(gop/danh*100)+"%", conLai=fmt(danh-gop);
