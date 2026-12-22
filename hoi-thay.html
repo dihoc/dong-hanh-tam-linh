@@ -295,6 +295,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
     </div>
   </div>
   <div id="authDone" hidden>
+    <div id="wipeMsg" aria-live="polite" style="color:#8c2f22;font-weight:700;line-height:1.6"></div><!--quenHoiThay1528-->
     <p class="privacy">Thầy đang nhớ con. Chuyện con kể được lưu trong tài khoản của con.</p>
     <div class="row">
       <button id="logoutBtn" type="button">Đăng xuất</button>
@@ -762,7 +763,7 @@ function renderGuestBox(){
  cb.style.cssText="width:26px;height:26px;flex:none";
  cb.onchange=()=>{
   try{
-   if(cb.checked){localStorage.setItem("dhtl_guest_nosave","1");localStorage.removeItem("dhtl_guest_history");}
+   if(cb.checked){localStorage.setItem("dhtl_guest_nosave","1");localStorage.removeItem("dhtl_guest_history");try{sessionStorage.removeItem("dhtl_draft_composer1615");sessionStorage.removeItem("dhtl_draft_hoi");sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}}/*quenHoiThay1528: bat Khong luu xoa nhap cu trong tab*/
    else localStorage.removeItem("dhtl_guest_nosave");
   }catch(e){}
   renderGuestBox();
@@ -1771,11 +1772,22 @@ $("logoutBtn").onclick=async()=>{try{const _cl1338=new AbortController();setTime
   ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));
   authUi();$("authDlg").close();renderSubjectCard();renderGuestBox();
   addMsg("model","Chào con thân mến. Thầy đã quên chuyện cũ trên máy này. Hôm nay lòng con thế nào?");};
-$("wipeBtn").onclick=async()=>{
+$("wipeBtn").onclick=async()=>{/*quenHoiThay1528: chi bao da quen khi may chu xac nhan xoa xong*/
   if(!confirm("Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được."))return;
-  try{const _cw1338=new AbortController();setTimeout(()=>_cw1338.abort(),10000);/*kiemKhach1338*/await fetch(API+"/agent/history",{method:"DELETE",signal:_cw1338.signal,headers:{Authorization:"Bearer "+syncToken2008()}});}catch(e){}/*kiemKhach2008*/
-  history=[];log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");
-  $("authDlg").close();
+  const btn=$("wipeBtn"),msg=$("wipeMsg"),oldLabel=btn.textContent,tkWipe=syncToken2008();
+  btn.disabled=true;btn.textContent="Đang xoá…";if(msg)msg.textContent="";
+  let done=false;
+  try{const _cw1338=new AbortController();const _tw=setTimeout(()=>_cw1338.abort(),10000);
+   const r=await fetch(API+"/agent/history",{method:"DELETE",signal:_cw1338.signal,headers:{Authorization:"Bearer "+tkWipe}});
+   const d=await r.json().catch(()=>({}));clearTimeout(_tw);
+   done=!!(r.ok&&d&&d.ok===true);
+  }catch(e){done=false;}
+  btn.disabled=false;btn.textContent=oldLabel;
+  if(curToken2008()!==tkWipe){if(msg)msg.textContent="Thầy chưa xoá được chuyện đã lưu trong tài khoản của con, nên thầy chưa quên đâu. Con kiểm tra mạng rồi bấm xoá lại giúp thầy nhé.";return;}
+  if(!done){if(msg)msg.textContent="Thầy chưa xoá được chuyện đã lưu trong tài khoản của con, nên thầy chưa quên đâu. Con kiểm tra mạng rồi bấm xoá lại giúp thầy nhé.";return;}
+  history=[];turns=0;log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");
+  try{sessionStorage.removeItem("dhtl_draft_composer1615");sessionStorage.removeItem("dhtl_draft_hoi");sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}
+  $("authDlg").close();renderGuestBox();
   addMsg("model","Chào con thân mến. Thầy đã quên hết chuyện cũ như con dặn. Hôm nay lòng con thế nào?");
 };
 function restorePendingRetry(){/*kiemKhach1340: tai lai trang van thay loi bao ban + nut Thu lai cho cau chua duoc tra loi*/try{const p=sessionStorage.getItem("dhtl_pending_retry");if(!p)return;const last=[...history].reverse().find(h=>h.role==="user");if(!last||last.text!==p){sessionStorage.removeItem("dhtl_pending_retry");return;}const err=addMsg("model","Thầy đang tiếp nhiều con cùng lúc nên chưa trả lời được ngay. Con chờ ít phút rồi bấm Thử lại nhé, lượt này miễn phí, con không mất điểm đâu.");const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="Thử lại";btn.onclick=()=>{err.remove();ask(p,true,false,false,null);};err.appendChild(btn);}catch(e){}}
@@ -1805,8 +1817,8 @@ async function loadHistory(justLoggedIn){
   authUi();renderSubjectCard();renderGuestBox();
   const fillHoi=()=>{try{const sp=new URLSearchParams(location.search);let q=sp.get("hoi");
     /*kiemKhach1025: nhap tu trang cong cu qua sessionStorage, khong qua URL, doc xong xoa*/
-    try{const d=sessionStorage.getItem("dhtl_draft_hoi");if(d){sessionStorage.removeItem("dhtl_draft_hoi");q=d;}}catch(e){}
-    if(!q){try{q=sessionStorage.getItem("dhtl_draft_composer1615")||"";}catch(e){}}/*kiemKhach1615: khoi phuc nhap ke do*/
+    try{const d=sessionStorage.getItem("dhtl_draft_hoi");if(d){sessionStorage.removeItem("dhtl_draft_hoi");if(!guestNoSave())q=d;}}catch(e){}/*quenHoiThay1528*/
+    if(!q){try{if(guestNoSave()){sessionStorage.removeItem("dhtl_draft_composer1615");}else q=sessionStorage.getItem("dhtl_draft_composer1615")||"";}catch(e){}}/*quenHoiThay1528: Khong luu khong khoi phuc nhap*//*kiemKhach1615: khoi phuc nhap ke do*/
     if(q&&!input.value){input.value=q.slice(0,2000);input.dispatchEvent(new Event("input",{bubbles:true}));
      var mm=$("composerMsg");if(mm){mm.style.color="#173831";mm.textContent="Thầy giữ lại đoạn con đang kể dở ở đây. Con đọc lại, sửa thêm nếu muốn, rồi bấm Gửi nhé. Thầy chưa gửi gì và chưa trừ điểm đâu.";}
      input.scrollIntoView({block:"center"});}

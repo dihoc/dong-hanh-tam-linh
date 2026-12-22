@@ -310,6 +310,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
     </div>
   </div>
   <div id="authDone" hidden>
+    <div id="wipeMsg" aria-live="polite" style="color:#8c2f22;font-weight:700;line-height:1.6"></div><!--quenHoiThay1528-->
     <p class="privacy">老师记得你。你说的事保存在你的账户里。</p>
     <div class="row">
       <button id="logoutBtn" type="button">退出登录</button>
@@ -777,7 +778,7 @@ function renderGuestBox(){
  cb.style.cssText="width:26px;height:26px;flex:none";
  cb.onchange=()=>{
   try{
-   if(cb.checked){localStorage.setItem("dhtl_guest_nosave","1");localStorage.removeItem("dhtl_guest_history");}
+   if(cb.checked){localStorage.setItem("dhtl_guest_nosave","1");localStorage.removeItem("dhtl_guest_history");try{sessionStorage.removeItem("dhtl_draft_composer1615");sessionStorage.removeItem("dhtl_draft_hoi");sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}}/*quenHoiThay1528: bat Khong luu xoa nhap cu trong tab*/
    else localStorage.removeItem("dhtl_guest_nosave");
   }catch(e){}
   renderGuestBox();
@@ -1786,11 +1787,22 @@ $("logoutBtn").onclick=async()=>{try{const _cl1338=new AbortController();setTime
   ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));
   authUi();$("authDlg").close();renderSubjectCard();renderGuestBox();
   addMsg("model","亲爱的你好。老师已忘掉这台设备上的旧事。今天心情怎样？");};
-$("wipeBtn").onclick=async()=>{
+$("wipeBtn").onclick=async()=>{/*quenHoiThay1528: chi bao da quen khi may chu xac nhan xoa xong*/
   if(!confirm("删除老师记得的关于你的全部？这无法恢复。"))return;
-  try{const _cw1338=new AbortController();setTimeout(()=>_cw1338.abort(),10000);/*kiemKhach1338*/await fetch(API+"/agent/history",{method:"DELETE",signal:_cw1338.signal,headers:{Authorization:"Bearer "+syncToken2008()}});}catch(e){}/*kiemKhach2008*/
-  history=[];log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");
-  $("authDlg").close();
+  const btn=$("wipeBtn"),msg=$("wipeMsg"),oldLabel=btn.textContent,tkWipe=syncToken2008();
+  btn.disabled=true;btn.textContent="正在删除…";if(msg)msg.textContent="";
+  let done=false;
+  try{const _cw1338=new AbortController();const _tw=setTimeout(()=>_cw1338.abort(),10000);
+   const r=await fetch(API+"/agent/history",{method:"DELETE",signal:_cw1338.signal,headers:{Authorization:"Bearer "+tkWipe}});
+   const d=await r.json().catch(()=>({}));clearTimeout(_tw);
+   done=!!(r.ok&&d&&d.ok===true);
+  }catch(e){done=false;}
+  btn.disabled=false;btn.textContent=oldLabel;
+  if(curToken2008()!==tkWipe){if(msg)msg.textContent="你账户里保存的内容还没有删除成功，所以还没有忘掉。请检查网络后再点一次删除。";return;}
+  if(!done){if(msg)msg.textContent="你账户里保存的内容还没有删除成功，所以还没有忘掉。请检查网络后再点一次删除。";return;}
+  history=[];turns=0;log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");
+  try{sessionStorage.removeItem("dhtl_draft_composer1615");sessionStorage.removeItem("dhtl_draft_hoi");sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}
+  $("authDlg").close();renderGuestBox();
   addMsg("model","亲爱的你好。老师已按你说的忘掉全部旧事。今天心情怎样？");
 };
 function restorePendingRetry(){/*kiemKhach1340: tai lai trang van thay loi bao ban + nut Thu lai cho cau chua duoc tra loi*/try{const p=sessionStorage.getItem("dhtl_pending_retry");if(!p)return;const last=[...history].reverse().find(h=>h.role==="user");if(!last||last.text!==p){sessionStorage.removeItem("dhtl_pending_retry");return;}const err=addMsg("model","老师同时接待很多人，还不能马上回答。等几分钟再点重试，这一轮免费，不扣点。");const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="重试";btn.onclick=()=>{err.remove();ask(p,true,false,false,null);};err.appendChild(btn);}catch(e){}}
@@ -1820,8 +1832,8 @@ async function loadHistory(justLoggedIn){
   authUi();renderSubjectCard();renderGuestBox();
   const fillHoi=()=>{try{const sp=new URLSearchParams(location.search);let q=sp.get("hoi");
     /*kiemKhach1025: nhap tu trang cong cu qua sessionStorage, khong qua URL, doc xong xoa*/
-    try{const d=sessionStorage.getItem("dhtl_draft_hoi");if(d){sessionStorage.removeItem("dhtl_draft_hoi");q=d;}}catch(e){}
-    if(!q){try{q=sessionStorage.getItem("dhtl_draft_composer1615")||"";}catch(e){}}/*kiemKhach1615: khoi phuc nhap ke do*/
+    try{const d=sessionStorage.getItem("dhtl_draft_hoi");if(d){sessionStorage.removeItem("dhtl_draft_hoi");if(!guestNoSave())q=d;}}catch(e){}/*quenHoiThay1528*/
+    if(!q){try{if(guestNoSave()){sessionStorage.removeItem("dhtl_draft_composer1615");}else q=sessionStorage.getItem("dhtl_draft_composer1615")||"";}catch(e){}}/*quenHoiThay1528: Khong luu khong khoi phuc nhap*//*kiemKhach1615: khoi phuc nhap ke do*/
     if(q&&!input.value){input.value=q.slice(0,2000);input.dispatchEvent(new Event("input",{bubbles:true}));
      var mm=$("composerMsg");if(mm){mm.style.color="#173831";mm.textContent="老师把你讲到一半的那段留在这里。读一遍，想改就改，然后点发送。老师还没发送任何东西，也没扣点。";}
      input.scrollIntoView({block:"center"});}
