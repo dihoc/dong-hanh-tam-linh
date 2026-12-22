@@ -75,8 +75,8 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <label>可办的日期区间，从<input id="ngayTu" type="date" style="width:100%;min-height:52px;box-sizing:border-box;font-size:17px;padding:10px 12px"></label>
 <label>到<input id="ngayDen" type="date" style="width:100%;min-height:52px;box-sizing:border-box;font-size:17px;padding:10px 12px"></label></div><p style="margin:6px 0 0;line-height:1.55">日期框按你的设备显示。老师按日/月/年读取并在下面预览里写清，请你对照确认。</p><!--kiemKhach1906-->
 <p class="note">上面两个日期框是公历，已预填今天到七天后。点击框在弹出的日历里选日期，再按你的事修改。如果你瞄准某个农历日期，就在下面补写，老师对照两种历法。</p><!--kiemKhach0211-->
-<label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="radio" name="ngayLich" value="duong" checked style="width:26px;height:26px;flex:0 0 auto">我还没瞄准农历日期</label>
-<label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="radio" name="ngayLich" value="am" style="width:26px;height:26px;flex:0 0 auto">我瞄准了一个农历日期</label>
+<div role="radiogroup" aria-label="你是否瞄准了一个农历日期" data-kk2143="1"><label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="radio" name="ngayLich" value="duong" checked style="width:26px;height:26px;flex:0 0 auto">我还没瞄准农历日期</label>
+<label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="radio" name="ngayLich" value="am" style="width:26px;height:26px;flex:0 0 auto">我瞄准了一个农历日期</label></div><!--kiemKhach1222-2143-->
 <label id="ngayAmWrap" hidden>你瞄准的农历日期，写日/月/年<input id="ngayAm" type="text" inputmode="numeric" placeholder="例如：15/08/2026" style="width:100%;min-height:52px;box-sizing:border-box" data-kk1743="1" maxlength="10" autocomplete="off" enterkeyhint="done" autocorrect="off" spellcheck="false"></label>
 <label id="ngayNhuanWrap" hidden style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="ngayNhuan" style="width:32px;height:32px;flex:0 0 auto">该农历日期在闰月</label>
 <label id="ngayHanWrap">必须在此日期前完成的期限（如有）<input id="ngayHan" type="date" style="width:100%;min-height:52px;box-sizing:border-box;font-size:17px;padding:10px 12px"></label>

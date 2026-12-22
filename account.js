@@ -747,7 +747,7 @@
       '<label style="display:block;margin:10px 0;font-size:17px"><input type="checkbox" id="profHourUnknown" style="width:auto;margin-right:10px">Con chưa biết giờ sinh</label>' +
       '<p class="note" style="background:#fff7e0;border:1px solid #d9a94f;border-radius:7px;padding:12px 14px;color:#2b2118">Chưa biết giờ sinh thì thầy <b>chưa lập lá số</b> cho con được, vì thiếu giờ lập ra sẽ sai. Con tìm giúp thầy nhé: xem <b>giấy chứng sinh</b> (thường ghi giờ), hỏi <b>mẹ hoặc người có mặt lúc con sinh</b>, hoặc nhớ lại lúc đó <b>sáng hay tối, gần bữa cơm nào</b> rồi sang trang Hỏi thầy, bấm “Ngày giờ sinh của con” kể thầy nghe, thầy thu hẹp dần giúp con. Con đừng đoán giờ nhé.</p>' +
       '<label for="profPlace">Nơi con sinh (tỉnh, thành hoặc nước)</label><input type="text" id="profPlace" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box">' +
-      '<label>Con là</label><div style="display:flex;gap:18px;margin:6px 0 4px;font-size:17px">' +
+      '<label id="profGenderLabel">Con là</label><div role="radiogroup" aria-labelledby="profGenderLabel" style="display:flex;gap:18px;margin:6px 0 4px;font-size:17px">' + /*kiemKhach1222-2143*/
       '<label><input type="radio" name="profGender" value="nam" style="width:auto;margin-right:8px">Nam</label>' +
       '<label><input type="radio" name="profGender" value="nu" style="width:auto;margin-right:8px">Nữ</label></div>' +
       '<p id="profBirthMsg" aria-live="polite" style="min-height:24px;margin:6px 0 0;font-weight:700"></p>' +

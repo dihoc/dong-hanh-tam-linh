@@ -57,9 +57,9 @@ function stash1355(){try{
       draft.hour_confidence=v===1?"buoi":"khong_nho";if(i>=0)draft.candidates=list[i][1];}}
   else{draft.birthplace=$("bPlace").value.trim();draft.events=$("bEvents").value.trim();draft.tzOffset=$("bTz").value===""?null:+$("bTz").value;}
 }catch(e){}}
-function choices(list,name){
-  return list.map((c,i)=>`<label style="display:block;background:#fff;border:1px solid #ddd2bf;border-radius:7px;padding:13px 15px;margin:9px 0;font-size:17px;cursor:pointer">
-  <input type="radio" name="${name}" value="${i}" style="width:auto;margin-right:10px">${esc(c[0])}</label>`).join("");
+function choices(list,name,label){ /*kiemKhach1222-2143: nhom radio co nhan nhom, aria-label dich qua TR2048*/
+  return `<div role="radiogroup" aria-label="${esc(label||"")}">${list.map((c,i)=>`<label style="display:block;background:#fff;border:1px solid #ddd2bf;border-radius:7px;padding:13px 15px;margin:9px 0;font-size:17px;cursor:pointer">
+  <input type="radio" name="${name}" value="${i}" style="width:auto;margin-right:10px">${esc(c[0])}</label>`).join("")}</div>`;
 }
 function render(){
   msg.textContent="";dlg.querySelector("#birthBack").style.visibility=step===1?"hidden":"visible";
@@ -76,7 +76,7 @@ function render(){
     <label style="flex:1;order:1;position:relative;margin:0"><input type="radio" name="bCal" value="lunar" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer"><span id="bSegLunar" style="display:flex;align-items:center;justify-content:center;min-height:52px;font-size:18px;font-weight:800;background:#fff;color:#173831">Âm lịch</span></label>
     <label id="bCalDateRow" style="display:block;margin:0 0 8px;font-size:16px">Hoặc bấm vào ô lịch dương này để chọn ngày<input type="date" id="bCalDate" aria-label="Chọn ngày sinh dương lịch" style="display:block;width:100%;min-height:52px;box-sizing:border-box;font-size:17px;margin-top:6px;padding:10px 12px"></label>
     <label id="bLeapRow" style="display:none;align-items:center;gap:10px;min-height:52px;font-size:17px"><input type="checkbox" id="bLeap" style="width:26px;height:26px">Con sinh vào tháng nhuận</label>
-    <label>Con là</label>${choices([["Nam"],["Nữ"]],"bGender")}`;
+    <label>Con là</label>${choices([["Nam"],["Nữ"]],"bGender","Con là")}`;
     const adv=(id,next,len)=>{const el=$(id);el.oninput=()=>{el.value=el.value.replace(/\D/g,"").slice(0,len);if(el.value.length===len&&next)$(next).focus();};};
     adv("bDay","bMonth",2);adv("bMonth","bYear",2);adv("bYear",null,4);
     /*amDuong2136: o lich duong hien that, cham truc tiep tren iPhone; huy chon giu nguyen*/
@@ -95,7 +95,7 @@ function render(){
     if(draft.gender)gen[draft.gender==="nu"?1:0].checked=true;
   }else if(step===2){
     box.innerHTML=`<label>Con sinh vào lúc nào?</label>
-    ${choices([["Con biết giờ sinh"],["Con chỉ nhớ buổi"],["Con không nhớ giờ"]],"bConf")}
+    ${choices([["Con biết giờ sinh"],["Con chỉ nhớ buổi"],["Con không nhớ giờ"]],"bConf","Con sinh vào lúc nào?")}
     <div id="bHourBox"></div>`;
     const conf=box.querySelectorAll('[name=bConf]');
     conf[draft.hour_confidence==="buoi"?1:draft.hour_confidence==="khong_nho"?2:0].checked=true;
@@ -105,9 +105,9 @@ function render(){
         <div style="display:flex;gap:8px"><input id="bHour" aria-label="Giờ" type="text" inputmode="numeric" enterkeyhint="next" maxlength="2" placeholder="Giờ" value="${draft.hour??""}">
         <input id="bMinute" aria-label="Phút" type="text" inputmode="numeric" enterkeyhint="done" maxlength="2" placeholder="Phút" value="${draft.minute??0}"></div>
         <p class="privacy">Con gõ giờ đủ 2 số, thầy tự chuyển sang phút giúp con. Giấy chứng sinh thường có ghi giờ. Sinh từ 23:00 đến 23:59, ngày lập lá số tính sang hôm sau. Sinh từ 00:00 đến 00:59, thầy tính đúng ngày con ghi.</p>`;
-      else if(v===1)hb.innerHTML=`<label>Con sinh vào buổi nào?</label>${choices(BUOI,"bBuoi")}`;
+      else if(v===1)hb.innerHTML=`<label>Con sinh vào buổi nào?</label>${choices(BUOI,"bBuoi","Con sinh vào buổi nào?")}`;
       else hb.innerHTML=`<p class="privacy">Không sao. Con hỏi người có mặt lúc con sinh, hoặc nhớ lại mốc này:</p>
-        <label>Lúc con sinh, nhà mình đang thế nào?</label>${choices(MOC,"bMoc")}`;
+        <label>Lúc con sinh, nhà mình đang thế nào?</label>${choices(MOC,"bMoc","Lúc con sinh, nhà mình đang thế nào?")}`;
     };
     const wireHour=()=>{const hb2=$("bHour");if(hb2){hb2.oninput=()=>{hb2.value=hb2.value.replace(/\D/g,"").slice(0,2);if(hb2.value.length===2)$("bMinute").focus();};
       $("bMinute").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,2);};}};
