@@ -355,8 +355,7 @@ const FALLBACK=[
 let fbIdx=0;
 
 let fillerBlob=null,fillerPromise=null;
-if("requestIdleCallback" in window)requestIdleCallback(()=>prefetchFiller(),{timeout:5000});
-else setTimeout(()=>prefetchFiller(),2500);
+/*banTho3D2017-raDu: bo tai tieng dem luc ranh, Hoi thay chi nhan tin*/
 function prefetchFiller(){
   if(!fillerPromise)fillerPromise=fetchChunk("Ừ, thầy nghe con đây.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
   return fillerPromise;
@@ -721,8 +720,7 @@ let fuPendingRef=null;
       sc.onload=()=>{XAM_LOCAL=window.XAM_LOCAL||[];XAM_SAC=window.XAM_SAC||[];XAM_FRAME_LOCAL=window.XAM_FRAME_LOCAL||null;res(!!XAM_LOCAL.length);};
       sc.onerror=()=>{xamDataP=null;res(false);};document.body.appendChild(sc);});
     return xamDataP; }
-  if("requestIdleCallback" in window)requestIdleCallback(()=>loadXamData(),{timeout:5000});else setTimeout(loadXamData,4000);
-  addEventListener("pointerdown",()=>loadXamData(),{once:true,passive:true});
+  /*banTho3D2017-raDu: du kien que chi tai khi bat dau thap nhang, du thoi gian trong nghi thuc*/["xamBtn","xamScene"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("pointerdown",()=>loadXamData(),{once:true,passive:true});});
   function xamLocalDay(){ const vn=new Date(Date.now()+7*3600*1000);
     return vn.getUTCFullYear()+"-"+String(vn.getUTCMonth()+1).padStart(2,"0")+"-"+String(vn.getUTCDate()).padStart(2,"0"); }
   function xamLocalState(){ try{ const st=JSON.parse(localStorage.getItem("dhtl_xam_local")||"null");
