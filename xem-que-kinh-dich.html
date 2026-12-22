@@ -314,7 +314,7 @@ function bindA(){
  };
 }
 function soDiem1549(v){return (typeof v==="number"&&isFinite(v)&&v>=0)?v:null;}/*kiemKhach1549: so diem sai kieu khong in len hop xac nhan*/
-function balanceKnown(){try{var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");return a?soDiem1549(a.points):null;}catch(e){return null;}}
+function balanceKnown(){try{if(!localStorage.getItem("dhtl_session"))return null;/*kinhDichTarot1915: phien het thi khong hien so du cu luu tren may*/var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");return a?soDiem1549(a.points):null;}catch(e){return null;}}
 function saveBalance(n){n=soDiem1549(n);if(n===null)return;try{/*kiemKhach1549*/var a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=n;localStorage.setItem("dhtl_account",JSON.stringify(a));
  var b=document.getElementById("authBtn");if(b&&a.email)b.textContent="Tài khoản của con · "+a.email+" · "+n+" điểm";}catch(e){}}
 function followupHtml(note){
@@ -325,7 +325,7 @@ function followupHtml(note){
  return '<div id="fuBox" style="border-top:1px solid #ddd2bf;margin-top:18px;padding-top:16px">'
   +'<h3 style="margin:0 0 8px">Con muốn hỏi thầy thêm điều gì?</h3>'+loginHtml
   +'<p class="note" style="margin:0 0 10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
-  +(bal!==null?' Con đang còn <b>'+bal+' điểm</b>.':'')+'</p>'
+  +(bal!==null?' Con đang còn <b>'+bal+' điểm</b>.':(tk0?'':' Đăng nhập để xem số dư.'))+'</p>'
   +(note?'<p class="note" style="margin:0 0 10px">'+note+'</p>':"")
   +'<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">'
   +sugg.map(function(q){return '<button type="button" class="fuSugg" data-q="'+esc(q)+'" style="text-align:left;color:#2b2118;line-height:1.5;background:#fffdf6;/*kiemkhach1748*/border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:17px;min-height:54px;cursor:pointer">'+esc(q)+' · 10 điểm</button>';}).join("")
@@ -524,5 +524,5 @@ form.addEventListener("submit",function(e){
 <script src="ui.js?v=20261222kiemKhach1222-1603" data-base="" defer></script>
 
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261222kiemKhach1222-1603" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261219c" defer></script><script src="share.js?v=20261222kinhDichTarot1915" defer></script>
 <script src="dai-tu.js?v=20261222kiemKhach1222-1603" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach1405*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body></html>

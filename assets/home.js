@@ -966,7 +966,7 @@ let fuPendingRef=null;
 
 function addFollowupCard(queNums,prevFu){
   const card=addMsg("model","");
-  let bal=null;try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(a&&typeof a.points==="number")bal=a.points;}catch(e){}
+  let bal=null;try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(localStorage.getItem("dhtl_session")&&a&&typeof a.points==="number")bal=a.points;}catch(e){}/*kinhDichTarot1915: phien het thi khong hien so du cu*/
   const sugg=["Việc này khi nào nên tiến, khi nào nên chậm?","Người nào con cần để ý nhất trong việc này?","Tuần này con nên làm gì trước tiên?"];
   const needLogin=!token&&!localStorage.getItem("dhtl_session");
   card.innerHTML='<div style="font-weight:800;margin-bottom:6px">Con muốn hỏi thầy thêm điều gì?</div>'
@@ -979,7 +979,7 @@ function addFollowupCard(queNums,prevFu){
    +'</div></div>':"")
    +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
    +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
-   +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
+   +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":(needLogin?" Đăng nhập để xem số dư.":""))+'</div>'
    +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
    +'<textarea class="fuText" rows="2" placeholder="Hoặc con tự hỏi điều đang băn khoăn nhất…" style="width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #cbbd8f;border-radius:10px;background:#fffdf6;margin-bottom:8px"></textarea>'
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'

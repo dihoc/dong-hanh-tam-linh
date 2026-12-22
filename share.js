@@ -18,10 +18,13 @@
   /*kiemKhach1222-0745: trang chu en/cn khong nap ui.js nen ?moi= phai duoc giu o day, khong thi link moi EN/CN mat ma gioi thieu*/
   try { var _moi0745 = new URLSearchParams(location.search).get('moi');
     if (_moi0745 && /^DONGHANH-[A-Z0-9]{6}$/i.test(_moi0745)) localStorage.setItem('dhtl_ref', _moi0745.toUpperCase()); } catch (e) {}
-  function shareUrl() {
+  function shareUrl(bar) {
     try {
       /*kiemKhach2253: ma moi chi khi da dang nhap, khach chua dang nhap khong gan ma tu che vao link chia se*/
-      var code = localStorage.getItem("dhtl_session") ? localStorage.getItem("dhtl_invite_code") : null;
+      /*kinhDichTarot1915: khach bo chon kem ma moi thi link sach o moi kenh*/
+      var _cb1915 = bar ? bar.querySelector("[data-dh-invite1915]") : null;
+      var code = (_cb1915 && (_cb1915.hidden || !_cb1915.checked)) ? null
+        : (localStorage.getItem("dhtl_session") ? localStorage.getItem("dhtl_invite_code") : null);
       /*kiemKhach1013: chia se dung trang dang xem (bai viet/cong cu), bo query de khong lo cau hoi rieng, chi giu ma moi*/
       /*tach3TheGioi2212: pathname da la the gioi (/ /en/ /cn/), khong gan ?lang=*/
       var u = location.origin + location.pathname;
@@ -77,6 +80,16 @@
   function dhChatLog1543(){var log=document.getElementById("log");if(!log)return null;return (log.querySelector(".msg.user")&&log.querySelector(".msg.teacher"))?log:null;}
   /*pdfKetQua1625: thay 16:25 21/12 — chi xuat PDF khi co ket qua luan, trang thuong khong gan nut PDF*/
   function dhT(){return DH_T[dhLang()]||DH_T.vi;}
+  /*kinhDichTarot1915: link chi mo trang nay, khong kem cau hoi/loi luan; ma moi chi kem khi khach chon*/
+  var DH_SCOPE1915={vi:"Link chỉ mở trang này, không kèm câu hỏi hay lời luận của con.",en:"The link only opens this page. It does not include your question or your reading.",zh:"链接只打开本页，不包含你的问题或解读。"};
+  var DH_INVITE1915={vi:"Kèm mã mời của con trong link",en:"Include my invite code in the link",zh:"在链接中附上我的邀请码"};
+  var DH_COPIED_INVITE1915={vi:" Link đã kèm mã mời của con.",en:" The link includes your invite code.",zh:" 链接已附上你的邀请码。"};
+  var DH_COPIED_NOINVITE1915={vi:" Link không kèm mã mời.",en:" The link does not include an invite code.",zh:" 链接未附邀请码。"};
+  function dhInviteCode1915(){try{return localStorage.getItem("dhtl_session")?localStorage.getItem("dhtl_invite_code"):null;}catch(e){return null;}}
+  function dhShareUrl1915(bar){var u=location.origin+location.pathname;var code=dhInviteCode1915();var cb=bar?bar.querySelector("[data-dh-invite1915]"):null;var want=cb?!cb.hidden&&cb.checked:!!code;return (code&&want)?u+"?moi="+encodeURIComponent(code):u;}
+  function dhScopeHtml1915(){var code=dhInviteCode1915();return '<p data-dh-share-scope style="margin:0 0 10px;font-size:16px;line-height:1.55;color:#173831!important">'+(DH_SCOPE1915[dhLang()]||DH_SCOPE1915.vi)+'</p>'
+    +'<label data-dh-invite-wrap style="display:'+(code?"flex":"none")+';align-items:center;gap:10px;min-height:48px;margin:0 0 10px;font-size:16px;line-height:1.45;color:#173831!important;cursor:pointer"><input type="checkbox" data-dh-invite1915 checked style="width:24px;height:24px;flex:0 0 auto;accent-color:#A33E22">'+(DH_INVITE1915[dhLang()]||DH_INVITE1915.vi)+'</label>';}
+
   var BTN = "display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:10px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;border:0;color:#fff!important;text-align:center;opacity:1!important";
   window.dhShareBar = function (text, withPdf) {/*pdfKetQua1625: withPdf=false la khoi tinh trang thuong, khong nut PDF*/
     var u = shareUrl();
@@ -90,6 +103,7 @@
       + (withPdf === false || !dhChatLog1543() ? '' : '<button type="button" data-dh-pdf-all style="'+BTN+';background:#fff;color:#A33E22!important;border:2px solid #A33E22;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(DH_PDF_ALL1543[dhLang()]||DH_PDF_ALL1543.vi)+'</button>')/*pdfDuLieu1543: nut rieng xuat ca cuoc tro chuyen*/
       + (withPdf === false ? '' : '<button type="button" data-dh-video style="'+BTN+';background:#173831;width:100%;min-height:60px;font-size:18px;margin-bottom:10px">'+(DH_VIDEO[dhLang()]||DH_VIDEO.vi)+'</button>')/*xuatVideo0537: video doc 720x1280 nhu mau thay gui, chi khi co luan that*/
       + (withPdf === false ? '' : '<div data-dh-share-head style="font-size:18px;font-weight:800;text-align:center;margin:4px 0 10px;color:#173831!important;opacity:1!important">' + (DH_SHARE_HEAD1904[dhLang()]||DH_SHARE_HEAD1904.vi) + '</div>')/*hoanTienPdf1904*/
+      + dhScopeHtml1915() /*kinhDichTarot1915*/
       + '<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px">'
       + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + ue + '&quote=' + q + '" target="_blank" rel="noopener" style="' + BTN + ';background:#1877f2">' + dhT().fb + '</a>'
       + '<button type="button" data-dh-zalo style="' + BTN + ';background:#0068ff">' + dhT().zl + '</button>'
@@ -123,11 +137,15 @@
     if(!bar.getAttribute("data-dh-cream")){bar.setAttribute("data-dh-cream","1");bar.style.background="#FFFBF3";bar.style.color="#173831";bar.style.border="1px solid #e8dcc4";bar.style.borderRadius="14px";bar.style.padding="14px 12px";} /*kiemKhach0832: khoi tinh trong HTML cung the kem chu muc*/
     bar.querySelectorAll("div").forEach(function(d){if(!d.querySelector("a,button")&&d.textContent.trim()===dhT().title){d.style.setProperty("color","#173831","important");d.style.setProperty("opacity","1","important");}}); /*khachThuLuan0006: tieu de chia se khong tang hinh tren nen toi trang chu*/
     var grid=bar.querySelector('div[style*="grid"]')||bar;
+    /*kinhDichTarot1915: khoi tinh cung co dong pham vi + chon kem ma moi, chen mot lan*/
+    if(!bar.querySelector("[data-dh-share-scope]")){var _sc1915=document.createElement("div");_sc1915.innerHTML=dhScopeHtml1915();while(_sc1915.firstChild)bar.insertBefore(_sc1915.firstChild,grid);}
+    var _wrap1915=bar.querySelector("[data-dh-invite-wrap]");if(_wrap1915){var _disp1915=dhInviteCode1915()?"flex":"none";if(_wrap1915.style.display!==_disp1915)_wrap1915.style.display=_disp1915;}
+    var _cb1915b=bar.querySelector("[data-dh-invite1915]");if(_cb1915b&&!_cb1915b.getAttribute("data-bound1915")){_cb1915b.setAttribute("data-bound1915","1");_cb1915b.addEventListener("change",function(){ensureBar(bar);});}
     function mk(tag,attrs,text,bg){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.textContent=text;e.style.cssText=BTN+";background:"+bg;return e;}
     if(!bar.querySelector('a[href*="facebook.com/sharer"]'))
-      grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),target:"_blank",rel:"noopener"},dhT().fb,"#1877f2"),grid.firstChild);
+      grid.insertBefore(mk("a",{href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl(bar)),target:"_blank",rel:"noopener"},dhT().fb,"#1877f2"),grid.firstChild);
     /*mattPocock1955: nut Facebook tinh trong HTML phai nhan lai href theo shareUrl() de khong mat ma moi*/
-    var fb=bar.querySelector('a[href*="facebook.com/sharer"]');/*kiemKhach0720: chi ghi khi that doi, ghi vo dieu kien kich MutationObserver lap vo han sap trang*/if(fb){var _fu="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());if(fb.href!==_fu)fb.href=_fu;}
+    var fb=bar.querySelector('a[href*="facebook.com/sharer"]');/*kiemKhach0720: chi ghi khi that doi, ghi vo dieu kien kich MutationObserver lap vo han sap trang*/if(fb){var _fu="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl(bar));if(fb.href!==_fu)fb.href=_fu;}
     var _staticBar=!!bar.closest("[data-dh-share]");/*pdfKetQua1625*/
     var _wantPdf=!_staticBar||dhHasReading1625();/*pdfKetQua1625: trang thuong/khoi tinh chua co ket qua thi khong nut PDF*/
     var _pdfBtn=bar.querySelector("[data-dh-pdf]");
@@ -971,27 +989,28 @@
       /*share1218: khoi cu thieu Facebook thi chen ngay dau luoi*/
       if(!bar.querySelector('a[href*="facebook.com/sharer"]')){
         var grid=bar.querySelector('div[style*="grid"]');
-        if(grid){var a=document.createElement("a");a.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl());a.target="_blank";a.rel="noopener";a.textContent=dhT().fb;a.style.cssText=BTN+";background:#1877f2";grid.insertBefore(a,grid.firstChild);}
+        if(grid){var a=document.createElement("a");a.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl(bar));a.target="_blank";a.rel="noopener";a.textContent=dhT().fb;a.style.cssText=BTN+";background:#1877f2";grid.insertBefore(a,grid.firstChild);}
       }
       bar.setAttribute("data-bound", "1");
       /*kiemKhach1844: href Facebook cap nhat tuoi ngay luc bam, khong mang ma moi cu sau dang xuat/doi tai khoan*/
       var _fbA = bar.querySelector('a[href*="facebook.com/sharer"]');
       if (_fbA && !_fbA.getAttribute("data-fb-fresh")) { _fbA.setAttribute("data-fb-fresh", "1");
-        _fbA.addEventListener("click", function () { var _u = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl()); if (_fbA.href !== _u) _fbA.href = _u; }); }
+        _fbA.addEventListener("click", function () { var _u = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl(bar)); if (_fbA.href !== _u) _fbA.href = _u; }); }
       var msg = bar.querySelector("[data-dh-share-msg]");
       var pdfBtn = bar.querySelector("[data-dh-pdf]"); if(pdfBtn)pdfBtn.onclick=function(ev){dhExportPdf(ev,false);};/*xuatPdf1214 pdfDuLieu1543*/
       var pdfAllBtn = bar.querySelector("[data-dh-pdf-all]"); if(pdfAllBtn)pdfAllBtn.onclick=function(ev){dhExportPdf(ev,true);};/*pdfDuLieu1543*/
       var vidBtn = bar.querySelector("[data-dh-video]"); if(vidBtn)vidBtn.onclick=dhExportVideo;/*xuatVideo0537*/
       var copyBtn = bar.querySelector("[data-dh-copy]");
       if (copyBtn) copyBtn.onclick = function () {
-        copyText(shareUrl(), function (ok) {
-          if (!ok) { copyFailMsg(msg, shareUrl()); return; }/*kiemKhach1420*/
-          if (msg) { msg.textContent = dhT().copy + (shareUrl().indexOf("moi=") > -1 ? "" : dhT().invite); /*kiemKhach1843*/ (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
+        var _url1915 = shareUrl(bar); /*kinhDichTarot1915*/
+        copyText(_url1915, function (ok) {
+          if (!ok) { copyFailMsg(msg, _url1915); return; }/*kiemKhach1420*/
+          if (msg) { msg.textContent = dhT().copy + (_url1915.indexOf("moi=") > -1 ? (DH_COPIED_INVITE1915[dhLang()]||DH_COPIED_INVITE1915.vi) : (dhInviteCode1915() ? (DH_COPIED_NOINVITE1915[dhLang()]||DH_COPIED_NOINVITE1915.vi) : dhT().invite)); /*kiemKhach1843*/ (function(){var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});})()/*kiemKhach0509: loi bao da trong man thi khong nhay trang*/; } /*kiemKhach2253b: loi bao cuon vao mat khach, khong nam duoi menu day*/
         });
       };
       var zl = bar.querySelector("[data-dh-zalo]");
       if (zl) zl.onclick = function () {
-        var url = shareUrl();
+        var url = shareUrl(bar); /*kinhDichTarot1915*/
         var text = {vi:"Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí",en:"Calm Heart Guidance — a free reading every day",zh:"同行心灵 — 每天免费求一签"}[dhLang()];/*tach3TheGioi2212*/
         try { text = decodeURIComponent(bar.getAttribute("data-dh-text") || "") || text; } catch (e) {}
         function fallback() {
@@ -1014,8 +1033,9 @@
       var tt = bar.querySelector("[data-dh-tiktok]");
       if (tt) tt.onclick = function () {
         window.open("https://www.tiktok.com/upload", "_blank", "noopener");/*kiemKhach1420: mo trong cu bam, cho sao chep xong moi mo bi chan popup*/
-        copyText(shareUrl(), function (ok) {
-          if (!ok) { copyFailMsg(msg, shareUrl()); return; }
+        var _ttUrl1915 = shareUrl(bar); /*kinhDichTarot1915*/
+        copyText(_ttUrl1915, function (ok) {
+          if (!ok) { copyFailMsg(msg, _ttUrl1915); return; }
           if (msg) msg.textContent = dhT().tiktok; /*kiemKhach1843*/
         });
       };
