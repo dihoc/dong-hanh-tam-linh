@@ -745,16 +745,41 @@ function dhAB2115(story,text,cleanOnly2115){
   }
   text=text.replace(/thuận lợi cho các giao dịch tài chính và ký kết văn bản/g,"theo lịch thầy tra, hợp cho việc ký giấy tờ").replace(/tận dụng sự minh bạch, rõ ràng/g,"giấy tờ nhìn rõ từng dòng").replace(/phù hợp cho việc cam kết lâu dài, giúp tâm thế con vững vàng hơn/g,"theo lịch thầy tra, hợp cho việc ký cam kết dài hạn").replace(/Việc con làm tiếp: hôm nay con nhắn/g,"Việc con làm tiếp: 1) hôm nay con nhắn").replace(/; trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; trước/g,"; 2) trong tuần này con tự tính lại tiền còn lại và số tháng dự phòng ở trên; 3) trước");
   text=text.replace(/Thầy hỏi con: [^?\n]*\?/g,
-    "Thầy hỏi con: trước "+han+", điều gì phía "+ben+" chưa đưa ra giấy cho con kiểm?");
+    "Thầy hỏi con: trước "+han+", điều gì phía "+ben95b+" chưa đưa ra giấy cho con kiểm?");
  })();
+ var ben95b=ben; if(ben95b==="phía bên kia"){var _bm95=story.match(/((?:chị|anh|em|cô|chú|bác)\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)(?=\s+(?:chủ nhà|chủ mặt bằng|môi giới))/i);if(_bm95)ben95b=_bm95[1].charAt(0).toLowerCase()+_bm95[1].slice(1);} /*doiB95b*/
  var _out95=(typeof doiC95Clean==="function"?doiC95Clean(story,text):text);
- if(ben&&ben!=="phía bên kia")_out95=_out95.split("phía bên kia").join(ben);
- _out95=_out95.replace(/Thầy hỏi con: [^?]*\?/g,"Thầy hỏi con: trước "+han+", điều gì phía "+ben+" chưa đưa ra giấy cho con kiểm?")
+ if(ben95b&&ben95b!=="phía bên kia")_out95=_out95.split("phía bên kia").join(ben95b); /*doiB95b*/
+ _out95=_out95.replace(/Thầy hỏi con: [^?]*\?/g,"Thầy hỏi con: trước "+han+", điều gì phía "+ben95b+" chưa đưa ra giấy cho con kiểm?")
   .replace(/Việc con làm xong trước ([^:]+): một, hôm nay/g,"Việc con làm tiếp: 1) hôm nay")
   .replace(/; hai, con đọc kỹ/g,"; 2) trong tuần này con đọc kỹ")
   .replace(/; ba, trước/g,"; 3) trước")
   .replace(/(ký kết:\s+)Ngày /,"$11. Ngày ");
- return _out95; /*doiB95*/
+ _out95=_out95.replace(/xung kỵ trực tiếp với tuổi/g,"trùng tuổi con theo lịch thầy tra")
+  .replace(/ngũ hành ngày tương hỗ cho việc ký kết giấy tờ suôn sẻ, không vướng triệt lộ/g,"hợp cho việc ký giấy tờ theo lịch thầy tra")
+  .replace(/có sao tốt hỗ trợ việc giao dịch tài chính lớn, tuy nhiên có sự hình khắc nhẹ với tuổi/g,"theo lịch thầy tra xếp sau ngày đầu")
+  .replace(/Phân phần tín ngưỡng với thực tế: Lịch trên chỉ là lớp tham khảo\./g,"Lịch trên là phần thầy tra cho con, giấy tờ và số tiền mới là phần quyết định.")
+  .replace(/giấy tờ pháp lý/g,"giấy tờ").replace(/nút thắt giữa việc/g,"việc")
+  .replace(/để giữ an toàn vốn/g,"để giữ tiền")
+  .replace(/đội lên quá nửa tiền con dành,/g,"đội lên quá nửa tiền con dành (quá "+fmt(danh/2)+" triệu),");
+ if(gopNhan==="đặt cọc")_out95=_out95.replace(/Thầy chốt: con chọn ngày (\d{1,2}\/\d{1,2}\/\d{4}) trước, ngày (\d{1,2}\/\d{1,2}\/\d{4}) để dự phòng\./,
+  "Thầy chốt: con chọn đường A trước — đặt cọc "+fmt(gop)+" triệu ký với "+ben95b+" ngày $1 trước, ngày $2 để dự phòng; chưa đủ giấy tờ thì con chưa ký.");
+ if(typeof pillarDay==="function"){
+  var _dates95=[..._out95.matchAll(/ngày (\d{1,2})\/(\d{1,2})\/(\d{4}) trước, ngày (\d{1,2})\/(\d{1,2})\/(\d{4}) để dự phòng/g)][0];
+  var _ds95=_dates95?[[_dates95[1],_dates95[2],_dates95[3]],[_dates95[4],_dates95[5],_dates95[6]]]:[];
+  var _gi95=0;
+  _out95=_out95.replace(/Giờ gợi ý: [^.\n]*\./g,function(m){
+   var d=_ds95[_gi95++]; if(!d)return m;
+   try{var chi=pillarDay(+d[0],+d[1],+d[2]).chi;
+    var HD=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]][chi%6];
+    var GIO=["23:00–01:00","01:00–03:00","03:00–05:00","05:00–07:00","07:00–09:00","09:00–11:00","11:00–13:00","13:00–15:00","15:00–17:00","17:00–19:00","19:00–21:00","21:00–23:00"];
+    var TEN=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+    var tranh=/tránh buổi tối|tránh tối/i.test(story);
+    var ds=HD.filter(function(h){return h>=4&&(!tranh||h<=8);});var h=ds.length?ds[0]:6;
+    return "Giờ gợi ý: "+GIO[h]+" (giờ "+TEN[h]+" hoàng đạo của ngày "+TEN[chi]+"), tránh hoàn toàn buổi tối.";
+   }catch(e){return m;}});
+ }
+ return _out95; /*doiB95 doiB95b*/
 }
 
 function addMsg(role,text,old){

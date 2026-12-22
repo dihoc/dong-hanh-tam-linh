@@ -228,7 +228,7 @@ function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,l
    :diem<=-2?'việc con hỏi chưa nên chốt lớn lúc này, điểm tắc phải gỡ trước đã.'
    :'việc con hỏi ở thế giằng co, được hay không nằm ở điều kiện con đặt ra, không nằm ở lời hứa của bên kia.'));
  }
- if(ab&&(defA||defB))p.push('Hai đường con kể: đường A là '+defA.trim().replace(/,?\s*B là.*$/,'')+'; đường B là '+defB.trim()+'. Đường A chỉ thắng khi '+benKia+' đưa đủ bốn mục trên giấy'+(danh!==null?' và khoản góp không quá '+fmt(danh/2)+' triệu':'')+(han?' trước ngày '+han:'')+'; thiếu một mục, đường A gãy. Đường B thắng khi con giữ nguyên khoản dành và trả lời đúng hạn.'); /*doiB95*/
+ if(ab&&(defA||defB))p.push('Hai đường con kể: đường A là '+defA.trim().replace(/,?\s*B là.*$/,'')+'; đường B là '+defB.trim()+'. Đường A chỉ thắng khi '+benKia+' đưa đủ bốn mục trên giấy'+(danh!==null?' và khoản góp không quá '+fmt(danh/2)+' triệu':'')+(han?' trước ngày '+han:'')+'; thiếu một mục, đường A gãy. Đường B thắng khi con giữ nguyên khoản dành và trả lời đúng hạn.'); /*doiB95 doiB95b*/
  if(tinh.length) p.push('Thầy tính bằng đúng số con kể: '+tinh.join('; ')+'. Con nhìn các con số ấy trước khi nghe bất kỳ lời hứa nào, vì đó là phần con thật sự đặt lên bàn.');
  p.push('Phía con ở cung '+b.canNgayCung+', '+cua(ngay.mon)+', '+(SAO_Y[ngay.sao]||'sao cần kiểm chứng bằng việc thật')+' (tên riêng trong bảng chi tiết, con không cần nhớ). '+(KHAC[hCon]===hViec
   ?'Thế của con chủ động hơn phía việc, con giữ được quyền quyết nếu con không để ai thúc ép.'

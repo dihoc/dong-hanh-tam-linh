@@ -945,7 +945,7 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
    .replace("cơ hội lớn đến kèm giấy tờ rõ ràng","cơ hội lớn đến rõ ràng")
    .replace("ghi rõ việc lớn định chốt vào năm nào kèm số tiền dự phòng","ghi rõ việc lớn định chốt vào năm nào kèm điều kiện con cần chuẩn bị");
  }
- /*doiB95: dai van khong trung chot/dieu kien/dau/viec/cau hoi voi muc viec*/
+ /*doiB95 doiB95b: dai van khong trung chot/dieu kien/dau/viec/cau hoi voi muc viec*/
  if(taiChinh0938){
   txt=txt.split(/(?<=[.!?])\s+/).filter(function(sn){
    return !/^(Tính tiền ngay trong nhịp này|Khoản hứa|Thầy chốt nhịp|Điều kiện duy nhất|Dấu hiệu luận (đúng|sai)|Việc làm tiếp|Một, xin bản giấy tờ|Chặng tuổi \d+–\d+ con đang ở nền)/.test(sn)
