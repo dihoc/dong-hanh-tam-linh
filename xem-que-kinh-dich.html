@@ -347,7 +347,7 @@ function clean90(text,story){
   .replace(/đường sinh đạo/gi,"đường sức sống").replace(/sinh đạo/gi,"đường sức sống")
   .replace(/đường tâm đạo/gi,"đường tình cảm").replace(/tâm đạo/gi,"đường tình cảm")
   .replace(/trí đạo/gi,"đường suy nghĩ").replace(/gò cái/gi,"phần thịt dưới ngón cái")
-  .replace(/\((?:\d+(?:[.,]\d+)?\s*triệu[,;\s]*)+\)/g,"").replace(/pháp lý/g,"giấy tờ");
+  .replace(/\((?:\d+(?:[.,]\d+)?\s*triệu[,;\s]*)+\)/g,"").replace(/pháp lý/g,"giấy tờ").replace(/giấy tờ giấy tờ/g,"giấy tờ").replace(/trình diện/g,"đưa ra").replace(/trong vòng bí mật vì/g,"chưa rõ vì").replace(/, khiến con cảm thấy lo lắng và chưa thể quyết định/g," nên con chưa đủ căn cứ để quyết định");/*khachThuLuan0018*/
  var st=String(story||"");
  var ben=(st.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|cậu|mợ|dì|chú|bác)/i)||[])[1];
  if(ben){x=x.replace(/phía bên kia/gi,ben.toLowerCase());
@@ -358,7 +358,8 @@ function clean90(text,story){
  if(/hứa\s*chia/.test(st)&&!/hứa\s*trả/.test(st))x=x.replace(/lời hứa trả/g,"lời hứa chia");
  x=x.replace(/chăm người quên mình, cảm xúc ôm trong chưa nói ra/g,"chỗ còn khuất nằm ở giấy tờ và lời hứa chưa ghi rõ").replace(/gần tới đích mà đuối sức, nghỉ một nhịp trước chặng cuối/g,"đi chậm một nhịp, giữ tiền dự phòng trước khi quyết việc lớn");/*doiC95 giu nguyen*/
  var seen={},paras=x.split(/\n+/),kept=[];
- paras.forEach(function(p){p=p.trim();if(!p)return;
+ paras.forEach(function(p){p=p.trim();if(!p)return;/*khachThuLuan0018*/
+  if(/^(Thầy hỏi con|Thầy dặn con):?$/.test(p))return;
   if(/^Thầy hỏi con:?/.test(p)&&/\?/.test(p))return;
   var sents=p.split(/(?<=[.!?])\s+/).filter(function(sn){
    if(/\?\s*$/.test(sn)&&sn.indexOf("“")<0)return false;
@@ -387,7 +388,7 @@ function abCard90Kinh(queObj){/*doiA90*/
  var mt="Sáu lần gieo của con: "+castVals.join(", ")+" tính từ dưới lên, trong đó "+yang+" hào dương"
   +(mv.length?(", hào động ở vị trí "+mv.join(" và ")+" — "+mv.map(function(p){return p<=2?"nền việc đang đổi":(p<=4?"giữa việc đang đổi, đây là chỗ con phải kiểm giấy tờ kỹ nhất":"kết quả đang đổi, chưa chốt cứng được");}).join("; ")):", không hào nào động, thế việc đang yên")
   +((queObj&&ten(queObj.chu))?(". Quẻ chính là "+ten(queObj.chu)+((queObj.bien&&ten(queObj.bien))?(", biến sang "+ten(queObj.bien)):"")):"")
-  +"/*doiA95-kinh*/. Chỗ đổi hướng nằm ở giữa việc thì giấy tờ là chỗ con phải kiểm kỹ nhất, chỗ đổi ở nền việc thì số tiền đầu tiên là chỗ phải rõ, chỗ đổi ở cuối việc thì kết quả chưa chốt cứng được. Thầy đọc chỗ đổi hướng ấy vào đúng việc con kể, còn tiền bạc thì theo số thật con kể ở trên, quẻ không thay được giấy tờ.";
+  +". Chỗ đổi hướng nằm ở giữa việc thì giấy tờ là chỗ con phải kiểm kỹ nhất, chỗ đổi ở nền việc thì số tiền đầu tiên là chỗ phải rõ, chỗ đổi ở cuối việc thì kết quả chưa chốt cứng được. Thầy đọc chỗ đổi hướng ấy vào đúng việc con kể, còn tiền bạc thì theo số thật con kể ở trên, quẻ không thay được giấy tờ.";
  var r=abCore90(qEl.value,thuan,mt);if(!r)return "";
  return '<section style="margin:16px 0;padding:16px 18px;background:#FFFBF3;border:2px solid #A33E22;border-radius:14px" aria-label="Thầy chốt cho con">'
   +r.paras.map(function(x){return "<p>"+esc(x)+"</p>";}).join("")+"</section>";
@@ -401,6 +402,7 @@ function renderA(text){
   else if(cur)cur.body.push(x);else intro.push(x);
  });
  if(!secs.length)return paras.map(function(x){return "<p>"+esc(x)+"</p>";}).join("");
+ secs=secs.filter(function(x){return x.body.length;});/*khachThuLuan0018*/
  var hoi=null,dAn=null;
  secs=secs.filter(function(x){if(/^Thầy hỏi con/.test(x.title)){hoi=x;return false;}return true;});
  if(hoi)secs.push(hoi);
