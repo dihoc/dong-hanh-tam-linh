@@ -78,9 +78,12 @@ footer:not(.site) a{color:#8c2f22!important;min-height:48px;display:inline-flex;
 <a class="btn" id="registerBtn" href="tai-khoan.html?dang=ky" style="margin-top:14px" hidden>Đăng ký mới · nhận 30 điểm</a>
 </section>
 <section class="card" id="nap-diem" aria-label="Nạp điểm" style="border:2.5px solid #A33E22!important;background:#FFF3E4!important"><!--napDeThay1131--><!--payosThu0924-->
-<h2 style="font-size:26px">Nạp điểm</h2><p class="note">1 điểm mua = 1.000đ. Con đăng nhập rồi chọn gói, thầy chuyển con sang payOS quét QR ngân hàng. Điểm chỉ cộng khi ngân hàng báo đã nhận tiền.</p><!--huongDanNap1144--><ol style="font-size:18px;line-height:1.6"><li>Đăng nhập tài khoản.</li><li>Chọn gói 10.000đ hoặc 39.000đ.</li><li>Quét QR ngân hàng, điểm cộng ngay khi tiền vào.</li></ol>
+<h2 style="font-size:26px">Nạp điểm</h2><p class="note">1 điểm mua = 1.000đ. Con đăng nhập rồi chọn gói, thầy chuyển con sang payOS quét QR ngân hàng. Điểm chỉ cộng khi ngân hàng báo đã nhận tiền.</p><!--huongDanNap1144--><ol style="font-size:18px;line-height:1.6"><li>Đăng nhập tài khoản.</li><li>Chọn gói 10.000đ, gói 39.000đ, hoặc gõ số tiền con muốn nạp.</li><li>Quét QR ngân hàng, điểm cộng ngay khi tiền vào.</li></ol>
 <button class="btn" type="button" data-pay-pack="10000" style="min-height:64px;font-size:20px">Nạp 10.000đ · nhận 10 điểm</button>
 <button class="btn" type="button" data-pay-pack="39000" style="margin-top:10px;min-height:64px;font-size:20px">Nạp 39.000đ · nhận 39 điểm</button>
+<label for="payCustom" style="display:block;margin:16px 0 6px;font-size:17px;font-weight:700">Hoặc con gõ số tiền con muốn nạp (đồng)</label><!--napTuChon0721-->
+<div style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="payCustom" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 50000" aria-describedby="payCustomHint" style="flex:1 1 160px;min-width:0;min-height:56px;box-sizing:border-box;font-size:19px;padding:10px 14px;border:1.5px solid #A33E22;border-radius:14px;background:#fff;color:#173831"><button class="btn" type="button" data-pay-custom="1" style="flex:1 1 180px;min-height:60px;font-size:18px">Nạp số tiền này</button></div>
+<p class="note" id="payCustomHint" aria-live="polite">Con gõ số tròn nghìn, từ 1.000đ trở lên nhé. Ví dụ gõ 50000 là nạp 50.000đ, nhận 50 điểm.</p>
 <p class="note" id="payMsg" aria-live="polite"></p></section>
 
 
@@ -173,20 +176,22 @@ document.getElementById('checkinBtn').onclick=function(){
  var m=document.getElementById('siteMenu'),open=m.classList.toggle('open');
  this.setAttribute('aria-expanded',open?'true':'false');
 };
-document.querySelectorAll('[data-pay-pack]').forEach(function(btn){btn.onclick=async function(){
+document.querySelectorAll('[data-pay-pack],[data-pay-custom]').forEach(function(btn){btn.onclick=async function(){/*napTuChon0721*/
+ var amt0721=amt0721||String((document.getElementById('payCustom')||{}).value||'').replace(/[^0-9]/g,'');
+ if(!/^\d+$/.test(amt0721)||+amt0721<1000||+amt0721>1000000||+amt0721%1000!==0){var _m0721=document.getElementById('payMsg');_m0721.textContent='Con gõ số tiền tròn nghìn giúp thầy nhé, từ 1.000đ đến 1.000.000đ.';var _c0721=document.getElementById('payCustom');if(_c0721){_c0721.setAttribute('aria-invalid','true');_c0721.focus()}return}
  var msg=document.getElementById('payMsg'),t=tok(),doiTk1820=false;/*kiemKhach1820: chup tai khoan luc bam nap*/
  if(!t){location.href='tai-khoan.html?dang=nhap&tu=nap-diem';return}/*kiemKhach1450: giu ngu canh nap, dang nhap xong ve thang muc nap*/
- var packs=document.querySelectorAll('[data-pay-pack]');packs.forEach(function(b){b.disabled=true});/*kiemKhach1318: khoa ca hai goi, bam goi kia khong tao don QR thu hai*/
+ var packs=document.querySelectorAll('[data-pay-pack],[data-pay-custom]');packs.forEach(function(b){b.disabled=true});/*kiemKhach1318: khoa ca hai goi, bam goi kia khong tao don QR thu hai*/
  msg.textContent='Thầy đang tạo mã QR cho con…';msg.scrollIntoView({behavior:'smooth',block:'center'});
  try{
   var _pend1338=null;try{_pend1338=JSON.parse(localStorage.getItem('dhtl_pay_pending')||'null')}catch(e){}/*kiemKhach1338: thu lai dung token cu, khong tao don trung*/
   var email1644=(accountInfo()||{}).email||'';/*kiemKhach1644: token nap gan tai khoan, doi tai khoan khong dung lai don cua nguoi truoc*/
-  var token=(_pend1338&&_pend1338.amount===btn.dataset.payPack&&_pend1338.token&&(_pend1338.email||'')===email1644)?_pend1338.token:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
-  try{localStorage.setItem('dhtl_pay_pending',JSON.stringify({amount:btn.dataset.payPack,token:token,email:email1644}))}catch(e){}
+  var token=(_pend1338&&_pend1338.amount===amt0721&&_pend1338.token&&(_pend1338.email||'')===email1644)?_pend1338.token:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
+  try{localStorage.setItem('dhtl_pay_pending',JSON.stringify({amount:amt0721,token:token,email:email1644}))}catch(e){}
   var _co1338=new AbortController();setTimeout(function(){_co1338.abort();},25000);
-  var r=await fetch('https://api.lll.vn/order',{method:'POST',signal:_co1338.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({amount:btn.dataset.payPack,token:token})});
+  var r=await fetch('https://api.lll.vn/order',{method:'POST',signal:_co1338.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({amount:amt0721,token:token})});
   var o=await r.json(); if(tok()!==t){doiTk1820=true;throw new Error('doi tai khoan')}/*kiemKhach1820: doi tai khoan giua chung, khong tao QR don cua nguoi truoc*/ if(!o.ok||!(typeof o.code==='string'&&o.code)) throw new Error('Chưa tạo được đơn nạp.');/*kiemKhach1644: don thieu ma khong sang buoc QR*/
-  localStorage.setItem('dhtl_pay_order',JSON.stringify({code:o.code,token:token,email:email1644,amount:+btn.dataset.payPack,ts:Date.now()}));/*kiemKhach1820 kiemKhach2110: don nap gan email + so tien + moc gio*/
+  localStorage.setItem('dhtl_pay_order',JSON.stringify({code:o.code,token:token,email:email1644,amount:+amt0721,ts:Date.now()}));/*kiemKhach1820 kiemKhach2110: don nap gan email + so tien + moc gio*/
   var _cq1338=new AbortController();setTimeout(function(){_cq1338.abort();},25000);/*kiemKhach1338*/
   r=await fetch('https://api.lll.vn/payos/create',{method:'POST',signal:_cq1338.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({code:o.code})});
   var p=await r.json(); if(tok()!==t){doiTk1820=true;throw new Error('doi tai khoan')}/*kiemKhach1820: khong chuyen sang QR cua tai khoan truoc*/ if(!p.ok||typeof p.checkoutUrl!=='string'||!/^https:\/\//i.test(p.checkoutUrl)) throw new Error('Chưa tạo được mã QR payOS.');/*kiemKhach1644: chi chuyen sang trang thanh toan https*/

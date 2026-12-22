@@ -15,6 +15,9 @@
    chon Zalo trong do); may khong co bang chia se thi sao chep link +
    sao chep link + bao dan (button-share.zalo.me hong DNS, cam dung). */
 (function () {
+  /*kiemKhach1222-0745: trang chu en/cn khong nap ui.js nen ?moi= phai duoc giu o day, khong thi link moi EN/CN mat ma gioi thieu*/
+  try { var _moi0745 = new URLSearchParams(location.search).get('moi');
+    if (_moi0745 && /^DONGHANH-[A-Z0-9]{6}$/i.test(_moi0745)) localStorage.setItem('dhtl_ref', _moi0745.toUpperCase()); } catch (e) {}
   function shareUrl() {
     try {
       /*kiemKhach2253: ma moi chi khi da dang nhap, khach chua dang nhap khong gan ma tu che vao link chia se*/

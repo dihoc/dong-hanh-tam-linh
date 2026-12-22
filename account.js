@@ -104,6 +104,42 @@
   }
   function isLoggedIn() { return !!session(); }
   function tok2020() { return (session() || {}).token || null; } /*kiemKhach2020: chup phien luc bam/tai*/
+  /*napTuChon0721*/
+  function napLang0721() {
+    var p = location.pathname;
+    if (p.indexOf('/en/') === 0) return { title: 'Top up points', note: '1 point = 1,000 VND. Points are added only when the bank confirms your payment.',
+      pack: function (v, n) { return 'Top up ' + v + ' VND · get ' + n + ' points'; }, custom: 'Or enter your own amount (VND)',
+      ph: 'For example: 50000', go: 'Top up this amount', hint: 'Enter a multiple of 1,000, from 1,000 VND up.',
+      get: 'You will get {n} points.', bad: 'Please enter a multiple of 1,000, from 1,000 to 1,000,000 VND.',
+      making: 'Making your QR code…', fail: 'Could not make the QR code just now. You have not been charged; please try again in a few minutes.' };
+    if (p.indexOf('/cn/') === 0) return { title: '充值点数', note: '1点 = 1,000越南盾。银行确认收款后才会加点。',
+      pack: function (v, n) { return '充 ' + v + '越南盾 · 得' + n + '点'; }, custom: '或输入您想充的金额（越南盾）',
+      ph: '例如：50000', go: '按这个金额充值', hint: '请输入1,000的倍数，最少1,000越南盾。',
+      get: '您将得到{n}点。', bad: '请输入1,000的倍数，金额在1,000到1,000,000越南盾之间。',
+      making: '正在生成二维码…', fail: '暂时生成不了二维码，您还没有被扣款，请稍后再试。' };
+    return { title: 'Nạp điểm', note: '1 điểm mua = 1.000đ. Con chọn gói sẵn hoặc gõ số tiền con muốn nạp, thầy chuyển con sang quét QR ngân hàng. Điểm chỉ cộng khi ngân hàng báo đã nhận tiền.',
+      pack: function (v, n) { return 'Nạp ' + v + 'đ · nhận ' + n + ' điểm'; }, custom: 'Hoặc con gõ số tiền con muốn nạp (đồng)',
+      ph: 'Ví dụ: 50000', go: 'Nạp số tiền này', hint: 'Con gõ số tròn nghìn, từ 1.000đ trở lên nhé.',
+      get: 'Con sẽ nhận {n} điểm.', bad: 'Con gõ số tiền tròn nghìn giúp thầy nhé, từ 1.000đ đến 1.000.000đ.',
+      making: 'Thầy đang tạo mã QR cho con…', fail: 'Thầy chưa tạo được mã QR lúc này con ạ. Con chưa bị trừ tiền đâu nhé. Con thử lại sau ít phút giúp thầy nhé.' };
+  }
+  function napHtml0721() {
+    var L = napLang0721();
+    var btn = 'min-height:60px;font-size:18px;font-weight:800;border-radius:14px;border:0;cursor:pointer;padding:12px 8px;background:#A33E22;color:#FFF6E3;width:100%;box-sizing:border-box';
+    return '<section id="nap-diem-tk" aria-label="' + L.title + '" style="border:2.5px solid #A33E22;background:#FFF3E4;border-radius:16px;padding:18px;margin:16px 0">' +
+      '<h2 style="font-size:24px;margin:0 0 8px;color:#173831">' + L.title + '</h2>' +
+      '<p class="note" style="color:#173831">' + L.note + '</p>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">' +
+      '<button type="button" data-acct-pay data-pay-pack="10000" style="' + btn + '">' + L.pack('10.000', 10) + '</button>' +
+      '<button type="button" data-acct-pay data-pay-pack="39000" style="' + btn + '">' + L.pack('39.000', 39) + '</button></div>' +
+      '<label for="acctPayCustom" style="display:block;margin:16px 0 6px;font-size:17px;font-weight:700;color:#173831">' + L.custom + '</label>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<input type="text" id="acctPayCustom" inputmode="numeric" autocomplete="off" placeholder="' + L.ph + '" aria-describedby="acctPayPreview" style="flex:1 1 160px;min-width:0;min-height:56px;box-sizing:border-box;font-size:19px;padding:10px 14px;border:1.5px solid #A33E22;border-radius:14px;background:#fff;color:#173831">' +
+      '<button type="button" data-acct-pay data-pay-custom="1" style="' + btn + ';flex:1 1 180px;width:auto">' + L.go + '</button></div>' +
+      '<p class="note" id="acctPayPreview" aria-live="polite" style="color:#173831;margin:8px 0 0">' + L.hint + '</p>' +
+      '<p class="note" id="acctPayMsg" aria-live="polite" style="font-weight:700"></p></section>';
+  }
+
   function sameTok2020(t) { return tok2020() === t; } /*kiemKhach2020: phan hoi lech phien bo qua, khong ghi de/xoa phien tai khoan moi*/
   function anonId() {
     var id = null;
@@ -624,6 +660,7 @@
       '<p class="tk-pnum" id="acctPoints">' + esc(serverBalance()) + ' điểm</p>' +
       '<p class="tk-pemail">' + esc(s.email || '') + '</p>' +
       '<button type="button" class="btn" id="acctCheckin">Nhận 2 điểm hôm nay</button></section>' +
+      napHtml0721() +
       '<div id="acctBack"></div>' +
       '<h2>Kho thẻ của con</h2>' +
       '<p class="note">Mỗi thẻ mở một lần, giá 10–80 điểm tuỳ mức sâu, thầy ghi rõ trên từng thẻ. Thẻ đã mở đọc lại không trừ thêm. Con ghi hồ sơ ngày giờ sinh ở dưới trước nhé.</p>' +
@@ -719,6 +756,57 @@
         });
       };
     })();
+
+    /*napTuChon0721: goi nap ngay duoi so diem + muc tu chon (thay lenh 07:21 22/12/2026)*/
+    (function () {
+      var msg = document.getElementById('acctPayMsg'); if (!msg) return;
+      var L = napLang0721();
+      var custom = document.getElementById('acctPayCustom');
+      var preview = document.getElementById('acctPayPreview');
+      function fmt(n) { return n.toLocaleString('vi-VN'); }
+      function amountOf(btn) {
+        if (btn.dataset.payPack) return Number(btn.dataset.payPack);
+        return Number(String(custom.value || '').replace(/[^0-9]/g, ''));
+      }
+      if (custom) custom.addEventListener('input', function () {
+        custom.removeAttribute('aria-invalid');
+        var n = Number(String(custom.value || '').replace(/[^0-9]/g, ''));
+        preview.textContent = (n >= 1000 && n % 1000 === 0) ? L.get.replace('{n}', fmt(n / 1000)) : L.hint;
+      });
+      document.querySelectorAll('[data-acct-pay]').forEach(function (btn) {
+        btn.onclick = async function () {
+          var amount = amountOf(btn);
+          if (!Number.isInteger(amount) || amount < 1000 || amount > 1000000 || amount % 1000 !== 0) {
+            msg.textContent = L.bad; msg.style.color = '#8c2415';
+            if (custom) { custom.setAttribute('aria-invalid', 'true'); custom.focus(); }
+            return;
+          }
+          var t = tok2020(); if (!t) return;
+          var email = (session() || {}).email || '';
+          var btns = document.querySelectorAll('[data-acct-pay]');
+          btns.forEach(function (b) { b.disabled = true; });
+          msg.style.color = ''; msg.textContent = L.making;
+          try {
+            var pend = null; try { pend = JSON.parse(localStorage.getItem('dhtl_pay_pending') || 'null'); } catch (e) {}
+            var token = (pend && String(pend.amount) === String(amount) && pend.token && (pend.email || '') === email)
+              ? pend.token : (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+            try { localStorage.setItem('dhtl_pay_pending', JSON.stringify({ amount: String(amount), token: token, email: email })); } catch (e) {}
+            var o = await api('/order', { method: 'POST', body: { amount: String(amount), token: token } });
+            if (tok2020() !== t) throw new Error('doi tai khoan');
+            if (!o || !o.ok || typeof o.code !== 'string' || !o.code) throw new Error('order');
+            try { localStorage.setItem('dhtl_pay_order', JSON.stringify({ code: o.code, token: token, email: email, amount: amount, ts: Date.now() })); } catch (e) {}
+            var p = await api('/payos/create', { method: 'POST', body: { code: o.code } });
+            if (tok2020() !== t) throw new Error('doi tai khoan');
+            if (!p || !p.ok || typeof p.checkoutUrl !== 'string' || !/^https:\/\//i.test(p.checkoutUrl)) throw new Error('qr');
+            try { localStorage.removeItem('dhtl_pay_pending'); } catch (e) {}
+            location.href = p.checkoutUrl;
+          } catch (e) {
+            btns.forEach(function (b) { b.disabled = false; });
+            msg.style.color = '#8c2415'; msg.textContent = L.fail;
+          }
+        };
+      });
+    })();
     /* Mã mời của con (mã thầy cấp, không tự chế) */
     (function () {
       var codeEl = document.getElementById('inviteCode');
@@ -747,7 +835,8 @@
       });
       copyBtn.onclick = function () {
         if (!code) return;
-        var link = 'https://lll.vn/?moi=' + encodeURIComponent(code);
+        var _w0745 = location.pathname.indexOf('/en/') === 0 ? 'en/' : location.pathname.indexOf('/cn/') === 0 ? 'cn/' : ''; /*kiemKhach1222-0745*/
+        var link = 'https://lll.vn/' + _w0745 + '?moi=' + encodeURIComponent(code);
         function ok() { copyBtn.textContent = 'Thầy đã chép link giúp con rồi'; }
         if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok).catch(function () { say(link); });
         else say(link);
