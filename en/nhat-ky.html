@@ -243,7 +243,7 @@ document.getElementById('dlXoaThat').onclick=function(){
  var _sot=0,_nk1543=false;chon.forEach(function(n){var _sotTruoc=_sot;n.khoa.forEach(function(k){
   try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});if(n.id==='nhatky'&&_sot===_sotTruoc)_nk1543=true;});/*xoaNhatKy1543 kiemKhach1618: xoa hong khong bao da xoa*/
  xacNhan.hidden=true;ve();capNhatNutXoa();
-if(_nk1543){/*xoaNhatKy1543: xoa nhat ky thi lam trong o soan + cam xuc + ban xem truoc dang mo, chon cam xuc tiep khong luu lai chu cu*/
+if(_nk1543){try{var _bc1557=new BroadcastChannel('dhtl-nhat-ky');_bc1557.postMessage('da-xoa-nhat-ky');_bc1557.close()}catch(e){}/*nhatKyHaiTab1557: bao cac tab khac lam trong nhap cu*//*xoaNhatKy1543: xoa nhat ky thi lam trong o soan + cam xuc + ban xem truoc dang mo, chon cam xuc tiep khong luu lai chu cu*/
  var _jt=document.getElementById('jText');if(_jt){_jt.value='';_jt.removeAttribute('aria-invalid');}
  var _mp=document.querySelector('#moods .mood[aria-pressed="true"]');if(_mp)_mp.click();
  document.querySelectorAll('#moods .mood').forEach(function(x){x.setAttribute('aria-pressed','false')});
@@ -372,7 +372,22 @@ $('clearBtn').onclick=function(){
  if(p){p.scrollIntoView({behavior:'smooth',block:'start'});
   $('footNote').textContent='See each part below, then choose what to delete.'}};
 document.addEventListener('dhtl-du-lieu-da-xoa',function(){render()});
-window.addEventListener('storage',function(e){if(!e.key||['dhtl_journal','dhtl_readings','dhtl_journal_draft'].indexOf(e.key)>=0)render()});/*kiemKhach1755*/
+function xoaNhapHaiTab1557(){/*nhatKyHaiTab1557: tab khac da xoa nhat ky thi tab nay lam trong o soan/cam xuc/xem truoc, chon cam xuc tiep khong luu lai chu cu*/
+ selected='';var _jt=$('jText');if(_jt){_jt.value='';_jt.removeAttribute('aria-invalid');}
+ $('moods').querySelectorAll('.mood').forEach(function(x){x.setAttribute('aria-pressed','false')});$('moods').removeAttribute('aria-invalid');
+ var _pv=$('p3Preview');if(_pv){_pv.hidden=true;_pv.innerHTML='';}
+ var _l=$('luan2302');if(_l){_l.hidden=true;_l.innerHTML='';delete _l.dataset.done;}try{window.__keText2302=''}catch(e){}
+ var _cr=$('crisisBox');if(_cr)_cr.hidden=true;var _sh=document.querySelector('[data-dh-share]');if(_sh)_sh.style.display='';
+ var _fn=$('footNote');if(_fn)_fn.textContent='';
+ var _sn=$('saveNote');if(_sn){_sn.style.removeProperty('color');_sn.style.removeProperty('font-weight');_sn.textContent='Choosing a feeling is enough; writing more is up to you. The journal is kept only on this device, so a new device will not show old entries.';}
+ try{localStorage.removeItem('dhtl_journal_draft')}catch(e){}
+ render();try{document.dispatchEvent(new CustomEvent('dhtl-nhat-ky-doi'))}catch(e){}}
+document.addEventListener('dhtl-nhat-ky-tab-khac-xoa',function(){xoaNhapHaiTab1557()});
+window.addEventListener('storage',function(e){
+ if(!e.key){xoaNhapHaiTab1557();return}
+ if(['dhtl_journal','dhtl_journal_draft','dhtl_checkin'].indexOf(e.key)>=0&&e.newValue==null&&e.oldValue!=null){xoaNhapHaiTab1557();return}
+ if(['dhtl_journal','dhtl_readings','dhtl_journal_draft'].indexOf(e.key)>=0)render()});/*nhatKyHaiTab1557 kiemKhach1755*/
+try{var _bc1557=new BroadcastChannel('dhtl-nhat-ky');_bc1557.onmessage=function(ev){if(ev&&ev.data==='da-xoa-nhat-ky')xoaNhapHaiTab1557()};}catch(e){}
 
 /*banC2001: header/authBtn/menuBtn da go gon1819, render() phai chay ca khi da dang nhap*/
 render();
@@ -388,16 +403,24 @@ a.href="/en/hoi-thay.html";var sp=a.querySelector("span");if(sp)sp.textContent=L
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){fix();setTimeout(fix,600);});
 else{fix();setTimeout(fix,600);}})();</script><script>/*kiemKhach1416: nhap nhat ky chua luu tu giu tren may, roi trang quay lai con nguyen chu + cam xuc*/
 (function(){var t=document.getElementById('jText');if(!t)return;
-function luuNhap(){try{var _md0=document.querySelector('input[name="p3mode"]:checked');if((_md0&&_md0.value==='khongluu')||(typeof p3NguyCap==='function'&&p3NguyCap(t.value))){localStorage.removeItem('dhtl_journal_draft');return}/*kiemKhach1618: khong luu/khung hoang thi chon cam xuc cung khong giu nhap*/if(t.value.trim()){var _md=document.getElementById('moods');if(_md)_md.removeAttribute('aria-invalid');t.removeAttribute('aria-invalid');}/*kiemKhach1048*/var m=document.querySelector('#moods .mood[aria-pressed="true"]');
- if(t.value.trim()||m)localStorage.setItem('dhtl_journal_draft',JSON.stringify({t:t.value,m:m?m.getAttribute('data-mood'):''}));
- else localStorage.removeItem('dhtl_journal_draft');
+var _nhapCuoi1557=null;/*nhatKyHaiTab1557: nhap tab nay da dong bo, tab khac xoa thi khong luu lai chu cu*/
+document.addEventListener('dhtl-nhat-ky-doi',function(){_nhapCuoi1557=null});
+document.querySelectorAll('input[name="p3mode"]').forEach(function(r){r.addEventListener('change',function(){if(r.checked&&r.value==='khongluu')_nhapCuoi1557=null})});
+function luuNhap(){try{
+var _ht1557=null;try{_ht1557=localStorage.getItem('dhtl_journal_draft')}catch(e){}
+if(_nhapCuoi1557&&_ht1557===null&&t.value.trim()){var _cu1557=null;try{_cu1557=JSON.parse(_nhapCuoi1557)}catch(e){}
+ if(_cu1557&&_cu1557.t===t.value){_nhapCuoi1557=null;try{document.dispatchEvent(new CustomEvent('dhtl-nhat-ky-tab-khac-xoa'))}catch(e){}
+  if(t.value){t.value='';t.removeAttribute('aria-invalid');document.querySelectorAll('#moods .mood').forEach(function(x){x.setAttribute('aria-pressed','false')});}
+  return}}var _md0=document.querySelector('input[name="p3mode"]:checked');if((_md0&&_md0.value==='khongluu')||(typeof p3NguyCap==='function'&&p3NguyCap(t.value))){localStorage.removeItem('dhtl_journal_draft');_nhapCuoi1557=null;return}/*kiemKhach1618: khong luu/khung hoang thi chon cam xuc cung khong giu nhap*/if(t.value.trim()){var _md=document.getElementById('moods');if(_md)_md.removeAttribute('aria-invalid');t.removeAttribute('aria-invalid');}/*kiemKhach1048*/var m=document.querySelector('#moods .mood[aria-pressed="true"]');
+ if(t.value.trim()||m){_nhapCuoi1557=JSON.stringify({t:t.value,m:m?m.getAttribute('data-mood'):''});localStorage.setItem('dhtl_journal_draft',_nhapCuoi1557);}
+ else{localStorage.removeItem('dhtl_journal_draft');_nhapCuoi1557=null;}
  /*kiemKhach1532: xoa trang chu thi loi bao giu nhap phai doi ngay, khong bao giu dong viet do tren o trong*/
  var n=document.getElementById('saveNote');
  if(n&&t.value.trim()&&(n.textContent.indexOf("Choose the feeling for today first")>=0||n.textContent.indexOf('not chosen a feeling or written')>=0)){n.style.removeProperty('color');n.style.removeProperty('font-weight');n.textContent='You have written; tap '+tenNutNhatKy()+' when you are ready.'}/*kiemKhach2138: go chu thi loi bao trong phai doi ngay*/
  if(n&&n.textContent.indexOf('unfinished line')>=0)n.textContent=t.value.trim()?'Your unfinished line from last time is still here. Keep writing, or tap '+tenNutNhatKy()+'.':(m?'The feeling you chose last time is still here. Write more, or tap '+tenNutNhatKy()+'.':'');}catch(e){}}
 t.addEventListener('input',luuNhap);
 document.querySelectorAll('#moods .mood').forEach(function(b){b.addEventListener('click',function(){setTimeout(luuNhap,0)});});
-try{var d=JSON.parse(localStorage.getItem('dhtl_journal_draft')||'null');
+try{var _raw1557=localStorage.getItem('dhtl_journal_draft');var d=JSON.parse(_raw1557||'null');if(d&&typeof d==='object'&&(d.t||d.m))_nhapCuoi1557=_raw1557;/*nhatKyHaiTab1557*/
  if(d&&typeof d==='object'&&(typeof d.t==='string'&&d.t||typeof d.m==='string'&&d.m)){if(typeof d.t==='string')t.value=d.t;/*kiemKhach1618: nhap sai kieu khong chen vao o/selector*/
   if(typeof d.m==='string'){document.querySelectorAll('#moods .mood').forEach(function(b){if(b.getAttribute('data-mood')===d.m)b.click();});}
   var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'Your unfinished line from last time is still here. Keep writing, or tap '+tenNutNhatKy()+'.':'The feeling you chose last time is still here. Write more, or tap '+tenNutNhatKy()+'.';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}

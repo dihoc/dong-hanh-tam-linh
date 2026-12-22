@@ -169,8 +169,9 @@ document.getElementById('dlThoi').onclick=function(){
 document.getElementById('dlXoaThat').onclick=function(){
  var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
  choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='Please choose what to delete, then look over the confirmation. I have not deleted anything yet.';return}
- var _sot=0;chon.forEach(function(n){n.khoa.forEach(function(k){
-  try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}})});/*kiemKhach1658: xoa hong khong bao da xoa*/
+ var _sot=0,_nk1557=false;chon.forEach(function(n){var _sotTruoc=_sot;n.khoa.forEach(function(k){
+  try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});if(n.id==='nhatky'&&_sot===_sotTruoc)_nk1557=true;});/*nhatKyHaiTab1557: xoa hong khong bao da xoa*/
+ if(_nk1557){try{var _bc1557=new BroadcastChannel('dhtl-nhat-ky');_bc1557.postMessage('da-xoa-nhat-ky');_bc1557.close()}catch(e){}}/*nhatKyHaiTab1557: bao cac tab khac lam trong nhap cu*/
  xacNhan.hidden=true;ve();capNhatNutXoa1658();
  bao.textContent=_sot?'I could not delete everything on this device yet; part of it is still intact. Please try again in a few minutes. Your points and account stay intact.':'I have deleted the part you chose on this device. Come back to the page and that part will no longer be there. Your points and account stay intact.';
  try{document.dispatchEvent(new CustomEvent('dhtl-du-lieu-da-xoa'))}catch(e){}};
