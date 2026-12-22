@@ -160,13 +160,8 @@ setTimeout(function(){var q=norm(e.target.value.trim()),toks=q.split(/\s+/).filt
 document.querySelectorAll(".banBWays a").forEach(function(a){var t=norm(a.textContent)+" "+kwOf(a);
 var ok=!q||toks.every(function(w){return tronTu(t,w);});a.style.display=ok?"":"none";if(ok)shown++;});
 var ways=document.querySelector(".banBWays");if(ways){var card=ways.closest(".card");if(card&&q)card.style.display=shown?"":"none";}
-/*kiemKhach0211b: loc ca the rieng theo du tung chu, dem dung so muc khach thay*/
-var cardShown=0;document.querySelectorAll("main .card").forEach(function(c){
-if(c.querySelector(".banBWays"))return;
-var _lnk=c.querySelector("a.btn,a[href$='.html'],a[href*='.html?']");/*kiemKhach1454: nhom nut inline khong class btn cung la muc tim duoc*/
-if(!_lnk){c.style.display=q?"none":"";return;}
-var _ct=norm(c.textContent)+" "+kwOf(_lnk);/*kiemKhach1454*/var ok=!q||toks.every(function(w){return tronTu(_ct,w);});
-c.style.display=ok?"":"none";if(ok&&q)cardShown++;});
+/*timKiemLaSo1549: dem dung the xqThe dang hien do dai-tu loc, mot bo loc duy nhat cho the va dong trang thai*/
+var cardShown=0;document.querySelectorAll("main .xqThe").forEach(function(c){if(q&&c.style.display!=="none")cardShown++;});
 var m=document.querySelector(".dt-search-msg");
 if(m&&q){var cards=cardShown+shown;
 m.style.display="block";m.textContent=cards?("The teacher found "+cards+" matching item(s) below."):"The teacher has not found anything matching what you typed. Delete a few letters, or clear it all to see everything again.";var _xi=document.getElementById("xqIntro");if(_xi)_xi.style.display=cards?"":"none";/*kiemKhach1246: khong con muc nao thi an dong moi chon o duoi*/}
