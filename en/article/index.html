@@ -146,6 +146,8 @@ nav.bottom a.active{background:rgba(243,223,174,.16);color:#fff}
       <button class="chip" type="button" data-filter="numbers" aria-pressed="false">Numbers</button>
       <button class="chip" type="button" data-filter="dreams" aria-pressed="false">Dreams &amp; palm</button>
       <button class="chip" type="button" data-filter="moon" aria-pressed="false">Moon &amp; manifestation</button>
+      <button class="chip" type="button" data-filter="tet" aria-pressed="false">Tet 2027</button>
+      <button class="chip" type="button" data-filter="love-career" aria-pressed="false">Love &amp; career</button><!--kiemKhach1223-1208-->
     </div>
     <p class="count" id="guide-count" aria-live="polite"></p>
   </section>
@@ -430,7 +432,7 @@ nav.bottom a.active{background:rgba(243,223,174,.16);color:#fff}
   function apply(){
     var q=(input.value||'').trim().toLowerCase(),shown=0;
     cards.forEach(function(c){
-      var cat=(c.getAttribute('data-cat')||'');/*kiemKhach1222-1528: sub-categories belong to their chip group*/var grp=[];if(/tarot|oracle|lenormand/.test(cat))grp.push('tarot');if(/astrology|birth-chart|horoscope|zodiac|compatibility|daily-fortune/.test(cat))grp.push('astrology');if(/numbers|numerology/.test(cat))grp.push('numbers');if(/dream|palm/.test(cat))grp.push('dreams');if(/moon|manifestation|crystal/.test(cat))grp.push('moon');var ok=(filter==='all'||grp.indexOf(filter)>-1)&&(!q||c.textContent.toLowerCase().indexOf(q)>-1);
+      var cat=(c.getAttribute('data-cat')||'');/*kiemKhach1222-1528: sub-categories belong to their chip group*/var grp=[];if(/tarot|oracle|lenormand/.test(cat))grp.push('tarot');if(/astrology|birth-chart|horoscope|zodiac|compatibility|daily-fortune/.test(cat))grp.push('astrology');if(/numbers|numerology/.test(cat))grp.push('numbers');if(/dream|palm/.test(cat))grp.push('dreams');if(/moon|manifestation|crystal/.test(cat))grp.push('moon');if(/psychic/.test(cat))grp.push('tarot');if(cat==='tet')grp.push('tet');if(/love|career/.test(cat))grp.push('love-career');/*kiemKhach1223-1208*/var ok=(filter==='all'||grp.indexOf(filter)>-1)&&(!q||c.textContent.toLowerCase().indexOf(q)>-1);
       c.hidden=!ok; if(ok)shown++;
     });
     count.textContent=shown===cards.length?cards.length+' free guides':shown+' of '+cards.length+' guides';
