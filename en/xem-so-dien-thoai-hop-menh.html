@@ -111,7 +111,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
   }catch(e){}
 })();
 </script><script src="../ui.js?v=20261223admin0639" data-base="" defer></script><!--enWorld-i18n--><script>(function(){var sc=document.createElement("script");sc.src="../i18n.js?v=20261223riengTu0919";document.body.appendChild(sc)})();</script>
-<script src="../assets/dh-motion.js?v=20261223tarotDiem1121" defer data-dh-gsap-lazy></script><script>/* ketQua1822 khuyen1825 engine */
+<script src="../assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><script>/* ketQua1822 khuyen1825 engine */
 var HEX=[null,[null,"Thuần Càn","Thiên Trạch Lý","Thiên Hỏa Đồng Nhân","Thiên Lôi Vô Vọng","Thiên Phong Cấu","Thiên Thủy Tụng","Thiên Sơn Độn","Thiên Địa Bĩ"],[null,"Trạch Thiên Quải","Thuần Đoài","Trạch Hỏa Cách","Trạch Lôi Tùy","Trạch Phong Đại Quá","Trạch Thủy Khốn","Trạch Sơn Hàm","Trạch Địa Tụy"],[null,"Hỏa Thiên Đại Hữu","Hỏa Trạch Khuê","Thuần Ly","Hỏa Lôi Phệ Hạp","Hỏa Phong Đỉnh","Hỏa Thủy Vị Tế","Hỏa Sơn Lữ","Hỏa Địa Tấn"],[null,"Lôi Thiên Đại Tráng","Lôi Trạch Quy Muội","Lôi Hỏa Phong","Thuần Chấn","Lôi Phong Hằng","Lôi Thủy Giải","Lôi Sơn Tiểu Quá","Lôi Địa Dự"],[null,"Phong Thiên Tiểu Súc","Phong Trạch Trung Phu","Phong Hỏa Gia Nhân","Phong Lôi Ích","Thuần Tốn","Phong Thủy Hoán","Phong Sơn Tiệm","Phong Địa Quan"],[null,"Thủy Thiên Nhu","Thủy Trạch Tiết","Thủy Hỏa Ký Tế","Thủy Lôi Truân","Thủy Phong Tỉnh","Thuần Khảm","Thủy Sơn Kiển","Thủy Địa Tỷ"],[null,"Sơn Thiên Đại Súc","Sơn Trạch Tổn","Sơn Hỏa Bí","Sơn Lôi Di","Sơn Phong Cổ","Sơn Thủy Mông","Thuần Cấn","Sơn Địa Bác"],[null,"Địa Thiên Thái","Địa Trạch Lâm","Địa Hỏa Minh Di","Địa Lôi Phục","Địa Phong Thăng","Địa Thủy Sư","Địa Sơn Khiêm","Thuần Khôn"]];
 /* Luc Hao engine - phone page */
 var TRI=[null,
@@ -566,7 +566,7 @@ function sdtRestoreOpened(d){
  fetch("https://api.lll.vn/cards",{signal:(function(){var c=new AbortController();setTimeout(function(){c.abort();},10000);return c.signal;})()/*kiemKhach1338*/,headers:{"Authorization":"Bearer "+tk}})
   .then(function(r){return r.json()}).then(function(j){
    if(!j||!j.ok||confirmed!==d||confirmedPurpose!==pur1632||digits()!==d||sdtTok2039()!==tk)return;/*kiemKhach1632 kiemKhach2039: bai/so du tai khoan cu khong hien/ghi de cho tai khoan moi*/
-   var hit=(Array.isArray(j.unlocked)?j.unlocked:[]).filter(function(u){return u&&u.card==="sodienthoai"&&u.period==="sdt-"+d&&typeof u.content==="string"&&u.content.trim().length>20})[0];/*kiemKhach1632*/
+   var hit=(Array.isArray(j.unlocked)?j.unlocked:[]).filter(function(u){return u&&u.card==="sodienthoai"&&!u.fallback/*tarotDiem1121Boi: bai du phong trong kho khong khoi phuc nhu bai that*/&&u.period==="sdt-"+d&&typeof u.content==="string"&&u.content.trim().length>20})[0];/*kiemKhach1632*/
    if(hit)sdtRenderOpened(d,hit.content,0,j.balance,pur1632);/*kiemKhach1812*/
   }).catch(function(){});
  return false;
@@ -712,7 +712,11 @@ async function openCombo(){
     }finally{clearTimeout(timer);}
     j=await r.json().catch(function(){return null;});
    }catch(e){j=null;r=null;}
-   if(j&&j.ok&&typeof j.content==="string"&&j.content.trim().length>20){/*kiemKhach1632: bai sai kieu khong hien [object Object]*/
+   if(j&&j.ok&&j.fallback){/*tarotDiem1121Boi: du phong khong phai bai xem ky that - giu so+muc dich, khong render/khong luu bai da mo, Thu lai cung ma luot khong tru trung*/
+     failCard('<p><b>The teacher has not really done the detailed reading for you yet.</b></p><p>The teacher is busy reading for many people right now. Your number and the purpose you chose are kept exactly as they are here. Please wait a few minutes and tap Retry: the system uses the code of this same attempt, so you will not be charged twice.</p>');
+     return;
+    }
+    if(j&&j.ok&&typeof j.content==="string"&&j.content.trim().length>20){/*kiemKhach1632: bai sai kieu khong hien [object Object]*/
     if(sdtTok2039()!==token){cres.innerHTML="";cbtn.disabled=false;cbtn.textContent="Closer reading for me · 10 points";cmsg.textContent="The closer reading for number "+sdtMask(d)+" was opened under the previous account, but your account just changed, so I am not showing that reading here. Sign back in to the account that opened it, enter this number again and run the free reading; the opened part will reappear with no extra charge.";cmsg.scrollIntoView({block:"center"});return;}/*kiemKhach2039: bai da tra tien/so du tai khoan cu khong hien/luu/ghi de cho tai khoan moi*/
     if(digits()!==d||confirmed!==d||confirmedPurpose!==pur1632){/*kiemKhach1632: bai da tra tien ve muon thi giu tren may + bao ghi lai dung so, khong hien duoi so/muc dich moi*/
      var _m1632=sdtStore("dhtl_sdt_opened");_m1632[d]={content:j.content,balance:(typeof j.balance==="number"&&Number.isFinite(j.balance)&&j.balance>=0?Math.floor(j.balance):null),purpose:pur1632,owner:sdtOwner2039()};sdtSave("dhtl_sdt_opened",_m1632);/*kiemKhach1812 kiemKhach2039*/
