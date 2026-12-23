@@ -244,7 +244,7 @@ document.addEventListener("click",function(ev){
   if(crisis(q)){box.innerHTML='<p>'+T.crisis+'</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">'+T.crisisBtn+'</a>';/*tach3TheGioi2212*//*kiemKhach2329*/box.scrollIntoView({behavior:"smooth",block:"center"});return;}
   if(lang==="zh"?q.replace(/\s+/g,"").length<6:q.split(/\s+/).filter(Boolean).length<4){/*tach3TheGioi2212: tieng Hoa khong tach tu bang khoang trang*/box.innerHTML='<p style="color:#8c2415;font-weight:700">'+T.short+'</p>';ta.style.border="3px solid #A33E22";ta.focus();return;}
   ta.style.border="1px solid #8a7a63";
-  if(!token()){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}
+  if(!token()){try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}
    box.innerHTML='<p>'+T.login+'</p><p><a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
   busy=true;btn.disabled=true;box.innerHTML='<p>'+T.checking+'</p>';
   var tok=token();

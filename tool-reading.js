@@ -56,8 +56,8 @@ window.DHToolReading={
     .concat(reading.sections.map(function(s){return s.title+": "+s.body;}))
     .concat([reading.closing,reading.question]).join("\n").slice(0,3500);
   }
-  function loginBox(q,box){/*kiemKhach0248: hop dang nhap da co san thi cuon toi do, khong ve hop thu hai*/var old=document.querySelector("#toolFu .palmLogin");if(old){try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
-   try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/
+  function loginBox(q,box){/*kiemKhach0248: hop dang nhap da co san thi cuon toi do, khong ve hop thu hai*/var old=document.querySelector("#toolFu .palmLogin");if(old){try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
+   try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,ts:Date.now()}));}catch(e){}/*kiemKhach1508*/
    box.innerHTML='<div class="palmLogin"><p><b>'+tr("loginTitle")+'</b></p>'
     +'<p>'+tr("loginBody")+'</p>'
     +'<a href="'+_wprefixTR+'tai-khoan.html">'+tr("login")+'</a>'
