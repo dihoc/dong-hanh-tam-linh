@@ -1235,10 +1235,10 @@ function dhNamViec1146(viec){
   if(/ghi\s*ch\u00fa|ghi\s*nh\u1edb|nh\u1eafc|note|reminder|sinh\s*n\u0103m|n\u0103m\s*sinh|born|\u5907\u6ce8|\u8bb0\u4e0b|\u51fa\u751f/i.test(yPre.slice(-56)))continue;
   if(/h\u1ea1n|deadline|tr\u1ea3\s*l\u1eddi|ph\u1ea3n\s*h\u1ed3i|reply|respond|\u622a\u6b62|\u56de\u590d/i.test(yPre.slice(-56)))continue;
   var yPreTrim=yPre.replace(/\s+$/,"");
-  var listMark=/(?:ho\u1eb7c|hay\s+l\u00e0|hay|or|wait\s+until|until|maybe|perhaps|\u0111\u1ec3\s+(?:t\u1edbi|\u0111\u1ebfn)|ch\u1edd\s+(?:t\u1edbi|\u0111\u1ebfn)|c\u00f3\s+khi|t\u1edbi\s+n\u0103m|\u0111\u1ebfn\s+n\u0103m|\u6216|\u8fd8\u662f|\u548c|\u8981\u4e48|\u7b49\u5230|\u4e5f\u8bb8|\u53ef\u80fd)\s*(?:n\u0103m\s*)?$/i.test(yPreTrim);
+  var listMark=/(?:ho\u1eb7c|hay\s+l\u00e0|hay|or|wait\s+until|until|maybe|perhaps|\u0111\u1ec3\s+(?:t\u1edbi|\u0111\u1ebfn)|ch\u1edd\s+(?:t\u1edbi|\u0111\u1ebfn)|c\u00f3\s+khi|t\u1edbi\s+n\u0103m|\u0111\u1ebfn\s+n\u0103m|\u6216|\u8fd8\u662f|\u548c|\u4e0e|\u8ddf|\u53ca|\u8981\u4e48|\u7b49\u5230|\u4e5f\u8bb8|\u53ef\u80fd|v\u00e0|and)\s*(?:n\u0103m\s*|in\s*)?$/i.test(yPreTrim);
   var commaList=/(20\d\d)\s*(?:\u5e74)?\s*[,\uff0c\u3001\/]\s*(?:n\u0103m\s*)?$/.test(yPreTrim)&&acts.indexOf(+RegExp.$1)>=0; /*tuViDuKien1200fix4: 2028\u5e74\u30012030\u5e74\u62162032\u5e74 / 2028\u5e74\uff0c2030\u5e74\u6216... dau liet ke cn sau chu nien cung la liet ke nam chua ro, chan hoi mot nam nhu vi/en dau phay*/
-  var listHead=/^\s*(?:\u5e74|n\u0103m\s*)?\s*(?:[,\uff0c\u3001\/]\s*(?:n\u0103m\s*)?|(?:ho\u1eb7c|hay|or|\u6216|\u8fd8\u662f|\u548c)\s*(?:n\u0103m\s*)?)20\d\d/i.test(yPost); /*tuViDuKien1200fix4: nam dau danh sach cn 2028\u5e74\u30012030... cung la moc chua ro*/
-  if(listMark||commaList||listHead)acts.push(yy); /*tuViDuKien1200fix5: nam liet ke bang dau / ba tieng (2028/2030/2032) va cn nam + he + nam gan viec la moc chua ro, chan hoi mot nam; ngay thang slash 15/12/2027 khong phai nam/nam nen khong chan oan, cap A/B nam ro van do dhNamChuaRo1200 xu ly*/
+  var listHead=/^\s*(?:\u5e74|n\u0103m\s*)?\s*(?:[,\uff0c\u3001\/]\s*(?:n\u0103m\s*)?|(?:ho\u1eb7c|hay|or|v\u00e0|and|\u6216|\u8fd8\u662f|\u548c|\u4e0e|\u8ddf|\u53ca)\s*(?:n\u0103m\s*|in\s+)?)20\d\d/i.test(yPost); /*tuViDuKien1200fix4: nam dau danh sach cn 2028\u5e74\u30012030... cung la moc chua ro*/
+  if(listMark||commaList||listHead)acts.push(yy); /*tuViDuKien1200fix6: nam noi bang va/and/yu/gen giua hai nam gan viec cung la moc chua ro, chan hoi mot nam nhu hoac/or/huo/he; nam ghi chu/han/sinh van bi chan boi guard phia tren, cap A/B nam ro van do dhNamChuaRo1200 xu ly*/ /*tuViDuKien1200fix5: nam liet ke bang dau / ba tieng (2028/2030/2032) va cn nam + he + nam gan viec la moc chua ro, chan hoi mot nam; ngay thang slash 15/12/2027 khong phai nam/nam nen khong chan oan, cap A/B nam ro van do dhNamChuaRo1200 xu ly*/
  }
  var years=[];(t.match(/20\d\d/g)||[]).forEach(function(y){y=+y;if(years.indexOf(y)<0)years.push(y);});
  var actionYear=acts.length===1?acts[0]:null;
@@ -1247,7 +1247,7 @@ function dhNamViec1146(viec){
 }
 function dhHanViec1146(viec){ /*tuViDuKien1200: han = ngay khach phai tra loi/quyet, ghi ro la han; ngay khai truong/mo viec/su kien du dinh, ngay ghi chu, ngay sinh khong bao gio la han; khong co han that thi tra null, khong lay ngay cuoi cung dien vao*/
  var t=String(viec||"");
- var re=/(\d{1,2}\/\d{1,2}\/\d{4}|\d{4}-\d{1,2}-\d{1,2}|20\d\d年\d{1,2}月\d{1,2}日)/g,m;
+ var re=/(\d{1,2}\/\d{1,2}\/\d{4}|\d{4}-\d{1,2}-\d{1,2}|20\d\d年\d{1,2}月\d{1,2}日|\d{1,2}\s+tháng\s+(?:\d{1,2}|mười\s+hai|mười\s+một|mười|một|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|giêng|chạp)\s+năm\s+20\d\d|\d{1,2}(?:st|nd|rd|th)?\s+(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)\.?\s+20\d\d|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+20\d\d)/gi,m; /*tuViDuKien1200fix6: han that viet chu thang vi (ngay 15 thang 1/mot nam 2028) va en (15 January 2028 / January 15, 2028) nhan dung nhu dang so; guard event/note/reply phia duoi giu nguyen nen ngay khai truong chu thang khong thanh han*/
  while((m=re.exec(t))!==null){
   var d=m[1],i=m.index;
   var start=Math.max(t.lastIndexOf(".",i-1),t.lastIndexOf(";",i-1),t.lastIndexOf("!",i-1),t.lastIndexOf("?",i-1),t.lastIndexOf("\n",i-1),t.lastIndexOf("。",i-1),t.lastIndexOf("；",i-1))+1;
@@ -1292,12 +1292,14 @@ function dhSoTienCau1200(seg){var m=String(seg||"").match(/(\d+(?:[.,]\d+)?)\s*(
  return{v:parseFloat(m[1].replace(",","."))*mult,index:m.index,between:String(seg).slice(0,m.index)};}
 function dhChi1200(low){ /*chi co dinh sach: so phai nam cung cau, gan dung nhan chi co dinh/tien thue nha cua chinh khach; hoc phi/so cua nguoi khac, khoan chua biet, muc trong danh sach gom... khong duoc dien vao*/
  var t=String(low||"");
- var nhiemRe=/học phí|tuition|学费|em gái|em trai|chị gái|anh trai|con gái|con trai|chú|bác|cô|dì|cậu|mợ|thím|dượng|hàng xóm|bạn|đối tác|sếp|đồng nghiệp|người quen|grandmother|grandfather|grandma|grandpa|granny|granddad|grandparents|grandparent|grandson|granddaughter|grandchildren|grandchild|nephew|niece|boyfriend|girlfriend|parents|mom|dad|mum|sister|brother|daughter|son|mother|father|uncle|aunt|cousin|friend|partner|colleague|neighbor|neighbour|boss|roommate|landlord|tenant|爷爷|奶奶|外公|外婆|孙子|孙女|男朋友|女朋友|房东|室友|员工|客户|妹妹|弟弟|姐姐|哥哥|女儿|儿子|叔叔|阿姨|姑姑|朋友|同事|合伙人|邻居|老板|gồm|bao gồm|including|包括|lương|thu nhập|salary|income|工资|收入|tiền thuê|房租/i; /*tuViDuKien1200fix3: so nguoi khac bat ky chen giua nhan va so thi nhiem*/
+ var nhiemRe=/học phí|tuition|学费|em gái|em trai|chị gái|anh trai|con gái|con trai|chú|bác|cô|dì|cậu|mợ|thím|dượng|hàng xóm|bạn|đối tác|sếp|đồng nghiệp|người quen|người ở ghép|người sống cùng|người ở cùng|bạn ở ghép|ở ghép|trợ lý|grandmother|grandfather|grandma|grandpa|granny|granddad|grandparents|grandparent|grandson|granddaughter|grandchildren|grandchild|nephew|niece|boyfriend|girlfriend|parents|mom|dad|mum|sister|brother|daughter|son|mother|father|uncle|aunt|cousin|friend|partner|colleague|neighbor|neighbour|boss|roommate|landlord|tenant|housemate|flatmate|assistant|spouse|auntie|nana|supervisor|lodger|subtenant|爷爷|奶奶|外公|外婆|孙子|孙女|男朋友|女朋友|房东|室友|合租人|同住人|助理|员工|客户|妹妹|弟弟|姐姐|哥哥|女儿|儿子|叔叔|阿姨|姑姑|朋友|同事|合伙人|邻居|老板|gồm|bao gồm|including|包括|lương|thu nhập|salary|income|工资|收入|tiền thuê|房租/i; /*tuViDuKien1200fix3: so nguoi khac bat ky chen giua nhan va so thi nhiem*/
  var chuaBietRe=/chưa biết|chưa rõ|không biết|chưa tính|chưa nắm|unknown|not sure|don't know|do not know|不知道|不清楚|未定|还没算/i;
  var mySach1200={own:1,monthly:1,current:1,present:1,existing:1,total:1,overall:1,combined:1,annual:1,yearly:1,weekly:1,daily:1,regular:1,usual:1,normal:1,average:1,estimated:1,expected:1,personal:1,private:1,household:1,living:1,basic:1,essential:1,necessary:1,recurring:1,ongoing:1,minimum:1,maximum:1,new:1,old:1,main:1,house:1,home:1,apartment:1,flat:1,room:1,shop:1,store:1,business:1,office:1,savings:1,saving:1,salary:1,income:1,earnings:1,money:1,budget:1,contribution:1,investment:1,capital:1,fund:1,funds:1,expense:1,expenses:1,cost:1,costs:1,payment:1,loan:1,debt:1,account:1,plan:1,option:1,decision:1,job:1,work:1,career:1,life:1,situation:1,case:1,question:1,matter:1,name:1,age:1,chart:1,reading:1,fixed:1,rent:1,lease:1,contract:1,deposit:1,revenue:1,profit:1,share:1,portion:1,part:1,amount:1,price:1,bill:1,bills:1,utilities:1,food:1};
  function myNguoiKhac1200(str){var re=/\bmy\s+([a-z][a-z'-]*)/gi,mm;while((mm=re.exec(String(str||"")))!==null){if(!mySach1200[mm[1].toLowerCase()])return true;}return false;} /*tuViDuKien1200fix5: my + bat ky danh tu nao ngoai tu khong-phai-nguoi la chu the nguoi khac (my housemate/spouse/auntie/supervisor/caretaker...), khong va danh sach nguoi tung vong*/
+ var woSach1200=/^(?:房租|固定支出|固定开支|工资|收入|存款|积蓄|工作|事业|生意|店铺|店|房子|房屋|计划|方案|资金|投资|出资|年龄|名字|情况|问题|钱|每月|现在|目前|总共)/;
+ function woNguoiKhac1200(str){var re=/我的([\u4e00-\u9fff]{1,4})/g,mm;while((mm=re.exec(String(str||"")))!==null){if(!woSach1200.test(mm[1]))return true;}return false;} /*tuViDuKien1200fix6: wo de + bat ky danh tu nao ngoai tu khong-phai-nguoi la nguoi khac (wo de hezuoren/zhuli/baomu...), nhu en my + nguoi, khong va danh sach nguoi*/
  function nguoiKhacTruocNhan(before,after,kw){ /*tuViDuKien1200fix3: nguyen tac chi nhan chi khi chu the khach ro; nguoi khac bat ky (than thich xa, ban, doi tac, hang xom, sep, uncle/friend/partner, 叔叔/朋友...) dung truoc nhan trong cung cau, ke ca dang xa, thi loai, khong thanh chi cua khach; chi reset khi chu the khach con/minh/toi/my/我的 dung sau nguoi khac va sat nhan, hoac nhan + cua con/minh/toi ro rang, ba tieng*/
-  /*tuViDuKien1200fix4: my grandmother/grandfather/grandma fixed costs/rent la chi cua ba/ong, khong phai chi khach; vi bounded khong bat co/ong/ho trong cong/hoc*/ var relSrc="(?:^|[\\s,.;:!?，。；、(])(?:em gái|em trai|chị gái|anh trai|con gái|con trai|chị họ|anh họ|em họ|anh rể|chị dâu|em rể|em dâu|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|con rể|con dâu|ông nội|bà nội|ông ngoại|bà ngoại|hàng xóm|bạn thân|bạn học|bạn bè|bạn|đối tác|đồng nghiệp|sếp|giám đốc|trưởng nhóm|đồng đội|người yêu|người quen|người ta|chủ nhà|trưởng phòng|quản lý|nhân viên|khách hàng|họ hàng|bố|mẹ|cha|vợ|chồng|chú(?!\\s*ý)|bác|cô(?!\\s*đơn)|dì|cậu|mợ|thím|dượng|ông|bà|cháu|họ|nó|anh ấy|chị ấy|ông ấy|bà ấy|cậu ấy|cô ấy|chú ấy|dì ấy|bác ấy)(?=[\\s,.;:!?，。；、]|$)|\\b(?:grandmother|grandfather|grandma|grandpa|granny|granddad|grandparents|grandparent|grandson|granddaughter|grandchildren|grandchild|mother-in-law|father-in-law|sister-in-law|brother-in-law|son-in-law|daughter-in-law|stepmother|stepfather|stepbrother|stepsister|stepson|stepdaughter|sister|brother|daughter|son|mother|father|parents|parent|mom|dad|mum|mama|papa|wife|husband|boyfriend|girlfriend|fiance|fiancee|nephew|niece|child|children|kids|kid|uncle|aunt|cousin|friend|partner|colleague|coworker|co-worker|neighbor|neighbour|boss|manager|employee|employer|customer|client|roommate|landlord|tenant|classmate|he|she|they|him|her|his|hers|their|theirs|someone|somebody)\\b|妹妹|弟弟|姐姐|哥哥|女儿|儿子|母亲|父亲|妻子|丈夫|妈妈|爸爸|叔叔|阿姨|姑姑|舅舅|伯伯|婶婶|朋友|同事|合伙人|邻居|老板|同学|室友|房东|爷爷|奶奶|外公|外婆|孙子|孙女|侄子|侄女|表哥|表姐|表弟|表妹|堂哥|堂姐|堂弟|堂妹|姐夫|嫂子|妹夫|弟媳|岳父|岳母|公公|婆婆|亲戚|熟人|客户|员工|经理|他们|她们|他|她";
+  /*tuViDuKien1200fix4: my grandmother/grandfather/grandma fixed costs/rent la chi cua ba/ong, khong phai chi khach; vi bounded khong bat co/ong/ho trong cong/hoc*/ var relSrc="(?:^|[\\s,.;:!?，。；、(])(?:em gái|em trai|chị gái|anh trai|con gái|con trai|chị họ|anh họ|em họ|anh rể|chị dâu|em rể|em dâu|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|con rể|con dâu|ông nội|bà nội|ông ngoại|bà ngoại|hàng xóm|bạn thân|bạn học|bạn bè|bạn|đối tác|đồng nghiệp|sếp|giám đốc|trưởng nhóm|đồng đội|người yêu|người quen|người ở ghép|người sống cùng|người ở cùng|bạn ở ghép|bạn cùng phòng|người cùng phòng|trợ lý|người ta|chủ nhà|trưởng phòng|quản lý|nhân viên|khách hàng|họ hàng|bố|mẹ|cha|vợ|chồng|chú(?!\\s*ý)|bác|cô(?!\\s*đơn)|dì|cậu|mợ|thím|dượng|ông|bà|cháu|họ|nó|anh ấy|chị ấy|ông ấy|bà ấy|cậu ấy|cô ấy|chú ấy|dì ấy|bác ấy)(?=[\\s,.;:!?，。；、]|$)|\\b(?:grandmother|grandfather|grandma|grandpa|granny|granddad|grandparents|grandparent|grandson|granddaughter|grandchildren|grandchild|mother-in-law|father-in-law|sister-in-law|brother-in-law|son-in-law|daughter-in-law|stepmother|stepfather|stepbrother|stepsister|stepson|stepdaughter|sister|brother|daughter|son|mother|father|parents|parent|mom|dad|mum|mama|papa|wife|husband|boyfriend|girlfriend|fiance|fiancee|nephew|niece|child|children|kids|kid|uncle|aunt|cousin|friend|partner|colleague|coworker|co-worker|neighbor|neighbour|boss|manager|employee|employer|customer|client|roommate|landlord|tenant|housemate|flatmate|assistant|spouse|auntie|nana|supervisor|lodger|subtenant|classmate|he|she|they|him|her|his|hers|their|theirs|someone|somebody)\\b|妹妹|弟弟|姐姐|哥哥|女儿|儿子|母亲|父亲|妻子|丈夫|妈妈|爸爸|叔叔|阿姨|姑姑|舅舅|伯伯|婶婶|朋友|同事|合伙人|邻居|老板|同学|室友|合租人|同住人|助理|配偶|房东|爷爷|奶奶|外公|外婆|孙子|孙女|侄子|侄女|表哥|表姐|表弟|表妹|堂哥|堂姐|堂弟|堂妹|姐夫|嫂子|妹夫|弟媳|岳父|岳母|公公|婆婆|亲戚|熟人|客户|员工|经理|他们|她们|他|她";
   var poss=after.match(/^\s*của\s+([^\s,.;]+(?:\s+[^\s,.;]+)?)/i);
   if(poss){var pp=poss[1].toLowerCase();
    if(new RegExp("^(?:"+relSrc+")","i").test(pp))return true; /*tien thue nha cua con gai/chu/ban...: chi cua nguoi khac*/
@@ -1307,30 +1309,36 @@ function dhChi1200(low){ /*chi co dinh sach: so phai nam cung cau, gan dung nhan
   if(/^\s+of\s+mine\b/i.test(after))return false;
   if(/\bmy(?:\s+(?:own|monthly|current|present|existing|total|overall|combined|annual|yearly|weekly|daily|regular|usual|normal|average|estimated|expected|personal|private|household|living|basic|essential|necessary|recurring|ongoing|minimum|maximum|new|old|main|house|home))?\s*$/i.test(before))return false; /*tuViDuKien1200fix5: chi my rent/my fixed costs sat nhan (kem tinh tu sat nhan) moi reset thanh chi khach, du nguoi khac dung truoc trong cau*/
   if(/(?:^|[,;]\s*|\band\s+|\bbut\s+)i\s+(?:pay|am\s+paying|rent|live|cover|have)\b[^,;]{0,28}$/i.test(before))return false; /*tuViDuKien1200fix5: I pay/rent/live sat nhan la chu the khach reset, ke ca my wife/housemate and I pay rent*/
-  var relRe=new RegExp(relSrc,"gi"),m,lastEnd=-1;
-  while((m=relRe.exec(before))!==null){if(m[0]==="他"&&before.charAt(m.index-1)==="其")continue;lastEnd=m.index+m[0].length;}
+  if(/我的\s*$/.test(before))return false; /*tuViDuKien1200fix6: wo de sat nhan (wo de fangzu/guding) la chi khach reset, du hezuoren dung truoc trong cau*/
+  var relRe=new RegExp(relSrc,"gi"),m,lastEnd=-1,lastStart=-1; /*tuViDuKien1200fix6: nho vi tri nguoi khac de xet khach dung truoc cung/va gop chung*/
+  while((m=relRe.exec(before))!==null){if(m[0]==="他"&&before.charAt(m.index-1)==="其")continue;lastStart=m.index;lastEnd=m.index+m[0].length;}
   if(lastEnd>=0){
    var tail=before.slice(lastEnd);
    var conRe=/(^|[\s,;，；])(con|mình|tôi|tớ)(?=[\s,;，；]|$)/g,cm;
    while((cm=conRe.exec(tail))!==null){var at=lastEnd+cm.index+cm[1].length,pre=tail.slice(0,cm.index+cm[1].length);
     if(before.length-at>24)continue;
     if(/của\s*$/.test(pre))continue;
+    if(/(?:với|cùng)\s*$/.test(pre)&&!/(?:góp|dành|đóng|hùn|đầu tư)[^,;]*$/.test(pre))continue; /*tuViDuKien1200fix6: nguoi o ghep voi con / ban o ghep voi con, con la nguoi song cung chu khong phai chu the cua nhan thue nha, khong reset; em gai gop cung con thi van la gop chung cua khach*/
     if(cm.index>=8||/(?:,|;|，|；|\bvà\b|\bcòn\b|\bnhưng\b)\s*$/.test(pre))return false;}
+   if(/(^|[\s,;])(con|mình|tôi|tớ)\s+(?:cùng(?:\s+với)?|và|với)\s*$/i.test(before.slice(0,lastStart))&&/(?:góp|dành|đóng|hùn|đầu tư)[^,;]*,\s*$/.test(tail))return false; /*tuViDuKien1200fix6: con cung em gai gop 100, chi co dinh tran sau dau phay la chi khach, khong chan oan*/
    var emRe=/(^|[\s,;，；])em(?=\s+(?:thuê|đang|hiện|cũng|vẫn|thì|là|chi)\b)/g,em;
-   while((em=emRe.exec(tail))!==null){if(before.length-(lastEnd+em.index+em[1].length)<=24)return false;}
-   var myRe=/(^|[^a-zà-ỹ])(my|i)(?=[^a-zà-ỹ]|$)/gi,mm; /*tuViDuKien1200fix3: khong bat chu i trong noi/sai/hai lam chu the khach*/
-   while((mm=myRe.exec(tail))!==null){if(before.length-(lastEnd+mm.index+mm[1].length)<=20)return false;}
-   var zi=tail.lastIndexOf("我的");if(zi>=0&&before.length-(lastEnd+zi)<=12)return false;
-   var wo=tail.lastIndexOf("我");if(wo>=0&&before.length-(lastEnd+wo)<=8&&tail.charAt(wo+1)!=="妹"&&tail.charAt(wo+1)!=="姐")return false;
+   while((em=emRe.exec(tail))!==null){var emPre=tail.slice(0,em.index+em[1].length);
+    if(/(?:với|cùng)\s*$/.test(emPre))continue; /*tuViDuKien1200fix6: o ghep voi em dang song, em khong phai chu the nhan*/
+    if(before.length-(lastEnd+em.index+em[1].length)<=24)return false;}
+   if(/(?:^|[,;]\s*|\band\s+|\bbut\s+)i\s+(?:pay|am\s+paying|rent|cover|have)\b/i.test(tail))return false; /*tuViDuKien1200fix6: I chi reset khi la chu the tra/thue sat nhan (I pay/rent), khong reset vi housemate I live with*/
+   if(/(?:^|[\s,;])(?:and\s+|but\s+)?i\s*$/i.test(tail))return false; /*tuViDuKien1200fix6: sister and I + nhan rent la chu the chung cua khach*/
+   if(/我\s*$/.test(tail))return false; /*tuViDuKien1200fix6: wo sat nhan la chu the khach*/
+   if(/我[^，。；]{0,12}(?:出资|投入|投资|存了|存款)[^，。；]*[，；]\s*$/.test(tail))return false;
+   if(/我\s*(?:和|与|跟)\s*$/.test(before.slice(0,lastStart))&&/(?:出资|投入|投资|存了|存款)[^，。；]*[，；]\s*$/.test(tail))return false; /*tuViDuKien1200fix6: wo he meimei yiqichuzi, guding tran sau dau phay la chi khach*/ /*tuViDuKien1200fix6: wo he meimei yiqichuzi, guding tran sau dau phay la chi khach; hezuoren gen wo zhu thi khong reset*/
    return true;
   }
-  if(myNguoiKhac1200(before))return true; /*tuViDuKien1200fix5: my + danh tu nguoi bat ky truoc nhan tran rent/fixed costs thi nhiem, khong thanh chi khach; xet sau vong rel de giu reset cu my grandmother/wife and I pay rent*/
+  if(myNguoiKhac1200(before)||woNguoiKhac1200(before))return true; /*tuViDuKien1200fix6: wo de hezuoren/zhuli truoc nhan tran cung nhiem nhu my housemate*/ /*tuViDuKien1200fix5: my + danh tu nguoi bat ky truoc nhan tran rent/fixed costs thi nhiem, khong thanh chi khach; xet sau vong rel de giu reset cu my grandmother/wife and I pay rent*/
   if(/的\s*$/.test(before)&&!/我的\s*$/.test(before))return true; /*X的房租/固定支出, X khong phai 我: chi cua nguoi khac ke ca ten rieng ngoai danh sach*/
   if(/'s\s*$/.test(before))return true; /*John's rent/partner's rent: so huu nguoi khac ngoai danh sach*/
   /*chu the la khong ro: doan truoc nhan con chu noi dung khong phai khach/y dinh khach/viec A-B/tien khach thi loai, khong doan la chi cua khach*/
   var segs=before.split(/[,;，；、]|\s+(?:và|còn|nhưng|and|but)\s+/i);
   for(var si=0;si<segs.length;si++){var seg=segs[si].trim();if(!seg)continue;
-   if(/(^|[\s,;])(con|mình|tôi|tớ)(?=[\s,;]|$)/.test(seg)||/(^|[\s,;])em(?=\s+(?:thuê|đang|hiện|cũng|vẫn|thì|là|chi)\b|\s*$)/.test(seg)||/(^|[^a-zà-ỹ])(my|i)(?=[^a-zà-ỹ]|$)/i.test(seg)||seg.indexOf("我")>=0)continue;
+   if(/^(con|mình|tôi|tớ)(?=[\s,;]|$)/.test(seg)||/^em(?=\s+(?:thuê|đang|hiện|cũng|vẫn|thì|là|chi)\b|\s*$)/.test(seg)||/^(?:công việc|việc làm|lương|thu nhập|nhà|cửa hàng|quán|tiền|khoản|chi phí)\s+của\s+(?:con|mình|tôi|tớ)\b/.test(seg)||/^(i|my)\b/i.test(seg)||(/\bmy\s+([a-z][a-z'-]*)/i.test(seg)&&!myNguoiKhac1200(seg))||/^我/.test(seg))continue; /*tuViDuKien1200fix6: chu the khach phai dung dau doan hoac cua con gan vat/my + tu sach; con trong nguoi o ghep voi con, I trong housemate I live with, wo trong gen wo hezu de ren khong phai chu the cua nhan*/
    if(/(đường\s*[ab]|option\s*[ab]|path\s*[ab]|方案\s*[ab]|dành|tiết kiệm|góp|vốn|lương|thu nhập|saved|savings|contribute|invest|salary|income|存款|存了|积蓄|出资|投入|投资|工资|收入)/i.test(seg))continue;
    if(/^(định|muốn|dự định|mở|khai trương|kinh doanh|bắt đầu|chuyển việc|đi làm|plan|want|open|start|打算|想|开店|开业|创业|开始)/i.test(seg))continue;
    var seg2=seg.replace(/triệu|tỷ|million|billion|万|亿|hiện tại|hiện|đang|vẫn|cũng|thì|là|mỗi tháng|hằng tháng|tổng|tiền|chi phí|khoản|mức|giá|the|a|an|this|monthly|current|total|house|home|fixed|每個月|每个月|每月|现在|目前|总共|的/gi," ").replace(/[0-9.,\/\-:：%]/g," ").trim();
@@ -1338,6 +1346,22 @@ function dhChi1200(low){ /*chi co dinh sach: so phai nam cung cau, gan dung nhan
   }
   return false;
  }
+ function nguoiKhacSauSo1200(rest){ /*tuViDuKien1200fix6: nguoi huong khoan chi dung sau so trong cung menh de (rent is 5 million a month for my assistant, tien thue nha 5 trieu cho nguoi o ghep, fangzu 500 wan gei wode hezuoren) thi khoan ay la cua nguoi khac, khong thanh chi khach; chi xet cum cho/for/gei/cua/of gan nguoi, dung truoc nhan/hoc phi khac de khong bat khoan rieng sau dau phay*/
+  var cut=rest.search(/học phí|tuition|学费|chi cố định|fixed costs?|固定支出|固定开支|tiền thuê|thuê nhà|\brent\b|房租/i);
+  var seg=cut>=0?rest.slice(0,cut):rest;
+  var m1=seg.match(/\bfor\s+my\s+([a-z][a-z'-]*)/i);
+  if(m1&&!mySach1200[m1[1].toLowerCase()])return true;
+  var m2=seg.match(/\bfor\s+(?:the\s+([a-z][a-z'-]*)|(her|him|them))\b/i);
+  if(m2&&(m2[2]||!/^(?:month|year|week|day|house|home|shop|store|business|office|room|flat|apartment|lease|contract)$/i.test(m2[1])))return true;
+  var m4=seg.match(/\bfor\s+([a-z][a-z'-]*)/i);
+  if(m4&&!/^(?:my|the|a|an|me|us|myself|month|year|week|day|house|home|shop|store|business|office|room|flat|apartment|lease|contract|rent|now|today|example|instance|sure|free|living|running|operating)$/i.test(m4[1])&&!/ing$/i.test(m4[1]))return true; /*tuViDuKien1200fix6: rent is 5 for John/Lan, nguoi huong la ten rieng sau so cung khong thanh chi khach*/
+  var m3=seg.match(/\bof\s+my\s+([a-z][a-z'-]*)/i);
+  if(m3&&!mySach1200[m3[1].toLowerCase()])return true;
+  if(/(?:^|[\s,;])(?:cho|của)\s+(?:người|em gái|em trai|chị gái|anh trai|con gái|con trai|bạn|vợ|chồng|chú|bác|cô|dì|cậu|mợ|thím|dượng|đối tác|đồng nghiệp|sếp|hàng xóm|trợ lý|bố|mẹ|cha|ông|bà|cháu|họ|nó)(?=[\s,.;]|$)/i.test(seg))return true;
+  if(/给\s*(?:他|她|他们|她们|合租人|同住人|室友|妹妹|弟弟|姐姐|哥哥|朋友|同事|合伙人|助理)/.test(seg))return true;
+  if(woNguoiKhac1200(seg)&&/给|是/.test(seg))return true;
+  if(/是\s*(?:我的?)?(?:合租人|同住人|室友|妹妹|弟弟|姐姐|哥哥|朋友|同事|合伙人|助理|他|她)[^，。；]{0,4}的/.test(seg))return true;
+  return false;}
  function scan(kwRe,ten){
   var re=new RegExp(kwRe.source,"gi"),m,seen=false,nhiem=false;
   while((m=re.exec(t))!==null){seen=true;
@@ -1345,8 +1369,11 @@ function dhChi1200(low){ /*chi co dinh sach: so phai nam cung cau, gan dung nhan
    var after=cl.text.slice(kwEnd),before=cl.text.slice(0,kwStart);
    if(nguoiKhacTruocNhan(before,after,m[0])){nhiem=true;continue;} /*tuViDuKien1200fix3*/ /*tuViDuKien1200fix2: nguoi than trong menh de truoc nhan, ke ca dang xa, khong phai chi cua khach, khong lay so sau nhan*/
    var na=dhSoTienCau1200(after);
-   if(na&&!nhiemRe.test(na.between)&&!chuaBietRe.test(na.between)&&!myNguoiKhac1200(na.between))return{chi:na.v,ten:ten,seen:true,nhiem:false}; /*tuViDuKien1200fix5: rent for my + nguoi bat ky chen giua nhan va so thi nhiem*/
-   if(na&&(nhiemRe.test(na.between)||chuaBietRe.test(na.between)||myNguoiKhac1200(na.between)))nhiem=true;
+   var naNhiem=!!(na&&(nhiemRe.test(na.between)||chuaBietRe.test(na.between)||myNguoiKhac1200(na.between)||woNguoiKhac1200(na.between)));
+   if(na&&!naNhiem){var amtLen=(after.slice(na.index).match(/^(\d+(?:[.,]\d+)?)\s*(tỷ|triệu|tr|billion|million|亿|万)/i)||[""])[0].length;
+    if(nguoiKhacSauSo1200(after.slice(na.index+amtLen)))naNhiem=true;} /*tuViDuKien1200fix6: for my assistant/cho nguoi o ghep/gei hezuoren dung sau so van nhiem, khong chot A/B bang chi nguoi khac*/
+   if(na&&!naNhiem)return{chi:na.v,ten:ten,seen:true,nhiem:false}; /*tuViDuKien1200fix5: rent for my + nguoi bat ky chen giua nhan va so thi nhiem*/
+   if(naNhiem)nhiem=true;
    if(!na&&chuaBietRe.test(after))nhiem=true;
    var nb=null,nbRe=/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu|tr|billion|million|亿|万)/gi,nm;
    while((nm=nbRe.exec(before))!==null)nb={m:nm,index:nm.index};
