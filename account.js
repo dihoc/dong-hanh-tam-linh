@@ -744,12 +744,12 @@
       '<label>Giờ sinh của con</label>' +
       '<div style="display:flex;gap:8px;align-items:center"><input type="text" id="profHour" aria-label="Giờ sinh của con (0 đến 23 giờ)" inputmode="numeric" data-kk0408="1" enterkeyhint="next" maxlength="2" placeholder="Giờ (0–23)" style="flex:1;min-width:0;box-sizing:border-box" autocomplete="off" data-kk0143="1">' +
       '<input type="text" id="profMinute" aria-label="Phút sinh của con (0 đến 59 phút)" inputmode="numeric" data-kk0408="1" enterkeyhint="done" maxlength="2" placeholder="Phút" style="flex:1;min-width:0;box-sizing:border-box" autocomplete="off" data-kk0143="1"></div>' +
-      '<label style="display:block;margin:10px 0;font-size:17px"><input type="checkbox" id="profHourUnknown" style="width:auto;margin-right:10px">Con chưa biết giờ sinh</label>' +
+      '<label style="display:flex;align-items:center;gap:10px;min-height:52px;margin:10px 0;font-size:17px;cursor:pointer" data-kk0743="1"><input type="checkbox" id="profHourUnknown" style="width:28px;height:28px;flex:0 0 auto;margin:0">Con chưa biết giờ sinh</label>' +
       '<p class="note" style="background:#fff7e0;border:1px solid #d9a94f;border-radius:7px;padding:12px 14px;color:#2b2118">Chưa biết giờ sinh thì thầy <b>chưa lập lá số</b> cho con được, vì thiếu giờ lập ra sẽ sai. Con tìm giúp thầy nhé: xem <b>giấy chứng sinh</b> (thường ghi giờ), hỏi <b>mẹ hoặc người có mặt lúc con sinh</b>, hoặc nhớ lại lúc đó <b>sáng hay tối, gần bữa cơm nào</b> rồi sang trang Hỏi thầy, bấm “Ngày giờ sinh của con” kể thầy nghe, thầy thu hẹp dần giúp con. Con đừng đoán giờ nhé.</p>' +
       '<label for="profPlace">Nơi con sinh (tỉnh, thành hoặc nước)</label><input type="text" id="profPlace" enterkeyhint="done" data-kk0343="1" maxlength="80" data-kk0438="1" placeholder="Ví dụ: Hà Nội" style="width:100%;box-sizing:border-box" autocomplete="off" data-kk0143="1">' +
       '<label id="profGenderLabel">Con là</label><div role="radiogroup" aria-labelledby="profGenderLabel" style="display:flex;gap:18px;margin:6px 0 4px;font-size:17px">' + /*kiemKhach1222-2143*/
-      '<label><input type="radio" name="profGender" value="nam" style="width:auto;margin-right:8px">Nam</label>' +
-      '<label><input type="radio" name="profGender" value="nu" style="width:auto;margin-right:8px">Nữ</label></div>' +
+      '<label style="display:flex;align-items:center;gap:8px;min-height:52px;cursor:pointer" data-kk0743="1"><input type="radio" name="profGender" value="nam" style="width:28px;height:28px;flex:0 0 auto;margin:0">Nam</label>' +
+      '<label style="display:flex;align-items:center;gap:8px;min-height:52px;cursor:pointer" data-kk0743="1"><input type="radio" name="profGender" value="nu" style="width:28px;height:28px;flex:0 0 auto;margin:0">Nữ</label></div>' +
       '<p id="profBirthMsg" aria-live="polite" style="min-height:24px;margin:6px 0 0;font-weight:700"></p>' +
       '<button type="button" class="btn" id="profSave">Lưu hồ sơ</button></details>' +
       '<details><summary>Mã mời bạn bè của con</summary>' +
