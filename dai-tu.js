@@ -49,7 +49,7 @@ function dhHuaTra1314(text){
   if(verb==="还"&&/^款/.test(between))continue;
   if(/^(hứa|promis|承诺|答应)/.test(verb)&&/^(trả lời|reply)/.test(between.trim()))continue;
   var amtStart=m.index+m[0].indexOf(amtRaw);
-  var payer=payerOf(m.index,p.promise);
+  var payer=payerOf(m.index,p.promise);if(p.promise&&/^\s*cho\s+(con|mình|tôi)(?=[\s,;:.!?]|$)/.test(between)&&!/(^|[\s,;.])(con|mình|tôi)\s+$/.test(t.slice(Math.max(0,m.index-12),m.index)))payer="other";/*khachThuLuan1358chonNgay*/
   if(payer==="self")continue; /*con tra/hua tra la khoan con phai tra, khong phai tien hua nhan*/
   var amount=parseFloat(amtRaw.replace(",","."));
   if(unit==="tỷ"||unit==="billion")amount*=1000;else if(unit==="亿")amount*=100;else if(unit==="万")amount*=0.01;
@@ -70,6 +70,7 @@ function dhHuaTra1314(text){
  return cands[0];
 }
 function dhHuaHopLe1314(hp,gop){return!!(hp&&hp.amount!=null&&hp.amount>0&&hp.period&&hp.payerKnown&&!hp.ambiguous&&!(hp.period==="once"&&gop!=null&&hp.amount<gop));}
+try{window.dhHuaTra1314=dhHuaTra1314;window.dhHuaHopLe1314=dhHuaHopLe1314;}catch(_e1358){}/*khachThuLuan1358chonNgay*/
 function dhHuaThieu1314(hp,gop,lang){
  var out=[];if(!hp)return out;
  var L={vi:{amt:"số tiền hứa trả/chia rõ ràng, không phải một khoảng mơ hồ",ky:"kỳ hứa trả/chia (một lần, mỗi tháng, mỗi quý, mỗi năm hay mỗi tuần)",ai:"ai là người hứa trả/chia khoản ấy, phía bên kia hay chính con",conLai:"phần vốn còn lại sau khoản trả/chia một lần ấy sẽ được trả/chia thế nào, kỳ nào"},
@@ -460,8 +461,8 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);var tenChi="chi cố định";
  if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
- var _hp1314=dhHuaTra1314(s);
- if(_hp1314&&!dhHuaHopLe1314(_hp1314,gop)&&!(typeof kind!=="undefined"&&kind==="nha"))return null; /*tuViHoanVon1314: thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi khong chot A/B theo so dien bua*/
+ var _hp1314=(typeof dhHuaTra1314==="function"?dhHuaTra1314(s):null);/*khachThuLuan1358chonNgay*/
+ if(_hp1314&&!(typeof dhHuaHopLe1314==="function"&&dhHuaHopLe1314(_hp1314,gop))&&!(typeof kind!=="undefined"&&kind==="nha"))return null; /*tuViHoanVon1314: thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi khong chot A/B theo so dien bua*/
  var hua=_hp1314&&_hp1314.amount?_hp1314.amount:0;
  var huaKyTxt=_hp1314&&_hp1314.label?_hp1314.label:"mỗi tháng";
  var huaThangEq=_hp1314?_hp1314.monthlyEq:0;
