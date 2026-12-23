@@ -168,7 +168,7 @@ try{window.dhHuaThieu1314=dhHuaThieu1314;window.dhHoiThayThieu1418=dhHoiThayThie
 function dhGoCauSaiKy1442(story,text){/*hoanVon1518: bien so + tung menh de, chi sua dung cau khoan hoan von, thue/luong/chi/hoc phi giu nguyen*/
  try{
   var hp=(typeof dhHuaTra1314==="function")?dhHuaTra1314(story):((typeof window!=="undefined"&&window.dhHuaTra1314)?window.dhHuaTra1314(story):null);
-  if(!hp||!hp.period||hp.period==="month"||hp.amount==null||!(hp.amount>0))return text;
+  if(!hp||!hp.period||hp.amount==null||!(hp.amount>0))return text; /*hoanVon1724: ky hua thang cung sua cau sai ky chieu nguoc*/
   var fmt=function(x){return String(Math.round(x*10)/10).replace(".",",");};
   var amtRe="(?<![0-9.,])0*"+fmt(hp.amount).replace(",","[.,]")+"(?:[.,]0+)?";
   var gopM=String(story||"").match(/(?:góp|hùn|đóng|nộp|đầu tư|contribute|invest|put in|出资|投入|投资)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|triệu|billion|million|亿|万)/i);
@@ -176,50 +176,67 @@ function dhGoCauSaiKy1442(story,text){/*hoanVon1518: bien so + tung menh de, chi
   if(gopM){gop=parseFloat(gopM[1].replace(",","."));if(/tỷ|billion/i.test(gopM[2]))gop*=1000;else if(gopM[2]==="亿")gop*=100;else if(gopM[2]==="万")gop*=0.01;}
   var dungThang=(hp.monthlyEq&&gop)?gop/hp.monthlyEq:null;
   var kyVi=hp.label||"một lần";
-  var kyEn={once:"one time",quarter:"every quarter",year:"every year",week:"every week"}[hp.period];
-  var kyZh={once:"一次",quarter:"每季度",year:"每年",week:"每周"}[hp.period];
+  var kyEn={once:"one time",month:"every month",quarter:"every quarter",year:"every year",week:"every week"}[hp.period];
+  var kyZh={once:"一次",month:"每月",quarter:"每季度",year:"每年",week:"每周"}[hp.period];
   var amtZh="(?<![0-9])0*"+String(Math.round(hp.amount*100))+"(?:[.,]0+)?";
   function suaMenhDe(seg){
    if(!seg||/^\s*$/.test(seg))return seg;
    var low=seg.toLowerCase();
-   var huaRo=/(hứa|cam kết|hoàn vốn|hoàn đủ|thu hồi|nhận đủ|chia lợi nhuận|chia đều lợi nhuận|phần chia là|promis|guarantee|pledge|commitment|commits|vows|assures|dividend|payout|payback|承诺|保证|答应|担保|合伙人(?:承诺|每月还|每个月还|按月还|每月支付|每个月支付|按月支付|分红)|分红|回本|收回本金)/.test(low)||/shares?\b[^.;]{0,24}equally/.test(low);
+   var huaRo=/(hứa|cam kết|hoàn|thu hồi|chuyển về|trả về|nhận đủ|chia lợi nhuận|chia đều lợi nhuận|phần chia là|promis|guarantee|pledge|commitment|commits|vows|assures|dividend|payout|payback|repayment|remittance|coming back|承诺|保证|答应|担保|合伙人(?:承诺|每月还|每个月还|按月还|每月支付|每个月支付|按月支付|分红)|分红|回款|退回|转回|还款|回本|收回本金)/.test(low)||/shares?\b[^.;]{0,24}equally/.test(low);
    var khoanKhac=/(lương|thu nhập|chi cố định|chi phí|chi tiêu|tiền thuê|thuê nhà|tiền nhà|tiền điện|tiền nước|tiền ăn|bảo hiểm|trả góp|ngân hàng|vay|nợ|phần dư|còn dư|học phí|salary|income|rent|tuition|expenses|bills|insurance|loan|工资|收入|房租|学费|生活费|电费|水费|保险|贷款)/.test(low);
-   var amtThang=new RegExp(amtRe+"\\s*(?:triệu|million)[^.;]{0,20}?(?:mỗi tháng|một tháng|hằng tháng|hàng tháng|per month|a month|each month|every month|monthly)").test(low)
-     ||new RegExp("(?:mỗi tháng|một tháng|hằng tháng|hàng tháng|per month|each month|every month)[^.;]{0,40}?"+amtRe+"\\s*(?:triệu|million)").test(low)
-     ||new RegExp("(?:每月|每个月|按月)\s*[还分]?\s*"+amtZh+"\\s*万|"+amtZh+"\s*万\s*(?:每月|每个月|按月)").test(seg);
+   var KY21={month:{vi:"mỗi một tháng|mỗi 1 tháng|mỗi tháng|một tháng|hằng tháng|hàng tháng|\\/\\s*tháng",en:"per month|each and every month|each month|every month|a month|monthly|\\/\\s*month",zh:"每月|每个月|按月"},
+    quarter:{vi:"mỗi quý|một quý|hằng quý|hàng quý|theo quý|\\/\\s*quý",en:"per quarter|each quarter|every quarter|a quarter|quarterly|\\/\\s*quarter",zh:"每季度|每个季度|按季度|每季"},
+    year:{vi:"mỗi năm|một năm|hằng năm|hàng năm|\\/\\s*năm",en:"per year|each year|every year|a year|annually|yearly|\\/\\s*year",zh:"每年|按年"},
+    week:{vi:"mỗi tuần|một tuần|hằng tuần|hàng tuần|\\/\\s*tuần",en:"per week|each week|every week|a week|weekly|\\/\\s*week",zh:"每周|每个星期|每星期|按周"}};
+   var saiKy21=Object.keys(KY21).filter(function(k){return k!==hp.period;});
+   var amtSaiKy21=saiKy21.some(function(k){var p=KY21[k];
+     return new RegExp(amtRe+"\\s*(?:triệu|million)[^.;]{0,20}?(?:"+p.vi+"|"+p.en+")").test(low)
+       ||new RegExp("(?:"+p.vi+"|"+p.en+")[^.;]{0,40}?"+amtRe+"\\s*(?:triệu|million)").test(low)
+       ||new RegExp("(?:"+p.zh+")\\s*(?:[还分]|支付)?\\s*"+amtZh+"\\s*万|"+amtZh+"\\s*万\\s*(?:"+p.zh+")").test(seg);});
+   var amtThang=amtSaiKy21; /*hoanVon1724: so tien hua gan cum ky sai bat ky chieu (hua quy viet thang, hua thang viet quy/nam/tuan) deu la cau sai ky*/
    var nghiaVu=/(phải trả|phải đóng|to pay|have to pay|must pay|要还|必须还|得还)/.test(low);
    var chuTheKhac=/(đối tác|bạn thân|bạn|bên kia|người góp vốn cùng|anh ấy|chị ấy|partner|friend|he|she|合伙人|朋友|对方|他|她)\s*(?:sẽ\s*|will\s+(?:be\s+)?|会\s*)?(?:trả|chia|paying|pays|pay|shares|share|每月还|每个月还|按月还|会每月还|还|分)\s*(?:cho con\s*|to me\s*)?(?=[0-9]|mỗi|per month|each month|every month|monthly|每月|每个月|按月)/.test(low);
    var chiaChiPhi=/(chia đều|chia đôi|分摊)/.test(low)||/shares?\b[^.;]{0,24}equally/.test(low);
    var danhTuM1709=low.match(/(?:tiền|khoản|phần)\s+(?:trả(?!\s*góp)|chia|hoàn\s*vốn|thanh\s*toán)\s+(?:của|từ)\s+(?:đối\s*tác|bên\s*kia|bạn(?:\s*thân)?|anh\s*ấy|chị\s*ấy|người\s+góp\s*vốn\s+cùng|em\s*gái|em\s*trai|chị\s*gái|anh\s*trai|chị\s*họ|anh\s*họ|em\s*họ|anh\s*rể|chị\s*dâu|em\s*rể|em\s*dâu)|(?:tiền|khoản|phần)\s+(?:đối\s*tác|bên\s*kia|bạn(?:\s*thân)?|anh\s*ấy|chị\s*ấy)\s+(?:trả|chia|thanh\s*toán)(?=[\s,;:.!?]|$)|\b(?:my\s+)?(?:partner|friend|colleague|coworker|he|she)(?:'s|’s)\s+(?:monthly\s+)?(?:payment|share|payout|dividend)\b|\b(?:the\s+)?(?:payment|share|payout|dividend)\s+from\s+(?:my\s+)?(?:partner|friend|colleague|coworker|him|her|them)\b|(?:合伙人|对方|朋友|同事)的(?:还款|支付|分红|付款)|(?:合伙人|对方|朋友|同事)(?:支付|还|分红)的(?:金额|款项|钱)/); /*hoanVon1709: danh tu khoan tra/chia cua ben kia (tien tra cua doi tac la 3 trieu moi thang / partner's payment is 3 million per month / hehuoren de huankuan shi mei yue 300 wan) la khoan hoan von sua dung ky; tien thue/luong/tra gop/thue cua doi tac/partner's rent payment/hehuoren de fangzu khong khop mau nay nen giu nguyen*/
-   var veHua=huaRo||(amtThang&&!!danhTuM1709)||(amtThang&&!khoanKhac&&chuTheKhac&&/(trả|chia|pay|share|还|分)/.test(low));
+   var benKia21=low.match(/(đối\s*tác|bên\s*kia|bạn(?:\s*thân)?|anh\s*ấy|chị\s*ấy|người\s+góp\s*vốn\s+cùng|em\s*gái|em\s*trai|chị\s*gái|anh\s*trai|chị\s*họ|anh\s*họ|em\s*họ|anh\s*rể|chị\s*dâu|em\s*rể|em\s*dâu|partner|friend|colleague|coworker|合伙人|对方|朋友|同事)/);
+   var chuyenTien21=/(hoàn|chuyển\s*về|trả\s*về|thu\s*hồi|trả(?!\s*góp|\s*lời)|chia|thanh\s*toán|repayment|remittance|coming\s+back|payback|pay\s*back|payment|payout|dividend|回款|退回|转回来|转回|还款|支付|分红|付款)/.test(low);
+   var nghiaVuIdx21=low.search(/(phải\s+(?:trả|đóng)|must\s+pay|have\s+to\s+pay|要还|必须还|得还)/);
+   var khoanBenKia21=!!(benKia21&&amtSaiKy21&&(chuyenTien21||danhTuM1709||/(?:tiền|khoản|phần|số\s*tiền|amount|sum|金额|款项|钱)/.test(low))&&!(nghiaVuIdx21>=0&&nghiaVuIdx21<benKia21.index));
+   var veHua=huaRo||khoanBenKia21||(amtThang&&!!danhTuM1709)||(amtThang&&!khoanKhac&&chuTheKhac&&/(trả|chia|pay|share|还|分)/.test(low)); /*hoanVon1724: khoan tien tu ben kia gan so tien hua + ky sai la hoan von bat ke danh tu (khoan hoan/hoan lai/chuyen ve/tra ve/repayment/remittance/coming back/hui kuan/tui hui/zhuan hui lai); dau khoan thue/luong giu nguyen o rao candidate duoi*/
    if(chiaChiPhi&&!/(lợi nhuận|profit|分红)/.test(low))veHua=false;
    if(!veHua)return seg;
    /*hoanVon1518 vong3: chon match gan dong tu hua ro nhat, khong thay theo thu tu mau*/
    var explicitIdx=low.search(/(hứa|cam kết|promis|guarantee|pledge|commitment|commits|vows|assures|承诺|保证|答应|担保|合伙人|chia đều lợi nhuận|shares?\b[^.;]{0,24}equally|分红)/);
-   if(danhTuM1709&&(explicitIdx<0||danhTuM1709.index<explicitIdx))explicitIdx=danhTuM1709.index; /*hoanVon1709: neo chon match vao danh tu khoan tra, giua danh tu va so co thue/luong/hoc phi thi loai candidate nhu ho tro thue*/
+   var neo21=danhTuM1709?danhTuM1709.index:(benKia21?benKia21.index:-1);
+   if(neo21>=0&&(explicitIdx<0||neo21<explicitIdx))explicitIdx=neo21; /*hoanVon1724: neo chon match vao ben kia/danh tu khoan, giua neo va so co thue/luong/hoc phi thi loai candidate nhu ho tro thue*/
    var verbIdx=explicitIdx>=0?explicitIdx:low.search(/(trả|chia|pay|share|还|分)/);
-   var pats=[
-    {re:new RegExp("(tháng nào)([^.;]{0,60}?"+amtRe+"\\s*triệu)","gi"),
-     build:function(m){return (hp.period==="quarter"?"Quý nào":hp.period==="year"?"Năm nào":hp.period==="week"?"Tuần nào":"Một lần")+m[2];}},
-    {re:new RegExp("("+amtRe+"\\s*triệu[^.;]{0,16}?)(?:mỗi một tháng|mỗi 1 tháng|mỗi tháng|một tháng|hằng tháng|hàng tháng|\\/\\s*tháng)","gi"),
-     build:function(m){return m[1]+kyVi;}},
-    {re:new RegExp("(?:mỗi tháng|một tháng|hằng tháng|hàng tháng)([^.;]{0,80}?"+amtRe+"\\s*triệu)","gi"),
-     guard:function(m){return /(thuê|lương|học phí|chi phí|chi tiêu)/.test(m[1].toLowerCase());},
-     build:function(m){return (/^[A-ZÀ-Ỹ]/.test(m[0])?kyVi.charAt(0).toUpperCase()+kyVi.slice(1):kyVi)+m[1];}},
-    {re:new RegExp("("+amtRe+"\\s*million[^.;]{0,16}?)(?:per month|a month|each and every month|each month|every month|monthly|\\/\\s*month)","gi"),
-     build:function(m){return m[1]+kyEn;}},
-    {re:new RegExp("(?:per month|each and every month|each month|every month|monthly)([^.;]{0,80}?"+amtRe+"\\s*million)","gi"),
-     guard:function(m){return /(rent|salary|tuition|expenses|bills)/.test(m[1].toLowerCase());},
-     build:function(m){return (/^[A-Z]/.test(m[0])?kyEn.charAt(0).toUpperCase()+kyEn.slice(1):kyEn)+m[1];}},
-    {re:new RegExp("(?:每月|每个月|按月)\\s*(都)?\\s*([还分]|支付)?\\s*("+amtZh+"\\s*万)","g"),
-     build:function(m){return kyZh+(m[1]||'')+(m[2]||'')+m[3];}},
-    {re:new RegExp("("+amtZh+"\\s*万)\\s*(?:每月|每个月|按月)","g"),
-     build:function(m){return m[1]+kyZh;}}
-   ];
+   var pats=[]; /*hoanVon1724: thay cum ky sai bat ky (thang/quy/nam/tuan) gan so tien hua bang ky hua dung, ca chieu nguoc; tien thue giu nguyen o rao dau khoan duoi*/
+   var nao21={month:"Tháng nào",quarter:"Quý nào",year:"Năm nào",week:"Tuần nào"};
+   saiKy21.forEach(function(k){var p=KY21[k];
+    if(nao21[k])pats.push({re:new RegExp("("+nao21[k].toLowerCase()+")([^.;]{0,60}?"+amtRe+"\\s*triệu)","gi"),
+     build:function(m){return (hp.period==="once"?"Một lần":nao21[hp.period])+m[2];}});
+    pats.push({re:new RegExp("("+amtRe+"\\s*triệu[^.;]{0,16}?)(?:"+p.vi+")","gi"),
+     build:function(m){return m[1]+kyVi;}});
+    pats.push({re:new RegExp("(?:"+p.vi+")([^.;]{0,80}?"+amtRe+"\\s*triệu)","gi"),
+     guard:function(m){return /(thuê|lương|học phí|chi phí|chi tiêu|trả góp|tiền điện|tiền nước|bảo hiểm)/.test(m[1].toLowerCase());},
+     build:function(m){return (/^[A-ZÀ-Ỹ]/.test(m[0])?kyVi.charAt(0).toUpperCase()+kyVi.slice(1):kyVi)+m[1];}});
+    pats.push({re:new RegExp("("+amtRe+"\\s*million[^.;]{0,16}?)(?:"+p.en+")","gi"),
+     build:function(m){return m[1]+kyEn;}});
+    pats.push({re:new RegExp("(?:"+p.en+")([^.;]{0,80}?"+amtRe+"\\s*million)","gi"),
+     guard:function(m){return /(rent|salary|tuition|expenses|bills|insurance|loan)/.test(m[1].toLowerCase());},
+     build:function(m){return (/^[A-Z]/.test(m[0])?kyEn.charAt(0).toUpperCase()+kyEn.slice(1):kyEn)+m[1];}});
+    pats.push({re:new RegExp("(?:"+p.zh+")\\s*(都)?\\s*([还分]|支付)?\\s*("+amtZh+"\\s*万)","g"),
+     build:function(m){return kyZh+(m[1]||'')+(m[2]||'')+m[3];}});
+    pats.push({re:new RegExp("("+amtZh+"\\s*万)\\s*(?:"+p.zh+")","g"),
+     build:function(m){return m[1]+kyZh;}});
+   });
    var cands=[];
    pats.forEach(function(pat){var m;while((m=pat.re.exec(seg))!==null){
     if(pat.guard&&pat.guard(m))continue;
-    if(/(tiền thuê|thuê nhà|tiền nhà|lương|học phí|chi phí|rent|salary|tuition|房租|工资|学费)\s*(là|is)?\s*$/.test(seg.slice(Math.max(0,m.index-24),m.index).toLowerCase()))continue;
+    var truoc21=low.slice(0,m.index+Math.max(0,m[0].search(new RegExp(amtRe+"|"+amtZh))));
+    var dauTien21=truoc21.match(/(?:tiền|khoản|phần)\s+([^.;]{2,40}?)\s*(?:là)?\s*$/);
+    if(dauTien21&&!/(hoàn|chuyển\s*về|trả\s*về|thu\s*hồi|trả(?!\s*góp|\s*lời)|chia|đối\s*tác|bên\s*kia)/.test(dauTien21[1]))continue; /*hoanVon1724: dau khoan chi tien+danh tu khong chuyen tien/ben kia (tien gui xe/cho/thuoc) giu nguyen du ben kia tra/chia khoan chi do*/
+    if(/(tiền\s*thuê|thuê\s*nhà|thuê\s*mặt\s*bằng|tiền\s*nhà|tiền\s*lương|lương|học\s*phí|chi\s*phí|chi\s*tiêu|tiền\s*điện|tiền\s*nước|tiền\s*ăn|tiền\s*gửi\s*xe|gửi\s*xe|tiền\s*chợ|tiền\s*thuốc|tiền\s*sinh\s*hoạt|bảo\s*hiểm|trả\s*góp|ngân\s*hàng|khoản\s*vay|tiền\s*nợ|\brent\b|\bsalary\b|\btuition\b|\bexpenses\b|\bbills\b|\binsurance\b|\bloan\b|\bparking\b|\bgroceries\b|房租|租金|工资|学费|生活费|电费|水费|保险|贷款|停车费|医药费)(?![^.;]{0,80}?(?:hoàn|chuyển\s*về|trả\s*về|thu\s*hồi|trả(?!\s*góp|\s*lời)|chia|repayment|remittance|coming\s+back|payback|\bpays?\b|\bmy\s+share\b|回款|退回|转回|还款|分红|保证|承诺|还(?=[0-9每])|还$))/.test(truoc21))continue; /*hoanVon1724: dau khoan thue/luong/hoc phi/chi phi/tra gop giu nguyen ke ca cua doi tac/cung so tien hua, chi sua khi sau dau khoan co chuyen tien ve ro*/
     var amtPos=m.index+Math.max(0,m[0].search(new RegExp(amtRe+"|"+amtZh)));
     if(explicitIdx>=0&&amtPos<explicitIdx&&!/(là khoản|chính là|đó là|is what|is the amount|是|为)/.test(low.slice(m.index+m[0].length,explicitIdx)))continue;
     if(explicitIdx>=0&&amtPos>explicitIdx){var giuaHoTro=low.slice(explicitIdx,amtPos);var hm=giuaHoTro.match(/(hỗ trợ|hứa lo|hứa phụ|đóng giúp|help with|help|cover|承担|帮付|帮)/);if(hm&&!/(chia|phần chia|share|payout|分红)/.test(giuaHoTro.slice(hm.index+hm[0].length)))continue;}
