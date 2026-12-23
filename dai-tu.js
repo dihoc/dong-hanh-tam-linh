@@ -52,6 +52,7 @@ function dhHanChu1530(text){
 }
 
 /*tuViHoanVon1314: bo trich khoan hua tra/chia dung ai tra/bao nhieu/ky nao ba tieng (mot lan/moi thang/moi quy/moi nam/moi tuan); cam gia dinh moi thang, thieu ky/ai tra/so mo ho thi khong chot A/B theo so dien bua*/
+try{window.dhDocHan1530=dhDocHan1530;window.dhNgayNhac1530=dhNgayNhac1530;window.dhHanChu1530=dhHanChu1530;}catch(_e1638){}/*khachThuLuan1638: xuat 3 ham han cho block the ngoai IIFE, thieu la ReferenceError nuot im the >95*/
 function dhHuaTra1314(text){
  var t=" "+String(text||"").toLowerCase()+" ";
  var KY=[["once",/(một lần|1 lần|một lượt duy nhất|one-time|one time|\bonce\b|lump sum|一次性|一次)/],
