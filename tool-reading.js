@@ -119,7 +119,7 @@ function dhBoChenTien0446(story,text){/*tarotChenTaiChinh0446: khach khong hoi t
 function dhSach95(s){return String(s||"").replace(/\/\*[\s\S]*?\*\//g," ").replace(/\b(?:khachThuLuan|kiemKhach|doi[A-E])\w*/g," ").replace(/\s+/g," ").trim();}
 function dhGiay95(t){
  var seg=String(t||"").split("Việc con đang cân nhắc:").pop();
- var head="(?:giấy chứng nhận|giấy đăng ký|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng dự toán|bảng kê|bản kê|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
+ var head="(?:giấy chứng nhận|giấy đăng ký|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng dự toán|bảng kê|bản kê|bảng báo giá|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
  var re=new RegExp(head+"(?:\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:[-–][0-9A-Za-zÀ-ỹ]+)*){0,12}","gi");
  var out=[],m;
  while((m=re.exec(seg))!==null){
@@ -847,7 +847,7 @@ function abCore90(t,thuan,modelText){
  if(!han){var cand=dates.filter(function(d){return !/ngày sinh|sinh ngày/i.test(t.slice(Math.max(0,d.index-32),d.index));});
   han=cand.length?cand[cand.length-1][1]:"";}
  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
- var giay95=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=(t.split("Việc con đang cân nhắc:").pop()).match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(giay95.indexOf(g)<0)giay95.push(g);}});/*doiC95: giay to dung ten*/
+ var giay95=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","bảng báo giá","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=(t.split("Việc con đang cân nhắc:").pop()).match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(!giay95.some(function(x){return x.indexOf(g)>=0||g.indexOf(x)>=0;}))giay95.push(g);}});/*doiC95: giay to dung ten*/
  var giayTxt95=giay95.length?giay95.join(" và "):"giấy tờ ghi rõ số tiền, thời hạn "+huaNhan+" và đường rút lui";
  var tuoi=(t.match(/(\d{1,2})\s*tuổi/)||["",""])[1];
  var viecLam=(t.match(/(?:mở|kinh doanh|làm)\s+([^.,;]{3,40}?)(?:\s+hứa|\s+trả lời|,|\.|$)/i)||["",""])[1].trim();
@@ -873,7 +873,7 @@ function abCore90(t,thuan,modelText){
   :"Thế việc chưa thuận cho việc xuống tiền lúc này, con giữ nhịp chắc và chờ dấu hiệu rõ hơn.";
  var p1="Thầy chốt: con chọn đường "+chot+" trước"+(defChot?" ("+defChot+")":"")+". "+echo+tinh+" "+lyDo
   +" Người quyết là con; "+ben+" là người cần đưa điều đã hứa ra giấy; thầy chỉ chốt theo đúng số con kể, không chắc trọn mười phần, hai dấu hiệu ở dưới để con đối chiếu với việc thật.";
- var giay95=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=(t.split("Việc con đang cân nhắc:").pop()).match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(giay95.indexOf(g)<0)giay95.push(g);}});/*doiC95+doiA95: giay to dung ten con ke*/
+ var giay95=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","bảng báo giá","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=(t.split("Việc con đang cân nhắc:").pop()).match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(!giay95.some(function(x){return x.indexOf(g)>=0||g.indexOf(x)>=0;}))giay95.push(g);}});/*doiC95+doiA95: giay to dung ten con ke*/
  var giay=(giay95.length?giay95.join(" và ")+" ghi":"giấy tờ ghi")+" đủ ba mục: số tiền con bỏ ra, thời hạn "+huaNhan+(batDau?" từ tháng "+batDau:"")+", và đường rút lui khi việc không đi tiếp";
  var p2="Hai đường cho con nhìn rõ: đường A"+(defA?" ("+defA+")":"")+" chỉ thắng khi "+ben+" đưa "+giay+" "+moc+", khoản tiền không quá "+fmt(mucAnToan)+" triệu và tiền còn lại của con vẫn đủ dự phòng; đường A gãy khi giấy tờ thiếu một trong ba mục ấy, khoản tiền bị đòi tăng, hoặc hạn bị ép sớm hơn. Đường B"+(defB?" ("+defB+")":"")+" thắng khi con giữ được tiền dự phòng và trả lời rõ ràng đúng hạn; đường B chỉ thiệt khi giấy tờ đường A đã đủ ba mục"+(gop>mucAnToan?", khoản tiền đã giảm còn không quá "+fmt(mucAnToan)+" triệu":"")+" mà con vẫn chưa quyết.";
  var doi=chot==="B"
@@ -1002,9 +1002,9 @@ function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/c
  var ben=(story.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|cậu|mợ|dì|chú|bác|cô|đồng nghiệp|bạn thân)/i)||[])[1]||"phía bên kia";
  ben=ben.charAt(0).toLowerCase()+ben.slice(1);
  var han=(story.match(/trả lời trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||story.match(/trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con nêu";
- var giay=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){
+ var giay=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","bảng báo giá","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){
   var m=story.match(new RegExp(k+"[^.,;]{0,60}","i"));
-  if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(giay.indexOf(g)<0)giay.push(g);}});
+  if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(!giay.some(function(x){return x.indexOf(g)>=0||g.indexOf(x)>=0;}))giay.push(g);}});
  var giayTxt=giay.length?giay.join(" và "):"văn bản đủ điều kiện con kể";
  var nguong=fmt95(danh/2);
  /* bo cau generic/bia/gan tam ly + cau calc trung cua may chu */
@@ -1151,7 +1151,7 @@ function dhAB2115(story,text,cleanOnly2115){
    /* cau chot bi cat mat phan tru khi bia: khoi phuc dau cham */
    text=text.replace(/(Thầy chốt: con chọn đường [AB] trước),?\s*(?=\n\n|$)/,"$1.");
   }})();
- var giay2149=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=story.match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(giay2149.indexOf(g)<0)giay2149.push(g);}});
+ var giay2149=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","bảng báo giá","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=story.match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(!giay2149.some(function(x){return x.indexOf(g)>=0||g.indexOf(x)>=0;}))giay2149.push(g);}});
  var giayTxt2149=giay2149.length?giay2149.join(" và "):"văn bản đủ điều kiện con kể";
 
  /*doiE2149b: go so thu tu rong + khoi viec may chu trung + hoan von bia*/
@@ -1232,7 +1232,8 @@ function dhAB2115(story,text,cleanOnly2115){
 }
 
 function render(data){
-   if(data&&data.fallback){/*tarotDiem1121: he thong chi tra du phong thi noi that chua luan, giu cau khach, nut Thu lai dung tieng, khong luu/khong hoi them/khong tru diem luot chua luan that*/
+   var _theFb1158=null;try{var _storyFb1158=String(opts.contextText||"");if(kind==="cards"&&data&&Array.isArray(data.cards)&&data.cards.length>=3)_theFb1158=dhTheBaLa95(_storyFb1158,data.cards.slice(0,3).map(function(c){return[String(c.name||"").trim(),c.reversed?"ngược":"xuôi"];}));else if(kind==="dream"||kind==="numbers")_theFb1158=dhTheMoSo95(kind,_storyFb1158);}catch(e){_theFb1158=null;}/*khachThuLuan1158tarot: du phong may chu ma the tat dinh A/B phia trang dung duoc thi do la luan that tat dinh, render the (than generic may chu bi thay), giu cau khach; khong dung duoc van hop ban tarotDiem1121*/
+   if(data&&data.fallback&&!_theFb1158){/*tarotDiem1121: he thong chi tra du phong thi noi that chua luan, giu cau khach, nut Thu lai dung tieng, khong luu/khong hoi them/khong tru diem luot chua luan that*/
     try{sessionStorage.removeItem("dhtl_tool_reading_"+kind);}catch(e){}
     result.innerHTML='<div class="palmCard"><p id="palmMsg">'+tr("fallbackBusy")+'</p>'
      +'<button class="palmBtn" id="toolRetry1121" type="button" style="margin-top:12px;min-height:52px">'+tr("retryBtn")+'</button></div>';
@@ -1289,7 +1290,7 @@ function render(data){
      if(kind==="cards"&&_cards95b){/*doiC95b: ba la ten that xuoi/nguoc + vi tri, noi tung la vao viec*/
        var _ben95b=((story2115.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|cậu|mợ|dì|chú|bác)/i)||[])[1]||"phía bên kia").toLowerCase();
        var _han95b=(story2115.match(/trả lời trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||[])[1]||"hạn con nêu";
-       var _giay95b=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=(story2115.split("Việc con đang cân nhắc:").pop()).match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(_giay95b.indexOf(g)<0)_giay95b.push(g);}});
+       var _giay95b=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","bảng báo giá","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=(story2115.split("Việc con đang cân nhắc:").pop()).match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(!_giay95b.some(function(x){return x.indexOf(g)>=0||g.indexOf(x)>=0;}))_giay95b.push(g);}});
        var _giayTxt95b=_giay95b.length?_giay95b.join(" và "):"giấy tờ ghi rõ điều đã hứa";
        _model95b="Ba lá của con, thầy gọi đúng tên từng lá. Lá đầu ở vị trí việc lúc này là "+_cards95b[0][0]+" (lá "+_cards95b[0][1]+"): "
         +(_cards95b[0][1]==="ngược"?"lá ngược cho thấy việc đang tắc ở khâu giấy tờ và số tiền, chưa thông để con xuống tiền":"lá xuôi cho thấy việc đang đi theo chiều của nó, nhưng con vẫn phải kiểm giấy tờ trước khi xuống tiền")
@@ -1309,7 +1310,7 @@ function render(data){
        var _q90=_r90.paras[_r90.paras.length-1].match(/[^?]*\?/);if(_q90)reading.question=_q90[0].trim();}
      var qs2115=[...fixed2115.matchAll(/[^?\n]*\?/g)];
      if(!_the95&&qs2115.length)reading.question=qs2115[qs2115.length-1][0].replace(/^Thầy hỏi con:\s*/,"").trim();
-     if(!_the95&&_r90&&_r90.han){if(!_giay95b||!_giay95b.length){_giay95b=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=(story2115.split("Việc con đang cân nhắc:").pop()).match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(_giay95b.indexOf(g)<0)_giay95b.push(g);}});}reading.question="Trước "+_r90.han+", "+_r90.ben+" đã đưa đủ "+(_giay95b.length?_giay95b.join(" và "):"giấy tờ ghi rõ điều đã hứa")+" chưa, và đường rút lui trong giấy ghi thế nào?";}/*khachThuLuan0238giacmo: cau hoi neo giay han ben kia moi mo hinh*/
+     if(!_the95&&_r90&&_r90.han){if(!_giay95b||!_giay95b.length){_giay95b=[];["giấy chứng nhận","bảng dự toán","bản kê","bảng kê","hợp đồng","giấy phép","giấy đăng ký","bảng báo giá","báo giá","bảng giá","sổ chi","sổ sách","biên bản"].forEach(function(k){var m=(story2115.split("Việc con đang cân nhắc:").pop()).match(new RegExp(k+"[^.,;]{0,60}","i"));if(m){var g=m[0].split(" và ")[0].trim().replace(/\s+(rồi|trước|để|kèm).*$/,"");if(!_giay95b.some(function(x){return x.indexOf(g)>=0||g.indexOf(x)>=0;}))_giay95b.push(g);}});}reading.question="Trước "+_r90.han+", "+_r90.ben+" đã đưa đủ "+(_giay95b.length?_giay95b.join(" và "):"giấy tờ ghi rõ điều đã hứa")+" chưa, và đường rút lui trong giấy ghi thế nào?";}/*khachThuLuan0238giacmo: cau hoi neo giay han ben kia moi mo hinh*/
    }catch(e){}})();
 /*kiemKhach1412: muc luan sai kieu/rong thi bo, khong vo trang*/
    if(!reading.opening&&!reading.summary&&!reading.sections.length){/*kiemKhach1543: may chu ok ma luan rong thi bao xem lai mien phi, khong hien the trong + o hoi them*/try{sessionStorage.removeItem("dhtl_tool_reading_"+kind);}catch(e){}result.innerHTML=(opts.headerHtml||"")+'<div class="palmCard"><p id="palmMsg">'+tr("emptyReading")+'</p></div>';result.scrollIntoView({behavior:"smooth",block:"start"});return false;}
