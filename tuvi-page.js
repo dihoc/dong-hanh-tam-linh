@@ -1194,12 +1194,29 @@ function dhChi1200(low){ /*chi co dinh sach: so phai nam cung cau, gan dung nhan
  var t=String(low||"");
  var nhiemRe=/học phí|tuition|学费|em gái|em trai|chị gái|anh trai|con gái|con trai|sister|brother|daughter|son|妹妹|弟弟|姐姐|哥哥|女儿|儿子|gồm|bao gồm|including|包括|lương|thu nhập|salary|income|工资|收入|tiền thuê|房租/i;
  var chuaBietRe=/chưa biết|chưa rõ|không biết|chưa tính|chưa nắm|unknown|not sure|don't know|do not know|不知道|不清楚|未定|还没算/i;
+ function nguoiThanTruocNhan(before,after){ /*tuViDuKien1200fix2: quet nguoi than tren toan menh de truoc nhan chi/thue (dang xa: em gai con hien dang song o Ha Noi va thue nha het 5 trieu van la chi cua em gai); chi reset khi chu the khach con/my/我的 dung sau nguoi than va sat nhan, tranh chan oan chi sach cua khach, ba tieng*/
+  var relRe=/em gái|em trai|chị gái|anh trai|con gái|con trai|chị họ|anh họ|em họ|bố|mẹ|cha|vợ|chồng|\b(?:sister|brother|daughter|son|mother|father|wife|husband)\b|妹妹|弟弟|姐姐|哥哥|女儿|儿子|母亲|父亲|妻子|丈夫|妈妈|爸爸/gi,m,lastEnd=-1;
+  while((m=relRe.exec(before))!==null)lastEnd=m.index+m[0].length;
+  if(lastEnd<0)return false;
+  var tail=before.slice(lastEnd);
+  if(/^\s*của con(?!\s*(?:gái|trai)\b)/.test(after))return false; /*nhan + cua con: chi cua khach (em gai gop cung con, chi co dinh cua con la 10); cua con gai/trai thi khong reset*/
+  var conRe=/(^|[\s,;])con(?=[\s,;]|$)/g,cm;
+  while((cm=conRe.exec(tail))!==null){var at=lastEnd+cm.index+cm[1].length,pre=tail.slice(0,cm.index+cm[1].length);
+   if(before.length-at>24)continue; /*con phai sat nhan*/
+   if(/của\s*$/.test(pre))continue; /*chi gai cua con thue nha: so huu cua nguoi than, khong reset*/
+   if(cm.index>=8||/(?:,|;|\bvà\b|\bcòn\b|\bnhưng\b)\s*$/.test(pre))return false;} /*con chu the sau nguoi than; em gai con (so huu sat nguoi than) khong reset*/
+  var myRe=/\bmy\b/gi,mm;
+  while((mm=myRe.exec(tail))!==null){if(before.length-(lastEnd+mm.index)<=20)return false;} /*my sat nhan sau nguoi than: my sister contributes with me, my fixed costs*/
+  var zi=tail.lastIndexOf("我的");
+  if(zi>=0&&before.length-(lastEnd+zi)<=12)return false; /*我的 sat nhan sau nguoi than*/
+  return true;
+ }
  function scan(kwRe,ten){
   var re=new RegExp(kwRe.source,"gi"),m,seen=false,nhiem=false;
   while((m=re.exec(t))!==null){seen=true;
    var cl=dhMenhDe1200(t,m.index),kwStart=m.index-cl.start,kwEnd=kwStart+m[0].length;
    var after=cl.text.slice(kwEnd),before=cl.text.slice(0,kwStart);
-   if(/em gái|em trai|chị gái|anh trai|con gái|con trai|chị họ|anh họ|em họ|bố|mẹ|cha|vợ|chồng|sister|brother|daughter|son|mother|father|wife|husband|妹妹|弟弟|姐姐|哥哥|女儿|儿子|母亲|父亲|妻子|丈夫|妈妈|爸爸/i.test(before.slice(-30))){nhiem=true;continue;} /*tuViDuKien1200fix: nguoi than dung truoc nhan (em gai con thue nha het 5 trieu) khong phai chi cua khach, khong lay so sau nhan*/
+   if(nguoiThanTruocNhan(before,after)){nhiem=true;continue;} /*tuViDuKien1200fix2: nguoi than trong menh de truoc nhan, ke ca dang xa, khong phai chi cua khach, khong lay so sau nhan*/
    var na=dhSoTienCau1200(after);
    if(na&&!nhiemRe.test(na.between)&&!chuaBietRe.test(na.between))return{chi:na.v,ten:ten,seen:true,nhiem:false};
    if(na&&(nhiemRe.test(na.between)||chuaBietRe.test(na.between)))nhiem=true;
