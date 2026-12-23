@@ -3,6 +3,84 @@
    gọi DHToolReading.mount({kind, resultEl, contextText}). */
 (function(){
 "use strict";
+/*tuViHoanVon1314: bo trich khoan hua tra/chia dung ai tra/bao nhieu/ky nao ba tieng (mot lan/moi thang/moi quy/moi nam/moi tuan); cam gia dinh moi thang, thieu ky/ai tra/so mo ho thi khong chot A/B theo so dien bua*/
+function dhHuaTra1314(text){
+ var t=" "+String(text||"").toLowerCase()+" ";
+ var KY=[["once",/(một lần|1 lần|một lượt duy nhất|one-time|one time|\bonce\b|lump sum|一次性|一次)/],
+  ["quarter",/(mỗi quý|một quý|hằng quý|hàng quý|theo quý|\/\s*quý|every quarter|each quarter|per quarter|quarterly|每季度|每季|按季度)/],
+  ["year",/(mỗi năm|một năm|hằng năm|hàng năm|\/\s*năm|every year|each year|per year|a year|annually|每年|按年)/],
+  ["week",/(mỗi tuần|một tuần|hằng tuần|hàng tuần|\/\s*tuần|every week|each week|per week|a week|weekly|每周|每星期|按周)/],
+  ["month",/(mỗi tháng|một tháng|hằng tháng|hàng tháng|\/\s*tháng|every month|each month|per month|a month|monthly|每月|每个月|按月)/]];
+ var LABEL={once:"một lần",month:"mỗi tháng",quarter:"mỗi quý",year:"mỗi năm",week:"mỗi tuần"};
+ var FACTOR={month:1,quarter:1/3,year:1/12,week:52/12};
+ var OTHER=/(?:^|[\s,;:.!?，。；、(])(em gái|em trai|chị gái|anh trai|con gái|con trai|chị họ|anh họ|em họ|anh rể|chị dâu|em rể|em dâu|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|hàng xóm|bạn thân|bạn học|bạn|đối tác|đồng nghiệp|sếp|giám đốc|trưởng phòng|quản lý|chủ nhà|người quen|người ta|bố|mẹ|cha|vợ|chồng|chú|bác|cô|dì|cậu|mợ|thím|dượng|anh ấy|chị ấy|ông ấy|bà ấy|họ|nó)(?=[\s,;:.!?，。；、]|$)|(?:^|[^a-zà-ỹ])(grandmother|grandfather|sister|brother|daughter|son|mother|father|parents|wife|husband|uncle|aunt|cousin|friend|partner|colleague|coworker|neighbor|neighbour|boss|manager|landlord|roommate|classmate|he|she|they)(?=[^a-zà-ỹ]|$)|(妹妹|弟弟|姐姐|哥哥|女儿|儿子|妈妈|爸爸|叔叔|阿姨|姑姑|朋友|同事|合伙人|邻居|老板|同学|室友|房东|他们|她们|他|她)/g;
+ var SELF=/(?:^|[\s,;:.!?，。；、(])(con|mình|tôi|tớ)(?=[\s,;:.!?，。；、]|$)|(?:^|[^a-zà-ỹ])(i|me)(?=[^a-zà-ỹ]|$)|(我)/g;
+ function segBounds(i){var a=Math.max(t.lastIndexOf(".",i-1),t.lastIndexOf(";",i-1),t.lastIndexOf("!",i-1),t.lastIndexOf("?",i-1),t.lastIndexOf("\n",i-1),t.lastIndexOf("。",i-1),t.lastIndexOf("；",i-1),t.lastIndexOf(",",i-1),t.lastIndexOf("，",i-1))+1;
+  var ends=[t.indexOf(".",i),t.indexOf(";",i),t.indexOf("!",i),t.indexOf("?",i),t.indexOf("\n",i),t.indexOf("。",i),t.indexOf("；",i),t.indexOf(",",i),t.indexOf("，",i)].filter(function(x){return x>=0});
+  return[a,ends.length?Math.min.apply(null,ends):t.length];}
+ function periodNear(start,end,amtStart){
+  var b=segBounds(start),lo=b[0],hi=b[1];
+  /* mo rong qua dau phay neu doan ke chi la cum ky (vd "moi quy, ban hua tra 5 trieu") */
+  if(lo>1&&(t.charAt(lo-1)===","||t.charAt(lo-1)==="，")){var pb=segBounds(lo-2),pseg=t.slice(pb[0],lo-1);if(pseg.trim().length<=24&&!/[0-9]/.test(pseg)&&KY.some(function(k){return k[1].test(pseg);}))lo=pb[0];}
+  if(hi<t.length-1&&(t.charAt(hi)===","||t.charAt(hi)==="，")){var nb=segBounds(hi+2),nseg=t.slice(hi+1,nb[1]);if(nseg.trim().length<=24&&!/[0-9]/.test(nseg)&&KY.some(function(k){return k[1].test(nseg);}))hi=nb[1];}
+  var win=t.slice(lo,hi),best=null,bestDist=1e9;
+  KY.forEach(function(k){var re=new RegExp(k[1].source,"g"),m;while((m=re.exec(win))!==null){
+   var d=Math.abs((lo+m.index)-amtStart);if(d<bestDist){bestDist=d;best=k[0];}}});
+  return best;}
+ function payerOf(verbStart,promise){
+  var b=segBounds(verbStart),before=t.slice(b[0],verbStart);
+  if(before.trim().length<3&&b[0]>1&&(t.charAt(b[0]-1)===","||t.charAt(b[0]-1)==="，")){var pb=segBounds(b[0]-2);before=t.slice(pb[0],verbStart);}
+  var lastOther=-1,lastSelf=-1,m;
+  var reO=new RegExp(OTHER.source,"g");while((m=reO.exec(before))!==null){if(m[0]==="他"&&before.charAt(m.index-1)==="其")continue;lastOther=m.index;}
+  var reS=new RegExp(SELF.source,"g");while((m=reS.exec(before))!==null){
+   var pre=before.slice(Math.max(0,m.index-8),m.index),post=before.slice(m.index+m[0].length,m.index+m[0].length+8);
+   if(/của\s*$/.test(pre)||/^\s*(gái|trai|rể|dâu)\b/.test(post))continue; /*ban cua con / con gai khong phai chu the khach*/
+   if(m[0]==="我"&&/^(妹|姐|哥|弟|儿|女|妈|爸|朋|同|合|邻|老|房|室)/.test(post))continue;
+   lastSelf=m.index;}
+  if(lastSelf>lastOther&&lastSelf>=0)return"self";
+  if(lastOther>=0||promise)return"other";
+  return"unknown";}
+ var pats=[
+  {promise:true,re:/(hứa\s*(trả|chia)|hứa|promis\w*(?:\s+to)?(?:\s+(pay|share|repay))?|承诺|答应)([^0-9]{0,30}?)([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|triệu|tr|billion|million|亿|万)/g},
+  {promise:false,re:/(trả lại|hoàn lại|trả(?!\s*lời|\s*góp)|chia(?!\s*sẻ)|repay|pay back|pay|share|dividend|payout|分红|支付|还)([^0-9]{0,24}?)([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|triệu|tr|billion|million|亿|万)/g}];
+ var cands=[];
+ pats.forEach(function(p){var m;while((m=p.re.exec(t))!==null){
+  var verb=m[1],between=m[m.length-3]||"",amtRaw=m[m.length-2],unit=m[m.length-1];
+  if(/trả lời|reply|答复|góp|đầu tư|contribute|invest|出资|投入/.test(between))continue;
+  if(verb==="还"&&/^款/.test(between))continue;
+  if(/^(hứa|promis|承诺|答应)/.test(verb)&&/^(trả lời|reply)/.test(between.trim()))continue;
+  var amtStart=m.index+m[0].indexOf(amtRaw);
+  var payer=payerOf(m.index,p.promise);
+  if(payer==="self")continue; /*con tra/hua tra la khoan con phai tra, khong phai tien hua nhan*/
+  var amount=parseFloat(amtRaw.replace(",","."));
+  if(unit==="tỷ"||unit==="billion")amount*=1000;else if(unit==="亿")amount*=100;else if(unit==="万")amount*=0.01;
+  var after=t.slice(m.index+m[0].length,m.index+m[0].length+16);
+  var ambiguous=/khoảng|tầm|chừng|about|around|大约|左右/.test(between)||/^\s*(?:[-–—~]|hoặc|or|到)\s*[0-9]/.test(after);
+  var period=periodNear(m.index,m.index+m[0].length,amtStart);
+  cands.push({found:true,index:m.index,amount:amount,period:period,label:period?LABEL[period]:"",
+   monthlyEq:period&&FACTOR[period]?amount*FACTOR[period]:0,
+   verb:/chia|share|dividend|payout|分红/.test(verb)?"chia":"trả",
+   payer:payer,payerKnown:payer==="other",ambiguous:ambiguous,promise:p.promise});
+ }});
+ if(!cands.length){
+  /* hua tra/chia co nhac tien ma khong doc duoc so ro (vd khoang 5-6 trieu, hua tra mot khoan) */
+  var mm=t.match(/(hứa\s*(trả|chia)|promis\w*\s*(?:to\s*)?(pay|share|repay)|承诺|答应)[^.;。；]{0,40}?(triệu|tỷ|million|billion|万|亿)/);
+  if(mm&&!/trả lời|reply|答复/.test(mm[0])&&payerOf(mm.index,true)!=="self")return{found:true,index:mm.index,amount:null,period:periodNear(mm.index,mm.index+mm[0].length,mm.index),label:"",monthlyEq:0,verb:/chia|share/.test(mm[0])?"chia":"trả",payer:"other",payerKnown:true,ambiguous:true,promise:true};
+  return null;}
+ cands.sort(function(a,b){return a.index-b.index;});
+ return cands[0];
+}
+function dhHuaHopLe1314(hp,gop){return!!(hp&&hp.amount!=null&&hp.amount>0&&hp.period&&hp.payerKnown&&!hp.ambiguous&&!(hp.period==="once"&&gop!=null&&hp.amount<gop));}
+function dhHuaThieu1314(hp,gop,lang){
+ var out=[];if(!hp)return out;
+ var L={vi:{amt:"số tiền hứa trả/chia rõ ràng, không phải một khoảng mơ hồ",ky:"kỳ hứa trả/chia (một lần, mỗi tháng, mỗi quý, mỗi năm hay mỗi tuần)",ai:"ai là người hứa trả/chia khoản ấy, phía bên kia hay chính con",conLai:"phần vốn còn lại sau khoản trả/chia một lần ấy sẽ được trả/chia thế nào, kỳ nào"},
+  en:{amt:"a clear promised payment/share amount, not a vague range",ky:"the promised payment period (once, monthly, quarterly, yearly or weekly)",ai:"who promises to pay/share that amount, the other side or you yourself",conLai:"how and on what period the remaining capital after that one-time payment will be paid/shared"},
+  zh:{amt:"明确的承诺还款/分红金额，不要一个模糊的范围",ky:"承诺还款/分红的周期（一次、每月、每季度、每年还是每周）",ai:"是谁承诺还/分这笔钱，对方还是你自己",conLai:"那笔一次性款项之后剩余的本金将如何、按什么周期还/分"}}[lang||"vi"]||{};
+ if(hp.amount==null||hp.ambiguous)out.push(L.amt);
+ if(!hp.period)out.push(L.ky);
+ if(!hp.payerKnown)out.push(L.ai);
+ if(hp.period==="once"&&gop!=null&&hp.amount!=null&&hp.amount<gop)out.push(L.conLai);
+ return out;}
 function dhBoPhuDinhTien0457(s){/*watchdogPhuDinh0512: phu dinh tien chi ap cho y/cau chua no, khong ap ca doan; y sau hoi ro gop von van tinh tien*/
  s=String(s||"");
  var negRe=/(không|đừng|chẳng|chớ)(\s+(muốn|cần|thích))?\s+(bàn|nói|hỏi|nhắc|đề cập|tư vấn|luận|xem|kể|thảo luận)[^.;!?]{0,18}?(tiền bạc|tài chính|góp vốn|góp tiền|đầu tư|học phí|chuyển tiền|ký hợp đồng|tiền|vốn)/i;
@@ -194,7 +272,7 @@ function dhAssertBaLa95(text,ctx){
  if(ctx.chot==="B"&&ctx.gop>ctx.muc){
   if(_dk.indexOf("số tiền "+ctx.gopTxt+" triệu con bỏ ra")>=0)v.push("dieu-kien-B-so-cu");
   if(_dk.indexOf(ctx.mucTxt+" triệu con bỏ ra")<0)v.push("dieu-kien-B-thieu-so-moi");
-  if(ctx.huaMoiTxt&&_dk.indexOf(ctx.huaMoiTxt+" triệu mỗi tháng")<0)v.push("dieu-kien-B-thieu-muc-chia-moi");
+  if(ctx.huaMoiTxt&&_dk.indexOf(ctx.huaMoiTxt+" triệu "+(ctx.huaKyTxt||"mỗi tháng"))<0)v.push("dieu-kien-B-thieu-muc-chia-moi");
  }
  if(/muốn giúp|sợ mất tiền|làm hài lòng|gồng mình|cả nể|lo âu|chăm người quên mình|ôm đồm|phân tâm|bao dung|tính cách|con là người|bản năng phòng thủ|cơ thể đang cảnh báo/.test(x))v.push("gan-tam-ly");
  if((x.match(/Thầy chốt:/g)||[]).length!==1)v.push("mot-chot");
@@ -245,9 +323,12 @@ function dhTheBaLa95(story,cards){
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);var tenChi="chi cố định";
  if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
- var hua=num(/hứa\s*(?:trả|chia)?[^0-9]{0,30}([\d]+(?:[.,][\d]+)?)\s*triệu/)
-   ||num(/(?:mỗi tháng|một tháng)\s*(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu/)
-   ||num(/(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
+ var _hp1314=dhHuaTra1314(s);
+ if(_hp1314&&!dhHuaHopLe1314(_hp1314,gop)&&!(typeof kind!=="undefined"&&kind==="nha"))return null; /*tuViHoanVon1314: thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi khong chot A/B theo so dien bua*/
+ var hua=_hp1314&&_hp1314.amount?_hp1314.amount:0;
+ var huaKyTxt=_hp1314&&_hp1314.label?_hp1314.label:"mỗi tháng";
+ var huaThangEq=_hp1314?_hp1314.monthlyEq:0;
+ var huaMotLanDu=!!(_hp1314&&_hp1314.period==="once"&&hua>=gop);
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(t.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
  var ben=((t.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
@@ -267,26 +348,26 @@ function dhTheBaLa95(story,cards){
  var giay=dhGiay95(t);
  var giayTxt=giay.length?giay.join(" và "):"giấy tờ ghi rõ điều đã hứa";
  var conLai=danh-gop,tyLe=gop/danh*100;
- var thangDu=conLai>0&&chi?conLai/chi:0,hoanVon=hua?gop/hua:0;
+ var thangDu=conLai>0&&chi?conLai/chi:0,hoanVon=(hua&&huaThangEq)?gop/huaThangEq:0;
  var du=luong&&chi?luong-chi:0,gayLai=du>0?gop/du:0;
  var mucAnToan=Math.min(danh/2,chi?Math.max(danh-12*chi,0):danh/2);
  var quaNua=tyLe>50,thieuDu=thangDu>0&&thangDu<12,hoanDai=hoanVon>24;
- var chot=(quaNua||thieuDu||hoanDai)?"B":((chi&&thangDu>=12&&hoanVon&&hoanVon<=24)?"A":"B");
+ var chot=(quaNua||thieuDu||hoanDai)?"B":((chi&&thangDu>=12&&(huaMotLanDu||(hoanVon&&hoanVon<=24)))?"A":"B");
  var defChot=chot==="A"?defA:defB;
  var ngayNhac="";
  if(han){var hp=han.split("/");var hd=new Date(+hp[2],+hp[1]-1,+hp[0]);hd.setDate(hd.getDate()-7);
   ngayNhac=String(hd.getDate()).padStart(2,"0")+"/"+String(hd.getMonth()+1).padStart(2,"0")+"/"+hd.getFullYear();}
- var baMuc="số tiền "+fmt(gop)+" triệu con bỏ ra, thời hạn "+huaNhan+(hua?" "+fmt(hua)+" triệu mỗi tháng":"")+(batDau?" từ tháng "+batDau:"")+" và đường rút lui khi việc không đi tiếp";
+ var baMuc="số tiền "+fmt(gop)+" triệu con bỏ ra, thời hạn "+huaNhan+(hua?" "+fmt(hua)+" triệu "+huaKyTxt:"")+(batDau?" từ tháng "+batDau:"")+" và đường rút lui khi việc không đi tiếp";
  var huaMoi=(hua&&gop>mucAnToan)?hua*mucAnToan/gop:0;
- var baMucMoi="số tiền không quá "+fmt(mucAnToan)+" triệu con bỏ ra, thời hạn "+huaNhan+(huaMoi?" "+fmt(huaMoi)+" triệu mỗi tháng":"")+(batDau?" từ tháng "+batDau:"")+(hoanVon?" (mức "+huaNhan+" tính lại theo khoản mới, khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn)":"")+" và đường rút lui khi việc không đi tiếp";
+ var baMucMoi="số tiền không quá "+fmt(mucAnToan)+" triệu con bỏ ra, thời hạn "+huaNhan+(huaMoi?" "+fmt(huaMoi)+" triệu "+huaKyTxt:"")+(batDau?" từ tháng "+batDau:"")+((hoanVon||huaMotLanDu)?" (mức "+huaNhan+" tính lại theo khoản mới, "+(huaMotLanDu?"nhận đủ một lần là hoàn đủ khoản mới":"khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn")+")":"")+" và đường rút lui khi việc không đi tiếp";
  var echo=(ten?ten+(tuoi?", "+tuoi+" tuổi":""):"Con kể rõ việc này"+(tuoi?", con "+tuoi+" tuổi":""))+", việc là "+viec+" cùng "+ben
   +(batDau?", tiền hứa "+huaNhan+" bắt đầu từ tháng "+batDau:"")+".";
  var tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, đường A tốn "+fmt(gop)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, còn lại "+fmt(conLai)+" triệu, tức khoảng "+fmt(100-tyLe)+"%"
   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenChi+" "+fmt(chi)+" triệu mỗi tháng":"")
   +(du?". "+luongNhan.charAt(0).toUpperCase()+luongNhan.slice(1)+" "+fmt(luong)+" triệu mỗi tháng trừ "+tenChi+" còn dư "+fmt(du)+" triệu mỗi tháng trước các chi khác con chưa kể, nên nếu mất khoản "+fmt(gop)+" triệu, con phải dành lại khoảng "+fmt(gayLai)+" tháng phần dư ấy mới bù đủ":"")
-  +(hoanVon?"; số hứa "+huaNhan+" "+fmt(hua)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn, và tiền hứa ấy chưa về tay con trước hạn con phải trả lời, chưa tính là tiền đã có":"")
+  +(hua?(huaMotLanDu?"; số hứa "+huaNhan+" "+fmt(hua)+" triệu một lần"+(batDau?" kể từ tháng "+batDau:"")+", nhận đủ một lần ấy là hoàn đủ vốn góp, và tiền hứa ấy chưa về tay con trước hạn con phải trả lời, chưa tính là tiền đã có":"; số hứa "+huaNhan+" "+fmt(hua)+" triệu "+huaKyTxt+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn, và tiền hứa ấy chưa về tay con trước hạn con phải trả lời, chưa tính là tiền đã có"):"")
   +(chi?"; mức xuống tiền giữ được cả nửa khoản dành lẫn mười hai tháng "+tenChi+" là không quá "+fmt(mucAnToan)+" triệu":"")+".";
- var lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ mười hai tháng "+tenChi+" và số hứa "+huaNhan+" hoàn vốn trong khoảng "+fmt(hoanVon)+" tháng, nên đường A đi được; con chỉ chuyển tiền sau khi đối chiếu đủ điều kiện duy nhất ở dưới."
+ var lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ mười hai tháng "+tenChi+" và số hứa "+huaNhan+(huaMotLanDu?" một lần nhận đủ là hoàn đủ vốn":" hoàn vốn trong khoảng "+fmt(hoanVon)+" tháng")+", nên đường A đi được; con chỉ chuyển tiền sau khi đối chiếu đủ điều kiện duy nhất ở dưới."
   :quaNua?"Khoản này đã quá nửa tiền con dành ("+fmt(tyLe)+"%), một lần xuống tiền là con mất phần đệm lớn nhất của mình; việc có thuận cũng không bù được chỗ này, nên thầy giữ con ở đường B."
   :thieuDu?"Tiền còn lại sau khi xuống tiền chưa đủ mười hai tháng "+tenChi+", nhà con chưa có đệm an toàn để mạo hiểm, nên thầy giữ con ở đường B."
   :hoanDai?"Số hứa "+huaNhan+" quá nhỏ so với khoản con bỏ ra, tiền của con nằm lâu mới hoàn vốn, phần rủi ro dồn về phía con, nên thầy giữ con ở đường B."
@@ -414,7 +495,7 @@ function dhTheBaLa95(story,cards){
   chot==="A"?"Đường rút lui ghi thế nào thì con mới yên tâm đi đường A trong việc "+viec+"?"
             :(gop>mucAnToan?"Đường rút lui ghi thế nào, và khoản tiền giảm tới đâu, thì thầy mới cân lại đường A cho việc "+viec+"?":"Đường rút lui ghi thế nào thì thầy mới cân lại đường A cho việc "+viec+"?")];
  var paras=[p1,pLa,p2,doi,dau,viecTxt];
- var ctx={story:t,chot:chot,ten:ten,ben:ben,han:han,giay:giay,cards:cards.slice(0,3),ngayNhac:ngayNhac,gop:gop,muc:mucAnToan,danh:danh,conLai:conLai,viec:viec,gopTxt:fmt(gop),mucTxt:fmt(mucAnToan),conLaiTxt:fmt(conLai),duPhongMoiTxt:fmt(danh-mucAnToan),huaMoiTxt:huaMoi?fmt(huaMoi):"",sugsTxt:sugs.join(" ")};
+ var ctx={story:t,chot:chot,ten:ten,ben:ben,han:han,giay:giay,cards:cards.slice(0,3),ngayNhac:ngayNhac,gop:gop,muc:mucAnToan,danh:danh,conLai:conLai,viec:viec,gopTxt:fmt(gop),mucTxt:fmt(mucAnToan),conLaiTxt:fmt(conLai),duPhongMoiTxt:fmt(danh-mucAnToan),huaMoiTxt:huaMoi?fmt(huaMoi):"",huaKyTxt:huaKyTxt,sugsTxt:sugs.join(" ")};
  var full=[opening,summary].concat(paras).concat([closing,question]).join("\n\n");
  var viol=dhAssertBaLa95(full,ctx);
  if(viol.length){
@@ -450,9 +531,12 @@ function dhParse95(story){
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);var tenChi="chi cố định";
  if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
- var hua=num(/hứa\s*(?:trả|chia)?[^0-9]{0,30}([\d]+(?:[.,][\d]+)?)\s*triệu/)
-   ||num(/(?:mỗi tháng|một tháng)\s*(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu/)
-   ||num(/(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
+ var _hp1314=dhHuaTra1314(s);
+ if(_hp1314&&!dhHuaHopLe1314(_hp1314,gop)&&!(typeof kind!=="undefined"&&kind==="nha"))return null; /*tuViHoanVon1314: thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi khong chot A/B theo so dien bua*/
+ var hua=_hp1314&&_hp1314.amount?_hp1314.amount:0;
+ var huaKyTxt=_hp1314&&_hp1314.label?_hp1314.label:"mỗi tháng";
+ var huaThangEq=_hp1314?_hp1314.monthlyEq:0;
+ var huaMotLanDu=!!(_hp1314&&_hp1314.period==="once"&&hua>=gop);
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(matter.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
  var ben=((matter.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
@@ -472,26 +556,26 @@ function dhParse95(story){
  var giay=dhGiay95(t);
  var giayTxt=giay.length?giay.join(" và "):"giấy tờ ghi rõ điều đã hứa";
  var conLai=danh-gop,tyLe=gop/danh*100;
- var thangDu=conLai>0&&chi?conLai/chi:0,hoanVon=hua?gop/hua:0;
+ var thangDu=conLai>0&&chi?conLai/chi:0,hoanVon=(hua&&huaThangEq)?gop/huaThangEq:0;
  var du=luong&&chi?luong-chi:0,gayLai=du>0?gop/du:0;
  var mucAnToan=Math.min(danh/2,chi?Math.max(danh-12*chi,0):danh/2);
  var quaNua=tyLe>50,thieuDu=thangDu>0&&thangDu<12,hoanDai=hoanVon>24;
- var chot=(quaNua||thieuDu||hoanDai)?"B":((chi&&thangDu>=12&&hoanVon&&hoanVon<=24)?"A":"B");
+ var chot=(quaNua||thieuDu||hoanDai)?"B":((chi&&thangDu>=12&&(huaMotLanDu||(hoanVon&&hoanVon<=24)))?"A":"B");
  var defChot=chot==="A"?defA:defB;
  var ngayNhac="";
  if(han){var hp=han.split("/");var hd=new Date(+hp[2],+hp[1]-1,+hp[0]);hd.setDate(hd.getDate()-7);
   ngayNhac=String(hd.getDate()).padStart(2,"0")+"/"+String(hd.getMonth()+1).padStart(2,"0")+"/"+hd.getFullYear();}
- var baMuc="số tiền "+fmt(gop)+" triệu con bỏ ra, thời hạn "+huaNhan+(hua?" "+fmt(hua)+" triệu mỗi tháng":"")+(batDau?" từ tháng "+batDau:"")+" và đường rút lui khi việc không đi tiếp";
+ var baMuc="số tiền "+fmt(gop)+" triệu con bỏ ra, thời hạn "+huaNhan+(hua?" "+fmt(hua)+" triệu "+huaKyTxt:"")+(batDau?" từ tháng "+batDau:"")+" và đường rút lui khi việc không đi tiếp";
  var huaMoi=(hua&&gop>mucAnToan)?hua*mucAnToan/gop:0;
- var baMucMoi="số tiền không quá "+fmt(mucAnToan)+" triệu con bỏ ra, thời hạn "+huaNhan+(huaMoi?" "+fmt(huaMoi)+" triệu mỗi tháng":"")+(batDau?" từ tháng "+batDau:"")+(hoanVon?" (mức "+huaNhan+" tính lại theo khoản mới, khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn)":"")+" và đường rút lui khi việc không đi tiếp";
+ var baMucMoi="số tiền không quá "+fmt(mucAnToan)+" triệu con bỏ ra, thời hạn "+huaNhan+(huaMoi?" "+fmt(huaMoi)+" triệu "+huaKyTxt:"")+(batDau?" từ tháng "+batDau:"")+((hoanVon||huaMotLanDu)?" (mức "+huaNhan+" tính lại theo khoản mới, "+(huaMotLanDu?"nhận đủ một lần là hoàn đủ khoản mới":"khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn")+")":"")+" và đường rút lui khi việc không đi tiếp";
  var echo=(ten?ten+(tuoi?", "+tuoi+" tuổi":""):"Con kể rõ việc này"+(tuoi?", con "+tuoi+" tuổi":""))+", việc là "+viec+" cùng "+ben
   +(han?", hạn con phải trả lời là ngày "+han:"")+(batDau?", tiền hứa "+huaNhan+" bắt đầu từ tháng "+batDau:"")+".";
  var tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, đường A tốn "+fmt(gop)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, còn lại "+fmt(conLai)+" triệu, tức khoảng "+fmt(100-tyLe)+"%"
   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenChi+" "+fmt(chi)+" triệu mỗi tháng":"")
   +(du?". "+luongNhan.charAt(0).toUpperCase()+luongNhan.slice(1)+" "+fmt(luong)+" triệu mỗi tháng trừ "+tenChi+" còn dư "+fmt(du)+" triệu mỗi tháng trước các chi khác con chưa kể, nên nếu mất khoản "+fmt(gop)+" triệu, con phải dành lại khoảng "+fmt(gayLai)+" tháng phần dư ấy mới bù đủ":"")
-  +(hoanVon?"; số hứa "+huaNhan+" "+fmt(hua)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn, và tiền hứa ấy chưa về tay con trước hạn con phải trả lời, chưa tính là tiền đã có":"")
+  +(hua?(huaMotLanDu?"; số hứa "+huaNhan+" "+fmt(hua)+" triệu một lần"+(batDau?" kể từ tháng "+batDau:"")+", nhận đủ một lần ấy là hoàn đủ vốn góp, và tiền hứa ấy chưa về tay con trước hạn con phải trả lời, chưa tính là tiền đã có":"; số hứa "+huaNhan+" "+fmt(hua)+" triệu "+huaKyTxt+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn, và tiền hứa ấy chưa về tay con trước hạn con phải trả lời, chưa tính là tiền đã có"):"")
   +(chi?"; mức xuống tiền giữ được cả nửa khoản dành lẫn mười hai tháng "+tenChi+" là không quá "+fmt(mucAnToan)+" triệu":"")+".";
- var lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ mười hai tháng "+tenChi+" và số hứa "+huaNhan+" hoàn vốn trong khoảng "+fmt(hoanVon)+" tháng, nên đường A đi được; con chỉ chuyển tiền sau khi đối chiếu đủ phần ghi điều đã hứa ở dưới."
+ var lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ mười hai tháng "+tenChi+" và số hứa "+huaNhan+(huaMotLanDu?" một lần nhận đủ là hoàn đủ vốn":" hoàn vốn trong khoảng "+fmt(hoanVon)+" tháng")+", nên đường A đi được; con chỉ chuyển tiền sau khi đối chiếu đủ phần ghi điều đã hứa ở dưới."
   :quaNua?"Khoản này đã quá nửa tiền con dành ("+fmt(tyLe)+"%), một lần xuống tiền là con mất phần đệm lớn nhất của mình; việc có thuận cũng không bù được chỗ này, nên thầy giữ con ở đường B."
   :thieuDu?"Tiền còn lại sau khi xuống tiền chưa đủ mười hai tháng "+tenChi+", nhà con chưa có đệm an toàn để mạo hiểm, nên thầy giữ con ở đường B."
   :hoanDai?"Số hứa "+huaNhan+" quá nhỏ so với khoản con bỏ ra, tiền của con nằm lâu mới hoàn vốn, phần rủi ro dồn về phía con, nên thầy giữ con ở đường B."
@@ -499,7 +583,7 @@ function dhParse95(story){
  var p1="Thầy chốt: con chọn đường "+chot+" trước"+(defChot?" ("+defChot+")":"")+". "+echo+tinh+" "+lyDo
   +" Người quyết là con, thầy chốt theo đúng số con kể.";
  return {story:t,matter:matter,chot:chot,ten:ten,tuoi:tuoi,ben:ben,han:han,moc:moc,viec:viec,giay:giay,giayTxt:giayTxt,
-  danh:danh,gop:gop,luong:luong,chi:chi,tenChi:tenChi,hua:hua,huaNhan:huaNhan,batDau:batDau,conLai:conLai,tyLe:tyLe,
+  danh:danh,gop:gop,luong:luong,chi:chi,tenChi:tenChi,hua:hua,huaNhan:huaNhan,huaKyTxt:huaKyTxt,huaThangEq:huaThangEq,huaMotLanDu:huaMotLanDu,batDau:batDau,conLai:conLai,tyLe:tyLe,
   thangDu:thangDu,hoanVon:hoanVon,muc:mucAnToan,quaNua:quaNua,defA:defA,defB:defB,ngayNhac:ngayNhac,
   baMuc:baMuc,baMucMoi:baMucMoi,huaMoi:huaMoi,p1:p1,fmt:fmt,
   gopTxt:fmt(gop),mucTxt:fmt(mucAnToan),conLaiTxt:fmt(conLai),duPhongMoiTxt:fmt(danh-mucAnToan),
@@ -537,7 +621,7 @@ function dhAssertMoSo95(text,ctx){
  if(ctx.chot==="B"&&ctx.gop>ctx.muc){
   if(_dk.indexOf("số tiền "+ctx.gopTxt+" triệu con bỏ ra")>=0)v.push("dieu-kien-B-so-cu");
   if(_dk.indexOf(ctx.mucTxt+" triệu con bỏ ra")<0)v.push("dieu-kien-B-thieu-so-moi");
-  if(ctx.huaMoiTxt&&_dk.indexOf(ctx.huaMoiTxt+" triệu mỗi tháng")<0)v.push("dieu-kien-B-thieu-muc-chia-moi");
+  if(ctx.huaMoiTxt&&_dk.indexOf(ctx.huaMoiTxt+" triệu "+(ctx.huaKyTxt||"mỗi tháng"))<0)v.push("dieu-kien-B-thieu-muc-chia-moi");
  }
  if((x.match(/Thầy chốt:/g)||[]).length!==1)v.push("mot-chot");
  if((x.match(/Điều kiện duy nhất/g)||[]).length!==1)v.push("mot-dieu-kien");
@@ -625,7 +709,7 @@ function dhTheChung95(kind,story,model){
  var paras=[c.p1,m.para,p2,doi,dau,viecTxt];
  var ctx={kind:kind,story:c.story,chot:chot,ten:c.ten,ben:ben,han:han,giay:c.giay,ngayNhac:c.ngayNhac,
   gop:c.gop,muc:c.muc,danh:c.danh,conLai:c.conLai,viec:c.viec,gopTxt:c.gopTxt,mucTxt:c.mucTxt,
-  conLaiTxt:c.conLaiTxt,duPhongMoiTxt:c.duPhongMoiTxt,huaMoiTxt:c.huaMoiTxt,modelPara:m.para};
+  conLaiTxt:c.conLaiTxt,duPhongMoiTxt:c.duPhongMoiTxt,huaMoiTxt:c.huaMoiTxt,huaKyTxt:c.huaKyTxt,modelPara:m.para};
  if(m.extra)Object.keys(m.extra).forEach(function(k){ctx[k]=m.extra[k];});
  var full=[m.opening,m.summary].concat(paras).concat([closing,question]).join("\n\n");
  var viol=dhAssertMoSo95(full,ctx);
@@ -645,7 +729,7 @@ function dhHinhMo95(c){
  var low=dream.toLowerCase();
  var HINH=[
   ["hộp giấy","hộp giấy","phần con đang ôm trong tay trong mơ, hộp nhẹ dần hay nặng thêm cho biết phần con gánh đang đổi theo chiều nào","phần con ôm ấy là khoản {gop} triệu so với khoản dành {danh} triệu, {tuiSoi}"],
-  ["hóa đơn","hóa đơn","từng khoản đã chi và còn phải đối chiếu, tờ nào còn nguyên là khoản ấy còn đếm được","từng tờ còn nguyên ấy thầy đối chiếu với khoản hứa {huaNhan} {hua} triệu mỗi tháng, khoản nào đếm được mới tính là tiền sắp về"],
+  ["hóa đơn","hóa đơn","từng khoản đã chi và còn phải đối chiếu, tờ nào còn nguyên là khoản ấy còn đếm được","từng tờ còn nguyên ấy thầy đối chiếu với khoản hứa {huaNhan} {hua} triệu {huaKy}, khoản nào đếm được mới tính là tiền sắp về"],
   ["sổ sách","sổ sách","phần ghi chép con đang giữ, sổ còn nguyên là số cũ còn đối chiếu được","phần ghi chép ấy thầy đặt cạnh số thầy vừa tính, số cũ đối chiếu được thì khoản {gop} triệu mới quyết trên nền rõ"],
   ["bậc thềm","bậc thềm","ngưỡng con sắp bước qua khi trả lời, đứng ở thềm là chưa bước hẳn sang phía bên kia","ngưỡng ấy đúng là hạn {han} của con, bước qua thềm là trả lời một đường, chưa bước là còn giữ được dự phòng {conLai} triệu"],
   ["máy giặt","máy giặt","việc đang quay mà đầu vào chưa rõ, máy quay không nước là việc chạy mà chưa có gì vào thật","đầu vào của việc quay ấy chưa rõ thì khoản {gop} triệu chưa nên xuống, {ben} đưa đầu vào ra rõ {moc} mới tính tiếp"],
@@ -684,12 +768,12 @@ function dhHinhMo95(c){
   ["người đàn ông","người đàn ông","hình một người đàn ông hiện trong mơ, thầy đọc đúng hình ấy, không gán người ấy thành phía bên kia khi con chưa kể","hình người đàn ông trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
   ["người phụ nữ","người phụ nữ","hình một người phụ nữ hiện trong mơ, thầy đọc đúng hình ấy, không gán người ấy thành phía bên kia khi con chưa kể","hình người phụ nữ trong mơ thầy để riêng khỏi {viec}, việc này quyết bằng số {gop} triệu và điều đã hứa của {ben} phải rõ {moc}"],
   ["rắn","rắn","điều đang bò sát mặt đất, khó nhìn thấy hết một lần, phải nhìn kỹ từng đoạn mới rõ","từng đoạn ấy là từng mục con đối chiếu {moc}, đoạn nào chưa rõ thì khoản {gop} triệu chưa xuống"],
-  ["cá","cá","phần thu đang bơi trong dòng việc, cá vào tay hay trượt khỏi tay cho biết khoản thu ấy đã chắc hay chưa","khoản thu ấy là tiền hứa {huaNhan} {hua} triệu mỗi tháng, chưa vào tay con thì chưa tính là tiền đã có"],
+  ["cá","cá","phần thu đang bơi trong dòng việc, cá vào tay hay trượt khỏi tay cho biết khoản thu ấy đã chắc hay chưa","khoản thu ấy là tiền hứa {huaNhan} {hua} triệu {huaKy}, chưa vào tay con thì chưa tính là tiền đã có"],
   ["xe","xe","phương tiện đưa việc đi tiếp, xe chạy hay đứng cho biết nhịp việc đang chuyển hay đang dừng","nhịp việc ấy thầy đặt cạnh hạn {han}, xe chưa chạy rõ thì con chưa đặt khoản {gop} triệu vào {viec}"],
   ["đường","đường","lối con đang đi tới một hạn, đường thẳng hay vòng cho biết việc đi thẳng tới hạn hay còn phải vòng qua một chỗ","lối ấy dẫn tới hạn {han} của con, đi thẳng là trả lời một đường đúng hạn, vòng qua chỗ nào cũng không qua hạn ấy"],
   ["núi","núi","phần việc lớn đứng chắn trước mặt, leo tới đâu là sức con bỏ vào tới đó","phần việc lớn ấy là {viec}, sức con bỏ vào là khoản {gop} triệu, leo tới đâu cũng phải chừa dự phòng {conLai} triệu"],
   ["chợ","chợ","nơi mua bán và trả giá, chợ đông hay vắng cho biết việc buôn bán đang có người qua lại hay chưa","nơi mua bán ấy thầy soi vào {viec} cùng {ben}, người qua lại chưa rõ thì khoản hứa {huaNhan} chưa tính là chắc"],
-  ["tiền","tiền trong mơ","khoản tiền hiện rõ trong mơ, cầm được hay tuột mất cho biết khoản ấy đã về tay hay còn là lời hứa","khoản ấy là tiền hứa {huaNhan} {hua} triệu mỗi tháng, chưa về tay con trước hạn {han} thì chưa tính là tiền đã có"],
+  ["tiền","tiền trong mơ","khoản tiền hiện rõ trong mơ, cầm được hay tuột mất cho biết khoản ấy đã về tay hay còn là lời hứa","khoản ấy là tiền hứa {huaNhan} {hua} triệu {huaKy}, chưa về tay con trước hạn {han} thì chưa tính là tiền đã có"],
   ["vàng","vàng","phần của để dành hiện rõ trong mơ, vàng còn nguyên là phần dành ấy chưa bị rút đi","phần dành ấy là {danh} triệu con kể, rút {gop} triệu đi thì còn {conLai} triệu phải giữ nguyên như đã tính"],
   ["gương","gương","mặt con nhìn lại chính việc mình sắp quyết, gương rõ hay mờ cho biết dữ kiện con có đã đủ rõ hay chưa","dữ kiện ấy thầy đối chiếu {moc}, gương còn mờ ở mục nào là mục ấy {ben} còn phải đưa ra rõ"],
   ["điện thoại","điện thoại","lời nhắn sắp tới hoặc đang chờ, chuông reo mà chưa nghe là một câu trả lời còn treo","câu trả lời còn treo ấy là của {ben} trước hạn {han}, treo qua hạn thì con giữ nguyên đường thầy chốt"],
@@ -699,7 +783,7 @@ function dhHinhMo95(c){
   ["chó","con chó","con vật gần nhà, nó đi theo hay bỏ đi cho biết nhịp việc trong nhà đang yên hay đang động","nhịp trong nhà ấy thầy để cạnh dự phòng {conLai} triệu, nhà yên là phần đệm ấy còn nguyên"],
   ["mèo","con mèo","con vật gần nhà, nó ở yên hay bỏ đi cho biết nhịp việc trong nhà đang yên hay đang động","nhịp trong nhà ấy thầy để cạnh dự phòng {conLai} triệu, nhà yên là phần đệm ấy còn nguyên"],
   ["cây","cây","phần việc lớn lên theo mùa, rễ sâu hay nông cho biết nền của việc đã chắc hay chưa","nền của {viec} là phần ghi điều đã hứa của {ben}, nền chưa chắc {moc} thì khoản {gop} triệu chưa đặt xuống"],
-  ["hoa","hoa","phần đẹp của một việc sắp nở, hoa nở sớm hay muộn cho biết việc chín tới đâu","việc chín tới đâu thầy cân bằng hoàn vốn {hoanVon} tháng, chín chưa tới hạn {han} thì con chưa gật đầu vội"],
+  ["hoa","hoa","phần đẹp của một việc sắp nở, hoa nở sớm hay muộn cho biết việc chín tới đâu","việc chín tới đâu thầy cân bằng hoàn vốn {hoanVon}, chín chưa tới hạn {han} thì con chưa gật đầu vội"],
   ["đồng hồ","đồng hồ","hạn đang tới gần, kim chạy nhanh hay chậm cho biết con còn bao nhiêu nhịp để quyết","nhịp còn lại ấy tính tới hạn {han}, con dùng nhịp ấy đối chiếu phần ghi của {ben} rồi trả lời một đường"],
   ["giày","đôi giày","bước chân con sắp đi, giày vừa chân là bước đi được, giày chật là bước ấy còn vướng","bước ấy là câu trả lời {moc}, bước vừa sức là khoản {gop} triệu còn chừa dự phòng {conLai} triệu"],
   ["túi","chiếc túi","phần con mang theo bên người, túi nặng hay nhẹ cho biết phần con gánh đang đổi","phần con gánh ấy là khoản {gop} triệu so với khoản dành {danh} triệu, {tuiSoi}"]];
@@ -745,7 +829,7 @@ function dhHinhMo95(c){
   .replace(/\{cuaSoi\}/g,chiaPhiaCon?"chìa đang ở phía con theo đúng chi tiết con kể, đường vào chưa mở không phải vì {ben} giữ chìa, phần còn chờ là điều đã hứa của {ben} phải rõ {moc} rồi con mới bước vào đường A":"đường vào ấy chưa thông hẳn, thầy đối chiếu với điều đã hứa của {ben} phải rõ {moc}, cửa chưa mở rõ thì con chưa bước vào đường A")
   .replace(/\{gop\}/g,c.fmt(c.gop)).replace(/\{conLai\}/g,c.fmt(c.conLai))
   .replace(/\{danh\}/g,c.fmt(c.danh)).replace(/\{muc\}/g,c.fmt(c.muc)).replace(/\{hua\}/g,c.fmt(c.hua))
-  .replace(/\{huaNhan\}/g,c.huaNhan).replace(/\{hoanVon\}/g,c.fmt(c.hoanVon))
+  .replace(/\{huaNhan\}/g,c.huaNhan).replace(/\{huaKy\}/g,c.huaKyTxt||"mỗi tháng").replace(/\{hoanVon\}/g,c.huaMotLanDu?"khi nhận đủ một lần":c.fmt(c.hoanVon)+" tháng")
   .replace(/\{ben\}/g,c.ben).replace(/\{viec\}/g,c.viec).replace(/\{han\}/g,c.han||"hạn con nêu")
   .replace(/\{moc\}/g,c.moc)
   .replace(/\{tuiSoi\}/g,c.chot==="A"?"chưa quá nửa nên gánh này con mang được khi phần ghi điều đã hứa đã rõ":"đã quá nửa nên thầy giữ con ở đường B tới khi khoản về mức an toàn");}
@@ -803,7 +887,7 @@ function dhConSo95(c){
                 :(c.quaNua?"khoản này đã quá nửa khoản dành, nghĩa ấy chưa đủ sức kéo con sang đường A, thầy giữ đường B":"khoản này chưa đủ chắc để xuống tiền, nghĩa ấy chưa đủ sức kéo con sang đường A, thầy giữ đường B")
                   +(c.gop>c.muc?" tới khi khoản về không quá "+c.fmt(c.muc)+" triệu":"")+" và phần ghi điều đã hứa rõ "+c.moc)+".";
  var pyTxt="Số năm "+curY+" của con là "+py+": số ngày sinh "+d+" cộng từng chữ số được "+red(d)+(red(d)>9?", giữ nguyên số "+red(d):"")+", cộng số tháng sinh "+mo+" cộng từng chữ số được "+red(mo)+(red(mo)>9?", giữ nguyên số "+red(mo):"")+", cộng số năm "+curY+" cộng từng chữ số được "+red(curY)+", tổng được "+pyRaw+(py===pyRaw?(py>9?", giữ nguyên số "+py+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+py+(py>9?", giữ nguyên số "+py+" theo cách tính ấy":""))+", "+nghiaTxt(py,[lp])+". Nhịp năm "+curY+" soi vào hạn "+(c.han||"con nêu")+": "
-  +(c.chot==="A"?"năm nay hợp với việc đi đường A khi phần ghi đã rõ, tiền hứa "+c.huaNhan+" "+c.fmt(c.hua)+" triệu mỗi tháng"+(c.batDau?" từ tháng "+c.batDau:"")+" vẫn chưa về tay con thì chưa tính là tiền đã có"
+  +(c.chot==="A"?"năm nay hợp với việc đi đường A khi phần ghi đã rõ, tiền hứa "+c.huaNhan+" "+c.fmt(c.hua)+" triệu "+(c.huaKyTxt||"mỗi tháng")+(c.batDau?" từ tháng "+c.batDau:"")+" vẫn chưa về tay con thì chưa tính là tiền đã có"
                 :"năm nay thầy giữ nhịp chắc ở đường B, khoản dành "+c.fmt(c.danh)+" triệu giữ nguyên trong khi chờ "+c.ben+" đưa phần ghi rõ ràng")+".";
  var pmTxt="Số tháng của con trong tháng "+curM+"/"+curY+" này là "+pm+": số năm "+py+" cộng tháng dương lịch "+curM+(curM>9?" cộng từng chữ số "+dig(curM)+" được "+curMRed+(curMRed>9?", giữ nguyên số "+curMRed:""):"")+" được "+pmRaw+(pm===pmRaw?(pm>9?", giữ nguyên số "+pm+" theo cách tính ấy":""):", cộng tiếp từng chữ số được "+pm+(pm>9?", giữ nguyên số "+pm+" theo cách tính ấy":""))+", "+nghiaTxt(pm,[lp,py])+". Tháng "+curM+"/"+curY+" này con dùng để đối chiếu phần ghi điều đã hứa của "+c.ben+" và số tiền "+c.fmt(c.gop)+" triệu, trả lời một đường "+c.moc+" thay vì để việc treo qua hạn.";
  var mach="Ba con số nối lại — "+(lp===py?MEAN[lp][0]+" ở cả đường đời lẫn số năm":MEAN[lp][0]+", rồi "+MEAN[py][0])+", cuối là "+MEAN[pm][0]+" — mạch ấy "
@@ -835,9 +919,12 @@ function abCore90(t,thuan,modelText){
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=so(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);var tenChi="chi cố định";
  if(!chi){chi=so(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
- var hua=so(/hứa\s*(?:trả|chia)?[^0-9]{0,30}([\d]+(?:[.,][\d]+)?)\s*triệu/)
-   ||so(/(?:mỗi tháng|một tháng)\s*(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu/)
-   ||so(/(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
+ var _hp1314=dhHuaTra1314(s);
+ if(_hp1314&&!dhHuaHopLe1314(_hp1314,gop)&&!(typeof kind!=="undefined"&&kind==="nha"))return null; /*tuViHoanVon1314: thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi khong chot A/B theo so dien bua*/
+ var hua=_hp1314&&_hp1314.amount?_hp1314.amount:0;
+ var huaKyTxt=_hp1314&&_hp1314.label?_hp1314.label:"mỗi tháng";
+ var huaThangEq=_hp1314?_hp1314.monthlyEq:0;
+ var huaMotLanDu=!!(_hp1314&&_hp1314.period==="once"&&hua>=gop);
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(t.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
  var ben=(t.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1].toLowerCase();
@@ -852,11 +939,11 @@ function abCore90(t,thuan,modelText){
  var tuoi=(t.match(/(\d{1,2})\s*tuổi/)||["",""])[1];
  var viecLam=(t.match(/(?:mở|kinh doanh|làm)\s+([^.,;]{3,40}?)(?:\s+hứa|\s+trả lời|,|\.|$)/i)||["",""])[1].trim();
  var coTien=!!(danh&&gop),conLai=coTien?danh-gop:0,tyLe=coTien?gop/danh*100:0;
- var thangDu=conLai>0&&chi?conLai/chi:0,hoanVon=gop&&hua?gop/hua:0;
+ var thangDu=conLai>0&&chi?conLai/chi:0,hoanVon=(gop&&hua&&huaThangEq)?gop/huaThangEq:0;
  var du=luong&&chi?luong-chi:0,gayLai=du>0&&gop?gop/du:0;
  var mucAnToan=coTien?Math.min(danh/2,chi?Math.max(danh-12*chi,0):danh/2):0;
  var quaNua=tyLe>50,thieuDu=thangDu>0&&thangDu<12,hoanDai=hoanVon>24;
- var chot=(quaNua||thieuDu||hoanDai)?"B":((coTien&&chi&&thangDu>=12&&hoanVon&&hoanVon<=24)||thuan?"A":"B");/*khachThuLuan0218tarot: chot theo tien, khoan an toan di duong A*/
+ var chot=(quaNua||thieuDu||hoanDai)?"B":((coTien&&chi&&thangDu>=12&&(huaMotLanDu||(hoanVon&&hoanVon<=24)))||thuan?"A":"B");/*khachThuLuan0218tarot: chot theo tien, khoan an toan di duong A*/
  var defChot=chot==="A"?defA:defB;
  var echo="Con kể rõ việc này"+(tuoi?", con "+tuoi+" tuổi":"")+(viecLam?", việc là "+viecLam+" cùng "+ben:"")
   +(han?", hạn con phải trả lời là ngày "+han:"")+(batDau?", tiền hứa "+huaNhan+" bắt đầu từ tháng "+batDau:"")+".";
@@ -864,9 +951,9 @@ function abCore90(t,thuan,modelText){
  if(coTien)tinh=" Thầy tính ngay số con kể: con dành "+fmt(danh)+" triệu, đường A tốn "+fmt(gop)+" triệu, tức khoảng "+fmt(tyLe)+"% khoản con dành, còn lại "+fmt(conLai)+" triệu, tức khoảng "+fmt(100-tyLe)+"%"
   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenChi+" "+fmt(chi)+" triệu mỗi tháng":"")
   +(du?"; "+luongNhan+" "+fmt(luong)+" triệu mỗi tháng trừ "+tenChi+" còn dư "+fmt(du)+" triệu mỗi tháng trước các chi khác con chưa kể, nên nếu mất khoản "+fmt(gop)+" triệu, con phải dành lại khoảng "+fmt(gayLai)+" tháng phần dư ấy mới bù đủ":"")
-  +(hoanVon?"; số hứa "+huaNhan+" "+fmt(hua)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn, và tiền hứa ấy chưa về trước hạn con phải trả lời":"")
+  +(hua?(huaMotLanDu?"; số hứa "+huaNhan+" "+fmt(hua)+" triệu một lần"+(batDau?" kể từ tháng "+batDau:"")+", nhận đủ một lần ấy là hoàn đủ vốn góp, và tiền hứa ấy chưa về trước hạn con phải trả lời":"; số hứa "+huaNhan+" "+fmt(hua)+" triệu "+huaKyTxt+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn, và tiền hứa ấy chưa về trước hạn con phải trả lời"):"")
   +(chi?"; mức xuống tiền giữ được cả nửa khoản dành lẫn mười hai tháng "+tenChi+" là không quá "+fmt(mucAnToan)+" triệu":"")+".";
- var lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ mười hai tháng "+tenChi+" và số hứa "+huaNhan+" hoàn vốn trong khoảng "+fmt(hoanVon)+" tháng, nên đường A đi được nếu giấy tờ rõ ràng."
+ var lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ mười hai tháng "+tenChi+" và số hứa "+huaNhan+(huaMotLanDu?" một lần nhận đủ là hoàn đủ vốn":" hoàn vốn trong khoảng "+fmt(hoanVon)+" tháng")+", nên đường A đi được nếu giấy tờ rõ ràng."
   :quaNua?"Khoản này đã quá nửa tiền con dành, một lần xuống tiền là con mất phần đệm lớn nhất của mình, thế việc thuận cũng không bù được chỗ này."
   :thieuDu?"Tiền còn lại sau khi xuống tiền chưa đủ mười hai tháng "+tenChi+", nhà con chưa có đệm an toàn để mạo hiểm."
   :hoanDai?"Số hứa "+huaNhan+" quá nhỏ so với khoản con bỏ ra, tiền của con nằm lâu mới hoàn vốn, rủi ro dồn hết về phía con."
@@ -996,7 +1083,8 @@ function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/c
  if(danh===null||gop===null||gop<=danh/2)return text;
  var luong=num95(/lương[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
  var chi=num95(/chi cố định[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
- var hua=num95(/hứa\s*(trả|chia)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
+ var _hp1314=dhHuaTra1314(story);var hua=(_hp1314&&dhHuaHopLe1314(_hp1314,gop))?_hp1314.amount:null;var huaKyTxt=_hp1314&&_hp1314.label?_hp1314.label:"mỗi tháng";var huaThangEq=_hp1314?_hp1314.monthlyEq:0;var huaMotLanDu=!!(_hp1314&&_hp1314.period==="once"&&hua!==null);/*tuViHoanVon1314*/
+ if(_hp1314&&_hp1314.period!=="month")text=text.split(/\n\n+/).map(function(par){return par.split(/(?<=[.!?])\s+/).filter(function(x){return !/(hứa|hoàn vốn|hoàn đủ vốn)/.test(x)||!/(mỗi tháng|một tháng|\d+\s*tháng mới hoàn)/.test(x);}).join(" ");}).join("\n\n");
  var huaNhan=/hứa\s*chia/i.test(story)&&!/hứa\s*trả/i.test(story)?"chia":"trả";
  var tuThang=(story.match(/hứa[^.;]*?từ tháng\s*(\d{1,2}\/\d{4})/i)||[])[1]||"";
  var ben=(story.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|cậu|mợ|dì|chú|bác|cô|đồng nghiệp|bạn thân)/i)||[])[1]||"phía bên kia";
@@ -1031,7 +1119,7 @@ function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/c
  var calc95="Thầy tính theo số con kể: góp "+fmt95(gop)+" triệu là "+fmt95(gop/danh*100)+"% của "+fmt95(danh)+" triệu con dành được, góp xong con còn "+fmt95(danh-gop)+" triệu"
   +(chi!==null?"; số còn lại đủ khoảng "+fmt95((danh-gop)/chi)+" tháng chi cố định "+fmt95(chi)+" triệu":"")
   +(luong!==null&&chi!==null?"; lương "+fmt95(luong)+" triệu trừ chi cố định còn dư "+fmt95(luong-chi)+" triệu một tháng":"")
-  +(hua!==null?"; lời hứa "+huaNhan+" "+fmt95(hua)+" triệu một tháng"+(tuThang?" từ tháng "+tuThang:"")+" thì khoảng "+fmt95(gop/hua)+" tháng mới hoàn đủ vốn góp, chưa kể tháng nào chậm "+huaNhan:"")
+  +(hua!==null?(huaMotLanDu?"; lời hứa "+huaNhan+" "+fmt95(hua)+" triệu một lần"+(tuThang?" từ tháng "+tuThang:"")+", nhận đủ một lần ấy là hoàn đủ vốn góp":"; lời hứa "+huaNhan+" "+fmt95(hua)+" triệu "+huaKyTxt+(tuThang?" từ tháng "+tuThang:"")+" thì khoảng "+fmt95(gop/huaThangEq)+" tháng mới hoàn đủ vốn góp, chưa kể kỳ nào chậm "+huaNhan):"")
   +"; đi đường B con giữ nguyên "+fmt95(danh)+" triệu.";
  if(/Thầy tính theo số con kể:[^\n]*/.test(text))text=text.replace(/Thầy tính theo số con kể:[^\n]*/,calc95);
  else text=text.replace(/\s+$/,"")+"\n\n"+calc95;
@@ -1102,7 +1190,8 @@ function dhAB2115(story,text,cleanOnly2115){
  var chi=num(/chi cố định[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
  var chiNhan="chi cố định";
  if(chi===null){chi=num(/(?:tiền nhà|thuê nhà|tiền thuê)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);chiNhan=/thuê/i.test(story)?"tiền thuê nhà":"tiền nhà";}
- var hua=num(/hứa\s*(trả|chia)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
+ var _hp1314=dhHuaTra1314(story);var hua=(_hp1314&&dhHuaHopLe1314(_hp1314,gop))?_hp1314.amount:null;var huaKyTxt=_hp1314&&_hp1314.label?_hp1314.label:"mỗi tháng";var huaThangEq=_hp1314?_hp1314.monthlyEq:0;var huaMotLanDu=!!(_hp1314&&_hp1314.period==="once"&&hua!==null);/*tuViHoanVon1314*/
+ if(_hp1314&&_hp1314.period!=="month")text=text.split(/\n\n+/).map(function(par){return par.split(/(?<=[.!?])\s+/).filter(function(x){return !/(hứa|hoàn vốn|hoàn đủ vốn)/.test(x)||!/(mỗi tháng|một tháng|\d+\s*tháng mới hoàn)/.test(x);}).join(" ");}).join("\n\n");
  var huaNhan=/hứa\s*chia/i.test(story)&&!/hứa\s*trả/i.test(story)?"chia":"trả";
  var ben=(story.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp)/i)||[])[1]||"phía bên kia";
  ben=ben.charAt(0).toLowerCase()+ben.slice(1);
@@ -1163,6 +1252,7 @@ function dhAB2115(story,text,cleanOnly2115){
  if(cleanOnly2115)return text.replace(/\s*Dấu hiệu luận (đúng|sai):[^.\n]*\./g,"");
  var quaNua=gop>danh/2;
  var chotB=/chọn đường B|giữ tiền|giữ số tiền/i.test(text)||quaNua;
+ if(_hp1314&&!dhHuaHopLe1314(_hp1314,gop)){chotB=true;text=text.replace(/chọn đường A trước/g,"chọn đường B trước");} /*tuViHoanVon1314 chotB: thieu ky/ai tra/so mo ho/mot lan con thieu von thi khong chon A theo khoan ay*/
  if(!/Thầy chốt/i.test(text))text="Thầy chốt: con chọn đường "+(chotB?"B":"A")+" trước.\n\n"+text;
  var pieces=[];
  function has(v){return text.indexOf(v)>=0;}
@@ -1170,7 +1260,7 @@ function dhAB2115(story,text,cleanOnly2115){
  if(!has(pct)||!has(conLai+" triệu"))pieces.push("khoản góp "+fmt(gop)+" triệu là "+pct+" của "+fmt(danh)+" triệu con dành được, góp xong con còn "+conLai+" triệu");
  if(chi!==null&&!has(fmt((danh-gop)/chi)+" tháng"))pieces.push("số còn lại đủ khoảng "+fmt((danh-gop)/chi)+" tháng "+chiNhan+" "+fmt(chi)+" triệu");
  if(luong!==null&&chi!==null&&!has("dư "+fmt(luong-chi)))pieces.push(luongNhan+" "+fmt(luong)+" triệu trừ "+chiNhan+" còn dư "+fmt(luong-chi)+" triệu một tháng");
- if(hua!==null&&!has(fmt(gop/hua)+" tháng"))pieces.push("lời hứa "+huaNhan+" "+fmt(hua)+" triệu một tháng thì khoảng "+fmt(gop/hua)+" tháng mới hoàn đủ vốn góp, chưa kể tháng nào chậm "+huaNhan);
+ if(hua!==null&&!has(huaMotLanDu?"một lần":fmt(gop/huaThangEq)+" tháng"))pieces.push(huaMotLanDu?("lời hứa "+huaNhan+" "+fmt(hua)+" triệu một lần, nhận đủ một lần ấy là hoàn đủ vốn góp"):("lời hứa "+huaNhan+" "+fmt(hua)+" triệu "+huaKyTxt+" thì khoảng "+fmt(gop/huaThangEq)+" tháng mới hoàn đủ vốn góp, chưa kể kỳ nào chậm "+huaNhan));/*tuViHoanVon1314*/
  var add=[];
  pieces.push("đi đường B con giữ nguyên "+fmt(danh)+" triệu và lương dư mỗi tháng vẫn nguyên");/*doiE2149*/
  if(pieces.length)add.push("Thầy tính theo số con kể: "+pieces.join("; ")+".");
