@@ -478,7 +478,7 @@ function dhCardKyTu95Html(r){
 
 function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,lang); /* khachThuLuan1824 */
  var _the95=dhTheKyTu95('ky',viec,{ban:b}); /*kyTuDaiTren95_0710: the tat dinh A/B tien, khong A/B tien/phu dinh tien tra null giu duong cu*/
- if(_the95)return [_the95.opening,_the95.summary].concat(_the95.paras).concat([_the95.closing,_the95.question,"Con muốn hỏi thầy thêm không? Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm. "+_the95.sugs.join(" ")+" Hoặc con tự hỏi thầy. Hỏi thầy thêm · 10 điểm"]);
+ if(_the95)return [_the95.opening,_the95.summary].concat(_the95.paras).concat([_the95.closing,_the95.question,"Con muốn hỏi thầy thêm không? Câu con có thể hỏi tiếp: "+_the95.sugs.join(" ")+" Con bấm nút hỏi thầy ở dưới, ghi câu của con vào ô hỏi nhé. Lượt đầu miễn phí, hỏi thêm 10 điểm." /*napTuVi0748*/]);
  var ngay=b.cung[b.canNgayCung],gio=b.cung[b.canGioCung];
  var HANH={1:'Thủy',2:'Thổ',3:'Mộc',4:'Mộc',6:'Kim',7:'Kim',8:'Thổ',9:'Hỏa'};
  var KHAC={'Mộc':'Thổ','Thổ':'Thủy','Thủy':'Hỏa','Hỏa':'Kim','Kim':'Mộc'};

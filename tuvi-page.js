@@ -1124,10 +1124,11 @@ function dhTheTuVi95(ctx,scored,ds95,fc95){ /*kyTuDaiTren95_0710*/
    }
   }
   var r=dhTheKyTu95(kind,viec,extra);if(!r)return null;
-  var all=[r.opening,r.summary].concat(r.paras).concat([r.closing,r.question,
-   "Con muốn hỏi thầy thêm không? Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm. "+r.sugs.join(" ")+" Hoặc con tự hỏi thầy. Hỏi thầy thêm · 10 điểm"]);
+  var all=[r.opening,r.summary].concat(r.paras).concat([r.closing,r.question]); /*napTuVi0748: cau goi y la nut that, gia dung luot*/
   return "<section id=\"ls-viec-con-dang-can-nhac\" data-dh95=\"1\"><h3>Việc con đang cân nhắc</h3>"
-   +all.map(function(x){return "<p>"+esc(x)+"</p>";}).join("")+"</section>";
+   +all.map(function(x){return "<p>"+esc(x)+"</p>";}).join("")
+   +"<p>Con muốn hỏi thầy thêm không? Con chạm một câu gợi ý, thầy ghi sẵn vào ô hỏi giúp con. Con sửa lại được trước khi gửi. Lượt đầu miễn phí, hỏi thêm 10 điểm.</p>"
+   +(r.sugs||[]).map(function(q){return '<a href="hoi-thay.html?hoi='+encodeURIComponent(q)+'" style="display:flex;align-items:center;min-height:52px;margin:8px 0;padding:10px 14px;border:1.5px solid #A33E22;border-radius:12px;background:#fff;color:#173831!important;font-weight:700;text-decoration:none">'+esc(q)+'</a>';}).join("")+"</section>";
  }catch(e){return null;}
 }
 function viecSection1841(ctx,scored,ds95,fc95){/*doiD95: nhan la so that de neo chang muoi nam/nam nay*/ /* khachThuLuan1841 */
