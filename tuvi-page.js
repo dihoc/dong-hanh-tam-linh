@@ -1828,7 +1828,7 @@ function dhNamChinh1810(t,y){
  })();
  (function(){/*tuViDuKien1200fix30: lop cau truc Checker29 - bat ky dau xap xi/bien nao quanh nam viec chinh/nhan (vicinity/round numbers/roughly speaking, tron so/phia ben kia/quanh moc, fujin/dayue/zhengsuan/cha yi ji) ke ca menh de xap xi tach rieng sau nam thi hoi ro mot nam khong chot nam bien khong coi la cap A/B ro, gan dia diem/tham chieu xap xi/viec khac noi tiep khong chan; tham chieu theo vai tro menh de lop tai lieu thoi khoa bieu/so tay/ghi chu zh/en/vi (shikebiao/shouji/qianbi yebian xiaozhu, timetable/ledger/margin note, bang gio/so tay/ghi ben le) khong moc viec; ra mat lop cat bang cut-snip the ribbon/cat bang/jian cai bat moc nam cung doi tuong*/
   var segs30=t.split(/[,;.!?\n，。；、:：]|\s+(?:and|but)\s+|\s+(?:và|nhưng)\s+/i).map(function(x){return x.trim();}).filter(function(x){return x;});
-  var refDoc30=/\b(?:timetable|schedule|ledger|logbook|journal|diary|notebook|margin\s*note|side\s*note|footnote|endnote|archive|register|yearbook|almanac|records?|report|notes?|file)\b|bảng\s*giờ|thời\s*khóa\s*biểu|lịch\s*trình|sổ\s*tay|sổ\s*sách|nhật\s*ký|ghi\s*chú|ghi\s*(?:bên\s*lề|ở\s*lề)|bên\s*lề|chú\s*thích|hồ\s*sơ|báo\s*cáo|niên\s*giám|bảng\s*kê|danh\s*sách|时刻表|时间表|日程表|课表|班表|手记|手帐|手账|笔记|小注|批注|眉批|页边|旁注|边注|备注|日志|日记|账册|账簿|账本|台账|登记簿|年鉴|档案|记录|报告|清单|名册|手册/i;
+  var refDoc30=/\b(?:timetable|schedule|ledger|logbook|journal|diary|notebook|margin\s*note|side\s*note|sticky\s*note|footnote|endnote|archive|register|yearbook|almanac|records?|report|notes?|file|tables?|roster|cards?|charts?|lists?)\b|bảng|thẻ|giấy\s*nhớ|thời\s*khóa\s*biểu|lịch\s*trình|sổ\s*tay|sổ\s*sách|nhật\s*ký|ghi\s*chú|ghi\s*(?:bên\s*lề|ở\s*lề)|bên\s*lề|chú\s*thích|hồ\s*sơ|báo\s*cáo|niên\s*giám|danh\s*sách|表|卡|便利贴|便签|手记|手帐|手账|笔记|小注|批注|眉批|页边|旁注|边注|备注|日志|日记|账册|账簿|账本|台账|登记簿|年鉴|档案|记录|报告|清单|名册|手册/i;
   var read30=/\b(?:read\w*|check\w*|look\w*|consult\w*|review\w*)\b|xem|đọc|tra\s*cứu|đối\s*chiếu|看|查|读|翻|查看|回头看/i;
   var mainVerb30=/\b(?:open\w*|launch\w*|unveil\w*|debut\w*|premiere\w*|start\w*|begin\w*|establish\w*|found\w*|set\s*up|setting\s*up|cut\w*\s+the\s+ribbon|snip\w*\s+the\s+ribbon|ribbon[-\s]cutting|marry|buy\w*|hire\w*|lease\w*|move\w*|study\w*|sign\w*|invest\w*|expand\w*)\b|mở|khai\s*trương|khai\s*nghiệp|ra\s*mắt|trình\s*làng|cắt\s*băng|khánh\s*thành|thành\s*lập|bắt\s*đầu|khởi\s*nghiệp|cưới|kết\s*hôn|mua|thuê|tuyển|học|thi|chuyển\s*việc|ký|đầu\s*tư|开店|开业|开张|创业|剪彩|揭幕|推出|亮相|发布|上市|首发|登场|开幕|结婚|买|租|招|搬家|换工作|投资|装修|扩大/i;
   function isRef30(seg){
@@ -1841,9 +1841,9 @@ function dhNamChinh1810(t,y){
   var pair30=(lab30(t,"a")&&lab30(t,"b"));
   var seq30=/\b(?:then|afterwards|subsequently|after\s+that|next|following)\b|sau\s*đó|tiếp\s*theo|kế\s*tiếp|sau\s*này|(?:^|\s)rồi\s|然后|之后|接着|随后|接下来/i;
   /* dau xap xi/bien quan he truc tiep nam trong cung menh de */
-  var approxYear30=/\b(?:vicinity|neighbourhood|neighborhood|region|ballpark)\s+of\s+(?:the\s+)?20\d\d\b|\b(?:around|about|near|nearly|almost|roughly|approx\w*|circa)\s+(?:the\s+)?(?:20\d\d|20\d\d\s+mark|mark\s+of\s+20\d\d)\b|\b20\d\d\s*(?:mark\s*)?,?\s*(?:roughly|approx\w*|thereabouts|or\s+so|in\s+round\s+numbers|give\s+or\s+take|more\s+or\s+less|either\s+way)\b|\b20\d\d\s*-?\s*ish\b|\bround\s+numbers?\b|\brough\s+(?:figure|estimate|guess)\b|\b(?:far|other)\s+side\s+of\s+(?:the\s+)?20\d\d\b|\bplus\s+or\s+minus\b|\boff\s+by\s+(?:a|one|\d+)\s+(?:season|month|year)\b|\b(?:a|one)\s+(?:season|month|year)\s+either\s+way\b|(?:quanh|gần|khoảng|sát|kề|ước\s*chừng|ước|chừng|tầm|cỡ)\s+(?:mốc\s+|năm\s+)?20\d\d\b|(?:phía\s+)?bên\s+kia\s+(?:mốc\s+|năm\s+)?20\d\d\b|(?:quanh|gần|sát|kề)\s+mốc\s+20\d\d\b|20\d\d[^,;。；]{0,18}?(?:tròn\s*số|đại\s*khái|xấp\s*xỉ|quanh\s*quẩn|hơn\s*kém)|(?:lệch|chênh)\s+(?:một|vài|ít|mấy)?\s*(?:mùa|tháng|năm)|20\d\d\s*年?\s*(?:附近|左右|上下|一带|出头|前后|整算|取整|凑整|这个坎儿?|坎儿|那头|上下浮动)|(?:大概|大约|约莫|差不多)\s*20\d\d|差\s*(?:一|几|个)?\s*(?:季|月|年)/i;
+  var approxYear30=/\b(?:vicinity|neighbourhood|neighborhood|region|ballpark)\s+of\s+(?:the\s+)?20\d\d\b|\b(?:around|about|near|nearly|almost|roughly|approx\w*|circa)\s+(?:the\s+)?(?:20\d\d|20\d\d\s+mark|mark\s+of\s+20\d\d)\b|\b20\d\d\s*(?:mark\s*)?,?\s*(?:roughly|approx\w*|thereabouts|or\s+so|in\s+round\s+numbers|give\s+or\s+take|more\s+or\s+less|either\s+way)\b|\b20\d\d\s*-?\s*ish\b|\bround\s+numbers?\b|\brough\s+(?:figure|estimate|guess)\b|\b(?:far|other)\s+side\s+of\s+(?:the\s+)?20\d\d\b|\bplus\s+or\s+minus\b|\bmore\s+or\s+less\b|\b(?:cusp|edge|brink|verge)\s+of\s+(?:the\s+)?20\d\d\b|\b20\d\d\s+or\s+(?:a|one|\d+)\s+(?:season|month|year)\s+either\s+side\b|\beither\s+side\s+of\s+(?:the\s+)?20\d\d\b|\boff\s+by\s+(?:a|one|\d+)\s+(?:season|month|year)\b|\b(?:a|one)\s+(?:season|month|year)\s+either\s+way\b|(?:quanh|gần|khoảng|sát|kề|ước\s*chừng|ước|chừng|tầm|cỡ)\s+(?:mốc\s+|năm\s+)?20\d\d\b|(?:phía\s+)?bên\s+kia\s+(?:mốc\s+|năm\s+)?20\d\d\b|(?:quanh|gần|sát|kề)\s+mốc\s+20\d\d\b|20\d\d[^,;。；]{0,18}?(?:tròn\s*số|đại\s*khái|xấp\s*xỉ|quanh\s*quẩn|hơn\s*kém)|(?:lệch|chênh|hơn\s*kém|sai\s*số)\s+(?:một|vài|ít|mấy|chút)?\s*(?:mùa|tháng|năm)?|20\d\d\s*年?\s*(?:附近|左右|上下|一带|出头|前后|整算|取整|凑整|这个坎儿?|坎儿|那头|上下浮动|大差不差|差不离|八九不离十|那阵子|光景)|(?:大概|大约|约莫|差不多)\s*20\d\d|差\s*(?:一|几|个)?\s*(?:季|月|年)/i;
   /* menh de xap xi tach rieng (khong nam) ke menh de nam viec chinh/nhan */
-  var approxSeg30=/^\s*(?:in\s+)?round\s+numbers?\b|^\s*roughly\s+speaking\b|^\s*in\s+rough\s+terms\b|^\s*(?:a|one)\s+(?:season|month|year)\s+either\s+way\b|^\s*off\s+by\s+(?:a|one|\d+)\s+(?:season|month|year)\b|^\s*tròn\s*số|^\s*(?:nói\s+)?đại\s*khái|^\s*xấp\s*xỉ|^\s*(?:lệch|chênh)\s+(?:một|vài|ít|mấy)?\s*(?:mùa|tháng|năm)|^\s*大概\s*(?:说|吧)?\s*$|^\s*整算\s*(?:吧)?\s*$|^\s*差\s*(?:一|几|个)?\s*(?:季|月|年)/i;
+  var approxSeg30=/^\s*more\s+or\s+less\b|^\s*(?:in\s+)?round\s+numbers?\b|^\s*roughly\s+speaking\b|^\s*in\s+rough\s+terms\b|^\s*(?:a|one)\s+(?:season|month|year)\s+either\s+way\b|^\s*off\s+by\s+(?:a|one|\d+)\s+(?:season|month|year)\b|^\s*tròn\s*số|^\s*(?:nói\s+)?đại\s*khái|^\s*xấp\s*xỉ|^\s*(?:lệch|chênh|hơn\s*kém|sai\s*số)\s+(?:một|vài|ít|mấy|chút)?\s*(?:mùa|tháng|năm)?|^\s*大概\s*(?:说|吧)?\s*$|^\s*整算\s*(?:吧)?\s*$|^\s*差\s*(?:一|几|个)?\s*(?:季|月|年)/i;
   var block30=false,blockYears30=[];
   function noteBlock30(seg){block30=true;(String(seg||"").match(/20\d\d/g)||[]).forEach(function(y){if(blockYears30.indexOf(+y)<0)blockYears30.push(+y);});}
   var mainSeg30=null,mainYear30=null;
@@ -1931,11 +1931,26 @@ function dhNamChinh1810(t,y){
     if(distinctApprox30&&!uncertainSeq30&&acts.indexOf(mainYear30)>=0){
      acts=[mainYear30];ambiguous=false;mo26=false;actionYear=mainYear30;}
    }
+   /* cap nhan so phan biet (danh tu bat ky + so + dong tu viec) la cap ro */
+   if((mo26||ambiguous)&&!pair30){
+    var labNum30=[];
+    segs30.forEach(function(seg){
+     if(isRef30(seg)||approxYear30.test(seg))return;
+     var m30=seg.match(/(?:^|\s)(\d{2,})\s+(?:mở|khai|ra\s*mắt|cắt\s*băng|open\w*|opening|cut\w*|开店|开业|创业|剪彩)/i);
+     var y30=seg.match(/20\d\d/);
+     if(m30&&y30)labNum30.push({n:m30[1],y:+y30[0]});});
+    var nums30={},yrs30={};
+    labNum30.forEach(function(e){nums30[e.n]=1;yrs30[e.y]=1;});
+    if(Object.keys(nums30).length>=2&&Object.keys(yrs30).length>=2&&
+       /which\s+year|năm\s*nào|哪一年/i.test(t)&&
+       !/\b(?:or|hay|hoặc)\b[^,;。；]{0,30}?\b(?:when|once)\b|(?:hay|hoặc)[^,;。；]{0,30}?(?:khi|lúc|chờ)|或者[^，。；]{0,16}?(?:等|待)/i.test(t)){
+     acts=labNum30.map(function(e){return e.y;});ambiguous=false;mo26=false;actionYear=labNum30[0].y;}
+   }
    /* mot moc cat bang duy nhat la nam viec */
    if(ribbonYears30.length===1&&!acts.length&&!ambiguous){acts=[ribbonYears30[0]];actionYear=ribbonYears30[0];}
   }
  })();
- return{actionYear:actionYear,acts:acts,years:years,noteDates:note,ambiguous:ambiguous,mo26:mo26,cont26:cont26}; /*tuViDuKien1200fix26: mo26 cum bat dinh/hau to phuong huong*/
+return{actionYear:actionYear,acts:acts,years:years,noteDates:note,ambiguous:ambiguous,mo26:mo26,cont26:cont26}; /*tuViDuKien1200fix26: mo26 cum bat dinh/hau to phuong huong*/
 }
 function dhHanViec1146(viec){var h=dhHanChu1530(viec);return (h&&dhDocHan1530(h))?h:null;} /*tuViNhacHan1530: mot bo trich han chung; tuViNam1810: han ngay khong ton tai thi khong lay, khong lap ngay sai/cuon thang*/
 function dhCauNamViec1146(viec){
