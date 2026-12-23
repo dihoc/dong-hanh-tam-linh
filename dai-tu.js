@@ -542,9 +542,9 @@ function dhNLBPara95(kind,c,extra){
  }
  if(kind==="lich"){
   var A=extra.A,B=extra.B;if(!A||!B)return null;
-  function sachWhy(w){return dhSach95NLB(w).replace(/giấy tờ/g,"phần giấy").replace(/tuổi [A-ZÀ-Ỹ][a-zà-ỹ]+ của con/g,"tuổi của con").replace(/không phạm ngày kiêng lớn/g,"không gặp ngày nên tránh việc lớn").replace(/, lại phạm ngày kiêng theo lịch cũ/g,", theo lịch cũ là ngày nên tránh việc lớn").replace(/phạm ngày kiêng/g,"ngày nên tránh việc lớn").replace(/gặp ngày kỵ [^;]+ thì càng nên tránh/g,"gặp ngày nên tránh việc lớn thì càng nên tránh").replace(/đúng tuổi cần lưu ý của ngày này/g,"tuổi của con cần lưu ý với ngày này theo lịch cũ, việc lớn càng phải chắc phần giấy");}
+  function sachWhy(w){return dhSach95NLB(w).replace(/giấy tờ/g,"phần giấy").replace(/tuổi [A-ZÀ-Ỹ][a-zà-ỹ]+ của con/g,"tuổi của con").replace(/không phạm ngày kiêng lớn/g,"không gặp ngày nên tránh việc lớn").replace(/, lại phạm ngày kiêng theo lịch cũ/g,", lại gặp ngày nên tránh việc lớn").replace(/phạm ngày kiêng/g,"ngày nên tránh việc lớn").replace(/gặp ngày kỵ [^;]+ thì càng nên tránh/g,"gặp ngày nên tránh việc lớn thì càng nên tránh").replace(/đúng tuổi cần lưu ý của ngày này/g,"cần lưu ý với ngày này theo lịch cũ, việc lớn càng phải chắc phần giấy");}
   var pick=c.chot==="A"?A:B,other=c.chot==="A"?B:A;
-  var nghieng=(c.chot==="A"&&B.score>A.score)||(c.chot==="B"&&A.score>B.score);
+  var nghieng=(c.chot==="A"&&B.score>A.score)||(c.chot==="B"&&A.score>B.score)||(/không đẹp|giữ việc nhẹ|đi chậm/.test(pick.why.join(" "))&&/là ngày đẹp/.test(other.why.join(" ")));
   var para="Dấu hiệu lịch âm thầy soi riêng cho "+(ten||"con")+": đường A là "+A.thu+" ngày "+A.ngay+" dương lịch, tức ngày "+A.am+" âm lịch; đường B là "+B.thu+" ngày "+B.ngay+" dương lịch, tức ngày "+B.am+" âm lịch, cùng việc "+c.viec+" với "+ben+". "
    +"Ngày thầy chốt "+pick.ngay+" có "+pick.why.map(sachWhy).join("; ")+". Ngày dự phòng "+other.ngay+" có "+other.why.filter(function(w){return !/giờ tốt ban ngày|giờ kiêng ban ngày/.test(w);}).map(sachWhy).join("; ")+". "
    +"Nói bằng lời thường: ngày đẹp theo lịch cũ là ngày lịch cũ ghi thuận cho việc lớn, ngày nên tránh việc lớn là ngày lịch cũ khuyên giữ việc nhẹ và chắc phần giấy, giờ đẹp ban ngày là khung giờ con hẹn ký trong giờ làm việc, giờ kiêng ban ngày là khung giờ con tránh ký và tránh chuyển tiền. "
