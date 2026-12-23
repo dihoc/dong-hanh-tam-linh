@@ -18,7 +18,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-/* admin0739: khong tran ngang 1px tren iPhone, ke ca o ngay Safari */
+/* admin0919: khong tran ngang 1px tren iPhone, ke ca o ngay Safari */
 html,body{width:100%;max-width:100vw;overflow-x:hidden}
 body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -100,7 +100,7 @@ tbody tr:nth-child(even){background:#fffdf7}
   .wrap{padding-top:12px;padding-bottom:40px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
   .toolbar{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
   .toolbar .grow{flex:none;display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;max-width:100%}
-  /* admin0739: iOS Safari date input intrinsic width vuot container du width:100% */
+  /* admin0919: iOS Safari date input intrinsic width vuot container du width:100% */
   .toolbar input[type="date"]{inline-size:100%;min-inline-size:0;max-inline-size:100%;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;-webkit-appearance:none;appearance:none;font-size:16px;padding:10px;margin:0}
   .toolbar button{width:100%;min-width:0;max-width:100%}
   .presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -141,9 +141,9 @@ tbody tr:nth-child(even){background:#fffdf7}
   <section id="loginView" class="card login" aria-label="Đăng nhập">
     <form id="formAccount">
       <label for="account">Tài khoản</label>
-      <input id="account" name="account" type="text" autocomplete="username" maxlength="254" required>
+      <input id="account" name="account" type="text" autocomplete="username" maxlength="254" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" required>
       <label for="password">Mật khẩu</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
       <p style="margin-top:18px"><button type="submit" class="primary">Đăng nhập</button></p>
     </form>
   </section>
@@ -177,7 +177,7 @@ tbody tr:nth-child(even){background:#fffdf7}
     </div>
 
     <div id="reportBody"></div>
-    <p class="version no-print">Bản admin0739</p>
+    <p class="version no-print">Bản admin0919</p>
   </main>
 </div>
 
@@ -327,14 +327,26 @@ function timeoutMessage() {
   return "Số liệu tải quá lâu (hơn 15 giây) ạ. Thầy bấm Thử lại giúp em nhé, hoặc chọn khoảng ngày ngắn hơn.";
 }
 function postJson(path, body, bearer) {
+  /* admin0919: dang nhap cung co dong ho canh 15 giay doc lap abort —
+     mang treo thi nut khong ket disabled mai, hien loi nhe de thu lai */
   var headers = { "Content-Type": "application/json" };
   if (bearer) headers["Authorization"] = "Bearer " + bearer;
-  return fetch(API + path, { method: "POST", headers: headers, body: JSON.stringify(body || {}) })
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var opts = { method: "POST", headers: headers, body: JSON.stringify(body || {}), cache: "no-store" };
+  if (ctrl) opts.signal = ctrl.signal;
+  var work = fetch(API + path, opts)
     .then(function (res) {
       return res.json().catch(function () { return null; }).then(function (json) {
         return { status: res.status, ok: res.ok, json: json };
       });
     });
+  var watchdog = new Promise(function (_, reject) {
+    setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+      reject({ timeout: true });
+    }, 15000);
+  });
+  return Promise.race([work, watchdog]);
 }
 function tokenFrom(json, names) {
   if (!json || typeof json !== "object") return null;
@@ -367,7 +379,7 @@ function loginWithAccount(email, password) {
 var REPORT_TIMEOUT_MS = 15000;
 var PREV_TIMEOUT_MS = 8000;
 function fetchReport(from, to, timeoutMs) {
-  /* admin0739: dong ho canh doc lap voi abort — het han la hien Thu lai
+  /* admin0919: dong ho canh doc lap voi abort — het han la hien Thu lai
      that tren iPhone ke ca khi fetch/abort treo; no-store + query version
      de khong ket ban cache cu */
   var t = adminToken();
@@ -376,7 +388,7 @@ function fetchReport(from, to, timeoutMs) {
   var opts = { headers: { "Authorization": "Bearer " + t }, cache: "no-store" };
   if (ctrl) opts.signal = ctrl.signal;
   var url = API + "/admin/report?from=" + encodeURIComponent(from)
-    + "&to=" + encodeURIComponent(to) + "&v=admin0739&_=" + Date.now();
+    + "&to=" + encodeURIComponent(to) + "&v=admin0919&_=" + Date.now();
   var work = fetch(url, opts).then(function (res) {
     return res.json().catch(function () { return null; }).then(function (json) {
       if (!res.ok) throw { status: res.status };
@@ -423,7 +435,7 @@ function loadReport() {
     state.data = null;
     $("reportBody").innerHTML = "";
     $("rangeNote").textContent = "Khoảng đã chọn: " + fmtDateVN(from) + " – " + fmtDateVN(to) + ". Chưa có số liệu để hiện.";
-    if (err && err.status === 401) {
+    if (err && (err.status === 401 || err.status === 403)) { /* admin0919 */
       clearAdminToken();
       showLogin();
       showStatus("err", apiErrorMessage(401, "report"));
@@ -531,12 +543,12 @@ function renderCards(totals, prev) {
     if (a == null || b == null || b === 0) return "—";
     return (a / b * 100).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + "%";
   }
-  html += "<h2>Chuyển đổi đăng ký → nạp → trả điểm</h2><div class=\"grid\">"
+  html += "<h2>Chuyển đổi đăng ký → nạp → trả điểm</h2><p class=\"muted small\">Các số tính trong cùng kỳ, không phải cùng một nhóm khách, nên tỷ lệ chỉ để tham khảo ạ.</p><div class=\"grid\">"
     + '<div class="stat"><div class="lab">Đăng ký mới</div><div class="val">' + esc(fmtNum(reg)) + '</div><div class="sub">Trong kỳ</div></div>'
     + '<div class="stat"><div class="lab">Đã nạp tiền</div><div class="val">' + esc(fmtNum(top)) + '</div><div class="sub">'
-    + esc(rate(top, reg)) + " số đăng ký mới</div></div>"
+    + esc(rate(top, reg)) + " so với số đăng ký mới trong kỳ</div></div>"
     + '<div class="stat"><div class="lab">Đã trả điểm xem luận</div><div class="val">' + esc(fmtNum(paidU)) + '</div><div class="sub">'
-    + esc(rate(paidU, top)) + " số đã nạp · " + esc(rate(paidU, reg)) + " số đăng ký mới</div></div>"
+    + esc(rate(paidU, top)) + " so với số đã nạp · " + esc(rate(paidU, reg)) + " so với số đăng ký mới</div></div>"
     + "</div>";
   return html;
 }
@@ -851,14 +863,15 @@ function setPreset(name) {
   });
 }
 function handleLoginError(err) {
-  if (err && err.msg) showStatus("warn", err.msg);
+  if (err && err.timeout) showStatus("warn", "Đăng nhập tải quá lâu (hơn 15 giây) ạ. Thầy kiểm tra mạng rồi bấm Đăng nhập lại giúp em nhé.");
+  else if (err && err.msg) showStatus("warn", err.msg);
   else if (err && err.status) showStatus(
     err.status === 404 || err.status === 501 || err.status === 503 ? "warn" : "err",
     apiErrorMessage(err.status, "login"));
   else showStatus("warn", networkMessage());
 }
 function cleanOldCache() {
-  /* admin0739: trang quan tri khong duoc phuc vu tu cache/service worker cu */
+  /* admin0919: trang quan tri khong duoc phuc vu tu cache/service worker cu */
   try {
     if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
       navigator.serviceWorker.getRegistrations().then(function (rs) {
