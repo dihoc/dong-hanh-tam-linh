@@ -642,7 +642,7 @@ function dhAssertNLB95(text,ctx){
   if(/ngày bình/.test(x))v.push("lich-nhan-ngay-binh");
   if((_mp.match(/xét riêng việc ký kết/g)||[]).length<2)v.push("lich-thieu-hop-viec-hai-ngay");
   if((_mp.match(/xét tuổi của con/g)||[]).length<2)v.push("lich-thieu-tuoi-hai-ngay");
-  x.split(/(?<=[.!?])\s+/).forEach(function(s){if(/không đẹp|tránh việc lớn/.test(s)&&/hợp việc ký/.test(s)&&s.indexOf("xét riêng")<0)v.push("lich-nhan-chong-lop");});
+  x.split(/(?<=[.!?])\s+/).forEach(function(s){if(/không đẹp|tránh việc lớn/.test(s)&&/hợp việc ký/.test(s)&&s.indexOf("xét riêng")<0&&s.indexOf("ở lớp")<0)v.push("lich-nhan-chong-lop");});/*khachThuLuan1358chonNgay*/
   var _mocRe=/(?:chỉ đủ sau ngày|đủ sau ngày) (\d{1,2})\/(\d{1,2})\/(\d{4}), chậm nhất ngày (\d{1,2})\/(\d{1,2})\/(\d{4})/g,_mm;
   while((_mm=_mocRe.exec(x))!==null){
    var _d1=new Date(+_mm[3],+_mm[2]-1,+_mm[1]),_d2=new Date(+_mm[6],+_mm[5]-1,+_mm[4]);
@@ -976,7 +976,7 @@ function dhCardNLB95Html(r){
       if(mm[1].toUpperCase()==="B"&&!dB)dB=[+mm[2],+mm[3],+mm[4]];
      }
      var birth=+((w.match(/sinh năm\s*(\d{4})/)||[])[1]||0)||0;
-     if(dA&&dB&&/chọn ngày|ký|đặt cọc/i.test(w)){
+     if(dA&&dB&&/chọn ngày|xem ngày|ký|đặt cọc|khai trương|mở hàng|cưới|động thổ|nhập trạch|xuất hành|đi xa/i.test(w))/*khachThuLuan1358chonNgay*/{
       var A=ngay95(dA[0],dA[1],dA[2],birth),B=ngay95(dB[0],dB[1],dB[2],birth);
       if(A&&B){
        var r=dhTheNLB95("chon",w,{A:A,B:B,extraDates:[A.ngay,B.ngay]});
