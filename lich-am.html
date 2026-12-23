@@ -261,6 +261,12 @@ function laChot2138(matter,a,b,birthYear){
   var _sThi=_s.replace(/thi công|thi cong|thi hành|thi đua/g,' ');var _thi=/đi thi|kỳ thi|thi cử|thi đại học|thi tốt nghiệp|thi tuyển|phòng thi|điểm thi|lịch thi|di thi|ky thi|thi cu|phỏng vấn|phong van|nộp hồ sơ|nop ho so|(^|\s)thi(\s|$|[.,!?])/.test(_sThi);
   if(_ky&&_thi){window.__laYTe1252=true;var _sel=document.getElementById('laViecLoai');if(_sel)setTimeout(function(){_sel.focus();_sel.scrollIntoView({behavior:'smooth',block:'center'});},50);return "<p><strong>Con kể có cả việc ký kết và việc thi cử, thầy chưa so ngày vội con nhé.</strong></p><p>Con chọn đúng loại việc ở ô \u201cViệc con định làm là việc gì?\u201d phía trên giúp thầy: ký hợp đồng thì chọn \u201cKý kết, đặt cọc, mua bán lớn\u201d, đi thi thì chọn \u201cThi cử, phỏng vấn, nộp hồ sơ\u201d. Chọn xong con bấm lại, thầy chốt ngày đúng việc của con.</p>";}
   viec=_ky?'ky':/cưới|dạm|ăn hỏi|hôn lễ|kết hôn/.test(_s)?'cuoi':/khai trương|mở bán|mở tiệm|nhận việc/.test(_s)?'khaithuong':/động thổ|nhập trạch|sửa nhà|xây nhà|thi công nhà|khởi công/.test(_s)?'nha':_thi?'thi':/thu tiền|đòi nợ|cho vay/.test(_s)?'tien':/đi xa|xuất hành|chuyển chỗ|du lịch/.test(_s)?'xuat':/mua nhà|mua xe|thuê nhà|thuê mặt bằng|góp vốn|(^|\s)(mua|thuê|góp)(\s|$|[.,!?])/.test(_s)?'ky':'khac';}
+ if(typeof dhTheNLB95==="function"&&viec==="ky"&&jd(a.d,a.m,a.y)<jd(b.d,b.m,b.y)){try{/*nhaLichBangTren95_0754: the lich am A/B tien, khong A/B tien/phu dinh tra null giu duong cu*/
+  var _thu95=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
+  var _mk95=function(x,p){return{ngay:p.d+"/"+p.m+"/"+p.y,thu:_thu95[new Date(p.y,p.m-1,p.d).getDay()],am:x.info.lun.day+" tháng "+x.info.lun.month+(x.info.lun.leap?" nhuận":""),score:x.score,why:x.why};};
+  var _r95=dhTheNLB95("lich",matter,{A:_mk95(laScore2138(a.d,a.m,a.y,birthYear,viec),a),B:_mk95(laScore2138(b.d,b.m,b.y,birthYear,viec),b),muon:b.d+"/"+b.m+"/"+b.y,extraDates:[a.d+"/"+a.m+"/"+a.y,b.d+"/"+b.m+"/"+b.y]});
+  if(_r95)return dhCardNLB95Html(_r95);
+ }catch(e){}}
  var A=laScore2138(a.d,a.m,a.y,birthYear,viec),B=laScore2138(b.d,b.m,b.y,birthYear,viec);
  var _moTruoc2112=laMoney2138(matter),_khoanTruoc2112=_moTruoc2112.coc||_moTruoc2112.gop,_quaNua2112=!!(_moTruoc2112.danh&&_khoanTruoc2112&&_khoanTruoc2112/_moTruoc2112.danh>=0.5);var _muonLaB2112=jd(b.d,b.m,b.y)>jd(a.d,a.m,a.y);var pickA;if(_quaNua2112){pickA=!_muonLaB2112;}/*doiC90_2147: gop qua nua thi ngay muon thang de xem giay to, khong de diem ngay keo ky som*/else{pickA=A.score>B.score||(A.score===B.score&&jd(a.d,a.m,a.y)<=jd(b.d,b.m,b.y));}var pick=pickA?A:B,other=pickA?B:A,pa=pickA?a:b,po=pickA?b:a;/*doiC2112: gop qua nua thi ngay muon thang de xem giay to, tru khi ngay muon kem han ro*/
  var thu=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
@@ -407,5 +413,5 @@ function laIso2138(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).p
 laTodayCard1031();laWeek1031();
 render();detail();
 </script>
-<script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script><script src="ui.js?v=20261223kiemKhach1223-0523" data-base="" defer></script><script src="share.js?v=20261223kiemKhach1223-0423" defer></script><script src="dai-tu.js?v=20261223hoiThayGon0551" defer></script>
+<script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script><script src="ui.js?v=20261223kiemKhach1223-0523" data-base="" defer></script><script src="share.js?v=20261223kiemKhach1223-0423" defer></script><script src="dai-tu.js?v=20261223nhaLichBangTren95_0754" defer></script>
 </body></html>

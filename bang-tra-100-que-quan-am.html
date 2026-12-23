@@ -3114,7 +3114,7 @@ Tra tại: https://lll.vn/bang-tra-100-que-quan-am.html#que-100">Sao chép kết
 <script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script>
 <script src="ui.js?v=20261223admin0639" data-base="" defer></script>
 <script src="share.js?v=20261223kiemKhach1223-0423" defer></script>
-<script src="dai-tu.js?v=20261223hoiThayGon0551" defer></script>
+<script src="dai-tu.js?v=20261223nhaLichBangTren95_0754" defer></script>
 <script>
 (function(){
 "use strict";
@@ -3256,6 +3256,22 @@ function render2342(visible){/*khachThuLuan0702 doiA2112: dung may chot chung, b
     if(crisis&&wasHidden)crisis2342.scrollIntoView({behavior:"smooth",block:"start"});}
   if(crisis||visible.length!==1){luan2342.hidden=true;delete luan2342.dataset.done;return;}
   var card=visible[0],hang=card.getAttribute("data-hang"),ten=(card.querySelector("h2")||{}).textContent||"quẻ con vừa tra";
+  if(typeof dhTheNLB95==="function"){try{/*nhaLichBangTren95_0754: the bang tra A/B tien dung so/ten/hang/hinh/tho que con tra, khong A/B tien/phu dinh tra null giu duong cu*/
+   var _so95=+card.getAttribute("data-so"),_ten95=ten.replace(/^Quẻ số \d+ — /,"");
+   var _hang95=hang==="thuong"?"Thượng":hang==="ha"?"Hạ":"Trung";
+   var _hinhEl95=card.querySelector(".que-nghia p");
+   var _hinh95=_hinhEl95?_hinhEl95.textContent.replace(/^Quẻ đang nói hình ảnh gì\?\s*/,""):"";
+   var _thoEl95=card.querySelector(".tho");
+   var _tho95=_thoEl95?_thoEl95.innerHTML.split(/<br\s*\/?>/i).map(function(x){return x.replace(/<[^>]+>/g,"").trim();}).filter(Boolean):[];
+   var _r95=dhTheNLB95("bang",t,{que:{so:_so95,ten:_ten95,hang:_hang95,hinh:_hinh95,tho:_tho95[2]||_tho95[0]||""}});
+   if(_r95){
+    luan2342.style.scrollMarginTop="16px";
+    luan2342.innerHTML="<p>Thầy luận ngay trên máy này từ việc con vừa kể và quẻ số "+_so95+", việc con kể không gửi đi đâu cả.</p>"
+     +dhCardNLB95Html(_r95)
+     +'<p><a href="diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">Nạp điểm</a></p>';
+    luan2342.hidden=false;luan2342.dataset.done="1";return;
+   }
+  }catch(e){}}
   var r=abCore2112(t,hang==="thuong",{ten:ten,hang:hang==="thuong"?"Thượng":hang==="ha"?"Hạ":"Trung"});/*doiE95*/
   if(!r){luan2342.hidden=true;delete luan2342.dataset.done;return;}
   luan2342.style.scrollMarginTop="16px";
