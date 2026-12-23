@@ -81,6 +81,37 @@ function dhHuaThieu1314(hp,gop,lang){
  if(!hp.payerKnown)out.push(L.ai);
  if(hp.period==="once"&&gop!=null&&hp.amount!=null&&hp.amount<gop)out.push(L.conLai);
  return out;}
+/*hoanVon1418: cong chan Hoi thay - khoan hua tra/chia thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi chi hoi bo sung dung muc thieu ba tieng, cam quay cong thuc cu tu coi tien moi thang (the tat dinh return null roi roi ve dhAB2115 cu la goc loi thay bao 14:18 23/12/2026)*/
+function dhGop1418(t){
+ var pats=[/(?:hùn vốn|góp vốn|góp tiền|góp|đóng|nộp|đầu tư|bỏ vào|hùn)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|triệu)/i,
+  /(?:contribute|invest|put in)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(billion|million)/i,
+  /(?:出资|投入|投资|入股)[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)\s*(亿|万)/];
+ for(var i=0;i<pats.length;i++){var m=String(t||"").match(pats[i]);if(m){
+  var v=parseFloat(m[1].replace(",","."));
+  if(m[2]==="tỷ"||m[2]==="billion")v*=1000;else if(m[2]==="亿")v*=100;else if(m[2]==="万")v*=0.01;
+  return v;}}
+ return null;}
+function dhHoiThayThieu1418(text,lang){
+ var raw=String(text||"");
+ var t=(typeof dhBoPhuDinhTien95NLB==="function")?dhBoPhuDinhTien95NLB(raw):raw; /*phu dinh tien: y ay khong chen tai chinh*/
+ var low=t.toLowerCase();
+ if(/không bàn|đừng nói|không hỏi về tiền|không nói về tiền|don't talk about money|do not talk about money|不要谈钱|别谈钱/.test(String(raw).toLowerCase()))return null; /*hoanVon1418: phu dinh tien thang nhan dien chu de, khong chen hoi tai chinh*/
+ var dauTu=/góp vốn|góp tiền|hùn vốn|đầu tư|cho vay|contribute|invest|put in|出资|投入|投资|入股/.test(low);
+ var ab=/(đường\s*a|(?:path|option)\s*a|方案\s*a|\bA\s*(?:là|:|：|是))/i.test(t)&&/(đường\s*b|(?:path|option)\s*b|方案\s*b|\bB\s*(?:là|:|：|是))/i.test(t);
+ var hua=/hứa|promis|承诺|答应/.test(low);
+ if(!dauTu&&!(ab&&hua))return null; /*thue nha/tra gop thuong khong chan oan*/
+ if(!dauTu&&/nhà ở|căn hộ|căn nhà|mua nhà|ký cọc/.test(low))return null; /*nha o giu duong nha, tra vay/hoan coc khong phai hua tra gop von*/
+ var hp=dhHuaTra1314(t);if(!hp)return null;
+ if(!hp.promise&&/ngân hàng|bank loan|贷款/.test(low)&&!hua)return null; /*tra vay ngan hang khong phai tien hua nhan*/
+ var gop=dhGop1418(t);
+ if(dhHuaHopLe1314(hp,gop))return null;
+ var ds=dhHuaThieu1314(hp,gop,lang||"vi");
+ if(!ds.length)return null;
+ var sep=(lang==="zh")?"、":", ";
+ if(lang==="en")return "I am not choosing option A or option B yet, and I am not working out any payback time, because the promised payment/share you described is still missing: "+ds.join(sep)+". Please add exactly that in the box and press Send again; I will not treat that amount as a monthly payment on my own.";
+ if(lang==="zh")return "我先不选方案A还是方案B，也不计算回本时间，因为你说的承诺还款/分红还缺："+ds.join(sep)+"。请在框里补上这一项再点发送；我不会自己把这笔钱当成每月付款。";
+ return "Thầy chưa chốt đường A hay đường B và chưa tính hoàn vốn, vì khoản hứa trả/chia con kể còn thiếu: "+ds.join(sep)+". Con bổ sung đúng phần ấy ngay trong ô kể rồi bấm Gửi lại nhé; thầy không tự coi khoản ấy là tiền mỗi tháng.";}
+try{window.dhHuaThieu1314=dhHuaThieu1314;window.dhHoiThayThieu1418=dhHoiThayThieu1418;}catch(_e1418){}
 if(window.__daiTu1840)return;window.__daiTu1840=1;
 var path=location.pathname;
 /*tach3TheGioi2212: 3 the gioi rieng, lang tu pathname, link o lai the gioi*/
@@ -784,8 +815,8 @@ function dhNLBPara95(kind,c,extra){
    cauDau.push("mức hứa "+c.huaNhan+" "+fmt(c.hua)+" triệu "+(c.huaKyTxt||"mỗi tháng")+" bằng khoảng "+tokLuong+" của con"+(c.du>0?", và bằng khoảng "+fmt(c.huaThangEq/c.du*100)+"% phần dư mỗi tháng sau "+c.tenChi:""));
    if(c.du>0)dau.push(fmt(c.huaThangEq/c.du*100)+"% phần dư");
   }
-  if(c.hua&&c.chi&&Math.abs(c.hua-c.chi)>=0.5){
-   var tokChi=(c.hua>c.chi?"hơn":"kém")+" "+c.tenChi+" "+fmt(Math.abs(c.hua-c.chi))+" triệu";
+  if(c.huaThangEq&&c.chi&&Math.abs(c.huaThangEq-c.chi)>=0.5){ /*hoanVon1418: so voi chi thang bang thang tuong duong, khong lay so moi quy/nam lam so moi thang*/
+   var tokChi=(c.huaThangEq>c.chi?"hơn":"kém")+" "+c.tenChi+" "+fmt(Math.abs(c.huaThangEq-c.chi))+" triệu";
    dau.push(tokChi);
    cauDau.push("mỗi tháng tiền hứa "+c.huaNhan+" "+tokChi+" của nhà con");
   }
@@ -914,6 +945,7 @@ function dhCardNLB95Html(r){
   nhaODoiB=function(text,reply){
    try{
     var w=String(text||"");
+    var _thieu1418=dhHoiThayThieu1418(w,"vi");if(_thieu1418)return _thieu1418; /*hoanVon1418: thieu du kien chi hoi bo sung, khong roi ve duong cu*/
     if(/nhà ở|căn hộ|căn nhà|mua nhà|ký cọc/i.test(w)&&/hướng|bếp/i.test(w)){
      var r=dhTheNLB95("nha",w,{});
      if(r)return [r.opening,r.summary].concat(r.paras).concat([r.closing,r.question,
@@ -968,6 +1000,7 @@ function dhCardNLB95Html(r){
   dhAB2115=function(story,text,cleanOnly){
    try{
     var w=String(story||"");
+    var _thieu1418=dhHoiThayThieu1418(w,"vi");if(_thieu1418)return _thieu1418; /*hoanVon1418: thieu ky/ai tra/mot lan mot phan chi hoi bo sung, cam quay cong thuc cu moi thang*/
     if(!cleanOnly&&/đường\s*a/i.test(w)&&/đường\s*b/i.test(w)
        &&!/nhà ở|căn hộ|căn nhà|mua nhà/i.test(w)){
      var dA=null,dB=null,re=/đường\s*([AB])[^.;]{0,70}?(\d{1,2})\/(\d{1,2})\/(\d{4})/gi,mm;
@@ -988,6 +1021,34 @@ function dhCardNLB95Html(r){
     }
    }catch(e){}
    return _goc95(story,text,cleanOnly);
+  };
+ }catch(e){}
+})();
+
+;(function(){/*hoanVon1418: chan truoc khi gui o Hoi thay ba tieng - thieu du kien chi hoi bo sung, khong gui may chu, khong tru diem, giu nguyen loi ke trong o de con bo sung; khung hoang van qua duong cu*/
+ try{
+  if(!/hoi-thay\.html$/.test(location.pathname))return;
+  if(typeof ask!=="function"||typeof addMsg!=="function"||typeof dhHoiThayThieu1418!=="function")return;
+  var _lang1418=/^\/en\//.test(location.pathname)?"en":/^\/cn\//.test(location.pathname)?"zh":"vi";
+  var _gocAsk1418=ask;
+  ask=function(text){
+   try{
+    var w=String(text||"");
+    if(!(typeof isCrisis==="function"&&isCrisis(w))){
+     var thieu=dhHoiThayThieu1418(w,_lang1418);
+     if(thieu){
+      var inp=document.getElementById("input");
+      if(inp){inp.value=w;try{inp.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}}
+      addMsg("model",thieu);
+      var m=document.getElementById("composerMsg");
+      if(m){m.style.color="#A33E22";m.textContent=thieu;}
+      if(inp){try{inp.focus({preventScroll:false});}catch(e){inp.focus();}
+       try{var n=inp.value.length;inp.setSelectionRange(n,n);}catch(e){}}
+      return false;
+     }
+    }
+   }catch(e){}
+   return _gocAsk1418.apply(this,arguments);
   };
  }catch(e){}
 })();
