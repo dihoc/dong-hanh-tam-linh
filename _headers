@@ -67,3 +67,97 @@
   Cache-Control: public, max-age=86400
 /sw.js
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+# --- cfPages1138 (23/12/2026, DE XUAT, chua day) ---
+# Bao mat toan site: khong CSP enforce (inline script 1-9/trang mau,
+# api.lll.vn, Google Fonts, accounts.google.com, Facebook/TikTok share,
+# camera/mic o hoi-thay) nen CSP de Report-Only truoc, enforce sau khi
+# kiem console admin/thanh-toan/hoi-thay. XFO SAMEORIGIN thay DENY.
+# COOP allow-popups de khong vo popup dang nhap Google / chia se.
+# Permissions-Policy giu camera/microphone=(self) cho hoi-thay.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(self), usb=(), bluetooth=(), serial=(), hid=(), midi=(), magnetometer=(), gyroscope=(self), accelerometer=(self), fullscreen=(self), autoplay=(self), picture-in-picture=(self), display-capture=(), publickey-credentials-get=(self)
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; child-src 'self' blob: https:; frame-src 'self' https:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'
+# HTML cache ngan: revalidate bang ETag (304), thay doi len ngay.
+# Trang extensionless (/hoi-thay) khong khop 2 mau duoi, nhung Pages
+# mac dinh da max-age=0, must-revalidate + ETag cho asset.
+# (trang chu / khop /*/ voi splat rong, hoac mac dinh Pages max-age=0)
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+# Trang nhay cam: khong luu cache (detach truoc vi /*.html o tren).
+/admin*
+  ! Cache-Control
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+/thanh-toan*
+  ! Cache-Control
+  Cache-Control: no-store
+/en/thanh-toan*
+  ! Cache-Control
+  Cache-Control: no-store
+/cn/thanh-toan*
+  ! Cache-Control
+  Cache-Control: no-store
+/tai-khoan*
+  ! Cache-Control
+  Cache-Control: no-store
+/en/tai-khoan*
+  ! Cache-Control
+  Cache-Control: no-store
+/cn/tai-khoan*
+  ! Cache-Control
+  Cache-Control: no-store
+/diem*
+  ! Cache-Control
+  Cache-Control: no-store
+/en/diem*
+  ! Cache-Control
+  Cache-Control: no-store
+/cn/diem*
+  ! Cache-Control
+  Cache-Control: no-store
+# Asset con thieu trong ban seoTocDo1123.
+/assets/xam/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/xam3d.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/xam-data.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/og/*
+  Cache-Control: public, max-age=2592000
+/assets/og.png
+  Cache-Control: public, max-age=2592000
+/assets/og-teacher.svg
+  Cache-Control: public, max-age=2592000
+/assets/ban-tho-chinh.webp
+  Cache-Control: public, max-age=2592000
+/assets/ong-lao-3d.webp
+  Cache-Control: public, max-age=2592000
+/audio/*
+  Cache-Control: public, max-age=2592000
+/en/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+/cn/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/sitemap-lich-am.xml
+  Cache-Control: public, max-age=3600
+/robots.txt
+  Cache-Control: public, max-age=3600
+/llms.txt
+  Cache-Control: public, max-age=3600
+# Khong cho index ban pages.dev (production + preview).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
