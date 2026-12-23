@@ -173,7 +173,7 @@ body.xam3d-on #xamTubeWrap,body.xam3d-on #xamGlow,body.xam3d-on #xamSmoke{displa
 .fuMsg:not(:empty){background:rgba(217,169,79,.14);border:1px solid rgba(217,169,79,.55);border-radius:10px;padding:10px 12px}
 .fuMsg a{color:#A33E22!important;font-weight:800}/*kiemKhach1458: link tren the trang phai dam*/
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com" data-kk0208="1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="giay.css?v=20261223kiemKhach1223-0348"><style>/* hoiThay1801: rieng trang Hoi thay, khong cham trang chu/file dung chung */
+<link rel="preconnect" href="https://fonts.googleapis.com" data-kk0208="1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap"><!--pagespeed0624-font: tai som dung URL @import cua giay.css, cat chuoi cho--><link rel="stylesheet" href="giay.css?v=20261223kiemKhach1223-0348"><style>/* hoiThay1801: rieng trang Hoi thay, khong cham trang chu/file dung chung */
 html,body{overflow-x:hidden}
 main{padding-top:12px;padding-bottom:20px}
 #log .msg{color:#2b2118!important}
@@ -1226,8 +1226,7 @@ const FALLBACK=[
 let fbIdx=0;
 
 let fillerBlob=null,fillerPromise=null;
-if("requestIdleCallback" in window)requestIdleCallback(()=>prefetchFiller(),{timeout:5000});
-else setTimeout(()=>prefetchFiller(),2500);
+/*pagespeed0624: khong tu tai giong filler /agent/speak khi mo trang; chi tai khi bat che do noi (prefetchFiller o startTalk)*/
 function prefetchFiller(){
   if(!fillerPromise)fillerPromise=fetchChunk("Ừ, thầy nghe con đây.").then(b=>{fillerBlob=b;return b;}).catch(()=>null);
   return fillerPromise;
@@ -2489,7 +2488,7 @@ async function loadHistory(justLoggedIn){
 })();
 </script>
 <script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};/*kiemKhach1222-0605*/function __dhMoHomNay0605(){if(location.hash!=="#todayBtn")return;var d=document.getElementById("viecKhac"),n=document.getElementById("todayBtn"),b=document.getElementById("todayBox");if(d)d.open=true;if(n&&b&&b.hidden)n.click();else if(n)n.scrollIntoView({behavior:"smooth",block:"center"});}window.addEventListener("hashchange",__dhMoHomNay0605);__dhMoHomNay0605();</script>
-<script src="assets/teacher/lunar.js?v=20261219b"></script><script src="assets/teacher/birth.js?v=20261223kiemKhach1223-0343"></script><!--amDuong2136-->
+<script src="assets/teacher/lunar.js?v=20261219b" defer></script><script src="assets/teacher/birth.js?v=20261223kiemKhach1223-0343" defer></script><!--amDuong2136-->
 <script>/*goSw0736 go han SW + xoa cache*/if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}</script>
 <nav class="dh-bottomnav" aria-label="Điều hướng chính">
   <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Trang chủ</span></a>
