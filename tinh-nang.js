@@ -2,6 +2,7 @@
 /*dot12-1815: luan tai cho 5 tinh nang, loi thuong con-thay*/
 (function(){
 "use strict";
+window.dhSug0759=function(a){/*riengTuUrl0759: cau goi y chi qua bo nho phien mot lan khi khach bam, khong vao dia chi trang; chon Khong luu thi mo o hoi trong*/try{var cb=document.querySelector("[name=khongLuuChuyen]");if((cb&&cb.checked)||localStorage.getItem("dhtl_guest_nosave")==="1"){sessionStorage.removeItem("dhtl_draft_hoi");}else{sessionStorage.setItem("dhtl_draft_hoi",a.getAttribute("data-dh-sug0759")||"");}}catch(e){}return true;};
 function dhBoPhuDinhTien0457(s){/*watchdogPhuDinh0512: phu dinh tien chi ap cho y/cau chua no, khong ap ca doan; y sau hoi ro gop von van tinh tien*/
  s=String(s||"");
  var negRe=/(không|đừng|chẳng|chớ)(\s+(muốn|cần|thích))?\s+(bàn|nói|hỏi|nhắc|đề cập|tư vấn|luận|xem|kể|thảo luận)[^.;!?]{0,18}?(tiền bạc|tài chính|góp vốn|góp tiền|đầu tư|học phí|chuyển tiền|ký hợp đồng|tiền|vốn)/i;
@@ -530,8 +531,8 @@ function dhCardTinhNang95Html(r){
  var all=[r.opening,r.summary].concat(r.paras).concat([r.closing,r.question]); /*napTuVi0748: cau goi y la nut that, gia dung luot*/
  return '<section data-dh95="1" style="margin:16px 0;padding:16px 18px;background:#FFFBF3;border:2px solid #A33E22;border-radius:14px" aria-label="Thầy chốt cho con">'
   +all.map(function(x){return "<p>"+esc(x)+"</p>";}).join("")
-  +'<p>Con muốn hỏi thầy thêm không? Con chạm một câu gợi ý, thầy ghi sẵn vào ô hỏi giúp con. Con sửa lại được trước khi gửi. Lượt đầu miễn phí, hỏi thêm 10 điểm.</p>'
-  +(r.sugs||[]).map(function(q){return '<a href="hoi-thay.html?hoi='+encodeURIComponent(q)+'" style="display:flex;align-items:center;min-height:52px;margin:8px 0;padding:10px 14px;border:1.5px solid #A33E22;border-radius:12px;background:#fff;color:#173831!important;font-weight:700;text-decoration:none">'+esc(q)+'</a>';}).join("")+"</section>";
+  +'<p>Con muốn hỏi thầy thêm không? Con chạm một câu gợi ý để sang trang Hỏi thầy nhé. Nếu con đang chọn không lưu chuyện riêng, ô hỏi sẽ để trống cho con tự ghi. Lượt đầu miễn phí, hỏi thêm 10 điểm.</p>'
+  +(r.sugs||[]).map(function(q){return '<a href="hoi-thay.html" data-dh-sug0759="'+esc(q)+'" onclick="return dhSug0759(this)" style="display:flex;align-items:center;min-height:52px;margin:8px 0;padding:10px 14px;border:1.5px solid #A33E22;border-radius:12px;background:#fff;color:#173831!important;font-weight:700;text-decoration:none">'+esc(q)+'</a>';}).join("")+"</section>";
 }
 
 function keHtml2158(text,mode){if(typeof LANG1443!=="undefined"&&LANG1443!=="vi")return keHtmlLang1443(text,mode);var t=String(text||"").trim();if(!t)return "";if(/phẫu thuật|chữa bệnh|khám bệnh|đi khám|khám sức khỏe|điều trị|thủ thuật|nội soi|hóa trị|xạ trị|sinh con|đi đẻ|(^|\s)mổ(\s|$|\?)/i.test(t))return "<p><b>Thầy không chọn ngày hay lúc khám, điều trị, phẫu thuật thay cơ sở y tế con nhé.</b> Ngày giờ việc này con theo lịch của cơ sở y tế và lời dặn của bác sĩ đang theo con, đừng chờ ngày đẹp mà lỡ lịch điều trị.</p><p>Việc con làm tiếp: hỏi cơ sở y tế tiêu chí xếp lịch của họ, xác nhận lịch bằng tin nhắn hoặc giấy hẹn, sắp xếp người đi cùng và chuẩn bị giấy tờ, thuốc đang dùng theo lời dặn của bác sĩ.</p><p>Dấu hiệu luận đúng: cơ sở y tế xác nhận lịch rõ ràng và con chuẩn bị đủ người đi cùng, giấy tờ theo hẹn. Dấu hiệu luận sai: lịch bị đổi mà không ai báo con, hoặc triệu chứng nặng lên trong lúc chờ; thấy dấu này con liên hệ ngay cơ sở y tế, không chờ tới ngày đã hẹn. Nếu con đau nhiều, khó thở, chảy máu hoặc thấy người nguy cấp, con đi cấp cứu ngay.</p><p>Thầy hỏi con: cơ sở y tế đã nói rõ tiêu chí xếp lịch và điều con phải chuẩn bị trước ngày hẹn chưa?</p>";/*doiC2112: y te khong chot duong A/B, khong thu bay ngay*/

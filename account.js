@@ -884,7 +884,7 @@
           var t = tok2020(); if (!t) return;
           var email = (session() || {}).email || '';
           var btns = document.querySelectorAll('[data-acct-pay]');
-          btns.forEach(function (b) { b.disabled = true; });
+          btns.forEach(function (b) { b.disabled = true; }); if (custom) custom.disabled = true; /*riengTuUrl0759: khoa o tien khi tao QR*/
           msg.style.color = ''; msg.textContent = L.making;
           try {
             var pend = null; try { pend = JSON.parse(localStorage.getItem('dhtl_pay_pending') || 'null'); } catch (e) {}
@@ -901,7 +901,7 @@
             try { localStorage.removeItem('dhtl_pay_pending'); } catch (e) {}
             location.href = p.checkoutUrl;
           } catch (e) {
-            btns.forEach(function (b) { b.disabled = false; });
+            btns.forEach(function (b) { b.disabled = false; }); if (custom) custom.disabled = false; /*riengTuUrl0759: loi/huy mo khoa*/
             msg.style.color = '#8c2415'; msg.textContent = L.fail;
           }
         };

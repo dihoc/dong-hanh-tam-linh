@@ -198,7 +198,7 @@ document.querySelectorAll('[data-pay-pack],[data-pay-custom]').forEach(function(
  if(!btn.dataset.payPack&&_cIn1543&&_cIn1543.dataset.armed1543!==amt0721){_cIn1543.dataset.armed1543=amt0721;var _mc1543=document.getElementById('payMsg');_mc1543.textContent='您将充值{a}越南盾，得{n}点。请核对无误后，再点一次按这个金额充值。'.replace('{a}',String(+amt0721).replace(/\B(?=(\d{3})+(?!\d))/g,',')).replace('{n}',String(+amt0721/1000).replace(/\B(?=(\d{3})+(?!\d))/g,','));_mc1543.scrollIntoView({behavior:'smooth',block:'center'});return}
  var msg=document.getElementById('payMsg'),t=tok(),doiTk1820=false;/*kiemKhach1820: chup tai khoan luc bam nap*/
  if(!t){location.href='/cn/tai-khoan.html?dang=nhap&tu=nap-diem';return}/*kiemKhach1450: giu ngu canh nap, dang nhap xong ve thang muc nap*/
- var packs=document.querySelectorAll('[data-pay-pack],[data-pay-custom]');packs.forEach(function(b){b.disabled=true});/*kiemKhach1318: khoa ca hai goi, bam goi kia khong tao don QR thu hai*/
+ var packs=document.querySelectorAll('[data-pay-pack],[data-pay-custom]');packs.forEach(function(b){b.disabled=true});if(_cIn1543)_cIn1543.disabled=true;/*riengTuUrl0759: khoa o tien khi tao QR, don dung dung so da xac nhan*//*kiemKhach1318: khoa ca hai goi, bam goi kia khong tao don QR thu hai*/
  msg.textContent='老师正在为你生成二维码…';msg.scrollIntoView({behavior:'smooth',block:'center'});
  try{
   var _pend1338=null;try{_pend1338=JSON.parse(localStorage.getItem('dhtl_pay_pending')||'null')}catch(e){}/*kiemKhach1338: thu lai dung token cu, khong tao don trung*/
@@ -214,7 +214,7 @@ document.querySelectorAll('[data-pay-pack],[data-pay-custom]').forEach(function(
   var p=await r.json(); if(tok()!==t){doiTk1820=true;throw new Error('doi tai khoan')}/*kiemKhach1820: khong chuyen sang QR cua tai khoan truoc*/ if(!p.ok||typeof p.checkoutUrl!=='string'||!/^https:\/\//i.test(p.checkoutUrl)) throw new Error('还没生成 payOS 二维码。');/*kiemKhach1644: chi chuyen sang trang thanh toan https*/
   try{localStorage.removeItem('dhtl_pay_pending')}catch(e){}/*kiemKhach1338*/
   location.href=p.checkoutUrl;
- }catch(e){msg.textContent=doiTk1820?'设备上的账户刚变更，老师停下为之前账户生成二维码，你还没被扣钱。核对是你的账户再重新选套餐。':'老师此刻还生成不了二维码。你还没被扣钱。过几分钟再试。';/*kiemKhach1820*//*kiemKhach1318: khong in loi tho tieng Anh ra mat khach*/packs.forEach(function(b){b.disabled=false});msg.scrollIntoView({behavior:'smooth',block:'center'})}
+ }catch(e){msg.textContent=doiTk1820?'设备上的账户刚变更，老师停下为之前账户生成二维码，你还没被扣钱。核对是你的账户再重新选套餐。':'老师此刻还生成不了二维码。你还没被扣钱。过几分钟再试。';/*kiemKhach1820*//*kiemKhach1318: khong in loi tho tieng Anh ra mat khach*/packs.forEach(function(b){b.disabled=false});if(_cIn1543)_cIn1543.disabled=false;/*riengTuUrl0759: loi/huy mo khoa o tien*/msg.scrollIntoView({behavior:'smooth',block:'center'})}
 }});
 window.addEventListener('storage',function(e){if(!e.key||e.key==='dhtl_session'||e.key==='dhtl_token'||e.key==='dhtl_account'){serverBalance=null;serverDays={};var _m1820=document.getElementById('checkinThanks');if(_m1820)_m1820.textContent='';if(window.dungChoNap2110)dungChoNap2110();var _pm2110=document.getElementById('payMsg');if(_pm2110)_pm2110.textContent='';render();syncCheckin()}});/*kiemKhach2110 doi phien dung cho nap + xoa loi bao nap nguoi truoc*/ /*kiemKhach1820: doi/dang xuat o tab khac bo so du/email/chuoi diem danh tai khoan cu*/
 /*kiemKhach2110: quay ve tu payOS thi bao ro dang cho ngan hang, hoi trang thai don that
