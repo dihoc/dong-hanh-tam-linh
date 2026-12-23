@@ -418,7 +418,7 @@ try{var _raw1557=localStorage.getItem('dhtl_journal_draft');var d=JSON.parse(_ra
  if(d&&typeof d==='object'&&(typeof d.t==='string'&&d.t||typeof d.m==='string'&&d.m)){if(typeof d.t==='string')t.value=d.t;/*kiemKhach1618: nhap sai kieu khong chen vao o/selector*/
   if(typeof d.m==='string'){document.querySelectorAll('#moods .mood').forEach(function(b){if(b.getAttribute('data-mood')===d.m)b.click();});}
   var n=document.getElementById('saveNote');if(n)n.textContent=d.t&&d.t.trim()?'Thầy giữ nguyên dòng con viết dở lần trước rồi. Con viết tiếp hoặc bấm '+tenNutNhatKy()+' nhé.':'Thầy giữ nguyên cảm xúc con đã chọn lần trước rồi. Con viết thêm hoặc bấm '+tenNutNhatKy()+' nhé.';/*kiemKhach1532: nhap chi con cam xuc thi noi dung cam xuc, khong noi dong viet do*/}}catch(e){}
-})();</script><script src="tinh-nang.js?v=20261223watchdogPhuDinh0512" defer></script><!--khachThuLuan2302--><script src="share.js?v=20261223kiemKhach1223-0423" defer></script><script>/*docx19p3-nhatky*/
+})();</script><script src="tinh-nang.js?v=20261223khachThuLuan0718homVan" defer></script><!--khachThuLuan2302--><script src="share.js?v=20261223kiemKhach1223-0423" defer></script><script>/*docx19p3-nhatky*/
 function p3NguyCap(s){/*kiemKhach0756: chuan isCrisis Hoi thay, "tu tu" khong bao oan*/
  var raw=(s||'').toLowerCase();
  if(['tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại']/*kiemKhach1158*/.some(function(w){return raw.indexOf(w)>=0;}))return true;
