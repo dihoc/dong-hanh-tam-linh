@@ -159,7 +159,7 @@ var T={
   more:"Con muốn hỏi tiếp đúng mạch này, con viết câu nữa ở ô dưới nhé. Kết quả và các câu đã hỏi thầy giữ nguyên ở đây để con xem lại.",
   relogin:"Con đăng nhập lại giúp thầy nhé, câu hỏi thầy giữ nguyên tại đây, chưa trừ điểm đâu.",
   insufficient:"Con chưa đủ điểm cho một lượt hỏi thêm. Câu hỏi thầy giữ nguyên tại đây.",
-  busy:"Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.",
+  busy:"Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Gửi lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.",busyFu:"Thầy đang bận xem cho nhiều người con ạ, lượt này thầy chưa luận thật cho con được. Câu hỏi của con thầy giữ nguyên ở trên. Thầy chưa xác nhận được lượt này đã trừ điểm hay chưa, nên con bấm Thử lại giúp thầy nhé: hệ thống dùng đúng mã lượt cũ để đối chiếu, không tạo lượt mới, không trừ hai lần cho cùng một lượt.",retryFu:"Thử lại lượt này",editedFu:"Con vừa sửa câu hỏi nên thầy đã bỏ nút thử lại của câu cũ, chưa gửi gì thêm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới nhé.",changedAns:"Tài khoản của con vừa đổi nên thầy không hiện câu trả lời của tài khoản trước ở đây. Nếu lượt này đã trừ điểm thì điểm trừ ở tài khoản đã gửi câu hỏi; con đăng nhập lại tài khoản đó rồi hỏi tiếp nhé, câu hỏi của con vẫn nguyên ở đây.",loginNoSave:"<b>Đăng nhập để hỏi thêm.</b> Con đã bật Không lưu nên thầy không lưu câu hỏi này; đăng nhập xong con ghi lại câu hỏi ở trang này giúp thầy nhé. Khách mới được tặng 30 điểm.",
   ctxPre:"Con vừa xem kết quả này, thầy luận tiếp đúng mạch giúp con: "},
  en:{h:"Ask a follow-up right here",intro:"Keep asking in this same thread. The result above stays here for you to re-read. Each send costs 10 points, and your balance is shown before you send.",
   label:"Your question",ph:"Write your question here",btn:"Ask a follow-up · 10 points",
@@ -179,7 +179,7 @@ var T={
   more:"To keep asking in this thread, write another question below. The result and your earlier questions stay here for you to re-read.",
   relogin:"Please sign in again. Your question stays right here and no points were charged.",
   insufficient:"You do not have enough points for a follow-up yet. Your question stays right here.",
-  busy:"The teacher is helping many people right now. Please wait a few minutes and press Send again; retrying this same question will not charge you twice.",
+  busy:"The teacher is helping many people right now. Please wait a few minutes and press Send again; retrying this same question will not charge you twice.",busyFu:"The teacher is helping many people right now, so this follow-up has not really been answered yet. Your question is kept exactly as you wrote it above. The teacher cannot yet confirm whether points were charged for this turn, so please tap Try again: the system reuses the same reference to check, does not create a new turn, and will not charge twice for the same turn.",retryFu:"Try this question again",editedFu:"You just edited your question, so the retry button for the old question has been removed and nothing more was sent. Please tap Ask a follow-up to confirm the new question.",changedAns:"Your account just changed, so the previous account answer is not shown here. If points were charged for this turn, they were charged to the account that sent the question; please sign back into that account to continue. Your question is still here in full.",loginNoSave:"<b>Sign in to ask a follow-up.</b> You turned on Do not save, so the teacher has not kept this question; after signing in, please write it again on this page. New guests receive 30 points.",
   ctxPre:"I just saw this result; please continue in the same thread: "},
  zh:{h:"就在这里追问老师",intro:"沿着这一脉继续问吧。上面的结果会保留在这里供你回看。每次发送扣除 10 点，发送前会清楚告诉你余额。",
   label:"你的问题",ph:"在这里写下你的问题",btn:"追问老师 · 10 点",
@@ -199,7 +199,7 @@ var T={
   more:"想沿着这一脉继续问，就在下面再写一个问题。结果和你问过的问题都会保留在这里供你回看。",
   relogin:"请重新登录。你的问题会保留在这里，没有扣除点数。",
   insufficient:"你的点数还不够一次追问。你的问题会保留在这里。",
-  busy:"老师正在为很多人看事。请等几分钟再点发送；同一轮重试不会重复扣点。",
+  busy:"老师正在为很多人看事。请等几分钟再点发送；同一轮重试不会重复扣点。",busyFu:"老师正在为很多人看事，所以这一轮还没有真正为你解答。你的问题老师原样保留在上面。老师还不能确认这一轮是否已扣点，请点“重试这一轮”：系统会用同一个轮次码核对，不新建一轮，也不会为同一轮扣两次点。",retryFu:"重试这一轮",editedFu:"你刚刚改了问题，老师已取消旧问题的重试按钮，没有再发送任何内容。请点“追问老师”确认新问题。",changedAns:"你的账户刚刚换了，老师不在这里显示上一个账户的回答。如果这一轮已扣点，点数扣在发送问题的账户上；请重新登录那个账户再接着问，你的问题还完整保留在这里。",loginNoSave:"<b>登录后才能追问。</b>你已开启不保存，所以老师没有保留这个问题；登录后请在本页重新写下问题。新客人赠送 30 点。",
   ctxPre:"我刚看完这个结果，请沿着同一脉继续为我解说： "}}[lang];
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function token(){try{return localStorage.getItem("dhtl_session")||"";}catch(e){return"";}}
@@ -217,7 +217,7 @@ document.addEventListener("click",function(ev){
  var old=document.getElementById("dhHoiThemTaiCho");
  if(old){old.scrollIntoView({behavior:"smooth",block:"center"});var t0=old.querySelector("textarea");if(t0)t0.focus({preventScroll:true});return;}
  var pre="";try{var u=new URL(href,location.href);pre=u.searchParams.get("hoi")||"";}catch(e){}
- try{var draft=sessionStorage.getItem("dhtl_draft_hoi");if(draft)pre=draft;}catch(e){}
+ try{var draft=sessionStorage.getItem("dhtl_draft_hoi");if(draft&&localStorage.getItem("dhtl_guest_nosave")!=="1"){var _dp1141=JSON.parse(draft);if(_dp1141&&typeof _dp1141.q==="string"&&_dp1141.lang===lang&&String(_dp1141.ctx||"").indexOf("transfer:")===0&&_dp1141.ts&&Date.now()-_dp1141.ts<86400000)pre=_dp1141.q;}}catch(e){}/*riengTu1141: nhap chuyen trang dang goi chi mo dung tieng, Khong luu khong mo*/
  var ctxEl=a.closest("section,article,.card,main")||document.body;
  var context=(ctxEl.innerText||"").replace(/\s+/g," ").slice(0,3000);
  var panel=document.createElement("section");
@@ -244,8 +244,8 @@ document.addEventListener("click",function(ev){
   if(crisis(q)){box.innerHTML='<p>'+T.crisis+'</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">'+T.crisisBtn+'</a>';/*tach3TheGioi2212*//*kiemKhach2329*/box.scrollIntoView({behavior:"smooth",block:"center"});return;}
   if(lang==="zh"?q.replace(/\s+/g,"").length<6:q.split(/\s+/).filter(Boolean).length<4){/*tach3TheGioi2212: tieng Hoa khong tach tu bang khoang trang*/box.innerHTML='<p style="color:#8c2415;font-weight:700">'+T.short+'</p>';ta.style.border="3px solid #A33E22";ta.focus();return;}
   ta.style.border="1px solid #8a7a63";
-  if(!token()){try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",ts:Date.now()}));}catch(e){}
-   box.innerHTML='<p>'+T.login+'</p><p><a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
+  if(!token()){try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",lang:(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi"),ctx:"fu-page:"+location.pathname,ts:Date.now()/*riengTu1141*/}));}catch(e){}
+   box.innerHTML='<p>'+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?T.loginNoSave:T.login;}catch(e){return T.login;}})()+'</p><p>'/*riengTu1141*/+'<a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
   busy=true;btn.disabled=true;box.innerHTML='<p>'+T.checking+'</p>';
   var tok=token();
   var _cm1503=new AbortController();var _tm1503=setTimeout(function(){_cm1503.abort();},20000);fetch(API+"/me",{signal:_cm1503.signal,headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json().then(function(d){clearTimeout(_tm1503);return d;});}).then(function(d){
@@ -263,8 +263,19 @@ document.addEventListener("click",function(ev){
    panel.querySelector("#dhHoiThemSend").addEventListener("click",function(){send(q,tok);});
   }).catch(function(){busy=false;btn.disabled=false;box.innerHTML='<p>'+T.balErr+'</p>';});
  });
+ function busyRetry1141(q,tok){/*hoiThemBan1141: ban/du phong/mang treo -> giu cau + nut Thu lai dung ma luot cu*/
+  box.innerHTML='<p>'+T.busyFu+'</p>'
+   +'<button type="button" id="dhHoiThemRetry1141" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#173831;color:#fff;border:0;border-radius:12px;cursor:pointer;margin-top:10px">'+T.retryFu+'</button>';
+  var rb=panel.querySelector("#dhHoiThemRetry1141");
+  if(rb)rb.addEventListener("click",function(){
+   if(ta.value.trim()!==q){box.innerHTML='<p>'+T.editedFu+'</p>';ta.focus();return;}
+   send(q,tok);});
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+ }
  function send(q,tok){
-  if(busy)return;busy=true;
+  if(busy)return;
+  if(token()!==tok){box.innerHTML='<p>'+T.changed+'</p>';return;}/*hoiThemBan1141: khong gui/thu lai bang phien tai khoan khac*/
+  busy=true;
   if(!ref||refQ!==q){refQ=q;ref="fu-tai-cho-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
   box.innerHTML='<p>'+T.thinking+'</p>';
   var h=hist.concat([{role:"user",text:q}]);
@@ -273,19 +284,20 @@ document.addEventListener("click",function(ev){
   .then(function(r){return r.json().then(function(d){clearTimeout(_t1503);return{s:r.status,d:d};});})
   .then(function(x){
    busy=false;
-   var txt=(x.d&&x.d.ok&&typeof x.d.text==="string")?x.d.text.trim():"";
+   if(token()!==tok){box.innerHTML='<p>'+T.changedAns+'</p>';return;}/*hoiThemBan1141: dap an/so du tai khoan cu khong hien cho tai khoan moi*/
+   var txt=(x.d&&x.d.ok&&!x.d.fallback/*hoiThemBan1141: du phong khong phai loi luan that, khong hien nhu da xong/khong xoa cau/khong bo ma luot*/&&typeof x.d.text==="string")?x.d.text.trim():"";
    if(txt){
     hist=h.concat([{role:"model",text:txt}]);
     mach.innerHTML+='<div style="border-top:1px solid #E4D9C4;padding:12px 0"><p style="margin:0 0 8px"><b>'+T.youAsk+'</b> '+esc(q)+'</p>'
      +txt.split(/\n+/).filter(Boolean).map(function(y){return '<p style="margin:0 0 8px">'+esc(y.replace(/\*\*/g,""))+'</p>';}).join("")
      +'<p style="margin:0;color:#5A4A3A">'+((x.d.charged===true||x.d.charged>0)?T.charged:T.notCharged)+((typeof x.d.balance==="number"&&isFinite(x.d.balance))?T.balance(x.d.balance):"")/*tach3TheGioi2212*/+'</p></div>';
-    try{var _dr1946=sessionStorage.getItem("dhtl_draft_hoi");if(_dr1946&&_dr1946.trim()===q.trim())sessionStorage.removeItem("dhtl_draft_hoi");var _pd1946=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");if(_pd1946&&_pd1946.kind==="fu"&&String(_pd1946.q||"").trim()===q.trim())localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*nhapHoiThay1946: hoi them thanh cong xoa nhap trung cau vua gui*/ref=null;ta.value="";box.innerHTML='<p>'+T.more+'</p>';
+    try{var _dr1946=sessionStorage.getItem("dhtl_draft_hoi");var _dq1141="";try{_dq1141=(JSON.parse(_dr1946)||{}).q||"";}catch(e){_dq1141=_dr1946||"";}if(_dq1141&&String(_dq1141).trim()===q.trim())sessionStorage.removeItem("dhtl_draft_hoi");/*riengTu1141*/var _pd1946=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");if(_pd1946&&_pd1946.kind==="fu"&&String(_pd1946.q||"").trim()===q.trim())localStorage.removeItem("dhtl_fu_pending");}catch(e){}/*nhapHoiThay1946: hoi them thanh cong xoa nhap trung cau vua gui*/ref=null;ta.value="";box.innerHTML='<p>'+T.more+'</p>';
     mach.lastElementChild.scrollIntoView({behavior:"smooth",block:"start"});return;
    }
    if(x.s===401){box.innerHTML='<p>'+T.relogin+'</p>';return;}
    if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>'+T.insufficient+'</p><p><a href="'+wprefix+'diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;/*tach3TheGioi2212*/}
-   box.innerHTML='<p>'+T.busy+'</p>';
-  }).catch(function(){clearTimeout(_t1503);busy=false;box.innerHTML='<p>'+T.busy+'</p>';});
+   busyRetry1141(q,tok);
+  }).catch(function(){clearTimeout(_t1503);busy=false;if(token()!==tok){box.innerHTML='<p>'+T.changedAns+'</p>';return;}busyRetry1141(q,tok);});/*hoiThemBan1141*/
  }
 },true);
 })();
