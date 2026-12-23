@@ -151,7 +151,7 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 <button class="btn" id="saveBtn" type="button">保存日记</button>
 <p class="note" id="saveNote" aria-live="polite">只选心情也可以，多写随你。日记只保存在这台设备上。换设备就看不到旧日记了。</p>
 <div id="luan2302" hidden style="background:#fffdf6;color:#241a10;border:1px solid #e3d3ae;border-radius:14px;padding:16px;margin:16px 0;font-size:17px;line-height:1.7" aria-live="polite" data-kk0633="1"></div><!--khachThuLuan2302-->
-<div id="p3Preview" class="p3Preview" hidden></div>
+<div id="p3Preview" class="p3Preview" hidden tabindex="-1" role="group" aria-label="请再看将要发给老师的段落"><!--kiemKhach1223-1223--></div>
 <div class="crisis" id="crisisBox" role="alert" data-kk1638="1" hidden>
 <b>老师在这里陪你。此刻请不要一个人待着。</b>
 <p>你刚写的话让老师担心你。请马上拨打急救电话（越南 115），或请身边的亲人此刻陪着你。老师不会把这一句存进日记。</p>
@@ -175,7 +175,7 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 <div id="dlDanhSach"></div>
 <button class="btn" id="dlTaiVe" type="button" style="background:#fffdf6;color:#8c2f22;border:1.5px solid #8c2f22">下载这台设备上的数据副本</button>
 <button class="btn" id="dlXoaChon" type="button" disabled>先选想删除的部分</button><!--kiemKhach0509: chua chon thi nut tat-->
-<div id="dlXacNhan" hidden style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
+<div id="dlXacNhan" hidden tabindex="-1" role="group" aria-label="删除前请再确认。" style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
 <b>删除前请再确认。</b>
 <p id="dlXacNhanChu"></p>
 <p>删除后老师恢复不了。重新打开页面也看不到已删部分了。</p>
@@ -248,16 +248,16 @@ document.getElementById('dlXoaChon').onclick=function(){
   chon.map(function(n){return n.ten.toLowerCase()}).join('; ')+
   '。你的点数和账户完整保留。';/*kiemKhach0643*/
  choXoa1658=chon.map(function(n){return n.id});/*kiemKhach1658*/
- xacNhan.hidden=false;
+ xacNhan.hidden=false;xacNhan.focus({preventScroll:true});/*kiemKhach1223-1223: focus vao hop xac nhan xoa*/
  xacNhan.scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('dlThoi').onclick=function(){
- choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;bao.textContent='老师为你原样保留。'};
+ choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;var _dx1223=document.getElementById('dlXoaChon');if(_dx1223)_dx1223.focus({preventScroll:true});bao.textContent='老师为你原样保留。'};
 document.getElementById('dlXoaThat').onclick=function(){
  var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
- choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='请选择想删除的部分，再看一遍确认。老师什么都还没删。';return}
+ choXoa1658=null;if(!chon.length){xacNhan.hidden=true;var _dx1223=document.getElementById('dlXoaChon');if(_dx1223)_dx1223.focus({preventScroll:true});bao.textContent='请选择想删除的部分，再看一遍确认。老师什么都还没删。';return}
  var _sot=0,_nk1543=false;chon.forEach(function(n){var _sotTruoc=_sot;n.khoa.forEach(function(k){
   try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});if(n.id==='nhatky'&&_sot===_sotTruoc)_nk1543=true;});/*xoaNhatKy1543 kiemKhach1618: xoa hong khong bao da xoa*/
- xacNhan.hidden=true;ve();capNhatNutXoa();
+ xacNhan.hidden=true;ve();capNhatNutXoa();var _dx1223b=document.getElementById('dlXoaChon');if(_dx1223b&&!_dx1223b.disabled)_dx1223b.focus({preventScroll:true});/*kiemKhach1223-1223*/
 if(_nk1543){try{var _bc1557=new BroadcastChannel('dhtl-nhat-ky');_bc1557.postMessage('da-xoa-nhat-ky');_bc1557.close()}catch(e){}/*nhatKyHaiTab1557: bao cac tab khac lam trong nhap cu*//*xoaNhatKy1543: xoa nhat ky thi lam trong o soan + cam xuc + ban xem truoc dang mo, chon cam xuc tiep khong luu lai chu cu*/
  var _jt=document.getElementById('jText');if(_jt){_jt.value='';_jt.removeAttribute('aria-invalid');}
  var _mp=document.querySelector('#moods .mood[aria-pressed="true"]');if(_mp)_mp.click();
@@ -508,9 +508,9 @@ function p3ChuyenChoThay(doan,baoEl){/*kiemKhach1618: dung khoa dhtl_draft_hoi H
    +'<button type="button" class="p3Go" id="p3Gui">带这段去问老师</button>'
    +'<button type="button" class="p3Alt" id="p3Thoi">算了，老师帮我私下留着</button>'
    +'<p id="p3Bao" aria-live="polite"></p>';
-  pv.hidden=false;pv.scrollIntoView({behavior:'smooth',block:'center'});
+  pv.hidden=false;pv.focus({preventScroll:true});pv.scrollIntoView({behavior:'smooth',block:'center'});/*kiemKhach1223-1223: focus vao hop xem truoc*/
   document.getElementById('p3Gui').onclick=function(){p3ChuyenChoThay(doan,document.getElementById('p3Bao'));};
-  document.getElementById('p3Thoi').onclick=function(){pv.hidden=true;
+  document.getElementById('p3Thoi').onclick=function(){pv.hidden=true;var _sb1223=document.getElementById('saveBtn');if(_sb1223)_sb1223.focus({preventScroll:true});/*kiemKhach1223-1223: tra focus nut luu*/
    note.style.removeProperty('color');note.style.removeProperty('font-weight');/*kiemKhach1618*/
    note.textContent='老师已为你私下保留。这一段没有发送到任何地方。';};
  };

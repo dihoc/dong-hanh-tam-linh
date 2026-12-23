@@ -136,7 +136,7 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 <button class="btn" id="saveBtn" type="button">Lưu nhật ký</button>
 <p class="note" id="saveNote" aria-live="polite">Con chỉ cần chọn cảm xúc thôi cũng được, viết thêm là tuỳ con. Nhật ký chỉ lưu trên máy này. Đổi máy là không thấy nhật ký cũ.</p>
 <div id="luan2302" hidden style="background:#fffdf6;color:#241a10;border:1px solid #e3d3ae;border-radius:14px;padding:16px;margin:16px 0;font-size:17px;line-height:1.7" aria-live="polite" data-kk0633="1"></div><!--khachThuLuan2302-->
-<div id="p3Preview" class="p3Preview" hidden></div>
+<div id="p3Preview" class="p3Preview" hidden tabindex="-1" role="group" aria-label="Con xem lại đoạn sẽ gửi cho thầy nhé"><!--kiemKhach1223-1223--></div>
 <div class="crisis" id="crisisBox" role="alert" data-kk1638="1" hidden>
 <b>Thầy ở đây với con. Con đừng ở một mình lúc này nhé.</b>
 <p>Điều con vừa viết làm thầy lo cho con. Con hãy gọi cấp cứu 115 ngay, hoặc nhờ người thân bên cạnh ở cùng con lúc này nhé. Thầy không lưu dòng này vào nhật ký.</p>
@@ -160,7 +160,7 @@ label:has(>input[type=radio]) input,label:has(>input[type=checkbox]) input{width
 <div id="dlDanhSach"></div>
 <button class="btn" id="dlTaiVe" type="button" style="background:#fffdf6;color:#8c2f22;border:1.5px solid #8c2f22">Tải bản sao dữ liệu trên máy này</button>
 <button class="btn" id="dlXoaChon" type="button" disabled>Con chọn phần muốn xoá trước nhé</button><!--kiemKhach0509: chua chon thi nut tat-->
-<div id="dlXacNhan" hidden style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
+<div id="dlXacNhan" hidden tabindex="-1" role="group" aria-label="Con xem lại trước khi xoá nhé." style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
 <b>Con xem lại trước khi xoá nhé.</b>
 <p id="dlXacNhanChu"></p>
 <p>Xoá rồi thầy không khôi phục lại được. Con mở lại trang cũng không thấy phần đã xoá nữa.</p>
@@ -233,16 +233,16 @@ document.getElementById('dlXoaChon').onclick=function(){
   chon.map(function(n){return n.ten.toLowerCase()}).join('; ')+
   '. Điểm và tài khoản của con vẫn còn nguyên.';/*kiemKhach0643*/
  choXoa1658=chon.map(function(n){return n.id});/*kiemKhach1658*/
- xacNhan.hidden=false;
+ xacNhan.hidden=false;xacNhan.focus({preventScroll:true});/*kiemKhach1223-1223: focus vao hop xac nhan xoa*/
  xacNhan.scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('dlThoi').onclick=function(){
- choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;bao.textContent='Thầy giữ lại nguyên như cũ giúp con nhé.'};
+ choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;var _dx1223=document.getElementById('dlXoaChon');if(_dx1223)_dx1223.focus({preventScroll:true});bao.textContent='Thầy giữ lại nguyên như cũ giúp con nhé.'};
 document.getElementById('dlXoaThat').onclick=function(){
  var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
- choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='Con chọn phần muốn xoá rồi xem lại xác nhận giúp thầy nhé. Thầy chưa xoá gì đâu.';return}
+ choXoa1658=null;if(!chon.length){xacNhan.hidden=true;var _dx1223=document.getElementById('dlXoaChon');if(_dx1223)_dx1223.focus({preventScroll:true});bao.textContent='Con chọn phần muốn xoá rồi xem lại xác nhận giúp thầy nhé. Thầy chưa xoá gì đâu.';return}
  var _sot=0,_nk1543=false;chon.forEach(function(n){var _sotTruoc=_sot;n.khoa.forEach(function(k){
   try{localStorage.removeItem(k);if(localStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});khoaTamCua1524(n).forEach(function(k){try{sessionStorage.removeItem(k);if(sessionStorage.getItem(k)!=null)_sot++}catch(e){_sot++}});if(n.id==='nhatky'&&_sot===_sotTruoc)_nk1543=true;});/*xoaNhatKy1543 kiemKhach1618: xoa hong khong bao da xoa*/
- xacNhan.hidden=true;ve();capNhatNutXoa();
+ xacNhan.hidden=true;ve();capNhatNutXoa();var _dx1223b=document.getElementById('dlXoaChon');if(_dx1223b&&!_dx1223b.disabled)_dx1223b.focus({preventScroll:true});/*kiemKhach1223-1223*/
 if(_nk1543){try{var _bc1557=new BroadcastChannel('dhtl-nhat-ky');_bc1557.postMessage('da-xoa-nhat-ky');_bc1557.close()}catch(e){}/*nhatKyHaiTab1557: bao cac tab khac lam trong nhap cu*//*xoaNhatKy1543: xoa nhat ky thi lam trong o soan + cam xuc + ban xem truoc dang mo, chon cam xuc tiep khong luu lai chu cu*/
  var _jt=document.getElementById('jText');if(_jt){_jt.value='';_jt.removeAttribute('aria-invalid');}
  var _mp=document.querySelector('#moods .mood[aria-pressed="true"]');if(_mp)_mp.click();
@@ -487,9 +487,9 @@ function p3ChuyenChoThay(doan,baoEl){/*kiemKhach1618: dung khoa dhtl_draft_hoi H
    +'<button type="button" class="p3Go" id="p3Gui">Sang hỏi thầy với đoạn này</button>'
    +'<button type="button" class="p3Alt" id="p3Thoi">Thôi, thầy giữ riêng giúp con</button>'
    +'<p id="p3Bao" aria-live="polite"></p>';
-  pv.hidden=false;pv.scrollIntoView({behavior:'smooth',block:'center'});
+  pv.hidden=false;pv.focus({preventScroll:true});pv.scrollIntoView({behavior:'smooth',block:'center'});/*kiemKhach1223-1223: focus vao hop xem truoc*/
   document.getElementById('p3Gui').onclick=function(){p3ChuyenChoThay(doan,document.getElementById('p3Bao'));};
-  document.getElementById('p3Thoi').onclick=function(){pv.hidden=true;
+  document.getElementById('p3Thoi').onclick=function(){pv.hidden=true;var _sb1223=document.getElementById('saveBtn');if(_sb1223)_sb1223.focus({preventScroll:true});/*kiemKhach1223-1223: tra focus nut luu*/
    note.style.removeProperty('color');note.style.removeProperty('font-weight');/*kiemKhach1618*/
    note.textContent='Thầy giữ riêng giúp con rồi. Đoạn này chưa gửi đi đâu cả.';};
  };
