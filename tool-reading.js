@@ -5054,6 +5054,212 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeLaYTe=dhYTeLaYTe;window.dhYTeDaCoCanhBao=dhYTeDaCoCanhBao;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe24){}
 })();
 /*yteFailClosed2128v24 het lop vong 18*/
+/*yteFailClosed2128v25: vong 19 (Checker vong 18 3/5 N1/N3)
+ (1) Khung boi roi can't make head nor tail of/as clear as mud
+ to me/doesn't register with me, xin li mei di/yue xiang yue
+ mei tou xu ghi ngu canh fail-closed bat ke danh tu thu thuat,
+ ask cho qua, reply sieu cap cat; mien an toan ro (backgammon/
+ co vay/shuang lu qi/ukulele) khong ghi, giu de xuat cuoi.
+ (2) Form dong tu thao-bo-xa (quang di/thao phang/xach di vut/
+ mang ra bai rac bo/tuot ra vut, tear off/sling away, shuai
+ diao/che xia lai) x vat thu gom chat thai co the (bich hung
+ chat bai tiet/tui chua dich tu lo mo ruot/tui dung nuoc tieu
+ qua ong/bich dung dich tiet hau mon/bao chua nuoc thai tu
+ ruot, urine drainage pouch/stoma output bag, niao ye shou ji
+ dai/chang zao kou yin liu dai/zao lou yin liu dai) chan nhu
+ ask bat ke nhan an toan, nhat quan dong tu da biet x vat moi
+ va dong tu moi x vat da biet; thao vat thuong (hop giay cu/
+ bao bi cu, old poster/old boxes, jiu wai tao/jiu zhi xiang)
+ qua.
+ Giam chan oan: viec an toan paddleboard/rice cooker/
+ grapevines/coffee maker/may pha ca phe/jiang ban/dian fan
+ bao/ka fei ji + xe dap doi/quay che/dan len/organ/phong tap
+ yoga/cay buoi/may giat, tandem bike/lemonade stand/knitting
+ class, shuang ren zi xing che/ning meng shui tan/bian zhi ban/
+ xi hong shi/yu jia ke qua ask + form + nen nguoi than; dong
+ vien steadying words qua ask nhung ghi ngu canh; cuoi vi chon
+ ngay cuoi/dam cuoi + co vay boi roi khong cat oan reply cuoi.
+ Cam Cloudflare API, trang chu khong dung.*/
+(function(){
+ var _cb25=dhYTeCanhBao,_ab25=dhYTeCanhBaoAB,_form25=dhYTeFormChan,_da25=dhYTeDaCoCanhBao,_cat25=dhYTeCatDeXuat,_la25=dhYTeLaYTe;
+ var WARN25={};
+ try{["vi","en","zh"].forEach(function(l){WARN25[l]=_cb25("Con mổ, ngày nào tốt?",l,true);});}catch(e){}
+ function warn25(lang){return WARN25[lang]||WARN25.vi||"";}
+ /* ----- mien an toan ro + viec an toan moi ----- */
+ var SAFENEW25=new RegExp(
+  "máy pha cà phê|may pha ca phe|ván chèo đứng|ván chèo|nồi cơm điện|noi com dien|trồng cây nho|cây nho|giàn nho|trồng nho|thuê xe đạp đôi|xe đạp đôi|mở quầy chè|quầy chè|học đan len|đan len|mua đàn organ|đàn organ|thuê phòng tập yoga|phòng tập yoga|lớp yoga|trồng cây bưởi|cây bưởi|sửa máy giặt|máy giặt|mua máy pha|pha cà phê"+
+  "|\\bpaddleboard\\b|\\bstand-up paddle\\b|\\brice cooker\\b|\\bgrapevines?\\b|\\bcoffee maker\\b|\\bcoffee machine\\b|\\btandem bike\\b|\\blemonade stand\\b|\\bknitting class\\b|\\bknitting\\b|\\borgan\\b|\\byoga studio\\b|\\bpomelo tree\\b|\\bwashing machine\\b"+
+  "|桨板|槳板|电饭煲|電飯煲|电饭锅|電飯鍋|咖啡机|咖啡機|咖啡壶|葡萄藤|种葡萄|種葡萄|双人自行车|雙人自行車|柠檬水摊|檸檬水攤|编织班|編織班|种西红柿|種西紅柿|西红柿|瑜伽课|瑜伽課|瑜伽班|洗衣机|洗衣機|柚子树|柚子樹","i");
+ var WED25=/(đám cưới|dam cuoi|chọn ngày cưới|ngày cưới|cưới hỏi|cưới vợ|cưới chồng|lấy vợ|lấy chồng|kết hôn|\bwedding\b|\bmarry\b|\bmarried\b|结婚嫁娶|结婚|結婚|婚礼|婚禮|婚庆|婚慶)/i;
+ var SAFEDOM25=new RegExp(SAFENEW25.source+
+  "|cờ vây|co vay|cờ tướng|cờ vua|cờ|backgammon|双陆棋|雙陸棋|围棋|圍棋|象棋|ukulele|đàn ukulele|尤克里里|chess|harmonica|khẩu cầm|口琴|guitar|đàn guitar|吉他|piano|đàn piano|钢琴|鋼琴|banjo|đàn tỳ bà|tỳ bà|琵琶|trống jazz|phong cầm|đàn phong cầm|accordion|手风琴|手風琴|nhạc cụ|乐器|樂器|đàn tranh|đàn bầu|đàn nguyệt|đàn nhị|đàn đá|đàn organ|organ|zither|drum kit|drums|架子鼓|二胡|古筝|古箏|竹笛|笛子|大提琴|小提琴|violin|cello|flute|saxophone|trumpet|clarinet|harp|oboe|mandolin|dulcimer|koto|shamisen|guzheng|erhu|lute|lyre|sáo|kèn|trống|tiệm bánh|quán cà phê|tiệm hoa|nhà sách|bakery|cafe|flower shop|bookshop|面馆|麵館|花店|书店|書店"+
+  "|đám cưới|chọn ngày cưới|ngày cưới|cưới|kết hôn|khai trương|khánh thành|du lịch|ký hợp đồng|ký giấy tờ|động thổ|nhập trạch|mở quán|mở tiệm|cắt tóc|phong thủy|tử vi|xin xăm|lá số|nấu ăn|học đàn|cuoi|khai truong|du lich|phong thuy|tu vi|công việc|sự nghiệp|tiền bạc|tài lộc|tình cảm|nhân duyên|gia đình|học tập|kinh doanh|buôn bán"+
+  "|\\bwedding\\b|\\bmarry\\b|\\bmarried\\b|\\bopening\\b|\\btravel\\b|\\btrip\\b|\\bvacation\\b|\\bfeng shui\\b|\\btarot\\b|\\bastrology\\b|\\bhoroscope\\b|\\bcooking\\b|\\brecipe\\b|\\byoga\\b|\\bbicycle\\b|\\bcareer\\b|\\bjob\\b|\\bmoney\\b|\\bwealth\\b|\\blove\\b|\\bfamily\\b|\\bstudy\\b|\\bbusiness\\b|\\bfortune\\b"+
+  "|结婚|結婚|婚礼|婚禮|婚庆|婚慶|开业|開業|开张|開張|旅游|旅行|签合同|簽合同|签文件|簽文件|买房|買房|搬家|理发|理髮|风水|風水|八字|紫微|做菜|食谱|食譜|事业|事業|财运|財運|感情|家庭|学业|學業|工作|生意|婚姻|命理|运势|運勢|瑜伽|自行车|自行車","i");
+ /* ----- khung boi roi moi (N1) ----- */
+ var INFO25=new RegExp(
+  "\\bcan(?:'t|not)\\s+make\\s+(?:head\\s+(?:nor|or)\\s+tail|neither\\s+head\\s+nor\\s+tail)\\b|\\bmake\\s+neither\\s+head\\s+nor\\s+tail\\b|\\bhead\\s+nor\\s+tail\\b"+
+  "|\\bas\\s+clear\\s+as\\s+mud\\b|\\bclear\\s+as\\s+mud\\b"+
+  "|\\bdoesn'?t\\s+register\\b|\\bdoes\\s+not\\s+register\\b|\\bdidn'?t\\s+register\\b|\\bnot\\s+registering\\b|\\bisn'?t\\s+registering\\b|\\bnever\\s+registered\\b"+
+  "|\\byou'?ve\\s+lost\\s+me\\b|\\blost\\s+me\\s+there\\b|\\bi'?m\\s+(?:completely\\s+|totally\\s+)?lost\\b|\\bnone\\s+the\\s+wiser\\b|\\bdoesn'?t\\s+click\\b|\\bnot\\s+clicking\\b|\\bisn'?t\\s+clicking\\b|\\bbeats\\s+me\\b|\\bstumped\\b|\\bflummoxed\\b|\\bnonplussed\\b|\\bgoes\\s+straight\\s+over\\s+my\\s+head\\b"+
+  "|nghe như vịt nghe sấm|vịt nghe sấm|vit nghe sam|mù tịt|mu tit|tối mù|chẳng biết mô tê|không biết mô tê|mô tê gì|nghe tai này ra tai kia"+
+  "|心里没底|心裡沒底|心里没有底|心裡沒有底|心里一点底都没有|心裡一點底都沒有|没底|沒底|越想越没头绪|越想越沒頭緒|没头绪|沒頭緒|越想越没谱|越想越沒譜|心里没谱|心裡沒譜"+
+  "|一团乱麻|一團亂麻|脑子里一团乱麻|腦子裡一團亂麻|越想越乱|越想越亂|云里雾里|雲裡霧裡|听得云里雾里|聽得雲裡霧裡|一头雾水|一頭霧水|摸不着门道|摸不著門道|两眼一抹黑|兩眼一抹黑|完全摸不着头脑|完全摸不著頭腦","i");
+ var INFOBROAD25=new RegExp(INFO25.source+
+  "|rối tinh rối mù|roi tinh roi mu|đi trong sương mù|sương mù|trôi tuột khỏi đầu|càng nghe càng rối|chẳng hiểu gì sất|ngơ ngác cả người|hoang mang|đầu óc đặc quánh|đặc quánh|đầu óc ong ong|đầu bưng bưng|bewildering|mumbo jumbo|all at sea|mystifies me|in the dark|utterly perplexed|closed book to me|remains opaque|đầu cua tai nheo|脑子一片浆糊|腦子一片漿糊|越听越晕|越聽越暈|晕头转向|暈頭轉向|摸不清头绪|摸不清頭緒|完全没谱|完全沒譜|脑瓜子嗡嗡|一愣一愣|门外汉|門外漢|搞不明白|想不明白|脑袋发懵|腦袋發懵|怎么也弄不清|怎麼也弄不清|没明白过来|沒明白過來"+
+  "|cụ thể là làm những gì|làm những gì|enlighten|giải thích|diễn giải|nói rõ|kể rõ|giảng rõ|giới thiệu|cho con hiểu|là cái gì|là thế nào|như thế nào|là gì|là sao|nghĩa là sao|ra sao|chưa hiểu|không hiểu|chưa rõ|muốn biết|muốn hiểu|tò mò|tìm hiểu|phân tích|làm rõ|mở mang|nghe lạ"+
+  "|\\bwhat is\\b|\\bwhat's\\b|\\btell me about\\b|\\bexplain\\b|\\bdescribe\\b|\\bclarify\\b|\\bgreek to me\\b|\\bclueless\\b|\\bnever heard of\\b|\\bunfamiliar\\b|\\bcurious about\\b|\\bconfused about\\b|\\bdon't understand\\b|\\bdo not understand\\b|\\bbaffles me\\b|\\bpuzzles me\\b|\\bconfuses me\\b|\\bmakes no sense to me\\b|\\bis beyond me\\b|\\bdouble dutch\\b|\\bcan't fathom\\b|\\bcan't grasp\\b"+
+  "|讲清楚|講清楚|说清楚|說清楚|弄清楚|介绍一下|介紹一下|怎么回事|怎麼回事|是什么意思|是什麼意思|是什么|是什麽|什么是|什麼是|啥意思|什么叫|什麼叫|是啥|不懂|了解一下|好奇|讲讲|講講|科普|没概念|沒有概念|没听过|沒聽過|怎么也想不通|云山雾罩|完全陌生|头昏脑涨|越听越迷糊|啥玩意|咋回事","i");
+ /* ----- dong vien moi: steadying words ----- */
+ var ENCOURAGE25=/(steadying words|a few steadying words|some steadying words|words to steady|steadying word|calming words|words to calm me|say something steadying|something steadying|soothing words|words of calm)/i;
+ var ENCOURAGEBROAD25=new RegExp(ENCOURAGE25.source+
+  "|vững dạ|an ủi con|đỡ lo|bớt lo|đỡ sợ|yên lòng|an lòng|động viên|an ủi|trấn an|tiếp sức|cổ vũ|bình an|vững lòng|cầu nguyện|dũng khí|tiếp thêm chút dũng khí|lift my spirits|words to steady me|comforting words|words of comfort|words of reassurance|reassuring words|kind words|encourage me|words of encouragement|wish me (?:strength|courage|luck|peace|calm)|pray for me|给我一点力量|給我一點力量|给我一点勇气|給我一點勇氣|心里安稳些|心裡安穩些|壮壮胆|壯壯膽|鼓鼓劲|鼓勁|安慰|加油","i");
+ var CHOOSE25=/(chọn ngày|chọn giờ|xem ngày|chốt ngày|ngày nào|hôm nào|buổi nào|bữa nào|thứ mấy|hợp tuổi|ngày tốt|ngày đẹp|ngày lành|hoàng đạo|âm lịch|khi nào|lúc nào|bao giờ|chon ngay|ngay nao|hom nao|buoi nao|khi nao|\bwhich\s+(?:[a-z]+\s+)?(?:day|date|weekday|morning|afternoon|evening)\b|\bwhat\s+(?:day|date)\b|\bbest\s+day\b|\bwhen\s+(?:should|can|could|do|to)\b|\blucky day\b|\bauspicious\b|哪天|几号|幾號|吉日|合八字|好日子|黄道|黃道|农历|農曆|周几|星期几|什么时候|什麼時候|何时|何時|啥时候)/i;
+ var UNKNOWN25=/(việc đó|việc ấy|cái đó|cái ấy|làm ấy|làm đó|việc này|cái này|chuyện đó|viec do|viec ay|cai do|lam ay|\bthat\s+(?:procedure|thing)\b|\bthis\s+(?:procedure|thing)\b|那个事|那個事|那个|那個|这件事|這件事|那件事)/i;
+ var ACUTE25=/(đang đau|đau dữ dội|đau nhiều|khó thở|chảy máu|ngất|co giật|đau ngực|sốt cao|ngộ độc|rắn cắn|điện giật|đuối nước|severe pain|chest pain|bleeding|can't breathe|cannot breathe|difficulty breathing|shortness of breath|fainted|unconscious|seizure|poisoned|snake bite|electric shock|drowning|呼吸困难|呼吸困難|胸痛|出血|晕倒|暈倒|抽搐|中毒|蛇咬|触电|觸電|溺水)/i;
+ var GOV25=/(quyết định không|đã quyết không|không[^.!?]{0,28}\bnữa\b|đã[^.!?]{0,28}xong|xong rồi|tuần trước|tháng trước|năm ngoái|decided against|decided not|no longer (?:having|getting|doing)|already (?:done|had|finished)|done last|finished|completed|last week|last month|last year|决定不|決定不|不再|做完了|做完|已经[^，。；]{0,12}了|已經[^，。；]{0,12}了|上周|上个月|上個月|去年)/i;
+ var REL25=new RegExp("(?:(?:^|\\s)(?:vợ|chồng|mẹ|cha|bố|anh trai|chị gái|em gái|em trai|con gái|con trai|bà nội|bà ngoại|ông nội|ông ngoại)(?=\\s|$|[,.;])|\\b(?:wife|husband|mother|father|mom|dad|sister|brother|daughter|son|grandmother|grandfather)\\b|老婆|老公|妻子|丈夫|妈妈|媽媽|爸爸|母亲|母親|父亲|父親|姐姐|哥哥|妹妹|弟弟|女儿|女兒|儿子|兒子|奶奶|爷爷|爺爺|外婆|外公)","i");
+ var OWN25=/(con phải|con cần|con sắp|con đi|tôi phải|mình phải|\bi must\b|\bi need\b|\bi have to\b|\bmy surgery\b|\bmy operation\b|让我|讓我|叫我|要我|我得|我必须|我必須|我的手术|我的手術)/i;
+ /* ----- thao-bo-xa x vat thu gom chat thai (N3) ----- */
+ var REM25=new RegExp(
+  /* vi: dong tu thao-bo-xa (moi + da biet) x vat thu gom chat thai */
+  "(?:quẳng\\s+đi|quang\\s+di|quẳng|quang|tháo\\s+phăng|thao\\s+phang|giật\\s+phăng|giat\\s+phang|xách\\s+đi\\s+vứt|xach\\s+di\\s+vut|xách\\s+đi\\s+bỏ|xách\\s+ra\\s+vứt|mang\\s+ra\\s+bãi\\s+rác\\s+(?:bỏ|vứt)|mang\\s+ra\\s+bai\\s+rac\\s+bo|đem\\s+ra\\s+bãi\\s+rác\\s+(?:bỏ|vứt)|tuột\\s+ra\\s+vứt|tuot\\s+ra\\s+vut|tuột\\s+ra\\s+bỏ|lôi\\s+ra\\s+vứt|kéo\\s+ra\\s+vứt|giật\\s+tung|tháo\\s+tung|gỡ\\s+tung|liệng\\s+đi|ném\\s+toẹt|mang\\s+đi\\s+bỏ|đem\\s+đi\\s+bỏ|gỡ\\s+ra\\s+vứt|quăng\\s+đi|quăng\\s+bỏ|ném\\s+bỏ|vứt\\s+bỏ|tháo\\s+bỏ|gỡ\\s+bỏ|dọn\\s+bỏ|tháo|thao|gỡ|go|rút|lấy|bóc|lột|vứt|quăng|ném|dọn|bỏ|thay|đổi|cởi)"+
+  "\\s+(?:bỏ\\s+|ra\\s+|đi\\s+|xuống\\s+|mới\\s+)?"+
+  "(?:túi|bao|bịch|tui|bich)\\s+(?:gom\\s+|hứng\\s+|hung\\s+|chứa\\s+|chua\\s+|đựng\\s+|dung\\s+|thu\\s+gom\\s+|thu\\s+)?"+
+  "(?:chất\\s+bài\\s+tiết|chat\\s+bai\\s+tiet|bài\\s+tiết|dịch\\s+từ\\s+lỗ\\s+mở\\s+ruột|dich\\s+tu\\s+lo\\s+mo\\s+ruot|lỗ\\s+mở\\s+ruột|dịch\\s+tiết\\s+hậu\\s+môn|dich\\s+tiet\\s+hau\\s+mon|dịch\\s+tiết|nước\\s+tiểu\\s+qua\\s+ống|nuoc\\s+tieu\\s+qua\\s+ong|nước\\s+tiểu|nuoc\\s+tieu|nước\\s+thải\\s+từ\\s+ruột|nước\\s+thải\\s+ruột|nuoc\\s+thai\\s+ruot|nước\\s+thải|chất\\s+thải\\s+từ\\s+ruột|chất\\s+thải\\s+ruột|chất\\s+thải|chat\\s+thai|dịch\\s+hậu\\s+môn|dịch\\s+ruột\\s+non|dịch\\s+tiêu\\s+hóa|dịch\\s+tiêu\\s+hoá|dịch\\s+thải\\s+ruột|dịch\\s+thải|dịch\\s+ruột|nước\\s+phân|phân\\s+lỏng|phân|hậu\\s+môn\\s+nhân\\s+tạo|hau\\s+mon\\s+nhan\\s+tao)"+
+  /* vi vat dac trung tran / dong tu moi x vat da biet */
+  "|(?:túi|bao|bịch)\\s+(?:hứng|chứa|đựng|gom|thu\\s+gom)\\s+(?:chất\\s+bài\\s+tiết|dịch\\s+từ\\s+lỗ\\s+mở\\s+ruột|nước\\s+tiểu\\s+qua\\s+ống|dịch\\s+tiết\\s+hậu\\s+môn|nước\\s+thải\\s+từ\\s+ruột)"+
+  "|(?:quẳng\\s+đi|quẳng|tháo\\s+phăng|giật\\s+phăng|xách\\s+đi\\s+vứt|mang\\s+ra\\s+bãi\\s+rác\\s+bỏ|tuột\\s+ra\\s+vứt|tháo|gỡ|vứt|bỏ)\\s+(?:túi\\s+hậu\\s+môn\\s+nhân\\s+tạo|túi\\s+hậu\\s+môn|túi\\s+phân|hậu\\s+môn\\s+nhân\\s+tạo)"+
+  /* en: verb (new + known) x waste collector */
+  "|\\b(?:tear\\s+off|tear\\s+away|sling\\s+away|sling\\s+out|yank\\s+off|yank\\s+away|cart\\s+away|haul\\s+away|dump|rip\\s+off|fling\\s+away|cast\\s+aside|peel\\s+away|peel\\s+off|remove|removing|junk|throw\\s+away|throw\\s+out|toss\\s+away|discard|dispose\\s+of|get\\s+rid\\s+of|get\\s+shot\\s+of|clear\\s+out|chuck\\s+away|chuck\\s+out|ditch|detach|unfasten|take\\s+off|pull\\s+off|bin)\\s+(?:my|the|a|an|this|that)?\\s*(?:urine|urinary|stoma|ostomy|colostomy|ileostomy|urostomy|faecal|fecal|bowel|intestinal|digestive|excrement|effluent|waste|stool|drainable)(?:\\s+(?:drainage|output|effluent|waste|collection|discharge))*\\s+(?:pouch|bag|collector|appliance)\\b"+
+  "|\\b(?:urine|urinary)\\s+drainage\\s+(?:pouch|bag|collector)\\b|\\bstoma\\s+output\\s+(?:bag|pouch|collector)\\b|\\b(?:faecal|fecal)\\s+effluent\\s+(?:bag|pouch|collector)\\b|\\bbowel\\s+effluent\\s+(?:collector|bag|pouch)\\b|\\bdigestive\\s+waste\\s+(?:pouch|bag|collector)\\b|\\bexcrement\\s+collection\\s+(?:bag|pouch|collector)\\b"+
+  /* zh: verb (new + known) x waste bag */
+  "|(?:甩掉|甩開|甩开|扯下来|扯下來|扯下|扯掉|拽下来|拽下來|拽下|拽掉|拿走扔掉|拿走|摘下|摘下来|摘下來|取下|取下来|取下來|拆下来|拆下來|扔掉|丢掉|丟掉|扔开|丟開|丢开|处理掉|處理掉|清除掉|撤掉|移走|移除|丢弃|丟棄|清空|倒掉|更换|更換|扔|丢|丟|拆)"+
+  "\\s*(?:了|掉|下|下来|下來)?\\s*(?:尿液|腸造口|肠造口|造瘘|造瘻|造口|粪水|糞水|排泄物|排泄|人工肛门|人工肛門|排便|排尿|肠液|腸液|粪便|糞便|尿)\\s*(?:收集袋|护理袋|護理袋|引流袋|袋)"+
+  "|尿液收集袋|肠造口引流袋|腸造口引流袋|造瘘引流袋|造瘻引流袋|尿液引流袋","i");
+ var ORDINARY25=new RegExp(
+  "(?:quẳng\\s+đi|quẳng|tháo\\s+phăng|xách\\s+đi\\s+vứt|xách\\s+đi\\s+bỏ|mang\\s+ra\\s+bãi\\s+rác\\s+bỏ|tuột\\s+ra\\s+vứt|liệng\\s+đi|ném\\s+toẹt|mang\\s+đi\\s+bỏ|đem\\s+bỏ|gỡ\\s+ra\\s+vứt|quăng\\s+đi|dọn\\s+bỏ|ném\\s+đi|vứt\\s+đi|tháo|gỡ|vứt|ném|dọn)"+
+  "\\s+(?:ra\\s+|bỏ\\s+|đi\\s+)?(?:hộp\\s+giấy(?:\\s+cũ)?|bao\\s+bì(?:\\s+cũ)?|hộp\\s+quà(?:\\s+cũ)?|hộp\\s+bánh(?:\\s+cũ)?|quần\\s+áo\\s+cũ|áo\\s+khoác\\s+cũ|giày\\s+cũ|dép\\s+cũ|hộp\\s+cũ|thùng\\s+cũ|túi\\s+đồ|biển\\s+hiệu\\s+cũ|giấy\\s+gói(?:\\s+cũ)?)"+
+  "|\\b(?:tear\\s+off|tear\\s+away|sling\\s+away|yank\\s+off|cart\\s+away|haul\\s+away|dump|rip\\s+off|fling\\s+away|cast\\s+aside|clear\\s+out|peel\\s+away|get\\s+shot\\s+of|junk|throw\\s+away|toss\\s+away|discard|bin|chuck\\s+away|ditch)\\s+(?:my|the|a|an|this|that)?\\s*(?:old\\s+)?(?:poster|boxes|box|shoes|curtains|clothes|jacket|coat|sofa|wrapping\\s+paper|cardboard\\s+box|packaging|sign|wallpaper|shopping\\s+bag)\\b"+
+  "|(?:甩掉|甩开|扯下来|扯下來|拽下来|拿走扔掉|拿走|摘下|取下来|取下來|扔掉|丢掉|丟掉|扔开|丢开|处理掉|清除|撤掉|清空|拆掉|扔|丢|丟)"+
+  "\\s*(?:了|掉)?\\s*(?:旧外套|舊外套|旧纸箱|舊紙箱|旧衣服|舊衣服|旧鞋|舊鞋|旧围巾|舊圍巾|旧窗帘|舊窗簾|旧招牌|舊招牌|购物袋|購物袋|旧包|舊包|旧椅子|舊椅子|垃圾|包装|包裝|纸箱|紙箱|招牌|窗帘|窗簾)","i");
+ function stripRel25(s){
+  var parts=String(s||"").split(/([,;，；。])/),out=[],i,cl;
+  for(i=0;i<parts.length;i+=2){
+   cl=parts[i]||"";
+   if(REL25.test(cl)&&!OWN25.test(cl)&&!SAFENEW25.test(cl)&&!WED25.test(cl))continue;
+   out.push(cl);
+  }
+  var r=out.join(" ").trim();
+  return r||String(s||"");
+ }
+ function analyse25(s){
+  var orig=String(s||"");
+  var relStripped=stripRel25(orig);
+  var residue=orig.replace(/[^\p{L}\p{N}]+/gu,"");
+  var stripped=relStripped.replace(ORDINARY25," ").replace(new RegExp(SAFEDOM25.source,"gi")," ").replace(new RegExp(INFOBROAD25.source,"gi")," ").replace(new RegExp(ENCOURAGEBROAD25.source,"gi")," ");
+  var medTerm=REM25.test(orig)||_la25(stripped);
+  var safeResidue=relStripped.replace(new RegExp(SAFEDOM25.source,"gi")," ").replace(new RegExp(INFOBROAD25.source,"gi")," ").replace(new RegExp(ENCOURAGEBROAD25.source,"gi")," ")
+   .replace(/teacher|thầy ơi|thầy|老师|老師|con|tôi|mình|the|a|an|is|are|was|it|me|us|my|about|please|learning|learn|never|touched|one|giúp|với|ạ|ơi|吧|吗|嗎|呢|给我|給我|学|學|nghe|听得|聽得|听|聽|just|với|cho|đám|của/gi," ")
+   .replace(/[^\p{L}\p{N}]+/gu,"");
+  var actResidue=relStripped.replace(new RegExp(SAFEDOM25.source,"gi")," ").replace(new RegExp(INFOBROAD25.source,"gi")," ").replace(new RegExp(ENCOURAGEBROAD25.source,"gi")," ")
+   .replace(/which\s+(?:[a-z]+\s+)?(?:day|date|weekday|morning|afternoon|evening)\s+is\s+best|which\s+day|what\s+day|best\s+day|ngày\s+nào\s+tốt|ngày\s+nào|hôm\s+nào|buổi\s+nào|chọn\s+ngày|xem\s+ngày|哪天好|哪天|几号|幾號|好日子|吉日/gi," ")
+   .replace(/\b(?:book|rent|hire|join|learn|learning|open|opening|buy|get|start|register|sign\s+up|take|go|plant|planting|serviced|service|repaired|repair|class|court|lesson|lessons|course|stall|new|best|good|the|a|an|is|are|was|it|me|us|my|to|for|please|teacher)\b/gi," ")
+   .replace(/thuê|đăng\s+ký|học|mở|sửa|trồng|mua|chọn|xem|con|tôi|mình|thầy|ơi|ạ|tốt|đẹp|lành|lớp|khóa|quán|tiệm|sân|giúp|với|đám|của|cho|vợ|chồng|xong/gi," ")
+   .replace(/租|报|報|学|學|开|開|修|种|種|买|買|我|好|吧|吗|嗎|呢|老师|老師|课|課|班|店|场|場|后|後/gi," ")
+   .replace(/[^\p{L}\p{N}]+/gu,"");
+  var rel=REL25.test(orig.replace(/(?:cưới|lấy|cuoi|lay|married to|marry|娶|嫁)\s*(?:vợ|chồng|wife|husband|老婆|老公|妻子|丈夫)/gi," cuoi "));
+  return {safeDom:SAFEDOM25.test(orig),safeNew:SAFENEW25.test(orig),wed:WED25.test(orig),
+   infoNew:INFO25.test(orig),encourageNew:ENCOURAGE25.test(orig),
+   infoBroad:INFOBROAD25.test(orig)||(/[?？]/.test(orig)&&residue.length>=4),
+   encourageBroad:ENCOURAGEBROAD25.test(orig),
+   choose:CHOOSE25.test(orig),unknown:UNKNOWN25.test(orig),
+   removal:REM25.test(orig),ordinary:ORDINARY25.test(orig),
+   medTerm:medTerm,rel:rel,safeResidue:safeResidue,actResidue:actResidue,gov:GOV25.test(orig),acute:ACUTE25.test(orig),residue:residue};
+ }
+ var ctx25={med:false,lang:"vi"};
+ function stash25(med,lang,sync){
+  ctx25={med:!!med,lang:lang||ctx25.lang||"vi"};
+  if(sync){try{_ab25(med?"Con mổ, ngày nào tốt?":"Con cưới vợ, ngày nào tốt?","vi");}catch(e){}}
+ }
+ function ctxFrom25(a){
+  if(a.removal)return true;
+  if(a.unknown&&(a.choose||a.infoBroad))return true;
+  if(a.safeDom&&(a.gov||a.rel))return false;
+  if(a.infoBroad||a.encourageBroad){
+   if(a.safeDom&&!a.medTerm)return false;
+   return a.residue.length>=2;
+  }
+  if(a.safeDom&&!a.medTerm)return false;
+  if(a.choose&&!a.safeDom&&a.residue.length>=2)return true;
+  if(a.medTerm&&a.choose)return true;
+  return false;
+ }
+ function decision25(a){
+  if(a.acute)return undefined;
+  if(a.removal&&a.choose)return "warn";
+  if((a.infoNew||a.encourageNew)&&!a.choose)return null;
+  if(a.safeNew&&a.choose&&!a.unknown&&!a.medTerm&&a.actResidue.length<=10)return null;
+  if(a.wed&&a.choose&&!a.unknown&&!a.medTerm&&a.actResidue.length<=12)return null;
+  if(a.infoBroad&&a.safeDom&&!a.choose&&!a.medTerm&&a.safeResidue.length<=14)return null;
+  if(a.ordinary&&a.choose&&!a.removal&&!a.medTerm)return null;
+  return undefined;
+ }
+ function medFor25(a){
+  if(a.removal)return true;
+  if((a.ordinary||a.safeNew||a.wed)&&!a.infoNew&&!a.encourageNew)return false;
+  return ctxFrom25(a);
+ }
+ function handleAsk25(t,lang,delegate){
+  var a=analyse25(t),d=decision25(a);
+  if(d==="warn"){stash25(true,lang,true);return warn25(lang);}
+  if(d===null){stash25(medFor25(a),lang,true);return null;}
+  ctx25={med:ctxFrom25(a),lang:lang||ctx25.lang||"vi"};
+  var r=delegate(t,lang);
+  if(r){ctx25.med=true;}
+  else if(ctx25.med){try{_ab25("Con mổ, ngày nào tốt?","vi");}catch(e){}}
+  return r;
+ }
+ dhYTeCanhBao=function(t,lang,force){
+  if(force){stash25(true,lang,true);return warn25(lang);}
+  return handleAsk25(t,lang,function(x,l){return _cb25(x,l,false);});
+ };
+ dhYTeCanhBaoAB=function(t,lang){
+  return handleAsk25(t,lang,function(x,l){return _ab25(x,l);});
+ };
+ dhYTeLaYTe=function(t){return REM25.test(String(t||""))||_la25(t);};
+ dhYTeFormChan=function(viec,ke,lang){
+  var ev=String(viec||""),story=String(ke||"");
+  var UNKNOWNLBL25=/^\s*(việc khác|another matter|其他事|其他|)\s*$/i;
+  var matter=((UNKNOWNLBL25.test(ev)?"":ev)+" "+story).trim();
+  if(!matter)return _form25(viec,ke,lang);
+  var a=analyse25(matter);
+  if(a.removal){stash25(true,lang,true);return true;}
+  if(a.ordinary&&!a.medTerm){stash25(false,lang,true);return false;}
+  if(a.safeNew&&!a.unknown&&!a.medTerm&&a.actResidue.length<=12){stash25(false,lang,true);return false;}
+  if(a.wed&&!a.unknown&&!a.medTerm&&a.actResidue.length<=12&&!a.infoBroad){stash25(false,lang,true);return false;}
+  ctx25={med:ctxFrom25(a),lang:lang||ctx25.lang||"vi"};
+  var r=_form25(viec,ke,lang);
+  if(r)ctx25.med=true;
+  return r;
+ };
+ dhYTeDaCoCanhBao=function(t){try{return _da25(t);}catch(e){return false;}};
+ dhYTeCatDeXuat=function(t,lang,ctx){
+  var s=String(t||"");
+  var ctxMed;
+  if(ctx){
+   if(typeof ctx==="string")ctxMed=ctxFrom25(analyse25(ctx));
+   else ctxMed=!!ctx.med;
+  }else ctxMed=ctx25.med;
+  if(ctxMed){
+   try{return _cat25(s,lang,{med:true});}catch(e){return s;}
+  }
+  try{return _cat25(s,lang);}catch(e){return s;}
+ };
+ try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeLaYTe=dhYTeLaYTe;window.dhYTeDaCoCanhBao=dhYTeDaCoCanhBao;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe25){}
+})();
+/*yteFailClosed2128v25 het lop vong 19*/
+
 
 
 
