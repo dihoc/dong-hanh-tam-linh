@@ -1333,6 +1333,14 @@ function dhNamViec1146(viec){
         100 million sau cau nam ro) noi ve tien; cum dinh phay ngay sau menh
         de nam (mo quan nam 2029, dai khai vay. Con co 250 trieu) thi giu */
      parts2112[i2112]=" ";
+    else if(!bare2112&&/20\d\d/.test(prev2112)&&!money2112.test(prev2112)
+     &&!/[.;。；!?…\n]/.test(sepPrev2112)){
+     /* cum dinh phay ngay sau menh de nam thuan (mo quan nam 2029, dai khai
+        vay. Con co 250 trieu) -> danh dau xap xi sat nam ke truoc, hoi lai */
+     if(!/20\d\d\s*(?:年\s*)?xấp xỉ/.test(prev2112))
+      parts2112[i2112-2]=prev2112.replace(/20\d\d/,"$& xấp xỉ");
+     parts2112[i2112]=" ";
+    }
     else if(!bare2112&&/20\d\d/.test(next2112)&&!money2112.test(prev2112))
      /* xap xi dung rieng truoc menh de nam (roughly speaking, I open in 2028 /
         in round numbers, I open in 2028) -> xap xi noi ve nam, hoi lai */
