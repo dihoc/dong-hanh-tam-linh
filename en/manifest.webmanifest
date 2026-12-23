@@ -48,7 +48,7 @@
     {
       "name": "My 3-card reading",
       "short_name": "3 cards",
-      "url": "/en/tarot-online.html?nguon=manifest",
+      "url": "/en/tarot-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -60,7 +60,7 @@
     {
       "name": "My birth chart",
       "short_name": "Birth chart",
-      "url": "/en/tu-vi-online.html?nguon=manifest",
+      "url": "/en/tu-vi-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -72,7 +72,7 @@
     {
       "name": "My numbers",
       "short_name": "Numbers",
-      "url": "/en/than-so-hoc-online.html?nguon=manifest",
+      "url": "/en/than-so-hoc-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -84,7 +84,7 @@
     {
       "name": "Dream reading",
       "short_name": "Dreams",
-      "url": "/en/giai-giac-mo.html?nguon=manifest",
+      "url": "/en/giai-giac-mo?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -96,7 +96,7 @@
     {
       "name": "Choosing a good day",
       "short_name": "Good day",
-      "url": "/en/xem-ngay-tot.html?nguon=manifest",
+      "url": "/en/xem-ngay-tot?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -108,7 +108,7 @@
     {
       "name": "My phone number",
       "short_name": "Phone number",
-      "url": "/en/xem-so-dien-thoai-hop-menh.html?nguon=manifest",
+      "url": "/en/xem-so-dien-thoai-hop-menh?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",

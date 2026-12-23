@@ -48,7 +48,7 @@
     {
       "name": "Xem ba lá của con",
       "short_name": "Ba lá",
-      "url": "/tarot-online.html?nguon=manifest",
+      "url": "/tarot-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -60,7 +60,7 @@
     {
       "name": "Lá số của con",
       "short_name": "Lá số",
-      "url": "/tu-vi-online.html?nguon=manifest",
+      "url": "/tu-vi-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -72,7 +72,7 @@
     {
       "name": "Con số của con",
       "short_name": "Con số",
-      "url": "/than-so-hoc-online.html?nguon=manifest",
+      "url": "/than-so-hoc-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -84,7 +84,7 @@
     {
       "name": "Giải giấc mơ",
       "short_name": "Giấc mơ",
-      "url": "/giai-giac-mo.html?nguon=manifest",
+      "url": "/giai-giac-mo?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -96,7 +96,7 @@
     {
       "name": "Xem ngày tốt",
       "short_name": "Ngày tốt",
-      "url": "/xem-ngay-tot.html?nguon=manifest",
+      "url": "/xem-ngay-tot?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -108,7 +108,7 @@
     {
       "name": "Xem số điện thoại của con",
       "short_name": "Số điện thoại",
-      "url": "/xem-so-dien-thoai-hop-menh.html?nguon=manifest",
+      "url": "/xem-so-dien-thoai-hop-menh?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
