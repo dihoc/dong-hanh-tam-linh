@@ -1254,15 +1254,15 @@ function dhCardNLB95Html(r){
    var ky=[3,7,13,18,22,27].indexOf(lun.day)>=0||[5,14,23].indexOf(lun.day)>=0;
    var why=[hoang?"theo lịch cũ là ngày đẹp":"theo lịch cũ là ngày không đẹp cho việc lớn"+(ky?", lại phạm ngày kiêng theo lịch cũ":", không phạm ngày kiêng lớn")];
    if(hoang&&ky)why[0]+=", lại phạm ngày kiêng theo lịch cũ";
-   if(["Định","Thành","Chấp","Khai"].indexOf(truc)>=0)why.push("ngày này hợp việc ký kết, đặt cọc theo lịch cũ");
-   if(["Phá","Nguy","Bế"].indexOf(truc)>=0)why.push("ngày này không hợp việc ký kết, đặt cọc theo lịch cũ");
+   if(["Định","Thành","Chấp","Khai"].indexOf(truc)>=0)why.push("ngày này hợp việc lớn con đang chọn ngày theo lịch cũ")/*khachThuLuan2058chonNgay*/;
+   if(["Phá","Nguy","Bế"].indexOf(truc)>=0)why.push("ngày này không hợp việc lớn con đang chọn ngày theo lịch cũ");
    var gio=HD95[chi%6];
    var tot=gio.filter(function(c){var s=(c*2+23)%24;return s>=7&&s<17;});
    var kieng=[0,1,2,3,4,5,6,7,8,9,10,11].filter(function(c){return gio.indexOf(c)<0;})
     .filter(function(c){var s=(c*2+23)%24;return s>=7&&s<17;});
    function gioTxt(a){return a.map(function(c){var s=(c*2+23)%24;return s+"h–"+((s+2)%24)+"h";}).join(", ");}
-   if(tot.length)why.push(tot.length+" giờ tốt ban ngày ("+gioTxt(tot)+") để con ký và đối chiếu phần giấy trong giờ làm việc");
-   if(kieng.length)why.push("giờ kiêng ban ngày ("+gioTxt(kieng)+") con tránh ký và chuyển tiền trong các giờ ấy");
+   if(tot.length)why.push(tot.length+" giờ tốt ban ngày ("+gioTxt(tot)+") để con làm việc chính và đối chiếu giấy tờ trong giờ làm việc");
+   if(kieng.length)why.push("giờ kiêng ban ngày ("+gioTxt(kieng)+") con tránh làm việc chính và chuyển tiền trong các giờ ấy");
    if(birthYear){
     var bchi=((birthYear-4)%12+12)%12;
     if(bchi===(chi+6)%12)why.push("tuổi "+CHI95[bchi]+" của con đúng tuổi cần lưu ý của ngày này");
@@ -1277,23 +1277,73 @@ function dhCardNLB95Html(r){
    return [r.opening,r.summary].concat(r.paras).concat([r.closing,r.question,
     "Con muốn hỏi thầy thêm không? Lượt đầu miễn phí, hỏi thêm 10 điểm. "+r.sugs.join(" ")+" Hoặc con tự hỏi thầy."]).join("\n\n");
   }
+
+  function ngayRieng2058(w,A,B){/*khachThuLuan2058chonNgay: the ngay khi khong co khoan gop*/
+   try{
+    var matter=String(w||"").split("Việc con đang cân nhắc:").pop();
+    var s=" "+matter.toLowerCase()+" ";
+    function num(re){var m=s.match(re);return m?parseFloat(String(m[1]).replace(",",".")):0;}
+    function fmt(x){var v=String(Math.round(x*10)/10).replace(".",",");var p=v.split(",");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p.join(",");}
+    var tenM=matter.match(/(?:Con tên|con tên|Tên con là|Con là)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s*[,，]/);
+    var ten=tenM?tenM[1]:"";
+    var benM=matter.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|anh họ|chị họ|em họ|anh trai|chị gái|em trai|em gái)/i)||matter.match(/(đối tác|nhà thầu|bạn thân|đồng nghiệp|sếp cũ|người quen)/i);
+    var ben=benM?benM[1].toLowerCase():"phía bên kia";
+    var giay=(typeof dhGiay95NLB==="function")?dhGiay95NLB(w).slice():[];
+    ["giấy phép xây dựng","bản vẽ kết cấu có đóng dấu","bản vẽ kết cấu","sổ đỏ","giấy chứng nhận quyền sử dụng đất","hợp đồng thi công","bảng kê vật liệu"].forEach(function(g){if(s.indexOf(g)>=0&&giay.indexOf(g)<0&&!giay.some(function(x){return x.indexOf(g)>=0||g.indexOf(x)>=0;}))giay.push(g);});
+    var giayTxt=giay.length?giay.join(" và "):"giấy tờ ghi rõ điều đã hứa";
+    var giayThieu=/chưa đưa|chưa đủ|chưa có|chưa hoàn thiện|thiếu/i.test(matter)&&giay.length>0;
+    var han=(typeof dhHanChu1530==="function")?(dhHanChu1530(matter)||""):"";
+    var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
+    var viec=/động thổ/i.test(w)?"động thổ":/nhập trạch/i.test(w)?"nhập trạch":/khai trương|mở hàng/i.test(w)?"khai trương":/cưới/i.test(w)?"cưới hỏi":/xuất hành|đi xa/i.test(w)?"xuất hành":"việc con đang chọn ngày";
+    var danh=num(/(?:dành được|dành|tiết kiệm được|có sẵn|đang có)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+    var duToan=0;var dtM=s.match(/(?:tổng dự toán|dự toán|tổng chi phí|chi phí)[^0-9]{0,16}([\d]+(?:[.,][\d]+)?)\s*tỷ(?:\s*([\d]+)\s*triệu)?/);
+    if(dtM)duToan=parseFloat(dtM[1].replace(",","."))*1000+(dtM[2]?+dtM[2]:0);
+    if(!duToan)duToan=num(/(?:tổng dự toán|dự toán|tổng chi phí|chi phí)[^0-9]{0,16}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+    var vay=num(/(?:vay ngân hàng|vay)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+    if(!vay)vay=num(/(?:thiếu|còn thiếu)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu[^.]{0,40}vay/);
+    var chenh=num(/(?:đội thêm|tốn thêm|đỡ tốn thêm|tiết kiệm|chênh)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+    var luong=num(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+    var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+    function dep(X){return X.why.some(function(y){return /là ngày đẹp/.test(y)&&!/không đẹp/.test(y);});}
+    var muonHon=(new Date(B.ngay.split("/")[2],B.ngay.split("/")[1]-1,B.ngay.split("/")[0])>new Date(A.ngay.split("/")[2],A.ngay.split("/")[1]-1,A.ngay.split("/")[0]))?"B":"A";
+    var chot=giayThieu?muonHon:(dep(A)&&!dep(B)?"A":dep(B)&&!dep(A)?"B":muonHon);
+    var C=chot==="A"?A:B,D=chot==="A"?B:A;
+    function ngayTxt(X,nhan){return "Ngày "+nhan+" "+X.ngay+" ("+X.thu+", "+X.am+" âm lịch): "+X.why.join("; ")+".";}
+    var tien=[];
+    if(danh&&duToan)tien.push("tiền con dành "+fmt(danh)+" triệu so với tổng dự toán "+fmt(duToan)+" triệu");
+    if(vay)tien.push("khoản còn thiếu dự định vay "+fmt(vay)+" triệu"+(danh&&duToan&&Math.abs(danh+vay-duToan)<1?", cộng lại vừa khớp dự toán":""));
+    if(chenh)tien.push("chênh lệch giữa hai đường là "+fmt(chenh)+" triệu"+(duToan?", khoảng "+fmt(chenh/duToan*100)+"% dự toán":""));
+    if(luong&&chi)tien.push("mỗi tháng con dư "+fmt(luong-chi)+" triệu sau chi cố định");
+    var paras=[];
+    paras.push((ten?ten+", ":"")+"thầy chọn ngày "+viec+" cho con cùng "+ben+". Thầy chốt đường "+chot+", ngày "+C.ngay+" trước; ngày "+D.ngay+" để dự phòng."+(giayThieu?" Lý do nằm ở giấy tờ chưa đủ, không nằm ở việc ngày sớm hay muộn tự nó tốt hơn: "+giayTxt+" của "+ben+" chưa đủ thì chưa nên khởi việc chỉ vì giữ được giá sớm.":""));
+    paras.push(ngayTxt(A,"A")+" "+ngayTxt(B,"B")+(giayThieu&&!dep(C)?" Thầy nói thẳng: ngày "+C.ngay+" không phải ngày đẹp theo lịch cũ, thầy vẫn chốt ngày ấy vì giấy tờ chưa đủ là điều kiện cứng hơn dấu hiệu ngày; nếu giấy đủ sớm thì điều kiện đổi chốt ở dưới mới mở ra.":""));
+    if(tien.length)paras.push("Phần tiền thầy tính từ chính số con kể: "+tien.join("; ")+"."+(chenh&&giayThieu?" Khoản chênh "+fmt(chenh)+" triệu là giá của việc chờ đủ giấy; thầy không đổi sự yên tâm về giấy tờ lấy khoản chênh ấy khi giấy còn thiếu.":""));
+    paras.push("Điều kiện duy nhất làm thầy đổi chốt: "+(giayThieu?ben+" đưa đủ "+giayTxt+" và ghi rõ bằng văn bản điều đã hứa "+moc+", khi ấy con kể thầy nghe để cân lại ngày "+D.ngay:"một điều con đã kể thay đổi hẳn, như giấy tờ thiếu một món hoặc số tiền bị đòi tăng, khi ấy con dừng lại và kể thầy nghe")+"; thiếu điều ấy, con giữ nguyên đường "+chot+", không đổi vì lời hứa miệng.");
+    paras.push("Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+(giayThieu?" còn thiếu ít nhất một món":" đã đủ như con kể")+", thì giữ đường "+chot+" là đúng. Dấu hiệu luận sai: "+moc+" mà "+(giayThieu?ben+" đã đưa đủ "+giayTxt+" và cam kết bằng văn bản đúng điều đã hứa":"giấy tờ hoặc số tiền khác hẳn lời con kể")+", khi ấy con quay lại kể thầy nghe để đổi chốt, đừng tự đổi một mình.");
+    paras.push("Việc con làm tiếp: một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+(han||"hạn đã hẹn")+" để chốt ngày "+viec+"”; hai, khi nhận giấy con đối chiếu từng món với số thầy vừa tính, món nào thiếu con ghi lại đúng món đó; ba, đúng hạn ấy con trả lời một đường cho rõ ràng, đừng để qua hạn mới quyết.");
+    paras.push("Thầy hỏi con: "+moc+", điều gì "+ben+" chưa xác nhận bằng văn bản mà con chưa dám hỏi thẳng?");
+    paras.push("Con muốn hỏi thầy thêm không? Lượt đầu miễn phí, hỏi thêm 10 điểm. Hoặc con tự hỏi thầy.");
+    return paras.join("\n\n");
+   }catch(e){return null;}
+  }
   dhAB2115=function(story,text,cleanOnly){
    try{
     var w=String(story||"");
     var _thieu1418=dhHoiThayThieu1418(w,"vi");if(_thieu1418)return _thieu1418; /*hoanVon1418: thieu ky/ai tra/mot lan mot phan chi hoi bo sung, cam quay cong thuc cu moi thang*/
     if(!cleanOnly&&/đường\s*a/i.test(w)&&/đường\s*b/i.test(w)
-       &&!/nhà ở|căn hộ|căn nhà|mua nhà/i.test(w)){
+       &&(!/nhà ở|căn hộ|căn nhà|mua nhà/i.test(w)||/động thổ|nhập trạch/i.test(w))){/*khachThuLuan2058chonNgay*/
      var dA=null,dB=null,re=/đường\s*([AB])[^.;]{0,70}?(\d{1,2})\/(\d{1,2})\/(\d{4})/gi,mm;
      while((mm=re.exec(w))!==null){
       if(mm[1].toUpperCase()==="A"&&!dA)dA=[+mm[2],+mm[3],+mm[4]];
       if(mm[1].toUpperCase()==="B"&&!dB)dB=[+mm[2],+mm[3],+mm[4]];
      }
-     var birth=+((w.match(/sinh năm\s*(\d{4})/)||[])[1]||0)||0;
+     var birth=+((w.match(/(?:sinh năm|năm sinh của người chính:?|năm sinh:?)\s*(\d{4})/i)||[])[1]||0)||0;/*khachThuLuan2058chonNgay*/
      if(dA&&dB&&/chọn ngày|xem ngày|ký|đặt cọc|khai trương|mở hàng|cưới|động thổ|nhập trạch|xuất hành|đi xa/i.test(w))/*khachThuLuan1358chonNgay*/{
       var A=ngay95(dA[0],dA[1],dA[2],birth),B=ngay95(dB[0],dB[1],dB[2],birth);
       if(A&&B){
        var r=dhTheNLB95("chon",w,{A:A,B:B,extraDates:[A.ngay,B.ngay]});
        if(r)return join95(r);
+       var r2058=ngayRieng2058(w,A,B);if(r2058)return r2058;/*khachThuLuan2058chonNgay*/
       }
      }
      var r2=dhTheNLB95("hoi",w,{});
