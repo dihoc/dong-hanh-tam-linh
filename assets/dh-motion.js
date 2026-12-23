@@ -1,24 +1,50 @@
 /* Chuyen dong toan site bang GSAP 3.13 (greensock/GSAP, giay phep
    chuan mien phi ke ca thuong mai tu 30/04/2025, tu host).
    The noi nghieng theo tay/chuot, vao trang troi len, chuyen trang
-   mo dan, menu day nay khi cham. Giam chuyen dong: dung yen dep. */
+   mo dan, menu day nay khi cham. Giam chuyen dong: dung yen dep.
+   seoTocDo1123: gsap (28,4KB gzip) khong con nam tren duong tai dau -
+   trang danh dau data-dh-gsap-lazy thi dh-motion tu nap gsap khi trinh
+   duyet ranh hoac khach cham/go lan dau; reduced-motion/saveData thi
+   khong tai gsap. Trang con the gsap tinh (trang chu chot, CLAIM doi
+   khac) van chay ngay nhu cu. */
 (function () {
   "use strict";
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) { document.documentElement.classList.add("dh-reduced"); return; }
-  if (!window.gsap) return;
+  if (window.gsap) { init(false); return; }
+  var tag = document.querySelector('script[src*="dh-motion"]');
+  if (!tag || !tag.hasAttribute("data-dh-gsap-lazy")) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var loading = false;
+  function load() {
+    if (loading || window.gsap) { if (window.gsap) init(true); return; }
+    loading = true;
+    var sc = document.createElement("script");
+    sc.src = "/assets/vendor/gsap.min.js";
+    sc.onload = function () { if (window.gsap) init(true); };
+    document.head.appendChild(sc);
+  }
+  addEventListener("pointerdown", load, { passive: true, once: true });
+  addEventListener("keydown", load, { once: true });
+  if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 1500 });
+  else setTimeout(load, 900);
+  function init(lazy) {
   var gsap = window.gsap;
   var weak = (navigator.connection && navigator.connection.saveData) ||
     (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   gsap.defaults({ ease: "power3.out" });
   /*kiemKhach1830: tieu de h1 ro ngay khi tai, cam mo dan*/
-  var hero = document.querySelectorAll(".dh-hero, #xamBox, .stage");
+  /*seoTocDo1123: nap muon thi hero da hien roi, khong mo lai gay nhay*/
+  var hero = lazy ? [] : document.querySelectorAll(".dh-hero, #xamBox, .stage");
   if (hero.length) gsap.from(hero, { y: 28, opacity: 0, rotateX: 5, transformPerspective: 900,
     duration: weak ? 0.45 : 0.9, stagger: weak ? 0.05 : 0.12, clearProps: "transform,opacity" });
   var items = document.querySelectorAll("main .card, main .libcard, main .que, main section, main article, main .packCard");
   if ("IntersectionObserver" in window && items.length) {
-    items.forEach(function (el) { el.style.opacity = "0"; });
+    /*seoTocDo1123: nap muon chi an phan duoi man hinh, phan dang xem giu nguyen*/
+    items.forEach(function (el) {
+      if (!lazy || el.getBoundingClientRect().top > innerHeight * 0.9) el.style.opacity = "0";
+    });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en, i) {
         if (!en.isIntersecting) return;
@@ -102,4 +128,5 @@
   }
   var on = document.querySelector(".dh-bottomnav a.dh-on, .dh-bottomnav a[aria-current]");
   if (on) gsap.from(on, { y: 8, scale: 0.92, duration: 0.7, ease: "back.out(2.2)", clearProps: "transform" });
+  }
 })();

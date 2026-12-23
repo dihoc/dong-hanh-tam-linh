@@ -1,0 +1,69 @@
+# seoTocDo1123 (23/12/2026): JS/CSS dung chung luon nap kem ?v=... va
+# moi lan sua file deu nang query tron ho (quy tac query mot moc), nen
+# cache dai immutable theo dung URL la an toan: ban moi = URL moi.
+# Truoc day khong co _headers, moi asset chi max-age=600 ke ca ban co
+# query, khach quay lai phai tai lai toan bo JS/CSS sau 10 phut.
+/ui.js
+  Cache-Control: public, max-age=31536000, immutable
+/ui.css
+  Cache-Control: public, max-age=31536000, immutable
+/giay.css
+  Cache-Control: public, max-age=31536000, immutable
+/giay-bai.css
+  Cache-Control: public, max-age=31536000, immutable
+/dai-tu.js
+  Cache-Control: public, max-age=31536000, immutable
+/dai-tu.css
+  Cache-Control: public, max-age=31536000, immutable
+/share.js
+  Cache-Control: public, max-age=31536000, immutable
+/pwa.js
+  Cache-Control: public, max-age=31536000, immutable
+/tinh-nang.js
+  Cache-Control: public, max-age=31536000, immutable
+/tool-reading.js
+  Cache-Control: public, max-age=31536000, immutable
+/tuvi-page.js
+  Cache-Control: public, max-age=31536000, immutable
+/i18n.js
+  Cache-Control: public, max-age=31536000, immutable
+/account.js
+  Cache-Control: public, max-age=31536000, immutable
+/base.js
+  Cache-Control: public, max-age=31536000, immutable
+/gon.js
+  Cache-Control: public, max-age=31536000, immutable
+/gon.css
+  Cache-Control: public, max-age=31536000, immutable
+/ky-mon.js
+  Cache-Control: public, max-age=31536000, immutable
+/tuong-tay.js
+  Cache-Control: public, max-age=31536000, immutable
+/agent.js
+  Cache-Control: public, max-age=31536000, immutable
+/chat.js
+  Cache-Control: public, max-age=31536000, immutable
+/chat.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/home.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/dh-motion.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/do-luong0639.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/dh3d.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/dh3d.bundle.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/teacher/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/tarot/*
+  Cache-Control: public, max-age=31536000, immutable
+/logo.svg
+  Cache-Control: public, max-age=2592000
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+/sw.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
