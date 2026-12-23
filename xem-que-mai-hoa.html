@@ -559,9 +559,10 @@ function dhQuePara95(kind,c,que,nums,cast){
   :CTL[elCon]===elViec?"vai tiền và hàng hoá, phía con giữ được phần tiền nếu chưa chuyển khoản "+fmt(c.gop)+" triệu"
   :"vai áp lực và việc phải gánh, áp lực dồn về phía con ở khoản tiền và hạn "+han;
  var soChang=(moving===3||moving===6)?5:(moving===1||moving===4)?9:13;
+ var tranTxt=c.gop>c.muc?"giữ trần ở ngưỡng an toàn "+fmt(c.muc)+" triệu":"giữ trần khoản "+fmt(Math.min(c.gop,c.muc))+" triệu";/*lienHoaTran95v2_0700: tran cau vai = min(khoan,nguong), ca B ghi nguong an toan khong giu tran khoan cu*/
  return {para:tenKhach+"thầy đọc quẻ hai số tay phải tay trái cho việc "+c.viec+" cùng "+ben+". Số tay phải con ghi là "+a+", số tay trái con ghi là "+b+", quẻ đầu là "+chu.ten+" — "+pChu.nghia+"; "+dhQuaiTxt95(pChu)+", đếm được "+dhVachTxt95(chu.lines)+". Phía con là phần không đổi, phía việc là phần có vạch đổi; "+quanHe+"; vai của phía việc trong việc này là "+vai+"."
    +(pHo?" Quẻ giữa là "+ho.ten+" — "+pHo.nghia+"; phần giữa là quá trình ẩn bên trong việc, thầy soi vào dự phòng còn lại "+fmt(c.conLai)+" triệu của con, quá trình ấy chỉ rõ khi "+ben+" đưa phần ghi điều đã hứa trước ngày "+han+".":"")
-   +" Vai ấy thầy đọc xuyên cả ba quẻ: quẻ đầu cho thấy vai lúc bắt đầu việc, quẻ giữa cho thấy vai trong lúc việc đang chạy, quẻ sau cho thấy vai ở kết quả, ba chặng cùng một vai thì con càng phải giữ trần khoản "+fmt(c.gop)+" triệu và hạn "+han+" cho rõ."+" Chỗ đang đổi nằm ở "+doiTxt+"; vòng đối chiếu thời gian của quẻ này có "+soChang+" chặng, thầy chỉ dùng vòng ấy để nhắc con đối chiếu từng chặng với hạn thật "+han+", không phán chắc ngày nào việc sẽ thành."
+   +" Vai ấy thầy đọc xuyên cả ba quẻ: quẻ đầu cho thấy vai lúc bắt đầu việc, quẻ giữa cho thấy vai trong lúc việc đang chạy, quẻ sau cho thấy vai ở kết quả, ba chặng cùng một vai thì con càng phải "+tranTxt+" và hạn "+han+" cho rõ."+" Chỗ đang đổi nằm ở "+doiTxt+"; vòng đối chiếu thời gian của quẻ này có "+soChang+" chặng, thầy chỉ dùng vòng ấy để nhắc con đối chiếu từng chặng với hạn thật "+han+", không phán chắc ngày nào việc sẽ thành."
    +" Quẻ sau là "+bien.ten+" — "+pBien.nghia+"; "+dhQuaiTxt95(pBien)+", đếm được "+dhVachTxt95(bien.lines)+", phần sau là kết quả việc đi tới nếu con giữ đúng chốt. Nối quẻ đầu, quẻ giữa và quẻ sau lại, "+soiChot+".",
    extra:{queChu:chu.ten,queHo:ho.ten||"",queBien:bien.ten,movings:movings,soChang:soChang}};
 }
@@ -633,6 +634,11 @@ function dhAssertQue95(text,ctx){
  if(ctx.queHo&&_mp.indexOf(ctx.queHo)<0)v.push("que-ho-thieu");
  ctx.giay.forEach(function(g){if(_mp.indexOf(g)>=0)v.push("giay-nhiem-que:"+g);});
  if(/giấy tờ/.test(_mp))v.push("giay-to-trong-que");
+ var _tran=_mp.match(/giữ trần (?:khoản|ở ngưỡng an toàn) ([\d,]+) triệu/);
+ if(_tran){var _tv=parseFloat(_tran[1].replace(",","."));
+  if(_tv>ctx.muc+0.05)v.push("tran-que-qua-nguong:"+_tran[1]+">"+ctx.muc);
+  if(Math.abs(_tv-Math.min(ctx.gop,ctx.muc))>0.05)v.push("tran-que-lech-min:"+_tran[1]);}
+ if(ctx.kind==="lien"&&!_tran)v.push("lien-thieu-tran-cau-vai");
  if(ctx.kind==="lien"&&_mp.indexOf("tay phải")<0)v.push("lien-thieu-tay-phai");
  if(ctx.kind==="mai"&&_mp.indexOf("Hai số con ghi")<0)v.push("mai-thieu-hai-so");
  if(ctx.kind==="kinh"&&_mp.toLowerCase().indexOf("sáu lần gieo")<0)v.push("kinh-thieu-sau-lan-gieo");
@@ -1031,4 +1037,4 @@ form.addEventListener("submit",function(e){
 
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
 <script src="assets/vendor/gsap.min.js" defer></script><script src="assets/dh-motion.js?v=20261223kiemKhach1223-0348" defer></script><script src="share.js?v=20261223kiemKhach1223-0423" defer></script>
-<script src="dai-tu.js?v=20261223kinhMaiLienTren95_0655" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach0851*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--fixToanBo2121--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body></html>
+<script src="dai-tu.js?v=20261223lienHoaTran95v2_0700" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach0851*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--fixToanBo2121--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body></html>
