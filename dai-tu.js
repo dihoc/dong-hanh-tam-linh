@@ -141,7 +141,7 @@ if(/xem-que\.html$/.test(path)){
     function jobHit0515(q){return /(phong van|tim viec|xin viec|ung tuyen|viec lam|di lam|nghi viec|thang chuc|doi viec|interview|job hunt|apply for|career|resume|\bcv\b|面试|找工作|求职|升职|辞职|换工作)/.test(q);}
     function jobShow0515(q){var on=jobHit0515(q);jobBox0515.hidden=!on;
       if(on)jobBox0515.innerHTML=JOB0515.map(function(x,i){return '<a href="'+root+x[1]+'" style="display:flex;align-items:center;min-height:52px;padding:12px 14px;margin:0 0 8px;border:2px solid #A33E22;border-radius:14px;background:'+(i===0?"#173831":"#fff")+'!important;color:'+(i===0?"#FFF6E3":"#173831")+'!important;font-weight:800;font-size:17px;text-decoration:none">'+x[0]+'</a>';}).join("");}
-    s.querySelector("input").addEventListener("input",function(e){
+    s.querySelector("input").addEventListener("input",function(e){if(typeof crisis==="function"&&crisis(e.target.value)){msg.style.display="none";msg.textContent="";jobBox0515.hidden=true;return;}/*kiemKhach1223-1313*/
       var q=norm1420(e.target.value.trim()).replace(/[^a-z0-9\u4e00-\u9fff]+/g," ").replace(/\s+/g," ").trim().replace(/cong viec/g,"viec"),shown=0;/*watchdog0542: dau gach/dau cau trong tu khoa (Mai-Hoa, i-ching, phong-van) van khop*/
       var toks=q.split(/\s+/).filter(function(w){return w.length>0;});/*kiemKhach1420: go 1 chu khong an het the*/
       document.querySelectorAll("main .xqThe, main .card").forEach(function(c){/*seoQuanAmTuVi1510: the that la xqThe, .card cu khong khop the nao*/
@@ -282,7 +282,26 @@ var T={
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function token(){try{return localStorage.getItem("dhtl_session")||"";}catch(e){return"";}}
 function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKhach1222-1038*/,"end my life","want to die","do not want to live","don't want to live","hurt myself","harm myself","suicide","hang myself","jump off","slit my wrist","cut my wrist","take poison","end it all","自杀","结束自己的生命",/*riengTu0919*/"不想活","伤害自己","自残","轻生","想死","tự tử","tự sát","tự vẫn","làm hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu"||["tu sat","lam hai minh","muon chet","khong muon song","ket lieu","treo co","nhay lau","uong thuoc doc","rach tay","cat tay","ket thuc cuoc doi","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
-document.addEventListener("click",function(ev){
+
+;(function(){/*kiemKhach1223-1313 o tim kiem go loi khung hoang hien hop 115 ngay, sua an toan an hop*/
+ var okTxt1313={vi:"Con đã ổn hơn",en:"I feel steadier now",zh:"我好一些了"}[lang]||"Con đã ổn hơn";
+ document.querySelectorAll('input[type="search"]').forEach(function(inp){
+  if(inp.dataset.kk1313)return;inp.dataset.kk1313="1";
+  var box=document.createElement("div");box.hidden=true;box.setAttribute("role","alert");
+  box.style.cssText="border:2px solid #8c2415;border-radius:12px;padding:14px;margin:12px 0;background:#fff3ec;color:#3a1710;font-size:17px;line-height:1.6";
+  inp.parentNode.insertBefore(box,inp.nextSibling);
+  var shown=false;
+  function upd1313(){
+   if(crisis(inp.value)){
+    if(!shown){shown=true;
+     box.innerHTML='<p style="margin:0 0 10px">'+T.crisis+'</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;padding:12px">'+T.crisisBtn+'</a><button type="button" style="width:100%;min-height:52px;margin-top:10px;border-radius:12px;border:2px solid #8c2415;background:#fff;color:#8c2415;font-weight:800;font-size:17px;cursor:pointer">'+okTxt1313+'</button>';
+     box.querySelector("button").addEventListener("click",function(){shown=false;box.hidden=true;box.innerHTML="";inp.focus({preventScroll:true});});
+     box.hidden=false;try{box.scrollIntoView({block:"center"});}catch(_e){}}
+   }else if(shown){shown=false;box.hidden=true;box.innerHTML="";}
+  }
+  inp.addEventListener("input",upd1313);upd1313();
+ });
+})();document.addEventListener("click",function(ev){
  var a=ev.target.closest?ev.target.closest('a[href*="hoi-thay.html"]'):null;
  if(!a)return;
  var href=a.getAttribute("href")||"";
