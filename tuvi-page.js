@@ -1266,6 +1266,42 @@ function dhTheTuVi95(ctx,scored,ds95,fc95){ /*kyTuDaiTren95_0710*/
 /*tuViNamViec1146: nam gan voi viec khach muon lam, khong lay nam dau tien; ngay ghi chu khong phai han*/
 function dhNamViec1146(viec){
  var t=String(viec||"");
+/*tuViNam1810: lop nghia nam tham chieu - nam chi gan xem lai/bao cao/ghi chu/sinh/han
+thi khong phai moc viec chinh, du dung truoc hay sau nam viec; khong lay nam nho nhat/
+nam xem lai lam nam luan. Chi bo khi moi lan xuat hien cua nam ay deu la tham chieu;
+khach hoi chon nam (nam nao/hay/or) hoac cap A/B ro thi giu nguyen de hoi/so ca hai.*/
+function dhLoaiNam1810(t,pos){
+ var sep=",.;!?\n，。；、";
+ var a=pos-1;while(a>=0&&sep.indexOf(t[a])<0)a--;a++;
+ var b=pos+4;while(b<t.length&&sep.indexOf(t[b])<0)b++;
+ var clause=t.slice(a,b),rel=pos-a;
+ var before=clause.slice(0,rel).slice(-70);
+ var after=clause.slice(rel+4).split(/20\d\d/)[0];
+ var refRe=/xem\s*lại|đọc\s*lại|kiểm\s*tra\s*lại|rà\s*lại|đối\s*chiếu|báo\s*cáo|bảng\s*kê|số\s*liệu|sổ\s*sách|ghi\s*chú|ghi\s*nhớ|nhắc\s*(?:mình|con|em)?\s*(?:vào|ngày|năm)?|sinh\s*năm|năm\s*sinh|ngày\s*sinh|năm\s*hạn|hạn\s*(?:trả\s*lời|chót|cuối)|review|look\s*back|check(?:ing)?\s*(?:back|the|over)?|report|figures|records|accounts|ledger|note|reminder|born|birth|deadline|reply\s*by|报告|报表|账目|账本|备注|记下|记录|出生|期限|截止|回头看|再看|看一下|查看/i;
+ var mainRe=/mở\s*(?:quán|cửa\s*hàng|tiệm|chi\s*nhánh|bán|hàng)?|khai\s*trương|khai\s*nghiệp|thành\s*lập|lập\s*(?:công\s*ty|quán)?|khởi\s*nghiệp|kinh\s*doanh|bắt\s*đầu|đi\s*làm|chuyển\s*(?:việc|nhà|sang)|cưới|kết\s*hôn|sinh\s*con|học|thi|mua|bán|ký|đầu\s*tư|góp\s*vốn|nộp\s*hồ\s*sơ|open(?:ing)?\s*(?:the\s*)?(?:shop|store|cafe|bakery|restaurant|branch|business)?|launch(?:ing)?|start(?:ing)?|set\s*up|setting\s*up|establish(?:ing)?|found(?:ing)?|begin(?:ning)?|marry|wedding|buy|sell|sign|invest|move|开店|开业|开张|创业|开始|结婚|搬家|投资|装修/i;
+ function lastIdx(re,s){var m,last=-1;var r=new RegExp(re.source,"gi");while((m=r.exec(s))!==null){last=m.index;if(r.lastIndex===m.index)r.lastIndex++;}return last;}
+ function firstIdx(re,s){var m=s.match(re);return m?m.index:-1;}
+ var refB=lastIdx(refRe,before),mainB=lastIdx(mainRe,before);
+ /*mo/open bao cao-so lieu la xem lai, khong phai mo viec*/
+ if(mainB>=0&&/^(?:mở|open(?:ing)?)\s*(?:lại\s*)?(?:the\s*)?(?:báo\s*cáo|bảng|sổ|hồ\s*sơ|report|records|figures|file)/i.test(before.slice(mainB)))mainB=-1;
+ if(mainB>=0&&mainB>refB)return "main";
+ if(refB>=0&&refB>mainB)return "ref";
+ var refA=firstIdx(refRe,after.slice(0,26)),mainA=firstIdx(mainRe,after.slice(0,20));
+ if(mainA>=0&&(refA<0||mainA<refA))return "main";
+ if(refA>=0)return "ref";
+ return "bare";
+}
+function dhNamThamChieu1810(t,y){
+ var pos=-1,seen=false;
+ while((pos=t.indexOf(String(y),pos+1))>=0){seen=true;if(dhLoaiNam1810(t,pos)!=="ref")return false;}
+ return seen;
+}
+function dhNamChinh1810(t,y){
+ var pos=-1;
+ while((pos=t.indexOf(String(y),pos+1))>=0){if(dhLoaiNam1810(t,pos)==="main")return true;}
+ return false;
+}
+
  var note=[];var nm;var noteRe=/(?:ghi\s*chú|ghi\s*nhớ|nhắc\s*(?:mình|con|em)?|note(?:d)?\s*(?:on)?|reminder|记(?:下|录)?|备注)[^0-9]{0,80}(\d{1,2}[\/\-.]\d{1,2}[\/\-.](20\d\d)|20\d\d[\/\-.]\d{1,2}[\/\-.]\d{1,2}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+20\d\d|20\d\d年\d{1,2}月\d{1,2}日)/gi;
  while((nm=noteRe.exec(t))!==null)note.push(nm[1]);
  var actRe=/(thành\s*lập|lập|mở|khai\s*trương|bắt\s*đầu|làm|khởi\s*nghiệp|kinh\s*doanh|đi\s*làm|chuyển\s*(?:việc|nhà)|cưới|kết\s*hôn|sinh|học|thi|mua|bán|ký|đầu\s*tư|góp\s*vốn|open(?:ing)?|start(?:ing)?|launch(?:ing)?|begin(?:ning)?|set\s*up|setting\s+up|establish(?:ing)?|found(?:ing)?|move|marry|wedding|buy|sell|sign|invest|开(?:店|业|张|始)?|创业|(?:换|租)(?:[一二两]?(?:个|间|家|处))?[^，。；]{0,10}(?:店面|门面|店铺|门店|铺面|铺子)|(?:换|租)[一二两]?(?:个|间|家|处)[^，。；0-9时间开]{0,6}店|换到|换成|搬到|扩大|扩店|装修|翻新|扩建|结婚|搬家|投资)[^0-9]{0,90}?(?:năm\s*|in\s+|于\s*)?(20\d\d)\s*(?:年)?/gi;
@@ -1400,9 +1436,22 @@ function dhNamViec1146(viec){
  }
  var actionYear=acts.length===1?acts[0]:null;
  var ambiguous=acts.length>1;if(seqFix8){ambiguous=false;actionYear=seqYearFix8;} /*tuViDuKien1200fix8: noi tiep ro rang thi luan theo nam viec dau tien, khong hoi lai mot nam*/
+ /*tuViNam1810: bo moc nam tham chieu (xem lai/bao cao/ghi chu/sinh/han) khoi acts,
+ giu nam gan viec chinh; hoi chon nam/cap A/B ro thi khong bo*/
+ if(!/năm\s*nào|which\s+year|哪一年|20\d\d\s*(?:hay|hoặc|or|或|还是)\s*(?:năm\s*)?20\d\d|đường\s*[ab]\b|(?:path|option)\s*[ab]\b|方案\s*[ab]/i.test(t)){
+  var _acts1810=acts.filter(function(y){return !dhNamThamChieu1810(t,y);});
+  var _chinh1810=years.filter(function(y){return dhNamChinh1810(t,y)&&!dhNamThamChieu1810(t,y);});
+  _chinh1810.forEach(function(y){if(_acts1810.indexOf(y)<0&&(_acts1810.length!==acts.length||!acts.length))_acts1810.push(y);});
+  if(_acts1810.length&&(_acts1810.length!==acts.length||!acts.length)){
+   acts=_acts1810;
+   if(acts.length===1){actionYear=acts[0];ambiguous=false;}
+   else if(seqFix8){ambiguous=false;actionYear=Math.min.apply(null,acts);}
+   else{ambiguous=true;actionYear=null;}
+  }
+ }else if(!acts.length&&years.length>1){acts=years.slice();ambiguous=true;actionYear=null;}
  return{actionYear:actionYear,acts:acts,years:years,noteDates:note,ambiguous:ambiguous};
 }
-function dhHanViec1146(viec){return dhHanChu1530(viec);} /*tuViNhacHan1530: mot bo trich han chung*/
+function dhHanViec1146(viec){var h=dhHanChu1530(viec);return (h&&dhDocHan1530(h))?h:null;} /*tuViNhacHan1530: mot bo trich han chung; tuViNam1810: han ngay khong ton tai thi khong lay, khong lap ngay sai/cuon thang*/
 function dhCauNamViec1146(viec){
  var info=dhNamViec1146(viec);if(!info.actionYear&&!info.ambiguous)return "";
  var lang=(typeof LANG1458!=="undefined"&&LANG1458==="en")?"en":((typeof location!=="undefined"&&location.pathname.indexOf("/cn/")===0)?"zh":"vi");
@@ -1662,9 +1711,33 @@ function dhThieuAB1200(viec){ /*so sanh A/B tien: thieu so cot loi thi khong ket
  return{missing:missing,nhiem:!!chiInfo.nhiem};
 }
 function dhChan1200(viec){ /*tra text dung luan khi nam chua ro va/hoac thieu du kien A/B; null neu du ro de luan tiep*/
- var nam=dhNamChuaRo1200(viec),thieu=dhThieuAB1200(viec);
- if(!nam&&!thieu)return null;
+/*tuViNam1810: ngay khong ton tai tren lich (31/04, 29/02 nam khong nhuan...) trong viec ke;
+kiem bang dhDocHan1530 (tu choi cuon thang), ngay am lich ghi ro thi khong xet lich duong*/
+function dhNgaySai1810(viec){
+ var t=String(viec||"");
+ var re=/(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}|\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}|\d{4}年\d{1,2}月\d{1,2}日|\d{1,2}\s+tháng\s+(?:\d{1,2}|mười\s+hai|mười\s+một|mười|một|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|giêng|chạp)\s+năm\s+\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)\.?\s+\d{4}|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})/gi,m;
+ while((m=re.exec(t))!==null){
+  var ctx=t.slice(Math.max(0,m.index-24),m.index+m[1].length+24);
+  if(/âm\s*lịch|lunar|农历|阴历/i.test(ctx))continue;
+  var s=m[1],slash=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  if(slash&&typeof dhLang1200==="function"&&dhLang1200()==="en"&&+slash[1]<=12&&+slash[2]>12){
+   var us=slash[2]+"/"+slash[1]+"/"+slash[3];
+   if(dhDocHan1530(us))continue;
+   return true;
+  }
+  if(!dhDocHan1530(s))return true;
+ }
+ return false;
+}
+
+ var nam=dhNamChuaRo1200(viec),thieu=dhThieuAB1200(viec),ngaySai1810=dhNgaySai1810(viec);
+ if(!nam&&!thieu&&!ngaySai1810)return null;
  var lang=dhLang1200(),parts=[];
+ if(ngaySai1810){ /*tuViNam1810: hoi lai ngay, khong lap ngay sai vao ban luan, khong tu cuon sang thang khac*/
+  if(lang==="en")parts.push("One date you wrote does not exist on the calendar, so I will not read by that date or roll it into another month. Please check the day, month and year and tell me the correct date, and only then will I read on.");
+  else if(lang==="zh")parts.push("你写的一个日期在日历上并不存在，我不会按那个日期来论，也不会把它顺延到下一个月。请核对日、月、年，告诉我正确的日期，我再继续看。");
+  else parts.push("Một ngày con ghi chưa có thật trên lịch, nên thầy chưa luận theo ngày ấy và không tự cuộn sang tháng khác. Con kiểm lại ngày, tháng và năm rồi ghi đúng giúp thầy, thầy mới luận tiếp nhé.");
+ }
  if(nam){
   if(lang==="en")parts.push("I will not read the timing by any of those years yet. You named several milestone years ("+nam.acts.join(", ")+"). Which single year is the year you actually want to do this? Please answer with that one year, and only then will I read that stage; I will not use an older milestone to read ahead.");
   else if(lang==="zh")parts.push("我先不按其中任何一年来论。你提到了几个年份（"+nam.acts.join("、")+"）。你真正想做这件事的是哪一年？请只告诉我那一年，我再按那一年的阶段来看；我不会先拿旧的年份来论。");
@@ -2069,7 +2142,7 @@ function computeFrom(b){
  var chk=new Date(sol.y,sol.mo-1,sol.d);
  if(chk.getDate()!==sol.d||chk.getMonth()!==sol.mo-1||chk.getFullYear()!==sol.y||vnFuture1600(sol.y,sol.mo,sol.d)){/*kiemKhach1600*/
   if(vnFuture1600(sol.y,sol.mo,sol.d)&&chk.getDate()===sol.d/*kiemKhach1600*/&&chk.getMonth()===sol.mo-1&&chk.getFullYear()===sol.y)return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" đang ở tương lai, chưa tới ngày đó con ạ. Con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa tới.","day");/*kiemKhach0249*/
-  return fail("Ngày sinh "+b.day+"/"+b.month+"/"+b.year+" không có trên lịch, con kiểm lại giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.","day");/*kiemKhach1005*/}
+  return fail("Ngày sinh con ghi không có trên lịch, con kiểm lại ngày, tháng và năm giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.","day");/*kiemKhach1005 tuViNam1810: khong lap ngay sai*/}
  if(b.tzOffset==null||b.tzOffset==="")/*kiemKhach1647: chua ro mui gio thi chua lap, ke ca tu tai ho so*/
   return fail("Con chưa rõ múi giờ nơi sinh nên thầy chưa lập lá số vội, vì quy đổi sai múi giờ là sai khoảng giờ sinh. Sinh ở Việt Nam thì con chọn múi giờ Việt Nam (UTC+7) ở ô trên rồi lập lại nhé.","tzOffset");
  /* Quy doi mui gio noi sinh ve gio Viet Nam (UTC+7) */
