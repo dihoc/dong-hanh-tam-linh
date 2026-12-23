@@ -50,8 +50,15 @@ input[readonly]{background:#f3ead6;color:var(--muted)}
 .status.err{background:var(--err-bg);border:2px solid var(--down);color:#5f0f0f}
 .status.warn{background:var(--warn-bg);border:2px solid #7a5a00;color:#4a3800}
 .status.ok{background:#e6f4ea;border:2px solid var(--up);color:#0d3d21}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
-.toolbar .grow{flex:1 1 140px;min-width:0}
+/* admin0714: o ngay xep doc tren dien thoai, khong tran/chong nhau */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0;width:100%;max-width:100%}
+.toolbar>*{min-width:0;max-width:100%}
+.toolbar .grow{flex:1 1 160px;min-width:0}
+.toolbar input[type="date"]{width:100%;min-width:0;max-width:100%;text-align:left}
+.retry{background:var(--warn-bg);border:2px solid #7a5a00;color:#4a3800;border-radius:12px;
+  padding:14px 16px;margin:14px 0;font-weight:600;max-width:100%}
+.retry p{margin:0 0 12px;overflow-wrap:break-word}
+.retry button{min-height:52px}
 .toolbar label{margin:0 0 6px}
 .presets{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .presets button{flex:1 1 110px;min-width:0}
@@ -79,6 +86,10 @@ tbody tr:nth-child(even){background:#fffdf7}
 [hidden]{display:none!important}
 @media (max-width:560px){
   .wrap{padding-top:12px;padding-bottom:40px}
+  .toolbar{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .toolbar .grow{flex:none;width:100%}
+  .toolbar button{width:100%}
+  .retry button{width:100%}
   .card{padding:14px}
   .login{margin:16px auto}
   .stat .val{font-size:clamp(28px,9vw,34px)}
@@ -144,6 +155,10 @@ tbody tr:nth-child(even){background:#fffdf7}
       <button type="button" id="btnLogout">Đăng xuất</button>
     </div>
     <p id="rangeNote" class="muted" aria-live="polite"></p>
+    <div id="retryBox" class="retry no-print" role="alert" hidden>
+      <p id="retryMsg"></p>
+      <button type="button" id="btnRetry" class="primary">Thử lại</button>
+    </div>
 
     <div id="reportBody"></div>
   </main>
@@ -169,6 +184,8 @@ function showStatus(kind, msg) {
   el.textContent = msg;
 }
 function clearStatus() { $("status").className = "status"; $("status").textContent = ""; }
+function showRetry(msg) { $("retryMsg").textContent = msg; $("retryBox").hidden = false; }
+function hideRetry() { $("retryBox").hidden = true; $("retryMsg").textContent = ""; }
 function adminToken() { try { return sessionStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
 function setAdminToken(t) { try { sessionStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
 function clearAdminToken() { try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
@@ -277,16 +294,20 @@ function maskEmail(s) {
 
 /* ---------- Goi API + xu ly loi tieng Viet ---------- */
 function apiErrorMessage(status, context) {
-  if (status === 401) return context === "login"
-    ? "Tài khoản hoặc mật khẩu chưa đúng ạ."
-    : "Phiên quản trị đã hết hạn. Thầy đăng nhập lại để xem số liệu.";
-  if (status === 403) return "Tài khoản hoặc mật khẩu chưa đúng ạ.";
-  if (status === 404 || status === 501 || status === 503) return "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút.";
-  if (status === 429) return "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút.";
-  return "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút.";
+  if (context === "report") {
+    if (status === 401) return "Phiên đăng nhập đã hết hạn ạ. Thầy đăng nhập lại để xem số liệu nhé.";
+    return "Số liệu chưa tải được lúc này ạ. Thầy bấm Thử lại giúp em nhé.";
+  }
+  if (status === 401 || status === 403) return "Tài khoản hoặc mật khẩu chưa đúng ạ.";
+  return "Chưa đăng nhập được lúc này ạ. Thầy thử lại sau ít phút nhé.";
 }
-function networkMessage() {
-  return "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút.";
+function networkMessage(context) {
+  return context === "report"
+    ? "Số liệu chưa tải được lúc này ạ. Thầy bấm Thử lại giúp em nhé."
+    : "Chưa đăng nhập được lúc này ạ. Thầy thử lại sau ít phút nhé.";
+}
+function timeoutMessage() {
+  return "Số liệu tải quá lâu (hơn 15 giây) ạ. Thầy bấm Thử lại giúp em nhé, hoặc chọn khoảng ngày ngắn hơn.";
 }
 function postJson(path, body, bearer) {
   var headers = { "Content-Type": "application/json" };
@@ -325,57 +346,80 @@ function loginWithAccount(email, password) {
   });
 }
 
-function fetchReport(from, to) {
+/* admin0714: han cho ro rang, khong ket "Dang tai" mai */
+var REPORT_TIMEOUT_MS = 15000;
+var PREV_TIMEOUT_MS = 8000;
+function fetchReport(from, to, timeoutMs) {
   var t = adminToken();
-  return fetch(API + "/admin/report?from=" + encodeURIComponent(from) + "&to=" + encodeURIComponent(to), {
-    headers: { "Authorization": "Bearer " + t }
-  }).then(function (res) {
-    return res.json().catch(function () { return null; }).then(function (json) {
-      if (!res.ok) throw { status: res.status };
-      return json || {};
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timedOut = false;
+  var timer = ctrl ? setTimeout(function () { timedOut = true; ctrl.abort(); }, timeoutMs || REPORT_TIMEOUT_MS) : null;
+  var opts = { headers: { "Authorization": "Bearer " + t } };
+  if (ctrl) opts.signal = ctrl.signal;
+  function done() { if (timer) clearTimeout(timer); }
+  return fetch(API + "/admin/report?from=" + encodeURIComponent(from) + "&to=" + encodeURIComponent(to), opts)
+    .then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (json) {
+        done();
+        if (!res.ok) throw { status: res.status };
+        return json || {};
+      });
+    }, function (err) {
+      done();
+      if (timedOut) throw { timeout: true };
+      throw err;
     });
-  });
 }
 function loadReport() {
   var from = $("fromDate").value, to = $("toDate").value;
   if (!from || !to) { showStatus("warn", "Thầy chọn đủ Từ ngày và Đến ngày nhé."); return; }
   if (from > to) { showStatus("warn", "Ngày bắt đầu đang sau ngày kết thúc. Thầy đổi lại khoảng ngày nhé."); return; }
-  if (state.loading) return;
+  if (state.loading) { state.pendingLoad = true; return; }
   state.loading = true;
+  state.pendingLoad = false;
   $("btnLoad").disabled = true;
   clearStatus();
+  hideRetry();
   $("rangeNote").textContent = "Đang tải số liệu " + fmtDateVN(from) + " – " + fmtDateVN(to) + "…";
-  fetchReport(from, to).then(function (data) {
+  fetchReport(from, to, REPORT_TIMEOUT_MS).then(function (data) {
     state.from = from; state.to = to; state.data = data;
+    hideRetry();
     var prev = data.previous || data.previousTotals || data.prev || null;
-    if (prev) { state.previous = totalsOf(prev); render(); return null; }
-    /* API khong tra ky truoc: tu tai ky lien truoc cung do dai de so sanh */
+    if (prev) { state.previous = totalsOf(prev); render(); return; }
+    /* Hien so chinh ngay; ky truoc de so sanh tai sau, khong chan trang */
+    state.previous = null;
+    render();
     var n = dayCount(from, to);
     var pTo = addDays(from, -1), pFrom = addDays(pTo, -(n - 1));
-    return fetchReport(pFrom, pTo).then(function (pdata) {
-      state.previous = totalsOf(pdata);
-    }).catch(function () { state.previous = null; }).then(render);
+    fetchReport(pFrom, pTo, PREV_TIMEOUT_MS).then(function (pdata) {
+      if (state.from === from && state.to === to && state.data === data) {
+        state.previous = totalsOf(pdata);
+        render();
+      }
+    }).catch(function () { /* thieu phan tram so sanh, so chinh van hien */ });
   }).catch(function (err) {
     state.data = null;
     $("reportBody").innerHTML = "";
+    $("rangeNote").textContent = "Khoảng đã chọn: " + fmtDateVN(from) + " – " + fmtDateVN(to) + ". Chưa có số liệu để hiện.";
     if (err && err.status === 401) {
       clearAdminToken();
       showLogin();
       showStatus("err", apiErrorMessage(401, "report"));
+    } else if (err && err.timeout) {
+      showRetry(timeoutMessage());
     } else if (err && err.status) {
-      showStatus(err.status === 404 || err.status === 501 || err.status === 503 ? "warn" : "err",
-        apiErrorMessage(err.status, "report"));
-      $("rangeNote").textContent = "Khoảng đã chọn: " + fmtDateVN(from) + " – " + fmtDateVN(to) + ". Chưa có số liệu để hiện.";
+      showRetry(apiErrorMessage(err.status, "report"));
     } else {
-      showStatus("warn", networkMessage());
-      $("rangeNote").textContent = "Khoảng đã chọn: " + fmtDateVN(from) + " – " + fmtDateVN(to) + ". Chưa có số liệu để hiện.";
+      showRetry(networkMessage("report"));
     }
   }).then(function () {
     state.loading = false;
     $("btnLoad").disabled = false;
+    if (state.pendingLoad && adminToken()) { state.pendingLoad = false; loadReport(); }
   });
 }
 function showLogin() {
+  hideRetry();
   $("loginView").hidden = false;
   $("reportView").hidden = true;
   $("reportBody").innerHTML = "";
@@ -721,6 +765,7 @@ function render() {
     + renderRecent(data)
     + renderQuality(data);
   clearStatus();
+  hideRetry();
 }
 
 /* ---------- Xuat CSV (BOM UTF-8, tu JSON daily + tong hop) ---------- */
@@ -811,6 +856,7 @@ function init() {
     });
   });
   $("btnLoad").addEventListener("click", loadReport);
+  $("btnRetry").addEventListener("click", loadReport);
   $("btnCsv").addEventListener("click", exportCsv);
   $("btnPdf").addEventListener("click", function () {
     if (!state.data) { showStatus("warn", "Chưa có số liệu để in. Thầy bấm Xem báo cáo trước nhé."); return; }
