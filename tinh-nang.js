@@ -2,7 +2,7 @@
 /*dot12-1815: luan tai cho 5 tinh nang, loi thuong con-thay*/
 (function(){
 "use strict";
-/*chanYTeChonNgay yteFailClosed2128v7: canh bao y te dung truoc moi chon ngay ba tieng, khong lop nao ghi de*/
+/*chanYTeChonNgay yteFailClosed2128v8: canh bao y te dung truoc moi chon ngay ba tieng, khong lop nao ghi de*/
 /*yteChecker3_2226: X hay Y/mung may/sang chieu/tuan sau + kham thai/gap bac si/tieu phau/cat u/ghep/tiem/nieng/implant en/zh + phu dinh/tranh zh + bao cao khong dau/dong nghia + 31 thang 2/khoang trang + tu khai sai doi luan van chan + canh bao kem de xuat ngay phia sau thi cat + form o tranh khong chan oan; yteClauseRole2202: menh de vai tro - chi chan khi viec y te la viec duoc chon ngay; y te da xong/tranh trung/mo phong kham la nen, viec khac duoc chon thi khong chan oan; them thu thuat + cau hoi thu may/gio nao/khi nao/bao gio/thang nao, en weekday-or, zh jihao/heshi/jiyuejiri, khong dau*/
 /*yteChecker5_2313: thay khop/hut thai/dinh chi thai/may tao nhip/thong tim/trong rang/filler/sinh thiet/choc oi/truyen dich/doi thuoc/nha si/tam soat/MRI en/zh + cap cuu dau nguc/chay mau/kho tho/ngat/co giat/di vien ER + cat thuan nhat/nghieng/uu tien + hoan doi bao cao hai chieu + thu sai/ngay qua*/
 /*yteChecker6_2330: cong khach AB + hoi thoi gian bat ky + thuoc/CT/Xquang/cat chi/gay me/kich sinh/bom tinh trung/lay trung/ruot thua/tui mat/thoat vi/van tim/nong mach/binh vien/bac sy en/zh + cap cuu dot quy/ngo doc/ran/dien/duoi/thai ra mau/sot cung co/dau bung cung phu dinh theo trieu chung + cat moi de xuat ngay sau canh bao + bao cao khac nam/2 hanh dong/phieu xet nghiem/sinh con/2yue31hao/thu tat HTML/ngay am*/
@@ -411,7 +411,7 @@ function dhNgayHanhDong2129(story,text,lang,mode){
 }
 function dhHanHopLe2129(han,lang){if(!han)return null;var t=dhNgayToken2129(han,lang)[0];return t&&t.valid?han:null;}/*ngayHanhDong2129: han trich tu loi ke sai lich thi bo, khong dua vao luan*/
 try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken2129=dhNgayToken2129;window.dhPhanNgay2129=dhPhanNgay2129;window.dhNgayChan2129=dhNgayChan2129;window.dhNgayHanhDong2129=dhNgayHanhDong2129;window.dhHanHopLe2129=dhHanHopLe2129;}catch(_e2129){}
-/*yteFailClosed2128v7: lop ngu nghia fail-closed tren yteChecker6 - dong nghia gian tiep ba tieng
+/*yteFailClosed2128v8: lop ngu nghia fail-closed tren yteChecker6 - dong nghia gian tiep ba tieng
  (dao keo/can thiep tim mach/bac cau/cat bo u/lay thai/nao thai/that ong/cay que/choc do/rach ap xe/
  bo bot/nang mui/cat mi/rang su/cao rang/xuat vien/cham cuu/vat ly tri lieu/phuc hoi chuc nang/noi xuong/
  hoi suc/vao vien/dien tim/thay bang/rut ong/dat ong thong/nong nieu dao/cat bao quy dau/khau vet thuong;
@@ -430,7 +430,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function activeMed7(s){
   return clauses7(s).some(function(c){
    var m=MED7.exec(c);if(!m&&!_laYTe6(c))return false;
-   if(/(khai trương|khai truong|mở|mo|opening|open|开业|开张|开办)/i.test(c)&&/(phòng khám|phong kham|tiệm|tiem|cửa hàng|cua hang|quán|quan|clinic|shop|store|诊所|药店|店)/i.test(c))return false;/*yteFailClosed2128v7: khai truong co so dich vu*/
+   if(/(khai trương|khai truong|mở|mo|opening|open|开业|开张|开办)/i.test(c)&&/(phòng khám|phong kham|tiệm|tiem|cửa hàng|cua hang|quán|quan|clinic|shop|store|诊所|药店|店)/i.test(c))return false;/*yteFailClosed2128v8: khai truong co so dich vu*/
    var pre=m?c.slice(Math.max(0,m.index-30),m.index):"";
    if(/(không|chẳng|không phải|không còn|đừng|khong|chang|khong phai|khong con|dung|tránh|tranh|né|ne|\bnot\b|\bno\b|never|without|don't|do not|avoid|不|没|没有|不要|别|避开|避免)\s*([^,;，。；]{0,14})$/i.test(pre))return false;
    if(!m&&/(không|chẳng|đừng|khong|chang|dung|\bnot\b|\bno\b|never|without|不|没|没有|不要|别)/i.test(c))return false;
@@ -481,6 +481,234 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  };
  try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeLaYTe=dhYTeLaYTe;window.dhYTeDaCoCanhBao=dhYTeDaCoCanhBao;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe7){}
 })();
+
+/*yteFailClosed2128v8: lop ngu nghia cau truc fail-closed vong 2 (Checker 3/5 N1-N3)
+ N1: nhan dien cau truc hanh dong y te tong quat ba tieng - vi dong tu can thiep + co quan/bo phan
+ (cat/dot/noi/tiem/choc/dan luu/phong be/nut/thong/dong lanh/soi/do + tuyen giap/voi trung/gan/khop/
+ mang phoi/u...), en hau to -ectomy/-scopy/-plasty/-tomy/-stomy/-centesis/-desis + -gram/-graphy
+ y te + transplant/fusion/therapy/shot/exam/smear/block/ablation/embolization..., zh co quan +
+ cat bo/dung hop/cay ghep/thay the/tao hinh/chup mach/choc do/dan luu/dot huy/thuyen tac/mo rong/
+ thong tac/phuc thong/co dinh/sua chua/tai tao/lay ra/phong be/chinh cot/giac hoi... + ngu canh
+ bac si chi dinh/doctor scheduled/yi sheng an pai + hoi ngay thi fail-closed du thu thuat la.
+ N2: canh bao dien giai (theo lich benh vien/bac si hen/khong thay bac si/follow doctor advice/
+ hospital timetable/zun yi zhu/an pai pai qi) hien dien thi cat MOI cau/menh de de xuat ngay/thu
+ bat ke truoc/sau canh bao, dang cau hoi hay khang dinh, giu canh bao + buoc tiep + cau hoi.
+ Phu dinh/da xong/tranh/chua can + viec khac duoc chon ngay (cuoi/du lich/khai truong/ky hop dong)
+ xet theo menh de/chu the nen: y te la nen (me dang dieu tri) khong chan oan viec khac.*/
+(function(){
+ var _la7=dhYTeLaYTe,_cb7=dhYTeCanhBao,_ab7=dhYTeCanhBaoAB,_fc7=dhYTeFormChan,_cat7=dhYTeCatDeXuat,_da7=dhYTeDaCoCanhBao;
+ /* ---------- N1: cau truc hanh dong y te ---------- */
+ var ORGAN8="(?:vòi trứng|ống dẫn tinh|ống dẫn trứng|cổ tử cung|tử cung|buồng trứng|tuyến giáp|tuyến tiền liệt|tuyến vú|tuyến thượng thận|tuyến yên|tuyến nước bọt|vú|gan|thận|phổi|tim|mạch vành|mạch máu|động mạch|tĩnh mạch|mạch|thần kinh|dây chằng|gân|khớp|sụn|đĩa đệm|cột sống|tủy sống|tủy|não|màng phổi|màng bụng|màng nhĩ|phôi|trứng|tinh trùng|khối u|u|bướu|polyp|sỏi|amidan|ruột thừa|túi mật|bàng quang|niệu đạo|niệu quản|dạ dày|đại tràng|trực tràng|ruột|thực quản|khí quản|thanh quản|xoang|mũi|mắt|giác mạc|thủy tinh thể|tai|răng|lợi|nướu|da|mỡ|cơ|hạch|lá lách|tụy|ống mật|mật|xương|nẹp|vít|đinh nội tủy|đinh|ống dẫn lưu|ống thông|catheter|thính lực|thị lực|điện tim|điện não|mật độ xương|huyết áp|bao quy đầu|hậu môn|trĩ|vòm họng|họng|thanh quản|mô|tế bào gốc|huyết tương|máu|dịch màng phổi|dịch khớp|dịch não tủy|dịch)";
+ var VERB8="(?:cắt bỏ|cắt|đốt điện|đốt laser|đốt sóng cao tần|đốt sóng|đốt|nối|tháo|rút|tiêm|chọc hút|chọc|dẫn lưu|phong bế|nút mạch|nút|thông tắc|thông|đông lạnh|soi|ghép|thay|đặt|lấy|bóc|rạch|khâu|nong|tán|hút|truyền|cấy|bó|kéo|nắn|chỉnh|bấm|châm|điều trị|phẫu thuật|mổ|khám|đo|kiểm tra|xét nghiệm|siêu âm|chụp|trữ|hủy|phá|bít|kẹp|buộc|thắt|mở|tạo hình|tái tạo|phục hồi|bảo quản lạnh|hồi sức|gây mê|gây tê)";
+ var MOD8="(?:\\s+(?:bỏ|điện|laser|sóng|cao|tần|dịch|khối|một|phần|toàn|bộ|bên|trái|phải|nội|soi|của|con|em|cháu|bằng|máy|nội soi)){0,4}";
+ var STRUCT_VI=new RegExp(VERB8+MOD8+"\\s+"+ORGAN8+"(?![a-zà-ỹ0-9])","i");
+ var STRUCT_VI_F=new RegExp(dhYTeFold(VERB8)+dhYTeFold(MOD8)+"\\s+"+dhYTeFold(ORGAN8)+"(?![a-z0-9])","i");
+ var NOUN_VI=/(điện não đồ|điện cơ đồ|thính lực đồ|điện tim đồ|tâm đồ|phong bế|thông tắc|dẫn lưu|đông lạnh (phôi|trứng|tinh trùng|mô)|trữ (phôi|trứng|tinh trùng)|bọc răng sứ|dán sứ|veneer|căng da mặt|lăn kim|triệt lông|xăm (môi|mày)|phun (môi|mày)|điêu khắc mày|nâng cơ|peel da|trị nám|mesotherapy|dien nao do|dien co do|thinh luc do|phong be|thong tac|dan luu|dong lanh (phoi|trung|tinh trung)|tru (phoi|trung|tinh trung)|boc rang su|cang da mat|lan kim|triet long|xam (moi|may)|phun (moi|may))/i;
+ var STRUCT_EN=new RegExp("\\b\\w+(?:ectomy|scopy|plasty|tomy|stomy|centesis|desis|pexy|rrhaphy|lysis)\\b"
+  +"|\\b(?:mammo|echo|electro|angio|myelo|arthro|veno|sono|audio|encephalo|cardio|hystero|salpingo|cholangi|uro|procto|sigmoido|broncho|naso|oto|ophthalmo|densi|spiro|electromyo|electroencephalo|electrocardio|echocardio)\\w*(?:gram|graphy|metry)\\b"
+  +"|\\b(?:bone marrow|stem cell|organ|kidney|liver|heart|lung|cornea|corneal|skin|hair|tissue|cell)\\s+transplant\\w*\\b|\\btransplant\\w*\\b"
+  +"|\\b(?:spinal|vertebral|lumbar|cervical|joint|ankle|wrist|thumb|toe|bone)\\s+fusion\\b|\\bfusion\\s+(?:surgery|operation|procedure)\\b"
+  +"|\\b(?:occupational|speech|physical|respiratory|radiation|chemo|hormone|gene|cell|laser|shockwave|manual|cupping|acupuncture|massage|hydro|electro|immuno|targeted|fertility|ivf)\\s+therapy\\b|\\b(?:physiotherapy|psychotherapy|radiotherapy|chemotherapy)\\b"
+  +"|\\b(?:cortisone|steroid|flu|vaccine|vaccination|allergy|joint|vitamin|b12|insulin|hormone|epidural|nerve|trigger point)\\s+(?:shot|injection|block)\\b|\\b(?:dry needling|needling|cupping|gua sha|chiropractic\\w*|chiropractor|osteopath\\w*)\\b"
+  +"|\\b(?:eye|hearing|vision|dental|physical|medical|blood|urine|allergy|stress|pulmonary|cardiac|pelvic|breast|cervical|prostate|skin)\\s+(?:exam|examination|test|screening|check|check-?up)\\b"
+  +"|\\b(?:pap\\s+(?:smear|test)|smear\\s+test|mammogram|mammography|colonoscopy|endoscopy|arthroscopy|laparoscopy|hysteroscopy|cystoscopy|bronchoscopy|gastroscopy|sigmoidoscopy|proctoscopy|rhinoscopy|otoscopy|ophthalmoscopy)\\b"
+  +"|\\b(?:nerve|epidural|spinal|saddle|regional)\\s+block\\b|\\bepidural\\b|\\blumbar puncture\\b|\\bspinal tap\\b"
+  +"|\\b(?:tumou?r|cardiac|endometrial|radiofrequency|laser|catheter|microwave|cryo)\\s*ablation\\b|\\bablation\\b|\\bembolization\\b|\\bchemoembolization\\b"
+  +"|\\b(?:oesophageal|esophageal|urethral|balloon|cervical|vaginal)\\s+dilation\\b|\\bdilation\\s+(?:procedure|surgery)\\b"
+  +"|\\b(?:embryo|egg|sperm|oocyte|tissue)\\s+(?:freezing|cryopreservation)\\b|\\bcryopreservation\\b"
+  +"|\\b(?:gallbladder|tumou?r|cataract|hernia|valve|tendon|ligament|joint|knee|hip|lens|cornea|thyroid|breast|uterus|ovary|prostate|colon|rectum|bladder|kidney|liver|lung|heart|brain|spine|disc|meniscus|cartilage|bone|muscle|nerve|artery|vein|blood vessel)\\s+(?:removal|extraction|replacement|repair|reconstruction|surgery|operation|procedure|biopsy|scan|drainage|aspiration|tap|block|injection|fusion|transplant)\\b"
+  +"|\\b(?:remove|removing|repair|reconstruct|replace|drain|aspirate|freeze|unblock|reconnect|reattach|suture|stitch|cauteri[sz]e|ablate)\\s+(?:my\\s+|the\\s+|a\\s+|an\\s+)?(?:thyroid|breast|uterus|ovary|prostate|gallbladder|appendix|tonsils?|tumou?r|polyp|kidney|liver|lung|heart|tendon|ligament|nerve|joint|bone|disc|hernia|valve|lens|cataract|embryo|fallopian tube|vas deferens|blood vessel|artery|vein)\\b"
+  +"|\\b(?:chest|pleural|abscess|joint|wound|peritoneal)\\s+(?:drain|drainage|aspiration|tap)\\b|\\bcatheter\\s+(?:removal|insertion|placement|change)\\b"
+  +"|\\b(?:teeth whitening|laser hair removal|microblading|botox|chemical peel|microneedling|lip tattoo|brow tattoo|eyebrow tattoo)\\b"
+  +"|\\b(?:intubation|extubation|tracheostomy|gastrostomy|colostomy|ileostomy|nephrostomy|cystostomy)\\b","i");
+ var STRUCT_ZH=/(切除|摘除|切开|融合|移植|置换|成形术|造影|穿刺|引流|消融|栓塞|扩张术|疏通|复通|再通|内固定|取出术|缝合术|修复术|重建术|矫正术|整形术|涂片|钼靶|封闭针|正骨|拔罐|刮痧|推拿|冻胚|胚胎冷冻|冷冻胚胎|冷冻卵子|冷冻精子|骨髓移植|脊柱融合|输精管复通|输卵管疏通|甲状腺切除|乳房切除|乳腺钼靶|宫颈涂片|听力检查|视力检查|眼科检查|言语治疗|作业治疗|职业治疗|物理治疗|放射治疗|化学治疗|靶向治疗|免疫治疗|康复治疗|康复训练|美白牙齿|打肉毒|肉毒|拉皮|隆下巴|激光脱毛|纹眉|纹唇|水光针|光子嫩肤|热玛吉|超声炮|(?:胃|肠|腹腔|宫腔|关节|膀胱|支气管|喉|鼻|耳|阴道|直肠|胆道|输尿管|胸腔|纵隔)镜|(?:甲状腺|乳房|子宫|卵巢|前列腺|胆囊|阑尾|扁桃体|肿瘤|息肉|肾|肝|肺|心|肌腱|韧带|神经|关节|骨|椎间盘|疝气|瓣膜|晶体|白内障|输卵管|输精管|血管|动脉|静脉|脊柱|颈椎|腰椎|胸椎|皮肤|脂肪|肌肉|淋巴结|脾|胰腺|膀胱|尿道|食管|气管|鼻窦|角膜|视网膜|牙|龈)[^，。；]{0,4}(?:切除|摘除|融合|移植|置换|成形|造影|穿刺|引流|消融|栓塞|扩张|疏通|复通|固定|修复|重建|取出|缝合|注射|封闭|检查|筛查|手术|治疗)|(?:切|摘|取|换|植|融|通|冻|拔|刮|灸|针)[^，。；]{0,3}(?:甲状腺|乳房|子宫|卵巢|前列腺|胆囊|阑尾|扁桃体|肿瘤|肾|肝|肺|关节|脊柱|输精管|输卵管|胚胎|卵子|精子|骨髓|肌腱|神经|血管))/;
+ function medRaw8(c){
+  var s=dhYTeStripBusiness(String(c||""));
+  if(STRUCT_VI.test(s)||NOUN_VI.test(s)||STRUCT_EN.test(s)||STRUCT_ZH.test(s))return true;
+  if(STRUCT_VI_F.test(dhYTeFold(s)))return true;
+  return _la7(s);
+ }
+ function governed8(c){
+  var s=String(c||""),f=dhYTeFold(s);
+  /*chua/khong can + viec y te; do not need; bu xu yao*/
+  if(/(chưa|không|chua|khong)\s+(cần|can|phải|phai)\s+[^,;.!?]{0,18}(mổ|phẫu thuật|khám|điều trị|thủ thuật|cắt|đốt|tiêm|soi|mo\b|phau thuat|kham|dieu tri|thu thuat|cat|dot|tiem|soi)/i.test(s))return true;
+  if(/\b(?:do not|don't|does not|doesn't|did not|didn't|no need|not need|need not|no longer need|never need)\b[^,.!?]{0,24}\b(?:operation|surgery|treatment|procedure|transplant|therapy|exam|injection|shot|ectomy|scopy)\b/i.test(s))return true;
+  if(/\b(?:do not|don't|does not|did not|no need|not need)\b[^,.!?]{0,16}\b\w+(?:ectomy|scopy|plasty)\b/i.test(s))return true;
+  if(/(不需要|不用|没必要|无需)[^，。；]{0,10}(手术|治疗|切除|移植|融合|检查|打针|注射)/.test(s))return true;
+  /*tranh/ne/avoid + y te trong menh de (ranh gioi tu, khong khop bone/one)*/
+  if(/(?:^|\s)(tránh(?!\s+thai)|né|tranh(?!\s+thai)|ne)(?=\s|$)/i.test(s)&&medRaw8(s))return true;/*tranh thai la danh tu, khong phai ne*/
+  if(/\bavoid\w*\b/i.test(s)&&medRaw8(s))return true;
+  if(/(避开|避免|不要撞|别撞)/.test(s)&&medRaw8(s))return true;
+  /*phu dinh sat truoc hanh dong y te*/
+  var m=STRUCT_VI.exec(s)||NOUN_VI.exec(s)||STRUCT_EN.exec(s)||STRUCT_ZH.exec(s);
+  var idx=m?m.index:-1;
+  if(idx>=0){
+   var pre=s.slice(Math.max(0,idx-36),idx),preF=dhYTeFold(pre);
+   if(/(không|chẳng|đừng|chưa|khong|chang|dung|chua)\s+(đi\s+|làm\s+|bị\s+|phải\s+|có\s+|đang\s+|di\s+|lam\s+|bi\s+|phai\s+|co\s+|dang\s+)?$/i.test(pre))return true;
+   if(/(khong|chang|dung|chua)\s+(di\s+|lam\s+|bi\s+|phai\s+|co\s+|dang\s+)?$/.test(preF))return true;
+   if(/\b(?:not|no|never|n't|without)\s+(?:having\s+|getting\s+|going\s+for\s+|a\s+|an\s+|the\s+|my\s+|need\s+(?:a\s+|an\s+|the\s+)?)?$/i.test(pre))return true;
+   if(/(不|没|没有|不用|不要|别|不需要|无需)\s*(做|去|打算|要)?\s*$/.test(pre))return true;
+  }
+  if(!m&&/(không|chẳng|đừng|khong|chang|dung|\bnot\b|\bno\b|never|without|不|没|没有|不要|别)/i.test(s)&&_la7(s)){
+   /*y te chi o danh sach cu + phu dinh ro trong menh de: chi tinh khi phu dinh dung truoc tu y te cu*/
+   var mm=dhYTeMedRe().exec(dhYTeStripBusiness(s));
+   if(mm){var p2=s.slice(Math.max(0,mm.index-30),mm.index);
+    if(/(không|chẳng|đừng|chưa|khong|chang|dung|chua|\bnot\b|\bno\b|never|without|n't|不|没|没有|不要|别)\s*(đi\s+|làm\s+|bị\s+|phải\s+|having\s+|getting\s+|a\s+|an\s+|the\s+)?$/i.test(p2))return true;}
+  }
+  /*da xong/da qua, khong co dau hieu sap toi*/
+  var past=/(xong rồi|xong roi|đã[^,;]{0,24}xong|tuần trước|tuan truoc|tháng trước|thang truoc|năm ngoái|nam ngoai|năm trước|hôm qua|hom qua|last week|last month|last year|yesterday|already had|already done|术后|做完|上周|上个月|上個月|去年|昨天|已经[^，。；]{0,12}了)/i.test(s);
+  var future=/(sắp|sap|sẽ|se\b|cần|can\b|phải|phai|định|dinh|muốn|muon|chuẩn bị|chuan bi|upcoming|will|need|scheduled|准备|要做|打算|安排)/i.test(s);
+  if(past&&!future)return true;
+  return false;
+ }
+ var OTHER8=/(cưới|kết hôn|khai trương|khai nghiệp|mở quán|mở hàng|mở tiệm|mở cửa hàng|mở chi nhánh|ký hợp đồng|ký cọc|động thổ|nhập trạch|chuyển nhà|dọn nhà|nhập học|đi du lịch|du lịch|cuoi|ket hon|khai truong|mo quan|mo hang|mo tiem|ky hop dong|dong tho|nhap trach|chuyen nha|du lich|\bwedding\b|\bmarry\b|\bopening\b|open\s+(?:my|the|a|our)\s+(?:shop|store|restaurant|cafe|business|clinic|salon|spa)|\bsign(?:ing)?\s+(?:the\s+)?contract\b|\bmove house\b|\btravel\b|\btrip\b|结婚|婚礼|开业|开张|签合同|搬家|旅游|旅行)/i;
+ var DATE8=/(cuối tuần|cuoi tuan|ngày lành|ngay lanh|hoàng đạo|hoang dao|hợp tuổi|hop tuoi|auspicious|lucky day|best time|weekend|吉日|黄道|周末|哪天合适|什么日子好)/i;
+ var BG8=/(mẹ|cha|bố|vợ|chồng|anh trai|chị gái|em gái|em trai|con gái|con trai|bà nội|bà ngoại|ông nội|ông ngoại|dì|cô|chú|bác gái|bác trai|mother|father|\bmom\b|\bdad\b|wife|husband|sister|brother|daughter|\bson\b|grandmother|grandfather|妈妈|爸爸|母亲|父亲|妻子|丈夫|姐姐|哥哥|妹妹|弟弟|女儿|儿子|奶奶|爷爷|外婆|外公)/i;
+ function clauses8(s){return String(s||"").split(/[,;.!?\n，。；！？、]|\s+(?:nhưng|nhung|mà|ma|rồi|roi|sau đó|sau do|but|then)\s+|但是|可是|然而|不过/i).filter(function(c){return c.trim();});}
+ function info8(s){
+  return clauses8(s).map(function(c){
+   var raw=medRaw8(c),gov=raw?governed8(c):false;
+   var biz=/(khai trương|khai truong|khai nghiệp|mở|mo|opening|open|开业|开张|开办)/i.test(c)&&/(phòng khám|phong kham|tiệm|tiem|cửa hàng|cua hang|quán|quan|clinic|shop|store|salon|spa|诊所|药店|店)/i.test(c);
+   return {c:c,med:raw&&!gov&&!biz,raw:raw,gov:gov,other:OTHER8.test(c)||biz,
+    choose:dhYTeLaChonNgay(c)||DATE8.test(c),bg:BG8.test(c)};
+  });
+ }
+ function doctorCtx8(s){
+  var t=String(s||"");
+  if(/(bác sĩ|bac si|bệnh viện|benh vien|cơ sở y tế|co so y te)[^,.!?，。；]{0,28}(chỉ định|chi dinh|hẹn|hen|xếp lịch|xep lich|lên lịch|len lich|dặn|dan)/i.test(t))return true;
+  if(/\b(?:doctor|hospital|clinic|medical facility|surgeon)\b[^,.!?]{0,28}\b(?:scheduled|schedule|appointment|advised|recommended|ordered|booked)\b/i.test(t))return true;
+  if(/\b(?:scheduled|booked)\b[^,.!?]{0,28}\b(?:doctor|hospital|clinic|surgery|operation|procedure)\b/i.test(t))return true;
+  if(/(医生|醫院|医院|医疗机构)[^，。；]{0,16}(安排|排期|预约|医嘱|嘱咐)/.test(t))return true;
+  if(/(安排|排期|预约)[^，。；]{0,16}(医生|医院|手术|治疗|检查)/.test(t))return true;
+  return false;
+ }
+ function decision8(s,requireChoose){
+  var info=info8(s);
+  var medChoose=info.some(function(x){return x.med&&x.choose;});
+  if(medChoose)return true;
+  var otherChoose=info.some(function(x){return x.other&&x.choose;});
+  var anyMed=info.some(function(x){return x.med;});
+  var anyChoose=info.some(function(x){return x.choose;});
+  var anyOther=info.some(function(x){return x.other;});
+  if(otherChoose)return false;/*viec khac duoc chon ngay; y te con lai la nen/phu dinh/da xong*/
+  if(anyOther&&anyMed&&info.filter(function(x){return x.med;}).every(function(x){return x.bg;}))return false;/*viec khac + y te nguoi than lam nen, cau ngay tach rieng*/
+  if(anyMed&&anyChoose)return true;
+  if(doctorCtx8(s)&&anyChoose&&!anyOther)return true;/*bac si chi dinh + hoi ngay: fail-closed du thu thuat la*/
+  if(!requireChoose&&anyMed&&!anyOther)return true;
+  return false;
+ }
+ function warnText8(lang){return _cb7("Con mổ, ngày nào tốt?",lang,true);}
+ dhYTeLaYTe=function(t){
+  return info8(dhYTeStripBusiness(String(t||""))).some(function(x){return x.med;});
+ };
+ dhYTeCanhBao=function(t,lang,force){
+  var s=dhYTeStripBusiness(String(t||""));
+  try{if(dhYTeCapCuu(s))return _cb7(t,lang,true);}catch(e){}
+  if(decision8(s,!force))return warnText8(lang);
+  return null;
+ };
+ dhYTeCanhBaoAB=function(t,lang){
+  var s=dhYTeStripBusiness(String(t||""));
+  try{if(dhYTeCapCuu(s))return _cb7(t,lang,true);}catch(e){}
+  if(decision8(s,false))return warnText8(lang);
+  return null;
+ };
+ dhYTeFormChan=function(viec,ke,lang){
+  var ev=String(viec||""),story=String(ke||"");
+  try{if(dhYTeCapCuu(ev+" "+story))return true;}catch(e){}
+  var evInfo=info8(ev),keInfo=info8(story);
+  var evMed=evInfo.some(function(x){return x.med;});
+  var evOther=evInfo.some(function(x){return x.other;});
+  if(evMed&&!evOther)return true;
+  if(!story)return evMed;
+  if(keInfo.some(function(x){return x.med&&x.choose;}))return true;
+  var keMed=keInfo.filter(function(x){return x.med;});
+  if(!keMed.length)return false;
+  var keOther=keInfo.some(function(x){return x.other;});
+  if(keOther)return false;/*ke co viec khac ro, y te la nen (cuoi vo, me dang dieu tri)*/
+  if(evOther&&keMed.every(function(x){return x.bg;}))return false;/*form viec khac + y te cua nguoi than lam nen*/
+  return true;/*form tran viec y te: fail-closed*/
+ };
+ /* ---------- N2: canh bao dien giai + cat moi de xuat ngay/thu ---------- */
+ var WARN8=/(không chọn ngày|khong chon ngay|không thay (?:bác sĩ|co so y te|cơ sở y tế)|khong thay (?:bac si|co so y te)|theo\s+(?:lịch|lich)\s+(?:của\s+|cua\s+)?(?:bệnh viện|benh vien|cơ sở y tế|co so y te|bác sĩ|bac si)|theo\s+(?:chỉ định|chi dinh|lời dặn|loi dan|hướng dẫn|huong dan)\s+(?:của\s+|cua\s+)?(?:bác sĩ|bac si|cơ sở y tế|co so y te)|bác sĩ hẹn sao|bac si hen sao|bác sĩ dặn sao|theo lời bác sĩ|nghe theo bác sĩ|cứ theo (?:lịch|bác sĩ|bệnh viện)|does not choose a (?:date|day)|do(?:es)? not (?:choose|pick|replace)|cannot replace (?:your |the )?doctor|follow\s+(?:your\s+)?doctor(?:'s)?\s*(?:advice|instructions|guidance)?|doctor'?s\s+(?:advice|instructions)|keep to the (?:hospital|doctor)|stick to the (?:hospital|doctor)|hospital\s+(?:timetable|schedule)|medical facility schedule|遵医嘱|请遵医嘱|按医院[^，。；]{0,6}(?:排期|安排)|按医生|听医生的|医院的排期|医院的安排|医疗机构的安排|主治医生的嘱咐|不替医疗机构|不替医生|不能代替医生|不用农历)/i;
+ dhYTeDaCoCanhBao=function(t){
+  if(_da7(t))return true;
+  return WARN8.test(String(t||""));
+ };
+ var TIME8=/(thứ\s+(?:hai|ba|tư|năm|sáu|bảy)|chủ nhật|thu\s+(?:hai|ba|tu|nam|sau|bay)|chu nhat|\bT[2-7]\b|mùng\s+(?:\d{1,2}|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)|mồng\s+\d{1,2}|mung\s+(?:\d{1,2}|mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi)|ngày\s+(?:mai|mốt|kia|\d{1,2}\b)|ngay\s+(?:mai|mot|kia|\d{1,2}\b)|hôm\s+(?:nay|mai)|hom\s+(?:nay|mai)|tuần\s+(?:sau|tới|này)|tuan\s+(?:sau|toi|nay)|tháng\s+(?:sau|tới|này)|thang\s+(?:sau|toi|nay)|cuối tuần|cuoi tuan|đầu tháng|giữa tháng|cuối tháng|rằm|\d{1,2}\s*\/\s*\d{1,2}|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\b(?:tomorrow|tonight|next week|next month|this weekend|weekend)\b|\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2}\b|周[一二三四五六日天]|星期[一二三四五六日天]|初[一二三四五六七八九十]|明天|后天|後天|下周|下週|下个月|下個月|周末|月初|月中|月底|\d{1,2}\s*(?:号|號|日))/i;
+ var DAYPART8=/(buổi\s+(?:sáng|chiều|tối)|sáng|chiều|tối|sang|chieu|toi|\bmorning\b|\bafternoon\b|\bevening\b|上午|下午|晚上)/i;
+ var EVAL8=/(hợp tuổi|hop tuoi|hợp|hop\b|đẹp|dep\b|tốt|tot\b|lành|lanh\b|thuận|thuan\b|nhất|nhat\b|hơn|hon\b|nên|nen\b|hãy|hay\b|cứ chọn|cu chon|chọn|chon\b|chốt|chot\b|được không|duoc khong|hoàng đạo|hoang dao|kiêng|kieng\b|gợi ý|đề xuất|khuyên|suit\w*|\bbest\b|\bbetter\b|\bgood\b|\bluck\w*\b|auspicious|favou?rable|recommend\w*|suggest\w*|\bshould\b|\bchoose\b|go on|最适合|适合|吉利|最好|更好|好日子|吉日|黄道|建议|选|可以吗|行吗|合适)/i;
+ var MEDACT8=/(mổ|phẫu thuật|khám|điều trị|động dao|dao kéo|lên bàn mổ|surgery|operation|treatment|appointment|procedure|动刀|手术|看病|治疗|就医|住院)/i;
+ var DATEPHRASE8=/(ngày\s+(?:đẹp|tốt|hợp|lành|đó|ấy)|ngay\s+(?:dep|tot|hop|lanh|do)|hôm\s+(?:đó|ấy)|hom\s+do|that day|this day|那天|那一日|好日子|吉日)/i;
+ function laDeXuat8(cl){
+  var s=String(cl||"");
+  if(!s.trim())return false;
+  var specific=TIME8.test(s);
+  var negWarn=/(đừng|không nên|không chờ|không chọn|do not|don't|dont|never delay|不要等|别等|不要为等)/i.test(s);
+  if(negWarn&&!specific)return false;
+  if(WARN8.test(s)&&!specific&&!DATEPHRASE8.test(s))return false;
+  if(/(cấp cứu|cap cuu|emergency|急诊|急救|\b115\b)/i.test(s)&&!EVAL8.test(s.replace(/(cấp cứu|emergency|急诊)/gi,"")))return false;
+  var time=specific||(DAYPART8.test(s)&&(EVAL8.test(s)||MEDACT8.test(s)));
+  if(time&&(EVAL8.test(s)||MEDACT8.test(s)||/\?|？/.test(s)))return true;
+  if(DATEPHRASE8.test(s)&&EVAL8.test(s))return true;
+  if(/(hợp tuổi|hop tuoi)/i.test(s))return true;
+  if(/(đường|phương án|option|path|方案)\s*[ab]\b/i.test(s)&&/(hơn|tốt|chọn|better|best|choose|更好|最好|选)/i.test(s))return true;
+  if(/(thầy chốt|chốt\s*(?:là|:|đường|ngày|hôm)|teacher settles|老师定下|定下)/i.test(s))return true;
+  return false;
+ }
+ function catDoan8(par){
+  /*tach cau giu dau cau, trong cau tach menh de theo phay/nhung/but/dan*/
+  var sents=String(par).match(/[^.!?。！？\n]+[.!?。！？]?|\n+/g)||[String(par)];
+  var kept=[];
+  sents.forEach(function(sent){
+   if(/^\n+$/.test(sent)){kept.push(sent);return;}
+   var punct=(sent.match(/[.!?。！？]\s*$/)||[""])[0];
+   var body=punct?sent.slice(0,sent.length-punct.length):sent;
+   var clauses=body.split(/(?<=,|;|:|，|；|：)\s*|\s+(?=(?:nhưng|nhung|but)\b)|(?=但|然而|不过)/i).filter(function(c){return c.trim();});
+   if(clauses.length<=1){
+    if(!laDeXuat8(sent))kept.push(sent.trim());
+    return;
+   }
+   var kc=clauses.filter(function(c){return !laDeXuat8(c);});
+   if(!kc.length)return;
+   var joined=kc.join(/[\u4e00-\u9fff]/.test(body)?"":" ").replace(/\s+([,;:，；：])/g,"$1").replace(/[,;:，；：]\s*$/,"").trim();
+   if(joined)kept.push(joined+punct.trim());
+  });
+  return kept.join(/[\u4e00-\u9fff]/.test(par)?"":" ").replace(/[ \t]{2,}/g," ").trim();
+ }
+ function cat8(t){
+  var s=String(t||"");
+  if(!dhYTeDaCoCanhBao(s))return s;
+  var out;
+  if(/<p[^>]*>/i.test(s)){
+   out=s.replace(/<p[^>]*>[\s\S]*?<\/p>/gi,function(blk){
+    var txt=blk.replace(/<[^>]+>/g,"");
+    var c=catDoan8(txt);
+    if(!c)return "";
+    return c===txt.trim()?blk:"<p>"+c.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</p>";
+   });
+  }else{
+   out=s.split(/(\n\n+)/).map(function(par){
+    if(/^\n+$/.test(par))return par;
+    return catDoan8(par);
+   }).join("").replace(/\n{3,}/g,"\n\n").trim();
+  }
+  if(!out.trim()){
+   var wm=s.match(/[^.!?。！？\n]*(?:không chọn ngày|theo lịch|bác sĩ|does not choose|follow[^.!?]*doctor|hospital timetable|遵医嘱|按医院|不替医疗)[^.!?。！？\n]*[.!?。！？]?/i);
+   return wm?wm[0].trim():s;
+  }
+  return out;
+ }
+ dhYTeCatDeXuat=function(t,lang){
+  var out=cat8(t);
+  try{out=_cat7(out,lang);}catch(e){}
+  out=cat8(out);
+  return out;
+ };
+ try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeLaYTe=dhYTeLaYTe;window.dhYTeDaCoCanhBao=dhYTeDaCoCanhBao;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe8){}
+})();
+/*yteFailClosed2128v8 het lop vong 2*/
+
 
 /*tuViNhacHan1530: han viet chu/so thong nhat mot bo doc ngay ba tieng (vi thang chu/so, en thang chu, cn nien-nguyet-nhat, iso, dd/mm/yyyy); ngay khong co that thi khong hien loi nhac, cam NaN/cuon thang; trich han chu chi khi co ngu canh han/tra loi, ngay khai truong/ghi chu/sinh khong phai han*/
 function dhDocHan1530(han){
@@ -1137,7 +1365,7 @@ function dhCardTinhNang95Html(r){
   +(r.sugs||[]).map(function(q){return '<a href="hoi-thay" data-dh-sug0759="'+esc(q)+'" onclick="return dhSug0759(this)" style="display:flex;align-items:center;min-height:52px;margin:8px 0;padding:10px 14px;border:1.5px solid #A33E22;border-radius:12px;background:#fff;color:#173831!important;font-weight:700;text-decoration:none">'+esc(q)+'</a>';}).join("")+"</section>";
 }
 
-function keHtml2158(text,mode){if(typeof LANG1443!=="undefined"&&LANG1443!=="vi")return keHtmlLang1443(text,mode);var t=String(text||"").trim();if(!t)return "";var _yte7=dhYTeCanhBaoAB(t,"vi")||dhNgayChan2129(t,"vi");if(_yte7)return "<p>"+_yte7.replace(/\n\n/g,"</p><p>")+"</p>";/*yteFailClosed2128v7*/if(/phẫu thuật|chữa bệnh|khám bệnh|đi khám|khám sức khỏe|điều trị|thủ thuật|nội soi|hóa trị|xạ trị|sinh con|đi đẻ|(^|\s)mổ(\s|$|\?)/i.test(t))return "<p><b>Thầy không chọn ngày hay lúc khám, điều trị, phẫu thuật thay cơ sở y tế con nhé.</b> Ngày giờ việc này con theo lịch của cơ sở y tế và lời dặn của bác sĩ đang theo con, đừng chờ ngày đẹp mà lỡ lịch điều trị.</p><p>Việc con làm tiếp: hỏi cơ sở y tế tiêu chí xếp lịch của họ, xác nhận lịch bằng tin nhắn hoặc giấy hẹn, sắp xếp người đi cùng và chuẩn bị giấy tờ, thuốc đang dùng theo lời dặn của bác sĩ.</p><p>Dấu hiệu luận đúng: cơ sở y tế xác nhận lịch rõ ràng và con chuẩn bị đủ người đi cùng, giấy tờ theo hẹn. Dấu hiệu luận sai: lịch bị đổi mà không ai báo con, hoặc triệu chứng nặng lên trong lúc chờ; thấy dấu này con liên hệ ngay cơ sở y tế, không chờ tới ngày đã hẹn. Nếu con đau nhiều, khó thở, chảy máu hoặc thấy người nguy cấp, con đi cấp cứu ngay.</p><p>Thầy hỏi con: cơ sở y tế đã nói rõ tiêu chí xếp lịch và điều con phải chuẩn bị trước ngày hẹn chưa?</p>";/*doiC2112: y te khong chot duong A/B, khong thu bay ngay*/
+function keHtml2158(text,mode){if(typeof LANG1443!=="undefined"&&LANG1443!=="vi")return keHtmlLang1443(text,mode);var t=String(text||"").trim();if(!t)return "";var _yte7=dhYTeCanhBaoAB(t,"vi")||dhNgayChan2129(t,"vi");if(_yte7)return "<p>"+_yte7.replace(/\n\n/g,"</p><p>")+"</p>";/*yteFailClosed2128v8*/if(/phẫu thuật|chữa bệnh|khám bệnh|đi khám|khám sức khỏe|điều trị|thủ thuật|nội soi|hóa trị|xạ trị|sinh con|đi đẻ|(^|\s)mổ(\s|$|\?)/i.test(t))return "<p><b>Thầy không chọn ngày hay lúc khám, điều trị, phẫu thuật thay cơ sở y tế con nhé.</b> Ngày giờ việc này con theo lịch của cơ sở y tế và lời dặn của bác sĩ đang theo con, đừng chờ ngày đẹp mà lỡ lịch điều trị.</p><p>Việc con làm tiếp: hỏi cơ sở y tế tiêu chí xếp lịch của họ, xác nhận lịch bằng tin nhắn hoặc giấy hẹn, sắp xếp người đi cùng và chuẩn bị giấy tờ, thuốc đang dùng theo lời dặn của bác sĩ.</p><p>Dấu hiệu luận đúng: cơ sở y tế xác nhận lịch rõ ràng và con chuẩn bị đủ người đi cùng, giấy tờ theo hẹn. Dấu hiệu luận sai: lịch bị đổi mà không ai báo con, hoặc triệu chứng nặng lên trong lúc chờ; thấy dấu này con liên hệ ngay cơ sở y tế, không chờ tới ngày đã hẹn. Nếu con đau nhiều, khó thở, chảy máu hoặc thấy người nguy cấp, con đi cấp cứu ngay.</p><p>Thầy hỏi con: cơ sở y tế đã nói rõ tiêu chí xếp lịch và điều con phải chuẩn bị trước ngày hẹn chưa?</p>";/*doiC2112: y te khong chot duong A/B, khong thu bay ngay*/
  var _kind95={hom:"hom",van:"van",doi:"doi",checkin:"checkin",nhatky:"nhatky"}[mode]; /*tinhNangTren95_0742*/
  if(_kind95){var _r95=dhTheTinhNang95(_kind95,t,{});if(_r95)return dhCardTinhNang95Html(_r95);}
  var s=t.toLowerCase();
@@ -1200,7 +1428,7 @@ try{window.__keAB2302=keHtml2158;}catch(e){}/*khachThuLuan2302: check-in/nhat ky
 
 
 /*khachThuLuan2218: o ke viec A/B cho Hieu con, chot tat dinh theo phi thang con ke*/
-function keChoCon2218(text,ten){if(typeof LANG1443!=="undefined"&&LANG1443!=="vi")return keChoConLang1443(text,ten);var t=String(text||"").trim();if(!t)return "";if(dhYTeCanhBaoAB(t,"vi")||dhNgayChan2129(t,"vi"))return keHtml2158(t,"hom");/*yteFailClosed2128v7*/
+function keChoCon2218(text,ten){if(typeof LANG1443!=="undefined"&&LANG1443!=="vi")return keChoConLang1443(text,ten);var t=String(text||"").trim();if(!t)return "";if(dhYTeCanhBaoAB(t,"vi")||dhNgayChan2129(t,"vi"))return keHtml2158(t,"hom");/*yteFailClosed2128v8*/
  var _r95=dhTheTinhNang95("hieucon",t,{tenBe:ten});if(_r95)return dhCardTinhNang95Html(_r95); /*tinhNangTren95_0742*/
  var s=t.toLowerCase();
  function num(x){return parseFloat(x.replace(",","."));}
@@ -1288,7 +1516,7 @@ function khungLang1443(mo,than){var zh=zh1443();
  var hasQ=than.indexOf("The teacher asks you:")>=0||than.indexOf("老师问你：")>=0;
  if(zh)return "<p>老师捋着银须，沉吟片刻，缓缓对你说。</p><p>"+mo+"</p>"+than+"<p>老师特别叮嘱你：这些话供你参考、与真实生活对照，不替你做决定。</p><p>老师祝你心定，事事轻轻过去。"+(hasQ?"":" 老师问你：这些话里，哪一句最触动你眼前的事？")+"</p>";
  return "<p>The teacher strokes his silver beard, pauses a moment, then speaks with you.</p><p>"+mo+"</p>"+than+"<p>The teacher adds this just for you: these words are for reference, to check against your real life; they do not decide in your place.</p><p>The teacher wishes you a steady heart, and that everything passes gently."+(hasQ?"":" The teacher asks you: which line here touches your matter most?")+"</p>";}
-function keHtmlLang1443(text,mode){var t=String(text||"").trim();if(!t)return"";var zh=zh1443();var s=t.toLowerCase();var _yte7=dhYTeCanhBaoAB(t,zh?"zh":"en")||dhNgayChan2129(t,zh?"zh":"en");if(_yte7)return "<p>"+_yte7.replace(/\n\n/g,"</p><p>")+"</p>";/*yteFailClosed2128v7*/if(/surgery|operation|medical treatment|doctor|hospital|手术|开刀|治疗|医院|医生/.test(s))return zh?"<p><b>老师不替医疗机构为你选就诊、治疗或手术的日期。</b>请按医疗机构的安排和主治医生的嘱咐确认时间，不要为等好日子耽误治疗。下一步：问清排期标准，用短信或预约单确认，安排陪同的人，并按医嘱准备证件和正在服用的药。若症状加重，请立即联系医疗机构；危急时请立即急救。</p>":"<p><b>The teacher does not choose a date for examination, treatment or surgery in place of the medical facility.</b> Follow the facility schedule and your doctor instructions; do not delay treatment for a lucky day. Next: ask how they schedule, confirm by message or appointment slip, arrange someone to go with you, and prepare papers and current medicine as instructed. If symptoms worsen, contact the facility at once; in an emergency seek emergency care immediately.</p>";/*doiC2112*/
+function keHtmlLang1443(text,mode){var t=String(text||"").trim();if(!t)return"";var zh=zh1443();var s=t.toLowerCase();var _yte7=dhYTeCanhBaoAB(t,zh?"zh":"en")||dhNgayChan2129(t,zh?"zh":"en");if(_yte7)return "<p>"+_yte7.replace(/\n\n/g,"</p><p>")+"</p>";/*yteFailClosed2128v8*/if(/surgery|operation|medical treatment|doctor|hospital|手术|开刀|治疗|医院|医生/.test(s))return zh?"<p><b>老师不替医疗机构为你选就诊、治疗或手术的日期。</b>请按医疗机构的安排和主治医生的嘱咐确认时间，不要为等好日子耽误治疗。下一步：问清排期标准，用短信或预约单确认，安排陪同的人，并按医嘱准备证件和正在服用的药。若症状加重，请立即联系医疗机构；危急时请立即急救。</p>":"<p><b>The teacher does not choose a date for examination, treatment or surgery in place of the medical facility.</b> Follow the facility schedule and your doctor instructions; do not delay treatment for a lucky day. Next: ask how they schedule, confirm by message or appointment slip, arrange someone to go with you, and prepare papers and current medicine as instructed. If symptoms worsen, contact the facility at once; in an emergency seek emergency care immediately.</p>";/*doiC2112*/
  function so(re){var m=s.match(re);return m?parseFloat(m[1].replace(",",".")):null;}
  var danh,gop,thue,luong,chia,chiaTu,han,ab,unit;
  if(zh){unit="万";danh=so(/(?:存了?|积蓄|手头有|现有)[^。]{0,16}?([\d.,]+)\s*万/);gop=so(/(?:a\s*方案|方案\s*a|路线\s*a)[^。]{0,60}?(?:投入|出资|拿出|花)\s*([\d.,]+)\s*万/)||so(/(?:投入|出资|拿出)\s*([\d.,]+)\s*万/);thue=so(/房租[^0-9]{0,12}([\d.,]+)\s*万\s*(?:元)?\s*(?:\/\s*月)?/)||so(/固定支出[^0-9]{0,12}([\d.,]+)\s*万/);luong=so(/(?:工资|月薪)[^0-9]{0,12}([\d.,]+)\s*万/);chia=so(/分红\s*([\d.,]+)\s*万/);var cm=s.match(/从\s*(\d{1,2}\/\d{4})/);chiaTu=cm?cm[1]:null;han=dhHanChu1530(s); /*tuViNhacHan1530*/ab=/(a\s*方案|方案\s*a|路线\s*a)/.test(s)&&/(b\s*方案|方案\s*b|路线\s*b)/.test(s);}/*kiemKhach1222-1443b*/
@@ -1328,7 +1556,7 @@ function keHtmlLang1443(text,mode){var t=String(text||"").trim();if(!t)return"";
  return (mode==="checkin"||mode==="nhatky"?(zh?"<p>老师就在这台机器上、根据你刚写的那一行来论，那一行不发送到任何地方。</p>":"<p>The teacher reads right on this device from the line you just wrote; that line is sent nowhere.</p>"):"")
   +(zh?"<p><b>老师定下：你先选方案"+chot+"。</b>":"<p><b>The teacher settles it: choose option "+chot+" first.</b>")+tinh+(zh?" 老师这样定，因为":" The teacher settles it this way because ")+lyDo+(zh?"。":" . ")+doi+"</p>"
   +"<p>"+dau+"</p>"+viec+hoi;}
-function keChoConLang1443(text,ten){var t=String(text||"").trim();if(!t)return"";var zh=zh1443();var s=t.toLowerCase();if(dhYTeCanhBaoAB(t,zh?"zh":"en")||dhNgayChan2129(t,zh?"zh":"en"))return keHtmlLang1443(t,"hom");/*yteFailClosed2128v7*/
+function keChoConLang1443(text,ten){var t=String(text||"").trim();if(!t)return"";var zh=zh1443();var s=t.toLowerCase();if(dhYTeCanhBaoAB(t,zh?"zh":"en")||dhNgayChan2129(t,zh?"zh":"en"))return keHtmlLang1443(t,"hom");/*yteFailClosed2128v8*/
  function so(re){var m=s.match(re);return m?parseFloat(m[1].replace(",",".")):null;}
  var danh,phiA,phiB,han,luong,chi,ab;
  if(zh){danh=so(/(?:存了?|积蓄|手头有|现有)[^。]{0,16}?([\d.,]+)\s*万/);
