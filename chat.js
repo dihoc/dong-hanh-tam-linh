@@ -41,10 +41,10 @@ box.innerHTML=
  '<button type="button" data-ask="Mình muốn rút 3 lá Tarot">Tarot</button>'+
  '<button type="button" data-ask="Mình muốn xem thần số học">Thần số học</button>'+
  '<button type="button" data-ask="Số điện thoại của mình có hợp với mình không?">Số điện thoại</button>'+
- '<a href="xem-que.html">Xem thêm</a></div></div>'+
+ '<a href="xem-que">Xem thêm</a></div></div>'+
  '<p class="threeSteps">Bạn kể điều băn khoăn. Bạn đọc gợi ý. Nếu muốn, bạn hỏi tiếp.</p>'+
  '<p class="homeLinks"><a href="baiviet/">Bài viết nổi bật</a> · <a href="#hoi-dap">Hỏi đáp</a> · '+
- '<a href="chinh-sach-rieng-tu.html">Riêng tư</a> · <a href="dieu-khoan.html">Điều khoản</a></p>';
+ '<a href="chinh-sach-rieng-tu">Riêng tư</a> · <a href="dieu-khoan">Điều khoản</a></p>';
 main.insertBefore(box,main.firstChild);
 document.body.classList.add("chatOnly");
 
@@ -124,9 +124,9 @@ function greet(){
 (function(){
  var menu=document.getElementById("siteMenu");
  if(!menu||menu.querySelector(".chatMenuExtra"))return;
- var extra=[["Chữ to hơn",null],["Riêng tư","chinh-sach-rieng-tu.html"],
-  ["Điều khoản","dieu-khoan.html"],["Hoàn tiền","hoan-tien.html"],
-  ["Giới thiệu","gioi-thieu.html"]];
+ var extra=[["Chữ to hơn",null],["Riêng tư","chinh-sach-rieng-tu"],
+  ["Điều khoản","dieu-khoan"],["Hoàn tiền","hoan-tien"],
+  ["Giới thiệu","gioi-thieu"]];
  extra.forEach(function(it){
   var a=document.createElement("a");
   a.className="chatMenuExtra";a.textContent=it[0];
@@ -460,19 +460,19 @@ function handle(text,val){
 
  /* tài khoản, điểm, nạp điểm, chia sẻ, bài viết: mở đúng mục phía dưới */
  if(/dang nhap|dang ky|tai khoan|mat khau/.test(t)){
-  addMsg("<p>Bạn vào trang tài khoản riêng này nhé: <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>. "+
+  addMsg("<p>Bạn vào trang tài khoản riêng này nhé: <a href=\"tai-khoan\">Đăng nhập / Đăng ký</a>. "+
    "Bạn tạo tài khoản bằng email thì điểm đã mua không bị mất đâu. Trang chủ này mình chỉ để trò chuyện cùng bạn thôi.</p>");
   return;
  }
  if(/nap diem|nap tien|thanh toan|mua diem/.test(t)){
   addMsg("<p>Thầy đang mở nạp thử, con chỉ trả khi con tự chọn nạp."+
    "Khi thầy mở thử nghiệm: 1 điểm = 1.000đ, nạp 10.000đ được 10 điểm hoặc 39.000đ được 39 điểm; "+
-   "hỏi thêm 10 điểm một câu, luận sâu một việc 39 điểm. Con xem thêm ở <a href=\"diem.html\">trang Điểm</a> nhé.</p>");/*giaNapRule2222*/
+   "hỏi thêm 10 điểm một câu, luận sâu một việc 39 điểm. Con xem thêm ở <a href=\"diem\">trang Điểm</a> nhé.</p>");/*giaNapRule2222*/
   return;
  }
  if(/diem cua minh|vi diem|bao nhieu diem|diem danh/.test(t)){
   if(/diem danh/.test(t)){addMsg("<p>Mình mở phần điểm danh cho bạn ngay phía dưới nhé. Mỗi ngày bạn điểm danh, mình tặng bạn 2 điểm.</p>");reveal("#gia");return}
-  addMsg("<p>Bạn xem điểm của bạn của mình ở trang tài khoản riêng nhé: <a href=\"tai-khoan.html\">Tài khoản của bạn</a>.</p>");
+  addMsg("<p>Bạn xem điểm của bạn của mình ở trang tài khoản riêng nhé: <a href=\"tai-khoan\">Tài khoản của bạn</a>.</p>");
   return;
  }
  if(/chia se|moi ban|link moi|facebook|tiktok|youtube/.test(t)){
