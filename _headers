@@ -75,13 +75,16 @@
 # kiem console admin/thanh-toan/hoi-thay. XFO SAMEORIGIN thay DENY.
 # COOP allow-popups de khong vo popup dang nhap Google / chia se.
 # Permissions-Policy giu camera/microphone=(self) cho hoi-thay.
+# HSTS 86400 la noi DUY NHAT bat HSTS (zone HSTS phai TAT, xem checklist
+# cong zone settings); nang dan 86400 -> 604800 -> 31536000 sau theo doi,
+# khong includeSubDomains/preload o giai doan nay.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(self), usb=(), bluetooth=(), serial=(), hid=(), midi=(), magnetometer=(), gyroscope=(self), accelerometer=(self), fullscreen=(self), autoplay=(self), picture-in-picture=(self), display-capture=(), publickey-credentials-get=(self)
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=86400
   Content-Security-Policy-Report-Only: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; child-src 'self' blob: https:; frame-src 'self' https:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'
 # HTML cache ngan: revalidate bang ETag (304), thay doi len ngay.
 # Trang extensionless (/hoi-thay) khong khop 2 mau duoi, nhung Pages
@@ -95,6 +98,14 @@
   Cache-Control: public, max-age=0, must-revalidate
 # Trang nhay cam: khong luu cache (detach truoc vi /*.html o tren).
 /admin*
+  ! Cache-Control
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+/en/admin*
+  ! Cache-Control
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+/cn/admin*
   ! Cache-Control
   Cache-Control: no-store
   X-Robots-Tag: noindex

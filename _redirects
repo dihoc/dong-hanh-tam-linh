@@ -1,12 +1,18 @@
 # seoIdx1106: duong cu chuyen 301 that thay meta-refresh
+# cfPages1138 (sau Checker B1): dich EXTENSIONLESS het, khong dich .html
+# (dich .html se bi Pages 308 tiep -> chuoi 2 redirect). Nguon .html giu
+# nguyen vi _redirects chay truoc clean-URL cua Pages.
 /bai-viet /baiviet/ 301
 /bai-viet/ /baiviet/ 301
-/chinh-sach /chinh-sach-rieng-tu.html 301
-/chinh-sach/ /chinh-sach-rieng-tu.html 301
-/rieng-tu.html /chinh-sach-rieng-tu.html 301
-/en/rieng-tu.html /en/chinh-sach-rieng-tu.html 301
+/chinh-sach /chinh-sach-rieng-tu 301
+/chinh-sach/ /chinh-sach-rieng-tu 301
+/rieng-tu.html /chinh-sach-rieng-tu 301
+/en/rieng-tu.html /en/chinh-sach-rieng-tu 301
 /trang-cu.html / 301
-# cfPages1138: Pages khong ho tro domain-level redirect trong _redirects
-# (www -> apex phai bang zone Redirect Rule luc cutover, khong ghi o day).
-# Bai cu duoi /bai-viet/<slug> neu co thi ve cung slug o /baiviet/.
+# Bai cu duoi /bai-viet/<slug> ve cung slug o /baiviet/, dich extensionless:
+# dong .html truoc de slug co .html di thang 1 hop, dong splat chung sau.
+/bai-viet/*.html /baiviet/:splat 301
 /bai-viet/* /baiviet/:splat 301
+# cfPages1138: Pages khong ho tro domain-level redirect trong _redirects
+# (www -> apex phai bang zone Redirect Rule tao TRUOC khi gan www,
+# xem checklist muc 5/8; khong ghi o day).
