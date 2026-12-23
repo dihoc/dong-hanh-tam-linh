@@ -237,7 +237,7 @@ body.kb .composer{bottom:0!important}
   
   <script>/*xamThieuQueNhaO2043: vao tu the Nha o thi loi nhac o canh o nhap, vi du nha o it du lieu thay vi du xin viec*/(function(){try{var sp=new URLSearchParams(location.search);var q=sp.get('hoi')||'';if(sp.get('chu-de')==='nha-o'||/nhà ở|your home|my home|房子/.test(q)){var n=document.getElementById('nhaO2043');if(n)n.hidden=false;var i=document.getElementById('input');if(i)i.placeholder='例如：我家大门朝东南，客厅怎样布置更安稳？';}}catch(e){}})();</script>
   <p id="composerMsg" aria-live="polite"></p><script>/*khachThuLuan0018: khong bao gio gui native tai lai trang xoa loi ke; o trong bao loi tai cho; script chinh chua san sang thi giu loi ke va tu gui lai khi san sang; o ke tu cao theo chu (thay khachThuLuan2326)*/var __dhForm0018=document.getElementById("form"),__dhInput0018=document.getElementById("input"),__dhCho0018=0;
-function __dhMsg0018(t){var m=document.getElementById("composerMsg");if(m){m.style.color="#A33E22";m.textContent=t;}}
+function __dhMsg0018(t,ok){var m=document.getElementById("composerMsg");if(m){m.style.color=ok?"#173831":"#A33E22";m.textContent=t;}}window.__dhCauNgan0711=function(s){s=String(s||"").trim();var cjk=(s.match(/[\u3400-\u9fff\uf900-\ufaff]/g)||[]).length;if(cjk>=6)return false;return s.split(/\s+/).filter(Boolean).length<4;};/*hoiThay2Loi0711: cau Trung dem ky tu Han, khong dem dau cach*/
 function __dhGrow0018(){if(!__dhInput0018)return;__dhInput0018.style.height="auto";__dhInput0018.style.height=Math.min(__dhInput0018.scrollHeight,130)+"px";}
 if(__dhInput0018){__dhInput0018.addEventListener("input",function(){__dhGrow0018();__dhInput0018.style.border="";__dhInput0018.removeAttribute("aria-invalid");});}
 if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefault();
@@ -247,8 +247,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   if(__dhCho0018)return; __dhCho0018=1;
   __dhMsg0018("老师正在打开页面，请稍等。你写的话原样留在框里，首问免费，不扣点。");
   var lan=0,hen=setInterval(function(){lan++;
-    if(window.__dhAskReady2326){clearInterval(hen);__dhCho0018=0;__dhMsg0018("");
-      if(__dhForm0018.requestSubmit)__dhForm0018.requestSubmit();else __dhForm0018.dispatchEvent(new Event("submit",{cancelable:true}));}
+    if(window.__dhAskReady2326){clearInterval(hen);__dhCho0018=0;__dhMsg0018("页面已经准备好了。你写的话还在框里，请看一遍，准备好再点发送。",1);/*hoiThay2Loi0711: khong tu gui, giu nhap ke ca ban vua sua, khach tu bam Gui*/}
     else if(lan>=48){clearInterval(hen);__dhCho0018=0;
       __dhMsg0018("页面打开有点慢。你写的话还在框里，请再点一次发送，首问免费，不扣点。");}
   },250);
@@ -923,7 +922,7 @@ function addFollowupCard(queNums,prevFu){
     if(checking)return;
     q=(q||"").trim();
     if(isCrisis(q)){ask(q);return;}/*kiemKhach1458: khung hoang truoc trong/ngan*/
-    if(q.split(/\s+/).filter(Boolean).length<4){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent=q?"请再多说一点：这件事里什么让你最纠结，说满一句话再点追问老师，老师还没扣你的点。":"请写下想追问的事。";fuText.style.border="3px solid #b3261e";fuText.setAttribute("aria-invalid","true");fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1458: trong/cau ngan vien do, chua qua xac nhan tru diem*/
+    if(window.__dhCauNgan0711(q)){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent=q?"请再多说一点：这件事里什么让你最纠结，说满一句话再点追问老师，老师还没扣你的点。":"请写下想追问的事。";fuText.style.border="3px solid #b3261e";fuText.setAttribute("aria-invalid","true");fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1458: trong/cau ngan vien do, chua qua xac nhan tru diem*/
     if(!syncToken2008()){/*kiemKhach2008*/
       savePending(q);
       const lb=card.querySelector(".fuLoginBox");
@@ -986,7 +985,7 @@ function addFollowupCard(queNums,prevFu){
 function saveGuest(){if(syncToken2008())return;/*kiemKhach2008*/if(guestNoSave()){try{localStorage.removeItem("dhtl_guest_history");}catch(e){}return;}try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}renderGuestBox();}
 
 window.__dhAskReady2326=1;/*khachThuLuan2326*/$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t){var m=$("composerMsg");if(m){m.textContent="说一件心里纠结的事，然后点发送。/*kiemKhach1222-0928*/";m.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0101*/
-  if(!isCrisis(t)&&t.split(/\s+/).filter(Boolean).length<4){var m2=$("composerMsg");if(m2){m2.textContent="请再多说一点：什么事让你纠结、从什么时候、你在犹豫什么。说满一句话再点发送，老师紧贴你的事回答。";m2.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0905*/
+  if(!isCrisis(t)&&window.__dhCauNgan0711(t)){var m2=$("composerMsg");if(m2){m2.textContent="请再多说一点：什么事让你纠结、从什么时候、你在犹豫什么。说满一句话再点发送，老师紧贴你的事回答。";m2.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0905*/
   if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("老师在读你打的字。");}
   if(busy){setTalkStatus("老师正在回答，请稍等。");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};

@@ -222,7 +222,7 @@ body.kb .composer{bottom:0!important}
   
   <script>/*xamThieuQueNhaO2043: vao tu the Nha o thi loi nhac o canh o nhap, vi du nha o it du lieu thay vi du xin viec*/(function(){try{var sp=new URLSearchParams(location.search);var q=sp.get('hoi')||'';function hienNhaO2112(){var n=document.getElementById('nhaO2043');if(n)n.hidden=false;}/*doiC2112*/if(sp.get('chu-de')==='nha-o'||/nhà ở|your home|my home|房子/.test(q)){hienNhaO2112();var i=document.getElementById('input');if(i)i.placeholder='Ví dụ: Cửa chính nhà con hướng đông nam, con muốn hỏi cách bố trí phòng khách cho yên ấm.';}var i2=document.getElementById('input');if(i2)i2.addEventListener('input',function(){if(/nhà ở|cửa chính|hướng (đông|tây|nam|bắc)|bếp đối diện|căn hộ|phong thủy nhà/i.test(i2.value))hienNhaO2112();});/*doiC2112: nhac canh o ca khi dang go*/}catch(e){}})();</script>
   <p id="composerMsg" aria-live="polite"></p><script>/*khachThuLuan0018: khong bao gio gui native tai lai trang xoa loi ke; o trong bao loi tai cho; script chinh chua san sang thi giu loi ke va tu gui lai khi san sang; o ke tu cao theo chu (thay khachThuLuan2326)*/var __dhForm0018=document.getElementById("form"),__dhInput0018=document.getElementById("input"),__dhCho0018=0;
-function __dhMsg0018(t){var m=document.getElementById("composerMsg");if(m){m.style.color="#A33E22";m.textContent=t;}}
+function __dhMsg0018(t,ok){var m=document.getElementById("composerMsg");if(m){m.style.color=ok?"#173831":"#A33E22";m.textContent=t;}}window.__dhCauNgan0711=function(s){s=String(s||"").trim();var cjk=(s.match(/[\u3400-\u9fff\uf900-\ufaff]/g)||[]).length;if(cjk>=6)return false;return s.split(/\s+/).filter(Boolean).length<4;};/*hoiThay2Loi0711: cau Trung dem ky tu Han, khong dem dau cach*/
 function __dhGrow0018(){if(!__dhInput0018)return;__dhInput0018.style.height="auto";__dhInput0018.style.height=Math.min(__dhInput0018.scrollHeight,130)+"px";}
 if(__dhInput0018){__dhInput0018.addEventListener("input",function(){__dhGrow0018();__dhInput0018.style.border="";__dhInput0018.removeAttribute("aria-invalid");});}
 if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefault();
@@ -232,8 +232,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   if(__dhCho0018)return; __dhCho0018=1;
   __dhMsg0018("Thầy đang mở trang, con chờ một chút nhé. Lời con kể thầy giữ nguyên trong ô, lượt đầu miễn phí, con không mất điểm đâu.");
   var lan=0,hen=setInterval(function(){lan++;
-    if(window.__dhAskReady2326){clearInterval(hen);__dhCho0018=0;__dhMsg0018("");
-      if(__dhForm0018.requestSubmit)__dhForm0018.requestSubmit();else __dhForm0018.dispatchEvent(new Event("submit",{cancelable:true}));}
+    if(window.__dhAskReady2326){clearInterval(hen);__dhCho0018=0;__dhMsg0018("Trang sẵn sàng rồi con. Lời con kể vẫn nguyên trong ô, con đọc lại rồi bấm Gửi nhé.",1);/*hoiThay2Loi0711: khong tu gui, giu nhap ke ca ban vua sua, khach tu bam Gui*/}
     else if(lan>=48){clearInterval(hen);__dhCho0018=0;
       __dhMsg0018("Trang đang mở chậm con ạ. Lời con kể vẫn nguyên trong ô, con bấm Gửi lại giúp thầy nhé, lượt đầu miễn phí, con không mất điểm đâu.");}
   },250);
@@ -1357,7 +1356,7 @@ function addFollowupCard(queNums,prevFu){
     if(checking)return;
     q=(q||"").trim();
     if(isCrisis(q)){ask(q);return;}/*kiemKhach1458: khung hoang truoc trong/ngan*/
-    if(q.split(/\s+/).filter(Boolean).length<4){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent=q?"Con kể thêm giúp thầy nhé: điều gì trong việc này làm con băn khoăn nhất, kể đủ một câu rồi bấm Hỏi thầy thêm, thầy chưa trừ điểm của con.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.";fuText.style.border="3px solid #b3261e";fuText.setAttribute("aria-invalid","true");fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1458: trong/cau ngan vien do, chua qua xac nhan tru diem*/
+    if(window.__dhCauNgan0711(q)){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent=q?"Con kể thêm giúp thầy nhé: điều gì trong việc này làm con băn khoăn nhất, kể đủ một câu rồi bấm Hỏi thầy thêm, thầy chưa trừ điểm của con.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.";fuText.style.border="3px solid #b3261e";fuText.setAttribute("aria-invalid","true");fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});return;}/*kiemKhach1458: trong/cau ngan vien do, chua qua xac nhan tru diem*/
     if(!syncToken2008()){/*kiemKhach2008*/
       savePending(q);
       const lb=card.querySelector(".fuLoginBox");
@@ -1420,7 +1419,7 @@ function addFollowupCard(queNums,prevFu){
 function saveGuest(){if(syncToken2008())return;/*kiemKhach2008*/if(guestNoSave()){try{localStorage.removeItem("dhtl_guest_history");}catch(e){}return;}try{localStorage.setItem("dhtl_guest_history",JSON.stringify(history.slice(-40)));}catch(e){}renderGuestBox();}
 
 window.__dhAskReady2326=1;/*khachThuLuan2326*/$("form").onsubmit=e=>{e.preventDefault();unlockAudio();const t=input.value.trim();if(!t){var m=$("composerMsg");if(m){m.textContent="Con kể thầy nghe một điều đang vướng trong lòng nhé, rồi bấm Gửi.";m.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0101*/
-  if(!isCrisis(t)&&t.split(/\s+/).filter(Boolean).length<4){var m2=$("composerMsg");if(m2){m2.textContent="Con kể thêm giúp thầy nhé: việc gì đang làm con vướng, từ khi nào, con đang phân vân điều gì. Kể đủ một câu rồi bấm Gửi, thầy trả lời bám đúng việc của con.";m2.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0905*/
+  if(!isCrisis(t)&&window.__dhCauNgan0711(t)){var m2=$("composerMsg");if(m2){m2.textContent="Con kể thêm giúp thầy nhé: việc gì đang làm con vướng, từ khi nào, con đang phân vân điều gì. Kể đủ một câu rồi bấm Gửi, thầy trả lời bám đúng việc của con.";m2.style.color="#A33E22";}input.style.border="3px solid #b3261e";input.setAttribute("aria-invalid","true");input.focus();return;}/*kiemKhach0905*/
   if(typeof liveOn!=="undefined"&&liveOn){cleanupLive(!liveHadTurn);talkOn=false;talkUi();setTalkStatus("Thầy đọc chữ con gõ đây.");}
   if(busy){setTalkStatus("Thầy đang trả lời, con chờ thầy một chút nhé.");return;}
   input.value="";input.style.height="auto";$("chips").style.display="none";ask(t);};
