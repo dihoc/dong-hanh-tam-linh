@@ -109,17 +109,17 @@ function info(d,m,y){var lun=toLunar(d,m,y),yi=((lun.year-4)%60+60)%60,di=((jd(d
  var hanh=[["木","绿色","3, 8"],["木","绿色","3, 8"],["火","红色","2, 7"],["火","红色","2, 7"],["土","黄色、棕色","5, 0"],["土","黄色、棕色","5, 0"],["金","白色","4, 9"],["金","白色","4, 9"],["水","黑色、蓝色","1, 6"],["水","黑色、蓝色","1, 6"]][di%10];
  return{lun:lun,year:CAN[yi%10]+" "+CHI[yi%12],day:CAN[di%10]+" "+CHI[di%12],month:CAN[([2,4,6,8,0][yi%10%5]+lun.month-1)%10]+" "+CHI[(lun.month+1)%12],tiet:tk,gio:gio,hanh:hanh,huong:["东北","西北","西南","正南","东南","东北","西北","西南","正南","东南"][di%10],xung:CHI[(di%12+6)%12]}}
 function detail(clicked2138){if(clicked2138)document.getElementById("laDetail").dataset.done="1";/*khachThuLuan2138*/var i=info(sel.d,sel.m,sel.y),thu=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][new Date(sel.y,sel.m-1,sel.d).getDay()];
- document.getElementById("laDetail").innerHTML="<h2>"+thu+" "+sel.d+"/"+sel.m+"/"+sel.y+"</h2><p>农历 <strong>"+i.lun.day+" 月 "+i.lun.month+(i.lun.leap?"闰":"")+"，年 "+i.year+"</strong>"+(i.lun.day===15?" · <strong>农历十五</strong>":i.lun.day===1?" · <strong>农历初一</strong>":"")+"</p>"
+ document.getElementById("laDetail").innerHTML="<h2>"+thu+" "+sel.d+"/"+sel.m+"/"+sel.y+"</h2><p>农历 <strong>"+i.year+"年"+(i.lun.leap?"闰":"")+i.lun.month+"月"+i.lun.day+"日"+"</strong>"+(i.lun.day===15?" · <strong>农历十五</strong>":i.lun.day===1?" · <strong>农历初一</strong>":"")+"</p>"
  +"<div class='la-facts'><div class='la-fact'><small>日</small><strong>"+i.day+"</strong></div><div class='la-fact'><small>农历月</small><strong>"+i.month+"</strong></div><div class='la-fact'><small>节气</small><strong>"+i.tiet+"</strong></div><div class='la-fact'><small>出行方向</small><strong>"+i.huong+"</strong></div><div class='la-fact'><small>合色</small><strong>"+i.hanh[1]+"</strong></div><div class='la-fact'><small>幸运数字</small><strong>"+i.hanh[2]+"</strong></div></div>"
  +"<h3>今日吉时</h3><div class='la-hours'>"+i.gio.map(function(c){var s=(c*2+23)%24;return "<span>"+CHI[c]+" "+s+"h–"+((s+2)%24)+"h</span>"}).join("")+"</div>"
  +"<p>需留意的生肖： <strong>"+i.xung+"</strong>。把重要事安排在吉时，其余从容。</p>"}
-function render(){document.getElementById("laMonth").textContent="月 "+cur.m+" 年 "+cur.y;var _tb=document.getElementById("laToday");if(_tb)_tb.style.display=(cur.m===now.getMonth()+1&&cur.y===now.getFullYear()&&sel.d===now.getDate()&&sel.m===now.getMonth()+1&&sel.y===now.getFullYear())?"none":"block";/*kiemKhach1856*/
+function render(){document.getElementById("laMonth").textContent=cur.y+"年"+cur.m+"月"/*kiemKhach1223-2058*/;var _tb=document.getElementById("laToday");if(_tb)_tb.style.display=(cur.m===now.getMonth()+1&&cur.y===now.getFullYear()&&sel.d===now.getDate()&&sel.m===now.getMonth()+1&&sel.y===now.getFullYear())?"none":"block";/*kiemKhach1856*/
  var first=new Date(cur.y,cur.m-1,1),start=(first.getDay()+6)%7,days=new Date(cur.y,cur.m,0).getDate(),prev=new Date(cur.y,cur.m-1,0).getDate(),h="";
  for(var k=0;k<42;k++){var d,m=cur.m,y=cur.y,out=false;
   if(k<start){d=prev-start+k+1;m=cur.m-1;out=true}else if(k>=start+days){d=k-start-days+1;m=cur.m+1;out=true}else d=k-start+1;
   if(m<1){m=12;y--}if(m>12){m=1;y++}
   var lun=toLunar(d,m,y),today=d===now.getDate()&&m===now.getMonth()+1&&y===now.getFullYear(),isSel=d===sel.d&&m===sel.m&&y===sel.y;
-  h+="<button type='button' class='la-day"+(out?" out":"")+(today?" today":"")+(isSel?" sel":"")+(lun.day===15||lun.day===1?" ram":"")+"' data-d='"+d+"' data-m='"+m+"' data-y='"+y+"' aria-pressed='"+(isSel?"true":"false")+"' aria-label='日 "+d+" 月 "+m+" 年 "+y+"，农历 "+lun.day+" 月 "+lun.month+(lun.leap?"闰":"")+(today?"，今天":"")+"'><b>"+d+"</b><span>"+(lun.day===1?"1/"+lun.month+(lun.leap?"闰":""):lun.day)+"</span></button>"}
+  h+="<button type='button' class='la-day"+(out?" out":"")+(today?" today":"")+(isSel?" sel":"")+(lun.day===15||lun.day===1?" ram":"")+"' data-d='"+d+"' data-m='"+m+"' data-y='"+y+"' aria-pressed='"+(isSel?"true":"false")+"' aria-label='"+y+"年"+m+"月"+d+"日，农历 "+(lun.leap?"闰":"")+lun.month+"月"+lun.day+"日"+(today?"，今天":"")+"'><b>"+d+"</b><span>"+(lun.day===1?"1/"+lun.month+(lun.leap?"闰":""):lun.day)+"</span></button>"}
  document.getElementById("laGrid").innerHTML=h;
  document.querySelectorAll(".la-day").forEach(function(b){b.onclick=function(){sel={d:+b.dataset.d,m:+b.dataset.m,y:+b.dataset.y};cur={m:sel.m,y:sel.y};render();detail(1);var _da=document.getElementById("laNgayA");if(_da)_da.value=laIso2138(sel.d,sel.m,sel.y);/*khachThuLuan2138*/document.getElementById("laDetail").scrollIntoView({behavior:"smooth",block:"start"})}})}
 document.getElementById("laToday").onclick=function(){cur={y:now.getFullYear(),m:now.getMonth()+1};sel={d:now.getDate(),m:now.getMonth()+1,y:now.getFullYear()};render();detail(1)};/*kiemKhach1856 khachThuLuan2138*/
@@ -171,7 +171,7 @@ function laChot2138(matter,a,b,birthYear){
  var A=laScore2138(a.d,a.m,a.y,birthYear),B=laScore2138(b.d,b.m,b.y,birthYear);
  var pickA=A.score>=B.score,pick=pickA?A:B,other=pickA?B:A,pa=pickA?a:b,po=pickA?b:a;
  var thu=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
- function nm(x,p){return thu[new Date(p.y,p.m-1,p.d).getDay()]+" "+p.d+"/"+p.m+"/"+p.y+"（农历 "+x.info.lun.day+" 月 "+x.info.lun.month+")";}
+ function nm(x,p){return thu[new Date(p.y,p.m-1,p.d).getDay()]+" "+p.d+"/"+p.m+"/"+p.y+"（农历 "+x.info.lun.month+"月"+x.info.lun.day+"日"+")";}
  var lines=[];
  lines.push("<p><strong>老师定：你选方案 "+(pickA?"A":"B")+"，先选这一天 — "+nm(pick,pa)+".</strong> "+nm(other,po)+" 你留作备选。</p>");
  lines.push("<p>老师定的日子有 "+pick.why.join("; ")+"。备选日子有 "+other.why.join("; ")+"."+(A.score===B.score?" 两天节奏相当，所以老师定较早的一天，让你在期限前先稳住事情，不要等到临近期限才决定。":"")+"</p>");
@@ -221,7 +221,7 @@ function laIso2138(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).p
   out.scrollIntoView({behavior:"smooth",block:"start"});};
  document.getElementById("laAsk").addEventListener("click",function(ev){
   var i=info(sel.d,sel.m,sel.y);
-  var draft="老师，我正在看农历日期 "+sel.d+"/"+sel.m+"/"+sel.y+"（农历 "+i.lun.day+" 月 "+i.lun.month+"，年 "+i.year+"，日 "+i.day+"）。"
+  var draft="老师，我正在看农历日期 "+sel.d+"/"+sel.m+"/"+sel.y+"（农历 "+i.year+"年"+i.lun.month+"月"+i.lun.day+"日，"+i.day+"日"+"）。"
    +(ke.value.trim()?"我正在权衡的事： "+ke.value.trim()+" ":"我还没说具体的事。 ")
    +(!out.hidden?"农历黄历页上的定日结论： "+out.textContent.replace(/\s+/g," ").trim()+" ":"")
    +"请老师解读我该先定哪个方案、唯一什么条件让老师改定案、什么信号说明解读错了？";
