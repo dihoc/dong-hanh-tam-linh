@@ -672,7 +672,7 @@ function dhAssertQue95(text,ctx){
  if(ctx.chot==="B"&&ctx.gop>ctx.muc){
   if(_dk.indexOf("số tiền "+ctx.gopTxt+" triệu con bỏ ra")>=0)v.push("dieu-kien-B-so-cu");
   if(_dk.indexOf(ctx.mucTxt+" triệu con bỏ ra")<0)v.push("dieu-kien-B-thieu-so-moi");
-  if(ctx.huaMoiTxt&&_dk.indexOf(ctx.huaMoiTxt+" triệu mỗi tháng")<0)v.push("dieu-kien-B-thieu-muc-chia-moi");
+  if(ctx.huaMoiTxt&&_dk.indexOf(ctx.huaMoiTxt+" triệu "+(ctx.huaKyTxt||"mỗi tháng"))<0)v.push("dieu-kien-B-thieu-muc-chia-moi");/*hoanVon1442 assert dung ky ke*/
  }
  if((x.match(/Thầy chốt:/g)||[]).length!==1)v.push("mot-chot");
  if((x.match(/Điều kiện duy nhất/g)||[]).length!==1)v.push("mot-dieu-kien");
@@ -719,6 +719,7 @@ function dhTheQue95(kind,story,que,nums,cast){
  var fmt=c.fmt,ben=c.ben,han=c.han,moc=c.moc,giayTxt=c.giayTxt,chot=c.chot;
  que=dhQueDu95(kind,que,nums,cast);
  var m=dhQuePara95(kind,c,que,nums,cast);if(!m||!m.para)return null;
+ if(c.huaPeriod==="once"&&c.hua>=c.gop)m.para+=" Khoản hứa "+c.huaNhan+" "+fmt(c.hua)+" triệu một lần không phải tiền mỗi tháng; nhận đủ một lần ấy là hoàn đủ vốn góp, không cộng dồn theo tháng.";/*hoanVon1442*/
  var opening=(c.ten?c.ten+", ":"")+"thầy đọc quẻ cho việc "+c.viec+".";
  var summary="Thầy tóm tắt cho con: Thầy chốt đường "+chot+" trước; quẻ "+(que.chu.ten||"")+" soi việc này ở mục dưới đây, phần quyết định nằm ở khoản "+fmt(c.gop)+" triệu so với khoản dành "+fmt(c.danh)+" triệu con đã kể.";
  var p2=c.gop>c.muc
@@ -743,7 +744,7 @@ function dhTheQue95(kind,story,que,nums,cast){
  var paras=[c.p1,m.para,p2,doi,dau,viecTxt];
  var ctx={kind:kind,story:c.story,chot:chot,ten:c.ten,ben:ben,han:han,giay:c.giay,ngayNhac:c.ngayNhac,
   gop:c.gop,muc:c.muc,danh:c.danh,conLai:c.conLai,viec:c.viec,gopTxt:c.gopTxt,mucTxt:c.mucTxt,
-  conLaiTxt:c.conLaiTxt,duPhongMoiTxt:c.duPhongMoiTxt,huaMoiTxt:c.huaMoiTxt,modelPara:m.para};
+  conLaiTxt:c.conLaiTxt,duPhongMoiTxt:c.duPhongMoiTxt,huaMoiTxt:c.huaMoiTxt,huaKyTxt:c.huaKy,modelPara:m.para};/*hoanVon1442*/
  if(m.extra)Object.keys(m.extra).forEach(function(k){ctx[k]=m.extra[k];});
  var full=[opening,summary].concat(paras).concat([closing,question]).join("\n\n");
  var viol=dhAssertQue95(full,ctx);
@@ -1153,4 +1154,4 @@ form.addEventListener("submit",function(e){
 
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
 <script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot-->
-<script src="dai-tu.js?v=20261223hoanVon1418" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach1405*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body></html>
+<script src="dai-tu.js?v=20261223hoanVon1442" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach1405*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem.html#nap-diem">Nạp điểm</a><!--fixToanBo2121--></body></html>

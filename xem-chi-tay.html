@@ -890,7 +890,7 @@ try{
 <script src="ui.js?v=20261223admin0639" data-base="" defer></script>
 
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261223khachThuLuan1358v3" defer></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/
+<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261223hoanVon1442" defer></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile");if(!need||!go)return;
 function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length&&go.dataset.imgReady1637==="1",msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người/.test(msg.textContent||"");need.textContent=ban&&coAnh?"Ảnh của con vẫn sẵn sàng rồi, thầy đang bận xem cho nhiều người. Con chờ hết giây trên nút rồi bấm xem lại giúp thầy nhé, chưa trừ điểm đâu.":coAnh?"Ảnh của con sẵn sàng rồi. Con bấm nút xem ngay trên dòng này giúp thầy nhé.":"Con chỉ cần chọn ảnh bàn tay giúp thầy nhé, xong nút xem ngay trên dòng này sẽ mở cho con bấm. Hai ô tay và nam hay nữ con trả lời thêm nếu muốn, không bắt buộc.";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});

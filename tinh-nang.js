@@ -554,6 +554,7 @@ function dhTheTinhNang95(kind,story,extra){
  var fmt=c.fmt,ben=c.ben,han=c.han,moc=c.moc,giayTxt=c.giayTxt,chot=c.chot;
  var m=kind==="hieucon"?dhHieuConPara95(c,extra):dhTinhNangPara95(kind,c,extra);
  if(!m||!m.para)return null;
+ if(c.huaMotLanDu)m.para+=" Khoản hứa "+c.huaNhan+" "+fmt(c.hua)+" triệu một lần không phải tiền mỗi tháng; nhận đủ một lần ấy là hoàn đủ vốn góp, không cộng dồn theo tháng."/*hoanVon1442*/;
  var tenMo=c.ten?c.ten+", ":"";
  var moKind={hom:"thầy xem nhịp hôm nay cho việc ",van:"thầy xem nhịp năm 2027 cho việc ",doi:"thầy đối chiếu những năm đã sống rồi soi việc trước mắt là ",checkin:"thầy nghe cảm xúc hôm nay rồi soi việc ",nhatky:"thầy đọc dòng nhật ký hôm nay rồi soi việc ",hieucon:"thầy xem việc học của "}[kind]||"thầy soi việc ";
  var opening=tenMo+moKind+(kind==="hieucon"?c.ten+" cùng "+ben:c.viec+" cùng "+ben)+".";

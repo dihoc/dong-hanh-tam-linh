@@ -522,6 +522,7 @@ function dhTheKyTu95(kind,story,extra){
  var fmt=c.fmt,ben=c.ben,han=c.han,moc=c.moc,giayTxt=c.giayTxt,chot=c.chot;
  
  var m=dhKyTuPara95(kind,c,extra);if(!m||!m.para)return null;
+ if(c.huaMotLanDu)m.para+=" Khoản hứa "+c.huaNhan+" "+fmt(c.hua)+" triệu một lần không phải tiền mỗi tháng; nhận đủ một lần ấy là hoàn đủ vốn góp, không cộng dồn theo tháng."/*hoanVon1442*/;
  var opening=(c.ten?c.ten+", ":"")+(kind==="ky"?"thầy lập bàn theo giờ con hỏi cho việc ":kind==="daivan"?"thầy đọc nhịp mười năm và nhịp từng năm cho việc ":"thầy đọc lá số cho việc ")+c.viec+".";
  var summary="Thầy tóm tắt cho con: Thầy chốt đường "+chot+" trước; "+(kind==="ky"?"bàn lập theo giờ con hỏi":kind==="daivan"?"nhịp mười năm và nhịp từng năm":"lá số của con")+" soi việc này ở mục dưới đây, phần quyết định nằm ở khoản "+fmt(c.gop)+" triệu so với khoản dành "+fmt(c.danh)+" triệu con đã kể.";
  var p2=c.gop>c.muc
