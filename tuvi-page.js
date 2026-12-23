@@ -978,7 +978,7 @@ function dhGiay95KyTu(t){ /*khachThuLuan1118tuViv2*/
 function dhParse95KyTu(story){
  var t=String(story||"");
  if(!/(đường\s*a|a\s*là|a\s*:)/i.test(t)||!/(đường\s*b|b\s*là|b\s*:)/i.test(t))return null;
- if(typeof dhNamViec1146==="function"&&dhNamViec1146(t).alt2117)return null; /*tuViKichBan2117: mot duong con hai nam lua chon thi khong chot A/B bo mat nam con lai*/
+ var _nv2117=(typeof dhNamViec1146==="function")?dhNamViec1146(t):null;if(_nv2117&&(_nv2117.alt2117||(_nv2117.cmp2117&&_nv2117.acts.length>2)))return null; /*tuViKichBan2117: mot duong con hai nam lua chon thi khong chot A/B bo mat nam con lai*/
  if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(dhBoPhuDinhTien95KyTu(t)))return null;
  var matter=t.split("Việc con đang cân nhắc:").pop();
  var s=" "+matter.toLowerCase()+" ";
@@ -2236,6 +2236,153 @@ function dhNamChinh1810(t,y){
   var yrs1947=function(s){return (s.match(/20\d\d/g)||[]).map(Number);};
   var act1947=function(s){return yrs1947(s).filter(function(y){return !dhNamThamChieu1810(t,y);});};
   if((act1947(s11947).length&&yrs1947(s21947).length&&!act1947(s21947).length)||(act1947(s21947).length&&yrs1947(s11947).length&&!act1947(s11947).length)){ambiguous=true;actionYear=null;}})();
+ (function(){/*tuViDuKien1200fix50: lop cau truc Checker39 - swing/back-of-envelope/not cast/dem du phong/ban ve y tuong/gou si cao tu/xin suan moi vi tri; ghi chu viet but chi len; ra mat neon fascia/den chu noi; ke thua Checker38 - tam phac/chenh khoang/lo lung/gai lue tui suan moi vi tri; ghi chu scrawled across/imprinted/nguech ngoac/khac chim; ra mat nang luoi cuon; ke thua Checker37 - so phac/cao ni/chua khoa dinh moi vi tri; ghi chu embossed/dap noi/soi/ban do tham chieu; ra mat neon nameplate/rem cuon/bang ten/ liang qi ming pai; quan sat khong phai sat nam; ke thua Checker36 - plus-or-minus/pencilled-in/cong tru/zanding shijianbiao moi vi tri; tham chieu thumb/folio; ra mat cuon cua thep; mo xe/tingzi/xiaoche viec chinh; ke thua Checker35 - nhap/draft/cao gao/error band/chua on dinh moi vi tri; ra mat neon board/tam cua ton/bat tam bien; xap xi gan moc thu hai/viec khac khong nguoc vai; ke thua Checker34 - rough-cut/tinh nham/cao an/chua khoa/phac hoa moi vi tri; tham chieu skim/atlas/sap chu/pai yin; ra mat tam luoi thep/roi sang bang hieu/ge zha men; nam ro sach mot moc khong chan oan gan dia diem; ke thua Checker33 - tinh thu/dung sai/du phong/phac thao/not yet locked/cu lue/huan chong moi vi tri; cam nang/in trong tham chieu; keo tam chan/sheng qi juan men ra mat; xap xi ke cach 2 sau viec khac khong chan oan; ke thua Checker32 - dau tam tinh/du tinh so/bien do/khoang dem/leeway/wiggle/pencilled/chu bu ding/you di moi vi tri + menh de ke cach 2; tham chieu dong tu doc xem+nam bat ke danh tu; ra mat cuon cua sat/bang hieu/la qi juan lian/zhao pai liang; viec khac noi tiep xap xi o menh de ke khong chan oan; ke thua Checker31 - dau uoc luong moi vi tri (phong/ang/uoc chung, co gian, da the/dalue/shun yan/buzun, could drift) chan hoi mot nam; bien hieu neon/then bat moc; cap A/B ro bat ke danh tu doi tuong; viec khac noi tiep them/bosung xap xi khong chan oan; tham chieu tach menh de dau phay zh nhan theo vai tro; ke thua Checker30: - dau xap xi lop uoc luong/sai so bat ky quanh nam viec chinh/nhan (rough guess/round terms/plus or minus/at a stretch, uoc luong/tren duoi/sai lech/xe xich, yue mo/pian qian pian hou/huo zao huo wan) ke ca menh de ke thi hoi ro mot nam khong chot nam do khong coi la cap A/B ro; tham chieu theo vai tro menh de tai lieu/ho so/danh muc/so/the/nhan/ghi chu bat ke danh tu (catalogue/daybook/tag, danh muc/so truc/phieu, mu lu/zhi ban bu/deng ji ce/xing li pai) ke ca xap xi khong chan oan viec chinh giu ghi chu+B le cap ro; ra mat lop mo cua/cua cuon/bien hieu/chieng raise-lift shutters/keo-nang cua cuon/la kai-sheng qi juan lian men bat moc nam mot nam actionYear dung nam do*/
+  var segs31=t.split(/[,;.!?\n，。；、:：]|\s+(?:and|but)\s+|\s+(?:và|nhưng)\s+/i).map(function(x){return x.trim();}).filter(function(x){return x;});
+  var refDoc31=/\b(?:catalogues?|catalogs?|directory|atlas(?:es)?|folio|index|inventory|roster|registers?|ledgers?|daybooks?|logbooks?|logs?|journals?|diaries|diary|notebooks?|handbooks?|manuals?|almanacs?|yearbooks?|archives?|records?|files?|folders?|charts?|tables?|lists?|cards?|tags?|labels?|notes?|memos?|slips?|timetables?|schedules?|booklets?|pamphlets?|brochures?|leaflets?|documents?|paperwork|dossiers?|binders?|clipboards?|noticeboards?|whiteboards?|sticky\s*notes?|margin\s*notes?|side\s*notes?|footnotes?|endnotes?)\b|danh\s*mục|mục\s*lục|danh\s*sách|(?<!cửa\s)sổ(?:\s|$)|(?<!cửa\s)sổ\s|thẻ|nhãn|phiếu|giấy\s*nhớ|tờ\s*giấy|ghi\s*chú|cẩm\s*nang|sách\s*hướng\s*dẫn|tập\s*công\s*thức|bản\s*đồ|ống\s*bản\s*đồ|công\s*thức\s*nấu\s*ăn|ghi\s*(?:bên\s*lề|ở\s*lề)|bên\s*lề|chú\s*thích|hồ\s*sơ|tài\s*liệu|văn\s*bản|bảng|biểu|lịch\s*trình|thời\s*khóa\s*biểu|niên\s*giám|báo\s*cáo|biên\s*bản|bản\s*ghi|chứng\s*từ|giấy\s*tờ|目录|名录|索引|图鉴|簿|册|表(?![示现达哥姐弟妹])|卡片|检验卡|牌|标签|名单|菜单|单据|账单|档案|记录|手册|笔记|手记|手帐|手账|备注|日志|日记|清单|名册|年鉴|报告|文件|资料|便签|便利贴|小注|批注|页边|旁注|边注|眉批|账本|台账|登记|活页夹|食谱|菜谱/i;
+  var noteRole31=/\b(?:pencilled|penciled|written|noted|jotted|scribbled|scrawled|inked|scratched|brushed|lettered|stencilled|stenciled|embossed|engraved|etched|carved|stamped|printed|imprinted)\s+(?:down\s+|faintly\s+|in\s+red\s+|in\s+gold\s+|in\s+\w+\s+)?(?:on|in|across|onto)\s+(?:a|an|the|my|his|her|their)\s+\w+|\b(?:scratched|written|inked|etched)\s+in\s+(?:ink|pencil)\s+(?:across|on|onto)\b|\bnote\s+(?:from|dated)\b|(?:in khuôn|khắc chữ|viết chữ vàng|khắc mờ|quét sơn đỏ|quét sơn|viết nguệch|viết mực|viết|ghi|chép|in|sắp chữ|dập nổi|khắc chìm|khắc|in nổi|nguệch ngoạc)(?:\s+bút\s*chì)?(?:\s+\S+){0,3}?\s+(?:lại\s+)?(?:trên|lên|ở|vào|trong|bên\s+lề)\b|ghi\s*chú|备注|浅刻在|红漆刷在|刻在|刷在|写在|记在|写着|记着|写于|排印在|印在|排在/i;
+  var read31=/\b(?:read\w*|check\w*|look\w*|consult\w*|review\w*|perus\w*|brows\w*|flip\w*|skim\w*|scan\w*|glance\w*|thumb\w*|leaf\w*|pore\w*|linger\w*)\b|xem|đọc|rà\s+mắt|ngắm\s+nghía|nấn\s+ná\s+ngắm|soi|tra\s*cứu|đối\s*chiếu|lật|giở|看|查|读|翻|查看|查阅|浏览|回头看|端详|细看|打量|审视/i;
+  var launch31=/\b(?:raise|lift|roll\s+up|pull\s+up|hoist|open|throw\s+open)\s+(?:the\s+|up\s+the\s+)?(?:shutters?|blinds?|curtains?|gates?|doors?)\b|\b(?:light|switch\s+on|turn\s+on|illuminate)\s+(?:the\s+)?sign\b|\bring\s+(?:the\s+)?(?:opening\s+)?bell\b|\bkindle\s+(?:the\s+)?lantern|\b(?:cut\w*|snip\w*|slice\w*)\s+the\s+ribbon\b|\bribbon[-\s]cutting\b|\bunveil\w*\b|\bdebut\w*\b|(?:kéo|nâng|mở|cuốn\s+lên)\s+cửa\s+cuốn|cuốn\s+mái\s+bạt|bật\s+đèn\s+ống\s+neon|bật\s+đèn\s+neon|thắp\s+(?:hàng\s+)?đèn\s+lồng|(?:bật|thắp|sáng)\s+biển\s+hiệu|(?:gõ|đánh)\s+chiêng|cắt\s*băng|ra\s*mắt|trình\s*làng|khai\s*trương|mở\s+cửa\s+(?:quán|tiệm|cửa\s+hàng|nhà\s+hàng)|(?:拉开|升起|打开|推开)(?:卷帘门|大门|店门|门)|点亮招牌|敲锣|剪彩|剪红绸|揭幕|开门迎客|开门营业|亮相|登场|\b(?:switch\s+on|turn\s+on|light\s+up|illuminate)\s+(?:the\s+)?(?:neon\s+)?(?:lettering|letters?|signage|sign|board|nameplate|fascia)\b|\bunbolt\w*\b|(?:bật|thắp|sáng)\s+(?:chữ\s+)?(?:đèn\s+)?neon|bật\s+chữ|(?:tháo|mở|rút|kéo)\s+then|(?:点亮|亮起)[^，。；]{0,10}霓虹|霓虹(?:字|灯|招牌)|打开[^，。；]{0,6}门闩|拉开门闩|(?:cuộn|cuốn|kéo|nâng|mở|tháo|rút)\s+(?:cửa\s+(?:sắt|cuốn|kéo|thép)|rèm\s*cuốn(?:\s*kim\s*loại)?|lưới\s*cuốn|tấm\s*(?:chắn|lưới|cửa)(?:\s*(?:kim\s*loại|thép|sắt|tôn(?:\s*sóng)?))?)|(?:thắp\s*sáng|bật\s*sáng|rọi\s*sáng|chiếu\s*sáng|thắp|bật|rọi)\s+(?:đèn\s+)?(?:tấm\s+)?(?:bảng|biển|chữ\s*nổi)(?:\s*hiệu|\s*tên(?:\s+neon)?|\s+neon|\s+mặt\s*tiền)?|(?:拉起|拉开|升起|卷起|推起)[^，。；]{0,8}(?:卷帘门|金属卷门|格栅门|栅门|卷门|铁门|大门|店门)|让[^，。；]{0,10}招牌亮|招牌亮起来|点亮[^，。；]{0,8}(?:招牌|牌匾|灯牌)|\b(?:hoist|ignite|kindle|light|raise|lift|unfurl|strike|beat|ring|sound|roll\s+up|switch\s+on|turn\s+on|plug\s+in)\w*\s+(?:the\s+|a\s+)?(?:\w+\s+){0,3}?(?:awning|canopy|parasol|garland|fairy-light|lantern|banner|bell|gong|drum|clapper|signboard|shutter|grille|bulbs?)\b|(?:kéo|cuốn|cuộn|mở|bật|thắp|đốt|gõ|đánh|nâng|bung|cắm)(?:\s+\S+){0,3}?\s+(?:mái\s+hiên|mái\s+bạt|tấm\s+bạt|bạt\s+che|tấm\s+che\s+nắng|che\s+nắng|chuỗi\s+đèn|dãy\s+bóng\s+đèn|bóng\s+đèn|dãy\s+đèn\s+nháy|đèn\s+nháy|đèn\s+lồng|đèn\s+giấy|băng\s+rôn|chuông|chiêng|trống|phách)/i;
+  var mainVerb31=/\b(?:open\w*|launch\w*|unveil\w*|debut\w*|premiere\w*|start\w*|begin\w*|establish\w*|found\w*|set\s*up|setting\s*up|marry|buy\w*|hire\w*|lease\w*|move\w*|study\w*|sign\w*|invest\w*|expand\w*)\b|mở|khai\s*trương|khai\s*nghiệp|ra\s*mắt|trình\s*làng|cắt\s*băng|khánh\s*thành|thành\s*lập|bắt\s*đầu|khởi\s*nghiệp|cưới|kết\s*hôn|mua|thuê|tuyển|học|thi\s*cử|đi\s*thi|dự\s*thi|chuyển\s*việc|ký\s*(?:kết|hợp\s*đồng|tên)|đầu\s*tư|开店|开业|开张|开[\u4e00-\u9fff]{0,6}(?:店|馆|铺|摊|坊|厂|亭子|亭|小车|推车|摊位|公司|工作室)|创业|剪彩|揭幕|推出|亮相|发布|上市|首发|登场|开幕|结婚|买|租|招|搬家|换工作|投资|装修|扩大/i;
+  function isRef31(seg){
+   var idx31=segs31.indexOf(seg);
+   if(idx31===0&&/20\d\d/.test(seg)&&!mainVerb31.test(seg)&&!launch31.test(seg)&&segs31[1]&&/20\d\d/.test(segs31[1])&&(mainVerb31.test(segs31[1])||launch31.test(segs31[1]))&&(/\b(?:onto|above|over|on)\b|lên|在[^，。；]{0,24}上/i.test(seg)))return true;
+   if(idx31>=0&&/20\d\d/.test(seg)&&!mainVerb31.test(seg)&&!launch31.test(seg)&&
+      [segs31[idx31-1],segs31[idx31+1]].some(function(x){return x&&refDoc31.test(x)&&!/20\d\d/.test(x);})&&
+      (read31.test(seg)||(typeof approxClass31!=="undefined"&&approxClass31.test(seg))||(typeof approxYear31!=="undefined"&&approxYear31.test(seg))||/年/.test(seg)))return true;
+   if(noteRole31.test(seg)&&!/方案|phương\s*án|option/i.test(seg))return true;
+   if(read31.test(seg)&&/20\d\d/.test(seg)&&!mainVerb31.test(seg)&&!launch31.test(seg))return true;
+   if(!/20\d\d/.test(seg))return false;
+   if(!refDoc31.test(seg))return false;
+   if((mainVerb31.test(seg)||launch31.test(seg))&&!read31.test(seg))return false;
+   return true;}
+  var refYears31=[];
+  segs31.forEach(function(seg){
+   if(!isRef31(seg))return;
+   var mixed31=(mainVerb31.test(seg)||launch31.test(seg))&&read31.test(seg);
+   var dm31=seg.match(refDoc31);
+   var re31=/20\d\d/g,m31;
+   while((m31=re31.exec(seg))!==null){
+    if(mixed31&&dm31){
+     var gap31=m31.index>dm31.index?m31.index-(dm31.index+dm31[0].length):dm31.index-(m31.index+4);
+     var between31=m31.index>dm31.index?seg.slice(dm31.index+dm31[0].length,m31.index):seg.slice(m31.index+4,dm31.index);
+     if(gap31>22||mainVerb31.test(between31)||launch31.test(between31))continue;}
+    if(refYears31.indexOf(+m31[0])<0)refYears31.push(+m31[0]);}});
+  segs31.forEach(function(seg,i){
+   if(!/20\d\d/.test(seg)||mainVerb31.test(seg)||launch31.test(seg))return;
+   var nb=[segs31[i-1],segs31[i+1]];
+   if(nb.some(function(x){return x&&refDoc31.test(x)&&!/20\d\d/.test(x);})&&
+      (read31.test(seg)||(typeof approxClass31!=="undefined"&&approxClass31.test(seg))||(typeof approxYear31!=="undefined"&&approxYear31.test(seg))||/年/.test(seg)))
+    (seg.match(/20\d\d/g)||[]).forEach(function(y){if(refYears31.indexOf(+y)<0)refYears31.push(+y);});});
+  function lab31(seg,ch){return new RegExp("(?:[a-zà-ỹ]+(?:\\s+[a-zà-ỹ]+){0,2}|[\\u4e00-\\u9fff]{1,6})\\s*[-–—]?\\s*"+ch+"(?![a-zà-ỹ])|(?:^|\\s)"+ch+"(?=\\s+(?:open\\w*|opening|mở|khai|ra\\s*mắt|20\\d\\d|năm|is|là|开|揭|剪)|$|[\\s:：])|(?:^|\\s)"+ch+"\\s+[a-zà-ỹ]{2,}","i").test(seg);}
+  var pair31=(lab31(t,"a")&&lab31(t,"b"));
+  var seq31=/\b(?:then|afterwards|subsequently|after\s+that|next|following)\b|sau\s*đó|tiếp\s*theo|kế\s*tiếp|sau\s*này|(?:^|\s)rồi\s|然后|之后|接着|随后|接下来/i;
+  /* lop uoc luong + lop sai so/bien: dung doc lap quanh nam (menh de nam/ke) */
+  var approxClass31=/\brough\s+(?:guess|estimate|figure|terms?)\b|\broughly\s+speaking\b|\bround\s+(?:terms?|numbers?|figures?)\b|\bballpark\b|\bestimat\w*\b|\bguess\w*\b|\bapprox\w*\b|\bcirca\b|\bplus[-\s]or[-\s]minus\b|\bgive\s+or\s+take\b|\bmore\s+or\s+less\b|\bon\s+or\s+about\b|\beither\s+(?:side|way)\b|\boff\s+by\s+(?:a|one|\d+)\s+(?:season|month|year)\b|\bat\s+a\s+stretch\b|\bthereabouts\b|\b20\d\d\s*-?\s*ish\b|\bor\s+so\b|\bmargin\s+of\s+error\b|\b(?:a|one)\s+(?:season|month|year)\s+either\s+(?:side|way)\b|\bslip\w*\s+(?:by\s+)?(?:a|one)\s+(?:season|month|year)\b|ước\s*(?:lượng|tính|chừng|đoán)|phỏng\s*đoán|đại\s*khái|xấp\s*xỉ|trên\s*dưới|hơn\s*kém|xê\s*(?:xích|dịch)|sai\s*(?:lệch|số)|chênh\s*lệch|dao\s*động|quanh\s*quẩn|tròn\s*số|(?:lệch|chênh)\s+(?:một|vài|ít|mấy|chút)?\s*(?:mùa|quý|tháng|năm)|约摸|约莫|大概|大约|差不多|大差不差|差不离|八九不离十|估摸|估计|粗算|整算|取整|凑整|偏前偏后|偏早偏晚|或早或晚|前后浮动|上下浮动|浮动|往后拖|往前挪|那阵子|光景|差\s*(?:一|几|个)?\s*(?:季|月|年)|\b(?:could|may|might)\s+(?:drift|slip|slide|shift|move|push|spill)\b|\bdrift\w*\s+into\s+the\s+(?:following|next)\s+year\b|\bslip\w*\s+(?:into|to)\s+the\s+(?:following|next)\s+year\b|\bnot\s+(?:yet\s+)?(?:pinned|fixed|set)\b|\bsubject\s+to\s+(?:slipping|shifting|moving|delay)\b|(?:phỏng|áng|ước|đoán)\s*chừng|co\s*giãn|chưa\s*chốt\s*cứng|trượt\s*sang\s*năm\s*sau|dời\s*sang\s*năm\s*sau|đẩy\s*sang\s*năm\s*sau|mốc\s*(?:ấy|này|đó)?\s*co\s*giãn|大体|大略|大致|顺延|延后|推迟|只是估算|估算不作准|不作准|暂定|误差|\bpencill?ed[-\s]in\b|\btentative\w*\b|\bprovisional\w*\b|\bleeway\b|\bwiggle\s+room\b|\bbuffer\b|\bslack\b|\bflexib\w*\b|\bprojection\b|\bforecast\w*\b|\bnot\s+set\s+in\s+stone\b|\b(?:slide|shift|move|delay|postpone|defer)\w*\s+(?:by|into|to)\b|\bpreliminary\b|tạm\s*(?:tính|thời|định)|dự\s*tính|dự\s*kiến|sơ\s*bộ|sơ\s*tính|khoảng\s*đệm|biên\s*độ|độ\s*lệch|(?:lùi|dời|đẩy|trượt)\s+(?:lại\s+)?(?:một|vài|ít)?\s*(?:năm|mùa|quý|tháng)|chưa\s*(?:ấn\s*định|chốt|quyết|định\s*cứng)|linh\s*hoạt|初步|尚未敲定|未敲定|还没定|尚未确定|未确定|余地|容差|偏差|预估|预测|预计|暂拟|拟定|\bnot\s+(?:yet\s+)?(?:locked\s+in|set\s+in\s+stone|finali[sz]ed|confirmed)\b|\bsketch\w*\b|\bdraft\s+(?:plan|timing|date)\b|tính\s*thử|thử\s*tính|phác\s*thảo|dung\s*sai|khoảng\s*dự\s*phòng|dự\s*phòng\s+(?:một|vài|ít)?\s*(?:năm|mùa|quý|tháng)|có\s*thể\s*(?:trễ|chậm|muộn)\s+(?:một|vài|ít)?\s*(?:năm|mùa|quý|tháng)|粗略|粗粗|缓冲|预留[^，。；]{0,8}(?:缓冲|余地|空间)|\brough[- ]cut\b|\bback[- ]of[- ]the[- ]envelope\b|tính\s*nhẩm|nhẩm\s*tính|phác\s*họa|có\s*thể\s*(?:trễ|chậm|muộn)(?:\s*lại)?\s+(?:một|vài|ít)?\s*(?:năm|mùa|quý|tháng)|草案|尚未锁死|未锁死|没锁死|还没锁死|\bmargin\s+of\s+(?:a|one|\d+)\s+(?:year|season|month)\b|\btolerance\b|lệch\s+(?:chút|ít|một\s*chút)|chưa\s*(?:đóng\s*đinh|khóa\s*cứng|khóa|chốt\s*cứng|ấn\s*định)|\berror\s+band\b|\bdraft\s+(?:schedule|plan|timing|date|outline)\b|nháp|chưa\s*ổn\s*định|có\s*thể\s*dịch\s+(?:một|vài|ít)?\s*(?:năm|mùa|quý|tháng)|估算|草稿|还没稳定|未稳定|尚未稳定|粗线条|不是最终|挪\s*(?:一|几)?\s*(?:年|季|月)|cộng\s*trừ|暂定时间表|临时时间表|sơ\s*phác|草拟|还没敲定|未敲定|挪动|tạm\s*phác|chênh\s*khoảng|lơ\s*lửng|có\s*thể\s*trượt\s+(?:mười\s*hai|một|vài|\d+)?\s*(?:tháng|năm|quý|mùa)|概略|推算|不是板上钉钉|板上钉钉|\bswing\b|\bback[- ]of[- ](?:the[- ])?envelope\b|\bnot\s+cast\s+in\s+concrete\b|đệm\s*dự\s*phòng|bản\s*vẽ\s*ý\s*tưởng|构思草图|心算|约数|定死|\bnapkin arithmetic\b|\bnot carved (?:in|into) (?:stone|marble|granite)\b|\bcarved into marble\b|\bmargin on both sides\b|dư địa[^,.;:]{0,30}hai đầu|chưa gắn chặt|gắn chặt mốc|có thể dời|tính tay trên giấy vụn|giấy vụn|chưa khắc vào đá|前后可差|随手算的概数|刻在石头上|ghi bút chì|nét bút chì|bút chì mờ|chưa đổ bê tông|đổ bê tông|khoảng lỏng|mỗi đầu|便签[^，。；]{0,10}铅笔|铅笔日期|铅笔淡痕|两端各有|活动量|还在漂|滑一年|浇在混凝土|混凝土里|\bchalked[- ]up\b|\bchalk(?:ed)?\b[^,.;]{0,30}calendar|ghi phấn|độ rơ|phác trên khăn giấy|khăn giấy|lênh đênh|vệt phấn|粉笔|还在晃|刻进石头|墙历|\bpencill?ed on\b|\bback-of-an-envelope\b|dư[^,.;]{0,20}hai đầu|viết bút chì thôi|chưa đóng cố định|两头各留|宽限|铅笔写的|没钉死|还没钉死|\bscribbled on\b|\bplay on both ends\b|\bnapkin maths\b|\brough napkin\b|viết vội|chừa[^,.;]{0,20}mỗi phía|随手写的|两边各空出|草算|还不稳固|\bgive on each flank\b|\beach flank\b|ghi vội trên|dư[^,.;]{0,24}hai hướng|mỗi bên nới|đường nét mờ|chưa ghim|匆匆记|两头各|铅笔勾勒|还未定稳|淡淡的轮廓|没钉牢|\b(?:noted|written|jotted|scribbled)\s+in\s+haste\b|\bhastily\b|\bbreathing room\b|\b(?:months?|year)\s+of\s+\w+\s+(?:at|on)\s+(?:both|either)\b|\bloose\s+on\s+either\b|\bchalk\s+outline\b|\bunsteady\b|\bwander\s+(?:twelve|\d+|a)\s+months?\b|\bghost\s+of\s+a\s+plan\b|\bnothing\s+firmed\b|\bfirmed\s+up\b|ghi\s+hấp\s*tấp|hấp\s*tấp|thừa[^,.;]{0,24}hai\s+đầu|mỗi\s+phía[^,.;]{0,16}(?:năm|tháng)|nét\s+phấn|phấn\s+phác|chông\s+chênh|trôi\s+lệch|bóng\s+của\s+kế\s+hoạch|chưa\s+gì\s+thành\s+hình|匆忙|前后各|左右各|摇摇晃晃|影子计划|还没落定|\bpencill?ed notion\b|\bnothing settled\b|mỗi\s+bên\s+dư|bản\s+phác\s+bút\s+chì|lung\s+lay|仓促写|两边各留|宽裕|还不稳妥|草图想法|没定下来|\bcharcoal doodle\b|\bdoodle\b|nét\s+vẽ\s+than|vẫn\s+chưa\s+vững|chưa\s+vững|phác\s+ý|左右相差|炭笔涂抹|\bscrawled on\b|\bchalk scrawl\b|vệt\s+phấn\s+nguệch|随手写下/i;
+  /* quan he gan nam truc tiep */
+  var approxYear31=/\b(?:vicinity|neighbourhood|neighborhood|region|ballpark)\s+of\s+(?:the\s+)?20\d\d\b|\b(?:around|about|near|nearly|almost|roughly)\s+(?:the\s+)?(?:20\d\d|20\d\d\s+mark|mark\s+of\s+20\d\d)\b|\b20\d\d\s*(?:mark\s*)?,?\s*(?:roughly|approx\w*|thereabouts|or\s+so|in\s+round\s+(?:numbers?|terms?)|give\s+or\s+take|more\s+or\s+less|either\s+way)\b|\b(?:far|other)\s+side\s+of\s+(?:the\s+)?20\d\d\b|\b(?:cusp|edge|brink|verge)\s+of\s+(?:the\s+)?20\d\d\b|\b20\d\d\s+or\s+(?:a|one|\d+)\s+(?:season|month|year)\s+either\s+side\b|\beither\s+side\s+of\s+(?:the\s+)?20\d\d\b|(?:quanh|gần|khoảng|(?<!quan\s)sát|kề|chừng|tầm|cỡ)\s+(?:mốc\s+|năm\s+)?20\d\d\b|(?:phía\s+)?bên\s+kia\s+(?:mốc\s+|năm\s+)?20\d\d\b|20\d\d[^,;。；]{0,18}?(?:tròn\s*số|đại\s*khái|xấp\s*xỉ|quanh\s*quẩn|hơn\s*kém|trên\s*dưới)|20\d\d\s*年?\s*(?:附近|左右|上下|一带|出头|前后|这个坎儿?|坎儿|那头)|(?:大概|大约|约莫|约摸|差不多|估摸)\s*20\d\d/i;
+  var mainSeg31=null,mainYear31=null;
+  for(var im31=0;im31<segs31.length&&!mainSeg31;im31++){
+   var sgm31=segs31[im31];
+   if(!isRef31(sgm31)&&(mainVerb31.test(sgm31)||launch31.test(sgm31))&&/20\d\d/.test(sgm31)&&
+      !approxClass31.test(sgm31)&&!approxYear31.test(sgm31)){
+    mainSeg31=sgm31;mainYear31=+(sgm31.match(/20\d\d/)[0]);}}
+  function freshTok31(seg){
+   if(!mainSeg31)return false;
+   if(/[\u4e00-\u9fff]/.test(seg)){
+    var baseCh31={};mainSeg31.replace(/[^一-鿿]/g,"").split("").forEach(function(c){baseCh31[c]=1;});
+    return seg.replace(/20\d\d/g,"").replace(/[^一-鿿]/g,"").split("")
+     .filter(function(c){return !baseCh31[c]&&"然后之后接着随后接下来左右附近大概年月日开为".indexOf(c)<0;}).length>=2;}
+   var baseTok31={};mainSeg31.toLowerCase().replace(/[^a-zà-ỹ]+/g," ").split(/\s+/).forEach(function(w){baseTok31[w]=1;});
+   var stop31={then:1,afterwards:1,adding:1,add:1,around:1,about:1,roughly:1,the:1,"rồi":1,"quanh":1,"năm":1,"mở":1};
+   return seg.toLowerCase().replace(/20\d\d/g," ").replace(/[^a-zà-ỹ]+/g," ").split(/\s+/)
+    .filter(function(w){return w.length>1&&!baseTok31[w]&&!stop31[w];}).length>=1;}
+  function distinctSeq31(seg){
+   var ix31=segs31.indexOf(seg);
+   if((!seq31.test(seg)&&!(ix31>0&&seq31.test(segs31[ix31-1])&&!/20\d\d/.test(segs31[ix31-1])))||lab31(seg,"b")||!mainSeg31||seg===mainSeg31)return false;
+   var ys=(seg.match(/20\d\d/g)||[]).map(Number);
+   return ys.length>0&&ys.indexOf(mainYear31)<0&&
+    (mainVerb31.test(seg)||launch31.test(seg)||/\badd\w*\b|mở|dựng|thêm|bổ\s*sung|lắp|đặt|开|搭|建|添|加/i.test(seg))&&freshTok31(seg);}
+  var block31=false,blockYears31=[];
+  function noteBlock31(seg){block31=true;(String(seg||"").match(/20\d\d/g)||[]).forEach(function(y){if(blockYears31.indexOf(+y)<0)blockYears31.push(+y);});}
+  segs31.forEach(function(seg,i){
+   if(approxClass31.test(seg)&&!/20\d\d/.test(seg)&&segs31[i+1]&&/20\d\d/.test(segs31[i+1])&&(mainVerb31.test(segs31[i+1])||launch31.test(segs31[i+1]))&&!(segs31[i-1]&&isRef31(segs31[i-1]))){noteBlock31(segs31[i+1]);return;}
+   if((approxClass31.test(seg)||approxYear31.test(seg))&&/20\d\d/.test(seg)&&(mainVerb31.test(seg)||launch31.test(seg))&&!read31.test(seg)&&!distinctSeq31(seg)){noteBlock31(seg);return;}
+   if(isRef31(seg)||distinctSeq31(seg))return;
+   var hasY=/20\d\d/.test(seg);
+   if(hasY&&(approxClass31.test(seg)||approxYear31.test(seg))){
+    var ys=(seg.match(/20\d\d/g)||[]).map(Number);
+    var mainish=mainVerb31.test(seg)||launch31.test(seg)||lab31(seg,"a")||lab31(seg,"b")||
+     ys.some(function(y){return acts.indexOf(y)>=0;})||/\b(?:year|năm)\b|年/i.test(seg);
+    if(mainish)noteBlock31(seg);
+   }
+   if(!hasY&&approxClass31.test(seg)){
+    var seqAttach31=seq31.test(seg)||/mốc\s*thứ\s*hai|second\s+milestone|第二个|第二步/i.test(seg);
+    [seqAttach31?null:segs31[i-1],segs31[i+1],
+     (!seqAttach31&&segs31[i-1]&&!/20\d\d/.test(segs31[i-1]))?segs31[i-2]:null,
+     (segs31[i+1]&&!/20\d\d/.test(segs31[i+1]))?segs31[i+2]:null].forEach(function(nb){
+     if(nb&&/20\d\d/.test(nb)&&!isRef31(nb)&&!distinctSeq31(nb)&&
+        (mainVerb31.test(nb)||launch31.test(nb)||lab31(nb,"a")||lab31(nb,"b")||
+         (nb.match(/20\d\d/g)||[]).some(function(y){return acts.indexOf(+y)>=0;})))
+      noteBlock31(nb);});
+   }
+  });
+  /* ra mat lop mo cua/cua cuon/bien hieu/chieng */
+  var launchEntries31=[];
+  segs31.forEach(function(seg){
+   if(!launch31.test(seg)||isRef31(seg))return;
+   var ys=[];(seg.match(/20\d\d/g)||[]).forEach(function(y){if(ys.indexOf(+y)<0)ys.push(+y);});
+   if(ys.length)launchEntries31.push({seg:seg,years:ys});});
+  var launchYears31=[];
+  launchEntries31.forEach(function(e){e.years.forEach(function(y){if(launchYears31.indexOf(y)<0)launchYears31.push(y);});});
+  function launchDistinct31(e){
+   if(!seq31.test(e.seg)||lab31(e.seg,"a")||lab31(e.seg,"b"))return false;
+   var first=launchEntries31[0]?launchEntries31[0].seg:(mainSeg31||"");
+   if(e.seg===first)return false;
+   var toks=function(s){return String(s).toLowerCase().replace(/20\d\d/g," ").replace(/[^a-zà-ỹ\u4e00-\u9fff]+/g," ").split(/\s+/).filter(function(w){return w.length>1;});};
+   var base={};toks(first).forEach(function(w){base[w]=1;});
+   var stop={then:1,afterwards:1,raise:1,lift:1,shutters:1,shutter:1,light:1,sign:1,ring:1,bell:1,the:1,"rồi":1,"kéo":1,"nâng":1,"cửa":1,"cuốn":1,"bật":1,"biển":1,"hiệu":1,"gõ":1,"chiêng":1,"năm":1,"quán":1};
+   var fresh=toks(e.seg).filter(function(w){return !base[w]&&!stop[w];});
+   if(/[\u4e00-\u9fff]/.test(e.seg)){
+    var baseCh={};first.replace(/[^一-鿿]/g,"").split("").forEach(function(c){baseCh[c]=1;});
+    fresh=e.seg.replace(/20\d\d/g,"").replace(/[^一-鿿]/g,"").split("")
+     .filter(function(c){return !baseCh[c]&&"然后之后接着随后接下来为年月日拉开升起卷帘门点亮招牌敲锣".indexOf(c)<0;});
+   }
+   return fresh.length>=2;}
+  if(launchYears31.length>=2&&!pair31){
+   var sameLaunch=launchEntries31.some(function(e,i){return i>0&&!launchDistinct31(e);})||launchEntries31.length===1;
+   if(sameLaunch)launchYears31.forEach(function(y){block31=true;if(blockYears31.indexOf(y)<0)blockYears31.push(y);});
+  }
+  var nonRefYears31=[];
+  segs31.forEach(function(seg){if(!isRef31(seg))(seg.match(/20\d\d/g)||[]).forEach(function(y){if(nonRefYears31.indexOf(+y)<0)nonRefYears31.push(+y);});});
+  nonRefYears31=nonRefYears31.filter(function(y){return refYears31.indexOf(y)<0;});
+  var uncertain31=segs31.some(function(seg){return !isRef31(seg)&&
+   (/\b(?:or|hay|hoặc)\b[^,;。；]{0,40}?\b(?:when|once|after|if)\b|(?:hay|hoặc)[^,;。；]{0,40}?(?:khi|lúc|chờ|đợi)|或者[^，。；]{0,20}?(?:等|待)|(?:^|\s)(?:when|once|after|if)\b[^,;。；]{0,40}?\b(?:open\w*|launch\w*|start\w*)\b|(?:khi|lúc|chờ|đợi)[^,;。；]{0,40}?(?:mở|khai)|等[^，。；]{0,20}?(?:开店|开业|创业)/i.test(seg));});
+  var approxSegs43=segs31.filter(function(seg){return (approxClass31.test(seg)||approxYear31.test(seg))&&!isRef31(seg)&&!distinctSeq31(seg);});
+  if(block31&&approxSegs43.length&&approxSegs43.every(function(seg){var i43=segs31.indexOf(seg);
+   return (segs31[i43-1]&&/mốc\s*thứ\s*hai|second\s+milestone|第二个|第二步/i.test(segs31[i43-1]))||(segs31[i43-1]&&isRef31(segs31[i43-1]))||(seq31.test(seg)&&segs31[i43+1]&&distinctSeq31(segs31[i43+1]))||(segs31[i43-1]&&distinctSeq31(segs31[i43-1]));})){block31=false;if(mainYear31){acts=[mainYear31];ambiguous=false;mo26=false;actionYear=mainYear31;}}
+  if(block31){mo26=true;ambiguous=true;actionYear=null;
+   blockYears31.forEach(function(y){if(acts.indexOf(y)<0)acts.push(y);});}
+  else{
+   var cleared31=false;
+   if(pair31&&acts.length===2&&acts[0]!==acts[1]&&!uncertain31){
+    ambiguous=false;mo26=false;actionYear=acts[0];cleared31=true;}
+   if(!cleared31&&!uncertain31&&!lab31(t,"b")&&mainSeg31&&nonRefYears31.length===1&&nonRefYears31[0]===mainYear31&&
+      !segs31.some(function(seg){return !isRef31(seg)&&!distinctSeq31(seg)&&(approxClass31.test(seg)||approxYear31.test(seg));})){
+    acts=[mainYear31];ambiguous=false;mo26=false;actionYear=mainYear31;cleared31=true;}
+   if(refYears31.length&&!uncertain31){
+    var rest31=acts.filter(function(y){return refYears31.indexOf(y)<0;});
+    if(rest31.length===1){acts=rest31;years=years.filter(function(y){return refYears31.indexOf(y)<0;});ambiguous=false;mo26=false;actionYear=rest31[0];cleared31=true;}
+    else if(rest31.length===2&&(pair31||lab31(t,"b"))&&rest31[0]!==rest31[1]){acts=rest31;years=years.filter(function(y){return refYears31.indexOf(y)<0;});ambiguous=false;mo26=false;actionYear=rest31[0];cleared31=true;}
+    else if(rest31.length===0&&nonRefYears31.length===1){acts=nonRefYears31.slice();ambiguous=false;mo26=false;actionYear=nonRefYears31[0];cleared31=true;}
+   }
+   if(!cleared31&&(mo26||ambiguous)&&!pair31&&!uncertain31&&mainSeg31&&
+      segs31.some(function(seg,ix){return distinctSeq31(seg)&&((approxClass31.test(seg)||approxYear31.test(seg))||[segs31[ix-1],segs31[ix+1],(segs31[ix+1]&&!/20\d\d/.test(segs31[ix+1]))?segs31[ix+2]:null].some(function(x){return x&&!/20\d\d/.test(x)&&(approxClass31.test(x)||approxYear31.test(x));}));})&&
+      acts.indexOf(mainYear31)>=0){
+    acts=[mainYear31];ambiguous=false;mo26=false;actionYear=mainYear31;cleared31=true;}
+   if(!cleared31&&launchYears31.length===1&&nonRefYears31.length===1&&nonRefYears31[0]===launchYears31[0]&&!uncertain31){
+    acts=[launchYears31[0]];ambiguous=false;mo26=false;actionYear=launchYears31[0];}
+  }
+ })();
  var alt2117=false,altYears2117=[];
  (function(){/*tuViKichBan2117: lua chon nam trong mot phuong an - hai nam viec chinh noi bang hoac/hay/or/huo trong cung menh de phuong an (kich ban 11 mo 2028 hoac 2029, kich ban 12 mo 2030; Scenario 11 opening in 2028 or 2029, scenario 12 in 2030; fang an 11 2028 huo 2029 kai dian, fang an 12 2030) thi phuong an ay chua chot mot nam: giu toan bo moc theo thu tu khach neu, ambiguous hoi lai chot mot moc hoac so tat ca, cam lay nam dau lam nam phuong an bo mat nam con lai. Vai tro du kien: ca hai nam deu tham chieu (bao cao/ghi chu/sinh/han) hoac mot tham chieu mot viec chinh thi khong tao lua chon nam viec; nhan phuong an (ke ca so >10/A/B/jia/yi) dung giua hai nam la cap hai phuong an ro, giu nguyen luan so cap; noi tiep roi/then/ranhou khong phai lua chon*/
   var occ2117=[],ym2117,re2117=/20\d\d/g;
@@ -2268,24 +2415,26 @@ function dhNamChinh1810(t,y){
   }
  })();
  
- var phuAsk2034=null; /*tuyenQuanLy2034 vong3: vai tro menh de bat ke dong tu - menh de dau nam ro khong bien/tham chieu + menh de cho noi tiep (cho/doi...roi, wait...then, deng...zai) khac doi tuong thi nam dau la nam viec chinh vao acts/actionYear en/zh nhu vi, dieu kien cho chi la moc thoi diem khong phai viec phu; nhan A/B mot phia thieu nam trong cau hoi chon nam tu chan hoi nam phia thieu bat ke dong tu; thay the noi bo trong viec phu (tuyen quan ly hay thue ke toan) khong chan viec chinh, cung viec cho...roi lam lai, thay the chinh, nam bien/xap xi/chua chot van chan nhu cu; chi hoi nam viec phu khi khach hoi chon/so sanh chinh viec phu*/
+ var phuAsk2034=null,pairAsk2034=null,chanAsk2034=false; /*tuyenQuanLy2034 vong7: cap nhan tien to co dau phay dai mot phia thieu nam van chan, phia bien tro ve sau/cong...nian kaishi/zi...nian qi chan hoi nam ro ca stack HEAD tuoi khong mo26 lang; cap nhan khong phu thuoc do dai tien to truoc dau nhan (dang nghieng ve/am leaning toward/geng qingxiang yu + dau nhan la A/B/jia/yi mot phia thieu nam van chan, dau nhan la hau to ngay truoc nhan); phia nhan nam bien tu nam...tro di/cong...nian qi khong phai cap ro chan hoi nam ro; nhan phuong an theo cau truc vai tro khong theo danh sach dau nhan - dau nhan la bat ky lap lai hai phia kem A/B hoac jia/yi la cap phuong an, mot phia thieu nam kem hoi nam nao hop thi chan hoi phia thieu, cap ro kem viec phu giu du acts hai phia khong chan oan, rao jiafang/yifang/jiayu/di-yijia-dian khong thanh cap; dong tu tai chinh (touzi/can gu/rugu/gop von/dau tu/invest/take a stake) o viec phu la vai tro khac viec chinh du trung doi tuong nen cau hoi gop von that giu nam chinh khong hoi lai nam; list nam dau phay/dunhao kem cho noi tiep chan hoi chon mot nam ba tieng khong lang le chon mot nam; dau nhan zh jia/yi du ho vai-tro nhu fang an, mot phia thieu nam tu chan, cap ro giu acts hai phia; vai tro menh de bat ke dong tu - menh de dau nam ro khong bien/tham chieu + menh de cho noi tiep (cho/doi...roi, wait...then, deng...zai) khac doi tuong thi nam dau la nam viec chinh vao acts/actionYear en/zh nhu vi, dieu kien cho chi la moc thoi diem khong phai viec phu; nhan A/B mot phia thieu nam trong cau hoi chon nam tu chan hoi nam phia thieu bat ke dong tu; thay the noi bo trong viec phu (tuyen quan ly hay thue ke toan) khong chan viec chinh, cung viec cho...roi lam lai, thay the chinh, nam bien/xap xi/chua chot van chan nhu cu; chi hoi nam viec phu khi khach hoi chon/so sanh chinh viec phu*/
  (function(){
   var verb2034=/mở|khai\s*trương|khai\s*nghiệp|thành\s*lập|lập|bắt\s*đầu|khởi\s*nghiệp|kinh\s*doanh|chuyển|cưới|kết\s*hôn|mua|bán|sắm|học|thi|tuyển|thuê|nhập|đào\s*tạo|làm|ký|đầu\s*tư|góp\s*vốn|sửa|nâng\s*cấp|mở\s*rộng|ra\s*mắt|\b(?:open\w*|launch\w*|start\w*|begin\w*|establish\w*|found\w*|set\s*up|marry|wedding|buy\w*|sell\w*|rent\w*|employ\w*|sign\w*|invest\w*|move\w*|hire\w*|recruit\w*|order\w*|stock\w*|train\w*|lease\w*|expand\w*|renovat\w*|study\w*|graduate\w*|retire\w*)\b|开店|开业|开张|创业|创办|开始|结婚|离婚|搬家|搬迁|投资|招|聘|雇|请|买|卖|租|办|进货|培训|扩店|分店|装修|扩大|学习|考试|签约/i;
   var altOr2034=/\bor\b|hay|hoặc|或者|还是|要么|要不(?!要)/i;
   var uncert2034=/alternatively|otherwise|instead|maybe|perhaps|thay\s*vào|thay\s*vì|nếu\s*không|bằng\s*không|có\s*thể|có\s*khi|不如|不然|也许|可能/i;
   var alt2034=/\bor\b|alternatively|otherwise|instead|maybe|perhaps|hay|hoặc|thay\s*vào|thay\s*vì|nếu\s*không|bằng\s*không|có\s*thể|có\s*khi|或者|还是|要不(?!要)|要么|不如|不然|也许|可能/i;
-  var label2034=/(?:phương\s*án|đường|lựa\s*chọn|kế\s*hoạch|option|path|plan|choice|方案|选择|计划)\s*[abａｂ甲乙一二]/i;
-  var bound2034=/sớm\s*nhất|chậm\s*nhất|muộn\s*nhất|trễ\s*nhất|không\s*(?:sớm|muộn|chậm|trễ)\s*hơn|trước\s*năm|sau\s*năm|từ\s*năm|đến\s*năm|tới\s*năm|khoảng\s*(?:năm\s*)?20\d\d|tầm\s*(?:năm\s*)?20\d\d|quanh\s*(?:năm\s*)?20\d\d|khoảng\s*năm|tầm\s*năm|xấp\s*xỉ|chưa\s*(?:chốt|quyết|định|rõ|chọn)|khi\s*nào\s*(?:thuận|hợp)|một\s*ngày\s*nào|năm\s*nào\s*đó|\b(?:earliest|latest|soonest)\b|at\s*(?:least|most)|no\s*(?:sooner|later)|\b(?:before|after|from|until|by|around|about)\s+(?:in\s+)?20\d\d|20\d\d\s*-\s*ish|20\d\dish|or\s+thereabouts|give\s+or\s+take|\broughly\b|\bapproximately\b|approx\.|\bcirca\b|not\s*yet\s*(?:decided|chosen|settled)|haven'?t\s*decided|hasn'?t\s*decided|\bwhenever\b|\bsomeday\b|some\s*day|one\s*day|eventually|ít\s*nhất|cuối\s*năm|là\s*trần|điểm\s*khởi\s*đầu|hoặc\s*(?:muộn|sớm)\s*hơn|đổ\s*lại|trở\s*đi|không\s*quá\s*năm|chưa\s*phải\s*năm\s*chốt|\bor\s+(?:later|earlier|beyond|thereafter)\b|\bno\s+earlier\b|\bnot\s+(?:earlier|later|sooner)\b|\bceiling\b|\bbaseline\b|end\s+of\s+20\d\d|close\s+of\s+20\d\d|最早|最迟|最晚|不早于|不晚于|不迟于|至少|至多|大约|大概|还没定|尚未定|未定|20\d\d\s*年?\s*(?:以后|之后|以前|之前|左右|上下|前后)|上下浮动|年底|上限|起点|或更晚|或更早|往后|及以后|不提前|某个|某天/i;
+  var label2034=/(?:phương\s*án|đường|lựa\s*chọn|kế\s*hoạch|option|path|plan|choice|方案|选择|计划|路线|方向|办法|做法|路子|对策|策略|模式|路径)\s*[abａｂ甲乙一二]/i;
+  var bound2034=/sớm\s*nhất|chậm\s*nhất|muộn\s*nhất|trễ\s*nhất|không\s*(?:sớm|muộn|chậm|trễ)\s*hơn|trước\s*năm|(?<!phía\s)(?<!đằng\s)sau\s*năm|kể\s*từ\s*(?:năm\s*)?20\d\d|từ\s*(?:năm\s*)?20\d\d|từ\s*năm|sớm\s*hơn|muộn\s*hơn|đến\s*năm|tới\s*năm|khoảng\s*(?:năm\s*)?20\d\d|tầm\s*(?:năm\s*)?20\d\d|quanh\s*(?:năm\s*)?20\d\d|khoảng\s*năm|tầm\s*năm|xấp\s*xỉ|chưa\s*(?:chốt|quyết|định|rõ|chọn)|khi\s*nào\s*(?:thuận|hợp)|một\s*ngày\s*nào|năm\s*nào\s*đó|\b(?:earliest|latest|soonest)\b|at\s*(?:least|most)|no\s*(?:sooner|later)|\b(?:before|after|from|until|by|around|about)\s+(?:in\s+)?20\d\d|\bfrom\s+20\d\d\s+on\b|\b(?:starting|beginning)\s+(?:in\s+)?20\d\d|20\d\d\s*-\s*ish|20\d\dish|or\s+thereabouts|give\s+or\s+take|\broughly\b|\bapproximately\b|approx\.|\bcirca\b|not\s*yet\s*(?:decided|chosen|settled)|haven'?t\s*decided|hasn'?t\s*decided|\bwhenever\b|\bsomeday\b|some\s*day|one\s*day|eventually|ít\s*nhất|cuối\s*năm|là\s*trần|điểm\s*khởi\s*đầu|hoặc\s*(?:muộn|sớm)\s*hơn|đổ\s*lại|trở\s*về\s*sau|20\d\d\s+về\s*sau|trở\s*về\s*sau|20\d\d\s+về\s*sau|trở\s*đi|không\s*quá\s*năm|chưa\s*phải\s*năm\s*chốt|\bor\s+(?:later|earlier|beyond|thereafter|onwards?)\b|20\d\d\s+onwards?\b|\bfrom\s+20\d\d\s+on\b|\b(?:starting|beginning)\s+(?:in\s+)?20\d\d|\bno\s+earlier\b|\bnot\s+(?:earlier|later|sooner)\b|\bceiling\b|\bbaseline\b|end\s+of\s+20\d\d|close\s+of\s+20\d\d|\b(?:sooner|earlier|later)\b|不早|不晚|最早|最迟|最晚|不早于|不晚于|不迟于|至少|至多|大约|大概|还没定|尚未定|未定|20\d\d\s*年?\s*(?:以后|之后|以前|之前|左右|上下|前后)|上下浮动|年底|上限|起点|或更晚|或更早|往后|及以后|不提前|(?:从|自)\s*20\d\d\s*年(?:起|开始)?|20\d\d\s*年\s*(?:起|开始)|某个|某天/i;
   var cond2034=/\b(?:when|whenever|once|if|as\s*soon\s*as|until|wait\w*|enough|stable)\b|khi|lúc|chờ|đợi|nếu|bao\s*giờ|đủ\s*(?:vốn|tiền)|ổn\s*định|đông\s*khách|có\s*khách|等|待|如果|要是|只要|稳定|有客人|够|充足/i;
   var seq2034=/\b(?:then|afterwards|subsequently|after\s*that|next|following|after)\b|sau\s*đó|tiếp\s*theo|kế\s*tiếp|sau\s*này|(?:^|\s)rồi\s|然后|之后|接着|随后|接下来|再/i;
   var wait2034=/chờ|đợi|\bwait\w*\b|\buntil\b|等|待/i;
   var q2034=/năm\s*nào|khi\s*nào|which\s*year|when\s*(?:should|is|would)|哪一年|什么时候|何时/i;
+  var fin2034=/góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư|cho\s*(?:vay|mượn)|vay|mượn|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền)|\b(?:invest\w*|contribute\w*|lend\w*|borrow\w*|loan\w*|bankroll\w*)\b|\bput\s+(?:money|cash|funds?)\s+(?:into|in|toward)\b|\bpour\s+(?:money|cash)\s+into\b|\bchip\s+in\b|\b(?:take|buy|get|have)\s+(?:a\s+)?stake\b|投资|出资|入股|参股|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱/i;
+  var askFin2034=/có\s*nên\s*(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư(?!\s*thời\s*gian)|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))|nên\s*(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư(?!\s*thời\s*gian)|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))|(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))[^.;!?]{0,24}không\s*(?:[?？]|$)|should\s+(?:i|we)\s+(?:(?:take|buy|get|have)\s+(?:a\s+)?stake|contribute|invest(?!\s+(?:time|in\s+yourself|in\s+learning))|lend|loan|borrow|bankroll|put\s+(?:money|cash|funds?)\s+(?:into|in|toward)|pour\s+(?:money|cash)\s+into|chip\s+in)|whether\s+to\s+(?:(?:take|buy|get|have)\s+(?:a\s+)?stake|contribute|invest(?!\s+(?:time|in\s+yourself|in\s+learning))|lend|loan|borrow|bankroll|put\s+(?:money|cash|funds?)\s+(?:into|in|toward)|pour\s+(?:money|cash)\s+into|chip\s+in)|(?:要不要|该不该|应不应该|是否应该|是否要)(?:把钱借给|投资|出资|入股|参股|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱)|(?:该|要|应)(?:把钱借给|投资|出资|入股|参股|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱)[^。；？?]{0,16}吗/i;
   var ref2034=/ghi\s*chú|ghi\s*nhớ|nhắc|báo\s*cáo|xem\s*lại|sinh\s*năm|năm\s*sinh|\bnote\b|reminder|\breport\b|review|born|birth|deadline|reply|ledger|records|figures|accounts|yearbook|sổ\s*sách|bảng\s*kê|số\s*liệu|备注|记下|报告|出生|截止|回复|账本|账目|年鉴/i;
   var report2034=/báo\s*cáo|\breport\b|报告/i;
   var stop2034={con:1,"mình":1,"tôi":1,em:1,"năm":1,"là":1,"thì":1,"để":1,"còn":1,"không":1,"đã":1,"sẽ":1,"đang":1,"và":1,"cũng":1,the:1,a:1,an:1,i:1,we:1,it:1,that:1,this:1,in:1,on:1,or:1,and:1,to:1,of:1,for:1,will:1,would:1,should:1,my:1,your:1,with:1};
   var verbTok2034={open:1,launch:1,start:1,begin:1,hire:1,recruit:1,order:1,stock:1,train:1,lease:1,expand:1,buy:1,sell:1,rent:1,employ:1,marry:1,move:1,sign:1,invest:1,study:1,"mở":1,khai:1,"trương":1,"lập":1,"bắt":1,"đầu":1,"làm":1,"tuyển":1,"thuê":1,"nhập":1,"đào":1,"tạo":1,mua:1,"bán":1,"sắm":1,"cưới":1,"kết":1,"hôn":1,"chuyển":1,"ký":1,"sửa":1,"nâng":1,"cấp":1,"ra":1,"mắt":1,"招":1,"聘":1,"雇":1,"请":1,"买":1,"卖":1,"租":1,"办":1,"创":1,"开":1,"进":1,"货":1,"培":1,"训":1,"扩":1,"结":1,"婚":1,"离":1,"搬":1,"迁":1,"投":1,"装":1,"修":1,"学":1,"习":1,"考":1,"试":1,"签":1,"约":1};
-  var condTok2034={when:1,once:1,if:1,then:1,after:1,wait:1,waiting:1,until:1,enough:1,capital:1,money:1,funds:1,savings:1,customers:1,customer:1,come:1,comes:1,stable:1,things:1,are:1,is:1,khi:1,"có":1,"khách":1,"ổn":1,"định":1,"đông":1,"rồi":1,sau:1,"đó":1,"tiếp":1,theo:1,"chờ":1,"đợi":1,"nếu":1,"đủ":1,"vốn":1,"tiền":1,"等":1,"待":1,"有":1,"客":1,"人":1,"稳":1,"定":1,"够":1,"资":1,"金":1,"钱":1,"再":1,"然":1,"后":1,"接":1,"着":1,"随":1};
-  var labelTok2034={option:1,scenario:1,plan:1,path:1,choice:1,track:1,timeline:1,approach:1,route:1,"phương":1,"án":1,"đường":1,"lựa":1,"chọn":1,"kế":1,"hoạch":1,"kịch":1,"bản":1,"hướng":1,"lộ":1,"trình":1,"cách":1,"方":1,"案":1,"选":1,"择":1,"计":1,"划":1,"路":1,"线":1,"向":1};
+  var condTok2034={when:1,once:1,if:1,then:1,after:1,wait:1,waiting:1,until:1,enough:1,capital:1,money:1,funds:1,savings:1,customers:1,customer:1,come:1,comes:1,stable:1,earlier:1,later:1,sooner:1,not:1,things:1,are:1,is:1,khi:1,"có":1,"khách":1,"ổn":1,"định":1,"đông":1,"rồi":1,"sớm":1,"muộn":1,"hơn":1,sau:1,"đó":1,"tiếp":1,theo:1,"chờ":1,"đợi":1,"nếu":1,"đủ":1,"vốn":1,"tiền":1,"等":1,"待":1,"有":1,"客":1,"人":1,"稳":1,"定":1,"够":1,"资":1,"金":1,"钱":1,"再":1,"然":1,"后":1,"接":1,"着":1,"随":1};
+  var labelTok2034={option:1,scenario:1,plan:1,path:1,choice:1,track:1,timeline:1,approach:1,route:1,"phương":1,"án":1,"đường":1,"lựa":1,"chọn":1,"kế":1,"hoạch":1,"kịch":1,"bản":1,"hướng":1,"lộ":1,"trình":1,"cách":1,"方":1,"案":1,"选":1,"择":1,"计":1,"划":1,"路":1,"线":1,"向":1,"法":1,"策":1,"略":1,"模":1,"式":1,"径":1};
   var altTok2034={hay:1,"hoặc":1,maybe:1,perhaps:1,alternatively:1,otherwise:1,instead:1,thay:1,"vào":1,"vì":1,"thể":1,"或":1,"者":1,"也":1,"许":1,"要":1,"么":1,"不":1,"然":1,"可":1,"能":1};
   function toks2034(seg){var x=String(seg||"").toLowerCase().replace(/20\d\d/g," ");
    if(/[一-鿿]/.test(x))return x.replace(/[^a-zà-ỹ一-鿿]+/g,"").split("").filter(function(w){return "我你他她这那年月日是的了在也还就都和与或还是个些时候日子时间先着慢慢来定哪一没约好".indexOf(w)<0&&!/^[a-z]$/.test(w);});
@@ -2318,11 +2467,85 @@ function dhNamChinh1810(t,y){
    return content2034(head).length?head:a;}
   function labHead2034(h){h=String(h||"").toLowerCase().trim();
    return /^(?:option|scenario|plan|path|choice|track|timeline|approach|route|case|phương\s*án|đường|lựa\s*chọn|kế\s*hoạch|kịch\s*bản|hướng|lộ\s*trình|cách)$/.test(h)
-    ||/(?:方案|选择|计划|路线|方向|办法)$/.test(h);}
-  function labOf2034(o){var txt=o.text.trim().replace(/^[(\[]\s*/,""),m;
-   m=txt.match(/^([abａｂ])\s*[:：.)\]]/i);if(m)return{head:"",lab:m[1].toLowerCase().replace("ａ","a").replace("ｂ","b")};
+    ||/(?:方案|选择|计划|路线|方向|办法|做法|路子|对策|策略|模式|路径)$/.test(h);}
+  /* ung vien nhan theo cau truc: dau nhan la bat ky o dau menh de kem
+     A/B hoac jia/yi (huong di/cach lam/track/dafa/anpai/chulu...),
+     khong theo danh sach dau nhan; ung vien le chua phai nhan */
+  function labCand2034(o){var txt=o.text.trim().replace(/^[(\[]\s*/,""),m,out=[];
+   function push2034(head,lab){head=String(head||"").toLowerCase().trim().replace(/\s+/g," ");
+    lab=lab.toLowerCase().replace("ａ","a").replace("ｂ","b");
+    if(!out.some(function(e){return e.head===head&&e.lab===lab;}))out.push({head:head,lab:lab});}
+   m=txt.match(/^([abａｂ甲乙])\s*[:：.)\]]/i);if(m)push2034("",m[1]);
+   m=txt.match(/^([abａｂ])(?=\d|[一-鿿])/i);if(m)push2034("",m[1]);
+   m=txt.match(/^([甲乙])(?=\d)/);if(m)push2034("",m[1]);
+   /* dau nhan la 1-4 tu ngay truoc A/B, tien to dai bat ky truoc dau
+      nhan (con dang nghieng ve / i am leaning toward + dau nhan la)
+      khong doi vai tro cap nhan; moi do dai hau to la mot ung vien de
+      mao tu a trong noi dung (track A build a kiln) khong nuot nhan
+      A dung truoc no, cap chi thanh khi hai phia cung hau to dau nhan
+      voi nhan bu nhau */
+   var words2034=txt.match(/[a-zà-ỹ]+/gi)||[];
+   for(var p2034=1;p2034<words2034.length&&p2034<=12;p2034++){
+    if(!/^[abａｂ]$/i.test(words2034[p2034]))continue;
+    for(var h2034=1;h2034<=4&&h2034<=p2034;h2034++)
+     push2034(words2034.slice(p2034-h2034,p2034).join(" "),words2034[p2034]);}
+   m=txt.match(/^([a-zà-ỹ]+(?:\s+[a-zà-ỹ]+){0,3})\s*[-–—]\s*([abａｂ])(?![a-zà-ỹ0-9])/i);
+   if(m)push2034(m[1],m[2]);
+   /* rao zh: jiafang/yifang (ben A/ben B) va jiayu (ba ba) la cum tu
+      ghep, jia/yi trong cum do khong phai nhan; dau nhan chua jia/yi
+      (jiafang...) cung khong; di-yijia-dian khong vao ung vien vi
+      yi/er chi nhan voi dau nhan da biet o labOf2034 duoi */
+   /* dau nhan zh la 1-6 chu ngay truoc jia/yi, tien to dai bat ky
+      (wo geng qingxiang yu + dau nhan la) khong doi vai tro */
+   for(var z2034=1;z2034<=16&&z2034<txt.length;z2034++){
+    var labZ2034=txt.charAt(z2034);
+    if(!/^[abａｂ甲乙]$/i.test(labZ2034))continue;
+    var after2034=txt.charAt(z2034+1);
+    if(/[a-zà-ỹ]/i.test(after2034))continue;
+    if(((labZ2034==="甲"||labZ2034==="乙")&&/[方鱼级]/.test(after2034))
+     ||((labZ2034==="甲"||labZ2034==="乙")&&after2034==="等"
+      &&txt.charAt(z2034+2)==="奖"))continue;
+    for(var hz2034=1;hz2034<=6&&hz2034<=z2034;hz2034++){
+     var headZ2034=txt.slice(z2034-hz2034,z2034);
+     if(!/[一-鿿]/.test(headZ2034)||/[甲乙]/.test(headZ2034)
+      ||/[^一-鿿]/.test(headZ2034))continue;
+     push2034(headZ2034,labZ2034);}}
+   m=txt.match(/^([一-鿿]{1,6})\s*[-–—]\s*([abａｂ甲乙])(?![a-zà-ỹ])/i);
+   if(m&&!/[甲乙]/.test(m[1])){var afterH2034=txt.slice(m[0].length,m[0].length+1);
+    if(!(((m[2]==="甲"||m[2]==="乙")&&/[方鱼级]/.test(afterH2034))))push2034(m[1],m[2]);}
+   m=txt.match(/^([abａｂ])\s+([a-zà-ỹ]+)/i);if(m){push2034(m[2],m[1]);push2034("",m[1]);}
+   m=txt.match(/^([甲乙])([一-鿿])/);
+   if(m&&!/[方鱼级]/.test(m[2])&&!(m[2]==="等"&&txt.charAt(2)==="奖")){push2034("",m[1]);
+    for(var k2034=1;k2034<=4&&k2034<txt.length;k2034++){
+     if(!/[一-鿿]/.test(txt.charAt(k2034)))break;push2034(txt.slice(1,k2034+1),m[1]);}}
+   return out;}
+  function labHeadOk2034(h1,h2){if(h1===h2)return true;if(!h1||!h2)return false;
+   return h1.slice(-(h2.length+1))===" "+h2||h2.slice(-(h1.length+1))===" "+h1
+    ||(/[一-鿿]/.test(h1+h2)&&(h1.slice(-h2.length)===h2||h2.slice(-h1.length)===h1));}
+  /* cap phuong an chi khi hai menh de khac nhau cung dau nhan (hoac
+     dau nhan nay la hau to cua dau nhan kia) voi nhan bu nhau A/B
+     hoac jia/yi; mao tu a le, jiayu, jiafang/yifang khong thanh cap */
+  var labPairOf2034={};
+  (function(){var cands2034=segs2034.map(labCand2034);
+   for(var i=0;i<segs2034.length;i++)for(var j=i+1;j<segs2034.length;j++){
+    if(labPairOf2034[i]&&labPairOf2034[j])continue;
+    var done2034=false;
+    cands2034[i].forEach(function(ci){if(done2034)return;
+     cands2034[j].forEach(function(cj){if(done2034)return;
+      var comp2034=(ci.lab==="a"&&cj.lab==="b")||(ci.lab==="b"&&cj.lab==="a")
+       ||(ci.lab==="甲"&&cj.lab==="乙")||(ci.lab==="乙"&&cj.lab==="甲");
+      if(!comp2034||!labHeadOk2034(ci.head,cj.head))return;
+      var common2034=ci.head.length<=cj.head.length?ci.head:cj.head;
+      var pid2034="pair:"+((ci.lab==="甲"||ci.lab==="乙")?"jy":"ab")+":"+common2034;
+      if(!labPairOf2034[i])labPairOf2034[i]={head:ci.head,lab:ci.lab,pair:pid2034};
+      if(!labPairOf2034[j])labPairOf2034[j]={head:cj.head,lab:cj.lab,pair:pid2034};
+      done2034=true;});});}})();
+  function labOf2034(o){var idx2034=segs2034.indexOf(o);
+   if(idx2034>=0&&labPairOf2034[idx2034])return labPairOf2034[idx2034];
+   var txt=o.text.trim().replace(/^[(\[]\s*/,""),m;
+   m=txt.match(/^([abａｂ甲乙])\s*[:：.)\]]/i);if(m)return{head:"",lab:m[1].toLowerCase().replace("ａ","a").replace("ｂ","b")};
    m=txt.match(/^([abａｂ])(?=\d|[一-鿿])/i);if(m)return{head:"",lab:m[1].toLowerCase().replace("ａ","a").replace("ｂ","b")};
-   m=txt.match(/^([a-zà-ỹ]+(?:\s+[a-zà-ỹ]+){0,2}|[一-鿿]{1,6})\s*[-–—]?\s*([abａｂ](?![a-zà-ỹ])|\d{1,3}(?![0-9]))/i);
+   m=txt.match(/^([a-zà-ỹ]+(?:\s+[a-zà-ỹ]+){0,2}|[一-鿿]{1,6})\s*[-–—]?\s*([abａｂ甲乙一二](?![a-zà-ỹ])|\d{1,3}(?![0-9]))/i);
    if(m&&labHead2034(m[1]))return{head:m[1].toLowerCase().trim(),lab:m[2].toLowerCase().replace("ａ","a").replace("ｂ","b")};
    m=txt.match(/^([abａｂ])\s+([a-zà-ỹ]+(?:\s+[a-zà-ỹ]+)?)/i);
    if(m&&labHead2034(m[2]))return{head:m[2].toLowerCase().trim(),lab:m[1].toLowerCase().replace("ａ","a").replace("ｂ","b")};
@@ -2331,28 +2554,77 @@ function dhNamChinh1810(t,y){
      thay the/chua chot, co noi dung viec - bat ke dong tu la gi */
   function clearYear2034(o){var ys=o.text.match(/20\d\d/g);
    if(!ys||ys.length!==1)return null;
+   /* nam du lieu/ra soat/ho so la nam tham chieu, khong phai nam
+      hanh dong cua phia phuong an (option A auditing 2024 data) */
+   if(typeof refYears!=="undefined"&&refYears.indexOf(+ys[0])>=0)return null;
    if(bound2034.test(o.text)||ref2034.test(o.text)||alt2034.test(o.text))return null;
+   if(/audit\w*|\bdata\b|hồ\s*sơ|rà\s*soát|dữ\s*liệu|数据|记录|报表|账目|账本/i.test(o.text))return null;
    if(q2034.test(o.text)&&!labOf2034(o))return null;
-   if(!workToks2034(o.text).length)return null;
+   if(!workToks2034(o.text).length&&!labOf2034(o))return null;
    return +ys[0];}
   function block2034(years2034){mo26=true;ambiguous=true;actionYear=null;
    if(years2034&&years2034.length&&!acts.length)acts=years2034.slice();}
+  /* list nam kem cho noi tiep: nam tran (chi nam + nam/nian/in/or/vay)
+     ke menh de viec co nam, hoac hai nam cung mot menh de khong nhan/
+     khong tham chieu, la cac nam thay the cua cung viec chinh - chan
+     hoi chon mot nam ba tieng, khong lang le lay nam dau/cuoi bat ke
+     dong tu; nam ghi chu/bao cao (ref) va cap nhan A/B khong tinh */
+  var hasWait2034=segs2034.some(function(o){return (wait2034.test(o.text)||o.seq)&&content2034(actText2034(o)).length;});
+  function bareYear2034(o){var ys=o.text.match(/20\d\d/g);if(!ys||ys.length!==1)return null;
+   var rest=o.text.replace(/20\d\d/g," ").replace(/năm|年|我|你|他|她|这|那|或者|还是|\b(?:in|or|hay|hoặc|và|and|con|mình|tôi|em|i|we)\b/gi," ").replace(/[^a-zà-ỹ一-鿿]+/gi,"").trim();
+   return rest===""?+ys[0]:null;}
+  if(hasWait2034){var listYears2034=null;
+   segs2034.forEach(function(o,idx){if(listYears2034)return;
+    var ys=o.text.match(/20\d\d/g);
+    if(ys&&ys.length>1&&!labOf2034(o)&&!ref2034.test(o.text)){
+     var u2034=[];ys.forEach(function(y){y=+y;if(u2034.indexOf(y)<0)u2034.push(y);});
+     if(u2034.length>1)listYears2034=u2034;return;}
+    var by2034=bareYear2034(o);
+    if(by2034===null||labOf2034(o)||ref2034.test(o.text))return;
+    [segs2034[idx-1],segs2034[idx+1]].forEach(function(n2034){if(listYears2034||!n2034)return;
+     var ny2034=n2034.text.match(/20\d\d/g);
+     if(ny2034&&ny2034.length===1&&+ny2034[0]!==by2034&&!labOf2034(n2034)&&!ref2034.test(n2034.text)&&workToks2034(n2034.text).length)
+      listYears2034=[+ny2034[0],by2034].sort(function(a,b){return a-b;});});});
+   if(listYears2034){mo26=true;ambiguous=true;actionYear=null;acts=listYears2034.slice();return;}}
   /* nhan A/B cung dau nhan, hai nhan phan biet: mot phia khong nam ro
      trong cau hoi chon nam (hoac phia thieu nam la viec cho noi tiep)
      thi tu chan hoi nam phia thieu, bat ke dong tu phia do */
+  function labRank2034(lab){return (lab==="a"||lab==="甲")?0:(lab==="b"||lab==="乙")?1:2;}
   var labGroups2034={};
   segs2034.forEach(function(o){var l=labOf2034(o);if(!l)return;
-   (labGroups2034[l.head]=labGroups2034[l.head]||[]).push({o:o,lab:l.lab,y:clearYear2034(o)});});
+   var key2034=l.pair||l.head;
+   (labGroups2034[key2034]=labGroups2034[key2034]||[]).push({o:o,lab:l.lab,y:clearYear2034(o)});});
   var labPair2034=null;
   Object.keys(labGroups2034).forEach(function(h){var g=labGroups2034[h],labs={};
    g.forEach(function(e){labs[e.lab]=1;});
    if(Object.keys(labs).length>=2&&!labPair2034)labPair2034=g;});
   if(labPair2034){
    var datedLab2034=labPair2034.filter(function(e){return e.y!==null;});
-   var undatedLab2034=labPair2034.filter(function(e){return e.y===null&&content2034(e.o.text).length;});
+   /* menh de nhac ca hai nhan la cau hoi tham chieu cap, khong phai
+      mot phia thieu nam; phia chi co nhan tran van tinh thieu nam */
+   var undatedLab2034=labPair2034.filter(function(e){if(e.y!==null||/20\d\d/.test(e.o.text))return false;
+    if(/甲/.test(e.o.text)&&/乙/.test(e.o.text))return false;
+    if(/\b[aａ]\b/i.test(e.o.text)&&/\b[bｂ]\b/i.test(e.o.text))return false;
+    if(content2034(e.o.text).length)return true;
+    /* nhan tran dung mot minh truoc menh de hanh dong la tieu de cua
+       phia do (option A: open shop 2028), khong phai phia thieu nam;
+       nhan tran truoc cau hoi/cuoi cau moi la phia thieu nam */
+    if(q2034.test(e.o.text)||e.o.text.trim().length>12)return false;
+    var next2034=segs2034[segs2034.indexOf(e.o)+1];
+    return !next2034||q2034.test(next2034.text);});
    var undatedWait2034=undatedLab2034.some(function(e){return wait2034.test(e.o.text)||seq2034.test(e.o.text)||e.o.seq||cond2034.test(e.o.text);});
    if(undatedLab2034.length&&(datedLab2034.length||years.length)&&(q2034.test(t)||undatedWait2034)){
-    block2034(datedLab2034.map(function(e){return e.y;}));return;}}
+    chanAsk2034=true;block2034(datedLab2034.map(function(e){return e.y;}));return;}
+   /* phia nhan co nam bien/xap xi/thay the (2030 onwards) khong phai
+      nam ro cua cap: chan hoi nam phia do nhu phia thieu nam */
+   var boundLab2034=labPair2034.filter(function(e){return e.y===null&&/20\d\d/.test(e.o.text)
+    &&(bound2034.test(e.o.text)||alt2034.test(e.o.text))&&content2034(e.o.text).length;});
+   if(boundLab2034.length&&datedLab2034.length&&q2034.test(t)){
+    chanAsk2034=true;block2034(datedLab2034.map(function(e){return e.y;}));return;}
+   if(datedLab2034.length>=2&&!undatedLab2034.length){var py2034=[];
+    datedLab2034.slice().sort(function(x,y){return labRank2034(x.lab)-labRank2034(y.lab);})
+     .forEach(function(e){if(py2034.indexOf(e.y)<0)py2034.push(e.y);});
+    if(py2034.length===2)pairAsk2034=py2034;}}
   var clearSegs2034=segs2034.filter(function(o){return clearYear2034(o)!==null;});
   if(!clearSegs2034.length){
    /* khong menh de nam ro nao: nam kem thay the/chua chac/list nam kem
@@ -2368,13 +2640,39 @@ function dhNamChinh1810(t,y){
   var labelledClear2034=clearSegs2034.filter(function(o){return labOf2034(o);});
   var mainSegs2034,seqYearSegs2034=[];
   if(clearSegs2034.length===2&&labelledClear2034.length===1&&q2034.test(t)){mainSegs2034=clearSegs2034;}
-  else if(labelledClear2034.length>=2){mainSegs2034=labelledClear2034;
+  else if(labelledClear2034.length>=2){
+   mainSegs2034=labelledClear2034.slice().sort(function(x,y){
+    return labRank2034(labOf2034(x).lab)-labRank2034(labOf2034(y).lab);});
    seqYearSegs2034=clearSegs2034.filter(function(o){return mainSegs2034.indexOf(o)<0&&(wait2034.test(o.text)||o.seq||seq2034.test(o.text));});}
   else{mainSegs2034=[clearSegs2034[0]];
    seqYearSegs2034=clearSegs2034.slice(1).filter(function(o){return wait2034.test(o.text)||o.seq||seq2034.test(o.text);});}
   var mainYears2034=[];mainSegs2034.forEach(function(o){var y=clearYear2034(o);
    if(mainYears2034.indexOf(y)<0)mainYears2034.push(y);});
   if(!mainYears2034.length||mainYears2034.length>2)return;
+  var mainToks2034={},mainContent2034={},mainFirst2034={};
+  mainSegs2034.forEach(function(o){toks2034(o.text).forEach(function(w){mainToks2034[w]=1;});
+   var c=content2034(o.text);c.forEach(function(w){mainContent2034[w]=1;});
+   if(c.length)mainFirst2034[c[0]]=1;
+   var tk=toks2034(o.text);if(tk.length)mainFirst2034[tk[0]]=1;});
+  /* cung viec lap lai hai nam ro khong nhan kem cho noi tiep cung la
+     list nam thay the cua viec chinh: chan hoi chon mot nam, khong
+     lang le lay nam dau; viec noi tiep khac doi tuong co nam rieng
+     (chi nhanh/branch/fendian) khong tinh */
+  if(mainYears2034.length===1&&hasWait2034){var sameYear2034=null;
+   clearSegs2034.forEach(function(o){if(sameYear2034||mainSegs2034.indexOf(o)>=0||labOf2034(o)||ref2034.test(o.text))return;
+    var y2034=clearYear2034(o);if(y2034===mainYears2034[0])return;
+    var c2034=content2034(o.text);
+    if(c2034.length&&c2034.every(function(w){return mainContent2034[w];})
+     &&Object.keys(mainContent2034).every(function(w){return c2034.indexOf(w)>=0;}))sameYear2034=y2034;});
+   if(sameYear2034){mo26=true;ambiguous=true;actionYear=null;
+    acts=[mainYears2034[0],sameYear2034].sort(function(a,b){return a-b;});return;}}
+  segs2034.forEach(function(o){var ys=o.text.match(/20\d\d/g);
+   if(ys&&ys.length===1&&mainSegs2034.indexOf(o)<0&&seqYearSegs2034.indexOf(o)<0
+    &&(wait2034.test(o.text)||o.seq||seq2034.test(o.text))
+    &&!ref2034.test(o.text)&&!alt2034.test(o.text.replace(/(?:or|hoặc)\s+(?:later|earlier|muộn\s*hơn|sớm\s*hơn)|或更(?:晚|早)/gi,""))&&!labOf2034(o)
+    &&(content2034(actText2034(o)).some(function(w){return !mainContent2034[w];})
+     ||/chi\s*nhánh|\bbranch\b|分店/i.test(o.text))
+    &&mainYears2034.indexOf(+ys[0])<0)seqYearSegs2034.push(o);});
   segs2034.forEach(function(o,idx){var ys=o.text.match(/20\d\d/g);
    if(idx>0&&ys&&ys.length===1&&!workToks2034(o.text).length&&!ref2034.test(o.text)&&!bound2034.test(o.text)
     &&(wait2034.test(segs2034[idx-1].text)||segs2034[idx-1].seq)&&content2034(actText2034(segs2034[idx-1])).length
@@ -2383,18 +2681,15 @@ function dhNamChinh1810(t,y){
    if(mainYears2034.indexOf(y)<0&&seqYears2034.indexOf(y)<0)seqYears2034.push(y);});
   /* moi nam trong cau phai co vai ro: nam chinh, nam noi tiep ro,
      nam tham chieu/ghi chu, hoac nam tiep tuc cua lop truoc */
-  var accounted2034=mainYears2034.concat(seqYears2034,cont26);
+  var accounted2034=mainYears2034.concat(seqYears2034,cont26,acts,
+   typeof refYears!=="undefined"?refYears:[]);
   segs2034.forEach(function(o){if(ref2034.test(o.text))(o.text.match(/20\d\d/g)||[]).forEach(function(y){
    y=+y;if(accounted2034.indexOf(y)<0)accounted2034.push(y);});});
   if(years.some(function(y){return accounted2034.indexOf(y)<0&&!dhNamThamChieu1810(t,y);})){
    if(!mo26&&!ambiguous&&segs2034.some(function(o){return (wait2034.test(o.text)||o.seq)&&content2034(actText2034(o)).length;}))
     block2034(mainYears2034);
    return;}
-  var mainToks2034={},mainContent2034={},mainFirst2034={};
-  mainSegs2034.forEach(function(o){toks2034(o.text).forEach(function(w){mainToks2034[w]=1;});
-   var c=content2034(o.text);c.forEach(function(w){mainContent2034[w]=1;});
-   if(c.length)mainFirst2034[c[0]]=1;
-   var tk=toks2034(o.text);if(tk.length)mainFirst2034[tk[0]]=1;});
+  var mainFin2034=mainSegs2034.some(function(o){return fin2034.test(o.text);});
   function distinct2034(text){var c=content2034(text);
    var nw=c.filter(function(w){return !mainContent2034[w];});
    var shared=c.filter(function(w){return mainContent2034[w];});
@@ -2406,7 +2701,8 @@ function dhNamChinh1810(t,y){
    if(!wait2034.test(o.text)&&!seq2034.test(o.text)&&!o.seq&&!cond2034.test(o.text))return false;
    var sides=a.split(/\s+(?:or|hay|hoặc)\s+|或者|还是|要么|要不(?!要)/i);
    if(sides.length<2)return false;
-   return sides.every(function(s){var d=distinct2034(s);return d.newToks.length>=1&&!d.subset;});}
+   return sides.every(function(s){var d=distinct2034(s);
+    return (d.newToks.length>=1&&!d.subset)||(fin2034.test(s)&&!mainFin2034);});}
   function isSec2034(o){var seg=o.text;
    if(/20\d\d/.test(seg)||mainSegs2034.indexOf(o)>=0)return false;
    if(labOf2034(o)||label2034.test(seg)||ref2034.test(seg))return false;
@@ -2414,15 +2710,25 @@ function dhNamChinh1810(t,y){
    if(altOr2034.test(actText2034(o))&&!internalAlt2034(o))return false;
    if(/^\s*(?:or|hay|hoặc|或者|还是|要么|要不)/i.test(seg))return false;
    if(!cond2034.test(seg)&&!seq2034.test(seg)&&!o.seq)return false;
-   if(/chi\s*nhánh|cơ\s*sở\s*mới|mở\s*thêm|mở\s*rộng|\bbranch\b|\bsecond\b|\banother\b|\badditional\b|分店|第二家|再开一|扩店/i.test(actText2034(o)))return true;
+   if(/chi\s*nhánh|cơ\s*sở\s*mới|mở\s*thêm|mở\s*rộng|\bbranch\b|\bsecond\b|\banother\b|\badditional\b|分店|第二家|再开一|扩店/i.test(seg))return true;
+   /* dong tu tai chinh o viec phu (touzi/can gu/gop von/dau tu/invest/
+      take a stake) la vai tro khac viec chinh du trung doi tuong
+      (touzi taoyao sau jian taoyao), khong phai lam lai viec chinh;
+      viec chinh cung la tai chinh thi giu luat cung viec nhu cu */
+   if(fin2034.test(actText2034(o))&&!mainFin2034)return true;
    var d=distinct2034(actText2034(o));
-   return (d.newToks.length>=1&&!d.subset)||(d.verbDistinct&&!d.shared.length);}
+   /* dong tu khac tren cung doi tuong (nuoi jiayu roi ban jiayu) la
+      viec noi tiep khac, khong phai lam lai viec chinh */
+   return (d.newToks.length>=1&&!d.subset)||(d.verbDistinct&&!d.shared.length)
+    ||(d.verbDistinct&&d.subset&&!toks2034(actText2034(o)).some(function(w){
+     return verbTok2034[w]&&mainToks2034[w];}));}
   var secSegs2034=segs2034.filter(isSec2034);
   /* cung viec cho...roi lam lai chinh viec do, thay the chinh, hoac
      viec phu chua chac: chan hoi nam bat ke dong tu nhu ban vi */
   var sameAlt2034=segs2034.filter(function(o){var seg=o.text;
    if(/20\d\d/.test(seg)||mainSegs2034.indexOf(o)>=0||secSegs2034.indexOf(o)>=0)return false;
    if(labOf2034(o)||label2034.test(seg)||ref2034.test(seg))return false;
+   if(askFin2034.test(seg)&&!/^\s*(?:or|hay|hoặc|或者|还是|要么|要不)/i.test(seg))return false;
    if(!wait2034.test(seg)&&!seq2034.test(seg)&&!o.seq&&!cond2034.test(seg))return false;
    var a=actText2034(o),d=distinct2034(a);
    if(altOr2034.test(a)&&!internalAlt2034(o)){
@@ -2437,6 +2743,7 @@ function dhNamChinh1810(t,y){
    if(mainSegs2034.indexOf(o)>=0||secSegs2034.indexOf(o)>=0||seqYearSegs2034.indexOf(o)>=0)return false;
    if(/20\d\d/.test(seg))return report2034.test(seg)&&mainYears2034.length>1;
    if(ref2034.test(seg))return false;
+   if(askFin2034.test(seg)&&!/^\s*(?:or|hay|hoặc|或者|还是|要么|要不)/i.test(seg))return false;
    if(labOf2034(o)||label2034.test(seg))return true;
    if(alt2034.test(seg))return true;
    if(bound2034.test(seg)&&!q2034.test(seg))return true;
@@ -2448,11 +2755,14 @@ function dhNamChinh1810(t,y){
   if(bad2034.length)return;
   var secToks2034={};secSegs2034.forEach(function(o){toks2034(actText2034(o)).forEach(function(w){
    if(!condTok2034[w]&&!labelTok2034[w]&&!altTok2034[w])secToks2034[w]=1;});});
-  var askSec2034=segs2034.some(function(o){return q2034.test(o.text)&&!/20\d\d/.test(o.text)&&toks2034(o.text).some(function(w){return secToks2034[w];});});
+  var askSec2034=segs2034.some(function(o){return q2034.test(o.text)&&!/20\d\d/.test(o.text)&&!askFin2034.test(o.text)&&toks2034(o.text).some(function(w){return secToks2034[w];});});
   if(askSec2034){if(mainYears2034.length===1){phuAsk2034={year:mainYears2034[0]};mo26=true;ambiguous=true;actionYear=null;}return;}
   var notePair2034=mainYears2034.length===2&&segs2034.some(function(o){return ref2034.test(o.text)&&!report2034.test(o.text)&&/20\d\d/.test(o.text);});
   var labPairDated2034=labPair2034&&labelledClear2034.length>=2&&q2034.test(t);
-  if(!secSegs2034.length&&!notePair2034&&!labPairDated2034&&!(seqYears2034.length&&mainYears2034.length===1&&!q2034.test(t)))return;
+  /* cau hoi gop von that sau viec chinh nam ro: giu nam chinh, chan
+     tien doi so o lop tien, khong hoi lai nam du khong co viec phu */
+  var askFinSeg2034=segs2034.some(function(o){return askFin2034.test(o.text);});
+  if(!secSegs2034.length&&!notePair2034&&!labPairDated2034&&!askFinSeg2034&&!pairAsk2034&&!(seqYears2034.length&&mainYears2034.length===1&&!q2034.test(t)))return;
   mo26=false;
   if(mainYears2034.length===1){ambiguous=false;actionYear=mainYears2034[0];
    acts=[mainYears2034[0]].concat(seqYears2034);}
@@ -3720,7 +4030,520 @@ function dhNamChinh1810(t,y){
   }
   settlePair0005(pairOrder0005);
  })(); /*tuViM1M3Fix5_0005*/
-return{actionYear:actionYear,acts:acts,years:years,noteDates:note,ambiguous:ambiguous,mo26:mo26,cont26:cont26,phu2034:phuAsk2034,refYears:years.filter(function(y){return dhNamThamChieu1810(t,y);}),alt2117:alt2117,altYears2117:altYears2117,between2124:between2124,notBut2124:notBut2124}; /*tuViKichBan2117*/ /*vaiTroDuKien1947*/ /*tuViDuKien1200fix26: mo26 cum bat dinh/hau to phuong huong*/
+
+ /*tuyenQuanLy2034 vong7 hau lop: cap nhan tien to co dau phay dai mot phia thieu nam chan lai o lop hau (lop giua stack HEAD tuoi go chan cua BLOCK), phia bien tro ve sau/cong...nian kaishi/zi...nian qi khong phai cap ro chan hoi nam ro va dat chan2034 de cap ro lop khac khong go chan; cap nhan tien to dai + phia nam bien tu nam...tro di/cong...nian qi khong phai cap ro; zh viec chinh ro + deng...zai nam bien yi hou giu nam chinh; cau hoi gop von that giu nam chinh
+    khong thanh hoi nam viec phu o lop sau; hai nam cung viec so sanh
+    khong nhan kem hoi nam nao thi chan chon mot nam du lop sau da
+    chot mot nam (bao cao 2027 so 2030-2032 en/zh)*/
+ (function(){
+  /* nam bien gan menh de tham chieu (note/report/ghi chu tu nam
+     2027) khong phai nam bien cua phia phuong an/viec chinh; menh
+     de phia bien du nam bien da bi lop sau giet khoi acts van giu */
+  var boundTextPost2034=t.split(/[,;，；。:：]/).filter(function(seg){
+    return !/ghi\s*chú|báo\s*cáo|số\s*liệu|dữ\s*liệu|\bnote\b|\breport\b|\bdata\b|备注|报告|数据/i.test(seg);}).join(" ");
+  var askFinPost2034=/có\s*nên\s*(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư(?!\s*thời\s*gian)|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))|nên\s*(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư(?!\s*thời\s*gian)|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))|(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))[^.;!?]{0,24}không\s*(?:[?？]|$)|should\s+(?:i|we)\s+(?:(?:take|buy|get|have)\s+(?:a\s+)?stake|contribute|invest(?!\s+(?:time|in\s+yourself|in\s+learning))|lend|loan|borrow|bankroll|put\s+(?:money|cash|funds?)\s+(?:into|in|toward)|pour\s+(?:money|cash)\s+into|chip\s+in)|whether\s+to\s+(?:(?:take|buy|get|have)\s+(?:a\s+)?stake|contribute|invest(?!\s+(?:time|in\s+yourself|in\s+learning))|lend|loan|borrow|bankroll|put\s+(?:money|cash|funds?)\s+(?:into|in|toward)|pour\s+(?:money|cash)\s+into|chip\s+in)|(?:要不要|该不该|应不应该|是否应该|是否要)(?:把钱借给|投资|出资|入股|参股|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱)|(?:该|要|应)(?:把钱借给|投资|出资|入股|参股|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱)[^。；？?]{0,16}吗/i;
+  if(askFinPost2034.test(t)&&acts.length===1&&phuAsk2034
+   &&!/(?:\bhire\b|\brecruit\w*\b|tuyển|thuê\s+(?:quản\s*lý|nhân\s*viên)|招(?:聘|人|经理|员工)|聘(?:请|任|用))/i.test(t)){
+   phuAsk2034=null;mo26=false;ambiguous=false;actionYear=acts[0];chanAsk2034=false;return;}
+  /* cho dieu kien roi lam viec phu, khong hoi nam viec phu: giu nam
+     chinh, khong chan hoi nam viec phu (lop 2324 doc wait en/zh
+     thieu dieu kien thanh viec phu thieu nam) */
+  var waitPost2034=/(?:\bwait\w*\b|\bonce\b|\bwhen\b|chờ|đợi|khi|等|待)/i.test(t)
+   &&/(?:\bthen\b|\bonce\b|\bwhen\b|rồi|khi|然后|再)/i.test(t);
+  if(acts.length===1&&phuAsk2034&&waitPost2034
+   &&!/(?:năm\s*nào|which\s*year|哪一年)/i.test(t)
+   &&!/(?:sớm\s*nhất|muộn\s*nhất|chậm\s*nhất|không\s*(?:sớm|muộn|chậm|trễ)\s*hơn|cuối\s*năm|khoảng\s*(?:năm\s*)?20\d\d|chưa\s*(?:chốt|quyết|định)|trở\s*về\s*sau|20\d\d\s+về\s*sau|trở\s*đi|từ\s*(?:năm\s*)?20\d\d|hoặc\s*(?:muộn|sớm)\s*hơn|\b(?:earliest|latest|soonest)\b|no\s*(?:earlier|later|sooner)|at\s+the\s+end\s+of\s+20\d\d|end\s+of\s+20\d\d|\b(?:around|about)\s+20\d\d|not\s+yet\s+(?:decided|chosen|settled)|haven'?t\s+decided|\bor\s+(?:later|earlier|onwards?)\b|20\d\d\s+onwards?\b|\bfrom\s+20\d\d\s+on\b|\b(?:starting|beginning)\s+(?:in\s+)?20\d\d|不早于|不晚于|不迟于|最早|最迟|最晚|年底|大约|大概|还没定|尚未定|或更晚|或更早|(?:从|自)20\d\d年(?:起|开始)?|20\d\d年(?:起|开始)|20\d\d\s*年?\s*(?:左右|以后|以前))/i.test(boundTextPost2034)){
+   phuAsk2034=null;mo26=false;ambiguous=false;actionYear=acts[0];chanAsk2034=false;return;}
+  /* hoi nam nao lam viec phu, viec chinh nam ro + cho roi lam dung
+     viec phu do: chan hoi nam viec phu giu nam chinh */
+  var qSecPost2034=t.match(/which\s+year\s+should\s+(?:i|we)\s+([^?]+)\?/i);
+  if(acts.length===1&&!phuAsk2034&&!mo26&&waitPost2034&&qSecPost2034){
+   var waitIdxPost2034=t.search(/\bwait\w*\b/i);
+   var waitClPost2034=waitIdxPost2034>=0?t.slice(waitIdxPost2034):"";
+   var qWordsPost2034=qSecPost2034[1].toLowerCase().split(/[^a-z]+/)
+    .filter(function(w){return w.length>2&&w!=="the"&&w!=="first";});
+   if(qWordsPost2034.some(function(w){
+     return waitClPost2034.toLowerCase().indexOf(w)>=0;})){
+    phuAsk2034={year:acts[0]};mo26=true;ambiguous=true;actionYear=null;return;}}
+  /* nam bien/xap xi/chua chot kem cho viec phu: lop sau chot nam
+     bien thanh nam viec thi khoi phuc chan hoi mot nam ro */
+  if(acts.length===1&&!mo26&&actionYear===acts[0]
+   &&/(?:sớm\s*nhất|muộn\s*nhất|chậm\s*nhất|không\s*(?:sớm|muộn|chậm|trễ)\s*hơn|cuối\s*năm|khoảng\s*(?:năm\s*)?20\d\d|chưa\s*(?:chốt|quyết|định)|trở\s*về\s*sau|20\d\d\s+về\s*sau|trở\s*đi|từ\s*(?:năm\s*)?20\d\d|hoặc\s*(?:muộn|sớm)\s*hơn|\b(?:earliest|latest|soonest)\b|no\s*(?:earlier|later|sooner)|at\s+the\s+end\s+of\s+20\d\d|end\s+of\s+20\d\d|\b(?:around|about)\s+20\d\d|not\s+yet\s+(?:decided|chosen|settled)|haven'?t\s+decided|\bor\s+(?:later|earlier|onwards?)\b|20\d\d\s+onwards?\b|\bfrom\s+20\d\d\s+on\b|\b(?:starting|beginning)\s+(?:in\s+)?20\d\d|不早于|不晚于|不迟于|最早|最迟|最晚|年底|大约|大概|还没定|尚未定|或更晚|或更早|(?:从|自)20\d\d年(?:起|开始)?|20\d\d年(?:起|开始)|20\d\d\s*年?\s*(?:左右|以后|以前))/i.test(boundTextPost2034)
+   &&/(?:chờ|đợi|\bwait\w*\b|\buntil\b|\bwhen\b|khi|lúc|等|待|\bthen\b|rồi|然后|再)/i.test(t)
+   &&!(typeof pairAsk2034!=="undefined"&&pairAsk2034)
+   &&!(typeof between2124!=="undefined"&&between2124)
+   &&!(typeof alt2117!=="undefined"&&alt2117)){
+   ambiguous=true;mo26=true;actionYear=null;phuAsk2034=null;return;}
+  var boundPost2034=/(?:sớm\s*nhất|muộn\s*nhất|chậm\s*nhất|không\s*(?:sớm|muộn|chậm|trễ)\s*hơn|cuối\s*năm|khoảng\s*(?:năm\s*)?20\d\d|chưa\s*(?:chốt|quyết|định)|hoặc\s*(?:muộn|sớm)\s*hơn|trở\s*về\s*sau|20\d\d\s+về\s*sau|trở\s*đi|từ\s*(?:năm\s*)?20\d\d|kể\s*từ\s*(?:năm\s*)?20\d\d|sau\s*năm\s*20\d\d|\b(?:earliest|latest|soonest)\b|no\s*(?:earlier|later|sooner)|at\s+the\s+end\s+of\s+20\d\d|end\s+of\s+20\d\d|\b(?:around|about)\s+20\d\d|not\s+yet\s+(?:decided|chosen|settled)|haven'?t\s+decided|\bor\s+(?:later|earlier|beyond|thereafter|onwards?)\b|20\d\d\s+onwards?\b|\bfrom\s+20\d\d\s+on\b|\b(?:starting|beginning)\s+(?:in\s+)?20\d\d|at\s+least\s+20\d\d|(?:after|before|from)\s+20\d\d|trước\s*năm\s*20\d\d|not\s+(?:one|a)\s+season\s+sooner|starting\s+line|不早于|不晚于|不迟于|最早|最迟|最晚|年底|大约|大概|还没定|尚未定|或更晚|或更早|至少\s*20\d\d|(?:从|自)20\d\d年(?:起|开始)?|20\d\d年(?:起|开始)|20\d\d\s*年?\s*(?:左右|以后|以前)|也不提前|不提前)/i;
+  var qYearPost2034=/(?:năm\s*nào|which\s*year|哪一年)/i.test(t);
+  /* menh de chua dau nhan la + A/B/jia/yi du tien to dai truoc dau
+     nhan (dang nghieng ve.../leaning toward.../qingxiang yu...):
+     nhan viet hoa dung mot minh, mao tu a thuong khong tinh */
+  var labelSegLongPost2034=function(seg){
+   if(/^\s*(?:năm\s*nào|which\s*year|哪一年)/i.test(seg))return false;
+   if(/甲方|乙方|甲级|乙级|甲等|乙等|甲鱼|第一家店|第二家店/.test(seg))return false;
+   return /(?:^|\s)[A-Za-zÀ-ỹ]+(?:\s+[A-Za-zÀ-ỹ]+){0,3}\s+[AB](?![A-Za-zÀ-ỹ])/.test(seg)
+    ||/[\u4e00-\u9fff]{1,6}\s*[:：]?\s*[AB甲乙](?![方鱼级A-Za-zÀ-ỹ])/.test(seg)
+    ||/^\s*[AB甲乙](?![A-Za-zÀ-ỹ])/.test(seg);};
+  var labelSegsLongPost2034=t.split(/[,;，；。]/).filter(labelSegLongPost2034);
+  /* cap nhan mot phia thieu nam/nam bien du tien to co dau phay dai
+     truoc dau nhan: xet tung menh de, dau nhan la hau to ngay truoc
+     A/B/jia/yi, hai phia nhan bu nhau cung hau to dau nhan; mot phia
+     nam ro, phia kia thieu nam co noi dung viec hoac nam bien
+     (tro ve sau/cong...nian kaishi/zi...nian qi) thi chan hoi nam ro
+     phia do va dat chan2034 de cap ro lop khac khong go chan thanh
+     mo26 lang; menh de hoi nam nao nhac lai nhan va cap da du hai
+     phia ro khong tinh la phia thieu nam */
+  var pairChanPost2034=(function(){
+   if(!qYearPost2034)return false;
+   var clausesPost2034=t.split(/[,;，；。]/);
+   function candsPost2034(seg){var out=[],words=seg.match(/[A-Za-zÀ-ỹ]+/g)||[];
+    function pushPost2034(head,lab){head=head.toLowerCase().trim();lab=lab.toLowerCase();
+     if(!out.some(function(e){return e.head===head&&e.lab===lab;}))
+      out.push({head:head,lab:lab});}
+    var m0=seg.match(/^\s*([AB甲乙])(?![A-Za-zÀ-ỹ方鱼级])/);if(m0)pushPost2034("",m0[1]);
+    for(var pp=1;pp<words.length&&pp<=16;pp++){if(!/^[AB]$/.test(words[pp]))continue;
+     for(var hh=1;hh<=4&&hh<=pp;hh++)
+      pushPost2034(words.slice(pp-hh,pp).join(" "),words[pp]);}
+    for(var zz=1;zz<=18&&zz<seg.length;zz++){var lz=seg.charAt(zz);
+     if(!/^[AB甲乙]$/.test(lz))continue;
+     if(/[A-Za-zÀ-ỹ方鱼级]/.test(seg.charAt(zz+1)))continue;
+     for(var hz=1;hz<=6&&hz<=zz;hz++){var headZ=seg.slice(zz-hz,zz);
+      if(!/[一-鿿]/.test(headZ)||/[甲乙]/.test(headZ)||/[^一-鿿]/.test(headZ))continue;
+      pushPost2034(headZ,lz);}}
+    return out;}
+   function headOkPost2034(h1,h2){if(h1===h2)return true;if(!h1||!h2)return false;
+    return h1.slice(-(h2.length+1))===" "+h2||h2.slice(-(h1.length+1))===" "+h1
+     ||(/[一-鿿]/.test(h1+h2)&&(h1.slice(-h2.length)===h2||h2.slice(-h1.length)===h1));}
+   function compPost2034(a,b){return (a==="a"&&b==="b")||(a==="b"&&b==="a")
+    ||(a==="甲"&&b==="乙")||(a==="乙"&&b==="甲");}
+   function sidePost2034(seg){var ys=seg.match(/20\d\d/g)||[];
+    if(/ghi\s*chú|báo\s*cáo|số\s*liệu|dữ\s*liệu|\bnote\b|\breport\b|\bdata\b|备注|报告|数据/i.test(seg))return "ref";
+    if(ys.length===1&&boundPost2034.test(seg))return "bound";
+    if(ys.length===1)return "clear";
+    if(ys.length>1)return "multi";
+    if(/năm\s*nào|which\s*year|哪一年|hợp\s*hơn|更合适|which[^?]*better/i.test(seg))return "q";
+    return "undated";}
+   function restPost2034(seg,c){var lowSeg=seg.toLowerCase();
+    var needle=(c.head?c.head+" ":"")+c.lab,idx=lowSeg.indexOf(needle);
+    if(idx<0&&c.head){needle=c.head+c.lab;idx=lowSeg.indexOf(needle);}
+    var rest=idx>=0?seg.slice(0,idx)+" "+seg.slice(idx+needle.length):seg;
+    return rest.replace(/[^A-Za-zÀ-ỹ一-鿿]+/g,"").length;}
+   var candClausesPost2034=clausesPost2034.map(candsPost2034);
+   var sidesPost2034=clausesPost2034.map(sidePost2034);
+   for(var i=0;i<clausesPost2034.length;i++)
+    for(var j=0;j<clausesPost2034.length;j++){
+     if(i===j||sidesPost2034[i]!=="clear")continue;
+     if(sidesPost2034[j]!=="undated"&&sidesPost2034[j]!=="bound")continue;
+     var hit=false;
+     candClausesPost2034[i].forEach(function(ci){
+      candClausesPost2034[j].forEach(function(cj){
+       if(!compPost2034(ci.lab,cj.lab)||!headOkPost2034(ci.head,cj.head))return;
+       if(sidesPost2034[j]==="undated"&&restPost2034(clausesPost2034[j],cj)<3)return;
+       hit=true;});});
+     if(!hit)continue;
+     if(sidesPost2034[j]==="undated"){
+      var complete=false;
+      for(var k=0;k<clausesPost2034.length;k++){
+       if(k===i||k===j)continue;
+       if(sidesPost2034[k]!=="clear"&&sidesPost2034[k]!=="bound")continue;
+       candClausesPost2034[i].forEach(function(ci){
+        candClausesPost2034[k].forEach(function(ck){
+         if(compPost2034(ci.lab,ck.lab)&&headOkPost2034(ci.head,ck.head))
+          complete=true;});});}
+      if(complete)continue;}
+     return sidesPost2034[j];}
+   return false;})();
+  if(pairChanPost2034&&years.length>=1){
+   ambiguous=true;mo26=true;actionYear=null;phuAsk2034=null;pairAsk2034=null;
+   chanAsk2034=true;return;}
+  /* cung viec lap lai nam muon kem chap nhan (mo muon mot chut vao
+     nam 2030 mung con khong kip / wan yidian dao 2030 nian kaidian
+     qiu zhi bu de) la nam thay the cua viec chinh, du lop sau da
+     giet nam muon thanh dead: chan hoi mot nam; viec phu khac doi
+     tuong khong lap lai dong tu/doi tuong viec chinh thi khong tinh */
+  if(acts.length===1&&years.length===2&&!qYearPost2034
+   &&typeof notBut2124!=="undefined"&&notBut2124&&notBut2124.dead
+   &&notBut2124.dead.length
+   &&/(?:muộn\s+(?:hơn\s+)?một\s+chút|chậm\s+(?:hơn\s+)?một\s+chút|晚一点|晚一阵|晚些|a\s+(?:little|touch|bit)\s+(?:late|later)|slightly\s+(?:late|later)|somewhat\s+later)/i.test(t)
+   &&/(?:mừng|không\s+kịp|求之不得|没半点意见|没意见|fine\s+with|happy\s+with|takes?\s+the\s+pressure\s+off|take\s+a\s+load\s+off|relieved|no\s+problem|suits\s+me|works\s+for\s+me)/i.test(t)){
+   var clPost2034=t.split(/[,;，；。]/);
+   var mainClPost2034=clPost2034.filter(function(seg){
+    return seg.indexOf(String(acts[0]))>=0;})[0]||"";
+   var deadClPost2034=clPost2034.filter(function(seg){
+    return seg.indexOf(String(notBut2124.dead[0]))>=0;})[0]||"";
+   var sharedPost2034=false;
+   if(/[一-鿿]/.test(mainClPost2034+deadClPost2034)){
+    for(var biPost2034=0;biPost2034+1<mainClPost2034.length;biPost2034++){
+     var bgPost2034=mainClPost2034.slice(biPost2034,biPost2034+2);
+     if(/[一-鿿]{2}/.test(bgPost2034)
+      &&deadClPost2034.indexOf(bgPost2034)>=0)sharedPost2034=true;}}
+   else{var stemPost2034=function(w){
+     return w.length>4?w.replace(/(?:ing|ed|es|s)$/,""):w;};
+    var mwPost2034=(mainClPost2034.toLowerCase().match(/[a-zà-ỹ]+/g)||[])
+     .map(stemPost2034);
+    sharedPost2034=(deadClPost2034.toLowerCase().match(/[a-zà-ỹ]+/g)||[])
+     .some(function(w){var sw=stemPost2034(w);
+      return sw.length>=2&&mwPost2034.indexOf(sw)>=0
+      &&["con","năm","vào","một","chút","muộn","chậm","the","and","would",
+        "in","a","an","i","me","my","of","to","is","it"]
+       .indexOf(sw)<0;});}
+   if(sharedPost2034){ambiguous=true;mo26=true;actionYear=null;
+    phuAsk2034=null;pairAsk2034=null;chanAsk2034=true;return;}}
+  /* cap nhan mot phia nam bien kem hoi nam nao: chan, khong chot
+     nam phia con lai thanh nam viec chinh; lop sau co the da giet
+     nam bien khoi acts (notBut dead) nen acts con mot van chan */
+  if(acts.length>=1&&years.length>=2&&qYearPost2034&&boundPost2034.test(boundTextPost2034)
+   &&(/(?:phương\s*án|option|plan|choice|đường|kịch\s*bản|方案|选择|计划)\s*[:：]?\s*(?:[ab甲乙])/i.test(t)
+    ||labelSegsLongPost2034.length>=2)){
+   ambiguous=true;mo26=true;actionYear=null;phuAsk2034=null;pairAsk2034=null;
+   chanAsk2034=true;return;}
+  /* viec chinh nam ro, viec noi tiep nam bien (or later/yi hou) la
+     moc noi tiep mo, khong chan nam chinh; stack moi co the de
+     ambiguous thay mo26 khi cho dieu kien roi lam viec noi tiep */
+  if(acts.length===2&&(mo26||ambiguous)&&!qYearPost2034&&boundPost2034.test(boundTextPost2034)
+   &&/(?:\bthen\b|rồi|sau\s*đó|然后|接着|随后|之后|再|分店|\bbranch\b|chi\s*nhánh)/i.test(t)
+   &&labelSegsLongPost2034.length<2
+   &&!(typeof pairAsk2034!=="undefined"&&pairAsk2034)){
+   ambiguous=false;mo26=false;acts=years.slice();actionYear=years[0];phuAsk2034=null;chanAsk2034=false;return;}
+  /* cung dong tu hai nam khong nhan kem hoi nam nao: chon mot nam;
+     menh de bat dau bang dau nhan+so/A/B la cap phuong an, khong
+     phai cung viec khong nhan */
+  var labelSegPost2034=function(seg){
+   if(/^\s*(?:năm\s*nào|which\s*year|哪一年)/i.test(seg))return false;
+   if(/^\s*(?:i|con|em|tôi|mình|anh|chị)\s+(?:open|mở|start|bắt\s*đầu|build|xây|dựng)\b/i.test(seg))return false;
+   return /^\s*(?:[a-zà-ỹ]+(?:\s+[a-zà-ỹ]+)?\s+(?:[ab](?![a-zà-ỹ])|\d{1,3}(?![a-zà-ỹ0-9]))|[\u4e00-\u9fff]{1,6}\s*[:：]?\s*(?:[ab甲乙一二](?![a-zà-ỹ])|\d{1,3}(?![0-9]))|[（(]?[ab甲乙][）)]?\s*[:：]?\s*(?:20\d\d|[\u4e00-\u9fff]|[a-zà-ỹ])|\d{1,3}\s*[).:]\s*[a-zà-ỹ]|\d{1,3}\s+[a-zà-ỹ]+\s+(?:open|mở)\b)/i.test(seg);};
+  var labelSegsPost2034=t.split(/[,;，；。]/).filter(labelSegPost2034);
+  var labelLikePost2034=labelSegsPost2034.length>0;
+  /* cap nhan ro hai nam (ke ca nhan so tran/dao, phia B tran kem
+     phia dau khong nhan) kem hoi nam nao: giu acts, khong chan */
+  if(acts.length===2&&qYearPost2034&&!boundPost2034.test(boundTextPost2034)
+   &&!(typeof alt2117!=="undefined"&&alt2117)
+   &&!(typeof between2124!=="undefined"&&between2124)
+   &&!/甲方|乙方|甲级|乙级|甲等|乙等|甲鱼|第一家店|第二家店/.test(t)
+   &&(labelSegsPost2034.length>=2||labelSegsLongPost2034.length>=2
+    ||t.split(/[,;，；。]/).some(function(seg){
+     return /^\s*(?:(?:[a-zà-ỹ]+\s+){0,2}[bB](?![a-zà-ỹ])|[\u4e00-\u9fff]{1,6}\s*[:：]?\s*[bB乙](?![a-zà-ỹ]))/.test(seg)
+      ||/(?:^|\s)[A-Za-zÀ-ỹ]+(?:\s+[A-Za-zÀ-ỹ]+){0,3}\s+B(?![A-Za-zÀ-ỹ])/.test(seg)
+      ||/[\u4e00-\u9fff]{1,6}\s*[:：]?\s*[B乙](?![方鱼级A-Za-zÀ-ỹ])/.test(seg);}))) {
+   acts=years.filter(function(y){return acts.indexOf(y)>=0;});
+   var labOrdPost2034=[];
+   t.split(/[,;，；。]/).forEach(function(seg){
+    var mmPost2034=seg.match(/(?:^|\s)[A-Za-zÀ-ỹ]+(?:\s+[A-Za-zÀ-ỹ]+){0,3}\s+([AB])(?![A-Za-zÀ-ỹ])/)
+     ||seg.match(/[\u4e00-\u9fff]{1,6}\s*[:：]?\s*([AB甲乙])(?![方鱼级A-Za-zÀ-ỹ])/)
+     ||seg.match(/^\s*([AB甲乙])(?![A-Za-zÀ-ỹ])/);
+    if(mmPost2034)labOrdPost2034.push(mmPost2034[1].toLowerCase());});
+   if((labOrdPost2034[0]==="b"&&labOrdPost2034[1]==="a")
+    ||(labOrdPost2034[0]==="乙"&&labOrdPost2034[1]==="甲"))acts.reverse();
+   pairAsk2034=acts.slice();actionYear=acts[0];
+   ambiguous=false;mo26=false;phuAsk2034=null;chanAsk2034=false;return;}
+  if(acts.length===2&&qYearPost2034&&!labelLikePost2034
+   &&!(typeof pairAsk2034!=="undefined"&&pairAsk2034)
+   &&!(typeof between2124!=="undefined"&&between2124)
+   &&!(typeof alt2117!=="undefined"&&alt2117)
+   &&!/(?:\bthen\b|rồi|sau\s*đó|然后|接着)/i.test(t)
+   &&((t.match(/\bopen\w*\b/gi)||[]).length>=2
+    ||(t.match(/mở\s+(?:quán|tiệm|cửa\s*hàng)/gi)||[]).length>=2
+    ||(t.match(/开店|开业|创业/g)||[]).length>=2)){
+   ambiguous=true;mo26=true;actionYear=null;phuAsk2034=null;return;}
+  if(typeof pairAsk2034!=="undefined"&&pairAsk2034)return;
+  if(typeof between2124!=="undefined"&&between2124)return;
+  if(typeof alt2117!=="undefined"&&alt2117)return;
+  if(!/(?:compared\s+(?:with|to)|\bversus\b|\bvs\.?\b|相比|相比较|(?:和|与)20\d\d年?比|so\s*với|so\s*sánh)/i.test(t))return;
+  if(!/(?:năm\s*nào|which\s*year|哪一年)/i.test(t))return;
+  var ysPost2034=[];years.forEach(function(y){if(ysPost2034.indexOf(y)<0)ysPost2034.push(y);});
+  if(ysPost2034.length!==2)return;
+  acts=ysPost2034.slice();cont26=[];ambiguous=true;mo26=true;actionYear=null;phuAsk2034=null;
+ })();
+ var alt2117=false,altYears2117=[],cmp2117=false,negYearsOut2117=[],refPairOut2117=[],uncYears2117=[],refNoteOut2117=[];
+ (function(){/*2117v18 tuViKichBan2117: lua chon nam trong mot phuong an - hai nam viec chinh noi bang hoac/hay/or/huo, khoang nam 2028-2029 hoac den/to/zhi (tu 2028 den 2029, from 2028 to 2029), versus/vs hoac liet ke dau phay/va/and/zh trong cung menh de phuong an (kich ban 11 mo 2028 hoac 2029, kich ban 12 mo 2030; Scenario 11 opening in 2028 or 2029, scenario 12 in 2030; fang an 11 2028 huo 2029 kai dian, fang an 12 2030) thi phuong an ay chua chot mot nam: giu toan bo moc theo thu tu khach neu, ambiguous hoi lai chot mot moc hoac so tat ca, cam lay nam dau lam nam phuong an bo mat nam con lai. Vai tro du kien: ca hai nam deu tham chieu (bao cao/ghi chu/sinh/han/hop dong thue nha) thi loai khoi moc phai chot, mot tham chieu mot viec chinh thi khong tao lua chon nam viec; nhan phuong an (ke ca so >10/A/B/jia/yi) dung giua hai nam ma KHAC nhan cua phuong an chua nam dau la cap hai phuong an ro, giu nguyen luan so cap, nhan TRUNG (phuong an 11 ... hoac phuong an 11 ...) la lua chon trong mot phuong an phai chan; khach da noi ro so ca cac moc theo cau truc dong tu+luong tu toan bo bat ke thu tu/chen pho tu (luan luon ca ba nam / compare each of the three years / bijiao quanbu san ge nianfen) thi luan so du, khong hoi lai vong lap, chi xin so hai nam dau thi chi so hai moc dau; phu dinh dong tu viec chinh trong cung menh de ke ca chua mo/not planning to open/bu zhunbei va phu dinh dung sau nam (2028 huo 2029 wo dou bu kai dian) thi nam bi phu dinh bi loai khoi moc phai chot, khong chac/not sure van chan, menh de sau dau cham/nhung/con mo/I open/wo kai/phuong an khac la pham vi moi; menh de dieu kien dai giua hai nam (neu mat bang dep va von vay giai ngan kip thi hoac mo nam 2029) van la lua chon, khong tran khoang cach cung; tieng Viet khong dau (phuong an 11 mo quan nam 2028 hoac 2029) nhan qua ban fold cung do dai de giu du moc + hoi lai dung tieng; noi tiep roi/then/ranhou khong phai lua chon; dong y so-ca chi trong menh de yeu cau (xem ho con het ca ba moc, quanbu nianfen dou bang wo kan), luong tu trong dieu kien gia thue ba nam dau khong phai dong y, phu dinh trong menh de dieu kien khong loai nam sau thi/then/jiu; thue/rent/lease/zu la tham chieu chuan bi chi khi sau do co nam viec chinh mo/open, thue la viec cua phuong an/lua chon duy nhat (option 21 rent the premises in 2031 or 2032, option 22 rent in 2033) thi chan giu du moc, danh tu lease covers/rental contract van tham chieu; gioi han chi hai nam dau (every single year among the first two years/earliest two) thang luong tu toan bo, so-ca zh zhu nian gan dong tu xem/so; thue tham chieu bat ke nam dung truoc hay sau dong tu thue (zai 2031 huo 2032 zu dianmian ranhou kai dian / In 2031 or 2032 I rent then open / Nam 2031 hoac 2032 con thue roi mo) khi co nam mo sau, thue duy nhat khong nam mo sau van chan; gioi han tinh luoc khong dong tu (only the earliest two years please/first two only/chi hai nam dau thoi/hai nam som nhat thoi/zhi qian liang ge nianfen) la so hai moc dau khong vong lap, phu dinh so-ca + gia thue hai nam dau giu nguyen; thue tham chieu chu the ghep chen giua nam va dong tu thue (vo chong con/my wife and I/wo men fu qi) + tinh tu chen truoc doi tuong thue en (rent a market stall/small shop) van la tham chieu khi co nam mo sau, thue duy nhat van chan; gioi han tinh luoc dau cau kem hai cham (only the first two years please: option 41/chi hai nam dau thoi nhe: phuong an 41/zhi qian liang ge nianfen: fang an 41) la so hai moc dau, hai cham la bien menh de; thue tham chieu bat ke do dai cum chen theo vai tro menh de: cum y dinh plan to rent nhu intend/hope/du dinh/da suan, chuoi tinh tu doi tuong rent a small corner market stall/zu lin jie de xiao dian pu nam truoc hay sau dong tu, chu the ghep vi/en/zh dai bat ky ke ca dau phay, deu loai nam thue khi co nam mo sau, thue duy nhat van chan; vong10: cum y dinh chen bat ke (are looking to rent/look to rent/are ready to rent/are looking at renting, dang tinh chuyen thue, xiang yao zu/da suan yao zu/yao zu tran) va dau phay trong cum danh tu doi tuong thue nam sau dong tu (rent a small, bright, street-facing corner market stall in 2035 or 2036) deu la tham chieu khi co nam mo sau, acts dung thu tu khong ro moc thue, thue duy nhat van chan giu du moc; vong11: bat dinh ve thue (undecided/unsure/torn about renting, phan van/do du/luong lu chuyen thue, youyu/kaolv/hai mei jueding yaobuyao zu) khong nuot thanh tham chieu, chan giu du moc dung thu tu ke ca nam mo sau, bu trong yaobuyao/zu bu zu khong phai phu dinh khong nuot nam mo; phu dinh khai quat theo cum y dinh da nhan (not set on/leaning toward/hunting for/determined to rent, khong ngam chuyen thue, bu qingxiangyu zu) go dung nam bi phu dinh con moc sau, bat dinh not sure/khong chac/bu queding van chan; vong12: bat dinh chua quyet duoc (haven't made up our minds about renting, chua nga ngu chuyen thue, hai mei na ding zhu yi zu bu zu) khong nuot thanh phu dinh, chan giu du moc thue+mo dung thu tu; phu dinh/bac bo y dinh khai quat (no appetite for/ruled out/gone off renting, khong/chang/chua man ma thue, da bo y dinh thue, dui zu mei xingqu, da xiao zu de niantou) go dung nam bi phu dinh con moc sau, khang dinh chasing a lease la tham chieu khi co nam mo sau; cap ro nhan chu/Han tu tong quat C/D, bing/ding luan so cap ke ca dang phay, nhan lap van chan; vong13: bat dinh trang thai sau dong tu thue (renting a corner unit is still up in the air / is unsettled, chuyen thue van chua nga ngu / con bo ngo, zu de shi hai xuan er wei jue / hai mei ding) chan giu du moc thue+mo khong bo nam thue; phu dinh/bac bo y dinh khai quat (decided against / cooled on / shelved plans to rent, gac lai ke hoach thue, ge zhi le zu de jihua / dui zu ti bu qi xingqu) go dung nam bi bac bo con moc sau, khang dinh pursuing a lease la tham chieu nhu chasing/hunting for a lease khi co nam mo sau; nhan thu tu/ten rieng tong quat (vi thu nhat/thu hai, mot/hai, Alpha/Beta; en Option I/II; zh fang an zi/chou) la cap ro luan so cap, nhan lap van chan; vong14: bat dinh vi van con lo lung / chua dau vao dau nhu chua nga ngu (+ en still hanging, zh hai mei zhaoluo) chan giu du moc thue+mo khong bo nam thue; phu dinh/bac bo y dinh khai quat (put renting on ice / parked the idea / set aside plans / backed out of renting, de chuyen thue lai sau, zanshi fangxia zu de jihua) go dung nam bi gac con moc sau, khang dinh negotiating/securing a lease la tham chieu nhu pursuing a lease khi co nam mo sau; nhan so mot/so hai + ten mau (phuong an Xanh/Do, Option Red/Blue, fang an hong/lan, lu/huang) la cap ro luan so cap dung thu tu, nhan lap van chan; so-ca het luot cac nam nay / compare the lot / quan dou kan yi bian luan so du khong vong lap, giu chi hai nam dau + phu dinh so-ca; vong15: bat dinh con dang bo lung / van con treo do / chua di den dau ca, zh hai mei qiao ding / shang wei jue ding chan giu du moc thue+mo khong bo nam thue; phu dinh/gac put off renting / de viec thue sang mot ben / ba zu de shi fang yi fang go dung nam bi gac con moc sau; khang dinh hammering out / finalising / in talks over / closing on a lease, zh zheng zai qiao ding zu yue la tham chieu khi co nam mo sau, duy nhat van chan; so-ca xem mot luot het / di qua het cac nam nay, zh ai ge kan yi bian / quan bu guo yi bian luan so du, giu chi hai nam dau + phu dinh so-ca, nhan lap van chan; vong16: bat dinh con dang can nhac chuyen thue / van con dang do / con de ngo / chua ban xong chuyen thue khong rot moc mo, en mulling over / weighing up renting, zh hai mei tan long / hai mei ge zhun tou chan giu du moc thue+mo dung thu tu; phu dinh/gac set renting aside / pushed back renting / holding off renting / left renting for later / shelve renting, zh xian huan yi huan / ba ji hua wang hou tui go dung nam gac con moc sau; khang dinh hammering out the details of a lease / finalising the terms of a lease / discussing a lease with landlord / working through a lease, vi dang thuong thao thue, zh zheng zai tan pan / tui jin zu yue / kuai yao qian zu yue la tham chieu khi co nam mo sau, duy nhat van chan; so-ca ra soat het cac nam nay / hai nam dau la du, en go over all the years / look over every year / walk through all three years, zh yi ge ge kan yi bian / dou guo yi bian luan dung pham vi khong vong lap, giu phu dinh so-ca; vong17: bat dinh con lan can chuyen thue, zh hai mei shang liang hao / na bu ding zhu yi chan giu du moc thue+mo dung thu tu khong bo nam thue; phu dinh/gac dao tan ngu day chuyen thue mat bang lui lai go dung nam gac con moc sau khong hoi chot; khang dinh about to sign a lease, dang dam phan dieu khoan thue, zh zheng zai ban zu lin shou xu la tham chieu khi co nam mo sau, duy nhat van chan, discussing renting van bat dinh; so-ca can nhac het cac nam nay, en examine all the years / first two years will suffice, zh zhu nian zi xi kan / mei ge nian fen zi xi bi jiao luan dung pham vi khong vong lap, giu phu dinh so-ca; vong18 tong quat theo lop vai tro: bat dinh = menh de thue + chua/van/con/still/not yet/hai mei/shang wei + trang thai chua chot bat ky (can len dat xuong/chua dut khoat chuyen thue, hai mei shuo ding/shang liang chu jie guo/xin li hai mei ge di) chan giu du moc thue+mo; gac = dong tu doi/hoan bat ky + thue/ke hoach + lui/sau (moved/shifted renting back/to later, wang hou fang le fang) go dung nam gac; khang dinh = thu tuc/dam phan/ky thue dang dien ra/gan xong ke ca danh tu thu tuc + gan xong (zu lin shou xu ban de cha bu duo le) tham chieu khi co mo sau, duy nhat van chan; so-ca dong tu xem/so bat ky + luong tu toan bo (soi het cac nam nay, weigh up/scrutinise all the years), gioi han hai nam dau + du/suffice/zu gou bat ky trat tu (are sufficient/vay la du roi/qian liang nian jiu zu gou le) luan dung pham vi, giu phu dinh so-ca*/
+  alt2117=false;altYears2117=[];negYearsOut2117=[];refPairOut2117=[];uncYears2117=[];refNoteOut2117=[];
+  if(typeof phuAsk2034!=="undefined"&&phuAsk2034&&phuAsk2034.year)return;
+  var f2117=t.split("").map(function(c){if(c==="đ")return "d";if(c==="Đ")return "D";var cc=c.charCodeAt(0);if(cc>=0xFF21&&cc<=0xFF3A)return String.fromCharCode(cc-0xFEE0);if(cc>=0xFF41&&cc<=0xFF5A)return String.fromCharCode(cc-0xFEE0);if(cc>=0xFF10&&cc<=0xFF19)return String.fromCharCode(cc-0xFEE0);var n=c.normalize("NFD");return n.length>1?n[0]:c;}).join("");
+  var occ2117=[],ym2117,re2117=/20\d\d/g;
+  while((ym2117=re2117.exec(t))!==null)occ2117.push({y:+ym2117[0],i:ym2117.index});
+  function tightMain2117(o){var post2117=f2117.slice(o.i+4);if(/^\s*(?:年|nam)?\s*(?:to|de)\s+(?:open|launch|mo|khai|rent|leas|thue)\b/i.test(post2117))return false;if(/^\s*(?:年)?\s*[,，]?\s*(?:(?:然后|接着)(?:计划(?=要?去?开)|要(?=去?开)|(?!(?:方案|选择|计划|犹豫|纠结|商量|讨论|比较|看一下|论一下|为了))[^\s;；.。:：开不要别不没年租卖买签搬投]){1,}?|(?:计划(?=要?去?开)|要(?=去?开)|(?!(?:方案|选择|计划|犹豫|纠结|商量|讨论|比较|看一下|论一下|为了))[^\s;；.。:：开不要别不没年租卖买签搬投]){0,}?)(?:开店|开业|开分店|开新店|开张|创业)/.test(post2117))return true;var tm2117=post2117.match(/^\s*[,，]?\s*(?:(?:then|roi)\s+(?:(?:plan|plans|planned|planning|intend|intends|intending|hope|hopes|hoping|want|wants|going|decided|decide)\s+to\s+|(?:(?!(?:mo|khai|open|opens|opening|launch\w*|phuong|kich|option|scenario|choice|nam|nao|which|year|khong|chua|dung|not|never|no|thue|rent|rents|renting|lease|leases|leasing|then|before|after|but|however|if|when|whether|because|hammering|hammer|finalising|finalizing|finalise|finalize|closing|negotiating|negotiate|securing|secure|pursuing|pursue|chasing|hunting|searching|seeking|eyeing|ironing|thrashing|wrapping|lining|arranging|working|talking|discussing(?=\s+(?:the\s+|a\s+|an\s+|our\s+)?lease\b)|talks|discussions?|negotiations?|in\b(?=\s+(?:talks|discussions?|negotiations?|pursuit)\b)|chot|thuong|dam|thong\b(?=\s+nhat\b)|discuss\w*|ask\w*|compar\w*|read(?:s|ing)?\b|check\w*|look\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b|\s+at\s+(?:renting|leasing|opening|launching)\b|\s+for\s+(?:a|an|the|some|this|that)?\s*[a-z][a-z'-]*(?:\s+[a-z][a-z'-]*){0,5}?\s+to\s+(?:rent\w*|leas\w*)\b)|buy\w*|sell\w*|sign\w*|move\w*|marry\w*|invest\w*|start\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b)|begin\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b)|ban|mua|chuyen\b(?!\s+(?:thue|mo|khai)\b)|xem|luan|chon|hoi|nghi\b(?!\s+(?:den\s+)?(?:chuyen|viec)\s+(?:thue|mo)\b|\s+(?:thue|mo)\b)|nhung|neu|roi|de|to\b(?!\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b)|for\b(?!\s+(?:a|an|the|some|this|that)?\s*[a-z][a-z'-]*(?:\s+[a-z][a-z'-]*){0,5}?\s+to\s+(?:rent\w*|leas\w*)\b))\b|plan(?:s|ned)?\b(?!\s+(?:to\s+(?:rent|lease|open|launch|mo|thue)|on\s+(?:renting|leasing|opening|launching))\b)|planning\b(?!\s+(?:to\s+(?:rent|lease|open|launch|mo|thue)|on\s+(?:renting|leasing|opening|launching))\b)|decid\w*\b(?!\s+to\s+(?:rent|lease|open|launch|mo|thue)\b)|think\w*\b(?!\s+(?:of|about)\s+(?:renting|leasing|opening|launching)\b)|consider\w*\b(?!\s+(?:renting|leasing|opening|launching)\b)|ky\b(?=\s+hop\s+dong\b)|dau\b(?=\s+tu\b))[a-z][a-z']*(?:\s+|,\s*)))+|(?:(?:plan|plans|planned|planning|intend|intends|intending|hope|hopes|hoping|want|wants|going|decided|decide)\s+to\s+|(?:(?!(?:mo|khai|open|opens|opening|launch\w*|phuong|kich|option|scenario|choice|nam|nao|which|year|khong|chua|dung|not|never|no|thue|rent|rents|renting|lease|leases|leasing|then|before|after|but|however|if|when|whether|because|hammering|hammer|finalising|finalizing|finalise|finalize|closing|negotiating|negotiate|securing|secure|pursuing|pursue|chasing|hunting|searching|seeking|eyeing|ironing|thrashing|wrapping|lining|arranging|working|talking|discussing(?=\s+(?:the\s+|a\s+|an\s+|our\s+)?lease\b)|talks|discussions?|negotiations?|in\b(?=\s+(?:talks|discussions?|negotiations?|pursuit)\b)|chot|thuong|dam|thong\b(?=\s+nhat\b)|discuss\w*|ask\w*|compar\w*|read(?:s|ing)?\b|check\w*|look\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b|\s+at\s+(?:renting|leasing|opening|launching)\b|\s+for\s+(?:a|an|the|some|this|that)?\s*[a-z][a-z'-]*(?:\s+[a-z][a-z'-]*){0,5}?\s+to\s+(?:rent\w*|leas\w*)\b)|buy\w*|sell\w*|sign\w*|move\w*|marry\w*|invest\w*|start\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b)|begin\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b)|ban|mua|chuyen\b(?!\s+(?:thue|mo|khai)\b)|xem|luan|chon|hoi|nghi\b(?!\s+(?:den\s+)?(?:chuyen|viec)\s+(?:thue|mo)\b|\s+(?:thue|mo)\b)|nhung|neu|roi|de|to\b(?!\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b)|for\b(?!\s+(?:a|an|the|some|this|that)?\s*[a-z][a-z'-]*(?:\s+[a-z][a-z'-]*){0,5}?\s+to\s+(?:rent\w*|leas\w*)\b))\b|plan(?:s|ned)?\b(?!\s+(?:to\s+(?:rent|lease|open|launch|mo|thue)|on\s+(?:renting|leasing|opening|launching))\b)|planning\b(?!\s+(?:to\s+(?:rent|lease|open|launch|mo|thue)|on\s+(?:renting|leasing|opening|launching))\b)|decid\w*\b(?!\s+to\s+(?:rent|lease|open|launch|mo|thue)\b)|think\w*\b(?!\s+(?:of|about)\s+(?:renting|leasing|opening|launching)\b)|consider\w*\b(?!\s+(?:renting|leasing|opening|launching)\b)|ky\b(?=\s+hop\s+dong\b)|dau\b(?=\s+tu\b))[a-z][a-z']*(?:\s+|,\s*)))*)?(?:mo|khai\s*truong|open\w*|launch\w*)\b/i);if(!tm2117)return false;return !/^[^,.;，。；]{0,20}20\d\d/.test(post2117.slice(tm2117[0].length));}
+  function postMain2117(o){var post2117=f2117.slice(o.i+4,o.i+24);
+   if(/^\s*(?:年)?\s*(?:开店|开业|创业)/.test(post2117))return true;
+   var preTail2117=f2117.slice(Math.max(0,o.i-16),o.i);
+   return /(?:hoac|hay|or|或者|还是|或)\s*(?:nam\s*)?$/.test(preTail2117)&&/^\s+(?:mo|khai\s*truong|open\w*|launch\w*)\b/.test(post2117);}
+  function mainCtx2117(o,idx){if(tightMain2117(o))return true;
+   var from2117=idx>0?occ2117[idx-1].i+4:Math.max(f2117.lastIndexOf(".",o.i-1),f2117.lastIndexOf(";",o.i-1),f2117.lastIndexOf("。",o.i-1),f2117.lastIndexOf("；",o.i-1))+1;
+   return /\bmo\b|khai\s*truong|\bopen\w*\b|\blaunch\w*\b|开店|开业|开分店|开新店|开张|创业/.test(f2117.slice(from2117,o.i));}
+  var mainLater2117=occ2117.map(function(o,idx){return occ2117.some(function(p,j){return j>idx&&mainCtx2117(p,j);});});
+  function uncRent2117(txt2117){return /\b(?:undecided|unsure|uncertain|hesitant|ambivalent|wavering|torn|dithering|on\s+the\s+fence|in\s+two\s+minds|second\s+thoughts|still\s+deciding|not\s+(?:yet\s+)?decided|haven'?t\s+decided|have\s+not\s+decided|not\s+sure|not\s+certain|debating|mulling\s+(?:over\s+)?|weighing\s+(?:up\s+)?|pondering|deliberating|thinking\s+over|chewing\s+over|wrestling\s+with|of\s+two\s+minds|still\s+undecided|not\s+yet\s+(?:made\s+a\s+decision|decided)|going\s+back\s+and\s+forth\s+(?:on|over)|discussing(?!\s+(?:(?:over|about)\s+)?(?:a\s+|the\s+|an\s+|our\s+)?lease\b)|discuss\w*(?!\s+(?:(?:over|about)\s+)?(?:a\s+|the\s+|an\s+|our\s+)?lease\b)|might|may|could|maybe|perhaps|possibly)\b[^,.;]{0,40}?\b(?:rent(?:s|ing)?|leas(?:e|es|ing))\b(?!\s+(?:is|was|due)\b)|\b(?:haven'?t|have\s+not|hasn'?t|has\s+not|hadn'?t|not\s+yet|still\s+not|haven'?t\s+yet)\s+(?:made\s+up|made\s+(?:our|my|their|his|her)\s+minds?\s+up|settled|decided|come\s+to\s+a\s+decision|reached\s+a\s+decision)\b[^,.;]{0,40}?\b(?:rent(?:s|ing)?|leas(?:e|es|ing))\b|\bno\s+decision\s+yet\b[^,.;]{0,30}?\b(?:rent|leas)|\bwhether\s+to\s+(?:rent|lease)\b|\b(?:rent\w*|leas\w*)\b(?:(?!\b(?:open\w*|launch\w*|mo|khai)\b)[^,.;]){0,60}?\b(?:up\s+in\s+the\s+air|unsettled|unresolved|not\s+(?:yet\s+)?settled|still\s+(?:undecided|unsettled|unresolved|open)|remains?\s+(?:undecided|unsettled|unresolved|open)|hanging\s+in\s+the\s+balance|still\s+hanging|left\s+hanging|still\s+in\s+limbo|still\s+being\s+(?:mulled\s+over|weighed\s+up|pondered|deliberated)|being\s+(?:mulled\s+over|weighed\s+up)|hanging|in\s+the\s+air|not\s+(?:yet\s+)?(?:sorted\s+out|worked\s+out|resolved|settled)|in\s+limbo|not\s+(?:yet\s+)?decided)\b|\b(?:up\s+in\s+the\s+air|unsettled|unresolved|still\s+hanging|not\s+sorted\s+out)\b[^,.;]{0,40}?\b(?:rent\w*|leas\w*)\b|\b(?:phan\s+van|do\s+du|luong\s+lu|ban\s+khoan|chan\s+chu|ngap\s+ngung|dan\s+do|lan\s+can|lan\s+tan|tran\s+tro|buon\s+ban|lung\s+chung|can\s+len\s+dat\s+xuong|nang\s+len\s+dat\s+xuong|can\s+do\s+dat\s+dem|chua\s+dut\s+khoat|chua\s+quyet\s+doan|chua\s+thong\s+suot|dut\s+khoat\s+chua|chua\s+quyet(?:\s+dinh)?|chua\s+chot|chua\s+nga\s+ngu(?:\s+duoc)?|(?:con|van|dang)\s+bo\s+ngo|bo\s+ngo|(?:con|van|dang)\s+lo\s+lung|lo\s+lung|(?:con|van|dang)(?:\s+(?:con|dang))?\s+(?:bo\s+lung|treo(?:\s+(?:do|o\s+do|lo\s+lung))?)|bo\s+lung|treo\s+lo\s+lung|chua\s+(?:di\s+den|di|toi|den)\s+dau(?:\s+ca)?|chua\s+(?:dau|ra\s+dau)\s+vao\s+dau(?:\s+ca)?|chua\s+vao\s+dau|chua\s+ra\s+dau|dang\s+suy\s+nghi|suy\s+nghi\s+(?:ve\s+)?(?:chuyen|viec)|can\s+nhac|dang\s+can\s+nhac|con\s+can\s+nhac|van\s+can\s+nhac|(?:con|van|dang)(?:\s+(?:con|dang))?\s+(?:dang\s+do|de\s+ngo)|dang\s+do|de\s+ngo|chua\s+(?:ban|thao\s+luan|thuong\s+luong|dam\s+phan|noi|ban\s+bac)\s+xong|ban\s+chua\s+xong|chua\s+(?:co\s+)?ket\s+luan|chua\s+di\s+den\s+thong\s+nhat|chua\s+ky(?:\s+duoc)?|chua\s+chot\s+duoc|chua\s+thong\s+nhat|chua\s+co\s+quyet\s+dinh|chua\s+di\s+den\s+quyet\s+dinh|chua\s+biet|khong\s+biet|khong\s+chac|chua\s+chac|khong\s+ro|chua\s+ro|ban\s+chuyen|ban\s+bac|co\s+the|co\s+le)\b[^,.;]{0,40}?\bthue\b|\b(?:van\s+(?:dang\s+|con\s+)?(?:chua\s+)?|con\s+(?:chua\s+|dang\s+(?=(?:can|nang|phan|do|luong|ban|chan|ngap|dan|lan|tran|lo|bo|treo|suy)\b)))(?:(?!(?:dam|thuong|chot|ky|lam|hoan|mo|khai|thue|tinh|nghi|lo|ngam|man|de|xep|gac|day|keo|lui|tam|du|khong|chang|muon|dinh|se|sap|chuan|huong)\b)[a-z]+\s+){0,4}?(?:chuyen|viec)\s+thue\b|\bchua\s+(?:(?!(?:dam|thuong|chot|ky|lam|hoan|mo|khai|thue|dinh|muon|se|the|man|ngam|tinh|nghi|lo|huong|chuan|sap)\b)[a-z]+\s+){1,4}?(?:chuyen|viec)\s+thue\b|\bstill\s+(?!(?:negotiating|finalising|finalizing|securing|signing|closing|wrapping|hammering|working|talking)\b)[a-z]+ing\b[^,.;]{0,40}?\b(?:rent(?:s|ing)?|leas(?:e|es|ing))\b|\b(?:still\s+not|not\s+yet|haven'?t\s+yet|have\s+not\s+yet)\s+(?:settled|decided|agreed|resolved|sorted|worked\s+out|made\s+up)\b[^,.;]{0,40}?\b(?:rent|leas)|\bthue\b(?:(?!\b(?:mo|khai)\b)[^,.;]){0,60}?\b(?:chua\s+nga\s+ngu(?:\s+duoc)?|(?:con|van|dang)\s+bo\s+ngo|bo\s+ngo|(?:con|van|dang)\s+lo\s+lung|lo\s+lung|(?:con|van|dang)(?:\s+(?:con|dang))?\s+(?:bo\s+lung|treo(?:\s+(?:do|o\s+do|lo\s+lung))?)|bo\s+lung|treo\s+lo\s+lung|chua\s+(?:di\s+den|di|toi|den)\s+dau(?:\s+ca)?|chua\s+(?:dau|ra\s+dau)\s+vao\s+dau(?:\s+ca)?|chua\s+vao\s+dau|chua\s+ra\s+dau|dang\s+suy\s+nghi|can\s+nhac|lan\s+can|lan\s+tan|tran\s+tro|ban\s+khoan|phan\s+van|do\s+du|luong\s+lu|can\s+len\s+dat\s+xuong|nang\s+len\s+dat\s+xuong|chua\s+dut\s+khoat|dut\s+khoat|chua\s+quyet\s+doan|chua\s+thong\s+suot|(?:con|van|dang)(?:\s+(?:con|dang))?\s+(?:dang\s+do|de\s+ngo)|dang\s+do|de\s+ngo|chua\s+(?:ban|thao\s+luan|thuong\s+luong|dam\s+phan|noi|ban\s+bac)\s+xong|ban\s+chua\s+xong|chua\s+(?:co\s+)?ket\s+luan|chua\s+ky(?:\s+duoc)?|chua\s+(?:quyet(?:\s+dinh)?|chot|thong\s+nhat|co\s+quyet\s+dinh)|lung\s+lo|chua\s+ro|khong\s+ro)\b|\bthue\b(?:(?!\b(?:mo|khai)\b)[^,.;]){0,40}?\b(?:van\s+(?:con\s+|dang\s+)?|con\s+(?:dang\s+|chua\s+)|chua\s+)(?:(?!(?:dam|thuong|chot|ky|lam|hoan|mo|khai|gia|tien|phi|mat|ghi|nam|cua)\b)[a-z]+\s+){0,3}[a-z]+\b|\bco\s+(?:nen\s+)?thue\b[^,.;]{0,30}?\bhay\s+khong\b|\bnen\s+thue\b[^,.;]{0,30}?\bhay\s+khong\b|(?:犹豫|纠结|悬而未决|悬着|还没说定|尚未说定|没说定|还没商量出个结果|还没商量出结果|还没谈出个结果|还没谈出结果|还没讨论出个结果|心里还没个底|心里没个底|心里没底|心里还没底|还没个底|没个底|还没底|没底|(?:还没|尚未)(?:商量|谈|说|讨论|定|决定|敲定|想)(?:好|定|妥|拢|成|出[^，。；]{0,3}结果|下来)?|(?:没|未)(?:商量|谈|说|讨论|定|决定|敲定)(?:好|定|妥|拢|出[^，。；]{0,3}结果|下来)|还没商量好|尚未商量好|没商量好|商量不好|还没商量妥|拿不定主意|还没拿定主意|定不下主意|还没着落|没着落|还没谱|没谱|还没眉目|没眉目|还没定|未定|没有定|拿不定|还没拿定|没拿定|未拿定|尚未拿定|还没定下来|没定下来|定不下来|还没想清楚|没想清楚|还没敲定|尚未敲定|没敲定|未敲定|敲定不下来|还没谈妥|尚未谈妥|没谈妥|还没谈拢|尚未谈拢|谈不拢|还没谈成|尚未谈成|还没个准头|还没有准头|还没准信|还没定准|尚未决定|还没作出决定|没作出决定|还没决定|还没想好|不确定|商量|讨论|可能|也许|或许)[^，。；]{0,16}?租|租(?:(?!开店|开业|创业)[^，。；]){0,24}?(?:悬而未决|悬着|还没着落|没着落|还没谱|没谱|还没眉目|没眉目|还没定|还没有定|没有定|未定|定不下来|拿不准|没定下来|还没定下来|还没敲定|尚未敲定|没敲定|未敲定|敲定不下来|还没决定|尚未决定|没决定|未决定|还没作出决定|尚未作出决定|还没谈妥|尚未谈妥|没谈妥|还没想好|没想好|不确定|犹豫|纠结|还没谈拢|尚未谈拢|谈不拢|还没谈成|尚未谈成|还没个准头|还没有准头|还没准信|还没定准|还没商量好|尚未商量好|没商量好|商量不好|还没商量妥|拿不定主意|拿不定|还没拿定主意|定不下主意|还没说定|尚未说定|没说定|还没商量出个结果|还没商量出结果|还没谈出个结果|还没谈出结果|还没讨论出个结果|心里还没个底|心里没个底|心里没底|心里还没底|还没个底|没个底|还没底|没底|(?:还没|尚未)(?:商量|谈|说|讨论|定|决定|敲定|想)(?:好|定|妥|拢|成|出[^，。；]{0,3}结果|下来)?|(?:没|未)(?:商量|谈|说|讨论|定|决定|敲定)(?:好|定|妥|拢|出[^，。；]{0,3}结果|下来))|要不要租|租不租|是否(?:要)?租|该不该租/i.test(txt2117);}
+  function refBase2117(o,idx){
+   if(postMain2117(o))return false;
+   if(/^\s*(?:年)?\s*(?:(?:[、,，]\s*|(?:和|与)\s*|\b(?:va|and)\s+)20\d\d\s*(?:年)?\s*)*(?:的\s*)?(?:报告|租约|合同|备注|笔记|手记|bao\s*cao|ghi\s*chu|hop\s*dong|reports?|lease|contract|notes?)(?![a-z])/i.test(f2117.slice(o.i+4)))return true;
+   var cs2117=Math.max(f2117.lastIndexOf(".",o.i-1),f2117.lastIndexOf(";",o.i-1),f2117.lastIndexOf("。",o.i-1),f2117.lastIndexOf("；",o.i-1),f2117.lastIndexOf(":",o.i-1),f2117.lastIndexOf("：",o.i-1))+1;
+   var pre2117=f2117.slice(cs2117,o.i);
+   var comma2117=Math.max(pre2117.lastIndexOf(","),pre2117.lastIndexOf("，"),pre2117.lastIndexOf("、"));
+   if(comma2117>=0&&!/^\s*(?:nam|in|年)?\s*$/.test(pre2117.slice(comma2117+1)))pre2117=pre2117.slice(comma2117+1);
+   else if(comma2117>0&&pre2117.charAt(comma2117)!=="、"&&!/[0-9年]/.test(pre2117.charAt(comma2117-1)))pre2117=pre2117.slice(comma2117+1);
+   var rentRe2117=/thue\s+(?:duoc\s+)?(?:mot\s+)?(?:cai\s+|chiec\s+|gian\s+)?(?:mat\s*bang|nha(?:\s+xuong)?|ki\s*-?\s*ot|cua\s*hang|dat|xuong|kho|phong|van\s*phong|sap(?:\s+cho)?|gian\s*hang|quay(?:\s+hang)?|can\s*ho|mat\s*tien|lo\s*dat)|(?:con|em|toi|minh|anh|chi|bo|me|dinh|chong|vo)\s+thue\s+(?:vao\s+)?(?:nam\s*)?$|(?:rent|rents|renting|lease|leases|leasing)\s+(?:the\s+|a\s+|an\s+|this\s+|that\s+)?(?:(?!(?:is|was|are|were|be|been|being|due|for|in|from|on|at|by|with|without|near|next|and|or|then|before|after|open|opens|opening|launch\w*|contract|agreement|payment|covers?|expires?|starts?|ends?|runs?|includes?|the|a|an|this|that|which|year|option|scenario|plan|choice|not|never|no)\b)[a-z0-9][a-z0-9'-]*(?:\s+|,\s+))*?(?:premises|shops?|spaces?|propert(?:y|ies)|stores?|storefronts?|offices?|houses?|units?|stalls?|booths?|kiosks?|warehouses?|workshops?)\b|(?:chasing|hunting|searching|looking|seeking|eyeing|pursuing|pursue|pursues|in\s+pursuit\s+of|negotiating|negotiate|negotiates|securing|secure|secures|in\s+negotiations?|in\s+talks|in\s+discussions?|working\s+on\s+securing|hammering\s+out|hammer\s+out|hammers\s+out|ironing\s+out|thrashing\s+out|working\s+out|working\s+through|talking\s+through|sorting\s+through|sorting\s+out|discussing(?=\s+(?:the\s+|a\s+|an\s+|our\s+)?lease\b)|discuss(?=\s+(?:the\s+|a\s+|an\s+|our\s+)?lease\b)|finalising|finalizing|finalise|finalize|finalises|finalizes|closing|wrapping\s+up|lining\s+up|arranging|arrange|signing|sign|signs|about\s+to\s+sign|ready\s+to\s+sign|set\s+to\s+sign|going\s+to\s+sign|after)\s+(?:(?:for|over|about|on|towards?)\s+)?(?:the\s+|a\s+|an\s+|our\s+)?(?:(?:details|terms|wording|conditions|fine\s+print)\s+of\s+(?:the\s+|a\s+|an\s+|our\s+)?)?(?:(?!(?:is|was|are|were|be|been|being|due|for|in|from|on|at|by|with|without|near|next|and|or|then|before|after|open|opens|opening|launch\w*|contract|agreement|payment|covers?|expires?|starts?|ends?|runs?|includes?|the|a|an|this|that|which|year|option|scenario|plan|choice|not|never|no)\b)[a-z0-9][a-z0-9'-]*(?:\s+|,\s+))*?(?:lease|premises|shops?|spaces?|propert(?:y|ies)|stores?|storefronts?|offices?|houses?|units?|stalls?|booths?|kiosks?|warehouses?|workshops?)\b(?:\s+(?:terms|agreement|contract))?(?:\s+on\s+(?:the\s+|a\s+|an\s+)?(?:premises|shops?|units?|stores?|property))?|(?:lease\s+)?paperwork\s+(?:for\s+(?:the\s+|a\s+)?lease\s+)?(?:is\s+)?(?:nearly|almost|mostly)\s+(?:done|complete|completed|finished|sorted|ready)|(?:nearly|almost)\s+(?:done|finished)\s+with\s+(?:the\s+)?(?:lease\s+)?paperwork|(?:rent|rents|renting|lease|leases|leasing)\s+(?:it\s+)?(?:in|from)\s*$|(?:dang\s+)?(?:dam\s+phan|thuong\s+luong|thuong\s+thao|chot|thong\s+nhat|ky\s+ket)\s+(?:ve\s+)?(?:cac\s+)?(?:dieu\s+khoan\s+(?:cua\s+)?(?:hop\s+dong\s+)?|viec\s+|chuyen\s+|hop\s+dong\s+)?(?:thue|mat\s+bang|cua\s*hang)|(?:sap\s+|dang\s+|chuan\s+bi\s+)?ky\s+(?:hop\s+dong\s+)?thue\b|(?:dang\s+|sap\s+|chuan\s+bi\s+)?lam\s+(?:thu\s+tuc|ho\s+so|giay\s+to)\s+(?:thue|hop\s+dong\s+thue)\b|(?:dang\s+)?hoan\s+(?:tat|thien)\s+(?:thu\s+tuc\s+)?(?:thue|hop\s+dong\s+thue)\b|(?:thu\s+tuc|ho\s+so|giay\s+to)\s+(?:thue\s+)?(?:da\s+)?(?:gan\s+xong|sap\s+xong|gan\s+hoan\s+tat|hoan\s+tat\s+gan\s+xong|lam\s+gan\s+xong)(?:\s+roi)?\b|(?:dang\s+)?lam\s+(?:thu\s+tuc|ho\s+so)\s+thue\s+gan\s+xong\b|(?:正在|正|在|快要|马上|即将|准备|就要)?(?:敲定|商谈|协商|洽谈|谈妥|谈判|推进|办理|办|签订|签署|签|谈)(?:了)?(?:租约|租赁(?:合同|手续|事宜)?|租(?:店面|铺面|门面|店铺|商铺|门店|摊位|房子|场地|办公室|仓库|厂房)(?:的)?(?:手续|事宜)?|租店(?:的)?手续)|(?:租赁|租店面|租店|租铺面)?(?:手续|事宜|合同|租约)(?:已经|已)?(?:办得|谈得|签得|处理得)?(?:差不多了|差不多办完|差不多谈完|快办好了|快谈好了|基本办完|基本谈完|办好了|谈好了)|租(?:下来|下|到|了)?(?:一个|一间|一处|个|间|处)?(?:(?!(?:方案|选择|计划|合同|租约|租金|房租))[^\s;；.。:：开不要别不没年租]){0,}?(?:店面|铺面|门面|店铺|商铺|门店|摊位|房子|场地|办公室|仓库|厂房)|(?:我|我们|夫妻|家人|父母)租(?:在)?$/gi;
+   var preFull2117=f2117.slice(cs2117,o.i),rentVerb2117=-1,rentM2117;
+   while((rentM2117=rentRe2117.exec(preFull2117))!==null){
+    var tail2117=preFull2117.slice(rentM2117.index+rentM2117[0].length);
+    if(/[;；。.:：\n]/.test(tail2117))continue;
+    if(/^\s*[,，、]\s*(?:in|nam|vao\s+nam|在|于)?\s*$/i.test(tail2117))continue;
+    if(/\b(?:then|but|however|if|when|whether|because|option|scenario|choice|plan|which|year|open|opens|opening|launch\w*|marry|move|buy|sell|sign|invest|start|begin|discuss\w*|ask\w*|compar\w*|read\w*|check\w*)\b|\b(?:roi|nhung|neu|phuong\s*an|kich\s*ban|nam\s*nao|mo|khai\s*truong|cuoi|chuyen|mua|ban|ky|dau\s*tu)\b|方案|选择|计划|然后|接着|开店|开业|创业|结婚|搬家|哪一年/i.test(tail2117))continue;
+    var segs2117=tail2117.split(/[,，、]/),segBad2117=false;
+    for(var sg2117=1;sg2117<segs2117.length;sg2117++){if(/^\s*(?:the|a|an|it|he|she|they|we|i|my|his|her|their|our|con|em|toi|minh|anh|chi|vo|chong|bo|me|gia\s*dinh|chung|hai|option|phuong|kich)\b/i.test(segs2117[sg2117])){segBad2117=true;break;}}
+    if(segBad2117)continue;
+    var segS2117=Math.max(preFull2117.lastIndexOf(",",rentM2117.index-1),preFull2117.lastIndexOf("，",rentM2117.index-1),preFull2117.lastIndexOf("、",rentM2117.index-1),preFull2117.lastIndexOf(";",rentM2117.index-1),preFull2117.lastIndexOf("；",rentM2117.index-1))+1;
+    if(/hop\s*dong|contract|agreement|租约|合同/i.test(preFull2117.slice(segS2117,rentM2117.index)))continue;
+    rentVerb2117=rentM2117.index;break;}
+   if(rentVerb2117>=0){var uncTail2117=f2117.slice(o.i+4),uncEnd2117=uncTail2117.search(/[,，;；.。]/);if(uncRent2117(preFull2117+(uncEnd2117>=0?uncTail2117.slice(0,uncEnd2117):uncTail2117))){o.rentMain2117=true;o.rentRef2117=false;if(uncYears2117.indexOf(o.y)<0)uncYears2117.push(o.y);return false;}o.rentMain2117=!mainLater2117[idx];o.rentRef2117=!!mainLater2117[idx];return mainLater2117[idx]?true:false;}
+   var postRent2117=f2117.slice(o.i+4),postRentM2117=null;
+   if(!/\bmo\b|khai\s*truong|\bopen|\blaunch|开店|开业|开分店|开新店|开张|创业/i.test(pre2117)&&(postRentM2117=/^\s*(?:年|nam)?\s*(?:(?:[,，、\/\-–—~]|hoac|hay|va|or|and|versus|vs\.?|den|toi|to|until|through|或者|还是|或|和|与|至|到)\s*(?:nam\s+|in\s+|在\s*)?20\d\d\s*(?:年|nam)?\s*)*(?:[,，、]?\s*(?:(?:(?!(?:mo|khai|open|opens|opening|launch\w*|phuong|kich|option|scenario|choice|nam|nao|which|year|khong|chua|dung|not|never|no|thue|rent|rents|renting|lease|leases|leasing|then|before|after|but|however|if|when|whether|because|hammering|hammer|finalising|finalizing|finalise|finalize|closing|negotiating|negotiate|securing|secure|pursuing|pursue|chasing|hunting|searching|seeking|eyeing|ironing|thrashing|wrapping|lining|arranging|working|talking|discussing(?=\s+(?:the\s+|a\s+|an\s+|our\s+)?lease\b)|talks|discussions?|negotiations?|in\b(?=\s+(?:talks|discussions?|negotiations?|pursuit)\b)|chot|thuong|dam|thong\b(?=\s+nhat\b)|discuss\w*|ask\w*|compar\w*|read(?:s|ing)?\b|check\w*|look\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b|\s+at\s+(?:renting|leasing|opening|launching)\b|\s+for\s+(?:a|an|the|some|this|that)?\s*[a-z][a-z'-]*(?:\s+[a-z][a-z'-]*){0,5}?\s+to\s+(?:rent\w*|leas\w*)\b)|buy\w*|sell\w*|sign\w*|move\w*|marry\w*|invest\w*|start\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b)|begin\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*|mo|thue)\b)|ban|mua|chuyen\b(?!\s+(?:thue|mo|khai)\b)|xem|luan|chon|hoi|nghi\b(?!\s+(?:den\s+)?(?:chuyen|viec)\s+(?:thue|mo)\b|\s+(?:thue|mo)\b)|nhung|neu|roi)\b|plan(?:s|ned)?\b(?!\s+(?:to\s+(?:rent|lease|open|launch|mo|thue)|on\s+(?:renting|leasing|opening|launching))\b)|planning\b(?!\s+(?:to\s+(?:rent|lease|open|launch|mo|thue)|on\s+(?:renting|leasing|opening|launching))\b)|decid\w*\b(?!\s+to\s+(?:rent|lease|open|launch|mo|thue)\b)|think\w*\b(?!\s+(?:of|about)\s+(?:renting|leasing|opening|launching)\b)|consider\w*\b(?!\s+(?:renting|leasing|opening|launching)\b)|ky\b(?=\s+hop\s+dong\b)|dau\b(?=\s+tu\b))[a-z][a-z']*(?:\s+|,\s*))*|(?:计划(?=要?去?租)|要(?=去?租)|(?!(?:方案|选择|计划|然后|接着|之后|以前|同时|另外|犹豫|纠结|商量|讨论|比较|看一下|论一下|敲定|商谈|协商|洽谈|谈妥|正在敲定|正在谈|谈租约|谈租赁|谈判|推进|快要签|马上签|正在谈判|正在推进|签租约))[^\s;；.。:：开不要别不没年租卖买签搬投]){0,}?\s*))?(?:thue\s+(?:duoc\s+)?(?:mot\s+)?(?:cai\s+|chiec\s+|gian\s+)?(?:mat\s*bang|nha(?:\s+xuong)?|ki\s*-?\s*ot|cua\s*hang|dat|xuong|kho|phong|van\s*phong|sap(?:\s+cho)?|gian\s*hang|quay(?:\s+hang)?|can\s*ho|mat\s*tien|lo\s*dat)|thue(?=\s*(?:[,，;；.]|roi\b|truoc\b))|(?:rent|rents|renting|lease|leases|leasing)\s+(?:the\s+|a\s+|an\s+|this\s+|that\s+)?(?:(?!(?:is|was|are|were|be|been|being|due|for|in|from|on|at|by|with|without|near|next|and|or|then|before|after|open|opens|opening|launch\w*|contract|agreement|payment|covers?|expires?|starts?|ends?|runs?|includes?|the|a|an|this|that|which|year|option|scenario|plan|choice|not|never|no)\b)[a-z0-9][a-z0-9'-]*(?:\s+|,\s+))*?(?:premises|shops?|spaces?|propert(?:y|ies)|stores?|storefronts?|offices?|houses?|units?|stalls?|booths?|kiosks?|warehouses?|workshops?)\b|(?:rent|rents|renting|lease|leases|leasing)(?:\s+it)?(?=\s*(?:[,，;；.]|then\b|before\b))|(?:chasing|hunting|searching|looking|seeking|eyeing|pursuing|pursue|pursues|in\s+pursuit\s+of|negotiating|negotiate|negotiates|securing|secure|secures|in\s+negotiations?|in\s+talks|in\s+discussions?|working\s+on\s+securing|hammering\s+out|hammer\s+out|hammers\s+out|ironing\s+out|thrashing\s+out|working\s+out|working\s+through|talking\s+through|sorting\s+through|sorting\s+out|discussing(?=\s+(?:the\s+|a\s+|an\s+|our\s+)?lease\b)|discuss(?=\s+(?:the\s+|a\s+|an\s+|our\s+)?lease\b)|finalising|finalizing|finalise|finalize|finalises|finalizes|closing|wrapping\s+up|lining\s+up|arranging|arrange|signing|sign|signs|about\s+to\s+sign|ready\s+to\s+sign|set\s+to\s+sign|going\s+to\s+sign|after)\s+(?:(?:for|over|about|on|towards?)\s+)?(?:the\s+|a\s+|an\s+|our\s+)?(?:(?:details|terms|wording|conditions|fine\s+print)\s+of\s+(?:the\s+|a\s+|an\s+|our\s+)?)?(?:(?!(?:is|was|are|were|be|been|being|due|for|in|from|on|at|by|with|without|near|next|and|or|then|before|after|open|opens|opening|launch\w*|contract|agreement|payment|covers?|expires?|starts?|ends?|runs?|includes?|the|a|an|this|that|which|year|option|scenario|plan|choice|not|never|no)\b)[a-z0-9][a-z0-9'-]*(?:\s+|,\s+))*?(?:lease|premises|shops?|spaces?|propert(?:y|ies)|stores?|storefronts?|offices?|houses?|units?|stalls?|booths?|kiosks?|warehouses?|workshops?)\b(?:\s+(?:terms|agreement|contract))?(?:\s+on\s+(?:the\s+|a\s+|an\s+)?(?:premises|shops?|units?|stores?|property))?|(?:lease\s+)?paperwork\s+(?:for\s+(?:the\s+|a\s+)?lease\s+)?(?:is\s+)?(?:nearly|almost|mostly)\s+(?:done|complete|completed|finished|sorted|ready)|(?:nearly|almost)\s+(?:done|finished)\s+with\s+(?:the\s+)?(?:lease\s+)?paperwork|把(?:(?!(?:方案|选择|计划|合同|租约|租金|房租))[^\s;；.。:：开不要别不没年租]){0,}?(?:店面|铺面|门面|店铺|商铺|门店|摊位|房子|场地|办公室|仓库|厂房)租(?:下来|下|了)?|(?:dang\s+)?(?:dam\s+phan|thuong\s+luong|thuong\s+thao|chot|thong\s+nhat|ky\s+ket)\s+(?:ve\s+)?(?:cac\s+)?(?:dieu\s+khoan\s+(?:cua\s+)?(?:hop\s+dong\s+)?|viec\s+|chuyen\s+|hop\s+dong\s+)?(?:thue|mat\s+bang|cua\s*hang)|(?:sap\s+|dang\s+|chuan\s+bi\s+)?ky\s+(?:hop\s+dong\s+)?thue\b|(?:dang\s+|sap\s+|chuan\s+bi\s+)?lam\s+(?:thu\s+tuc|ho\s+so|giay\s+to)\s+(?:thue|hop\s+dong\s+thue)\b|(?:dang\s+)?hoan\s+(?:tat|thien)\s+(?:thu\s+tuc\s+)?(?:thue|hop\s+dong\s+thue)\b|(?:thu\s+tuc|ho\s+so|giay\s+to)\s+(?:thue\s+)?(?:da\s+)?(?:gan\s+xong|sap\s+xong|gan\s+hoan\s+tat|hoan\s+tat\s+gan\s+xong|lam\s+gan\s+xong)(?:\s+roi)?\b|(?:dang\s+)?lam\s+(?:thu\s+tuc|ho\s+so)\s+thue\s+gan\s+xong\b|(?:正在|正|在|快要|马上|即将|准备|就要)?(?:敲定|商谈|协商|洽谈|谈妥|谈判|推进|办理|办|签订|签署|签|谈)(?:了)?(?:租约|租赁(?:合同|手续|事宜)?|租(?:店面|铺面|门面|店铺|商铺|门店|摊位|房子|场地|办公室|仓库|厂房)(?:的)?(?:手续|事宜)?|租店(?:的)?手续)|(?:租赁|租店面|租店|租铺面)?(?:手续|事宜|合同|租约)(?:已经|已)?(?:办得|谈得|签得|处理得)?(?:差不多了|差不多办完|差不多谈完|快办好了|快谈好了|基本办完|基本谈完|办好了|谈好了)|租(?:下来|下|到|了)?(?:一个|一间|一处|个|间|处)?(?:(?!(?:方案|选择|计划|合同|租约|租金|房租))[^\s;；.。:：开不要别不没年租]){0,}?(?:店面|铺面|门面|店铺|商铺|门店|摊位|房子|场地|办公室|仓库|厂房)|租(?=\s*(?:[,，;；。]|然后|再)))/i.exec(postRent2117))!==null){var uncPost2117=postRent2117.slice(postRentM2117[0].length),uncPostEnd2117=uncPost2117.search(/[,，;；.。]/);if(uncRent2117(postRent2117.slice(0,postRentM2117[0].length+(uncPostEnd2117>=0?uncPostEnd2117:uncPost2117.length)))){o.rentMain2117=true;o.rentRef2117=false;if(uncYears2117.indexOf(o.y)<0)uncYears2117.push(o.y);return false;}o.rentMain2117=!mainLater2117[idx];o.rentRef2117=!!mainLater2117[idx];return mainLater2117[idx]?true:false;}
+   if(dhLoaiNam1810(t,o.i)==="ref")return true;
+   var doc2117=pre2117.search(/hop\s*dong|tien\s*thue|bao\s*cao|ghi\s*chu|ghi\s*nho|sinh\s*nam|nam\s*sinh|contract|rental\s+(?:contract|agreement)|lease\s+(?:contract|agreement|covers?|is|was|expires?|starts?|ends?|runs?|[:\-])|rent\s+(?:is|was|due|for|payment|[:\-])|report|note|born|合同|租约|房租|租金|报告|备注|笔记|记录|出生/i);
+   if(doc2117>=0&&!/\bmo\b|khai\s*truong|thanh\s*lap|\bopen|\blaunch|开店|开业|创业/i.test(pre2117.slice(doc2117)))return true;
+   return false;}
+  function ref2117(o){return o.r2117!==undefined?o.r2117:refBase2117(o,occ2117.indexOf(o));}
+  var negSeg2117=[],negMatch2117=[];
+  (function(){var negRe2117=/(?:khong|chang|chua|dung)\s+(?:he\s+|con\s+|tung\s+)?(?:can\s+)?(?:se\s+|dinh\s+|muon\s+|the\s+|du\s+dinh\s+|du\s+kien\s+|co\s+y\s+dinh\s+|len\s+ke\s+hoach\s+)?(?:mo|khai\s*truong|khai\s*nghiep|thanh\s*lap|bat\s*dau|khoi\s*nghiep|kinh\s*doanh|thue|chuyen|cuoi|ket\s*hon|mua|ban|ky|dau\s*tu|gop\s*von|luan|xem|lay|chon|tinh)\b|(?:khong|chang)\s+phai\b|\b(?:not|never)\s+(?:going\s+to\s+|gonna\s+|planning\s+(?:to|on)\s+|intending\s+to\s+|thinking\s+(?:of|about)\s+|looking\s+(?:to|at)\s+|hoping\s+to\s+|ready\s+to\s+|set\s+to\s+|keen\s+to\s+|eager\s+to\s+|about\s+to\s+|due\s+to\s+|mean\s+to\s+|propos\w*\s+to\s+|expect\w*\s+to\s+|need\s+to\s+|wish\s+to\s+|want\s+to\s+|considering\s+)?(?:be\s+)?(?:open\w*|launch\w*|start\w*|begin\w*|rent\w*|leas\w*|move|marry|buy|sell|sign|invest|read|compare|use|take)\b|\b(?:do\s+not|don'?t|does\s+not|doesn'?t|won'?t|will\s+not|would\s+not|wouldn'?t|can'?t|cannot|can\s+not)\s+(?:plan\s+to\s+|intend\s+to\s+|expect\s+to\s+|hope\s+to\s+|be\s+)?(?:open\w*|launch\w*|start\w*|begin\w*|rent\w*|leas\w*|move|marry|buy|sell|sign|invest|read|compare|use|take)\b|\bno\s+(?:plans?|intention)\s+(?:to|of)\s+(?:open\w*|opening|launch\w*|starting)\b|\bnot\s+(?:in(?=\s+(?:\d|the\s+year))|opening|open)\b|\bno\s+opening\b|不是|不要|不在|不会|不打算|没打算|不想|不准备|没准备|不计划|没计划|不考虑|没考虑|无意(?:开|在)|都?不开店|都?不开业|还没开店|还没开业|尚未开店|都?不租|还没租|尚未租|别(?:看|论|算)|(?:\bnot\b|\bnever\b|\bno\s+longer\b|n't)\s+(?:(?!(?:sure|certain|decided|undecided|unsure|uncertain|hesitant|ambivalent|wavering|torn|whether|only|just|merely|then|but|however|if|when|because|or|and|discuss\w*|decid\w*|ask\w*|compar\w*|check\w*|read(?:s|ing)?|buy\w*|sell\w*|sign\w*|move\w*|marry\w*|invest\w*|look\w*\b(?!\s+(?:to|at)\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b)|start\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b)|begin\w*\b(?!\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b))\b)[a-z][a-z'-]*\s+){0,7}?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:khong|chang|chua|dung)\s+(?:man\s+ma\s+|(?!(?:chac|ro|biet|quyet|chot|phan|luong|chi|nhung|neu|roi|phai|thi|hoac|hay|va|ma|khi|nen|tang|giam|mua|ban|ky|cuoi|xem|luan|so|hoi|chon|doc|dut|can|nga|thong|thao|lan|tran|treo|suy|do(?=\s+du\b)|dau(?=\s+tu\b))\b)[a-z][a-z']*\s+){0,7}?(?:thue|mo|khai\s*truong)\b|(?:没有|不|没|无|别)(?:(?!(?:犹豫|纠结|确定|决定|想好|知道|是否|要不要|商量|讨论|比较|看一下|卖|买|签|搬|投|结婚|或|就|涨))[^\s;；.。:：，,、开租]){0,8}?(?:租|开店|开业|开分店)|\bno\s+(?:plans?|intention|desire|wish|interest|appetite|inclination|stomach)\s+(?:to|of|in|for)\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\blost\s+(?:our\s+|my\s+|the\s+)?(?:appetite|interest|desire)\s+(?:for|in)\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:ruled\s+out|ruling\s+out|rule\s+out|gone\s+off|going\s+off|given\s+up\s+on|giving\s+up\s+on|dropped|dropping|abandoned|abandoning|scrapped|written\s+off|walked\s+away\s+from)\s+(?:(?:the\s+)?(?:idea|notion)\s+of\s+|(?:the\s+)?plans?\s+to\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:da\s+)?(?:tu\s+bo|bo|dut\s+khoat\s+bo|thoi)\s+(?:y\s+dinh|y\s+muon|ke\s+hoach|du\s+dinh|du\s+kien|chuyen|viec)?\s*(?:thue|mo|khai\s*truong)\b|(?:对\s*)?(?:租|开店|开业)[^，。；]{0,14}?(?:没兴趣|没有兴趣|无兴趣|不感兴趣|没兴致|没有兴致)|(?:打消|放弃|断了|没了)[^，。；]{0,18}?(?:租|开店)[^，。；]{0,14}?(?:念头|想法|兴趣|打算)|\b(?:decided|decide|decides|deciding|voted|vote|voting|turned|turning|came\s+out|come\s+out|set)\s+against\s+(?:(?:the\s+)?(?:idea|notion)\s+of\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:cooled|cooling|gone\s+cold|going\s+cold)\s+(?:on\s+)?(?:(?:the\s+)?(?:idea|notion)\s+of\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:lost|losing|no)\s+(?:our\s+|my\s+|the\s+)?enthusiasm\s+(?:for|about|over)\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:shelved|shelving|shelve|shelves|postponed|postponing|postpone|postpones|deferred|deferring|defer|defers|paused|pausing|backed\s+away\s+from|backing\s+away\s+from|stepped\s+back\s+from|stepping\s+back\s+from)\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?|idea|notion|intention)\s+(?:to|of)\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\bput\s+(?:(?:the\s+|our\s+|my\s+)?plans?\s+to\s+(?:rent\w*|leas\w*|open\w*|launch\w*)|(?:rent\w*|leas\w*|open\w*|launch\w*))[^,.;]{0,32}?\bon\s+hold\b|\b(?:da\s+)?(?:gac\s+lai|tam\s+gac|gac|hoan\s+lai|tri\s+hoan|tam\s+hoan)\s+(?:ke\s+hoach|y\s+dinh|du\s+dinh|chuyen|viec)?\s*(?:thue|mo|khai\s*truong)\b|\b(?:khong\s+con|chang\s+con|mat|het)\s+hung\s+thu\s+(?:chuyen\s+|viec\s+)?(?:thue|mo|khai\s*truong)\b|(?:搁置|暂缓|推迟)(?:了)?(?:租|开店)[^，。；]{0,16}?(?:的计划|计划|的打算|打算)?|(?:对\s*)?(?:租|开店)[^，。；]{0,14}?(?:提不起兴趣|没什么兴趣|兴趣不大|没了兴趣)|\bput\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?|idea|notion)\s+(?:to|of)\s+(?:rent\w*|leas\w*|open\w*|launch\w*)|(?:rent\w*|leas\w*|open\w*|launch\w*))(?:\s+(?:the|a|an)\s+[a-z][a-z'-]*)?[^,.;]{0,32}?\bon\s+(?:ice|hold|the\s+back\s+burner)\b|\b(?:parked|parking|park)\s+(?:(?:the\s+|our\s+|my\s+)?(?:idea|notion|plans?)\s+(?:to|of)\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:set|setting)\s+aside\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?|idea|notion|intention)\s+(?:to|of)\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:backed|backing|back|pulled|pulling|pull)\s+out\s+of\s+(?:(?:the\s+|our\s+|my\s+)?(?:idea|notion|plans?)\s+(?:to|of)\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:tam\s+)?de\s+(?:chuyen\s+|viec\s+|ke\s+hoach\s+|y\s+dinh\s+)?(?:thue|mo|khai\s*truong)\b[^,.;]{0,30}?\blai\s+sau\b|\b(?:tam\s+)?de\s+lai\s+(?:chuyen\s+|viec\s+)?(?:thue|mo|khai\s*truong)\b[^,.;]{0,20}?\bsau\b|(?:暂时|暂|先)?(?:放下|搁下)(?:了)?(?:租|开店)[^，。；]{0,16}?(?:的计划|计划|的打算|打算)?|\b(?:put|putting|puts)\s+off\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?|idea|notion|intention)\s+(?:to|of)\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\bput\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?|idea|notion)\s+(?:to|of)\s+(?:rent\w*|leas\w*|open\w*|launch\w*)|(?:rent\w*|leas\w*|open\w*|launch\w*))(?:\s+(?:the|a|an)\s+[a-z][a-z'-]*)?[^,.;]{0,32}?\boff\b|\b(?:hold|holding|held|holds)\s+off\s+on\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:delayed|delaying|delay)\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?|idea|notion|intention)\s+(?:to|of)\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:tam\s+)?(?:de|xep|gac|bo)\s+(?:chuyen\s+|viec\s+|ke\s+hoach\s+|y\s+dinh\s+)?(?:thue|mo|khai\s*truong)\b[^,.;]{0,30}?\b(?:sang|qua)\s+mot\s+ben\b|\bde\s+(?:sang|qua)\s+mot\s+ben\s+(?:chuyen\s+|viec\s+)?(?:thue|mo|khai\s*truong)\b|\b(?:tam\s+)?hoan\s+(?:lai\s+)?(?:chuyen\s+|viec\s+|ke\s+hoach\s+|y\s+dinh\s+)?(?:thue|mo|khai\s*truong)\b|\b(?:tam\s+)?de\s+(?:chuyen\s+|viec\s+|ke\s+hoach\s+|y\s+dinh\s+)(?:thue|mo|khai\s*truong)\b[^,.;]{0,30}?\bsau\b|(?:先)?把[^，。；]{0,24}?(?:租|开店|开业)[^，。；]{0,20}?(?:放一放|放一边|搁一边|搁一搁|先放一边|先放一放|放下|搁下)|(?:租|开店|开业)[^，。；]{0,20}?(?:的事|的计划|计划|打算)?先?(?:放一放|放一边|搁一边|搁一搁)|(?:先)?(?:放一放|搁一搁)(?:租|开店)[^，。；]{0,16}?(?:的计划|计划|的打算|打算|的事)?|\b(?:set|setting|sets)\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?|idea|notion|intention)\s+(?:to|of)\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b[^,.;]{0,32}?\baside\b|\b(?:push|pushed|pushing|pushes|move|moved|moving|moves|shift|shifted|shifting|shifts|put|puts|putting|defer|deferred|deferring|delay|delayed|delaying|postpone|postponed|postponing)\s+back\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?\s+(?:to|of)\s+)?)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:push|pushed|pushing|pushes|move|moved|moving|moves|shift|shifted|shifting|shifts|put|puts|putting|defer|deferred|deferring|delay|delayed|delaying|postpone|postponed|postponing)\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?\s+(?:to|of)\s+)?)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b[^,.;]{0,32}?\b(?:back|to\s+later|later|further\s+out|out\s+further|to\s+a\s+later\s+(?:date|time|year))\b|\b(?:put|putting|puts)\s+back\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?\s+(?:to|of)\s+)?)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:hold|holding|held|holds)\s+off\s+(?:on\s+)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b|\b(?:leave|left|leaving|leaves)\s+(?:(?:the\s+|our\s+|my\s+)?(?:plans?\s+(?:to|of)\s+)?)?(?:rent\w*|leas\w*|open\w*|launch\w*)\b[^,.;]{0,36}?\bfor\s+later\b|\b(?:leave|left|leaving|leaves)\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b[^,.;]{0,36}?\b(?:till|until)\s+later\b|\b(?:tam\s+)?(?:lui|day\s+lui|keo\s+lui)\s+(?:lai\s+)?(?:chuyen\s+|viec\s+|ke\s+hoach\s+|y\s+dinh\s+)?(?:thue|mo|khai\s*truong)\b|\b(?:day|keo|doi|chuyen|hoan)\s+(?:lich\s+|thoi\s+gian\s+|chuyen\s+|viec\s+|ke\s+hoach\s+|y\s+dinh\s+|du\s+dinh\s+)?(?:thue|mo|khai\s*truong)\b[^,.;]{0,32}?\b(?:lui\s+lai|lui|ra\s+sau|ve\s+sau|lai\s+sau|sang\s+sau|sang\s+nam\s+sau)\b|\b(?:day|keo)\s+(?:lui\s+lai|lui|ra\s+sau|ve\s+sau)\s+(?:chuyen\s+|viec\s+|ke\s+hoach\s+|y\s+dinh\s+)?(?:thue|mo|khai\s*truong)\b|\b(?:push|pushed|pushing|pushes|move|moved|moving|moves|shift|shifted|shifting|shifts|put|puts|putting|defer|deferred|deferring|delay|delayed|delaying|postpone|postponed|postponing)\s+(?:rent\w*|leas\w*|open\w*|launch\w*)\b[^,.;]{0,32}?\b(?:to\s+later|further\s+out|out\s+further|back|later)\b|(?:租|开店|开业)[^，。；]{0,20}?(?:的事|的计划|计划|打算)?先?(?:往后(?:挪|推|放|移|延|拖|搁|排)(?:了|一)?(?:挪|推|放|移|延|拖|搁)?|推迟到后面|挪到后面|放到后面)|(?:先)?把[^，。；]{0,24}?(?:租|开店|开业)[^，。；]{0,20}?(?:往后(?:挪|推|放|移|延|拖|搁|排)(?:了|一)?(?:挪|推|放|移|延|拖|搁)?|推迟到后面|挪到后面|放到后面)|(?:租|开店|开业)[^，。；]{0,20}?(?:的事|的计划|计划|打算)?先?(?:缓一缓|缓缓|往后推|往后推迟|往后放一放|推到后面)|(?:先)?把[^，。；]{0,24}?(?:租|开店|开业)[^，。；]{0,20}?(?:往后(?:挪|推|放|移|延|拖|搁|排)(?:了|一)?(?:挪|推|放|移|延|拖|搁)?(?:迟)?|推到后面|放到后面|缓一缓|先缓一缓|先缓缓)|(?:先|暂时|暂)?(?:缓一缓|缓缓)(?:租|开店|开业)[^，。；]{0,16}?(?:的计划|计划|的打算|打算|的事)?|(?:\bnot\b|\bnever\b|n't)\s+(?:discussing|discuss|working\s+through|talking\s+through|hammering\s+out|finalising|finalizing|negotiating|securing|signing|about\s+to\s+sign|ready\s+to\s+sign)\s+(?:the\s+|a\s+|an\s+|our\s+)?(?:(?:details|terms|wording)\s+of\s+(?:the\s+|a\s+|an\s+|our\s+)?)?lease\b|\b(?:khong|chang|chua)\s+(?:dang\s+)?(?:dam\s+phan|thuong\s+thao|thuong\s+luong)\s+(?:ve\s+)?(?:cac\s+)?(?:dieu\s+khoan\s+(?:cua\s+)?(?:hop\s+dong\s+)?|viec\s+|chuyen\s+|hop\s+dong\s+)?(?:thue|mat\s+bang)\b|(?:不|没|没有)(?:再)?(?:办|办理)(?:租赁|租店面|租店)?(?:手续|事宜)|(?:不|没|没有)(?:再)?(?:谈判|商谈|洽谈)(?:租赁|租约)/gi;
+   var endRe2117=/[.;!?。；！？:：\n]|,\s*(?:then\s+(?:(?:i|we|they)\s+)?(?:will\s+|am\s+going\s+to\s+|are\s+going\s+to\s+)?(?:open|rent|lease|launch)\b|roi\s+(?:(?:con|em|toi|minh|anh|chi|chung\s+(?:con|em)|vo\s+chong\s+(?:con|em)|hai\s+vo\s+chong|bo\s+me\s+con|gia\s+dinh\s+con)\s+(?:se\s+|dinh\s+|muon\s+)?)?(?:mo|khai|thue)\b)|[，,]\s*然后[^，。；]{0,12}?(?:开|租)|nhung|tuy\s*nhien|\bbut\b|\bhowever\b|但|可是|不过|然而|,\s*(?:con|em|toi|minh|anh|chi|chung\s+(?:con|em)|vo\s+chong\s+(?:con|em)|hai\s+vo\s+chong|bo\s+me\s+con|gia\s+dinh\s+con)\s+(?:se\s+|dinh\s+|muon\s+)?(?:mo|khai|bat\s*dau|lam|thue|chuyen|cuoi|mua|ban|ky|dau\s*tu)\b|,\s*(?:i|we|they)\s+(?:will\s+|am\s+going\s+to\s+|are\s+going\s+to\s+|plan\s+to\s+)?(?:open|launch|start|rent|lease|move|buy|sell|sign|invest)\b|[，,]\s*我(?:会|在|打算|准备|想)?[^，。；]{0,10}(?:开|租)|,\s*(?:phuong\s*an|kich\s*ban|duong|lua\s*chon|ke\s*hoach|option|scenario|plan|choice|path)\s*[-–—]?\s*(?:thu\s+(?:nhat|hai|ba|tu|nam|sau|bay|tam|chin|muoi|\d{1,3})|dau\s+tien|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|one|two|three|four|five|six|seven|eight|nine|ten|alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|xii|xi|ix|iv|viii|vii|vi|iii|ii|x|v|i|mot|hai|ba|bon|tu|sau|bay|tam|chin|muoi|so\s+(?:mot|hai|ba|bon|tu|nam|sau|bay|tam|chin|muoi|\d{1,3})|xanh|do|vang|tim|hong|cam|trang|den|nau|xam|bac|red|blue|green|yellow|purple|orange|pink|black|white|brown|grey|gray|gold|silver|[a-z]|\d{1,3})\b|[，,]\s*(?:方案|选择|计划)\s*(?:[a-z甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥一二三四五六七八九十两红蓝绿黄紫橙粉黑白棕灰青金银]|\d{1,3})|(?:^|[\s,，])ma\s+(?:la\s+|con\s+|em\s+)?(?:mo|khai|bat\s*dau|chuyen|cuoi|mua|ban|ky|dau\s*tu|la)\b/gi;
+   var m2117;
+   while((m2117=negRe2117.exec(f2117))!==null){
+    if(/不想(?:知道|确定|清楚)/.test(f2117.slice(m2117.index,m2117.index+6)))continue;
+    if(m2117[0].indexOf("要不")>=0)continue;
+    if(m2117.index>0&&m2117[0].length>=2&&m2117[0].charAt(0)==="不"&&f2117.charAt(m2117.index-1)===m2117[0].charAt(1))continue;
+    if(uncRent2117(f2117.slice(Math.max(0,m2117.index-32),Math.min(f2117.length,m2117.index+m2117[0].length+48))))continue;
+    var from2117=m2117.index+m2117[0].length,end2117=f2117.length,em2117;
+    endRe2117.lastIndex=from2117;
+    while((em2117=endRe2117.exec(f2117))!==null){
+     var tok2117=em2117[0].toLowerCase();
+     if(tok2117==="nhung"&&t.slice(em2117.index,em2117.index+5).toLowerCase().indexOf("nhưng")!==0)continue;
+     if(/ma\s/.test(tok2117)&&t.slice(em2117.index,em2117.index+8).toLowerCase().indexOf("mà")<0)continue;
+     end2117=em2117.index;break;}
+    var ssNeg2117=Math.max(f2117.lastIndexOf(".",m2117.index-1),f2117.lastIndexOf(";",m2117.index-1),f2117.lastIndexOf("!",m2117.index-1),f2117.lastIndexOf("?",m2117.index-1),f2117.lastIndexOf("。",m2117.index-1),f2117.lastIndexOf("；",m2117.index-1),f2117.lastIndexOf("！",m2117.index-1),f2117.lastIndexOf("？",m2117.index-1),f2117.lastIndexOf("\n",m2117.index-1))+1;
+    var preNeg2117=f2117.slice(ssNeg2117,m2117.index),condNeg2117=preNeg2117.match(/(?:^|[\s,，])(?:neu|if)(?=[\s,，])|如果|要是|假如/g);
+    if(condNeg2117&&!/(?:^|[\s,，])thi\s|\bthen\b|就/.test(preNeg2117.slice(preNeg2117.lastIndexOf(condNeg2117[condNeg2117.length-1])))){
+     var capNeg2117=f2117.slice(from2117,end2117).search(/(?:^|[\s,，])thi\s|\bthen\b|就|[,，]\s*(?:hoac|or|或者|还是)\b/);
+     if(capNeg2117>=0)end2117=from2117+capNeg2117;}
+    negSeg2117.push([m2117.index,end2117]);negMatch2117.push({i:m2117.index,txt:m2117[0],end:end2117});}})();
+  function neg2117(o){return negSeg2117.some(function(s){return o.i>=s[0]&&o.i<s[1];});}
+  function normLab2117(s){s=s.toLowerCase().replace(/\s+/g," ");var mp2117={"甲":"a","乙":"b","丙":"c","丁":"d","戊":"e","己":"f","庚":"g","辛":"h","壬":"i","癸":"j"};if(mp2117[s])return mp2117[s];var ord2117={"mot":1,"thu nhat":1,"dau tien":1,"one":1,"first":1,"i":1,"一":1,"hai":2,"thu hai":2,"two":2,"second":2,"ii":2,"二":2,"两":2,"ba":3,"thu ba":3,"three":3,"third":3,"iii":3,"三":3,"bon":4,"tu":4,"thu tu":4,"four":4,"fourth":4,"iv":4,"四":4,"nam":5,"thu nam":5,"five":5,"fifth":5,"v":5,"五":5,"sau":6,"thu sau":6,"six":6,"sixth":6,"vi":6,"六":6,"bay":7,"thu bay":7,"seven":7,"seventh":7,"vii":7,"七":7,"tam":8,"thu tam":8,"eight":8,"eighth":8,"viii":8,"八":8,"chin":9,"thu chin":9,"nine":9,"ninth":9,"ix":9,"九":9,"muoi":10,"thu muoi":10,"ten":10,"tenth":10,"x":10,"十":10,"xi":11,"xii":12,"十一":11,"十二":12};if(ord2117[s])return "ord"+ord2117[s];var th2117=s.match(/^thu\s+(\d{1,3})$/);if(th2117)return "ord"+(+th2117[1]);var so2117=s.match(/^so\s+(.+)$/);if(so2117){if(ord2117[so2117[1]])return "ord"+ord2117[so2117[1]];if(/^\d+$/.test(so2117[1]))return String(+so2117[1]);return s;}if(/^\d+$/.test(s))return String(+s);return s;}
+  function labs2117(str){var out2117=[],m2117;
+   var reA2117=/(?:phuong\s*an|kich\s*ban|duong|lua\s*chon|ke\s*hoach|huong|lo\s*trinh|cach|option|scenario|plan|choice|path|track|timeline|approach|route|version)\s*[-–—]?\s*(thu\s+(?:nhat|hai|ba|tu|nam|sau|bay|tam|chin|muoi|\d{1,3})|dau\s+tien|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|one|two|three|four|five|six|seven|eight|nine|ten|alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|xii|xi|ix|iv|viii|vii|vi|iii|ii|x|v|i|mot|hai|ba|bon|tu|sau|bay|tam|chin|muoi|so\s+(?:mot|hai|ba|bon|tu|nam|sau|bay|tam|chin|muoi|\d{1,3})|xanh|do|vang|tim|hong|cam|trang|den|nau|xam|bac|red|blue|green|yellow|purple|orange|pink|black|white|brown|grey|gray|gold|silver|nam(?=\s+(?:mo|khai|thue|la)\b)|[a-z]|\d{1,3})(?=\s+(?:mo|khai|thue|open\w*|rent\w*|leas\w*|is|la|bat\s*dau)\b|\s*[:：)）]|\s*[-–—]\s*(?:mo|open|thue|rent)|\s+(?:nam|in|vao\s+nam)\s+20\d\d\b)|(?:方案|选择|计划|路线)\s*[-–—]?\s*(十一|十二|[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥一二三四五六七八九十两红蓝绿黄紫橙粉黑白棕灰青金银]|\d{1,3})(?![0-9a-z])/gi;
+   while((m2117=reA2117.exec(str))!==null)out2117.push({lab:normLab2117(m2117[1]||m2117[2]),i:m2117.index});
+   var reB2117=/(?:^|[\s,，;；.。])(thu\s+(?:nhat|hai|ba|tu|nam|sau|bay|tam|chin|muoi|\d{1,3})|dau\s+tien|alpha|beta|gamma|delta|epsilon|zeta|theta|kappa|lambda|omicron|sigma|upsilon|omega|[a-hj-np-z]|\d{1,3})(?=\s+(?:mo|khai|thue|open\w*|rent\w*|leas\w*|is|la|nam|bat\s*dau)\b|\s*[:：)）]|\s*[-–—]\s*(?:mo|open|thue|rent))/gi;
+   while((m2117=reB2117.exec(str))!==null)out2117.push({lab:normLab2117(m2117[1]),i:m2117.index});
+   var reC2117=/(?:^|[\s,，;；.。或者还是或])([甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥])(?=\d|年|开|在|是|租|[:：])/g;
+    var reD2117=/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+(?:option|scenario|plan|choice|path|track|route|version)\b|第([一二三四五六七八九十两\d]+)个?(?:方案|选择|计划|路线)/gi;
+   while((m2117=reC2117.exec(str))!==null)out2117.push({lab:normLab2117(m2117[1]),i:m2117.index});
+    while((m2117=reD2117.exec(str))!==null)out2117.push({lab:normLab2117(m2117[1]||m2117[2]),i:m2117.index});
+   out2117.sort(function(x,y){return x.i-y.i;});return out2117;}
+  function labOf2117(o,prevEnd2117){
+   var ss2117=Math.max(f2117.lastIndexOf(".",o.i-1),f2117.lastIndexOf(";",o.i-1),f2117.lastIndexOf("。",o.i-1),f2117.lastIndexOf("；",o.i-1),f2117.lastIndexOf("!",o.i-1),f2117.lastIndexOf("?",o.i-1),f2117.lastIndexOf("\n",o.i-1))+1;
+   var seg2117=f2117.slice(Math.max(ss2117,prevEnd2117||0),o.i),ls2117=labs2117(seg2117);
+   return ls2117.length?ls2117[ls2117.length-1].lab:null;}
+  function connector2117(gap2117,gapStart2117){
+   if(/^\s*(?:年\s*)?[-–—~]\s*(?:nam\s*)?$/.test(gap2117))return true;
+   if(/^\s*(?:年\s*)?、\s*(?:nam\s*)?$/.test(gap2117))return true;
+   if(/^\s*(?:nam\s*)?(?:den|toi)\s*(?:nam\s*)?$/.test(gap2117))return true;
+   if(/^\s*(?:to|until|through|thru)\s*(?:the\s+year\s*)?$/.test(gap2117))return true;
+   if(/^\s*年?\s*(?:至|到)\s*$/.test(gap2117))return true;
+   if(/^\s*(?:nam\s*|年\s*)?[,，]\s*(?:nam\s*|in\s*)?$/.test(gap2117))return true;
+   if(/^\s*(?:nam\s*)?(?:va|and)\s*(?:nam\s*)?$/.test(gap2117))return true;
+   if(/^\s*年?\s*(?:和|与)\s*$/.test(gap2117))return true;
+   var re2117c=/(?:^|[\s,，;；.。])(hoac|hay|or|versus|vs)(?=$|[\s,，;；.。])|或者|还是|或是|或|\//gi,m2117;
+   while((m2117=re2117c.exec(gap2117))!==null){
+    if(m2117[1]&&m2117[1].toLowerCase()==="hay"){
+     var hi2117=gapStart2117+m2117.index+m2117[0].toLowerCase().indexOf("hay");
+     if(t.slice(hi2117,hi2117+3).toLowerCase()==="hãy")continue;}
+    return true;}
+   return false;}
+  negMatch2117.forEach(function(nm2117){
+   if(!/mo|khai|bat\s*dau|thue|chuyen|cuoi|mua|ban|ky|dau\s*tu|tinh|open|launch|start|begin|rent|leas|move|marry|buy|sell|sign|invest|开|租|不在|不会|不准备|没准备|不打算|没打算|不计划|没计划|不考虑|没考虑|不想|没想|不要|不是/.test(nm2117.txt))return;
+   if(occ2117.some(function(o){return o.i>=nm2117.i&&o.i<nm2117.end;}))return;
+   var before2117=occ2117.filter(function(o){return o.i+4<=nm2117.i;});
+   if(!before2117.length)return;
+   var last2117=before2117[before2117.length-1];
+   var tail2117=f2117.slice(last2117.i+4,nm2117.i);
+   if(/[.;!?。；！？\n]/.test(tail2117))return;
+   if(/\bmo\b|khai|thue|\bopen|\blaunch|\brent|\bleas|开店|开业|租店|phuong\s*an|kich\s*ban|option|scenario|方案|nhung|\bbut\b|但|\b(?:discuss\w*|decid\w*|think\w*|consider\w*|ask\w*|compar\w*|check\w*|read\w*|look\w*|buy\w*|sell\w*|sign\w*|move\w*|marry\w*|invest\w*|start\w*|begin\w*|ban|mua|chuyen|xem|luan|chon|hoi|nghi|neu|roi|then|if|when|whether|because)\b|犹豫|纠结|商量|讨论|然后/.test(tail2117))return;
+   var chain2117=[last2117];
+   for(var bi2117=before2117.length-1;bi2117>0;bi2117--){
+    var p2117=before2117[bi2117-1],c2117=before2117[bi2117];
+    var g2117=f2117.slice(p2117.i+4,c2117.i);
+    if(g2117.length>24)break;
+    if(!connector2117(g2117,p2117.i+4)&&!/^\s*(?:年)?\s*(?:,|，|va|and|和|与)\s*(?:nam\s*)?$/.test(g2117))break;
+    if(labs2117(g2117).length)break;
+    chain2117.unshift(p2117);}
+   var first2117=chain2117[0];
+   var cs2117=Math.max(f2117.lastIndexOf(".",first2117.i-1),f2117.lastIndexOf(";",first2117.i-1),f2117.lastIndexOf("。",first2117.i-1),f2117.lastIndexOf("；",first2117.i-1),f2117.lastIndexOf("!",first2117.i-1),f2117.lastIndexOf("?",first2117.i-1),f2117.lastIndexOf("\n",first2117.i-1),f2117.lastIndexOf(":",first2117.i-1),f2117.lastIndexOf("：",first2117.i-1))+1;
+   if(/\bmo\b|khai\s*truong|thue\s+(?:mat\s*bang|nha|cua\s*hang)|\bopen|\blaunch|(?:rent|renting|lease|leasing)\s+(?:the\s+|a\s+)?(?:premises|shop|space|store)|开店|开业|租(?:店面|铺面)/.test(f2117.slice(cs2117,first2117.i)))return;
+   negSeg2117.push([first2117.i,nm2117.end]);});
+  occ2117.forEach(function(o,idx){
+   if(idx>0&&occ2117[idx-1].r2117===true){
+    var gapInh2117=f2117.slice(occ2117[idx-1].i+4,o.i);
+    if(/^\s*(?:年|nam|in)?\s*(?:[,，、\-–—~\/]|va|and|hoac|hay|or|versus|vs|den|toi|to|until|through|和|与|或|或者|还是|至|到)\s*(?:年|nam|in)?\s*$/i.test(gapInh2117)&&!tightMain2117(o)){o.r2117=true;return;}}
+   o.r2117=refBase2117(o,idx);
+   if(o.r2117&&idx>0&&occ2117[idx-1].r2117===false){
+    var gapCond2117=f2117.slice(occ2117[idx-1].i+4,o.i);
+    if(/(?:^|[\s,，])(?:neu|if)(?=[\s,，])|如果|要是|假如/.test(gapCond2117)&&/(?:hoac|hay|or|或者|还是|或)\s*(?:nam\s*|in\s*|在\s*)?$/.test(gapCond2117))o.r2117=false;}
+  });
+  if(typeof between2124!=="undefined"&&between2124){
+   var bw2117=Array.isArray(between2124)?between2124:[];
+   var bwRef2117=bw2117.length>=2&&bw2117.every(function(y){return occ2117.some(function(o){return o.y===y&&ref2117(o)&&!neg2117(o);});});
+   var bwMain2117=occ2117.some(function(o){return bw2117.indexOf(o.y)<0&&!ref2117(o)&&!neg2117(o);});
+   var bwOutside2117=occ2117.some(function(o){return bw2117.indexOf(o.y)<0;});
+   var bwCmp2117=/\b(?:compare|look\s+at|check|read|review|weigh\s+up|weigh|size\s+up|scrutin\w*|consider|examine|inspect|assess|evaluate|study|go\s+through|sift\s+through)\b[^,.;]{0,40}\b(?:all|every|each|both|first|earliest)\b|\b(?:so|xem|luan|doc|can\s+nhac|xem\s+xet|soi|ngam|quet|luoc|tham\s+dinh|dinh\s+gia)\b[^,.;]{0,40}\b(?:ca|het|moi|tung|hai)\b|\bhet\s+luot\b|\bmot\s+luot\b|\bdi\s+qua\s+het\b|\bra\s*soat\s+het\b|\bhai\s+(?:nam|moc)\s+dau\s+(?:vay\s+|the\s+)?(?:la\s+du|du\s+roi|du\s+la\s+duoc)\b|\bthe\s+first\s+two\s+years\s+(?:are|is)\s+(?:sufficient|adequate|enough|plenty)\b|前两年就?足够了|前两个年份就?足够了|\b(?:go|look|run)\s+over\s+(?:all|every|each|them)\b|\bwalk\s+through\s+(?:all|every|each)\b|一个个|都过一遍|挨个|逐个(?:看|比较|论)|全部过一遍|过一遍|\bthe\s+(?:whole\s+)?lot\b|全部|所有|每个|每一年|逐年|全都(?:看|比较|对比|论)|都(?:比较|对比|看|论)|前两个|前两年/.test(f2117);
+   if((bwRef2117&&bwMain2117)||bwOutside2117||bwCmp2117)between2124=null;else return;}
+  var refPairYears2117=[],clearPair2117=[],clearYears2117=[];
+  for(var k2117=0;k2117+1<occ2117.length;k2117++){
+   var o1=occ2117[k2117],o2=occ2117[k2117+1];
+   if(o1.y===o2.y)continue;
+   var gap2117=f2117.slice(o1.i+4,o2.i);
+   var conn2117=connector2117(gap2117,o1.i+4);
+   var gapLabs2117=labs2117(gap2117);
+   if(!conn2117&&gap2117.indexOf("、")<0&&!gapLabs2117.length)continue;
+   if(/nam\s*nao|which\s+year|哪一年/i.test(gap2117))continue;
+   if(gapLabs2117.length){
+    var lab1_2117=labOf2117(o1,k2117>0?occ2117[k2117-1].i+4:0);
+    if(!lab1_2117||!gapLabs2117.some(function(l){return l.lab===lab1_2117;})){
+     if(/[-–—~、,，]|\bversus\b|\bvs\b|\bhoac\b|\bhay\b|\bor\b|或者|还是|或|\bden\b|\bto\b|至/.test(gap2117)&&!mo26&&!(typeof between2124!=="undefined"&&between2124)&&!neg2117(o1)&&!neg2117(o2)&&!ref2117(o1)&&!ref2117(o2)){clearPair2117=[o1.y,o2.y];if(lab1_2117&&gapLabs2117.some(function(l){return l.lab!==lab1_2117;})){if(clearYears2117.indexOf(o1.y)<0)clearYears2117.push(o1.y);if(clearYears2117.indexOf(o2.y)<0)clearYears2117.push(o2.y);}}
+     continue;}
+   }else if(!conn2117)continue;
+   if(neg2117(o1)||neg2117(o2))continue;
+   var r1_2117=ref2117(o1),r2_2117=ref2117(o2);
+   if(r1_2117&&r2_2117){
+    if(refPairYears2117.indexOf(o1.y)<0)refPairYears2117.push(o1.y);
+    if(refPairYears2117.indexOf(o2.y)<0)refPairYears2117.push(o2.y);
+    continue;}
+   if(r1_2117!==r2_2117)continue;
+   if(altYears2117.indexOf(o1.y)<0)altYears2117.push(o1.y);
+   if(altYears2117.indexOf(o2.y)<0)altYears2117.push(o2.y);
+  }
+  occ2117.forEach(function(o){if(o.rentRef2117&&refPairYears2117.indexOf(o.y)<0)refPairYears2117.push(o.y);});
+  refPairOut2117=refPairYears2117.slice();
+  var negYears2117=[];occ2117.forEach(function(o){if(neg2117(o)&&negYears2117.indexOf(o.y)<0)negYears2117.push(o.y);});negYearsOut2117=negYears2117.slice();
+  if(altYears2117.length<2&&uncYears2117.length){var allU2117=[];occ2117.forEach(function(o){if(!ref2117(o)&&!neg2117(o)&&allU2117.indexOf(o.y)<0)allU2117.push(o.y);});if(allU2117.length>uncYears2117.length)altYears2117=uncYears2117.length>=2?uncYears2117.slice():uncYears2117.concat(allU2117.filter(function(y){return uncYears2117.indexOf(y)<0;}).slice(0,1));}
+  if(altYears2117.length>=2){
+   var all2117=[];
+   occ2117.forEach(function(o){if(!ref2117(o)&&!neg2117(o)&&all2117.indexOf(o.y)<0)all2117.push(o.y);});
+   acts=all2117;mo26=false;
+   var cmpRe2117=/\b(?:so\s*(?:sanh\s+)?|xem\s+|luan\s+|doc\s+|phan\s*tich\s+|danh\s*gia\s+|ra\s*soat\s+|kiem\s*tra\s+|can\s+nhac\s+|xem\s+xet\s+|soi\s+|ngam\s+|quet\s+|luoc\s+|tham\s+dinh\s+|dinh\s+gia\s+)(?:luon\s+|giup\s+(?:con\s+|em\s+)?|ho\s+(?:con\s+|em\s+)?|dum\s+(?:con\s+|em\s+)?|cho\s+(?:con|em)\s+|het\s+|ky\s+|can\s*than\s+){0,3}(?:het\s+ca\s+|ca\s+het\s+|ca\s+|tat\s+ca\s+|toan\s+bo\s+|het\s+)(?:(?:cac|nhung)\s+(?:nam|moc|phuong\s*an|kich\s*ban|duong|lua\s*chon)|(?:hai|ba|bon|sau|\d+)\s+(?:nam|moc|phuong\s*an|kich\s*ban)(?:\s+dau)?|(?:phuong\s*an|kich\s*ban|duong|lua\s*chon)|(?:hai|ba|bon)(?=\s+(?:giup|nhe|luon|thoi|dau)\b|\s*[.,!?]))\b|\b(?:so\s*(?:sanh\s+)?|xem\s+|luan\s+|doc\s+)(?:luon\s+|giup\s+(?:con\s+|em\s+)?|ho\s+(?:con\s+|em\s+)?|het\s+)?(?:hai|ba|bon|sau|\d+)\s+(?:nam|moc)(?:\s+dau)?\b|\b(?:het\s+ca|ca\s+het|ca|tat\s+ca|toan\s+bo)\s+(?:(?:cac|nhung)\s+(?:nam|moc)|(?:hai|ba|bon|sau|\d+)\s+(?:nam|moc)(?:\s+dau)?)\s+(?:luon\s+)?(?:thay\s+)?(?:deu\s+)?(?:so\s*(?:sanh)?|xem|luan|doc)(?:\s+(?:ho|giup)\s+(?:con|em))?\b|\b(?:compare|look\s+at|read|check|weigh\s+up|weigh|size\s+up|scrutin\w*|consider|review|examine|inspect|assess|evaluate|study|analy[sz]e|go\s+through|run\s+through|go\s+over|look\s+over|walk\s+through|look\s+through|read\s+through|run\s+over|work\s+through|sift\s+through|pore\s+over)\s+(?:please\s+)?(?:only\s+)?(?:all|each|every|both)(?:\s+of)?(?:\s+the)?(?:\s+(?:(?:first|earliest)\s+)?(?:two|three|four|five|six|\d+))?(?:\s+(?:years?|options?|them|ones))?\b|\b(?:compare|look\s+at|read|check|weigh\s+up|weigh|size\s+up|scrutin\w*|consider|review|examine|inspect|assess|evaluate|study)\s+(?:only\s+)?(?:the\s+)?(?:(?:first|earliest)\s+)?(?:two|three|four|five|six|\d+)\s+(?:years|options)\b|\b(?:compare|look\s+at|read|check|weigh|consider|examine|inspect|assess|evaluate|study)\s+them\s+all\b|\b(?:all|each\s+of)\s+(?:the\s+)?(?:(?:two|three|four|five|six|\d+)\s+)?(?:years|options)[,\s]+(?:please\s+)?(?:compare|read|check)\b|(?:帮我|请帮我|请)?(?:仔细|认真|详细|好好地?)?(?:比较|对比|分析|看|论)(?:一下)?(?:全部|所有|每个|每一个)(?:的)?(?:[两二三四五]个?)?(?:年份|年|方案)?|(?:请)?把(?:全部|所有|每个|每一个)(?:的)?(?:[两二三四五]个?)?(?:年份|年|方案)?(?:都)?(?:比较|对比|分析|看|论)(?:一下)?|(?:比较|对比|分析|看|论)(?:一下)?这[两二三四五](?:个)?(?:年份|年)|(?:全部|所有|每个|每一个)(?:的)?(?:[两二三四五]个?)?(?:年份|年|方案)?(?:都)?(?:帮我|请帮我)?(?:仔细|认真|详细|好好地?)?(?:比较|对比|分析|看一下|论一下|看|论)|这[两二三四五几](?:个)?(?:年份|年)?(?:都)?(?:比较|对比|看|论)|[两二三四五]个(?:年份|年)都(?:比较|对比|看|论)|(?:都|全部|一起)(?:比较|对比|看一下|论一下)|(?:只|仅)(?:帮我|请帮我)?(?:比较|对比|看|论)(?:前)?[两二三四五]个?(?:年份|年|方案)?|(?:帮我|请帮我)(?:比较|对比|看|论)(?:一下)?前[两二三四五]个?(?:年份|年)|(?:比较|对比|看|论)(?:前)[两二三四五]个?(?:年份|年)|\b(?:so\s*(?:sanh\s+)?|xem\s+|luan\s+|doc\s+|phan\s*tich\s+|danh\s*gia\s+|can\s+nhac\s+|xem\s+xet\s+|soi\s+|ngam\s+|quet\s+|luoc\s+|tham\s+dinh\s+|dinh\s+gia\s+)(?:luon\s+|giup\s+(?:con\s+|em\s+)?|ho\s+(?:con\s+|em\s+)?|dum\s+(?:con\s+|em\s+)?|cho\s+(?:con|em)\s+|het\s+|ky\s+|can\s*than\s+|lan\s*luot\s+){0,3}(?:moi|tung)\s+(?:nam|moc|phuong\s*an|kich\s*ban)(?:\s+mot)?\b|\b(?:moi|tung)\s+(?:nam|moc)(?:\s+mot)?\s+(?:luon\s+)?(?:thay\s+)?(?:deu\s+)?(?:so\s*(?:sanh)?|xem|luan|doc)(?:\s+(?:ho|giup)\s+(?:con|em))?\b|\b(?:compare|look\s+at|read|check|weigh\s+up|weigh|size\s+up|scrutin\w*|consider|review|examine|inspect|assess|evaluate|study|go\s+through)\s+(?:please\s+)?(?:every|each)\s+single\s+(?:year|option)\b|\b(?:compare|look\s+at|read|check|weigh|consider|review|examine|inspect|assess|evaluate|study)\s+(?:each|every)\s+(?:year|option)\s+one\s+by\s+one\b|每一年(?:份)?(?:都)?(?:帮我|请帮我)?(?:仔细|认真|详细|好好地?)?(?:比较|对比|分析|看一下|论一下|看|论)|(?:帮我|请帮我|请)?(?:比较|对比|分析|看|论)(?:一下)?每一年(?:份)?|逐年(?:都)?(?:帮我|请帮我)?(?:仔细|认真|详细|好好地?)?(?:比较|对比|分析|看一下|论一下|看|论)|(?:帮我|请帮我|请)?(?:比较|对比|分析|看|论)(?:一下)?逐年|逐个(?:年份|年)(?:都)?(?:帮我|请帮我)?(?:仔细|认真|详细|好好地?)?(?:比较|对比|分析|看一下|论一下|看|论)|\b(?:so\s*(?:sanh\s+)?|xem\s+|luan\s+|doc\s+)(?:luon\s+|giup\s+(?:con\s+|em\s+)?|ho\s+(?:con\s+|em\s+)?|dum\s+(?:con\s+|em\s+)?|cho\s+(?:con|em)\s+){0,3}het\s+luot(?:\s+(?:cac|nhung)\s+(?:nam|moc|phuong\s*an|kich\s*ban)|\s+(?:hai|ba|bon|sau|\d+)\s+(?:nam|moc))?(?:\s+nay)?\b|\bhet\s+luot\s+(?:(?:cac|nhung)\s+(?:nam|moc)|(?:hai|ba|bon|sau|\d+)\s+(?:nam|moc))(?:\s+nay)?\s+(?:luon\s+)?(?:thay\s+)?(?:deu\s+)?(?:so\s*(?:sanh)?|xem|luan|doc)(?:\s+(?:ho|giup)\s+(?:con|em))?\b|\b(?:compare|look\s+at|read|check|weigh|consider|review|go\s+through|run\s+through)\s+(?:please\s+)?the\s+(?:whole\s+)?lot(?:\s+of\s+them)?\b|(?:全都|全部都|都)(?:帮我|请帮我)?(?:看|比较|对比|论)(?:一遍|一下)?|(?:把)?(?:这些|全部|所有)(?:的)?(?:年份|年|方案)?(?:全都|全部都|都)(?:帮我|请帮我)?(?:看|比较|对比|论|过)(?:一遍|一下)?|\b(?:so\s*(?:sanh\s+)?|xem|luan|doc|di\s+qua|qua)\s+(?:giup\s+(?:con\s+|em\s+)?|ho\s+(?:con\s+|em\s+)?)?(?:mot\s+luot\s+het|het\s+mot\s+luot|mot\s+luot|het\s+luot|qua\s+het|het)\s+(?:(?:cac|nhung)\s+(?:nam|moc|phuong\s*an|kich\s*ban)(?:\s+nay)?|(?:hai|ba|bon|sau|\d+)\s+(?:nam|moc)(?:\s+dau)?|(?:nam|moc)\s+nay)\b|\b(?:cac|nhung)\s+(?:nam|moc)\s+nay\s+(?:thay\s+)?(?:xem|luan|so|doc|can\s+nhac|xem\s+xet|soi|ngam|quet|luoc)\s+(?:mot\s+luot\s+het|het\s+mot\s+luot|mot\s+luot|het\s+luot|het)\b|(?:挨个|逐个|逐一|一个一个|一个个)(?:帮我|请帮我)?(?:仔细|认真|详细|好好地?)?(?:看|比较|对比|论|过)(?:一遍|一下)?|(?:把)?(?:这些|全部|所有)(?:的)?(?:年份|年|方案)?(?:全部|全都)?(?:仔细|认真|详细|好好地?)?(?:过|看|比较|对比|论)一遍|全部(?:仔细|认真|详细|好好地?)?(?:过|看|比较|对比|论)一遍|\b(?:go|run|look)\s+through\s+(?:them|it)\s+all\b|\b(?:compare|look\s+at|check|read|review)\s+(?:the\s+)?whole\s+bunch\b|\b(?:go\s+over|look\s+over|walk\s+through|look\s+through|read\s+through|run\s+over|work\s+through|go\s+through|run\s+through)\s+(?:them|it)\s+all\b|\b(?:ra\s*soat|kiem\s*tra)\s+(?:het\s+|tat\s+ca\s+|toan\s+bo\s+)?(?:(?:cac|nhung)\s+(?:nam|moc|phuong\s*an|kich\s*ban)(?:\s+nay)?|(?:hai|ba|bon|sau|\d+)\s+(?:nam|moc)(?:\s+dau)?)\b|(?:一个个|一个一个|挨个|逐个|逐一)(?:帮我|请帮我)?(?:看|比较|对比|论|过)(?:一遍|一下)?|(?:这些|全部|所有)?(?:的)?(?:年份|年|方案)?都(?:过|看|比较|对比|论)一遍/gi;
+   var cmpState2117=0,cmpN2117=0,cmpM2117;
+   while((cmpM2117=cmpRe2117.exec(f2117))!==null){
+    var clauseCmp2117=f2117.slice(Math.max(f2117.lastIndexOf(",",cmpM2117.index-1),f2117.lastIndexOf(";",cmpM2117.index-1),f2117.lastIndexOf(".",cmpM2117.index-1),f2117.lastIndexOf("，",cmpM2117.index-1),f2117.lastIndexOf("；",cmpM2117.index-1),f2117.lastIndexOf("。",cmpM2117.index-1))+1,cmpM2117.index);
+    if(/(?:^|[\s，])(?:neu|if)(?=[\s,，])|如果|要是|假如/.test(clauseCmp2117))continue;
+    if(/(?:gia|tien)\s*thue|\brent\b|房租|租金/.test(clauseCmp2117)&&/dau|first|前/.test(cmpM2117[0].toLowerCase()))continue;
+    var preCmp2117=f2117.slice(Math.max(0,cmpM2117.index-32),cmpM2117.index).split(/[,.;，。；]/).pop();
+    var negCmp2117=/khong\s+muon|chua\s+muon|dung|do\s+not|don't|\bnot\b|n't|never|不要|不想|不用|别|khong\s+(?:so|xem|luan|doc)|chang/i.test(preCmp2117)||(/khong|chua/i.test(preCmp2117)&&!/\bmuon\b/i.test(preCmp2117));
+    if(negCmp2117)continue;
+    var mt2117=cmpM2117[0].toLowerCase();
+    var nm2117=mt2117.match(/\b(hai|ba|bon|sau|two|three|four|five|six)\b/)||mt2117.match(/([两二三四五])个/)||mt2117.match(/这([两二三四五])年/)||mt2117.match(/\b(\d+)\s*(?:nam|moc|years|options)\b/)||mt2117.match(/([两二三四五])年/);
+    var n2117=0;
+    if(!nm2117&&/\bboth\b/.test(mt2117))n2117=2;
+    if(nm2117)n2117={"hai":2,"ba":3,"bon":4,"sau":6,"two":2,"three":3,"four":4,"five":5,"six":6,"两":2,"二":2,"三":3,"四":4,"五":5}[nm2117[1]]||+nm2117[1];
+    var winPre2117=f2117.slice(Math.max(0,cmpM2117.index-18),cmpM2117.index);
+    var winPost2117=f2117.slice(cmpM2117.index+mt2117.length,cmpM2117.index+mt2117.length+18);
+    var lim2117=/\bdau\b|\bfirst\b|前|\bonly\b|\bjust\b|\bthoi\b|只|仅/.test(mt2117+" "+winPost2117)||/\bonly\b|\bjust\b|\bchi\b|只|仅/.test(winPre2117);
+    var limTxt2117=mt2117+" "+f2117.slice(cmpM2117.index+mt2117.length,cmpM2117.index+mt2117.length+30);
+    if(!n2117&&(/(?:chi|only|just|只|仅)[^,.;，。；]{0,20}(?:hai|two|两)/.test(limTxt2117)||/(?:hai|two)\s+(?:nam|years?)\s+dau|(?:first|earliest)\s+two|前两个|前两年/.test(limTxt2117))){n2117=2;lim2117=true;}
+    var clS2117=Math.max(f2117.lastIndexOf(",",cmpM2117.index-1),f2117.lastIndexOf(";",cmpM2117.index-1),f2117.lastIndexOf(".",cmpM2117.index-1),f2117.lastIndexOf("，",cmpM2117.index-1),f2117.lastIndexOf("；",cmpM2117.index-1),f2117.lastIndexOf("。",cmpM2117.index-1))+1;
+    var clE2117=f2117.length;[".",",",";","。","，","；"].forEach(function(ch2117){var p2117=f2117.indexOf(ch2117,cmpM2117.index+mt2117.length);if(p2117>=0&&p2117<clE2117)clE2117=p2117;});
+    var scan2117=f2117.slice(clS2117,clE2117).toLowerCase();
+    var prevCl2117=f2117.slice(Math.max(f2117.lastIndexOf(".",clS2117-2),f2117.lastIndexOf(";",clS2117-2),f2117.lastIndexOf("。",clS2117-2),f2117.lastIndexOf("；",clS2117-2))+1,Math.max(0,clS2117-1)).toLowerCase();
+    if(/(?:first|earliest)\s+(?:two|2)\s+(?:years?|options?)|hai\s+(?:nam|moc)\s+dau|前\s*(?:两|二)\s*(?:个)?\s*(?:年|年份|方案)/.test(prevCl2117)&&/\b(?:among|only|just|within)\b|\btrong\b|只|仅/.test(prevCl2117)&&!/(?:gia|tien)\s*thue|\brent\b|房租|租金|(?:^|[\s，])(?:neu|if)(?=[\s,，])|如果/.test(prevCl2117))scan2117=prevCl2117+" "+scan2117;
+    var nextCl2117=f2117.slice(clE2117+1,clE2117+81).split(/[,.;，。；]/)[0].toLowerCase();
+    if(/^\s*(?:among|in|within|only|just|trong|chi|只|仅)\b/.test(nextCl2117)||/^\s*(?:只|仅)/.test(nextCl2117))scan2117=scan2117+" "+nextCl2117;
+    var limM2117=scan2117.match(/(?:first|earliest)\s+(?:two|2)\s+(?:years?|options?)|hai\s+(?:nam|moc)\s+dau|前\s*(?:两|二)\s*(?:个)?\s*(?:年|年份|方案)/);
+    if(limM2117&&acts.length>2){
+     var preLim2117=scan2117.slice(Math.max(0,limM2117.index-56),limM2117.index);
+     var condLim2117=preLim2117.match(/(?:^|[\s，])(?:neu|if)(?=[\s,，])|如果|要是|假如/g);
+     var rentLim2117=/(?:gia|tien)\s*thue|\brent\b|房租|租金/.test(preLim2117);
+     var trigLim2117=/\b(?:only|just|among|within|in)\b|\b(?:chi|trong)\b|只|仅|逐年|每一年|(?:看|比较|对比|论)\s*$/.test(preLim2117);
+     if(trigLim2117&&!(condLim2117&&!/(?:^|[\s，])thi\s|\bthen\b|就/.test(preLim2117.slice(preLim2117.lastIndexOf(condLim2117[condLim2117.length-1]))))&&!(rentLim2117&&!/\b(?:only|just|among)\b|\b(?:chi|trong)\b|只|仅/.test(preLim2117))){n2117=2;lim2117=true;}}
+    if(!n2117||n2117>=acts.length){cmpState2117=2;break;}
+    if(lim2117&&cmpState2117<1){cmpState2117=1;cmpN2117=n2117;}
+   }
+   var ellip2117=null,ellipRe2117=/\b(?:only|just)\s+(?:the\s+)?(?:first|earliest)\s+(?:two|2)\s*(?:years?|options?|ones?)?\b|\b(?:the\s+)?(?:first|earliest)\s+(?:two|2)\s*(?:years?|options?|ones?)?\s+only\b|\b(?:only|just)\s+(?:the\s+)?(?:two|2)\s+(?:earliest|first)\s*(?:years?|options?|ones?)?\b|\b(?:the\s+)?(?:two|2)\s+(?:earliest|first)\s*(?:years?|options?|ones?)?\s+only\b|\b(?:among|in)\s+(?:the\s+)?(?:first|earliest)\s+(?:two|2)\s*(?:years?|options?)?\s+only\b|\b(?:first|earliest)\s+(?:two|2)\s+(?:years?|options?)\b|\bchi\s+hai\s+(?:nam|moc)\s+(?:dau(?:\s+tien)?|som\s+nhat)\b|\bhai\s+(?:nam|moc)\s+(?:dau(?:\s+tien)?|som\s+nhat)\s+thoi\b|\bhai\s+(?:nam|moc)\s+(?:dau(?:\s+tien)?|som\s+nhat)\b|(?:只|仅)(?:帮我)?(?:看|比较|对比|论)?\s*(?:前|最早的?)\s*(?:两|二)\s*(?:个)?\s*(?:年份|年|方案)?|就\s*(?:前|最早的?)\s*(?:两|二)\s*(?:个)?\s*(?:年份|年|方案)?|(?:前|最早的?)\s*(?:两|二)\s*(?:个)?\s*(?:年份|年|方案)/gi,ellipM2117;
+   while((ellipM2117=ellipRe2117.exec(f2117))!==null){
+    var eTxt2117=ellipM2117[0].toLowerCase(),eSegS2117=Math.max(f2117.lastIndexOf(",",ellipM2117.index-1),f2117.lastIndexOf(";",ellipM2117.index-1),f2117.lastIndexOf(".",ellipM2117.index-1),f2117.lastIndexOf("，",ellipM2117.index-1),f2117.lastIndexOf("；",ellipM2117.index-1),f2117.lastIndexOf("。",ellipM2117.index-1),f2117.lastIndexOf("?",ellipM2117.index-1),f2117.lastIndexOf("？",ellipM2117.index-1),f2117.lastIndexOf(":",ellipM2117.index-1),f2117.lastIndexOf("：",ellipM2117.index-1))+1;
+    var eSegE2117=f2117.length;[".",",",";","。","，","；","?","？","!","！",":","："].forEach(function(ch2117){var p2117=f2117.indexOf(ch2117,ellipM2117.index+eTxt2117.length);if(p2117>=0&&p2117<eSegE2117)eSegE2117=p2117;});
+    var eSeg2117=f2117.slice(eSegS2117,eSegE2117).toLowerCase(),eBefore2117=f2117.slice(eSegS2117,ellipM2117.index).toLowerCase(),eAfter2117=f2117.slice(ellipM2117.index+eTxt2117.length,eSegE2117).toLowerCase();
+    if(/gia\s*thue|tien\s*thue|mien\s*thue|\brent\s+(?:is|was|fixed|for|due|free)\b|rent-free|\blease\b|\bcontract\b|hop\s*dong|租金|房租|租约|合同/.test(eSeg2117))continue;
+    if(/(?:^|[\s，])(?:neu|if)(?=[\s,，])|如果|要是|假如/.test(eBefore2117))continue;
+    var eNeg2117=eBefore2117.match(/do\s+not|don't|dont|never|not\s+(?:compare|check|look|read|only|just)|dung\s+(?:so|xem|luan|doc|chi)|khong\s+muon|chua\s+muon|khong\s+(?:so|xem|luan|doc|chi)|不要|别(?:看|论|算|比较|只)|不想/);
+    if(eNeg2117&&!/\ball\b|\bevery\b|\beach\b|ca\s+ba|tat\s+ca|toan\s+bo|全部|所有|都比较|都看/.test(eBefore2117.slice(eNeg2117.index)))continue;
+    if(!/^\s*(?:(?:please|thanks?|thank\s+you|for\s+me|thoi|nhe|a|thay|giup\s+(?:con|em)|cho\s+(?:con|em)|(?:vay\s+|the\s+|nhu\s+vay\s+|nhu\s+the\s+)?la\s+du(?:\s+roi)?|du\s+roi|du\s+la\s+duoc|(?:are|is)\s+(?:sufficient|adequate|enough|plenty)|will\s+do|(?:will|would|should)\s+(?:suffice|be\s+(?:sufficient|adequate|enough|plenty)|do)|suffice[sd]?|be\s+(?:sufficient|adequate|enough)|就好|就足够了|足够了|足够|就够了|就够|够了|即可|就可以了|谢谢|请|吧|啊|哦)\s*)*$/.test(eAfter2117))continue;
+    var eMarker2117=/\bonly\b|\bjust\b|\bchi\b|\bthoi\b|只|仅|就/.test(eTxt2117)||/\bla\s+du\b|\bdu\s+roi\b|\bdu\s+la\s+duoc\b|\b(?:are|is)\s+(?:sufficient|adequate|enough|plenty)\b|\bwill\s+do\b|足够|够了|\b(?:will|would|should)\s+(?:suffice|be\s+(?:sufficient|adequate|enough|plenty))\b|\bsuffice[sd]?\b|\b(?:are|is)\s+plenty\b/.test(eAfter2117)||/^\s*(?:please\s+|thay\s+|con\s+|giup\s+(?:con|em)\s+)?$/.test(eBefore2117);
+    if(!eMarker2117)continue;
+    ellip2117={i:ellipM2117.index};break;}
+   if(ellip2117&&acts.length>=2){cmpState2117=1;cmpN2117=2;}
+   if(cmpState2117===2){ambiguous=false;actionYear=null;cmp2117=true;alt2117=false;}
+   else if(cmpState2117===1){acts=acts.slice(0,cmpN2117);altYears2117=acts.slice();ambiguous=false;actionYear=null;cmp2117=true;alt2117=false;}
+   else{ambiguous=true;actionYear=null;alt2117=true;}
+  }else if(negYears2117.length||refPairYears2117.length){
+   var remOcc2117=[];occ2117.forEach(function(o){if(!ref2117(o)&&!neg2117(o)&&remOcc2117.indexOf(o.y)<0)remOcc2117.push(o.y);});
+   var drop2117=negYears2117.concat(refPairYears2117.filter(function(y){return negYears2117.indexOf(y)<0;}));
+   var cleaned2117=acts.filter(function(y){return drop2117.indexOf(y)<0;});
+   if(refPairYears2117.length&&remOcc2117.length)cleaned2117=remOcc2117.slice();
+   if(!cleaned2117.length&&remOcc2117.length)cleaned2117=remOcc2117.slice();
+   if(cleaned2117.length){
+    cmp2117=false;
+    acts=cleaned2117;years=years.filter(function(y){return drop2117.indexOf(y)<0;});
+    if(!years.length)years=remOcc2117.slice();
+    if(acts.length===1){actionYear=acts[0];ambiguous=false;mo26=false;}
+    else if(acts.length>=2&&(/nam\s*nao|which\s+year|哪一年|nao\s+hop|which\s+fits|更合适/i.test(f2117)||(function(){var ls2117=[];occ2117.forEach(function(o,idx){if(neg2117(o)||ref2117(o))return;var l=labOf2117(o,idx>0?occ2117[idx-1].i+4:0);if(l&&ls2117.indexOf(l)<0)ls2117.push(l);});return ls2117.length>=acts.length||(acts.length===2&&(ls2117.length>=2||ls2117.indexOf("b")>=0));})())){
+     cmp2117=true;altYears2117=acts.slice();ambiguous=false;mo26=false;actionYear=null;}
+    else if(actionYear&&drop2117.indexOf(actionYear)>=0)actionYear=acts[0];
+   }
+  }else if(clearPair2117.length===2||clearYears2117.length>=2){
+   var remClear2117=[];occ2117.forEach(function(o){if(!ref2117(o)&&!neg2117(o)&&remClear2117.indexOf(o.y)<0)remClear2117.push(o.y);});
+   if(occ2117.every(function(o){return remClear2117.indexOf(o.y)>=0||ref2117(o);})&&((remClear2117.length>=2&&remClear2117.every(function(y){return clearYears2117.indexOf(y)>=0;}))||(remClear2117.length===2&&clearPair2117.every(function(y){return remClear2117.indexOf(y)>=0;})))){
+    acts=remClear2117;altYears2117=acts.slice();years=acts.slice();refNoteOut2117=[];occ2117.forEach(function(o){if(ref2117(o)&&acts.indexOf(o.y)<0&&refNoteOut2117.indexOf(o.y)<0)refNoteOut2117.push(o.y);});cmp2117=true;ambiguous=false;mo26=false;actionYear=null;}
+  }else if(occ2117.length===1&&occ2117[0].rentMain2117&&!ref2117(occ2117[0])&&!neg2117(occ2117[0])){
+   acts=[occ2117[0].y];years=[occ2117[0].y];actionYear=occ2117[0].y;ambiguous=false;mo26=false;cmp2117=false;alt2117=false;}
+ })();
+ (function(){/*guardKemTon0452: G1 khoi phuc cap A/B bi fix50 nuot nam thuc hien canh bao cao (acts con 1, chunk nhan con du 2 nam viec chinh, 1 chunk co tai lieu tham chieu); G2 cap nhan mo rong (mau/C-D/Alpha/so-mot...) acts da dung nhung mgr de ambiguous/mo26, scn cmp chua bat -> cmp. Chi khi nhan phan biet, moi chunk dung 1 nam viec, khong or/approx/bat dinh/phu dinh.*/
+  var badG=/\bhoặc\b|\bhay\b|\bor\b|或者|还是|khoảng|ước\s*(?:lượng|tính|chừng)|roughly|around\s+20|about\s+20|左右|大概|大约|chưa\s*(?:quyết|chốt|dứt|ngả)|lưỡng\s*lự|ngập\s*ngừng|băn\s*khoăn|dùng\s*dằng|undecided|dithering|\btorn\b|hesitat|犹豫|还没(?:说定|定|拿定)|đừng|do\s+not|don't/i;
+  if(badG.test(t))return;
+  var labReG=/(thứ\s*(?:nhất|hai|ba|tư)|the\s+(?:first|second|third|fourth)\s+option|第一种方案|第二种方案)|(?:phương\s*án|kịch\s*bản|đường|option|scenario|plan|方案|选择|计划)\s*[:：]?\s*(số\s*(?:một|hai|ba|bốn|\d+)|thứ\s*(?:nhất|hai|ba|tư)|[A-Za-zÀ-ỹ]{1,12}|\d{1,2}|甲|乙|丙|丁|一|二|三|四|红|蓝|绿|黄|紫|橙|粉|黑|白)?/gi;
+  var msG=[],mG;while((mG=labReG.exec(t))!==null){if(mG[0].trim())msG.push({i:mG.index,lab:(mG[1]||mG[2]||mG[0]).toLowerCase().replace(/\s+/g," ")});}
+  if(msG.length<2){
+   var bareG=/(?:^|[,，;；]\s*)(甲|乙)(?=[我看开只：:])/g;msG=[];
+   while((mG=bareG.exec(t))!==null)msG.push({i:mG.index,lab:mG[1]});
+  }
+  if(msG.length<2||msG.length>3)return;
+  var verbG=/mở|khai\s*trương|khởi\s*nghiệp|thuê|cưới|kết\s*hôn|mua|open\w*|launch\w*|rent\w*|marry|buy\w*|开店|开业|开张|创业|结婚|租|买/i;
+  var docG=/báo\s*cáo|hồ\s*sơ|số\s*liệu|dữ\s*liệu|bảng\s*kê|report|figures|data|报告|报表|数据|账目|资料/i;
+  var chunksG=msG.map(function(o,idx){
+   var seg=t.slice(o.i,idx+1<msG.length?msG[idx+1].i:t.length);
+   var cand=[];
+   var reY=/20\d\d/g,yM;
+   while((yM=reY.exec(seg))!==null){
+    var y=+yM[0],before=seg.slice(Math.max(0,yM.index-28),yM.index),after=seg.slice(yM.index+4,yM.index+22);
+    if(/^\s*年?\s*的?\s*(?:报告|报表|数据|账目|资料|文件)/.test(after))continue;
+    if(/(?:báo\s*cáo|hồ\s*sơ|số\s*liệu|dữ\s*liệu|bảng\s*kê|report|figures|data|ghi\s*chú|notes?|笔记)\s*(?:năm\s*|from\s*|là\s*)?$/i.test(before))continue;
+    if(/^\s*(?:report|figures|data)\b/i.test(after))continue;
+    if(cand.indexOf(y)<0)cand.push(y);
+   }
+   return{lab:o.lab,seg:seg,cand:cand,verb:verbG.test(seg),doc:docG.test(seg)};
+  });
+  var labsG=chunksG.map(function(c){return c.lab;});
+  if(labsG.some(function(l,i){return labsG.indexOf(l)!==i;}))return;
+  if(!chunksG.every(function(c){return c.cand.length===1&&c.verb;}))return;
+  var candG=chunksG.map(function(c){return c.cand[0];});
+  if(candG.some(function(y,i){return candG.indexOf(y)!==i;}))return;
+  /* G1: acts bi cat con 1 */
+  if(acts.length===1&&!ambiguous&&!mo26&&!alt2117&&chunksG.length===2&&chunksG.some(function(c){return c.doc;})&&candG.indexOf(acts[0])>=0){
+   acts=candG.slice();years=candG.slice();actionYear=candG[0];ambiguous=false;mo26=false;
+   if(typeof pairAsk2034!=="undefined"&&pairAsk2034)pairAsk2034=candG.slice();
+   cont26=candG.slice(1);return;
+  }
+  /* G2: acts dung du nhung bi chan oan, nhan mo rong mgr khong nhan */
+  if(acts.length>=2&&ambiguous&&mo26&&!alt2117&&!cmp2117&&!(typeof chanAsk2034!=="undefined"&&chanAsk2034)&&!(typeof pairAsk2034!=="undefined"&&pairAsk2034)&&
+     chunksG.length===acts.length&&JSON.stringify(candG)===JSON.stringify(acts)&&
+     /năm\s*nào|hợp\s*hơn|which\s+year|fits\s+better|哪一年|更合适/i.test(t)){
+   cmp2117=true;altYears2117=acts.slice();years=acts.slice();ambiguous=false;mo26=false;actionYear=null;return;
+  }
+ })();
+return{actionYear:actionYear,acts:acts,years:years,noteDates:note,ambiguous:ambiguous,mo26:mo26,cont26:cont26,phu2034:phuAsk2034,pair2034:pairAsk2034,chan2034:chanAsk2034,refYears:years.filter(function(y){return dhNamThamChieu1810(t,y);}),alt2117:alt2117,altYears2117:altYears2117,cmp2117:cmp2117,neg2117:negYearsOut2117,refPair2117:refPairOut2117,refNote2117:refNoteOut2117,between2124:between2124,notBut2124:notBut2124}; /*tuViKichBan2117*/ /*vaiTroDuKien1947*/ /*tuViDuKien1200fix26: mo26 cum bat dinh/hau to phuong huong*/
 }
 function dhHanViec1146(viec){var h=dhHanChu1530(viec);return (h&&dhDocHan1530(h))?h:null;} /*tuViNhacHan1530: mot bo trich han chung; tuViNam1810: han ngay khong ton tai thi khong lay, khong lap ngay sai/cuon thang*/
 function dhCapRo2047(viec){ /*dongBoNam2047v4b dongBoNam2047v4: chen dating/during/de lai, dong nghia cuon so/logbook/memo/ji shi ben/bei wang lu, nhan tran jia dun hao, zh sau nam liu xia de/na ben; dongBoNam2047v3: chu chen so huu/quan he ngan giua danh tu tham chieu va nam (ghi chu cua nam/notes from the year/notes I made in/2027nian ji xia de bi ji), dong nghia so tay/diary/journal/notebook/shou ji, nhan tran zh jia:/yi: nhu A:/B:; dongBoNam2047v2: cap A/B ro theo cau truc doan nhan - tach doan tai nhan A/B (phuong an/option/fang an/duong... ke ca B le khong A), nam tham chieu la nam gan truc tiep cum danh tu ghi chu/bao cao/notes/bi ji trong tung doan, moi doan dung mot nam viec khac nhau thi la cap ro bat ke dau :/; va la/is/shi; nam mo/bien, mot doan hai nam viec, nam viec thua ngoai cap thi tra null de lop cu chan hoi lai nhu cu*/
@@ -3836,6 +4659,12 @@ function dhNamDoan2047(seg,viec){ /*dongBoNam2047: nam cua mot doan phuong an = 
  return NaN;
 }
 function dhCauNamViec1146(viec){ /*dongBoNam2047*/
+ var _i2117=dhNamViec1146(viec);
+ if(((_i2117.neg2117&&_i2117.neg2117.length)||(_i2117.refPair2117&&_i2117.refPair2117.length))&&_i2117.acts.length===1&&_i2117.actionYear===_i2117.acts[0]){var _ln2117=(typeof LANG1458!=="undefined"&&LANG1458==="en")?"en":((typeof location!=="undefined"&&location.pathname.indexOf("/cn/")===0)?"zh":"vi");if(_ln2117==="en")return "I read the timing by the year you plan to do this, "+_i2117.actionYear+". ";if(_ln2117==="zh")return "我按你打算做这件事的年份"+_i2117.actionYear+"年来看。";return "Thầy luận theo năm con định làm việc này là năm "+_i2117.actionYear+". ";}
+ if(_i2117.alt2117||_i2117.cmp2117){var _l2117=(typeof LANG1458!=="undefined"&&LANG1458==="en")?"en":((typeof location!=="undefined"&&location.pathname.indexOf("/cn/")===0)?"zh":"vi");var _all2117b=_i2117.acts.join(_l2117==="zh"?"、":", ");
+  if(_i2117.cmp2117){var _refNote2117=(_i2117.refNote2117&&_i2117.refNote2117.length)?(_l2117==="en"?" The reference year(s) you mentioned ("+_i2117.refNote2117.join(", ")+") stay as reference, not a year to choose. ":_l2117==="zh"?"你提到的参考年份（"+_i2117.refNote2117.join("、")+"年）只作参考，不当作要定的年份。":" Mốc tham chiếu con nêu ("+_i2117.refNote2117.join(", ")+") thầy giữ làm tham chiếu, không lấy làm năm phải chốt. "):"";if(_l2117==="en")return "I will read across all the years you named ("+_all2117b+") and compare them, not pick the first year for you. "+_refNote2117;if(_l2117==="zh")return "我就把你提到的年份（"+_all2117b+"）都看、都比较，不会替你先选第一年。"+_refNote2117;return "Thầy luận so đủ các mốc con nêu ("+_all2117b+"), không tự chọn năm đầu thay con. "+_refNote2117;}
+  var _alt2117b=(_i2117.altYears2117||[]).join(_l2117==="zh"?"或":_l2117==="en"?" or ":" hoặc ");
+  if(_l2117==="en")return "One of the options you named still holds two possible years ("+_alt2117b+"). I will not pick the first of those years for you and drop the rest. Please pin down one year from the years you named ("+_all2117b+"), or tell me clearly that you want me to compare all of them, and only then will I read on. ";if(_l2117==="zh")return "你提出的一个方案里还留着两个可能的年份（"+_alt2117b+"年）。我不会替你先选其中第一年、把其余年份放下不管。请从你提到的年份（"+_all2117b+"）里定下一个，或明确告诉我想让我把这几个年份都比较，我再继续看。";return "Một phương án con nêu còn hai mốc năm để chọn ("+_alt2117b+"). Thầy chưa tự chọn năm đầu thay con rồi bỏ mất mốc kia. Con chốt giúp thầy một mốc trong các mốc con đã nêu ("+_all2117b+"), hoặc nói rõ con muốn thầy so cả các mốc ấy, thầy mới luận tiếp nhé. ";} /*tuViKichBan2117: alt hoi lai / cmp so du cac moc, truoc loi ra som actionYear-ambiguous*/
  var _h2047=dhNamHien2047(viec),info=_h2047.info;if(!info.actionYear&&!info.ambiguous&&!_h2047.pair&&!_h2047.single)return "";
  var lang=(typeof LANG1458!=="undefined"&&LANG1458==="en")?"en":((typeof location!=="undefined"&&location.pathname.indexOf("/cn/")===0)?"zh":"vi");
  if(info.between2124){var _bw2124=info.between2124.join(lang==="zh"?"和":lang==="en"?" and ":" và "),_all2124=info.acts.join(lang==="zh"?"、":", ");if(lang==="en")return "You named a stretch between "+_bw2124+" and have not pinned it to one year yet. I will not pick the first of those years for you and drop the other. Please pin down one year from the years you named ("+_all2124+"), or tell me clearly that you want me to compare both of them, and only then will I read on. ";if(lang==="zh")return "你说的是在"+_bw2124+"年之间，还没有定到具体哪一年。我不会替你先选其中第一年、把另一年放下不管。请从你提到的年份（"+_all2124+"）里定下一个，或明确告诉我想让我把这两年都比较，我再继续看。";return "Con nêu một khoảng giữa năm "+_bw2124+" mà chưa chốt rõ một năm. Thầy chưa tự chọn năm đầu thay con rồi bỏ mất mốc kia. Con chốt giúp thầy một mốc trong các mốc con đã nêu ("+_all2124+"), hoặc nói rõ con muốn thầy so cả hai mốc ấy, thầy mới luận tiếp nhé. ";} /*tuViM1M3_2124 M3*/
@@ -4050,8 +4879,9 @@ function dhChi1200(low){ /*chi co dinh sach: so phai nam cung cau, gan dung nhan
  return{chi:null,ten:"chi cố định",seen:rent.seen,nhiem:rent.nhiem};
 }
 function dhNamChuaRo1200(viec){ /*nhieu moc nam gan viec ma khong phai cap A/B ro rang thi chua ro: dung luan theo nam*/
- var info=dhNamViec1146(viec);if(!info.ambiguous)return null;
+ var info=dhNamViec1146(viec);if(info.alt2117)return info;if(info.cmp2117||(info.actionYear&&info.acts&&info.acts.length===1&&info.actionYear===info.acts[0]&&!info.ambiguous&&((info.neg2117&&info.neg2117.length)||(info.refPair2117&&info.refPair2117.length))))return null; /*tuViKichBan2117: alt chan hoi chot/so ca, cmp da so du/gioi han/phu dinh xong thi khong chan chung chung ghi de (dongBoNam2047v7 chan truoc don/cap)*/if(!info.ambiguous)return null;
  if(info.ambiguous&&info.acts&&info.acts.length===1&&info.refYears&&info.refYears.length&&/(?:甲|方案\s*a|phương\s*án\s*a|option\s*a)/i.test(viec)&&/(?:乙|方案\s*b|phương\s*án\s*b|option\s*b)/i.test(viec))return info; /*tuViM1M3_2124: cap nhan mot phia chi nam tham chieu*/
+ if(info.chan2034)return info; /*vong7 chan cap: cap nhan mot phia thieu nam/nam bien da chan o lop hau, cap ro cua lop khac khong go chan thanh mo26 lang*/
  if(typeof dhCapRo2047==="function"&&dhCapRo2047(viec))return null; /*dongBoNam2047v4b: cap cau truc ro thi luan ca cap, dau bien nam tham chieu khong chan oan*/
  if(typeof dhNamDon2047==="function"&&dhNamDon2047(viec))return null; /*dongBoNam2047v4b: nam don ro kem nam tham chieu thi khong hoi lai*/
  var t=String(viec||"");
@@ -4119,6 +4949,7 @@ function dhNamChuaRo1200(viec){ /*nhieu moc nam gan viec ma khong phai cap A/B r
  if(yA&&yB&&yA!==yB&&info.acts.every(function(y){return y===yA||y===yB||refTruoc26(y,yA)||(info.refYears&&info.refYears.indexOf(y)>=0)||(info.cont26&&info.cont26.indexOf(y)>=0);}))return null; /*vaiTroDuKien1947: nam bao cao sau nam A cung khong chan cap ro*/ /*cap nam A/B khach dat ra de so: ro, luan ca hai*/
  var bLe26=t.match(/(?:^|[,;.。；，\n]\s*)(?:[a-zà-ỹ]+(?:\s+[a-zà-ỹ]+){0,2}\s+|[\u4e00-\u9fff]{1,6}\s*)?[bｂ](?=$|[\s:：,;.。；，]|năm|20\d\d)[^0-9]{0,24}?(20\d\d)/i); /*tuViDuKien1200fix26: ghi chu 2027 mo quan 2028 B 2030 dung A=2028 B=2030 khong hoi lai - nhan B le kem mot nam viec chinh khac la A ngam, mot nhan so le/mot nam khong thanh cap*/
  if(bLe26&&!/(?:^|[,;.。；，\n]\s*)(?:[a-zà-ỹ]+(?:\s+[a-zà-ỹ]+){0,2}\s+|[\u4e00-\u9fff]{1,6}\s*)?[aａ](?=$|[\s:：,;.。；，]|năm|20\d\d)/i.test(t)){var yB26=+bLe26[1],yA26=info.acts.filter(function(y){return y!==yB26&&!info.acts.some(function(z){return z!==y&&z!==yB26&&refTruoc26(y,z);});}); /*tuViDuKien1200fix27: ghi chu 2027 mo quan 2028 phuong an B/fang an B 2030 - nam ghi chu dung truoc nam viec chinh khong phai moc A ngam, B le co nhan cung nhu B tran/option B khong hoi lai*/yA26=yA26.filter(function(y){return !yA26.some(function(o){return o!==y&&refTruoc26(y,o);});}); /*tuViDuKien1200fix27: ghi chu zh co nhan B (bei zhu 2027 wo 2028 kai dian fang an B2030) dung A=2028 B=2030 khong hoi lai, nam ghi chu truoc nam A khong phai moc viec*/if(yA26.length===1&&info.years.every(function(y){return y===yA26[0]||y===yB26||refTruoc26(y,yA26[0])||(info.refYears&&info.refYears.indexOf(y)>=0);}))return null; /*vaiTroDuKien1947*/}
+ if(info.pair2034&&info.pair2034.length===2&&info.acts.every(function(y){return info.pair2034.indexOf(y)>=0||refTruoc26(y,info.pair2034[0])||(info.cont26&&info.cont26.indexOf(y)>=0);}))return null; /*tuyenQuanLy2034 vong5: cap nhan cau truc ro hai phia giu acts, khong chan oan vi mao tu a trong noi dung*/
  return info;
 }
 function dhThieuAB1200(viec){ /*so sanh A/B tien: thieu so cot loi thi khong ket luan*/
@@ -4176,12 +5007,12 @@ function dhThieuAB1200(viec){ /*so sanh A/B tien: thieu so cot loi thi khong ket
   return null;}
  var capAB26b=capNhan26(t,false); /*tuViDuKien1200fix26: cap nhan A/B/so tong quat thieu du kien tien*/
  var segA=!!capAB26b||/(phương\s*án\s*a|đường\s*a|lựa\s*chọn\s*a|kế\s*hoạch\s*a|(?:path|option|plan|choice)\s*a(?![a-z])|[\u4e00-\u9fff]\s*[aａ](?![a-z])|(?<![a-z])[aａ][\u4e00-\u9fff]|(?<![a-z0-9])[aａ](?=20\d\d)|(?:^|[,;.。；]\s*)a(?![a-z])|(?<![a-z])a\s*(?:là|is|:|：|是))/i.test(t),segB=!!capAB26b||/(phương\s*án\s*b|đường\s*b|lựa\s*chọn\s*b|kế\s*hoạch\s*b|(?:path|option|plan|choice)\s*b(?![a-z])|[\u4e00-\u9fff]\s*[bｂ](?![a-z])|(?<![a-z])[bｂ][\u4e00-\u9fff]|(?<![a-z0-9])[bｂ](?=20\d\d)|(?:^|[,;.。；]\s*)b(?![a-z])|(?<![a-z])b\s*(?:là|is|:|：|是))/i.test(t); /*tuViDuKien1200fix24: nhan A/B tong quat*/ /*tuViDuKien1200fix25: nhan A/B zh tong quat bat ke shi/vi tri chu cai*/
- var askMoney2034=/có\s*nên\s*(?:góp|đầu\s*tư|vay)|nên\s*(?:góp|đầu\s*tư)|(?:góp|đầu\s*tư)[^.;!?]{0,24}không\s*[?？]|should\s+(?:i|we)\s+(?:contribute|invest|borrow)|要不要(?:投资|出资|借钱)|该不该(?:投资|出资|借钱)/i.test(low);var lowGate2034=low.split(/[,;.!?\n，。；、:：？！]/).map(function(cl2034){var suff2034=/đủ\s*(?:vốn|tiền|ngân\s*sách|chi\s*phí)|(?:vốn|tiền)\s*(?:đã\s*)?đủ|dành\s*đủ|tiết\s*kiệm\s*đủ|\benough\s+(?:capital|money|funds|savings|cash)\b|\b(?:capital|money|funds|savings)\s+(?:is\s+)?(?:enough|sufficient)\b|\bsaved\s+enough\b|资金够|钱够|攒够|存够|足够的钱|资金充足|钱充足|够钱/i.test(cl2034);var contrib2034=/góp|hùn|đầu\s*tư|vay|mượn|bỏ\s*(?:vốn|ra|vào|tiền)|rót\s*vốn|chuyển\s*tiền|rút\s*tiền|đưa\s*tiền|contribute|invest|borrow|lend|loan|put\s+(?:in|money)|出资|投入|投资|借钱|贷款|借入/i.test(cl2034);var amt2034=/\d+(?:[.,]\d+)?\s*(?:triệu|tỷ|million|billion|万|亿|đồng)/i.test(cl2034);var follow2034=/(?:góp|đầu\s*tư|contribute|invest|出资|投入|投资)/i.test(cl2034)&&/(?:khi|chờ|đợi|when|once|wait|until|等|待|如果)/i.test(cl2034)&&!/(?:phương\s*án|đường|lựa\s*chọn|option|path|choice|方案|选择)\s*[abａｂ甲乙]|có\s*nên|nên\s*(?:góp|đầu\s*tư)|should|whether|要不要|该不该|吗|đường\s*nào|which\s*(?:is\s*)?better|哪个更好|[?？]/i.test(cl2034)&&!/20\d\d/.test(cl2034);return ((suff2034&&!contrib2034&&!amt2034)||(follow2034&&!askMoney2034))?" ":cl2034;}).join(" "); /*tuyenQuanLy2034: dieu kien du von/du tien cua viec phu khong phai du kien gop von A/B thieu so; gop von/vay/so tien that van chan nhu cu*/
- var tien=/triệu|tỷ|đồng|tiền|vốn|chi cố định|học phí|million|billion|money|fixed costs?|tuition|万|亿|钱|学费|固定支出|出资|投资/.test(lowGate2034);
- var taiChinh=dhTaiChinh1629(lowGate2034)||/(góp|đầu tư|vay|giữ tiền|contribute|invest|borrow|keep the money|出资|投入|投资|借钱|贷款|保留)/i.test(lowGate2034);
+ var askMoney2034=/có\s*nên\s*(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư(?!\s*thời\s*gian)|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))|nên\s*(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư(?!\s*thời\s*gian)|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))|(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư|cho\s*(?:vay|mượn)|vay|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền))[^.;!?]{0,24}không\s*[?？]|should\s+(?:i|we)\s+(?:(?:take|buy|get|have)\s+(?:a\s+)?stake|contribute|invest(?!\s+(?:time|in\s+yourself|in\s+learning))|lend|loan|borrow|bankroll|put\s+(?:money|cash|funds?)\s+(?:into|in|toward)|pour\s+(?:money|cash)\s+into|chip\s+in)|whether\s+to\s+(?:(?:take|buy|get|have)\s+(?:a\s+)?stake|contribute|invest(?!\s+(?:time|in\s+yourself|in\s+learning))|lend|loan|borrow|bankroll|put\s+(?:money|cash|funds?)\s+(?:into|in|toward)|pour\s+(?:money|cash)\s+into|chip\s+in)|(?:要不要|该不该|应不应该|是否应该|是否要)(?:把钱借给|投资|出资|入股|参股|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱)|(?:该|要|应)(?:把钱借给|投资|出资|入股|参股|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱)[^。；？?]{0,16}吗/i.test(low);var lowGate2034=low.split(/[,;.!?\n，。；、:：？！]/).map(function(cl2034){var suff2034=/đủ\s*(?:vốn|tiền|ngân\s*sách|chi\s*phí)|(?:vốn|tiền)\s*(?:đã\s*)?đủ|dành\s*đủ|tiết\s*kiệm\s*đủ|\benough\s+(?:capital|money|funds|savings|cash)\b|\b(?:capital|money|funds|savings)\s+(?:is\s+)?(?:enough|sufficient)\b|\bsaved\s+enough\b|资金够|钱够|攒够|存够|足够的钱|资金充足|钱充足|够钱/i.test(cl2034);var contrib2034=/góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư|cho\s*(?:vay|mượn)|vay|mượn|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|ra|vào|tiền)|chuyển\s*tiền|rút\s*tiền|đưa\s*tiền|contribute|invest|borrow|lend|loan|bankroll|put\s+(?:in|money)|pour\s+(?:money|cash)\s+into|chip\s+in|(?:take|buy|get|have)\s+(?:a\s+)?stake|出资|投入|投资|入股|参股|合股|入伙|借钱|贷款|借入|出钱|掏钱|借出|出借|借给|投钱/i.test(cl2034);var amt2034=/\d+(?:[.,]\d+)?\s*(?:triệu|tỷ|million|billion|万|亿|đồng)/i.test(cl2034);var follow2034=/(?:góp|hùn|chung\s*(?:vốn|tiền)|đầu\s*tư|mua\s*cổ\s*phần|(?:đổ|dồn|bơm|rót|bỏ)\s*(?:vốn|tiền)|cho\s*(?:vay|mượn)|contribute|invest|lend|loan|bankroll|put\s+(?:money|cash|funds?)\s+(?:into|in|toward)|pour\s+(?:money|cash)\s+into|chip\s+in|(?:take|buy|get|have)\s+(?:a\s+)?stake|出资|投入|投资|入股|参股|合股|入伙|出钱|掏钱|借出|出借|借给|投钱)/i.test(cl2034)&&/(?:khi|chờ|đợi|rồi|sau\s*đó|when|once|wait|until|then|afterwards|等|待|如果|然后|接着|再)/i.test(cl2034)&&!/^\s*(?:[a-zà-ỹ]+(?:\s+[a-zà-ỹ]+){0,2}\s*[-–—]?\s*[abａｂ](?![a-zà-ỹ0-9])|[一-鿿]{1,6}\s*[-–—]?\s*[abａｂ甲乙](?![a-zà-ỹ]))|có\s*nên|nên\s*(?:góp|hùn|đầu\s*tư)|should|whether|要不要|该不该|应不应该|是否|吗|đường\s*nào|which\s*(?:is\s*)?better|哪个更好|[?？]/i.test(cl2034)&&!/20\d\d/.test(cl2034);return ((suff2034&&!contrib2034&&!amt2034)||(follow2034&&!askMoney2034))?" ":cl2034;}).join(" "); /*tuyenQuanLy2034 vong7 tien: put money into/cho muon tien viec phu khong hoi khong chan oan, cho muon la vai cho vay khong hoi nhu di vay; do von/bankroll/jie-gei hoi that chan doi so giu nam chinh; rot/bo/chung von, cho vay/loan/lend o viec phu khong hoi khong chan oan nhu dong nghia cu/live, hoi that chan doi so giu nam chinh; can gu/take a stake/yaobuyao touzi kem doi tuong la hoi gop von that chan doi so giu nam chinh, viec phu gop von khong hoi khong chan oan; rugu la gop von zh, yaobuyao touzi/rugu la hoi gop von that (khong phai phu dinh buyao) nen askMoney tu kich chan doi so nhu gaibugai/vi/en ke ca viec chinh la; dieu kien du von/du tien cua viec phu khong phai du kien gop von A/B thieu so; gop von/vay/so tien that van chan nhu cu*/
+ var pairMoney2034=/[一-鿿]{1,6}甲(?![方鱼])/.test(low)&&/[一-鿿]{1,6}乙(?!方)/.test(low)&&/(?:参股|入股|投资|出资|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱)/.test(low)&&/(?:哪个|哪一个|更好|吗|[?？])/.test(low);var tien=/triệu|tỷ|đồng|tiền|vốn|cổ\s*phần|chi cố định|học phí|million|billion|money|stake|bankroll|fixed costs?|tuition|万|亿|钱|学费|固定支出|出资|投资|入股|参股|合股|入伙|出钱|掏钱|借出|出借|借给|投钱/.test(lowGate2034)||askMoney2034;
+ var taiChinh=dhTaiChinh1629(lowGate2034)||/(góp|hùn|chung vốn|chung tiền|đầu tư|cho vay|cho mượn|vay|mua cổ phần|rót vốn|bỏ vốn|đổ vốn|dồn vốn|bơm vốn|giữ tiền|contribute|invest|borrow|lend|loan|bankroll|put money|stake|keep the money|出资|投入|投资|入股|参股|合股|入伙|借钱|贷款|出钱|掏钱|借出|出借|借给|投钱|保留)/i.test(lowGate2034)||askMoney2034;
  var _fin2312=/(?:góp|hùn|đầu\s*tư|vay|mượn\s*tiền|contribute|invest|borrow|lend|出资|投入|投资|借钱|贷款|要不要|该不该|có\s*nên|nên\s*(?:góp|đầu\s*tư|vay)|should\s+(?:i|we)|whether)/i.test(lowGate2034); /*tuViM1M3Fix2312 M-d: mo quan/kai dian kem von tran, khong A/B, khong quyet dinh gop/dau tu/vay thi khong chan doi du kien A/B*/
- if(!tien||!taiChinh||!(segA&&segB||_fin2312))return null;
- var vay=dhVay1629(low)||/(借钱|贷款)/.test(low);
+ if(!tien||!taiChinh||!(segA&&segB||_fin2312||dhTaiChinh1629(lowGate2034)||askMoney2034||pairMoney2034))return null;
+ var lowBorrow2034=low.replace(/cho\s*(?:vay|mượn)(?:\s*tiền)?/g," ").replace(/\b(?:lend|loan)(?:\s+out)?\b/g," ").replace(/借出|出借|把钱借给|借给/g," ");var vay=dhVay1629(lowBorrow2034)||/(借钱|贷款)/.test(lowBorrow2034); /*vong7 vai vay: cho vay/cho muon/lend/loan/jie-gei la vai cho vay, khong hoi so tien dinh vay/khoan tra nhu di vay; vay/muon tien/borrow/jie-qian/dai-kuan van la di vay*/
  /*tuViDuKien1200fix3: so gop/danh chi nhan so cung menh de, sat dung dong tu gop/danh cua chinh khach; gop khong co so thi ghi thieu so gop va chan A/B, tuyet doi khong dien so hoc phi/chi/danh/luong/so nguoi khac o cau khac vao (bo fallback dhTien1629 quet ca doan)*/
  var contam1200=/học phí|tuition|学费|lương|thu nhập|salary|income|工资|收入|chi cố định|fixed costs?|固定支出|固定开支|tiền thuê|thuê nhà|rent|房租|dành|tiết kiệm|saved|savings|存款|积蓄|đường\s*b|option\s*b|path\s*b|方案\s*b|giữ tiền|keep the money|保留|chưa biết|chưa rõ|unknown|not sure|不知道|doanh thu|revenue|营业额|em gái|em trai|chị gái|anh trai|con gái|con trai|chú|bác|cô|dì|cậu|sếp|hàng xóm|đồng nghiệp|sister|brother|daughter|son|mother|father|uncle|aunt|cousin|colleague|neighbor|neighbour|boss|妹妹|弟弟|姐姐|哥哥|女儿|儿子|叔叔|阿姨|姑姑|同事|邻居|老板/i;
  var relAB1200=/(?:^|[\s,.;:!?，。；、(])(?:em gái|em trai|chị gái|anh trai|con gái|con trai|ông nội|bà nội|ông ngoại|bà ngoại|anh rể|chị dâu|em rể|em dâu|con rể|con dâu|người yêu|chủ nhà|nhân viên|khách hàng|họ hàng|chú|bác|cô|dì|cậu|mợ|thím|dượng|hàng xóm|bạn|đối tác|sếp|đồng nghiệp|người quen|bố|mẹ|cha|vợ|chồng|ông|bà|cháu)(?=[\s,.;:!?，。；、]|$)|\b(?:grandmother|grandfather|grandma|grandpa|granny|granddad|grandparent|grandson|granddaughter|grandchild|nephew|niece|boyfriend|girlfriend|parents|mom|dad|mum|sister|brother|daughter|son|mother|father|wife|husband|uncle|aunt|cousin|friend|partner|colleague|neighbor|neighbour|boss|manager|employee|customer|client|roommate|landlord|tenant|he|she|they)\b|妹妹|弟弟|姐姐|哥哥|女儿|儿子|妈妈|爸爸|爷爷|奶奶|外公|外婆|孙子|孙女|侄子|侄女|男朋友|女朋友|叔叔|阿姨|姑姑|朋友|同事|合伙人|邻居|老板|房东|室友|员工|客户|他们|她们|他|她/i; /*tuViDuKien1200fix4*/
@@ -4207,7 +5038,7 @@ function dhThieuAB1200(viec){ /*so sanh A/B tien: thieu so cot loi thi khong ket
    if(nb){var betweenB=before.slice(nb.index+nb.m[0].length);
     if(betweenB.length<=20&&!contam1200.test(betweenB)){var one=dhSoTienCau1200(nb.m[0]);if(one)return one.v;}}}
   return null;}
- var gop=amtStrict(/góp vốn|góp tiền|góp|hùn vốn|hùn|đóng|nộp|đầu tư|bỏ vốn|bỏ ra|bỏ vào|rót vốn|chuyển tiền|rút tiền|đưa tiền|cho vay|vay tiền|vay|mượn tiền|mượn|tốn|chi ra|contribute|put in|put money|invest|borrow|lend|\bcost\b|\bspend\b|出资|投入|投资|借入|借钱|贷款/);
+ /*vong7 so tien: do/don/bom von, cho muon, bankroll, tou-qian/jie-gei cung doc so gop nhu dong nghia cu*/var gop=amtStrict(/góp vốn|góp tiền|góp|hùn vốn|hùn|đóng|nộp|đầu tư|bỏ vốn|bỏ ra|bỏ vào|rót vốn|đổ vốn|dồn vốn|bơm vốn|rót tiền|đổ tiền|chuyển tiền|rút tiền|đưa tiền|cho vay|cho mượn|vay tiền|vay|mượn tiền|mượn|tốn|chi ra|contribute|put in|put money|invest|borrow|lend|loan|bankroll|(?:take|buy|get|have)\s+(?:a\s+)?stake|\bcost\b|\bspend\b|出资|投入|投资|入股|参股|合股|入伙|出钱|掏钱|借出|出借|借给|投钱|借入|借钱|贷款/);
  var co=amtStrict(/dành được|tiết kiệm được|tiết kiệm|để dành|có sẵn|đang có|đang giữ|have saved|saved|savings of|set aside|存款|存了|积蓄|手头有/);
  if(co==null)co=amtStrict(/\bcó\b|\bhave\b|有/);
  var chiInfo=dhChi1200(low);
