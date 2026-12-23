@@ -122,9 +122,13 @@
       for(var j=0;j<els.length;j++){var e=els[j];
         if(e.closest("#samplePanel"))continue;
         var t=(e.textContent||"").replace(/\s+/g," ").trim();
+        if(e.id==="log"){/*pdfHoiThay2209: chat chon theo ma luot + trang thai hoan tat, khong nguong do dai; chi greeting hoac user+waiting thi chua co luan, cam nut PDF*/
+          if(!dhTurnPdf2209(e).pick)continue;}
+        else{
         if(t.length<100)continue;
         if(e.id==="laSoOut"&&t.length<600)continue;/*kiemKhach1222-1324: chu huong dan la so chua phai luan, cam nut PDF/video*/
         if(/Thầy đang xem|Thầy đang thử lại|Con chờ thầy/.test(t)&&!/Dấu hiệu luận|Thầy chốt/.test(t))continue;/*khachThuLuan0038: dang cho luan chua phai ket qua, chua nut PDF*/
+        }
         var cs=window.getComputedStyle?getComputedStyle(e):null;
         if(e.hidden||(cs&&(cs.display==="none"||cs.visibility==="hidden")))continue;
         if(e.offsetParent===null&&cs&&cs.position!=="fixed")continue;
@@ -205,16 +209,36 @@
    vi:{latest:"Bản xem trước này chỉ gồm lời luận đã hoàn tất gần nhất{time}, không gồm câu con đã gõ hay tin nhắn cũ.{pending} Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra rồi mới bấm Lưu / In PDF nhé.",doneAt:", hoàn tất lúc ",noTime:". Trang này chưa ghi lại thời điểm hoàn tất của lời luận đó",pending:" Lượt con vừa hỏi đang chờ trả lời nên chưa nằm trong tệp này.",all:"Bản xem trước này gồm cả câu con đã gõ và tin nhắn cũ trong cuộc trò chuyện. Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra kỹ phần riêng tư rồi mới bấm Lưu / In PDF nhé.",plain:"Bản xem trước này gồm kết quả luận đang hiện. Tệp được tạo trên máy của con, không tự đăng công khai. Con kiểm tra rồi mới bấm Lưu / In PDF nhé.",you:"Con hỏi",teacher:"Thầy luận"},
    en:{latest:"This preview contains only the most recent completed reading{time}, not what you typed or older messages.{pending} The file is made on your device and is not posted publicly. Please check it, then tap Save / Print PDF.",doneAt:", completed at ",noTime:". This page did not record when that reading was completed",pending:" The turn you just asked is still waiting for its reply, so it is not in this file.",all:"This preview contains what you typed and the older messages in this conversation. The file is made on your device and is not posted publicly. Please check it for anything private, then tap Save / Print PDF.",plain:"This preview contains the reading on screen. The file is made on your device and is not posted publicly. Please check it, then tap Save / Print PDF.",you:"You asked",teacher:"The reading"},
    zh:{latest:"这份预览只包含最近完成的一篇解读{time}，不包含你输入的内容或旧消息。{pending}文件在这台设备上生成，不会自动公开。请检查后再点“保存 / 打印 PDF”。",doneAt:"，完成于",noTime:"。此页面没有记录那篇解读的完成时间",pending:"你刚问的这一轮还在等待回复，因此不在这份文件里。",all:"这份预览包含你输入的内容和这段对话的旧消息。文件在这台设备上生成，不会自动公开。请仔细检查私人内容，再点“保存 / 打印 PDF”。",plain:"这份预览包含画面上的解读。文件在这台设备上生成，不会自动公开。请检查后再点“保存 / 打印 PDF”。",you:"你的问题",teacher:"老师的解读"}};
-  var dhPdfSeen1601=(typeof WeakSet!=="undefined")?new WeakSet():null;var dhPdfInit1601=false;/*pdfXinXamDuPhong1601*/
-  function dhPdfWaiting1601(t){return /Thầy đang lắng nghe|Thầy đang xem|Thầy đang thử lại|Thầy đang tiếp|Con chờ thầy|teacher is listening|please wait a moment|老师正在听|请稍等/i.test(t||"");}
-  function dhStampPdf1601(initial){var log=document.getElementById("log");if(!log||!dhPdfSeen1601)return;
-    Array.prototype.forEach.call(log.querySelectorAll(".msg.teacher"),function(m){
-      if(dhPdfSeen1601.has(m))return;
-      var t=(m.textContent||"").replace(/\s+/g," ").trim();
-      if(!initial&&!m.classList.contains("old")&&t.length>=100&&!dhPdfWaiting1601(t)&&!m.getAttribute("data-dh-done-at"))
-        m.setAttribute("data-dh-done-at",String(Date.now()));
-      if(initial||t.length>=100||m.classList.contains("old"))dhPdfSeen1601.add(m);
-    });}
+  var dhPdfInit1601=false;/*pdfHoiThay2209: ma luot + trang thai hoan tat thay nguong do dai*/
+  function dhPdfWaiting1601(t){/*pdfHoiThay2209: waiting text ba tieng dung dau tin nhan cho; cau luan dai chua cum nay o giua van la luan*/
+    return /^(?:Thầy đang (?:lắng nghe|trả lời|nghĩ|mở đường nghe|tiếp|thử lại|xem)\b|Con chờ thầy\b|(?:The )?teacher is (?:listening|replying)\b|please wait a moment\b|老师正在(?:听|回答|想)|请稍等)/i.test(String(t||"").replace(/\s+/g," ").trim());}
+  function dhNonReadingPdf2209(m,t){/*pdfHoiThay2209: tin error/system khong phai luan, khong claimed luot (Checker 3/5): neo dau tin ba tieng busy/het diem/dang nhap/tai khoan thay doi/system/greeting da biet, hoac cau truc nut .retry/link nap-diem; luan chua cac cum nay o giua cau van la luan*/
+    if(m&&m.querySelector&&(m.querySelector(".retry")||m.querySelector('a[href*="nap-diem"]')))return true;
+    return /^(?:Thầy đang bận\b|Thầy đang tiếp nhiều\b|Con còn \d+ điểm\b|Con đăng nhập (?:giúp thầy|ở nút phía dưới)\b|Tài khoản vừa thay đổi\b|Con đang hỏi tiếp quẻ|Chào con thân mến[,.] (?:Thầy|Con hãy|con quay lại|Từ nay)|Thầy đã (?:bỏ liên kết|xoá hội thoại|quên)|(?:The )?teacher is (?:busy|with many people)\b|You have \d+ points\b|Please sign in\b|The account (?:just changed|changed on another page)\b|You are asking further about fortune stick\b|Dear friend, (?:tell the teacher|you are back|from now on|the guest conversation|the old story|everything old)|That link has been removed\b|老师正忙|老师同时接待|你还剩\s*\d+\s*点|请登录|请点下面的按钮登录|账户刚变更|账户在另一个页面刚变更|你正在追问观音灵签|亲爱的你好[。 ，](?:把心里|你回来了|从现在起|老师已)|老师已(?:解除|按你说的))/i.test(String(t||"").replace(/\s+/g," ").trim());}
+  function dhTurnPdf2209(log){/*pdfHoiThay2209: gan ma luot on dinh theo thu tu xuat hien, giu nguyen khi wait element doi text; teacher completed khi khong rong, khong waiting/non-reading ba tieng, khong .typing/.retry/link nap, sau mot user va la teacher hoan tat dau tien cua luot user do (greeting/system truoc cau hoi hoac sau luan cu khong thanh luan); pick = completed moi nhat du ngan, pending = con luot user sau pick chua co luan hoan tat*/
+    var msgs=Array.prototype.slice.call(log.querySelectorAll(".msg"));
+    var next2209=0;
+    msgs.forEach(function(m){var id2209=parseInt(m.getAttribute("data-dh-turn-id")||"",10);if(id2209>next2209)next2209=id2209;});
+    msgs.forEach(function(m){if(!m.getAttribute("data-dh-turn-id"))m.setAttribute("data-dh-turn-id",String(++next2209));});
+    var seenUser2209=false,claimed2209=false,pick2209=null;
+    msgs.forEach(function(m){
+      var t2209=(m.textContent||"").replace(/\s+/g," ").trim();
+      var status2209="pending";
+      if(m.classList.contains("user")){status2209="completed";seenUser2209=true;claimed2209=false;}
+      else if(m.classList.contains("teacher")&&seenUser2209&&!claimed2209&&t2209&&!dhPdfWaiting1601(t2209)&&!dhNonReadingPdf2209(m,t2209)&&!(m.querySelector&&m.querySelector(".typing"))){
+        status2209="completed";claimed2209=true;pick2209=m;}
+      m.setAttribute("data-dh-turn-status",status2209);
+    });
+    var pending2209=false;
+    if(pick2209){var idx2209=msgs.indexOf(pick2209);
+      for(var i2209=idx2209+1;i2209<msgs.length;i2209++)
+        if(msgs[i2209].classList.contains("user")){pending2209=true;break;}}
+    return {msgs:msgs,pick:pick2209,pending:pending2209};}
+  window.dhTurnPdf2209=dhTurnPdf2209;/*pdfHoiThay2209*/
+  function dhStampPdf1601(initial){var log=document.getElementById("log");if(!log)return;
+    dhTurnPdf2209(log).msgs.forEach(function(m){/*pdfHoiThay2209: dong dau hoan tat theo trang thai, khong theo do dai*/
+      if(!initial&&m.classList.contains("teacher")&&!m.classList.contains("old")&&m.getAttribute("data-dh-turn-status")==="completed"&&!m.getAttribute("data-dh-done-at"))
+        m.setAttribute("data-dh-done-at",String(Date.now()));});}
   function dhPdfMsg2130(ev,text){
     var btn=ev&&ev.currentTarget?ev.currentTarget:null;
     var bar=btn&&btn.closest?btn.closest(".dhShare"):null;
@@ -224,6 +248,7 @@
   function dhExportPdf(ev,all1543){/*pdfDuLieu1543: mac dinh chi loi luan moi nhat, all1543 moi lay ca cuoc tro chuyen*/
     var lang=dhLang();var T=DH_PDF_T2130[lang]||DH_PDF_T2130.vi;
     var SC1543=DH_PDF_SCOPE1543[lang]||DH_PDF_SCOPE1543.vi;
+    var _log2209=document.getElementById("log");if(_log2209)dhTurnPdf2209(_log2209);/*pdfHoiThay2209: cap nhat ma luot/trang thai truoc khi chon*/
     var src=dhReadingEl2130();
     if(!src){dhPdfMsg2130(ev,T.none);return;}
     var c=src.cloneNode(true);
@@ -235,21 +260,9 @@
         msgs1543.forEach(function(m){var lab=document.createElement("p");lab.style.cssText="font-weight:800;margin:18px 0 4px;color:#A33E22";lab.textContent=m.classList.contains("user")?SC1543.you:SC1543.teacher;m.parentNode.insertBefore(lab,m);m.removeAttribute("class");m.style.cssText="white-space:pre-line;margin:0 0 8px";});
       }else{
         scope1543=SC1543.latest;
-        var pick1543=null;
-        for(var pass1543=0;pass1543<2&&!pick1543;pass1543++){
-          for(var i1543=msgs1543.length-1;i1543>=0;i1543--){
-            var m1543=msgs1543[i1543];var t1543=(m1543.textContent||"").replace(/\s+/g," ").trim();
-            if(!m1543.classList.contains("teacher"))continue;
-            if(pass1543===0&&m1543.classList.contains("old"))continue;
-            if(t1543.length<100)continue;
-            if(/Thầy đang xem|Thầy đang thử lại|Thầy đang tiếp|Con chờ thầy/.test(t1543)&&!/Dấu hiệu luận|Thầy chốt/.test(t1543))continue;
-            pick1543=m1543;break;
-          }
-        }
+        var _r2209=dhTurnPdf2209(c);/*pdfHoiThay2209: chon completed moi nhat theo ma luot/trang thai du ngan, khong nguong 100; pending dung khi con luot user sau pick*/
+        var pick1543=_r2209.pick;var pending1601=_r2209.pending;
         if(!pick1543){dhPdfMsg2130(ev,T.none);return;}
-        var pickIdx1601=msgs1543.indexOf(pick1543);var pending1601=false;/*pdfXinXamDuPhong1601: luot moi dang cho thi noi ro chua nam trong tep*/
-        for(var pi1601=pickIdx1601+1;pi1601<msgs1543.length;pi1601++){var pm1601=msgs1543[pi1601];
-          if(pm1601.classList.contains("user")||dhPdfWaiting1601(pm1601.textContent)){pending1601=true;break;}}
         var doneAt1601=parseInt(pick1543.getAttribute("data-dh-done-at")||"",10);
         var time1601=SC1543.noTime||"";
         if(doneAt1601>0){var loc1601={vi:"vi-VN",en:"en-GB",zh:"zh-CN"}[lang]||"vi-VN";
