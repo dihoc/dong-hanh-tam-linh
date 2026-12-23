@@ -259,7 +259,7 @@
         pick1543.removeAttribute("class");pick1543.style.cssText="white-space:pre-line";
       }
     }
-    c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,label,canvas,video,.dhShare,[data-dh-share],.dt-topbar,#samplePanel,.dh-nap-trong,[id$='FuBox'],a[href*='diem.html']").forEach(function(e){e.remove();});
+    c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,label,canvas,video,.dhShare,[data-dh-share],.dt-topbar,#samplePanel,.dh-nap-trong,[id$='FuBox'],a[href*='diem']").forEach(function(e){e.remove();});
     c.querySelectorAll("details").forEach(function(d){d.open=true;});
     c.querySelectorAll("[hidden]").forEach(function(e){e.remove();});
     var title=((document.querySelector("h1")||{}).textContent||document.title||"Kết quả luận").replace(/\s+/g," ").trim();

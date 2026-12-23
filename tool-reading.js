@@ -187,8 +187,8 @@ window.DHToolReading={
    try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:kind,lang:(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi"),ctx:"fu-page:"+location.pathname,ts:Date.now()/*riengTu1141*/}));}catch(e){}/*kiemKhach1508*/
    box.innerHTML='<div class="palmLogin"><p><b>'+tr("loginTitle")+'</b></p>'
     +'<p>'+tr((function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?"loginBodyNoSave":"loginBody";}catch(e){return "loginBody";}})())+'</p>'/*riengTu1141*/
-    +'<a href="'+_wprefixTR+'tai-khoan.html">'+tr("login")+'</a>'
-    +'<a class="alt" href="'+_wprefixTR+'tai-khoan.html?dang=ky">'+tr("registerGift")+'</a></div>';
+    +'<a href="'+_wprefixTR+'tai-khoan">'+tr("login")+'</a>'
+    +'<a class="alt" href="'+_wprefixTR+'tai-khoan?dang=ky">'+tr("registerGift")+'</a></div>';
    box.scrollIntoView({behavior:"smooth",block:"center"});
   }
   
@@ -1477,8 +1477,8 @@ function render(data){
     +'<div class="palmCard" id="toolFu"><h2>'+tr("askMoreTitle")+'</h2>'
     +(!token()?'<div class="palmLogin"><p><b>'+tr("loginTitle")+'</b></p>'
       +'<p>'+tr("loginBody2")+'</p>'
-      +'<a href="'+_wprefixTR+'tai-khoan.html">'+tr("login")+'</a>'
-      +'<a class="alt" href="'+_wprefixTR+'tai-khoan.html?dang=ky">'+tr("registerGift")+'</a></div>':"")
+      +'<a href="'+_wprefixTR+'tai-khoan">'+tr("login")+'</a>'
+      +'<a class="alt" href="'+_wprefixTR+'tai-khoan?dang=ky">'+tr("registerGift")+'</a></div>':"")
     +'<p class="palmNote">'+tr("chipNote")+'</p>'/*kiemKhach1634: gia tren hang chip*/
     +sugs
     +'<label for="toolAsk" style="font-weight:700">'+tr("ownQuestion")+'</label>'
@@ -1542,7 +1542,7 @@ function render(data){
     if(!d||!d.ok||!d.user){loginBox(q,box);return;}
     var bal=d.user.points;if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p id="palmMsg">'+tr("cannotCheck")+'</p>';return;}/*kiemKhach1412: so du sai kieu khong dua vao hop xac nhan*/
     if(bal<10){
-     box.innerHTML='<div class="palmLogin"><p>'+tr("balLow1")+bal+tr("balLow2")+'</p><a href="'+_wprefixTR+'diem.html">'+tr("getFreePoints")+'</a></div>';
+     box.innerHTML='<div class="palmLogin"><p>'+tr("balLow1")+bal+tr("balLow2")+'</p><a href="'+_wprefixTR+'diem">'+tr("getFreePoints")+'</a></div>';
      box.scrollIntoView({behavior:"smooth",block:"center"});return;
     }
     box.innerHTML='<div class="palmLogin"><p><b>'+esc(q)+'</b></p>'
@@ -1608,7 +1608,7 @@ function render(data){
     }
     if(x.s===401){loginBox(q,box);return;}
     if(x.d&&x.d.error==="insufficient"){
-     box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?tr("insuff1")+x.d.balance+tr("insuff2")/*kiemKhach1543*/:tr("insuff3"))+tr("insuffTail")+'</p><a href="'+_wprefixTR+'diem.html">'+tr("getFreePoints")+'</a></div>';return;/*kiemKhach1412*/
+     box.innerHTML='<div class="palmLogin"><p>'+((typeof x.d.balance==="number"&&isFinite(x.d.balance)&&x.d.balance>=0)?tr("insuff1")+x.d.balance+tr("insuff2")/*kiemKhach1543*/:tr("insuff3"))+tr("insuffTail")+'</p><a href="'+_wprefixTR+'diem">'+tr("getFreePoints")+'</a></div>';return;/*kiemKhach1412*/
     }
     _busyFu1141(q,_tokSend1952);/*hoiThemBan1141*/
    })

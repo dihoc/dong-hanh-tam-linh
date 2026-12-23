@@ -1210,7 +1210,7 @@ function dhTheTuVi95(ctx,scored,ds95,fc95){ /*kyTuDaiTren95_0710*/
   return "<section id=\"ls-viec-con-dang-can-nhac\" data-dh95=\"1\"><h3>Việc con đang cân nhắc</h3>"
    +all.map(function(x){return "<p>"+esc(x)+"</p>";}).join("")
    +"<p>Con muốn hỏi thầy thêm không? Con chạm một câu gợi ý để sang trang Hỏi thầy nhé. Nếu con đang chọn không lưu chuyện riêng, ô hỏi sẽ để trống cho con tự ghi. Lượt đầu miễn phí, hỏi thêm 10 điểm.</p>"
-   +(r.sugs||[]).map(function(q){return '<a href="hoi-thay.html" data-dh-sug0759="'+esc(q)+'" onclick="return dhSug0759(this)" style="display:flex;align-items:center;min-height:52px;margin:8px 0;padding:10px 14px;border:1.5px solid #A33E22;border-radius:12px;background:#fff;color:#173831!important;font-weight:700;text-decoration:none">'+esc(q)+'</a>';}).join("")+"</section>";
+   +(r.sugs||[]).map(function(q){return '<a href="hoi-thay" data-dh-sug0759="'+esc(q)+'" onclick="return dhSug0759(this)" style="display:flex;align-items:center;min-height:52px;margin:8px 0;padding:10px 14px;border:1.5px solid #A33E22;border-radius:12px;background:#fff;color:#173831!important;font-weight:700;text-decoration:none">'+esc(q)+'</a>';}).join("")+"</section>";
  }catch(e){return null;}
 }
 

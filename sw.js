@@ -1,6 +1,6 @@
 /*goSw0736 banTho3DGoc0755: service worker tu huy — xoa sach cache, tu go dang ky,
    tai lai trang mot lan de thoat ban cu (ong tro 2-3 giay).
-   Canh ban tho chinh nam inline trong index.html, khong can cache.*/
+   Canh ban tho chinh nam inline trong ./, khong can cache.*/
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(
