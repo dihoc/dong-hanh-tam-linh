@@ -190,11 +190,13 @@ function dhGoCauSaiKy1442(story,text){/*hoanVon1518: bien so + tung menh de, chi
    var nghiaVu=/(phải trả|phải đóng|to pay|have to pay|must pay|要还|必须还|得还)/.test(low);
    var chuTheKhac=/(đối tác|bạn thân|bạn|bên kia|người góp vốn cùng|anh ấy|chị ấy|partner|friend|he|she|合伙人|朋友|对方|他|她)\s*(?:sẽ\s*|will\s+(?:be\s+)?|会\s*)?(?:trả|chia|paying|pays|pay|shares|share|每月还|每个月还|按月还|会每月还|还|分)\s*(?:cho con\s*|to me\s*)?(?=[0-9]|mỗi|per month|each month|every month|monthly|每月|每个月|按月)/.test(low);
    var chiaChiPhi=/(chia đều|chia đôi|分摊)/.test(low)||/shares?\b[^.;]{0,24}equally/.test(low);
-   var veHua=huaRo||(amtThang&&!khoanKhac&&chuTheKhac&&/(trả|chia|pay|share|还|分)/.test(low));
+   var danhTuM1709=low.match(/(?:tiền|khoản|phần)\s+(?:trả(?!\s*góp)|chia|hoàn\s*vốn|thanh\s*toán)\s+(?:của|từ)\s+(?:đối\s*tác|bên\s*kia|bạn(?:\s*thân)?|anh\s*ấy|chị\s*ấy|người\s+góp\s*vốn\s+cùng|em\s*gái|em\s*trai|chị\s*gái|anh\s*trai|chị\s*họ|anh\s*họ|em\s*họ|anh\s*rể|chị\s*dâu|em\s*rể|em\s*dâu)|(?:tiền|khoản|phần)\s+(?:đối\s*tác|bên\s*kia|bạn(?:\s*thân)?|anh\s*ấy|chị\s*ấy)\s+(?:trả|chia|thanh\s*toán)(?=[\s,;:.!?]|$)|\b(?:my\s+)?(?:partner|friend|colleague|coworker|he|she)(?:'s|’s)\s+(?:monthly\s+)?(?:payment|share|payout|dividend)\b|\b(?:the\s+)?(?:payment|share|payout|dividend)\s+from\s+(?:my\s+)?(?:partner|friend|colleague|coworker|him|her|them)\b|(?:合伙人|对方|朋友|同事)的(?:还款|支付|分红|付款)|(?:合伙人|对方|朋友|同事)(?:支付|还|分红)的(?:金额|款项|钱)/); /*hoanVon1709: danh tu khoan tra/chia cua ben kia (tien tra cua doi tac la 3 trieu moi thang / partner's payment is 3 million per month / hehuoren de huankuan shi mei yue 300 wan) la khoan hoan von sua dung ky; tien thue/luong/tra gop/thue cua doi tac/partner's rent payment/hehuoren de fangzu khong khop mau nay nen giu nguyen*/
+   var veHua=huaRo||(amtThang&&!!danhTuM1709)||(amtThang&&!khoanKhac&&chuTheKhac&&/(trả|chia|pay|share|还|分)/.test(low));
    if(chiaChiPhi&&!/(lợi nhuận|profit|分红)/.test(low))veHua=false;
    if(!veHua)return seg;
    /*hoanVon1518 vong3: chon match gan dong tu hua ro nhat, khong thay theo thu tu mau*/
    var explicitIdx=low.search(/(hứa|cam kết|promis|guarantee|pledge|commitment|commits|vows|assures|承诺|保证|答应|担保|合伙人|chia đều lợi nhuận|shares?\b[^.;]{0,24}equally|分红)/);
+   if(danhTuM1709&&(explicitIdx<0||danhTuM1709.index<explicitIdx))explicitIdx=danhTuM1709.index; /*hoanVon1709: neo chon match vao danh tu khoan tra, giua danh tu va so co thue/luong/hoc phi thi loai candidate nhu ho tro thue*/
    var verbIdx=explicitIdx>=0?explicitIdx:low.search(/(trả|chia|pay|share|还|分)/);
    var pats=[
     {re:new RegExp("(tháng nào)([^.;]{0,60}?"+amtRe+"\\s*triệu)","gi"),
