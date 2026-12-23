@@ -162,7 +162,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <p id="palmMsg" aria-live="polite"></p>
 <button class="palmSmall" id="palmClear" type="button" hidden>删除这张照片</button>
 </div>
-<div id="palmResult" aria-live="polite" data-kk1628="1"></div><!--khachThuLuan0418: Nap diem ngay sau ket qua--><p><a class="dh-nap-trong" href="/cn/diem.html#nap-diem">充值点数</a></p><style>html{scroll-padding-bottom:150px}#palmGo,#palmResult{scroll-margin-bottom:150px}</style>
+<div id="palmResult" aria-live="polite" data-kk1628="1"></div><!--khachThuLuan0418: Nap diem ngay sau ket qua--><p id="faceNapCuoi2044" hidden data-kk1033="1"> href="/cn/diem.html#nap-diem">充值点数</a></p><style>html{scroll-padding-bottom:150px}#palmGo,#palmResult{scroll-margin-bottom:150px}</style>
 <section class="card"><div data-dh-share=""></div></section>
 </div></main>
 <script>/*palm1942*/
@@ -456,4 +456,4 @@ function startObs(){if(document.body)obs.observe(document.body,{childList:true,s
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startObs);else startObs();
 var _refresh=window.dhtlRefreshAuthNav;
 if(typeof _refresh==="function"){window.dhtlRefreshAuthNav=function(){var r=_refresh.apply(this,arguments);setTimeout(apply,0);return r;};}
-})();</script><!--/cnWorld20261222--><!--kiemKhach1222-1348--></body></html>
+})();</script><!--/cnWorld20261222--><!--kiemKhach1222-1348--><script>/*kiemKhach1223-1033: chia se + nap diem chi hien sau ket qua that, an khi sua/xoa/khung hoang nhu ban Viet chiTayMat1028*/(function(){var res=document.getElementById("palmResult");if(!res)return;function sec(){var sh=document.querySelector("[data-dh-share]");return sh?(sh.closest?sh.closest("section"):sh.parentNode):null;}function nap(){return document.getElementById("faceNapCuoi2044");}function crisis(){var b=document.getElementById("palmTextCrisis");return !!(b&&!b.hidden);}function sync(){var show=!!res.querySelector(".palmSec")&&!res.querySelector("#palmOldNote")&&!crisis();var s=sec(),n=nap();if(s)s.style.display=show?"":"none";if(n){n.hidden=!show;n.style.display=show?"":"none";}var need=document.getElementById("palmNeed");if(need&&show)need.textContent="老师已经为你看完了，请看下面的解读。";}new MutationObserver(sync).observe(res,{childList:true,subtree:true});var box=document.getElementById("palmTextCrisis");if(box)new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:["hidden"]});sync();})();</script></body></html>
