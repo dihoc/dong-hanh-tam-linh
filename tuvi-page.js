@@ -475,6 +475,7 @@ var DICT1458={
 "Xem cung ":"View the ",
 "Khá thuận":"Fairly smooth",
 "Tiểu hạn ":"Minor stage ",
+"tiểu hạn tuổi ":"minor stage at age ", /*khachThuLuan1138daiVan*/
 "Dương Nam":"Yang Male",
 "Điểm đỡ: ":"Support: ",
 ". Ở phần ":". In this ",
@@ -1246,12 +1247,22 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
   function _tieuChi95(a){return ds.profile.gender==="nu"?((( _start95-(a-1))%12)+12)%12:((_start95+a-1)%12);}
   var _tnNow95=ds.profile.gender?_byChi95(_tieuChi95(_age95)):null;
   var _tnNext95=ds.profile.gender?_byChi95(_tieuChi95(_age95+1)):null;
+  var _tn2_95=ds.profile.gender?_byChi95(_tieuChi95(_age95+2)):null; /*khachThuLuan1138daiVan*/
+  var _viec95=String(ctx.viec||"");
+  var _segA95=(_viec95.match(/đường\s*a\s*[:：]?\s*([^.;]+)/i)||[])[1]||"",_segB95=(_viec95.match(/đường\s*b\s*[:：]?\s*([^.;]+)/i)||[])[1]||"";
+  var _yA95=parseInt((_segA95.match(/20\d\d/)||[])[0],10),_yB95=parseInt((_segB95.match(/20\d\d/)||[])[0],10);
+  function _stage95(y){var a=_age95+(y-fc.luuNien.lunarYear);return fc.daiVans.find(function(d){return a>=d.fromAge&&a<=d.toAge})||null;}
+  var _stA95=(_yA95>=fc.luuNien.lunarYear)?_stage95(_yA95):null,_stB95=(_yB95>=fc.luuNien.lunarYear)?_stage95(_yB95):null;
+  var _stageTxt95=(_stA95&&_stB95&&_yA95!==_yB95)?(_stA95===_stB95?("Hai năm con hỏi "+_yA95+" và "+_yB95+" cùng nằm trong một khoảng mười năm tuổi "+_stA95.fromAge+"–"+_stA95.toAge+", nên chỗ khác nhau giữa hai năm nằm ở nhịp từng năm và tiểu hạn, không phải do đổi khoảng mười năm. "):("Hai năm con hỏi "+_yA95+" và "+_yB95+" nằm ở hai khoảng mười năm khác nhau: năm "+_yA95+" tuổi "+_stA95.fromAge+"–"+_stA95.toAge+", năm "+_yB95+" tuổi "+_stB95.fromAge+"–"+_stB95.toAge+". ")):"";
   var _txt95="Tuổi âm "+_age95+", con đang ở khoảng mười năm tuổi "+(_cur95?_cur95.fromAge+"–"+_cur95.toAge:"")+", nổi bật là "+dhPlain95(_cur95?_cur95.plain:"")+" ("+(_cur95?_sc95(_byChi95(_cur95.chi)):"–")+"/10)"
    +(_nxt95?"; khoảng mười năm kế tiếp là tuổi "+_nxt95.fromAge+"–"+_nxt95.toAge+", nổi bật là "+dhPlain95(_nxt95.plain)+" ("+_sc95(_byChi95(_nxt95.chi))+"/10)":"")+". "
    +"Năm "+fc.luuNien.lunarYear+" nổi bật là "+dhPlain95(fc.luuNien.plain)+" ("+_sc95(_byChi95(_luuChi95))+"/10)"
-   +(_tnNow95?", việc riêng của năm rơi vào "+dhPlain95(_tnNow95.plain)+" ("+_sc95(_tnNow95)+"/10)":"")+". "
+   +(_tnNow95?", tiểu hạn tuổi "+_age95+" rơi vào "+dhPlain95(_tnNow95.plain)+" ("+_sc95(_tnNow95)+"/10)":"")+". "
    +"Năm "+(fc.luuNien.lunarYear+1)+" nổi bật là "+dhPlain95(_byChi95(_luuChi95+1)?_byChi95(_luuChi95+1).plain:"")+" ("+_sc95(_byChi95(_luuChi95+1))+"/10)"
-   +(_tnNext95?", việc riêng của năm rơi vào "+dhPlain95(_tnNext95.plain)+" ("+_sc95(_tnNext95)+"/10)":"")+". "
+   +(_tnNext95?", tiểu hạn tuổi "+(_age95+1)+" rơi vào "+dhPlain95(_tnNext95.plain)+" ("+_sc95(_tnNext95)+"/10)":"")+". "
+   +"Năm "+(fc.luuNien.lunarYear+2)+" nổi bật là "+dhPlain95(_byChi95(_luuChi95+2)?_byChi95(_luuChi95+2).plain:"")+" ("+_sc95(_byChi95(_luuChi95+2))+"/10)"
+   +(_tn2_95?", tiểu hạn tuổi "+(_age95+2)+" rơi vào "+dhPlain95(_tn2_95.plain)+" ("+_sc95(_tn2_95)+"/10)":"")+". "
+   +_stageTxt95 /*khachThuLuan1138daiVan*/
    +"Phần nhịp này chỉ để con đối chiếu nhịp đời với một mốc thật đã qua; chốt ở mục Việc con đang cân nhắc vẫn theo số tiền và phần ghi con kể, thầy không lấy nhịp năm đổi chốt tiền ở đây.";
   return {cur:_cur95,txt:_txt95,nhip:"giu"};
  }
@@ -1395,9 +1406,10 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
  dauQuan=((dauQuan%12)+12)%12;
  var luuNext1900=fc.palaces.find(function(p){return p.chi===(CHI.indexOf(fc.luuNien.chiName)+1)%12}); /* khachThuLuan1900 */
  var luuNext2_0938=fc.palaces.find(function(p){return p.chi===(CHI.indexOf(fc.luuNien.chiName)+2)%12}); /*khachThuLuan0938*/
+ var _th1138=function(o){var a=ds.chart.lunarAge+o;var st=[8,5,2,11,8,5,2,11,8,5,2,11][((ds.pillars.raw.year.chi%12)+12)%12];var chi=ds.profile.gender==="nu"?(((st-(a-1))%12)+12)%12:((st+a-1)%12);var pl=fc.palaces.find(function(p){return p.chi===chi});return pl?(", tiểu hạn tuổi "+a+" rơi vào "+pl.plain+" ("+(scored[pl.name]||"–")+"/10)"):"";}; /*khachThuLuan1138daiVan*/
  deep1902+="<section id=\"ls-van-nam-nay-va-12-thang\"><h3>Vận năm nay và 12 tháng</h3><p><b>Năm "+fc.luuNien.lunarYear+
-  "</b>: nổi bật là "+esc(fc.luuNien.plain)+" ("+(scored[fc.luuNien.palace]||"–")+"/10). <b>Năm "+(fc.luuNien.lunarYear+1)+
-  "</b> để con so nhịp: nổi bật là "+esc(luuNext1900?luuNext1900.plain:"")+" ("+(luuNext1900?scored[luuNext1900.name]||"–":"–")+"/10). <b>Năm "+(fc.luuNien.lunarYear+2)+"</b>: nổi bật là "+esc(luuNext2_0938?luuNext2_0938.plain:"")+" ("+(luuNext2_0938?scored[luuNext2_0938.name]||"–":"–")+"/10)"+ /*khachThuLuan0938*/ /*khachThuLuan0138tuVi*/ /*khachThuLuan0158daiVan*/
+  "</b>: nổi bật là "+esc(fc.luuNien.plain)+" ("+(scored[fc.luuNien.palace]||"–")+"/10)"+_th1138(0)+". <b>Năm "+(fc.luuNien.lunarYear+1)+
+  "</b> để con so nhịp: nổi bật là "+esc(luuNext1900?luuNext1900.plain:"")+" ("+(luuNext1900?scored[luuNext1900.name]||"–":"–")+"/10)"+_th1138(1)+". <b>Năm "+(fc.luuNien.lunarYear+2)+"</b>: nổi bật là "+esc(luuNext2_0938?luuNext2_0938.plain:"")+" ("+(luuNext2_0938?scored[luuNext2_0938.name]||"–":"–")+"/10)"+_th1138(2)+ /*khachThuLuan0938*/ /*khachThuLuan0138tuVi*/ /*khachThuLuan0158daiVan*/
   ". Thầy để các năm cạnh nhau để con so nhịp, con đọc cùng mục Đại vận phía trên nhé.</p><ul>"+
   Array.from({length:12},function(_,i){
    var chi=(dauQuan+i)%12,pl=fc.palaces.find(function(p){return p.chi===chi});
