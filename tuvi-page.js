@@ -2943,6 +2943,252 @@ function dhNamChinh1810(t,y){
    }
   }
  })(); /*tuViM1M3Fix2_2324*/
+
+ (function(){ /*tuViM1M3Fix3_2343: kien truc menh de M1-M3 - nam trong menh de phu dinh/loai/thay/hoan sat nam thi go khoi acts+danh sach hoi, khong chac nam that thi chan hoi, ve sau khong nam acts rong; khoang chua chot giu du moc, da chot luan nam chot, tham chieu thong ke khong thua moc, M2 dieu kien khong chan*/
+  function yrs2343(s){var out=[],m,re=/20\d\d/g;while((m=re.exec(String(s||"")))!==null){var y=+m[0];if(out.indexOf(y)<0)out.push(y);}return out;}
+  var all2343=yrs2343(t);if(!all2343.length)return;
+  var clauses2343=[],cre2343=/[^,;，。；、!?？！—\n:：]+/g,cm2343;
+  while((cm2343=cre2343.exec(t))!==null){
+   var cys2343=[],ym2343,yre2343=/20\d\d/g;
+   while((ym2343=yre2343.exec(cm2343[0]))!==null)cys2343.push({y:+ym2343[0],idx:cm2343.index+ym2343.index});
+   clauses2343.push({s:cm2343[0],idx:cm2343.index,end:cm2343.index+cm2343[0].length,ys:cys2343});
+  }
+  function clauseOf2343(idx){for(var i=0;i<clauses2343.length;i++)if(idx>=clauses2343[i].idx&&idx<clauses2343[i].end)return clauses2343[i];return null;}
+  var notOnly2343=/(?:không\s+(?:những|chỉ)|chẳng\s+(?:những|chỉ)|\bnot\s+(?:only|just|merely|simply)\b|不但|不仅|不光|不只|不单)/i;
+  var undec2343=/(?:chưa\s*(?:chốt|quyết|định|chọn|nghĩ)|chưa[^,;.。；，、]{0,14}cụ\s*thể|\bnot\s+(?:yet\s+)?(?:chosen|decided|settled)\b|haven'?t\s+(?:chosen|decided)|\bundecided\b|still\s+(?:deciding|thinking)|one\s+of\s+(?:those|these|the)\s+years|还没(?:定|选|想好|决定)|没想好|未定|尚未定|其中一?年|某一年|具体年份还没)/i.test(t);
+  var or2343=/(?:^|[^a-zà-ỹ])(?:hoặc|hay)(?:[^a-zà-ỹ]|$)|\bor\b|或者|还是|或/i.test(t);
+  var askYear2343=/(?:năm\s*nào|\bwhich\s+year\b|哪一年|khi\s*nào[^,;.。；，、]{0,24}(?:tốt|hợp)|\bwhen\s+(?:is|should|would)\b[^.;!?]{0,34}\b(?:good|best|open|hire|lease)\b|什么时候[^。；]{0,14}好)/i.test(t);
+  var abCount2343=(t.match(/(?:phương\s*án|option|plan|choice|kịch\s*bản|方案|选择|计划)\s*[:：]?\s*(?:[ab甲乙一二三四](?![a-zà-ỹ])|\d{1,2}(?![0-9a-zà-ỹ]))/gi)||[]).length;
+  var optCount2343=Math.max(abCount2343,(t.match(/(?:^|[,;，。；:：]\s*)(?:甲|乙)(?![a-z])|（[甲乙]）|\([ab]\)/gi)||[]).length);
+  var hes2343=/(?:giữa|\bbetween\b|之间|phân\s*vân|\btorn\b|hesitat\w*|waver\w*|犹豫|trước\s*đó|之前)/i.test(t);
+  var dead2343={},ref2343={},prot2343={},signal2343=false,decided2343=null,interval2343=null;
+  function kill2343(y){if(y&&all2343.indexOf(y)>=0&&!prot2343[y]){dead2343[y]=1;signal2343=true;}}
+  function protect2343(y){if(y){prot2343[y]=1;delete dead2343[y];}}
+  function settleSingle2343(y){acts=[y];actionYear=y;ambiguous=false;mo26=false;alt2117=false;altYears2117=[];between2124=null;phuAsk2034=null;cont26=[];}
+  function settlePair2343(ys){acts=ys.slice();actionYear=ys[0];ambiguous=false;mo26=false;alt2117=false;altYears2117=[];between2124=null;phuAsk2034=null;cont26=ys.slice(1);}
+  function block2343(ys,mo){acts=ys.slice();actionYear=null;ambiguous=true;mo26=!!mo;alt2117=false;altYears2117=[];between2124=null;phuAsk2034=null;cont26=[];}
+  function phuSet2343(y){acts=[y];actionYear=null;ambiguous=true;mo26=true;alt2117=false;altYears2117=[];between2124=null;phuAsk2034={year:y};cont26=[];}
+  /* ---- khoang Y..Y dung thu tu khach neu (through/until gom ca) ---- */
+  var intervals2343=[],im2343,ire2343=/(20\d\d)\s*(?:年)?\s*(?:đến|tới|through|until|to|至|到|和|và|với|\band\b|[-–—])\s*(?:năm\s*)?(20\d\d)/gi;
+  while((im2343=ire2343.exec(t))!==null){
+   if(+im2343[1]!==+im2343[2])intervals2343.push({y1:+im2343[1],y2:+im2343[2],idx:im2343.index,end:im2343.index+im2343[0].length});
+  }
+  /* ---- tham chieu thong ke/khao sat/so tay: khoang hoac menh de tham chieu ---- */
+  var refNoun2343=/(?:thống\s*kê|số\s*liệu|dữ\s*liệu|khảo\s*sát|điều\s*tra|nghiên\s*cứu|báo\s*cáo|sổ\s*tay|ghi\s*chép|ghi\s*chú|giai\s*đoạn|\bstatistics?\b|\bfigures?\b|\bdata\b|\bsurvey\b|\bstud(?:y|ies)\b|\bresearch\b|\breport\b|\bnotebook\b|\bnotes?\b|\brecords?\b|\bperiod\b|统计|数据|调查|调研|研究|报告|手记|笔记|记录|备注|阶段|期间)/i;
+  var actionVerb2343=/(?:mở|khai\s*trương|ra\s*mắt|làm|thuê|tuyển|\bopen\w*\b|\blaunch\w*\b|\bstart\w*\b|开业|开店|开|上市)/i;
+  intervals2343.forEach(function(iv){
+   var win=t.slice(Math.max(0,iv.idx-56),Math.min(t.length,iv.end+40));
+   var rest=all2343.filter(function(y){return y!==iv.y1&&y!==iv.y2;});
+   if(rest.length&&refNoun2343.test(win)){ref2343[iv.y1]=1;ref2343[iv.y2]=1;signal2343=true;}
+  });
+  /* nam tham chieu phai gan sat danh tu tham chieu (2024 nian de baogao,
+     so tay 2026, 2026 notebook) va khong gan dong tu hanh dong; nam hanh
+     dong cung menh de (2028 nian kai) khong bi go theo */
+  clauses2343.forEach(function(cl){
+   if(!cl.ys.length||!refNoun2343.test(cl.s))return;
+   var nouns=[],nm,nre=new RegExp(refNoun2343.source,"gi");
+   while((nm=nre.exec(cl.s))!==null)nouns.push({idx:nm.index,len:nm[0].length});
+   cl.ys.forEach(function(o){
+    var rel=o.idx-cl.idx;
+    var nearNoun=nouns.some(function(n){
+     return (n.idx>=rel+4&&n.idx-(rel+4)<=6)||(rel>=n.idx+n.len&&rel-(n.idx+n.len)<=8);});
+    var actionAttached=/(?:mở|khai\s*trương|ra\s*mắt|làm)[^0-9]{0,16}(?:năm\s*)?$/.test(cl.s.slice(Math.max(0,rel-24),rel))
+      ||/\b(?:open\w*|launch\w*)\b[^0-9]{0,12}$/i.test(cl.s.slice(Math.max(0,rel-20),rel))
+      ||/^20\d\d\s*年\s*(?:开|上市|创业)/.test(cl.s.slice(rel,rel+10))
+      ||(/^\s*(?:年)?[^0-9,;.，。；]{0,14}?(?:mở|khai\s*trương|\bopen\w*\b|\blaunch\w*\b|开店|创业)/i.test(cl.s.slice(rel+4,rel+28))
+         &&!/20\d\d/.test(cl.s.slice(rel+4,rel+40).replace(/^[^0-9]{0,20}?(?:mở|khai\s*trương|open\w*|launch\w*|开店|创业)/i,"")));
+    var outside=all2343.some(function(y){return y!==o.y;});
+    if(outside&&nearNoun&&!actionAttached){ref2343[o.y]=1;signal2343=true;}
+   });
+  });
+  /* ---- da chot ro kem phan van/between hoac dau cuoi cung ---- */
+  var finalMark2343=/(?:cuối\s*cùng|\bfinal\s+choice\b|\bsettled\s+on\b|最终|定下|选定)/i.test(t);
+  if(all2343.length>1&&(hes2343||finalMark2343||intervals2343.length)){
+   var decPats2343=[
+    /(?:cuối\s*cùng[^0-9,;.。；]{0,24}?)?(?:đã\s*)?(?:chốt|lấy|chọn|quyết(?:\s*định)?|đi\s*với)\b[^0-9,;.。；]{0,18}?(20\d\d)/i,
+    /\b(?:final\s+choice\s+is|settled\s+on|decid\w*|chosen|chose|choose|pick(?:ed)?|go\s+with|going\s+with|opt(?:ed)?\s+for)\b[^0-9.;!?]{0,24}?(20\d\d)/i,
+    /(?:最终[^0-9，。；]{0,12}?)?(?:选定|定下|决定|就选|选择|定在)\s*(20\d\d)\s*年/,
+    /(?:选|定)\s*(20\d\d)\s*年/
+   ];
+   for(var dpi=0;dpi<decPats2343.length&&!decided2343;dpi++){
+    var dm=t.match(decPats2343[dpi]);if(!dm)continue;
+    var pre=t.slice(Math.max(0,dm.index-16),dm.index);
+    if(/(?:chưa|không|\bnot\b|haven'?t|还没|没|未)\s*$/i.test(pre))continue;
+    /* chon tran trong A/B la mo ta phuong an, khong phai da chot cuoi */
+    if(abCount2343>=2&&!finalMark2343)continue;
+    if(askYear2343&&abCount2343>=2&&!finalMark2343)continue;
+    var dy=+dm[1];
+    if(ref2343[dy])continue;
+    /* chon Y hay/or Z chua chot: khong phai da chot */
+    var afterDec=t.slice(dm.index+dm[0].length,dm.index+dm[0].length+24);
+    if(undec2343&&/(?:hay|hoặc|\bor\b|还是|或)\s*(?:năm\s*)?20\d\d/i.test(afterDec))continue;
+    decided2343=dy;protect2343(dy);signal2343=true;
+   }
+  }
+  /* ---- khung nguon -> dich: thay the / hoan-doi / swap ---- */
+  var m2343;
+  var srcMark2343=/(?:thay\s*vì|thay\s*cho|instead\s+of|rather\s+than|in\s+place\s+of|与其说|与其)/gi;
+  while((m2343=srcMark2343.exec(t))!==null){
+   var clS=clauseOf2343(m2343.index);
+   var limitS=clS?clS.end:t.length;
+   var ymS=/20\d\d/g;ymS.lastIndex=m2343.index+m2343[0].length;
+   var hitS=ymS.exec(t);
+   if(hitS&&hitS.index<limitS)kill2343(+hitS[0]);
+   else signal2343=true;
+  }
+  var swapPats2343=[
+   /(?:thay|đổi|swap\w*|switch\w*|change\w*)[^.;!?。；]{0,36}?(20\d\d)[^.;!?。；]{0,24}?(?:bằng|sang|\bfor\b|\bto\b)\s*(?:năm\s*)?(20\d\d)/gi,
+   /(20\d\d)\s*年?\s*(?:换成|改成|换到|改到|换为|改为)\s*(20\d\d)/g,
+   /(?:把|将)\s*(20\d\d)\s*年?[^，。；]{0,16}?(?:换成|改成|换到|改到)\s*(20\d\d)/g
+  ];
+  swapPats2343.forEach(function(re){
+   var sm;while((sm=re.exec(t))!==null){protect2343(+sm[2]);kill2343(+sm[1]);}
+  });
+  var postpone2343="(?:hoãn|dời|lùi|đẩy\\s*lùi|chuyển\\s*lùi|postpon\\w*|delay\\w*|push\\w*(?:\\s+\\w+){0,3}?\\s+back|推迟|延后|延期|改期|往后推)";
+  var movePats2343=[
+   new RegExp(postpone2343+"[^.;!?。；]{0,48}?(?:từ|from|从)?\\s*(20\\d\\d)[^.;!?。；]{0,28}?(?:sang|tới|đến|\\bto\\b|until|到|至)\\s*(?:năm\\s*)?(20\\d\\d)","gi"),
+   new RegExp("(?:từ|from|从)\\s*(20\\d\\d)[^.;!?。；]{0,32}?"+postpone2343+"[^0-9，。；]{0,14}?(?:sang|tới|đến|\\bto\\b|到|至)\\s*(?:năm\\s*)?(20\\d\\d)","gi"),
+   new RegExp("(?:chuyển|đổi|move\\w*|shift\\w*)[^.;!?。；]{0,36}?(?:từ|from|从)\\s*(20\\d\\d)[^.;!?。；]{0,24}?(?:sang|tới|đến|\\bto\\b|到|至)\\s*(?:năm\\s*)?(20\\d\\d)","gi")
+  ];
+  movePats2343.forEach(function(re){
+   var mm;while((mm=re.exec(t))!==null){protect2343(+mm[2]);kill2343(+mm[1]);}
+  });
+  /* hoan chi neu dich: bao ve nam dich; nam cu co dau ke hoach cu thi chet */
+  var targetOnly2343=new RegExp(postpone2343+"[^.;!?。；]{0,36}?(?:sang|tới|đến|\\bto\\b|until|到|至)\\s*(?:năm\\s*)?(20\\d\\d)","gi");
+  while((m2343=targetOnly2343.exec(t))!==null)protect2343(+m2343[1]);
+  var superseded2343=/(?:ban\s*đầu|kế\s*hoạch\s*cũ|trước\s*định|định\s*trước|originally|initially|原定|本来|原计划|最初)/i;
+  clauses2343.forEach(function(cl){
+   if(cl.ys.length===1&&superseded2343.test(cl.s)&&all2343.length>1&&!prot2343[cl.ys[0].y])kill2343(cl.ys[0].y);
+  });
+  /* ---- loai bo truc tiep sat nam (truoc/sau) ---- */
+  var dismissPats2343=[
+   /(?:đừng|bỏ\s*qua|bỏ|loại\s*bỏ|loại|gạch|xóa|xoá|quên|không\s*(?:luận|tính|xem|nhìn|kể|đếm)|chẳng\s*(?:luận|tính|xem)|\bskip\b|\bdrop\b|\bforget\b|\bignore\b|\bscratch\b|rule\s+out|exclude\w*|别论|别看|别管|别算|不要看|不用看|排除|取消|去掉|忽略|不算|不论)[^0-9,;.。；，、]{0,14}?(20\d\d)/gi,
+   /(20\d\d)\s*(?:年)?\s*(?:thì\s*không|is\s+out|\bout\b|loại\s*bỏ|bỏ\s*đi|không\s*tính|đừng\s*tính|就算了|算了|不要了|取消|排除)/gi
+  ];
+  dismissPats2343.forEach(function(re){
+   var dm2;while((dm2=re.exec(t))!==null)kill2343(+dm2[1]);
+  });
+  /* ---- phu dinh theo menh de: nam trong menh de phu dinh la nam bi loai,
+         tru khi duoc khang dinh ro o menh de sach khac ---- */
+  function cleanClause2343(cl){
+   var s=cl.s;
+   if(notOnly2343.test(s))return true;
+   if(/(?:không\s*chắc|chưa\s*chắc|\bnot\s+sure\b|\buncertain\b|不确定|没把握)/i.test(s))return true;
+   if(/^\s*(?:nếu|\bif\b|要是|如果|假如)/i.test(s))return true;
+   return false;
+  }
+  function negInClause2343(cl){
+   var s=cl.s
+    .replace(notOnly2343," ")
+    .replace(/(?:không\s*chắc|chưa\s*chắc|\bnot\s+sure\b|\buncertain\b|不确定|没把握)/gi," ")
+    .replace(/(?:chưa\s*(?:chốt|quyết|định|chọn|nghĩ)|\bnot\s+(?:yet\s+)?(?:chosen|decided|settled|only|just|merely|simply)\b|haven'?t\s+(?:chosen|decided)|还没(?:定|选|想好|决定)|没想好|未定)/gi," ")
+    .replace(/不如/g," ")
+    .replace(/(?:có|hợp|được|tốt)[^,;.。；]{0,18}không\s*\??\s*$/i," ");
+   return /(?:không|chẳng|đâu\s*phải|đừng|\bnot\b|\bno\b|\bnever\b|n't|\bwithout\b|不|没|别|勿|非)/i.test(s);
+  }
+  function affirmed2343(y){
+   if(prot2343[y]||decided2343===y)return true;
+   return clauses2343.some(function(cl){
+    if(cleanClause2343(cl))return cl.ys.some(function(o){return o.y===y;});
+    if(negInClause2343(cl))return false;
+    if(refNoun2343.test(cl.s)&&ref2343[y])return false;
+    return cl.ys.some(function(o){return o.y===y;});
+   });
+  }
+  clauses2343.forEach(function(cl){
+   if(!cl.ys.length||cleanClause2343(cl)||!negInClause2343(cl))return;
+   /* tuong phan trong cung menh de: nam truoc ma/but/ershi chet, sau song */
+   var contrast=cl.s.search(/(?:mà\s*là|mà\s+mở|mà|nhưng|\bbut\b|\brather\b|而是|不如)/i);
+   cl.ys.forEach(function(o){
+    if(prot2343[o.y]||decided2343===o.y||ref2343[o.y])return;
+    if(contrast>=0&&(o.idx-cl.idx)>contrast){protect2343(o.y);return;}
+    if(affirmed2343(o.y))return;
+    kill2343(o.y);
+   });
+  });
+  /* da chot: cac nam con lai la phuong an cu, go khoi acts */
+  if(decided2343)all2343.forEach(function(y){if(y!==decided2343&&!ref2343[y])kill2343(y);});
+  var live2343=all2343.filter(function(y){return !dead2343[y]&&!ref2343[y];});
+  /* ---- khoang chua chot: giu du moc song, chan, khong tu chot nam dau ---- */
+  for(var ivi=0;ivi<intervals2343.length;ivi++){
+   var iv=intervals2343[ivi];
+   if(decided2343)break;
+   if(dead2343[iv.y1]||dead2343[iv.y2]||ref2343[iv.y1]||ref2343[iv.y2])continue;
+   var around=t.slice(Math.max(0,iv.idx-48),Math.min(t.length,iv.end+48));
+   var cue=undec2343||/(?:khoảng|giữa|\bbetween\b|\bsometime\b|một\s+năm\s+nào|từ|之间|其中|某一年)/i.test(around);
+   if(!cue)continue;
+   interval2343=[iv.y1,iv.y2];signal2343=true;break;
+  }
+  /* ---- M2: viec phu co dieu kien khi/when/deng...zai thi khong chan ---- */
+  var secondary2343=/(?:tuyển|thuê|mở\s*(?:thêm|rộng)|chi\s*nhánh|\b(?:hire|hiring|recruit\w*|employ\w*|lease|rent\w*|expand\w*|branch)\b|招|聘|雇|租|分店|扩店)/i;
+  var cond2343=/(?:tính\s*sau|để\s*sau|làm\s*sau|chờ|đợi|khi\s|khi\s*nào\s*(?:có|đủ|ổn|đông)|\bwhen\b|\bonce\b|\bafter\b|\bif\b|等[^。；]{0,30}再|等到|一旦|以后再|再说)/i;
+  var condSecondary2343=false,hasSecondaryNoYear2343=false;
+  clauses2343.forEach(function(cl){
+   if(!secondary2343.test(cl.s))return;
+   if(cl.ys.length)return;
+   hasSecondaryNoYear2343=true;
+   if(cond2343.test(cl.s)&&!askYear2343)condSecondary2343=true;
+  });
+  /* dieu kien nam o menh de ke tiep sau viec phu (rent storage, when orders grow) */
+  if(hasSecondaryNoYear2343&&!condSecondary2343&&cond2343.test(t)&&!askYear2343
+     &&/(?:\bwhen\b|\bonce\b|khi\s|等[^。；]{0,30}再)/i.test(t))condSecondary2343=true;
+  if(condSecondary2343&&phuAsk2034)signal2343=true;
+  if(notOnly2343.test(t)&&all2343.length>1)signal2343=true;
+  if(!signal2343)return;
+  notBut2124={dead:all2343.filter(function(y){return dead2343[y]||ref2343[y];}),live:live2343.slice()};
+  if(interval2343&&live2343.length>=2){
+   acts=live2343.slice();actionYear=null;ambiguous=true;mo26=false;
+   alt2117=false;altYears2117=[];between2124=interval2343.slice();
+   phuAsk2034=null;cont26=[];return;
+  }
+  if(!live2343.length){block2343([],true);return;}
+  if(live2343.length>=2&&undec2343&&!decided2343){block2343(live2343,false);return;}
+  /* nam song con dau xap xi/bien sat nam: chua chot mot nam, chan giu moc */
+  var approxLive2343=!decided2343&&live2343.some(function(y){
+   var idx=t.indexOf(String(y));
+   var before=t.slice(Math.max(0,idx-18),idx),after=t.slice(idx+4,idx+16);
+   return /(?:khoảng|tầm|chừng|xấp\s*xỉ|\babout\b|\baround\b|\bapprox\w*\b)\s*(?:năm\s*)?$/i.test(before)
+     ||/(?:sớm\s*nhất|muộn\s*nhất|\bearliest\b|\blatest\b|最早|最迟)[^0-9]{0,8}$/i.test(before)
+     ||/^\s*(?:年)?\s*(?:左右|上下|以后|以前|之后|之前|trở\s*đi|về\s*sau|or\s+so\b|onwards?\b|or\s+later\b)/i.test(after);
+  });
+  if(approxLive2343){block2343(live2343,true);return;}
+  /* A/B ma mot phuong an chi con nam tham chieu/bi loai, phuong an kia mot
+     nam song, khach hoi chon nam nao: phuong an kia thieu nam, chan hoi */
+  if(optCount2343>=2&&live2343.length===1&&askYear2343&&!decided2343){block2343(live2343,false);return;}
+  /* ben A/ben B (jia fang/yi fang) la hai ben, khong phai hai phuong an cua
+     cung mot nguoi: hoi nam nao thi chan hoi ro nam viec cua con */
+  if(/(?:甲方(?!案)|乙方(?!案)|\bbên\s*[ab]\b|\bparty\s*[ab]\b)/i.test(t)&&askYear2343&&!decided2343){block2343(live2343,true);return;}
+  /* con or/hoac giua cac nam song (ke ca trong mot phuong an A/B) la chua
+     chot mot nam: chan giu du moc song, khong tu chot thanh cap so sanh */
+  if(live2343.length>=2&&or2343&&!decided2343&&!notOnly2343.test(t)){block2343(live2343,true);return;}
+  if(live2343.length===1){
+   var y1=live2343[0];
+   if(askYear2343&&!decided2343&&!prot2343[y1]&&!affirmed2343(y1)){block2343([y1],false);return;}
+   if(phuAsk2034&&phuAsk2034.year===y1&&!condSecondary2343){phuSet2343(y1);return;}
+   if(hasSecondaryNoYear2343&&!condSecondary2343&&abCount2343<2&&!undec2343&&!or2343
+      &&secondary2343.test(t)&&affirmed2343(y1)
+      &&/(?:mở|khai\s*trương|\bopen\w*\b|开)/i.test(t)){phuSet2343(y1);return;}
+   settleSingle2343(y1);return;
+  }
+  /* hai nam song tro len: cap so sanh/hai viec; kich ban nhieu moc khong
+     co nam chet/tham chieu thi giu nguyen lop truoc (chan giu du moc) */
+  if(live2343.length>=3&&abCount2343>=2&&!Object.keys(dead2343).length&&!Object.keys(ref2343).length)return;
+  if(alt2117&&!Object.keys(dead2343).length&&!Object.keys(ref2343).length&&!notOnly2343.test(t))return;
+  /* thu tu cap: lop truoc da xep dung thu tu nhan A/B va acts khong chua
+     nam chet/tham chieu thi giu thu tu do; con lai theo thu tu khach neu */
+  var labA2343=t.search(/(?:phương\s*án\s*a|option\s*a|方案\s*a|甲方案|方案甲|选择甲|第一种|第一|cách\s*thứ\s*nhất|thứ\s*nhất|\bfirst\b)/i);
+  var labB2343=t.search(/(?:phương\s*án\s*b|option\s*b|方案\s*b|乙方案|方案乙|选择乙|第二种|第二|cách\s*thứ\s*hai|thứ\s*hai|\bsecond\b)/i);
+  var pairOrder2343=live2343;
+  if(labA2343>=0&&labB2343>=0&&live2343.length===2){
+   var occ2343=[];clauses2343.forEach(function(cl){cl.ys.forEach(function(o){if(live2343.indexOf(o.y)>=0)occ2343.push(o);});});
+   occ2343.sort(function(x,y){return x.idx-y.idx;});
+   function segYear2343(lab,other){for(var i=0;i<occ2343.length;i++){var o=occ2343[i];
+     if(o.idx>lab&&(other<lab||o.idx<other))return o.y;}return null;}
+   var yA2343=segYear2343(labA2343,labB2343),yB2343=segYear2343(labB2343,labA2343);
+   if(yA2343&&yB2343&&yA2343!==yB2343)pairOrder2343=[yA2343,yB2343];
+  }
+  settlePair2343(pairOrder2343);
+ })(); /*tuViM1M3Fix3_2343*/
 return{actionYear:actionYear,acts:acts,years:years,noteDates:note,ambiguous:ambiguous,mo26:mo26,cont26:cont26,phu2034:phuAsk2034,refYears:years.filter(function(y){return dhNamThamChieu1810(t,y);}),alt2117:alt2117,altYears2117:altYears2117,between2124:between2124,notBut2124:notBut2124}; /*tuViKichBan2117*/ /*vaiTroDuKien1947*/ /*tuViDuKien1200fix26: mo26 cum bat dinh/hau to phuong huong*/
 }
 function dhHanViec1146(viec){var h=dhHanChu1530(viec);return (h&&dhDocHan1530(h))?h:null;} /*tuViNhacHan1530: mot bo trich han chung; tuViNam1810: han ngay khong ton tai thi khong lay, khong lap ngay sai/cuon thang*/
