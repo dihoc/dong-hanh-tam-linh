@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- admin0639 — trang quan tri lll.vn, file tu chua, khong tai tai nguyen ngoai -->
+
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Quản trị lll.vn — Báo cáo</title>
+<title>Đăng nhập</title>
 <style>
 :root{
   --bg:#fffaf0; --card:#ffffff; --ink:#14231f; --muted:#33413c;
@@ -107,28 +107,21 @@ tbody tr:nth-child(even){background:#fffdf7}
 </head>
 <body>
 <div class="wrap">
-  <header class="no-print">
-    <h1>Quản trị lll.vn</h1>
-    <p class="muted">Báo cáo thành viên, lượt xem, doanh thu và điểm — chỉ dành cho thầy.</p>
-  </header>
 
   <div id="status" class="status" role="alert" aria-live="polite"></div>
 
-  <!-- ===== Dang nhap: chua dang nhap khong hien du lieu ===== -->
-  <section id="loginView" class="card login" aria-label="Đăng nhập quản trị">
-    <h2 style="margin-top:0;border:0">Đăng nhập</h2>
-    <p class="small muted">Chỉ dành cho <strong>sinhsilk@gmail.com</strong>. Thầy nhập mật khẩu để xem báo cáo nhé.</p>
+  
+  <section id="loginView" class="card login" aria-label="Đăng nhập">
     <form id="formAccount">
-      <label for="email">Email quản trị</label>
-      <input id="email" name="email" type="email" autocomplete="username" maxlength="254" value="sinhsilk@gmail.com" readonly required>
+      <label for="account">Tài khoản</label>
+      <input id="account" name="account" type="text" autocomplete="username" maxlength="254" required>
       <label for="password">Mật khẩu</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Mật khẩu của thầy" required>
-      <p style="margin-top:18px"><button type="submit" class="primary">Đăng nhập xem báo cáo</button></p>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p style="margin-top:18px"><button type="submit" class="primary">Đăng nhập</button></p>
     </form>
-    <p class="small muted">Đóng thẻ là cần đăng nhập lại. Mật khẩu không được lưu.</p>
   </section>
 
-  <!-- ===== Bao cao ===== -->
+  
   <main id="reportView" hidden>
     <div class="print-head">
       <h1>Báo cáo quản trị lll.vn</h1>
@@ -158,12 +151,10 @@ tbody tr:nth-child(even){background:#fffdf7}
 
 <script>
 "use strict";
-/* admin0639 */
+
 var API = "https://api.lll.vn";
 var TOKEN_KEY = "admin0639_token";
-/* adminIphone0658: vua moi kho dien thoai, email dien san readonly, loi thuong ngan gon */
-/* adminSinhsilk0654: chi rieng sinhsilk@gmail.com lam admin, backend van la cong chinh */
-var ADMIN_EMAIL = "sinhsilk@gmail.com";
+
 var state = { from: null, to: null, data: null, previous: null, loading: false };
 
 function $(id) { return document.getElementById(id); }
@@ -287,16 +278,15 @@ function maskEmail(s) {
 /* ---------- Goi API + xu ly loi tieng Viet ---------- */
 function apiErrorMessage(status, context) {
   if (status === 401) return context === "login"
-    ? "Email hoặc mật khẩu chưa đúng, hoặc phiên đã hết hạn. Thầy kiểm tra lại rồi đăng nhập lại nhé."
+    ? "Tài khoản hoặc mật khẩu chưa đúng ạ."
     : "Phiên quản trị đã hết hạn. Thầy đăng nhập lại để xem số liệu.";
-  if (status === 403) return "Phần báo cáo chỉ mở cho sinhsilk@gmail.com thôi thầy ạ.";
-  if (status === 404 || status === 501 || status === 503)
-    return "Trang đã sẵn sàng ạ. Khi máy chủ mở cổng báo cáo, số liệu thật sẽ hiện ở đây.";
-  if (status === 429) return "Máy chủ đang giới hạn số lần gọi. Thầy chờ ít phút rồi bấm Xem báo cáo lại.";
-  return "Máy chủ đang bận một chút (mã " + status + "). Thầy chờ ít phút rồi thử lại giúp em; nếu vẫn chưa được, em sẽ kiểm tra lại phần máy chủ ngay.";
+  if (status === 403) return "Tài khoản hoặc mật khẩu chưa đúng ạ.";
+  if (status === 404 || status === 501 || status === 503) return "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút.";
+  if (status === 429) return "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút.";
+  return "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút.";
 }
 function networkMessage() {
-  return "Chưa nối được máy chủ lúc này ạ. Thầy thử lại sau ít phút nhé — số liệu thật sẽ hiện khi cổng báo cáo mở.";
+  return "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút.";
 }
 function postJson(path, body, bearer) {
   var headers = { "Content-Type": "application/json" };
@@ -320,18 +310,17 @@ function openAdminSession(body, bearer) {
   return postJson("/admin/session", body, bearer).then(function (r) {
     if (!r.ok) throw { status: r.status };
     var t = tokenFrom(r.json, ["adminToken", "token", "sessionToken", "accessToken"]);
-    if (!t) throw { status: 0, msg: "Máy chủ chưa mở phần báo cáo lúc này ạ. Thầy thử đăng nhập lại sau ít phút nhé." };
+    if (!t) throw { status: 0, msg: "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút." };
     setAdminToken(t);
     return t;
   });
 }
 function loginWithAccount(email, password) {
   email = String(email || "").trim().toLowerCase();
-  if (email !== ADMIN_EMAIL) return Promise.reject({ msg: "Phần báo cáo chỉ mở cho sinhsilk@gmail.com thôi thầy ạ." });
   return postJson("/auth/login", { email: email, password: password }).then(function (r) {
     if (!r.ok) throw { status: r.status };
     var t = tokenFrom(r.json, ["token", "accessToken", "sessionToken", "jwt"]);
-    if (!t) throw { status: 0, msg: "Chưa đăng nhập được lúc này ạ. Thầy thử lại sau ít phút nhé." };
+    if (!t) throw { status: 0, msg: "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút." };
     return openAdminSession({}, t);
   });
 }
@@ -808,7 +797,7 @@ function init() {
     clearStatus();
     var btn = e.target.querySelector("button[type=submit]");
     btn.disabled = true;
-    loginWithAccount($("email").value.trim(), $("password").value)
+    loginWithAccount($("account").value.trim(), $("password").value)
       .then(function () { $("password").value = ""; showReport(); loadReport(); })
       .catch(handleLoginError)
       .then(function () { btn.disabled = false; });
@@ -834,7 +823,7 @@ function init() {
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
-/* admin0639 */
+
 </script>
 </body>
 </html>
