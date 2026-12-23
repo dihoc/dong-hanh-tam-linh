@@ -48,7 +48,7 @@
     {
       "name": "我的三张牌",
       "short_name": "三张牌",
-      "url": "/cn/tarot-online.html?nguon=manifest",
+      "url": "/cn/tarot-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -60,7 +60,7 @@
     {
       "name": "我的命盘",
       "short_name": "命盘",
-      "url": "/cn/tu-vi-online.html?nguon=manifest",
+      "url": "/cn/tu-vi-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -72,7 +72,7 @@
     {
       "name": "我的数字",
       "short_name": "数字",
-      "url": "/cn/than-so-hoc-online.html?nguon=manifest",
+      "url": "/cn/than-so-hoc-online?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -84,7 +84,7 @@
     {
       "name": "解梦",
       "short_name": "解梦",
-      "url": "/cn/giai-giac-mo.html?nguon=manifest",
+      "url": "/cn/giai-giac-mo?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -96,7 +96,7 @@
     {
       "name": "择吉日",
       "short_name": "吉日",
-      "url": "/cn/xem-ngay-tot.html?nguon=manifest",
+      "url": "/cn/xem-ngay-tot?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",
@@ -108,7 +108,7 @@
     {
       "name": "我的手机号",
       "short_name": "手机号",
-      "url": "/cn/xem-so-dien-thoai-hop-menh.html?nguon=manifest",
+      "url": "/cn/xem-so-dien-thoai-hop-menh?nguon=manifest",
       "icons": [
         {
           "src": "https://api.lll.vn/icon-192.png",

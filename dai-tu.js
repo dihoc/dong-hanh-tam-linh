@@ -194,15 +194,15 @@ var DT={
   artPre:function(t){return "老师，我刚读完《"+t+"》，想再问问"}}}[lang];
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
 /* thanh trên máy tính */
-var pageFiles=["","xem-que.html","tu-vi-online.html","hoi-thay.html","tai-khoan.html"];/*tach3TheGioi2212*/
+var pageFiles=["","xem-que","tu-vi-online","hoi-thay","tai-khoan"];/*tach3TheGioi2212*/
 var pages=pageFiles.map(function(f,i){return [f,DT.pages[i]]});
 var top=el('<header class="dt-topbar"><a class="dt-brand" href="'+root+'">'+DT.brand+'</a><nav aria-label="'+DT.navLabel+'">'+
-  pages.map(function(p){var cur=p[0]?path.endsWith("/"+p[0]):(path===root||path===root+"index.html");
+  pages.map(function(p){var cur=p[0]?path.endsWith("/"+p[0]):(path===root||path===root+"./");
     return '<a href="'+root+p[0]+'"'+(cur?' aria-current="page"':'')+'>'+p[1]+"</a>";}).join("")+"</nav></header>");
-if(!(path===root||path===root+"index.html"))document.body.insertBefore(top,document.body.firstChild);
+if(!(path===root||path===root+"./"))document.body.insertBefore(top,document.body.firstChild);
 /* xamCu1850: trang chủ chỉ nghi thức xin xăm, không khối lối tắt che/đẩy cảnh */
 /* xem quẻ: tìm kiếm + nhóm theo việc */
-if(/xem-que\.html$/.test(path)){
+if(/xem-que(?:\.html)?$/.test(path)){
   var h=document.querySelector("h1");
   if(h){var s=el('<div><input class="dt-search" type="search" maxlength="80" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+DT.search+'" aria-label="'+DT.search+'"/*tach3TheGioi2212*/ autocomplete="off" data-kk0143="1"></div>');
     h.parentNode.insertBefore(s,h.nextSibling);
@@ -217,9 +217,9 @@ if(/xem-que\.html$/.test(path)){
     var jobBox0515=el('<div id="xqJob0515" hidden style="margin:12px 0"></div>');
     s.parentNode.insertBefore(jobBox0515,s.nextSibling);
     var JOB0515={
-     vi:[["Hỏi thầy về việc này · Lượt đầu miễn phí, hỏi thêm 10 điểm","hoi-thay.html"],["Việc cần quyết sớm","xem-que-mai-hoa.html"],["Việc nhiều phía, cần xem kỹ","xem-que-kinh-dich.html"],["Ba lá bài gợi ý","tarot-online.html"]],
-     en:[["Ask the teacher about this · First question free, follow-ups 10 points","hoi-thay.html"],["A decision needed soon","xem-que-mai-hoa.html"],["A matter with many sides","xem-que-kinh-dich.html"],["Three-card guidance","tarot-online.html"]],
-     zh:[["就这件事问老师 · 第一问免费，追问10点","hoi-thay.html"],["需要早做决定","xem-que-mai-hoa.html"],["事情牵涉多方","xem-que-kinh-dich.html"],["三张牌提示","tarot-online.html"]]}[lang]||[];
+     vi:[["Hỏi thầy về việc này · Lượt đầu miễn phí, hỏi thêm 10 điểm","hoi-thay"],["Việc cần quyết sớm","xem-que-mai-hoa"],["Việc nhiều phía, cần xem kỹ","xem-que-kinh-dich"],["Ba lá bài gợi ý","tarot-online"]],
+     en:[["Ask the teacher about this · First question free, follow-ups 10 points","hoi-thay"],["A decision needed soon","xem-que-mai-hoa"],["A matter with many sides","xem-que-kinh-dich"],["Three-card guidance","tarot-online"]],
+     zh:[["就这件事问老师 · 第一问免费，追问10点","hoi-thay"],["需要早做决定","xem-que-mai-hoa"],["事情牵涉多方","xem-que-kinh-dich"],["三张牌提示","tarot-online"]]}[lang]||[];
     function jobHit0515(q){return /(phong van|tim viec|xin viec|ung tuyen|viec lam|di lam|nghi viec|thang chuc|doi viec|interview|job hunt|apply for|career|resume|\bcv\b|面试|找工作|求职|升职|辞职|换工作)/.test(q);}
     function jobShow0515(q){var on=jobHit0515(q);jobBox0515.hidden=!on;
       if(on)jobBox0515.innerHTML=JOB0515.map(function(x,i){return '<a href="'+root+x[1]+'" style="display:flex;align-items:center;min-height:52px;padding:12px 14px;margin:0 0 8px;border:2px solid #A33E22;border-radius:14px;background:'+(i===0?"#173831":"#fff")+'!important;color:'+(i===0?"#FFF6E3":"#173831")+'!important;font-weight:800;font-size:17px;text-decoration:none">'+x[0]+'</a>';}).join("");}
@@ -254,18 +254,18 @@ if(/xem-que\.html$/.test(path)){
 }
 /*hoiThayGon0551: hoi thay man dau gon, khong vien thuoc rieng tu/chi phi; gia + rieng tu mot dong nho trong trang*/
 /* lá số: bước rõ ràng */
-if(/tu-vi-online\.html$/.test(path)){
+if(/tu-vi-online(?:\.html)?$/.test(path)){
   var h1=document.querySelector("h1");
   if(h1){var st=el('<div class="dt-steps"><span class="on">'+DT.steps[0]+'</span><span>'+DT.steps[1]+'</span><span>'+DT.steps[2]+'</span></div>');/*tach3TheGioi2212*/
     h1.parentNode.insertBefore(st,h1.nextSibling);}
 }
 /* bài viết: hỏi tiếp đúng ngữ cảnh cuối bài */
-if(/^\/(baiviet|en\/article|cn\/article)\/(?!index\.html$).+\.html$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*tach3TheGioi2212*//*kiemKhach0727: 404 khong chen khoi bai viet*//*kiemKhach2122: danh muc baiviet/index.html khong chen hop cuoi bai vao the card dau tien*/
+if(/^\/(baiviet|en\/article|cn\/article)\/(?!index(?:\.html)?$).+(?:\.html)?$/.test(path)&&!/Không tìm thấy/.test(document.title)){/*tach3TheGioi2212*//*kiemKhach0727: 404 khong chen khoi bai viet*//*kiemKhach2122: danh muc baiviet/ khong chen hop cuoi bai vao the card dau tien*/
   var art=document.querySelector("article:not(.card)")||document.querySelector("main");/*kiemKhach2122*/
   if(art){var title=(document.querySelector("h1")||{}).textContent||"bài này";
     var box=el('<section class="dt-card"><h2>'+DT.artH+'</h2>'+
       '<p>'+DT.artP+'</p>'+
-      '<p><a class="btn" href="'+root+'hoi-thay.html?hoi='+encodeURIComponent(DT.artPre(title.trim()))+
+      '<p><a class="btn" href="'+root+'hoi-thay?hoi='+encodeURIComponent(DT.artPre(title.trim()))+
       '" style="display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;background:#A33E22;color:#fff;text-decoration:none">'+DT.artBtn+'</a></p></section>');/*tach3TheGioi2212 kiemKhach2122*/
     art.appendChild(box);}
 }
@@ -279,7 +279,7 @@ var h1=document.querySelector("main h1");if(!h1||!h1.parentNode)return;
 var row=document.createElement("div");row.className="dh-tieu-de-nap";
 h1.parentNode.insertBefore(row,h1);row.appendChild(h1);row.appendChild(nap);})();
 /*raSoatNgoai1652: nhan noi luu ngay gio sinh ngay tren form la so*/
-if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-luu-sinh")){
+if(/tu-vi-online(?:\.html)?$/.test(location.pathname)&&!document.querySelector(".dh-luu-sinh")){
  var st=document.querySelector("main .dt-steps,main h1");
  if(st){var note=document.createElement("p");note.className="dh-luu-sinh";
  var _sg=location.pathname.split("/")[1];/*tach3TheGioi2212*/
@@ -291,7 +291,7 @@ if(/tu-vi-online\.html$/.test(location.pathname)&&!document.querySelector(".dh-l
 /*hoiThemTaiCho2152: thay 21:52 21/12 - hoi them giu nguyen mach tai cho, khong nhay sang trang Hoi thay, ket qua cu o tren de xem lai*/
 (function(){
 "use strict";
-if(/(^|\/)(index\.html)?$/.test(location.pathname)||/hoi-thay\.html$/.test(location.pathname))return;
+if(/(^|\/)(index\.html)?$/.test(location.pathname)||/hoi-thay(?:\.html)?$/.test(location.pathname))return;
 var API="https://api.lll.vn";
 /*tach3TheGioi2212: hop hoi them o lai the gioi, nhan theo tieng the gioi,
   luan gui may chu zh-tw cho /cn/ (may luan chua co zh gian the)*/
@@ -384,7 +384,7 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
   inp.addEventListener("input",upd1313);upd1313();
  });
 })();document.addEventListener("click",function(ev){
- var a=ev.target.closest?ev.target.closest('a[href*="hoi-thay.html"]'):null;
+ var a=ev.target.closest?ev.target.closest('a[href*="hoi-thay"]'):null;
  if(!a)return;
  var href=a.getAttribute("href")||"";
  if(href.indexOf("../")===0&&world==="vi")return;/*tach3TheGioi2212*/
@@ -424,7 +424,7 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
   if(lang==="zh"?q.replace(/\s+/g,"").length<6:q.split(/\s+/).filter(Boolean).length<4){/*tach3TheGioi2212: tieng Hoa khong tach tu bang khoang trang*/box.innerHTML='<p style="color:#8c2415;font-weight:700">'+T.short+'</p>';ta.style.border="3px solid #A33E22";ta.focus();return;}
   ta.style.border="1px solid #8a7a63";
   if(!token()){try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",lang:(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi"),ctx:"fu-page:"+location.pathname,ts:Date.now()/*riengTu1141*/}));}catch(e){}
-   box.innerHTML='<p>'+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?T.loginNoSave:T.login;}catch(e){return T.login;}})()+'</p><p>'/*riengTu1141*/+'<a href="'+wprefix+'tai-khoan.html" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan.html?dang=ky" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
+   box.innerHTML='<p>'+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?T.loginNoSave:T.login;}catch(e){return T.login;}})()+'</p><p>'/*riengTu1141*/+'<a href="'+wprefix+'tai-khoan" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.loginBtn+'</a> · <a href="'+wprefix+'tai-khoan?dang=ky" style="display:inline-flex;align-items:center;min-height:60px;font-weight:800">'+T.regBtn+'</a></p>';return;}/*tach3TheGioi2212*/
   busy=true;btn.disabled=true;box.innerHTML='<p>'+T.checking+'</p>';
   var tok=token();
   var _cm1503=new AbortController();var _tm1503=setTimeout(function(){_cm1503.abort();},20000);fetch(API+"/me",{signal:_cm1503.signal,headers:{"Authorization":"Bearer "+tok}}).then(function(r){return r.json().then(function(d){clearTimeout(_tm1503);return d;});}).then(function(d){
@@ -433,7 +433,7 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
    if(!d||!d.ok||!d.user){box.innerHTML='<p>'+T.balErr+'</p>';return;}
    var bal=d.user.points;
    if(typeof bal!=="number"||!isFinite(bal)||bal<0){box.innerHTML='<p>'+T.balErr+'</p>';return;}
-   if(bal<10){box.innerHTML='<p>'+T.notEnough(bal)+'</p><p><a href="'+wprefix+'diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;}/*tach3TheGioi2212*/
+   if(bal<10){box.innerHTML='<p>'+T.notEnough(bal)+'</p><p><a href="'+wprefix+'diem#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;}/*tach3TheGioi2212*/
    box.innerHTML='<p><b>'+esc(q)+'</b></p><p>'+T.confirm(bal)+'</p>'
     +'<button type="button" id="dhHoiThemSend" style="width:100%;min-height:56px;font-size:18px;font-weight:800;background:#173831;color:#fff;border:0;border-radius:12px;cursor:pointer">'+T.send+'</button>'
     +'<button type="button" id="dhHoiThemEdit" style="width:100%;min-height:52px;font-size:17px;font-weight:700;background:#fff;color:#173831;border:2px solid #173831;border-radius:12px;cursor:pointer;margin-top:10px">'+T.edit+'</button>';/*tach3TheGioi2212*/
@@ -474,7 +474,7 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
     mach.lastElementChild.scrollIntoView({behavior:"smooth",block:"start"});return;
    }
    if(x.s===401){box.innerHTML='<p>'+T.relogin+'</p>';return;}
-   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>'+T.insufficient+'</p><p><a href="'+wprefix+'diem.html#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;/*tach3TheGioi2212*/}
+   if(x.d&&x.d.error==="insufficient"){box.innerHTML='<p>'+T.insufficient+'</p><p><a href="'+wprefix+'diem#nap-diem" style="display:inline-flex;align-items:center;min-height:56px;font-weight:800">'+T.topup+'</a></p>';return;/*tach3TheGioi2212*/}
    busyRetry1141(q,tok);
   }).catch(function(){clearTimeout(_t1503);busy=false;if(token()!==tok){box.innerHTML='<p>'+T.changedAns+'</p>';return;}busyRetry1141(q,tok);});/*hoiThemBan1141*/
  }
@@ -482,7 +482,7 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
 })();
 
 ;(function(){/*kiemKhach1222-0658: khach bat giam chuyen dong thi cuon thang, khong cuon muot gay chong mat*/try{if(window.__dhGiamCuon0658)return;window.__dhGiamCuon0658=1;var mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");if(!mq)return;var gocEl=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(o){if(mq.matches&&o&&typeof o==="object"&&o.behavior==="smooth"){o=Object.assign({},o,{behavior:"auto"});}return gocEl.call(this,o);};["scrollTo","scrollBy"].forEach(function(ten){var goc=window[ten];window[ten]=function(o){if(mq.matches&&o&&typeof o==="object"&&o.behavior==="smooth"){o=Object.assign({},o,{behavior:"auto"});return goc.call(window,o);}return goc.apply(window,arguments);};});}catch(e){}})();
-/*nhaLichV2_0810+hoiChonTren95v2_0838: vong 2 Hoi/Chon theo Checker hoi 95/95 chon 96/95 (Hoi doan mo hinh dau hieu rieng suy tu du kien ke ngoai calc/giay/han the chot: khoang cho han->thang hua dau, thang hoan von tuyet doi, hua/thang so luong/phan du, thay khuon ba cho tu dem, assert >=2 dau rieng khong co o the chot; Chon cau nghieng dung lop chenh, cam dep hon khi ca hai ngay khong dep/chi chenh tuoi, cau gop hai ngay khong nguyen van giong nhau, assert hoi quy ca chi chenh tuoi) + vong 2 sua dung loi Checker 23/12 (Nha 95/95 moc-dau 14, Lich 94/88, Bang tra DAT 96/96 khong sua noi dung bang): nha dau dung dung ba muc nha + dau sai ca B them bep ngan cach that, assert ba muc/bep o dieu kien/dau dung/dau sai; lich ba moc/viec/dieu kien theo thu tu thoi gian that ca chot B ngay du phong som hon ngay chot (du giay+giam cham nhat ngay A can lai A, chua du ky ngay B khi giay du cham nhat B, qua B tra loi truoc han xin lui/huy), nhan ngay mot lop nhat quan xet chung/xet rieng viec ky/xet tuoi ca hai ngay + gop ba lop, cau ngay dep chi khi ngay con lai that dep hon (depScore), assert moc nguoc/nhan chong/cau ngay dep khuon. Nen: nhaLichBangTren95_0754: the tat dinh Nha o/phong thuy + Lich am + Bang tra 100 que A/B tien tieng Viet phia trang (dai-tu.js dung chung) - ap ho the >95 da dat: calc du gom chi co dinh, giay nguyen van gach noi x5 dieu kien/dau dung/dau sai/viec/cau hoi, ten/viec/ben kia/han neo than, dau hieu mo hinh loi thuong soi dung ca cam thuat ngu/marker/gan tam ly, khong echo cat/bia moc, mot chot, dieu kien B so moi, hai duong tinh lai, dung mot cau khong chac 100% + dong AI, assert render. Khong A/B tien/phu dinh tien giu duong cu; hoi-thay.html khong sua (CLAIM 0458), nha o qua hook nhaODoiB trong dai-tu.js.*/
+/*nhaLichV2_0810+hoiChonTren95v2_0838: vong 2 Hoi/Chon theo Checker hoi 95/95 chon 96/95 (Hoi doan mo hinh dau hieu rieng suy tu du kien ke ngoai calc/giay/han the chot: khoang cho han->thang hua dau, thang hoan von tuyet doi, hua/thang so luong/phan du, thay khuon ba cho tu dem, assert >=2 dau rieng khong co o the chot; Chon cau nghieng dung lop chenh, cam dep hon khi ca hai ngay khong dep/chi chenh tuoi, cau gop hai ngay khong nguyen van giong nhau, assert hoi quy ca chi chenh tuoi) + vong 2 sua dung loi Checker 23/12 (Nha 95/95 moc-dau 14, Lich 94/88, Bang tra DAT 96/96 khong sua noi dung bang): nha dau dung dung ba muc nha + dau sai ca B them bep ngan cach that, assert ba muc/bep o dieu kien/dau dung/dau sai; lich ba moc/viec/dieu kien theo thu tu thoi gian that ca chot B ngay du phong som hon ngay chot (du giay+giam cham nhat ngay A can lai A, chua du ky ngay B khi giay du cham nhat B, qua B tra loi truoc han xin lui/huy), nhan ngay mot lop nhat quan xet chung/xet rieng viec ky/xet tuoi ca hai ngay + gop ba lop, cau ngay dep chi khi ngay con lai that dep hon (depScore), assert moc nguoc/nhan chong/cau ngay dep khuon. Nen: nhaLichBangTren95_0754: the tat dinh Nha o/phong thuy + Lich am + Bang tra 100 que A/B tien tieng Viet phia trang (dai-tu.js dung chung) - ap ho the >95 da dat: calc du gom chi co dinh, giay nguyen van gach noi x5 dieu kien/dau dung/dau sai/viec/cau hoi, ten/viec/ben kia/han neo than, dau hieu mo hinh loi thuong soi dung ca cam thuat ngu/marker/gan tam ly, khong echo cat/bia moc, mot chot, dieu kien B so moi, hai duong tinh lai, dung mot cau khong chac 100% + dong AI, assert render. Khong A/B tien/phu dinh tien giu duong cu; hoi-thay khong sua (CLAIM 0458), nha o qua hook nhaODoiB trong dai-tu.js.*/
 function dhBoPhuDinhTien95NLB(s){/*watchdogPhuDinh0512: phu dinh tien chi ap cho y/cau chua no, khong ap ca doan; y sau hoi ro gop von van tinh tien*/
  s=String(s||"");
  var negRe=/(không|đừng|chẳng|chớ)(\s+(muốn|cần|thích))?\s+(bàn|nói|hỏi|nhắc|đề cập|tư vấn|luận|xem|kể|thảo luận)[^.;!?]{0,18}?(tiền bạc|tài chính|góp vốn|góp tiền|đầu tư|học phí|chuyển tiền|ký hợp đồng|tiền|vốn)/i;
@@ -989,7 +989,7 @@ function dhCardNLB95Html(r){
   +all.map(function(x){return "<p>"+dhEscNLB95(x)+"</p>";}).join("")+"</section>";
 }
 
-;(function(){/*nhaLichV2_0810: nha o qua hook nhaODoiB, khong sua hoi-thay.html (CLAIM 0458 con mo); chi ap khi ke nha o A/B tien, con lai giu duong cu*/
+;(function(){/*nhaLichV2_0810: nha o qua hook nhaODoiB, khong sua hoi-thay (CLAIM 0458 con mo); chi ap khi ke nha o A/B tien, con lai giu duong cu*/
  try{
   if(typeof nhaODoiB!=="function"||typeof dhTheNLB95!=="function")return;
   var _goc95=nhaODoiB;
@@ -1078,7 +1078,7 @@ function dhCardNLB95Html(r){
 
 ;(function(){/*hoanVon1418: chan truoc khi gui o Hoi thay ba tieng - thieu du kien chi hoi bo sung, khong gui may chu, khong tru diem, giu nguyen loi ke trong o de con bo sung; khung hoang van qua duong cu*/
  try{
-  if(!/hoi-thay\.html$/.test(location.pathname))return;
+  if(!/hoi-thay(?:\.html)?$/.test(location.pathname))return;
   if(typeof ask!=="function"||typeof addMsg!=="function"||typeof dhHoiThayThieu1418!=="function")return;
   var _lang1418=/^\/en\//.test(location.pathname)?"en":/^\/cn\//.test(location.pathname)?"zh":"vi";
   var _gocAsk1418=ask;
