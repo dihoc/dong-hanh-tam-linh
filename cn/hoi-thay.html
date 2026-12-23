@@ -701,9 +701,10 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     else if(fu&&(d.error==="insufficient"||d.error==="auth_required")){
       wait.remove();$("send").disabled=false;busy=false;
       if(history.length&&history[history.length-1].role==="user")history.pop();
+      try{const _q1122=(fu.card&&fu.card.querySelector(".fuText")?fu.card.querySelector(".fuText").value.trim():"")||text||"";if(_q1122){if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:_q1122,queNums:null,page:"/cn/hoi-thay.html",ts:Date.now()}));}}catch(e){}/*seoChuyenDoi1122: giu cau hoi them truoc khi sang Diem/Dang nhap, Khong luu thi khong giu*/
       const m=addMsg("model","");
       m.innerHTML=d.error==="insufficient"
-        ?"你还剩 "+(typeof d.balance==="number"?d.balance:0)+" 点，不够这一轮追问的10点。去点数栏目看余额、领免费点数，再接着问老师。 <a href=\"diem.html\">进入点数栏目</a>"
+        ?"你还剩 "+(typeof d.balance==="number"?d.balance:0)+" 点，不够这一轮追问的10点。老师已保留你的问题。去点数栏目充值或领免费点数，再回来接着问老师。 <a href=\"diem.html#nap-diem\">充值 / 领免费点数</a>"
         :"请登录，新客人赠送30点，可追问3轮。 <a href=\"tai-khoan.html\">登录 / 注册</a>";
       if(typeof d.balance==="number"){try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}
       m.style.scrollMarginTop="16px";requestAnimationFrame(()=>m.scrollIntoView({behavior:"smooth",block:"start"}));/*kiemKhach1238*/
@@ -883,7 +884,7 @@ function addFollowupCard(queNums,prevFu){
    +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">修改问题</button>'
    +'</div>'
    +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">追问老师 · 10点</button>';
-  const savePending=q=>{try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"/cn/hoi-thay.html",ts:Date.now()}));}catch(e){}};
+  const savePending=q=>{try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}/*seoChuyenDoi1122: Khong luu thi khong giu cau*/else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"/cn/hoi-thay.html",ts:Date.now()}));}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
     if(pd&&pd.page==="/cn/hoi-thay.html"&&pd.q&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;
@@ -937,8 +938,8 @@ function addFollowupCard(queNums,prevFu){
     if(balNow===null){
       fuMsgEl.textContent="老师此刻还看不到你的点数，所以还没发送问题，也没扣点。请再点追问老师。";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
-    if(balNow<10){
-      fuMsgEl.innerHTML="你还剩 "+balNow+" 点，不够这一轮追问的10点。你的问题原样留在下面框里。去点数栏目看余额、领免费点数，再接着问老师。 <a href=\"diem.html\">进入点数栏目</a>";
+    if(balNow<10){savePending(q);/*seoChuyenDoi1122*/
+      fuMsgEl.innerHTML="你还剩 "+balNow+" 点，不够这一轮追问的10点。你的问题原样留在下面框里。老师已保留你的问题。去点数栏目充值或领免费点数，再回来接着问老师。 <a href=\"diem.html#nap-diem\">充值 / 领免费点数</a>";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     confirmQ=q;confirmTk=sendTk2008;/*kiemKhach2008*/
     card.querySelector(".fuConfirmQ").textContent=q;

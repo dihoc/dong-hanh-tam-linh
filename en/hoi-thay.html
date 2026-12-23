@@ -686,9 +686,10 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     else if(fu&&(d.error==="insufficient"||d.error==="auth_required")){
       wait.remove();$("send").disabled=false;busy=false;
       if(history.length&&history[history.length-1].role==="user")history.pop();
+      try{const _q1122=(fu.card&&fu.card.querySelector(".fuText")?fu.card.querySelector(".fuText").value.trim():"")||text||"";if(_q1122){if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:_q1122,queNums:null,page:"hoi-thay.html",ts:Date.now()}));}}catch(e){}/*seoChuyenDoi1122: giu cau hoi them truoc khi sang Diem/Dang nhap, Khong luu thi khong giu*/
       const m=addMsg("model","");
       m.innerHTML=d.error==="insufficient"
-        ?"You have "+(typeof d.balance==="number"?d.balance:0)+" points, not yet the 10 points for this follow-up. Open Points to see your balance and receive free points, then ask again. <a href=\"/en/diem.html\">Open Points</a>"
+        ?"You have "+(typeof d.balance==="number"?d.balance:0)+" points, not yet the 10 points for this follow-up. Your question is kept here. Open Points to top up or receive free points, then come back and ask again. <a href=\"/en/diem.html#nap-diem\">Top up / get free points</a>"
         :"Please sign in; a new account receives 30 points for follow-ups, enough for 3 turns. <a href=\"/en/tai-khoan.html\">Sign in / Register</a>";
       if(typeof d.balance==="number"){try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}
       m.style.scrollMarginTop="16px";requestAnimationFrame(()=>m.scrollIntoView({behavior:"smooth",block:"start"}));/*kiemKhach1238*/
@@ -868,7 +869,7 @@ function addFollowupCard(queNums,prevFu){
    +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">Edit the question</button>'
    +'</div>'
    +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Ask the teacher more · 10 points</button>';
-  const savePending=q=>{try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"hoi-thay.html",ts:Date.now()}));}catch(e){}};
+  const savePending=q=>{try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}/*seoChuyenDoi1122: Khong luu thi khong giu cau*/else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"hoi-thay.html",ts:Date.now()}));}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
     if(pd&&pd.page==="hoi-thay.html"&&pd.q&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;
@@ -922,8 +923,8 @@ function addFollowupCard(queNums,prevFu){
     if(balNow===null){
       fuMsgEl.textContent="Your points could not be checked just now, so your question has not been sent and no points have been charged. Please press Ask the teacher more again.";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
-    if(balNow<10){
-      fuMsgEl.innerHTML="You have "+balNow+" points, not yet the 10 points for this follow-up. Your question is kept in the box below. Open Points to see your balance and receive free points, then ask again. <a href=\"/en/diem.html\">Open Points</a>";
+    if(balNow<10){savePending(q);/*seoChuyenDoi1122*/
+      fuMsgEl.innerHTML="You have "+balNow+" points, not yet the 10 points for this follow-up. Your question is kept in the box below. Your question is kept here. Open Points to top up or receive free points, then come back and ask again. <a href=\"/en/diem.html#nap-diem\">Top up / get free points</a>";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     confirmQ=q;confirmTk=sendTk2008;/*kiemKhach2008*/
     card.querySelector(".fuConfirmQ").textContent=q;

@@ -1134,9 +1134,10 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     else if(fu&&(d.error==="insufficient"||d.error==="auth_required")){
       wait.remove();$("send").disabled=false;busy=false;
       if(history.length&&history[history.length-1].role==="user")history.pop();
+      try{const _q1122=(fu.card&&fu.card.querySelector(".fuText")?fu.card.querySelector(".fuText").value.trim():"")||text||"";if(_q1122){if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:_q1122,queNums:null,page:"hoi-thay.html",ts:Date.now()}));}}catch(e){}/*seoChuyenDoi1122: giu cau hoi them truoc khi sang Diem/Dang nhap, Khong luu thi khong giu*/
       const m=addMsg("model","");
       m.innerHTML=d.error==="insufficient"
-        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"diem.html\">Vào mục Điểm</a>"
+        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Thầy giữ nguyên câu hỏi của con rồi. Con vào mục Điểm nạp điểm hoặc nhận điểm miễn phí, rồi quay lại hỏi thầy tiếp nhé. <a href=\"diem.html#nap-diem\">Nạp điểm / nhận điểm miễn phí</a>"
         :"Con đăng nhập giúp thầy nhé, khách mới được tặng 30 điểm để hỏi thêm, hỏi được 3 lượt. <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>";
       if(typeof d.balance==="number"){try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}
       m.style.scrollMarginTop="16px";requestAnimationFrame(()=>m.scrollIntoView({behavior:"smooth",block:"start"}));/*kiemKhach1238*/
@@ -1317,7 +1318,7 @@ function addFollowupCard(queNums,prevFu){
    +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">Sửa câu hỏi</button>'
    +'</div>'
    +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
-  const savePending=q=>{try{localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"hoi-thay.html",ts:Date.now()}));}catch(e){}};
+  const savePending=q=>{try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}/*seoChuyenDoi1122: Khong luu thi khong giu cau*/else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"hoi-thay.html",ts:Date.now()}));}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
     if(pd&&pd.page==="hoi-thay.html"&&pd.q&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;
@@ -1371,8 +1372,8 @@ function addFollowupCard(queNums,prevFu){
     if(balNow===null){
       fuMsgEl.textContent="Thầy chưa xem được số điểm của con lúc này nên chưa gửi câu hỏi, cũng chưa trừ điểm của con. Con bấm Hỏi thầy thêm lại giúp thầy nhé.";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
-    if(balNow<10){
-      fuMsgEl.innerHTML="Con còn "+balNow+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Câu hỏi của con thầy vẫn giữ nguyên ở ô dưới. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"diem.html\">Vào mục Điểm</a>";
+    if(balNow<10){savePending(q);/*seoChuyenDoi1122*/
+      fuMsgEl.innerHTML="Con còn "+balNow+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Câu hỏi của con thầy vẫn giữ nguyên ở ô dưới. Thầy giữ nguyên câu hỏi của con rồi. Con vào mục Điểm nạp điểm hoặc nhận điểm miễn phí, rồi quay lại hỏi thầy tiếp nhé. <a href=\"diem.html#nap-diem\">Nạp điểm / nhận điểm miễn phí</a>";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     confirmQ=q;confirmTk=sendTk2008;/*kiemKhach2008*/
     card.querySelector(".fuConfirmQ").textContent=q;
