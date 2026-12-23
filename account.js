@@ -638,7 +638,7 @@
         if (wait) emailEl.value = wait;
         var _pd = localStorage.getItem('dhtl_fu_pending');
         var _coCauHoi = false;
-        try { var _pj = JSON.parse(_pd || 'null'); _coCauHoi = !!(_pj && _pj.q && String(_pj.q).trim() && (!_pj.ts || Date.now() - _pj.ts < 86400000)); if (_pj && _pj.ts && Date.now() - _pj.ts >= 86400000) localStorage.removeItem('dhtl_fu_pending'); } /*kiemKhach0919: cau hoi cho qua 24h khong con bao giu nguyen, xoa khoi may*/
+        try { var _pj = JSON.parse(_pd || 'null'); if (localStorage.getItem('dhtl_guest_nosave') === '1') { localStorage.removeItem('dhtl_fu_pending'); _pj = null; } /*riengTu1141*/ _coCauHoi = !!(_pj && _pj.q && String(_pj.q).trim() && _pj.lang && (!_pj.ts || Date.now() - _pj.ts < 86400000)); if (_pj && _pj.ts && Date.now() - _pj.ts >= 86400000) localStorage.removeItem('dhtl_fu_pending'); } /*kiemKhach0919: cau hoi cho qua 24h khong con bao giu nguyen, xoa khoi may*/
         catch (e) { _coCauHoi = !!(_pd && _pd.trim()); }
         if (_coCauHoi) /*kiemKhach0509: chi bao giu cau hoi khi that co cau hoi*/
           document.getElementById('acctPendingNote').hidden = false;
@@ -781,8 +781,9 @@
       var back = document.getElementById('acctBack');
       try {
         var pd = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
-        if (pd && (pd.q || pd.page) && (!pd.ts || Date.now() - pd.ts < 86400000)) { /*kiemKhach0919: nut quay lai chi khi cau hoi cho con trong 24h*/
-          var page = (pd.page === 'index.html' || pd.page === 'hoi-thay.html') ? pd.page : 'hoi-thay.html';
+        if (localStorage.getItem('dhtl_guest_nosave') === '1') { localStorage.removeItem('dhtl_fu_pending'); pd = null; } /*riengTu1141*/
+        if (pd && pd.q && pd.lang && (pd.q || pd.page) && (!pd.ts || Date.now() - pd.ts < 86400000)) { /*kiemKhach0919: nut quay lai chi khi cau hoi cho con trong 24h*/
+          var page = (pd.page === 'index.html' || pd.page === 'hoi-thay.html') ? pd.page : 'hoi-thay.html'; var _cur1141=location.pathname.indexOf('/en/')===0?'en':location.pathname.indexOf('/cn/')===0?'zh':'vi'; if(pd.lang&&pd.lang!==_cur1141)page=(pd.lang==='en'?'/en/':pd.lang==='zh'?'/cn/':'/')+page; /*riengTu1141: quay lai dung tieng cua cau cho*/
           back.innerHTML = '<div class="tk-back"><b>Câu hỏi của con thầy vẫn giữ nguyên</b>' +
             '<p>Con quay lại là hỏi tiếp ngay nhé.</p>' +
             '<a class="btn" href="' + page + '">Quay lại hỏi thầy tiếp</a></div>';
