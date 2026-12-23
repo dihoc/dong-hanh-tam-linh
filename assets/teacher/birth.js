@@ -247,7 +247,7 @@ async function save(){
   if(birth.hour==null)d.appendChild(document.createTextNode("Con chưa biết giờ sinh nên thầy chưa lập lá số được, vì thiếu giờ là thiếu một trụ. Con xem giấy chứng sinh, hỏi mẹ hoặc người có mặt lúc con sinh, hoặc nhớ lại sáng hay tối, gần bữa cơm nào rồi kể thầy nghe nhé. "));
   a.style.cssText="color:#8c2f22;font-weight:700";
   /* Khong dua ngay gio sinh vao duong link: giu trong bo nho phien cua trinh duyet */
-  a.href="tu-vi-online.html";
+  a.href="tu-vi-online";
   a.onclick=()=>{try{sessionStorage.setItem("dhtl_laso_prefill",JSON.stringify({birth:birth,ts:Date.now()}));}catch(e){}};
   d.appendChild(a);
   tr2048(d);log.appendChild(d);log.scrollTop=log.scrollHeight;

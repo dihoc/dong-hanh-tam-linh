@@ -1,4 +1,4 @@
-/*pagespeedTrietDe1358: ma trang chu tach khoi index.html, tai song song + nho dem, thu tu chay giu nguyen*/
+/*pagespeedTrietDe1358: ma trang chu tach khoi ./, tai song song + nho dem, thu tu chay giu nguyen*/
 
 "use strict";
 const API="https://api.lll.vn";
@@ -402,8 +402,8 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       if(history.length&&history[history.length-1].role==="user")history.pop();
       const m=addMsg("model","");
       m.innerHTML=d.error==="insufficient"
-        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"diem.html\">Vào mục Điểm</a>"
-        :"Con đăng nhập giúp thầy nhé, khách mới được tặng 30 điểm để hỏi thêm, hỏi được 3 lượt. <a href=\"tai-khoan.html\">Đăng nhập / Đăng ký</a>";
+        ?"Con còn "+(typeof d.balance==="number"?d.balance:0)+" điểm, chưa đủ 10 điểm cho lượt hỏi thêm này. Con vào mục Điểm xem số dư và nhận điểm miễn phí rồi hỏi thầy tiếp nhé. <a href=\"diem\">Vào mục Điểm</a>"
+        :"Con đăng nhập giúp thầy nhé, khách mới được tặng 30 điểm để hỏi thêm, hỏi được 3 lượt. <a href=\"tai-khoan\">Đăng nhập / Đăng ký</a>";
       if(fu.card){const fb=fu.card.querySelector(".fuBtn");if(fb)fb.disabled=false;fu.card.scrollIntoView({behavior:"smooth",block:"center"});}
       return;
     }
@@ -1001,7 +1001,7 @@ function abCore2112(t,thuan){
       card.scrollIntoView({behavior:"smooth",block:"center"});
     };
     $("xamNewBtn").onclick=async()=>{
-      if(!token){ document.querySelector(".xamControls").style.display="block"; msg.innerHTML='Con <a href="tai-khoan.html" style="color:#ffe9a8;font-weight:800">đăng nhập hoặc đăng ký mới, tặng 30 điểm</a> rồi xin quẻ khác nhé.'; msg.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!token){ document.querySelector(".xamControls").style.display="block"; msg.innerHTML='Con <a href="tai-khoan" style="color:#ffe9a8;font-weight:800">đăng nhập hoặc đăng ký mới, tặng 30 điểm</a> rồi xin quẻ khác nhé.'; msg.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       const nb=$("xamNewBtn"); nb.disabled=true; nb.textContent="Thầy đang lắc ống xin quẻ khác cho con…";
       if(!window.xamNewRef)window.xamNewRef="xamnew"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
       const ref=window.xamNewRef;
@@ -1374,8 +1374,8 @@ function addFollowupCard(queNums,prevFu){
    +'<div style="font-size:24px;font-weight:900;line-height:1.25;color:#ffe9b0;margin-bottom:8px">Đăng nhập để xem tiếp</div>'
    +'<div style="font-size:17px;line-height:1.55;color:#fff3d6;margin-bottom:14px">Con đăng nhập hoặc đăng ký giúp thầy nhé. Khách mới được thầy tặng <b style="color:#ffd98a">30 điểm</b>, hỏi thêm được 3 lượt. Câu con đang hỏi thầy giữ nguyên, đăng nhập xong con quay lại hỏi tiếp ngay.</div>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
-   +'<a class="fuLoginBtn" href="tai-khoan.html?ve=index.html&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Đăng nhập</a>'
-   +'<a class="fuLoginBtn" href="tai-khoan.html?ve=index.html&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Đăng ký mới · tặng 30 điểm</a>'
+   +'<a class="fuLoginBtn" href="tai-khoan?ve=./&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Đăng nhập</a>'
+   +'<a class="fuLoginBtn" href="tai-khoan?ve=./&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Đăng ký mới · tặng 30 điểm</a>'
    +'</div></div>':"")
    +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
    +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
@@ -1385,10 +1385,10 @@ function addFollowupCard(queNums,prevFu){
    +'<div class="fuMsg" aria-live="polite" style="font-size:15px;margin-bottom:6px"></div>'
    +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
   const savePending=q=>{try{if(isCrisis(q||""))localStorage.removeItem("dhtl_fu_pending");/*kiemKhach1624: khong giu cau khung hoang*/
- else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"index.html",ts:Date.now()}));}catch(e){}};
+ else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"./",ts:Date.now()}));}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");
-    if(pd&&pd.page==="index.html"&&pd.q&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;
+    if(pd&&pd.page==="./"&&pd.q&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;
       card.querySelector(".fuMsg").textContent="Câu con hỏi lúc nãy thầy giữ nguyên đây. Con bấm Hỏi thầy thêm là thầy trả lời tiếp nhé.";}}catch(e){}}
   let cardRef=null;
   const send=q=>{
@@ -1518,7 +1518,7 @@ async function loadHistory(justLoggedIn){
   authUi();
   if(!document.querySelector(".stage")){
     try{const q=new URLSearchParams(location.search).get("hoi");
-      if(q){location.replace("hoi-thay.html?hoi="+encodeURIComponent(q.slice(0,300)));return;}}catch(e){}
+      if(q){location.replace("hoi-thay?hoi="+encodeURIComponent(q.slice(0,300)));return;}}catch(e){}
     if(token){try{const r=await fetch(API+"/agent/history",{headers:{Authorization:"Bearer "+token}});
       const d=await r.json().catch(()=>null);
       if(d&&d.ok&&Array.isArray(d.messages))history=cleanHist1624(d.messages);}catch(e){}}/*kiemKhach1624*/

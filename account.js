@@ -261,7 +261,7 @@
   function track(name, props) {
     try {
       if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
-      var clean = { page: location.pathname.replace(/^\//, '') || 'index.html' };
+      var clean = { page: location.pathname.replace(/^\//, '') || './' };
       if (props) for (var k in props) {
         if (!/email|name|phone|token|password/i.test(k)) clean[k] = String(props[k]).slice(0, 60);
       }
@@ -463,11 +463,11 @@
       /*kiemKhach1450: tu muc nap sang thi ve thang muc nap; co ma khoi phuc thi o lai luu ma, kem link sang nap*/
       try {
         if (new URLSearchParams(location.search).get('tu') === 'nap-diem') {
-          if (!d.recoveryCode) { location.href = 'diem.html#nap-diem'; return; }
+          if (!d.recoveryCode) { location.href = 'diem#nap-diem'; return; }
           var _rb2 = document.getElementById('recoveryOnce');
           if (_rb2 && !document.getElementById('napBackLink')) {
             var _lk = document.createElement('p'); _lk.id = 'napBackLink';
-            _lk.innerHTML = '<a href="diem.html#nap-diem" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px;border-radius:14px;background:#A33E22;color:#fff;font-weight:700;font-size:17px;text-decoration:none">Con lưu mã xong, sang mục Nạp điểm nhé</a>';
+            _lk.innerHTML = '<a href="diem#nap-diem" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px;border-radius:14px;background:#A33E22;color:#fff;font-weight:700;font-size:17px;text-decoration:none">Con lưu mã xong, sang mục Nạp điểm nhé</a>';
             _rb2.parentNode.insertBefore(_lk, _rb2.nextSibling);
           }
         }
@@ -535,7 +535,7 @@
       ab.setAttribute('aria-label', _l1213 === 'en' ? 'Sign in or create an account' : (_l1213 === 'cn' ? '登录或新注册账户' : 'Đăng nhập hoặc đăng ký tài khoản'));
     }
     /* Menu xổ + chân trang cũng đổi theo trạng thái đăng nhập */
-    Array.prototype.forEach.call(document.querySelectorAll('a[href$="#tai-khoan"],a[href*="tai-khoan.html"]'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$="#tai-khoan"],a[href*="tai-khoan"]'), function (a) {
       if (a.id === 'authBtn') return;
       a.textContent = s ? _acct1213 : _in1213;
     });
@@ -563,7 +563,7 @@
     var box = document.getElementById('accountBox');
     if (!box) return;
     var _dl1543 = pageLang1203(); /*pdfDuLieu1543: loi quan ly du lieu ngay canh o dang nhap, dung the gioi cua trang*/
-    var _dataHref1543 = (_dl1543 === 'cn' ? 'privacy.html#duLieuMayNay' : 'chinh-sach-rieng-tu.html#duLieuMayNay');
+    var _dataHref1543 = (_dl1543 === 'cn' ? 'privacy#duLieuMayNay' : 'chinh-sach-rieng-tu#duLieuMayNay');
     var _dataText1543 = _dl1543 === 'en' ? 'View, download or delete data on this device' : (_dl1543 === 'cn' ? '查看、下载或删除这台设备上的数据' : 'Xem, tải hoặc xóa dữ liệu trên máy này');
     var _dataLink1543 = '<a class="ghost" href="' + _dataHref1543 + '" style="display:flex;align-items:center;justify-content:center;min-height:56px;padding:13px 20px;margin:8px 0;border-radius:12px;background:#fffdf6;color:#173831;border:2px solid #c9a45c;font-weight:800;text-align:center;text-decoration:none">' + _dataText1543 + '</a>';
     var s = session();
@@ -783,7 +783,7 @@
         var pd = JSON.parse(localStorage.getItem('dhtl_fu_pending') || 'null');
         if (localStorage.getItem('dhtl_guest_nosave') === '1') { localStorage.removeItem('dhtl_fu_pending'); pd = null; } /*riengTu1141*/
         if (pd && pd.q && pd.lang && (pd.q || pd.page) && (!pd.ts || Date.now() - pd.ts < 86400000)) { /*kiemKhach0919: nut quay lai chi khi cau hoi cho con trong 24h*/
-          var page = (pd.page === 'index.html' || pd.page === 'hoi-thay.html') ? pd.page : 'hoi-thay.html'; var _cur1141=location.pathname.indexOf('/en/')===0?'en':location.pathname.indexOf('/cn/')===0?'zh':'vi'; if(pd.lang&&pd.lang!==_cur1141)page=(pd.lang==='en'?'/en/':pd.lang==='zh'?'/cn/':'/')+page; /*riengTu1141: quay lai dung tieng cua cau cho*/
+          var page = (pd.page === './' || pd.page === 'hoi-thay') ? pd.page : 'hoi-thay'; var _cur1141=location.pathname.indexOf('/en/')===0?'en':location.pathname.indexOf('/cn/')===0?'zh':'vi'; if(pd.lang&&pd.lang!==_cur1141)page=(pd.lang==='en'?'/en/':pd.lang==='zh'?'/cn/':'/')+page; /*riengTu1141: quay lai dung tieng cua cau cho*/
           back.innerHTML = '<div class="tk-back"><b>Câu hỏi của con thầy vẫn giữ nguyên</b>' +
             '<p>Con quay lại là hỏi tiếp ngay nhé.</p>' +
             '<a class="btn" href="' + page + '">Quay lại hỏi thầy tiếp</a></div>';
