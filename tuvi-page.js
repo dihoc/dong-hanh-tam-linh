@@ -1158,10 +1158,11 @@ function dhHanViec1146(viec){ /*tuViDuKien1200: han = ngay khach phai tra loi/qu
   var before=/trước|before|by\s*$|前\s*$|之前/i.test(pre.slice(-28));
   var decide=/quyết định|chốt|ký|nộp|decide|sign|submit|决定|签|提交/i.test(pre);
   var event=/khai\s*trương|mở\s*(quán|cửa hàng|tiệm|chi nhánh)|khai nghiệp|bắt đầu|đi làm|cưới|kết hôn|sinh con|opening|open(?:ing)?\s+(?:date|day|on)|launch|start(?:ing)?\s+(?:date|on)|wedding|开业|开店|开张|结婚|开始/i.test(pre);
+  var replyPost=/^\s*(?:前|之前)\s*(?:回复|答复|决定)/.test(post); /*tuViDuKien1200fix: cn han that dung ngay truoc chu qian-huifu, xet truoc event khai truong cung cau; neo dau post de ngay khai truong dung truoc khong bi lay lam han*/
+  if(replyPost)return d;
   if(event&&!reply&&!limit)continue;
   if(reply||limit||(before&&decide))return d;
   if(before&&/trả lời|phản hồi|quyết|chốt|ký|nộp|reply|respond|decide|sign|submit|回复|决定/i.test(post))return d;
-  if(/前(?:回复|答复|决定)|之前(?:回复|决定)/.test(post))return d;
  }
  return null;
 }
@@ -1198,6 +1199,7 @@ function dhChi1200(low){ /*chi co dinh sach: so phai nam cung cau, gan dung nhan
   while((m=re.exec(t))!==null){seen=true;
    var cl=dhMenhDe1200(t,m.index),kwStart=m.index-cl.start,kwEnd=kwStart+m[0].length;
    var after=cl.text.slice(kwEnd),before=cl.text.slice(0,kwStart);
+   if(/em gái|em trai|chị gái|anh trai|con gái|con trai|chị họ|anh họ|em họ|bố|mẹ|cha|vợ|chồng|sister|brother|daughter|son|mother|father|wife|husband|妹妹|弟弟|姐姐|哥哥|女儿|儿子|母亲|父亲|妻子|丈夫|妈妈|爸爸/i.test(before.slice(-30))){nhiem=true;continue;} /*tuViDuKien1200fix: nguoi than dung truoc nhan (em gai con thue nha het 5 trieu) khong phai chi cua khach, khong lay so sau nhan*/
    var na=dhSoTienCau1200(after);
    if(na&&!nhiemRe.test(na.between)&&!chuaBietRe.test(na.between))return{chi:na.v,ten:ten,seen:true,nhiem:false};
    if(na&&(nhiemRe.test(na.between)||chuaBietRe.test(na.between)))nhiem=true;
@@ -1376,7 +1378,7 @@ function viecSection1841(ctx,scored,ds95,fc95){/*doiD95: nhan la so that de neo 
 }
 
 function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
- if(ctx&&!ctx.young&&ctx.subject==="self"&&String(ctx.viec||"").trim().length>=10){var _chanT1200=dhChan1200(ctx.viec);if(_chanT1200)return{cur:null,txt:_chanT1200,nhip:"giu"};} /*tuViDuKien1200: dung luan theo nam khi nam chua ro/thieu du kien, cho khach tra loi/bo sung*/
+ if(ctx&&!ctx.young&&ctx.subject==="self"&&String(ctx.viec||"").trim().length>=10){var _chanT1200=dhChan1200(ctx.viec);if(_chanT1200){var _langT1200=dhLang1200();return{cur:null,txt:_langT1200==="en"?"I am not reading the ten-year stages by any year here yet; please answer or add what I asked in the matter section above first.":_langT1200==="zh"?"这里我先不按任何一年论十年阶段；请先回答或补上上面事情一节里我问的。":"Phần chặng mười năm ở đây thầy chưa luận theo năm nào; con trả lời/bổ sung điều thầy hỏi ở mục Việc con đang cân nhắc phía trên trước nhé.",nhip:"giu"};}} /*tuViDuKien1200fix: timing chi nhac ngan khi da chan o muc Viec, khong lap nguyen van doan chan trong Dai van*/
  if(ctx&&!ctx.young&&ctx.subject==="self"&&typeof LANG1458!=="undefined"&&LANG1458==="vi"&&!(typeof location!=="undefined"&&location.pathname.indexOf("/cn/")===0)&&dhParse95KyTu(String(ctx.viec||""))){ /*kyTuDaiTren95_0710: nhip loi thuong nhat quan chot tien, khong lap chot/dieu kien/dau/viec/giay*/
   var _age95=ds.chart.lunarAge,_cur95=fc.daiVans.find(function(d){return _age95>=d.fromAge&&_age95<=d.toAge})||null;
   var _nxt95=_cur95?fc.daiVans[fc.daiVans.indexOf(_cur95)+1]||null:null;
@@ -1530,7 +1532,8 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
   deep1902+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+(anDiem1528(ctx,pl.name)?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+esc(txt)+"</p></section>";}); /*tuViDuoi181528*/
  var _han2125=dhHanViec1146(String(ctx.viec||"")); /*tuViDuKien1200: khong lay ngay khai truong/ngay cuoi cung lam han*/
  var _gmv0138=String(ctx.viec||"").toLowerCase().match(/chưa (?:có )?([^,.;+]{3,60}?)(?: và | \+ )([^,.;]{3,60}?)(?:[.,;]| đường a| đường b|$)/i);var _giayV0138=(_gmv0138&&/(giấy|bảng|bản kê|hợp đồng|báo giá|chứng|biên bản|sổ|phép)/.test(_gmv0138[1]+_gmv0138[2]))?(" gồm "+_gmv0138[1].trim()+" và "+_gmv0138[2].trim()):""; /*khachThuLuan0138tuVi*/
- var motViec1902=(viec1902&&viec1902.indexOf("data-dh1200")>=0)?"<section id=\"ls-mot-viec-nen-lam\"><h3>Một việc nên làm</h3><p>Con trả lời/bổ sung đúng điều thầy hỏi ở mục Việc con đang cân nhắc phía trên trước nhé; đủ rõ rồi thầy mới luận tiếp, thầy chưa chốt thay con khi còn thiếu dữ kiện.</p></section>" /*tuViDuKien1200*/
+ var _chanMotViec1200=(ctx&&!ctx.young&&ctx.subject==="self"&&String(ctx.viec||"").trim().length>=10)?dhChan1200(ctx.viec):null; /*tuViDuKien1200fix: nhan dien trang thai chan truc tiep tu dhChan1200, khong dua vao chuoi data-dh1200 trong HTML muc Viec*/
+ var motViec1902=(_chanMotViec1200||(viec1902&&viec1902.indexOf("data-dh1200")>=0))?"<section id=\"ls-mot-viec-nen-lam\"><h3>Một việc nên làm</h3><p>Con trả lời/bổ sung đúng điều thầy hỏi ở mục Việc con đang cân nhắc phía trên trước nhé; đủ rõ rồi thầy mới luận tiếp, thầy chưa chốt thay con khi còn thiếu dữ kiện.</p></section>" /*tuViDuKien1200*/
   :(viec1902&&viec1902.indexOf("data-dh95")>=0)?"<section id=\"ls-mot-viec-nen-lam\"><h3>Một việc nên làm</h3><p>Hôm nay con làm bước một ở mục Việc con đang cân nhắc phía trên, rồi ghi lại điều phía bên kia trả lời. Lá số là nền để cân nhắc, không thay ai quyết định.</p></section>" /*kyTuDaiTren95_0710: khong lap giay/chot/dau*/
   :"<section id=\"ls-mot-viec-nen-lam\"><h3>Một việc nên làm</h3><p>"+(ctx.young?"Người lớn cố định giờ đi ngủ cho bé trong tuần này và giữ đều mỗi tối.":(viec1902?(/góp|hùn|đóng|nộp|đầu tư|vay|ký hợp đồng|chuyển tiền|hợp đồng/.test(String(ctx.viec||"").toLowerCase())?("Trước "+(_han2125||"hạn con phải trả lời")+", con xin bằng văn bản giấy tờ của đường thầy vừa chốt ở trên"+_giayV0138+" cùng điều kiện của đường ấy, rồi tự tính lại số tiền còn lại; chưa đủ giấy tờ kiểm chứng được thì con giữ nguyên chốt, chưa ký và chưa chuyển tiền."):"Con làm đúng việc nhỏ thầy vừa chốt ở mục Việc con đang cân nhắc trong hôm nay, ghi lại kết quả, rồi nhìn lại bằng việc thật trước khi quyết tiếp.") /*tuViLacDe2144*/:(ctx.subject==="self"?"Con chọn một việc nhỏ thuộc phần thuận nhất của con là <b>"+esc(rankPool[0].name.toLowerCase())+"</b>, làm đều trong tuần này và ghi lại kết quả. Làm xong một việc nhỏ rồi mới tính việc lớn tiếp theo.":esc(who)+" chọn một việc nhỏ thuộc phần thuận nhất là <b>"+esc(rankPool[0].name.toLowerCase())+"</b>, làm đều trong tuần này và ghi lại kết quả. Làm xong một việc nhỏ rồi mới tính việc lớn tiếp theo.")))+" Lá số là nền để cân nhắc, không thay ai quyết định, thầy không nói chắc điều gì sẽ xảy ra.</p></section>"; /*tuViThuTu1902 khachThuLuan2125*/
  var timing1900v=timing1900(ds,fc,scored,ctx); /* khachThuLuan1900 */
