@@ -1138,10 +1138,10 @@ function nhaODoiB(text,reply){
   var coc=num(/cọc\s*([\d.,]+)\s*triệu/), traVay=num(/(?:vay[^.;]*?trả|trả góp|trả ngân hàng)\s*([\d.,]+)\s*triệu\s*(?:\/|một|mỗi)?\s*tháng/);
   var thue=num(/thuê(?: tiếp)?\s*([\d.,]+)\s*triệu\s*(?:\/|một|mỗi)?\s*tháng/);
   var giaA=num(/căn hộ\s*([\d.,]+)\s*tỷ/)||num(/giá\s*([\d.,]+)\s*tỷ/);
-  var giaB=0; var mB=s.match(/đông nam[^.;]*?([\d.,]+)\s*tỷ/)||s.match(/căn[^.;]*?giá\s*([\d.,]+)\s*tỷ[^.;]*tháng/); if(mB)giaB=parseFloat(mB[1].replace(",","."));
+  var giaB=0; var segB=(s.split(/đường\s*b\s+là|\bb\s+là\s/)[1]||""); var mB=segB.match(/giá\s*([\d.,]+)\s*tỷ/)||segB.match(/([\d.,]+)\s*tỷ/); if(mB)giaB=parseFloat(mB[1].replace(",","."));/*khachThuLuan1558nhaO: gia B lay trong doan duong B, cam regex huong cung bat gia A*/
   var han=(w.match(/trả lời trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||w.match(/trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||["",""])[1];
   var hanCoc=(w.match(/cọc[^.;]*?trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||["",""])[1];
-  var mBen=w.match(/(anh|chị|em)\s+(\S+)\s+môi giới/i);
+  var mBen=w.match(/(anh|chị|em)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s+môi giới/i);/*khachThuLuan1558nhaO: ten moi gioi hai tu Mai Lan*/
   var ben=mBen?(mBen[1].toLowerCase()+" "+mBen[2].charAt(0).toUpperCase()+mBen[2].slice(1)):"phía môi giới";/*doiC90_2147: ten nguoi viet hoa*/
   var thangCho=(w.match(/tháng\s*(\d{1,2})\/(\d{4})/)||[]);
   if(!coc||!danh)return reply;
@@ -1172,20 +1172,22 @@ if(/khai môn|hao tán|xung khí|^Kiểm chứng:|mất ngủ|Thầy tính bằn
     +(giaA&&giaB?", căn đường B giá "+String(giaB).replace(".",",")+" tỷ, chênh căn đường A "+String(giaA).replace(".",",")+" tỷ là "+fmt((giaB-giaA)*1000)+" triệu":"")
     +(thangThu>0&&thue?", chờ tới tháng "+thangCho[1]+"/"+thangCho[2]+" là khoảng "+thangThu+" tháng thuê, tốn khoảng "+fmt(thangThu*thue)+" triệu tiền thuê":"")+(luong&&thue&&luong>thue?"; riêng tiền cọc "+fmt(coc)+" triệu nếu mất cọc bằng khoảng "+fmt(coc/(luong-thue))+" tháng lương dư đường B":"")+".";/*doiC95: rui ro mat coc dem duoc*/
   var dinh=(function(){var m=w.match(/A\s+là\s+([^.;]+?)[,.;]\s*(?:đường\s*)?B\s+là\s+([^.;]+)/i);/*doiC90_2147: echo du hai duong + huong cua*/return m?(" Con kể rõ: đường A là "+m[1].trim()+", đường B là "+m[2].trim()+"."):"";})();
+  var giay95=(function(){var ds=["giấy chứng nhận quyền sử dụng đất","biên bản thỏa thuận đặt cọc","bản chụp sổ hồng","bản chụp sổ đỏ","hợp đồng cọc mẫu","hợp đồng đặt cọc","sổ hồng","sổ đỏ"];var co=[];ds.forEach(function(g){if(w.toLowerCase().indexOf(g)>=0&&!co.some(function(x){return x.indexOf(g)>=0}))co.push(g)});return co.length?co.join(" và "):"giấy tờ căn hộ";})();/*khachThuLuan1558nhaO: goi ten giay nguyen van khach ke*/
+  var vuong95=[];if(/bếp (?:nằm )?dưới cầu thang/.test(s))vuong95.push("bếp nằm dưới cầu thang");if(/nhà vệ sinh đối diện bếp|vệ sinh đối diện bếp/.test(s))vuong95.push("nhà vệ sinh đối diện bếp");if(/phòng ngủ[^.;]*không có cửa sổ/.test(s))vuong95.push("phòng ngủ chính không có cửa sổ");if(bepDoi)vuong95.push("bếp đối diện cửa chính");/*khachThuLuan1558nhaO: vuong phong thuy dung loi ke*/
   var lyDo=chot==="B"
     ?(bepDoi?"Bếp đối diện cửa chính là chỗ ở hằng ngày con nhìn thấy và đi qua mỗi ngày, sửa lại sau khi ký cọc tốn tiền và khó đổi; căn này chưa đáng để con vội đặt cọc.":"Khoản trả vay mỗi tháng cao hơn tiền thuê đường B khá nhiều, con giữ nhịp thuê tiếp sẽ nhẹ hơn.")
     :"Căn đường A không có chỗ vướng con kể rõ, tiền cọc nằm trong phần con dành, con đi được nếu giấy tờ rõ ràng.";
   var doi=chot==="B"
-    ?"Điều kiện duy nhất làm thầy đổi chốt sang đường A là khi "+moc+" "+ben+" đưa đủ giấy tờ căn hộ, điều khoản hoàn cọc ghi rõ bằng văn bản"+(bepDoi?" và bếp được ngăn cách thật khỏi cửa chính trước khi con ký":"")+"."
-    :"Điều kiện duy nhất làm thầy đổi chốt sang đường B là nếu giấy tờ căn hộ hoặc điều khoản hoàn cọc không rõ "+moc+".";
+    ?"Điều kiện duy nhất làm thầy đổi chốt sang đường A là khi "+moc+" "+ben+" đưa đủ "+giay95+", điều khoản hoàn cọc ghi rõ bằng văn bản"+(bepDoi?" và bếp được ngăn cách thật khỏi cửa chính trước khi con ký":"")+"."
+    :"Điều kiện duy nhất làm thầy đổi chốt sang đường B là nếu "+giay95+" hoặc điều khoản hoàn cọc không rõ "+moc+".";
   var dau=chot==="B"
-    ?"Dấu hiệu luận đúng: "+moc+", "+ben+" vẫn chưa đưa đủ giấy tờ và điều khoản hoàn cọc bằng văn bản"+(bepDoi?", bếp vẫn đối diện cửa chính chưa có cách ngăn cách thật":"")+". Dấu hiệu luận sai: "+moc+" mà giấy tờ đã rõ ràng, điều khoản hoàn cọc ghi đủ"+(bepDoi?" và bếp đã có cách ngăn cách thật":"")+"; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
-    :"Dấu hiệu luận đúng: "+moc+", "+ben+" đưa đủ giấy tờ và điều khoản hoàn cọc bằng văn bản. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng hoặc hạn cọc bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
+    ?"Dấu hiệu luận đúng: "+moc+", "+ben+" vẫn chưa đưa đủ "+giay95+" và điều khoản hoàn cọc bằng văn bản"+(bepDoi?", bếp vẫn đối diện cửa chính chưa có cách ngăn cách thật":"")+". Dấu hiệu luận sai: "+moc+" mà "+giay95+" đã rõ ràng, điều khoản hoàn cọc ghi đủ"+(bepDoi?" và bếp đã có cách ngăn cách thật":"")+"; khi ấy con kể thầy nghe để cân lại đường A, đừng tự ký vội."
+    :"Dấu hiệu luận đúng: "+moc+", "+ben+" đưa đủ "+giay95+" và điều khoản hoàn cọc bằng văn bản. Dấu hiệu luận sai: "+moc+" mà giấy tờ vẫn nói miệng hoặc hạn cọc bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
   var huong95=[];(w.match(/hướng\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)/g)||[]).forEach(function(h){if(huong95.indexOf(h)<0)huong95.push(h);});/*doiC95v2*/
-  var huongTxt95=huong95.length>=2?(" Hướng cửa con kể là "+huong95[0].replace(/^hướng\s+/,"")+", căn đường B "+huong95[1]+"; thầy không chốt chỉ vì hướng cửa, chỗ quyết là bếp so với cửa chính, giấy tờ hoàn cọc và tiền trả vay mỗi tháng."):"";
+  var huongTxt95=huong95.length>=2?(" Hướng cửa con kể là "+huong95[0].replace(/^hướng\s+/,"")+", căn đường B "+huong95[1]+"; thầy không chốt chỉ vì hướng cửa, chỗ quyết là "+(vuong95.length?vuong95.join(", "):"bếp so với cửa chính")+", giấy tờ hoàn cọc và tiền trả vay mỗi tháng."):"";
   var block="\n\nThầy chốt: con chọn đường "+chot+" trước."+dinh+tinh+" "+lyDo+huongTxt95+" "+doi
-    +"\n\nViệc con làm tiếp "+moc+": xin "+ben+" bản giấy tờ căn hộ và điều khoản hoàn cọc, tự đo hướng cửa chính con đi hằng ngày và ghi lại hướng đo được, chụp lại chỗ bếp so với cửa chính để đối chiếu, rồi trả lời một đường cho rõ ràng"+(hanCoc?"; đừng đặt cọc trước ngày "+hanCoc+" khi giấy tờ chưa rõ":"")+". "+dau
-    +"\n\nThầy hỏi con: "+moc+", "+ben+" đã đưa giấy tờ nào bằng văn bản, và điều khoản hoàn cọc ghi ra sao?";/*doiC90_2147*/
+    +"\n\nViệc con làm tiếp "+moc+": xin "+ben+" bản "+giay95+" và điều khoản hoàn cọc, tự đo hướng cửa chính con đi hằng ngày và ghi lại hướng đo được, chụp lại chỗ "+(vuong95.length?vuong95.join(", "):"bếp so với cửa chính")+" để đối chiếu, rồi trả lời một đường cho rõ ràng"+(hanCoc?"; đừng đặt cọc trước ngày "+hanCoc+" khi giấy tờ chưa rõ":"")+". "+dau
+    +" Thầy không phán chắc 100% về hướng nhà hay giá căn sau; chốt này đứng trên giấy tờ, chỗ vướng trong nhà và số tiền con kể."+"\n\nThầy hỏi con: "+moc+", "+ben+" đã đưa giấy tờ nào bằng văn bản, và điều khoản hoàn cọc ghi ra sao?";/*doiC90_2147*/
   r=r.replace(/Thầy dặn con\s+Thầy /g,"Thầy dặn con: thầy ");/*doiC95v2*/
   r=r.replace(/Thầy dặn con\s+Thầy /g,"Thầy dặn con: thầy ").replace(/Thầy dặn con\s+Cố lên/g,"Thầy dặn con: cố lên").replace(/đi đâu cũng gặp người tốt nâng đỡ/g,"mọi việc rõ ràng, hanh thông");/*doiC95v6*/
   if(r.indexOf("Thầy dặn con")>=0)return r.replace("Thầy dặn con",block.trim()+"\n\nThầy dặn con");
