@@ -1,8 +1,417 @@
+/*seoTocDoConLai1123: gop giay.css vao day + mot @import font duy nhat, het chuoi 3 tang*/
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+/* Đồng Hành Tâm Linh — giao diện giấy mực (18/12/2026)
+   Như cuốn sổ của một vị thầy Việt: giấy trắng ngà, mực nâu đen,
+   son đỏ trầm dùng tiết kiệm, kẻ mảnh phân đoạn, gần như không bóng. */
+:root{
+  --giay:#fbf9f4; --giay-2:#f3eee3; --muc:#2b2118; --muc-nhat:#5d5041;
+  --ke:#ddd2bf; --son:#8c2f22; --son-nhat:#f6e3dd;
+}
+html,body{background:var(--giay)!important;color:var(--muc)!important;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif!important;line-height:1.55}
+h1,h2,h3,.brand{font-family:"Lora",Georgia,serif!important;color:var(--muc)!important;
+  letter-spacing:0!important;text-transform:none!important}
+a{color:var(--son)}
+/* bỏ thẻ nổi, viên thuốc, bóng, gradient */
+*{box-shadow:none!important;text-shadow:none!important}
+button,a.btn,.btn,input,select,textarea,dialog,.card,.msg,.stage,section,article{
+  border-radius:7px!important}
+button{font-family:inherit}
+nav a,header button,.chips button,.authBtn,#fontBtn{
+  background:transparent!important;color:var(--muc)!important;
+  border:1px solid var(--ke)!important;border-radius:7px!important;font-weight:500!important}
+nav a:hover,header button:hover,.chips button:hover{border-color:var(--son)!important;color:var(--son)!important}
+.brand small,.note,.privacy{color:var(--muc-nhat)!important}
+.note{text-align:left!important}
+/* sân khấu vị thầy: ảnh thật, khung mảnh như tranh treo */
+.stage{border:1px solid var(--ke);background:var(--giay-2)!important}
+.badge{background:rgba(251,249,244,.92)!important;color:var(--muc)!important;
+  border:1px solid var(--ke);border-radius:4px!important}
+/* lời thoại như ghi chép, kẻ trái thay bong bóng */
+.msg{background:transparent!important;color:var(--muc)!important;padding:4px 0 4px 14px!important}
+.msg.teacher{border-left:3px solid var(--son)}
+.msg.user{border-left:3px solid var(--ke);color:var(--muc-nhat)!important}
+#input,dialog input,input,select,textarea{background:#fff!important;color:var(--muc)!important;
+  border:1px solid var(--ke)!important}
+#send,.primary,button[type=submit]{background:var(--son)!important;color:#fff!important;border:0!important}
+#mic{background:transparent!important;color:var(--muc)!important;border:1px solid var(--ke)!important}
+#mic.rec{background:var(--son-nhat)!important;color:var(--son)!important}
+dialog{background:var(--giay)!important;color:var(--muc)!important;border:1px solid var(--ke)!important}
+dialog button{background:transparent!important;color:var(--muc)!important;border:1px solid var(--ke)!important}
+dialog button.primary{background:var(--son)!important;color:#fff!important}
+#crisis{background:var(--son-nhat)!important;border:1px solid var(--son)!important;color:var(--muc)!important}
+#crisis a{background:var(--son)!important;color:#fff!important;border-radius:7px!important}
+#crisis button{border:1px solid var(--son)!important;color:var(--son)!important;border-radius:7px!important}
+.retry{background:var(--son)!important;color:#fff!important;border-radius:7px!important}
+header{border-bottom:1px solid var(--ke)}
+footer,footer.site{background:transparent!important;color:var(--muc-nhat)!important;border-top:1px solid var(--ke)}
+.card,section.card,article.card{background:transparent!important;border:0!important;border-top:1px solid var(--ke)!important}
+table{border-collapse:collapse}
+th,td{border:1px solid var(--ke)!important;background:transparent!important;color:var(--muc)!important}
+:focus-visible{outline:2px solid var(--son);outline-offset:2px}
+@media (max-width:480px){body{font-size:17px}main{padding-left:16px;padding-right:16px}}
+/* trang lá số */
+.top a,h1,h3,summary{color:var(--muc)!important}
+.sub,.reassure,footer,.dmy label,.hourRow label{color:var(--muc-nhat)!important}
+.reassure{text-align:left!important}
+.card{background:transparent!important;border:0!important;border-top:1px solid var(--ke)!important;padding-left:0!important;padding-right:0!important}
+.dmy input,.hourRow select{border:1px solid var(--ke)!important;background:#fff!important;color:var(--muc)!important}
+.seg{border:1px solid var(--ke)!important;border-radius:7px!important}
+.seg span{background:#fff!important;color:var(--muc-nhat)!important}
+.seg input:checked+span{background:var(--muc)!important;color:var(--giay)!important}
+.bigBtn{background:var(--son)!important;color:#fff!important;border-radius:7px!important;font-weight:700!important}
+.askBtn{background:transparent!important;color:var(--son)!important;border:1px solid var(--son)!important;border-radius:7px!important;text-align:left!important}
+#laSoBox .lsGrid{border:1.5px solid var(--muc)!important;background:#fff!important;color:var(--muc)!important}
+#laSoBox .lsCell{border:1px solid var(--ke)!important}
+#laSoBox .lsMenh{background:var(--son-nhat)!important}
+#laSoBox .lsCenter{background:var(--giay-2)!important;border:1px solid var(--ke)!important}
+#laSoBox .lsHead{color:var(--muc-nhat)!important;border-bottom:1px dotted var(--ke)!important}
+#laSoBox .lsFoot{border-top:1px dotted var(--ke)!important}
+#laSoBox .lsToc a{color:var(--son)!important}
+
+/* trang chủ gọn 18/12: một hàng đầu, thầy hiện ngay, ô kể thấy ngay */
+header{flex-wrap:nowrap!important;padding:8px 14px!important;gap:10px}
+.brand{font-size:16px!important;white-space:nowrap}
+.brand small{display:none!important}
+nav{flex-wrap:nowrap!important;overflow-x:auto;gap:2px!important}
+nav a{border:0!important;padding:10px 8px!important;font-size:15px!important;min-height:48px!important;white-space:nowrap;display:inline-flex;align-items:center}
+.stage{aspect-ratio:4/3.1!important;max-height:40dvh!important}
+#log{flex:none!important;min-height:0!important;padding:10px 2px!important}
+.chips{padding:2px 0 8px!important}
+.chips button{padding:9px 13px!important;font-size:15px!important;min-height:48px!important}
+.composer{position:sticky;bottom:0;background:var(--giay);padding:8px 0}
+#subLinks{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px;border-top:1px solid var(--ke);margin-top:10px}
+#subLinks button{background:transparent!important;border:0!important;color:var(--son)!important;font-size:15px;padding:8px 6px;min-height:48px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dailyCard{border-top:1px solid var(--ke);padding:14px 0 6px;font-size:17px;line-height:1.55}
+.dailyCard p{margin:5px 0!important}
+.dailySub{color:var(--muc-nhat);font-size:15px}
+.dailyBtn{background:transparent!important;color:var(--son)!important;border:1px solid var(--son)!important;border-radius:7px;padding:11px 18px;font-size:16px;font-weight:600;min-height:48px;cursor:pointer;margin-top:8px}
+
+/* nút nói chuyện trực tiếp ngay dưới khung thầy */
+#talkBar{padding:12px 0 4px}
+#talkBtn{width:100%;min-height:64px;font-size:21px;font-weight:700;cursor:pointer;
+  background:var(--son)!important;color:#fff!important;border:0!important;border-radius:7px!important}
+#talkBtn.on{background:var(--muc)!important}
+#talkStatus{margin:9px 0 0;font-size:16px;color:var(--muc);text-align:left}
+#talkLive{margin:4px 0 0;font-size:16px;color:var(--muc-nhat);min-height:24px;text-align:left}
+
+/* trang con 18/12: nút chính son, mục hỏi đáp chạm đủ lớn */
+.btn:not(.ghost):not(.sub){background:var(--son)!important;color:#fff!important;border:0!important}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
+nav.menu a{min-height:52px!important}
+
+/* QT72ob 390px: brand + 3 nav links must fit without clipping
+   (measured: nav needed 212px, had 201px, "Diem" cut off).
+   Touch height stays 48px; shrink brand/padding, no h-scroll. */
+@media (max-width:480px){
+  header{padding:8px 10px!important;gap:6px!important}
+  .brand{font-size:15px!important;min-width:0}
+  nav{gap:0!important;overflow-x:visible!important;flex:none}
+  nav a{padding:10px 6px!important;font-size:14.5px!important;min-height:48px!important}
+}
+
+#talkBar{position:sticky;bottom:0;background:var(--giay,#fbf9f4);z-index:5;padding-bottom:8px}
+
+/* chan trang trang con: link cham du 48px tren dien thoai */
+footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
+
+/* trang chu gon 18/12 11:56: chi vai phan chinh tren mat dau */
+#talkBar{position:static!important;padding:12px 0 2px!important}
+#talkLive:empty,#voiceNote:empty{display:none!important}
+#log{padding:8px 2px!important}
+.chips[hidden]{display:none!important}
+.quickRow{display:flex!important;gap:0!important;flex-wrap:nowrap!important;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin-top:12px;padding:0!important}
+.quickRow>*{flex:1;min-height:52px;display:inline-flex!important;align-items:center;justify-content:center;text-align:center;background:transparent!important;border:0!important;color:var(--muc)!important;font-size:15.5px;font-weight:600;padding:8px 4px!important;cursor:pointer;text-decoration:none!important}
+.quickRow>*+*{border-left:1px solid var(--ke)!important}
+.quickRow #birthBtn{color:var(--son)!important}
+.moreBox{border-bottom:1px solid var(--ke)}
+.moreBox summary{min-height:52px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600;color:var(--muc-nhat);cursor:pointer;list-style:none}
+.moreBox summary::-webkit-details-marker{display:none}
+.moreLinks{display:flex;flex-wrap:wrap;gap:2px 14px;padding:2px 0 6px}
+.moreLinks button,.moreLinks a{background:transparent!important;border:0!important;color:var(--son)!important;font-size:15.5px;min-height:48px;display:inline-flex;align-items:center;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.moreBox .note{padding:2px 0 12px!important;font-size:14px}
+#todayBox .dailyCard{border-top:0;padding:10px 0 4px}
+@media (max-width:480px){.stage{max-height:36dvh!important}.quickRow>*{font-size:14.5px}}
+
+
+/* thanh duoi dien thoai giay muc 18/12: bo nen den lech trang con */
+@media (max-width:820px){
+ .dh-bottomnav{background:var(--giay,#fbf9f4)!important;border-top:1px solid var(--ke,#ddd2bf)!important;box-shadow:none!important}
+ .dh-bottomnav a{color:var(--muc-nhat,#6b5d4f)!important;border-radius:8px!important;font-size:13px!important}
+ .dh-bottomnav a.dh-on{background:#f3ead9!important;color:var(--son,#8c2f22)!important}
+ .dh-bottomnav a.dh-on svg{color:var(--son,#8c2f22)!important}
+}
+
+/* khung vi thay 18/12 15:34: video doc 720x1124, khung ngang cu cat mat dau.
+   Khung dung gan ti le video, neo tren de tron toc bui/mat/rau/than tren. */
+.stage{aspect-ratio:4/4.55!important;width:min(100%,430px,calc(54dvh*0.879))!important;max-height:54dvh!important;margin:0 auto!important}
+.stage video,.stage img{object-fit:cover!important;object-position:50% 6%!important}
+@media (max-width:480px){.stage{width:min(100%,calc(50dvh*0.879))!important;max-height:50dvh!important}}
+
+/* KHAN mobile 20:17 18/12: mot man hinh dien thoai thay du thay + nut noi
+   + loi thoai + o ke, khong cuon tim nut. Lich su dai cuon trong khung loi,
+   khong day o ke xuong cuoi trang. Ban phim mo thi khung thay thu nho. */
+@media (max-width:640px){
+  body.homeApp{height:var(--vvh,100dvh);overflow:hidden}
+  body.homeApp header{flex:none;padding:6px 12px!important}
+  body.homeApp main{flex:1;min-height:0;padding:0 12px calc(6px + env(safe-area-inset-bottom))}
+  body.homeApp .stage{width:min(100%,calc(29dvh*0.879))!important;max-height:29dvh!important;flex:none}
+  body.homeApp #talkBar{flex:none;padding:8px 0 0!important}
+  body.homeApp #talkBtn{min-height:58px;font-size:20px}
+  body.homeApp #talkStatus{font-size:15px;margin-top:6px}
+  body.homeApp #talkLive{font-size:15px;min-height:0}
+  body.homeApp #log{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 2px!important}
+  body.homeApp .msg{font-size:17px}
+  body.homeApp .composer{flex:none;position:static;padding:6px 0 2px}
+  body.homeApp #input{min-height:52px;font-size:17px;padding:12px}
+  body.homeApp .big{width:52px;height:52px}
+  body.homeApp .quickRow{flex:none;margin-top:6px}
+  body.homeApp .quickRow>*{min-height:46px;font-size:14.5px}
+  body.homeApp .moreBox{flex:none}
+  body.homeApp .moreBox summary{min-height:42px}
+  body.homeApp #todayBox{flex:none;max-height:30dvh;overflow-y:auto}
+  body.homeApp #crisis{flex:none;max-height:38dvh;overflow-y:auto;margin:8px 0}
+  body.homeApp.kb .stage{width:min(100%,calc(15dvh*0.879))!important;max-height:15dvh!important}
+  body.homeApp.kb .quickRow,body.homeApp.kb .moreBox,body.homeApp.kb #talkStatus{display:none!important}
+  body.homeApp dialog{max-height:92dvh;overflow-y:auto}
+}
+
+/* KHAN mobile trang con 20:17: rule header/nav trang chu ro sang trang con
+   lam chan trang tai-khoan bi cat, menu ep mot hang, nhan thanh day tran. */
+html{scroll-padding-bottom:96px}
+body:not(.homeApp) header{flex-wrap:wrap!important}
+body:not(.homeApp) nav{flex-wrap:wrap!important;overflow-x:visible!important}
+body:not(.homeApp) nav a{white-space:normal!important}
+body:not(.homeApp) .brand{white-space:normal!important}
+footer.site nav,footer nav{flex-wrap:wrap!important}
+.dh-bottomnav a{padding:5px 2px!important;white-space:normal!important;font-size:12px!important;line-height:1.25}
+dialog .row{position:sticky;bottom:0;background:var(--giay);padding:10px 0 2px}
+#birthDlg input{min-width:0;flex:1}
+/* 19/12 thay lenh: la so vua man hinh dien thoai, khong cuon ngang */
+@media (max-width:640px){
+  #laSoBox{overflow-x:visible}
+  #laSoBox .lsGrid{min-width:0;width:100%}
+}
+
+/* mobile-toi-2152 18/12: viewport-fit=cover + vung an toan iPhone, nut cham >=48 */
+@media (max-width:820px){
+ body:not(.homeApp){padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ .dh-bottomnav{padding-left:calc(4px + env(safe-area-inset-left))!important;padding-right:calc(4px + env(safe-area-inset-right))!important}
+ .dh-bottomnav a{min-height:52px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center}
+}
+@media (max-width:640px){
+ body.homeApp main{padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}
+ body.homeApp .quickRow>*{min-height:48px}
+ body.homeApp .moreBox summary{min-height:48px}
+ body.homeApp #talkStatus,body.homeApp #talkLive{font-size:16px}
+ body.homeApp #replayBtn{min-height:52px;font-size:17px;width:100%}
+}
+
+/* KHAN 04:56 19/12: thay bao mobile do, khong keo len xuong duoc.
+   Nguyen nhan: body.homeApp height co dinh + overflow:hidden khoa cuon trang.
+   Nay trang cuon tu nhien, loi thoai cuon trong khung, o ke dinh day. */
+@media (max-width:640px){
+  html,body{overflow-x:hidden;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
+  body.homeApp{height:auto!important;min-height:var(--vvh,100dvh);overflow:visible!important;touch-action:pan-y}
+  body.homeApp main{flex:none;min-height:0}
+  body.homeApp .stage,body.homeApp .stage video,body.homeApp .stage img{touch-action:pan-y}
+  body.homeApp #log{flex:none;min-height:120px;max-height:36dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+  body.homeApp .composer{position:sticky;bottom:0;z-index:20;background:var(--giay,#fbf9f4);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  body.homeApp #todayBox,body.homeApp #crisis{max-height:none;overflow:visible}
+}
+
+/* KHAN 05:06 19/12: chu noi dung bai viet gan trang tren nen kem.
+   Nguyen nhan: ui.css lop toi dat p,li{color:var(--dh-ink)} gan trang,
+   giay muc chi doi nen + tieu de nen doan van tiep nen khong doc duoc.
+   Chot tuong phan muc tren giay cho moi doan van/danh sach trang con. */
+main p,main li,article p,article li,section p,section li,main td,main th,
+.card p,.card li,.cta p,footer p{color:var(--muc)!important}
+main .meta,main .note,main small,.meta,.note{color:var(--muc-nhat)!important}
+main a{color:var(--son)}
+/* Menu day trang chu nhu trang bai viet (thay gui anh 05:06): 5 muc,
+   giay muc, vung an toan iPhone, khong che o ke/nut noi. */
+.dh-bottomnav{display:none}
+@media (max-width:820px){
+  .dh-bottomnav{display:grid;grid-template-columns:repeat(5,1fr);
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:var(--giay,#fbf9f4)!important;border-top:1px solid var(--ke,#ddd2bf)!important;
+    padding:6px calc(4px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left))}
+  .dh-bottomnav a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:56px;padding:5px 2px;border:0!important;border-radius:8px!important;
+    color:var(--muc-nhat,#5d5041)!important;text-decoration:none!important;
+    font-size:12.5px!important;font-weight:600;line-height:1.2;text-align:center;white-space:normal!important}
+  .dh-bottomnav a svg{width:23px;height:23px;flex:0 0 auto}
+  .dh-bottomnav a.dh-on{background:#f3ead9!important;color:var(--son,#8c2f22)!important}
+  body.homeApp{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  body.homeApp .composer{bottom:calc(68px + env(safe-area-inset-bottom))!important}
+  body.homeApp.kb .dh-bottomnav{display:none!important}
+  body.homeApp.kb{padding-bottom:0}
+  body.homeApp.kb .composer{bottom:0!important}
+}
+
+/* QT72qg 19/12: tuong phan ho loi trang con/bai viet + ban phim an menu day moi trang. */
+main .sub,main .desc,main .muted,main .hint,main label,main summary,main blockquote,main figcaption,main details,.libcard p,.jitem small,.que small,.trust,.trust li,.invite,.packCard .per{color:var(--muc-nhat,#5d5041)!important}
+main blockquote,main details,main summary,main label{color:var(--muc,#2b2118)!important}
+input::placeholder,textarea::placeholder{color:#6b5d4f!important;opacity:1}
+.dh-top{background:var(--giay,#fbf9f4)!important;color:var(--muc,#2b2118)!important;border:1px solid var(--ke,#ddd2bf)!important}
+@media (max-width:820px){body.kb .dh-bottomnav{display:none!important}body.kb{padding-bottom:0!important}}
+
+/* 19/12 05:40 thay: bo Bai viet trung + Them, trang chu gon; khung tron dau */
+body.homeApp .quickRow{margin-top:10px}
+body.homeApp .stage video,body.homeApp .stage img{object-position:50% 0!important;transform-origin:50% 0}
+body.homeApp .stage img.still.on{animation-name:kenburnsTop}
+@keyframes kenburnsTop{from{transform:scale(1)}to{transform:scale(1.03)}}
+@media (max-width:640px){
+  body.homeApp .stage{width:min(100%,calc(34dvh*0.879))!important;max-height:34dvh!important}
+  body.homeApp.kb .stage{width:min(100%,calc(18dvh*0.879))!important;max-height:18dvh!important}
+  body.homeApp header button{min-height:48px}
+}
+
+/* Hoi dong 19/12 06:19: ngon ngu chuyen dong 3D dong nhat toan site.
+   Cung mot nhip: vao trang mo dan len, the noi nhe, nut nhan xuong,
+   menu day kinh mo, chuyen trang muot (View Transitions neu may ho tro).
+   Giam chuyen dong: dung yen het. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:dhOut .28s ease both}
+::view-transition-new(root){animation:dhIn .38s cubic-bezier(.22,.8,.3,1) both}
+@keyframes dhOut{to{opacity:0;transform:translateY(-8px)}}
+@keyframes dhIn{from{opacity:0;transform:translateY(14px)}}
+:root{--dh-ease:cubic-bezier(.22,.8,.3,1);--dh-shadow:0 14px 34px rgba(43,33,24,.16)}
+main section,main article,main .card,main .libcard{animation:dhRise .55s var(--dh-ease) both}
+@keyframes dhRise{from{opacity:0;transform:translateY(16px)}}
+/*kiemKhach1222-1118: tieu de + the chia se ro ngay khi tai, khong mo dan*/
+main section:has(h1),main article:has(h1),main section:has([data-dh-share]),main article:has([data-dh-share]){animation:none!important}
+
+main .card,main .libcard,main .que,main .packCard{transition:transform .25s var(--dh-ease),box-shadow .25s var(--dh-ease);transform-style:preserve-3d}
+@media (hover:hover){main .card:hover,main .libcard:hover,main .que:hover{transform:translateY(-4px) rotateX(2deg);box-shadow:var(--dh-shadow)}}
+main button,main .btn,main a.btn{transition:transform .16s ease,box-shadow .16s ease}
+main button:active,main .btn:active{transform:translateY(2px) scale(.99)}
+.dh-bottomnav{background:rgba(251,249,244,.88)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 -10px 30px rgba(43,33,24,.12)}
+.dh-bottomnav a{transition:transform .2s var(--dh-ease),background .2s ease}
+.dh-bottomnav a:active{transform:scale(.94)}
+.dh-bottomnav a.dh-on svg{transform:translateY(-2px)}
+.dh-bottomnav a svg{transition:transform .25s var(--dh-ease)}
+@media (prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root),main section,main article,main .card,main .libcard{animation:none!important}
+ main .card,main .libcard,main button,.dh-bottomnav a{transition:none!important}
+}
+
+/* ==== 19/12 06:26 thay: lam lai toan website chuan 3D dong nhat ====
+   Son mai den + vang + son do tren nen giay kem doc ro. The co chieu
+   sau that (bong do, vien vang manh, bo goc lon), nut son noi, menu
+   day kinh son mai. Canh 3D that: Three.js MIT tu host (assets/dh3d.js). */
+:root{--vang:#c99b4a;--vang-nhat:#e8cf9f;--son-mai:#211510;--son-mai-2:#2e1d12;
+  --dh-shadow:0 16px 38px rgba(43,26,12,.18),0 3px 10px rgba(43,26,12,.10)}
+html,body{background:linear-gradient(180deg,#f7f1e3,#fbf9f4 240px)!important}
+*{box-shadow:revert}
+h1{font-size:clamp(28px,7vw,40px)!important;line-height:1.22!important}
+h1::after{content:"";display:block;width:64px;height:3px;margin-top:12px;border-radius:2px;
+  background:linear-gradient(90deg,var(--son),var(--vang))}
+h2{line-height:1.3}
+header.site,header.dh-top{background:linear-gradient(180deg,var(--son-mai-2),var(--son-mai))!important;
+  color:#f3dfae!important;border-bottom:1px solid rgba(201,155,74,.45)!important;
+  box-shadow:0 10px 28px rgba(23,15,10,.28)}
+header.site .brand,header.site nav a,header.site .authBtn{color:#f3dfae!important}
+header.site nav a{border-color:rgba(232,207,159,.35)!important;background:rgba(255,240,210,.06)!important}
+main .card,main section.card,main .libcard,main .que,main .packCard,.cta{
+  background:linear-gradient(180deg,#fffdf6,#faf3e2)!important;
+  border:1px solid #e3d3ae!important;border-radius:18px!important;
+  box-shadow:var(--dh-shadow);padding:20px 18px!important}
+button,.btn,a.btn{border-radius:14px!important}
+main button[type=submit],main .primary,#talkBtn{
+  background:linear-gradient(180deg,#a83a26,#7c2415)!important;color:#fff!important;border:0!important;
+  box-shadow:0 12px 26px rgba(124,36,21,.38),inset 0 1px 0 rgba(255,220,180,.4)!important;font-weight:700}
+input,select,textarea{border-radius:14px!important;border:1.5px solid #d8c49a!important;
+  background:#fffdf6!important;box-shadow:inset 0 2px 6px rgba(43,26,12,.07)}
+input:focus,select:focus,textarea:focus{border-color:var(--vang)!important;outline:2px solid rgba(201,155,74,.35)}
+.stage{border-radius:22px!important;border:1px solid rgba(201,155,74,.55)!important;
+  box-shadow:0 22px 48px rgba(23,15,10,.35)!important}
+.dh-hero{border-radius:20px;overflow:hidden;margin:4px 0 20px;
+  background:radial-gradient(90% 90% at 50% 25%,rgba(217,169,79,.28),transparent 62%),
+  linear-gradient(#2b1a10,#170f0a);
+  border:1px solid rgba(201,155,74,.5);box-shadow:0 20px 44px rgba(23,15,10,.32)}
+.dh-hero canvas{display:block;width:100%;height:230px}
+.dh-bottomnav{background:rgba(33,21,16,.92)!important;backdrop-filter:blur(16px) saturate(1.25);
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);
+  border-top:1px solid rgba(201,155,74,.45)!important;box-shadow:0 -14px 34px rgba(23,15,10,.35)!important}
+.dh-bottomnav a{color:#d8c39a!important}
+.dh-bottomnav a.dh-on{color:#f3dfae!important}
+.dh-bottomnav a.dh-on svg{color:var(--vang-nhat)}
+footer.site{background:linear-gradient(180deg,var(--son-mai-2),var(--son-mai))!important;
+  color:#d8c39a!important;border-top:1px solid rgba(201,155,74,.45)!important}
+footer.site .brand,footer.site nav.foot a{color:#f3dfae!important}
+footer.site p{color:#cbb58d!important}
+table{border-radius:14px;overflow:hidden;box-shadow:var(--dh-shadow)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* sua loi eye-check 06:34: chu vang tren son mai, menu day/footer doc ro */
+#xamBox h1,#xamBox h2{color:#f3dfae!important}
+#xamBox .xamSub{color:#e6d3ab!important}
+#xamBox h1,#xamBox h2::after{margin-left:auto;margin-right:auto}
+.dh-bottomnav a.dh-on{background:rgba(201,155,74,.20)!important;color:#f7e8c9!important;border-radius:14px}
+footer.site a,footer a{color:#e8cf9f!important}
+header.site a{color:#f3dfae!important}
+
+/* 19/12 07:04 hoi dong 3D: son mai dong nhat, the noi 3D, canh song */
+main{perspective:1200px}
+main .card,main .libcard,main .que,main .packCard,.dh-hero,.stage{
+  transform-style:preserve-3d;will-change:transform;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%)}
+.dh-hero{position:relative}
+.dh-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(10,5,2,.45));
+  border-radius:inherit}
+#xamScene{position:relative}
+#xamScene::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(115% 85% at 50% 12%,transparent 58%,rgba(10,5,2,.38))}
+.dh-bottomnav a{transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s}
+.dh-bottomnav a:active{transform:translateY(2px) scale(.96)}
+.dh-bottomnav a.dh-on{box-shadow:inset 0 1px 0 rgba(255,232,190,.35),0 8px 20px rgba(0,0,0,.28)}
+button,.btn,a.btn{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .25s,filter .25s}
+@media (hover:hover){button:hover,.btn:hover{filter:brightness(1.06)}}
+html.dh-reduced main .card,html.dh-reduced .dh-hero{transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  main .card,main .libcard,main .que,.dh-hero,.stage{transform:none!important;will-change:auto}
+  .dh-bottomnav a,button,.btn{transition:none!important}
+}
+
+/* P0 tuong phan hoi dong 3D 19/12: component toi cu lo tren nen kem */
+.balanceNum,.earn a{color:var(--muc,#2b2118)!important}
+.streak,.balanceRow .lbl{color:var(--muc-nhat,#5d5041)!important}
+.week span{background:#f3ead9!important;color:var(--muc,#2b2118)!important}
+.btn.ghost{color:var(--son,#8c2f22)!important;background:transparent!important;
+  border:1.5px solid var(--son,#8c2f22)!important}
+nav.menu #fontBtn,nav.menu #langSel{color:#f3dfae!important;background:rgba(255,240,210,.08)!important}
+#navAsk{color:#f3dfae!important}
+.jitem,.shareCard,.modeCard,.dh-card,.methodCard,details,nav.toc{
+  background:linear-gradient(180deg,#fffdf6,#faf3e2)!important;color:var(--muc,#2b2118)!important;
+  border:1px solid #e3d3ae!important;border-radius:18px!important;box-shadow:var(--dh-shadow)}
+:root{color-scheme:light}
+
+/* 19/12 12:57 thay: ma khoi phuc chu toi nen toi khong xem duoc.
+   main p ep mau muc !important de len chu kem inline cua hop nen toi.
+   Chot: hop/ma nen toi chu kem ro, nut tren nen toi chu kem. */
+.shareCode,#recoveryOnce p,#recoveryOnce b{color:#ffe9a8!important}
+#recoveryOnce .btn{background:#d9a94f!important;color:#241b12!important}
+#recoveryOnce .ghost{background:transparent!important;color:#f5efe4!important;border:2px solid #f5efe4!important}
+main .dh-dark,main .dh-dark p,main .dh-dark li,main .dh-dark b,main .dh-dark span{color:#f5efe4!important}
+button:disabled{opacity:.75}
+
+/* 19/12 13:00 thay: khung xem them kho xem, luan cuon trong khung hep.
+   Bo khung cuon long: loi thoai/luan chay toan trang, chu ro lon. */
+body.homeApp #log,#log{max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important}
+body.homeApp #todayBox,body.homeApp #crisis{max-height:none!important;overflow:visible!important}
+#log .msg,#xamResult .xamRead,.fuAnswer{font-size:18px!important;line-height:1.75!important}
+
+/* kiem-khach padding: menu day khong che noi dung cuoi trang */
+@media(max-width:820px){body{padding-bottom:92px}}
+
+/*kiemKhach1222-1708: in ket qua khong menu day/dau trang/chia se de noi dung*/
+@media print{.dh-bottomnav,.dh-top,nav.bottom,[data-dh-share]{display:none!important}body{padding-bottom:0!important;background:#fff!important}}
+
+/* --- quy tac rieng trang bai (cu) --- */
 /* Đồng Hành Tâm Linh — giấy mực cho trang bài viết (18/12/2026)
    Nạp giay.css rồi gỡ khung navy/vàng cũ của bài viết.
    Gộp vào giay.css khi tab Đồng Hành rảnh tay. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
-@import url('giay.css?v=20261223kiemKhach1223-0448');/*kiemKhach1223-0448*/
 header.site{background:var(--giay)!important;color:var(--muc)!important;
   border-bottom:1px solid var(--ke);padding:10px 16px}
 header.site .brand{color:var(--muc)!important;font-size:19px}

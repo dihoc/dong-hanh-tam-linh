@@ -1,7 +1,7 @@
 /* daiTu1840 — Đại tu giao diện theo chương trình mẫu 19/12/2026 (LLL-VN-Mau-giao-dien.pdf)
    Giấy #FFFBF3 · mực #173831 · hành động #A33E22 · Lora tiêu đề, Inter nội dung
    Thân bài 17–18px · vùng bấm ≥48px · máy tính ≥1024 hai cột, bài dài một cột đọc */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+/*seoTocDoConLai1123: font Inter+Lora nap qua @import gop o giay.css (offline nap link truc tiep), bo @import trung*/
 :root{
   --dt-giay:#FFFBF3; --dt-giay2:#F7F0E1; --dt-muc:#173831; --dt-muc-nhat:#4E6259;
   --dt-son:#A33E22; --dt-son-dam:#86311A; --dt-ke:#E4D9C4; --dt-the:#FFFFFF;

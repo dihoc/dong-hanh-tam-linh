@@ -1,7 +1,7 @@
 /* Đồng Hành Tâm Linh — giao diện giấy mực (18/12/2026)
    Như cuốn sổ của một vị thầy Việt: giấy trắng ngà, mực nâu đen,
    son đỏ trầm dùng tiết kiệm, kẻ mảnh phân đoạn, gần như không bóng. */
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');/*seoTocDoConLai1123: mot @import font duy nhat cho giay+dai-tu, bo trung Lora*/
 :root{
   --giay:#fbf9f4; --giay-2:#f3eee3; --muc:#2b2118; --muc-nhat:#5d5041;
   --ke:#ddd2bf; --son:#8c2f22; --son-nhat:#f6e3dd;
