@@ -573,7 +573,7 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
   lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ mười hai tháng "+tenChi+" và số hứa "+huaNhan+(huaMotLanDu?" một lần nhận đủ là hoàn đủ vốn":" hoàn vốn trong khoảng "+fmt(hoanVon)+" tháng")+", nên đường A đi được; con chỉ chuyển tiền sau khi đối chiếu đủ phần ghi điều đã hứa ở dưới."
    :quaNua?"Khoản này đã quá nửa tiền con dành ("+fmt(tyLe)+"%), một lần xuống tiền là con mất phần đệm lớn nhất của mình; việc có thuận cũng không bù được chỗ này, nên thầy giữ con ở đường B."
    :thieuDu?"Tiền còn lại sau khi xuống tiền chưa đủ mười hai tháng "+tenChi+", nhà con chưa có đệm an toàn để mạo hiểm, nên thầy giữ con ở đường B."
-   :hoanDai?"Số hứa "+huaNhan+" quá nhỏ so với khoản con bỏ ra, tiền của con nằm lâu mới hoàn vốn, phần rủi ro dồn về phía con, nên thầy giữ con ở đường B."
+   :hoanDai?"Tiền hứa chia phải chờ lâu mới hoàn vốn, chưa phải tiền đã có trong tay, phần rủi ro dồn về phía con, nên thầy giữ con ở đường B."/*khachThuLuan1358chonNgayV3*/
    :"Số con kể chưa đủ chắc để xuống tiền lúc này, con giữ tiền và chờ phần ghi điều đã hứa rõ hơn, nên thầy giữ con ở đường B.";
  }
  var p1="Thầy chốt: con chọn đường "+chot+" trước"+(defChot?" ("+defChot+")":"")+". "+echo+tinh+" "+lyDo
@@ -671,7 +671,7 @@ function dhAssertNLB95(text,ctx){
  }
  if(ctx.kind==="lich"||ctx.kind==="chon"){
   if(/ngày bình/.test(x))v.push("lich-nhan-ngay-binh");
-  if((_mp.match(/xét riêng việc ký kết/g)||[]).length<2)v.push("lich-thieu-hop-viec-hai-ngay");
+  if((_mp.match(/xét riêng việc /g)||[]).length<2)v.push("lich-thieu-hop-viec-hai-ngay");
   if((_mp.match(/xét tuổi của con/g)||[]).length<2)v.push("lich-thieu-tuoi-hai-ngay");
   x.split(/(?<=[.!?])\s+/).forEach(function(s){if(/không đẹp|tránh việc lớn/.test(s)&&/hợp việc ký/.test(s)&&s.indexOf("xét riêng")<0&&s.indexOf("ở lớp")<0)v.push("lich-nhan-chong-lop");});/*khachThuLuan1358chonNgay*/
   var _mocRe=/(?:chỉ đủ sau ngày|đủ sau ngày) (\d{1,2})\/(\d{1,2})\/(\d{4}), chậm nhất ngày (\d{1,2})\/(\d{1,2})\/(\d{4})/g,_mm;
@@ -723,21 +723,21 @@ function dhNLBPara95(kind,c,extra){
     gio:x.why.filter(function(y){return /giờ tốt ban ngày|giờ kiêng ban ngày/.test(y);}).map(function(y){return dhSach95NLB(y).replace(/giấy tờ/g,"phần giấy");})};
   }
   function depScore(s){return (s.dep?2:0)+(s.ky?-1:0)+(s.hop?1:0)+(s.khongHop?-1:0)+(s.tuoiHop?1:0)+(s.tuoiXung?-1:0);}
-  function moNgay(x,tenDuong){var s=sig(x);
+  function moNgay(x,tenDuong){var s=sig(x);var _vm=String((c&&c.story)||"").match(/Việc:\s*([^.]+)\./);var _vv=(_vm?_vm[1]:"").toLowerCase();var tenViec=/ký|hợp đồng/.test(_vv)?"ký kết, đặt cọc":/động thổ|xây/.test(_vv)?"động thổ, xây dựng":/khai trương|mở hàng/.test(_vv)?"khai trương, mở hàng":/cưới|hôn/.test(_vv)?"cưới hỏi":/nhập trạch|về nhà/.test(_vv)?"nhập trạch":/xuất hành|đi xa/.test(_vv)?"xuất hành":"việc con chọn";/*khachThuLuan1358chonNgayV3*/
    var chung=s.dep?(s.ky?"đẹp cho việc lớn nhưng gặp ngày nên tránh việc lớn":"đẹp cho việc lớn, không gặp ngày nên tránh việc lớn")
     :(s.ky?"không đẹp cho việc lớn, lại gặp ngày nên tránh việc lớn":"không đẹp cho việc lớn, không gặp ngày nên tránh việc lớn");
-   var viecRieng=s.hop?"hợp việc ký kết, đặt cọc":s.khongHop?"không hợp việc ký kết, đặt cọc":"không hợp riêng cũng không cản riêng việc ký kết, đặt cọc";
+   var viecRieng=s.hop?"hợp việc "+tenViec:s.khongHop?"không hợp việc "+tenViec:"không hợp riêng cũng không cản riêng việc "+tenViec;/*khachThuLuan1358chonNgayV3*/
    var tuoiRieng=s.tuoiXung?"tuổi của con cần lưu ý với ngày "+x.ngay+", việc lớn càng phải chắc phần giấy":s.tuoiHop?"tuổi của con hợp với ngày "+x.ngay+" theo lịch cũ":"tuổi của con không hợp riêng cũng không cần lưu ý riêng với ngày "+x.ngay;
-   var gop=(s.dep&&!s.ky&&s.hop)?"gộp ba lớp lại, ngày này thuận cho việc ký khi phần giấy đã đủ"
-    :(s.dep&&s.khongHop)?"gộp ba lớp lại, ngày này đẹp nói chung nhưng không thuận riêng việc ký, thầy không lấy cái đẹp nói chung thay cho việc ký"
-    :(s.dep&&s.ky)?"gộp ba lớp lại, ngày này đẹp nói chung nhưng gặp ngày nên tránh việc lớn, chỉ ký khi phần giấy đã đủ rõ, không vội vì ngày đẹp"
-    :(!s.dep&&s.hop)?"gộp ba lớp lại, ngày này chỉ dùng để ký khi phần giấy đã đủ rõ, không phải ngày để vội ký vì ngày"
-    :(!s.dep&&s.khongHop)?"gộp ba lớp lại, ngày này không thuận cho việc ký, con giữ việc nhẹ và chắc phần giấy"
-    :s.dep?"gộp ba lớp lại, ngày này đẹp nói chung, việc ký chỉ quyết khi phần giấy đủ rõ"
-    :"gộp ba lớp lại, ngày này không đẹp nói chung nhưng cũng không cản riêng việc ký, phần giấy đủ rõ mới quyết được";
+   var gop=(s.dep&&!s.ky&&s.hop)?"gộp ba lớp lại, ngày này thuận cho việc "+tenViec+" khi phần giấy đã đủ"
+    :(s.dep&&s.khongHop)?"gộp ba lớp lại, ngày này đẹp nói chung nhưng không thuận riêng việc "+tenViec+", thầy không lấy cái đẹp nói chung thay cho việc "+tenViec+""
+    :(s.dep&&s.ky)?"gộp ba lớp lại, ngày này đẹp nói chung nhưng gặp ngày nên tránh việc lớn, chỉ làm việc "+tenViec+" khi phần giấy đã đủ rõ, không vội vì ngày đẹp"
+    :(!s.dep&&s.hop)?"gộp ba lớp lại, ngày này chỉ dùng cho việc "+tenViec+" khi phần giấy đã đủ rõ, không phải ngày để vội vì ngày"
+    :(!s.dep&&s.khongHop)?"gộp ba lớp lại, ngày này không thuận cho việc "+tenViec+", con giữ việc nhẹ và chắc phần giấy"
+    :s.dep?"gộp ba lớp lại, ngày này đẹp nói chung, việc "+tenViec+" chỉ quyết khi phần giấy đủ rõ"
+    :"gộp ba lớp lại, ngày này không đẹp nói chung nhưng cũng không cản riêng việc "+tenViec+", phần giấy đủ rõ mới quyết được";
    gop=gop.replace("gộp ba lớp lại,","gộp ba lớp lại cho ngày "+x.ngay+",")
      +(s.tuoiHop?", riêng phần tuổi thì nghiêng về ngày này":s.tuoiXung?", riêng phần tuổi thì phải lưu ý ở ngày này":", riêng phần tuổi thì không nghiêng về ngày này");
-   return {txt:"Ngày "+tenDuong+" "+x.ngay+": xét ngày nói chung theo lịch cũ, ngày này "+chung+"; xét riêng việc ký kết, đặt cọc, ngày này "+viecRieng+"; xét tuổi của con với ngày này, "+tuoiRieng+"; "+gop+".",s:s,score:depScore(s)};
+   return {txt:"Ngày "+tenDuong+" "+x.ngay+": xét ngày nói chung theo lịch cũ, ngày này "+chung+"; xét riêng việc "+tenViec+", ngày này "+viecRieng+"; xét tuổi của con với ngày này, "+tuoiRieng+"; "+gop+".",s:s,score:depScore(s)};
   }
   var pick=c.chot==="A"?A:B,other=c.chot==="A"?B:A;
   var mPick=moNgay(pick,"thầy chốt (đường "+c.chot+")"),mOther=moNgay(other,"còn lại (đường "+(c.chot==="A"?"B":"A")+")");
@@ -745,8 +745,8 @@ function dhNLBPara95(kind,c,extra){
   var gioTxt=mPick.s.gio.length?" Ngày thầy chốt có "+mPick.s.gio.join("; ")+".":"";
   var giamTxt=c.gop>c.muc?" và khoản tiền đã giảm còn không quá "+fmt(c.muc)+" triệu":"";
   var mocTxt=c.chot==="A"
-   ?"Ba mốc phần giấy con tự đếm được theo thứ tự ngày thật: phần giấy đã gọi tên ở thẻ chốt đủ chậm nhất ngày "+A.ngay+" thì con ký ngày ấy trong giờ tốt ban ngày; phần giấy chỉ đủ sau ngày "+A.ngay+", chậm nhất ngày "+B.ngay+" thì con ký ngày dự phòng "+B.ngay+"; qua ngày "+B.ngay+" phần giấy vẫn chưa đủ thì con chưa ký cả hai ngày, trả lời "+ben+" trước ngày "+han+" xin lùi hoặc hủy và giữ nguyên tiền."
-   :"Ba mốc phần giấy con tự đếm được theo thứ tự ngày thật: phần giấy đã gọi tên ở thẻ chốt đủ"+giamTxt+" chậm nhất ngày "+A.ngay+" thì con kể thầy nghe để cân lại ký ngày "+A.ngay+", chưa tự ký một mình; tới ngày "+A.ngay+" chưa đủ mà tới ngày "+B.ngay+" phần giấy và khoản tiền cùng về mức thầy tính thì con ký ngày thầy chốt "+B.ngay+"; qua ngày "+B.ngay+" phần giấy hoặc khoản tiền vẫn chưa về mức thầy tính thì con chưa ký cả hai ngày, trả lời "+ben+" trước ngày "+han+" xin lùi hoặc hủy và giữ nguyên tiền.";
+   ?"Ba mốc phần giấy con tự đếm được theo thứ tự ngày thật: phần giấy đã gọi tên ở trên đủ chậm nhất ngày "+A.ngay+" thì con ký ngày ấy trong giờ tốt ban ngày; phần giấy chỉ đủ sau ngày "+A.ngay+", chậm nhất ngày "+B.ngay+" thì con ký ngày dự phòng "+B.ngay+"; qua ngày "+B.ngay+" phần giấy vẫn chưa đủ thì con chưa ký cả hai ngày, trả lời "+ben+" trước ngày "+han+" xin lùi hoặc hủy và giữ nguyên tiền."
+   :"Ba mốc phần giấy con tự đếm được theo thứ tự ngày thật: phần giấy đã gọi tên ở trên đủ"+giamTxt+" chậm nhất ngày "+A.ngay+" thì con kể thầy nghe để cân lại ký ngày "+A.ngay+", chưa tự ký một mình; tới ngày "+A.ngay+" chưa đủ mà tới ngày "+B.ngay+" phần giấy và khoản tiền cùng về mức thầy tính thì con ký ngày thầy chốt "+B.ngay+"; qua ngày "+B.ngay+" phần giấy hoặc khoản tiền vẫn chưa về mức thầy tính thì con chưa ký cả hai ngày, trả lời "+ben+" trước ngày "+han+" xin lùi hoặc hủy và giữ nguyên tiền.";
   /*hoiChonTren95v2_0838: cau nghieng noi dung lop chenh, cam dep hon khi ca hai ngay khong dep*/
   var sp=mPick.s,so=mOther.s;
   function lopHon(a,b){var p=[];
@@ -846,12 +846,12 @@ function dhNLBPara95(kind,c,extra){
   var tho=q.tho?dhDichSacNLB95(q.tho):"";
   var nghieng=(q.hang==="Thượng"&&c.chot==="B")||(q.hang==="Hạ"&&c.chot==="A");
   var chieu=q.hang==="Thượng"
-   ?(c.chot==="A"?"Quẻ ở "+hangTxt+" ủng hộ đường A đúng bằng phần số đã tính: khoản "+fmt(c.gop)+" triệu còn chừa dự phòng "+fmt(c.conLai)+" triệu đủ khoảng "+fmt(c.thangDu)+" tháng "+c.tenChi+", và chiều thuận ấy chỉ thành tiền thật khi "+ben+" đưa đủ phần giấy đã gọi tên ở thẻ chốt trước ngày "+han+"."
+   ?(c.chot==="A"?"Quẻ ở "+hangTxt+" ủng hộ đường A đúng bằng phần số đã tính: khoản "+fmt(c.gop)+" triệu còn chừa dự phòng "+fmt(c.conLai)+" triệu đủ khoảng "+fmt(c.thangDu)+" tháng "+c.tenChi+", và chiều thuận ấy chỉ thành tiền thật khi "+ben+" đưa đủ phần giấy đã gọi tên ở trên trước ngày "+han+"."
      :"Quẻ ở "+hangTxt+" là phía ủng hộ việc này về lâu dài, nhưng một mình hạng quẻ không đổi được chốt B: khoản "+fmt(c.gop)+" triệu đã quá mức an toàn "+fmt(c.muc)+" triệu, chỉ khi khoản tiền và phần giấy cùng về mức thầy đã tính trước ngày "+han+" thầy mới cân lại đường A.")
    :q.hang==="Hạ"
    ?(c.chot==="B"?"Quẻ ở "+hangTxt+" cùng chiều với chốt B: chưa phải lúc xuống khoản "+fmt(c.gop)+" triệu khi phần giấy "+ben+" phải đưa còn chưa đủ, con giữ dự phòng "+fmt(c.conLai)+" triệu và chờ dấu rõ trước ngày "+han+"."
      :"Quẻ ở "+hangTxt+" là phía cản đường A, thầy nói thẳng phần cản ấy: số tiền con kể còn an toàn nên chốt vẫn theo "+neo+", nhưng con chỉ đi khi phần giấy đủ rõ trước ngày "+han+", thiếu một món là dừng.")
-   :"Quẻ ở "+hangTxt+" là thế nửa thuận: việc "+c.viec+" chỉ đi khi điều kiện thật rõ ràng, khoản "+fmt(c.gop)+" triệu so với khoản dành "+fmt(c.danh)+" triệu và hạn ngày "+han+" là chỗ con đối chiếu, "+ben+" đưa đủ phần giấy đã gọi tên ở thẻ chốt thì nghĩa quẻ mới đứng được.";
+   :"Quẻ ở "+hangTxt+" là thế nửa thuận: việc "+c.viec+" chỉ đi khi điều kiện thật rõ ràng, khoản "+fmt(c.gop)+" triệu so với khoản dành "+fmt(c.danh)+" triệu và hạn ngày "+han+" là chỗ con đối chiếu, "+ben+" đưa đủ phần giấy đã gọi tên ở trên thì nghĩa quẻ mới đứng được.";
   var para="Dấu hiệu quẻ tra thầy soi riêng cho "+(ten||"con")+": quẻ số "+q.so+" — "+q.ten+", "+hangTxt+", đúng số con vừa tra trong bảng 100 quẻ. "
    +(hinh?"Hình quẻ nói: "+hinh+" ":"")
    +(tho?"Một câu thơ của quẻ là “"+tho+"”; thầy không đọc câu thơ thành lời hứa kết quả, thầy đọc nó là điều kiện của việc "+c.viec+" cùng "+ben+": "+(c.chot==="A"?"đi đường A chỉ khi phần ghi điều đã hứa rõ ba mục và khoản tiền giữ đúng "+fmt(c.gop)+" triệu, không bị đòi tăng quá "+fmt(c.muc)+" triệu.":"giữ tiền đường B cho tới khi khoản tiền và phần giấy cùng về mức thầy đã tính, lúc ấy mới cân lại đường A.")+" ":"")
@@ -977,9 +977,9 @@ function dhCardNLB95Html(r){
    if(["Định","Thành","Chấp","Khai"].indexOf(truc)>=0)why.push("ngày này hợp việc ký kết, đặt cọc theo lịch cũ");
    if(["Phá","Nguy","Bế"].indexOf(truc)>=0)why.push("ngày này không hợp việc ký kết, đặt cọc theo lịch cũ");
    var gio=HD95[chi%6];
-   var tot=gio.filter(function(c){var s=(c*2+23)%24;return s>=7&&s<=17;});
+   var tot=gio.filter(function(c){var s=(c*2+23)%24;return s>=7&&s<17;});
    var kieng=[0,1,2,3,4,5,6,7,8,9,10,11].filter(function(c){return gio.indexOf(c)<0;})
-    .filter(function(c){var s=(c*2+23)%24;return s>=7&&s<=17;});
+    .filter(function(c){var s=(c*2+23)%24;return s>=7&&s<17;});
    function gioTxt(a){return a.map(function(c){var s=(c*2+23)%24;return s+"h–"+((s+2)%24)+"h";}).join(", ");}
    if(tot.length)why.push(tot.length+" giờ tốt ban ngày ("+gioTxt(tot)+") để con ký và đối chiếu phần giấy trong giờ làm việc");
    if(kieng.length)why.push("giờ kiêng ban ngày ("+gioTxt(kieng)+") con tránh ký và chuyển tiền trong các giờ ấy");
