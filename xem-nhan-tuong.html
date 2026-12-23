@@ -677,11 +677,11 @@ function renderReading(){
 }
 function loginBox(q){
  var box=document.getElementById("palmFuBox");
- try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"face",ts:Date.now()}));}catch(e){}/*kiemKhach1140*/
+ try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"face",lang:(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi"),ctx:"fu-page:"+location.pathname,ts:Date.now()/*riengTu1141*/}));}catch(e){}/*kiemKhach1140*/
  var old=document.querySelector("#palmFu .palmLogin");
  if(old){old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
  box.innerHTML='<div class="palmLogin"><p><b>Đăng nhập để hỏi thêm</b></p>'
-  +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. Câu hỏi của con thầy giữ nguyên ở đây.</p>'
+  +'<p>Con đăng nhập rồi hỏi thầy tiếp nhé. Khách mới được tặng 30 điểm, hỏi thêm mỗi lượt 10 điểm. '+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?"Con đã bật Không lưu nên thầy không lưu câu hỏi này, đăng nhập xong con ghi lại giúp thầy nhé.":"Câu hỏi của con thầy giữ nguyên ở đây.";}catch(e){return "Câu hỏi của con thầy giữ nguyên ở đây.";}})()+'</p>'/*riengTu1141*/
   +'<a href="tai-khoan.html">Đăng nhập</a>'
   +'<a class="alt" href="tai-khoan.html?dang=ky">Đăng ký mới · tặng 30 điểm</a></div>';
  box.scrollIntoView({behavior:"smooth",block:"center"});
@@ -731,17 +731,23 @@ function sendAsk(q){
  var hist=[{role:"user",text:"Con vừa gửi ảnh khuôn mặt nhờ thầy xem."},
   {role:"model",text:readingText()},{role:"user",text:q}];
  var _ca1328=new AbortController();var _ta1328=setTimeout(function(){_ca1328.abort();},35000);/*kiemKhach1328: hoi them cho 35s, het han thu lai cung ma khong tru trung*/
+ function _busyFu1141(){/*hoiThemBan1141: ban/du phong/mang treo -> giu cau + nut Thu lai dung ma luot cu, khong bao xong gia*/
+  box.innerHTML='<p class="palmMsg1345" aria-live="polite">Thầy đang bận xem cho nhiều người con ạ, lượt này thầy chưa luận thật cho con được. Câu hỏi của con thầy giữ nguyên ở trên. Thầy chưa xác nhận được lượt này đã trừ điểm hay chưa, nên con bấm Thử lại giúp thầy nhé: hệ thống dùng đúng mã lượt cũ để đối chiếu, không tạo lượt mới, không trừ hai lần cho cùng một lượt.</p>'
+   +'<button class="palmBtn" id="palmFuRetry1141" type="button" style="margin-top:12px;min-height:52px">Thử lại lượt này</button>';
+  var _rb1141=document.getElementById("palmFuRetry1141");
+  if(_rb1141)_rb1141.addEventListener("click",function(){
+   var _pa1141=document.getElementById("palmAsk");
+   if(_pa1141&&_pa1141.value.trim()!==q){box.innerHTML='<p class="palmNote">Con vừa sửa câu hỏi nên thầy đã bỏ nút thử lại của câu cũ, chưa gửi gì thêm đâu. Con bấm Hỏi thầy thêm để thầy xác nhận đúng câu mới nhé.</p>';return;}
+   sendAsk(q);});
+  box.scrollIntoView({behavior:"smooth",block:"center"});}
  fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+tkS2048},/*kiemKhach2048*/
   body:JSON.stringify({history:hist,followupRef:fuRef})})
  .then(function(r){return r.json().then(function(d){clearTimeout(_ta1328);return{s:r.status,d:d}})})
  .then(function(x){
   fuBusy=false;
   if(token()!==tkS2048){box.innerHTML='<p class="palmNote">Con vừa đổi tài khoản nên thầy không hiện câu trả lời của tài khoản trước ở đây. Con đăng nhập lại tài khoản trước rồi hỏi thầy tiếp nhé.</p>';return}/*kiemKhach2048: dap an/so du tai khoan cu khong hien cho tai khoan moi*/
-  if(x.d&&x.d.ok&&x.d.fallback){/*tarotDiem1121Boi: hoi them du phong khong phai tra loi that - giu ma luot+cau hoi, nut Thu lai cung luot khong tru hai lan*/
-    box.innerHTML='<p class="palmMsg1345" aria-live="polite">Thầy đang bận xem cho nhiều người con ạ, nên câu này thầy chưa trả lời thật cho con được. Câu hỏi của con thầy giữ nguyên, con chờ ít phút rồi bấm Thử lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p><button class="palmBtn" id="palmFuRetry1121Boi" type="button" style="margin-top:12px;min-height:52px">Thử lại · không trừ trùng</button>';
-    var _frBoi=document.getElementById("palmFuRetry1121Boi");if(_frBoi)_frBoi.addEventListener("click",function(){sendAsk(q);});
-    box.scrollIntoView({behavior:"smooth",block:"center"});return;}
-   if(x.d&&x.d.ok&&x.d.text){
+  if(x.d&&x.d.ok&&x.d.fallback){_busyFu1141();return;}/*hoiThemBan1141+tarotDiem1121Boi: du phong chua luan that, giu ma luot+cau, nut Thu lai cung luot*/
+   if(x.d&&x.d.ok&&!x.d.fallback/*hoiThemBan1141*/&&typeof x.d.text==="string"&&x.d.text.trim()){
    var charged=x.d.charged||0;var _bal1538=soDiem1538(x.d.balance);/*kiemKhach1538*/
    box.innerHTML='<div class="palmAns">'+x.d.text.split(/\n+/).filter(Boolean).map(function(y){return '<p>'+esc(y)+'</p>';}).join("")
     +'<p class="palmNote">'+(charged?"Đã trừ 10 điểm.":"Lượt này không trừ thêm điểm.")+(_bal1538===null?"":" Con còn "+_bal1538+" điểm.")/*kiemKhach1538*/+'</p></div>';
@@ -752,7 +758,7 @@ function sendAsk(q){
   }
   if(x.s===401){loginBox(q);return}
   if(x.d&&x.d.error==="insufficient"){var _b1538=soDiem1538(x.d.balance);/*kiemKhach1538*/box.innerHTML='<div class="palmLogin"><p>'+(_b1538===null?"Con chưa đủ điểm cho một lượt hỏi thêm.":"Con đang còn "+_b1538+" điểm, chưa đủ một lượt hỏi thêm.")+' Con vào mục Điểm nhận điểm miễn phí nhé.</p><a href="diem.html">Nhận điểm miễn phí</a></div>';return}
-  box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy chưa trả lời được, con bấm Hỏi thầy thêm lại giúp thầy nhé. Thử lại cùng lượt này không trừ điểm hai lần.</p>';
+  _busyFu1141();/*hoiThemBan1141*/
  })
  .catch(function(){clearTimeout(_ta1328);fuBusy=false;
   box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->Thầy đang bận xem cho nhiều người con ạ. Con chờ ít phút rồi bấm Hỏi thầy thêm lại giúp thầy nhé, thử lại cùng lượt này không trừ điểm hai lần.</p>'});/*fixToanBo2121*/
@@ -762,8 +768,7 @@ try{
  if(saved){reading=chuanLuan1538(JSON.parse(saved));/*kiemKhach1538*/if(reading){renderReading();try{if(sessionStorage.getItem("dhtl_face_reading_old1637"))danhDauLuanCu1637();}catch(e){}}/*chiTayAnhMo1637*/else try{sessionStorage.removeItem("dhtl_face_reading")}catch(e){}}
  var pend=localStorage.getItem("dhtl_fu_pending");
  if(pend&&reading){var a=document.getElementById("palmAsk"),_pq="";
-  try{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="face"&&_pj.q&&Date.now()-(_pj.ts||0)<86400000)_pq=_pj.q;}
-  catch(e){_pq=pend;}/*kiemKhach1140: cau cho cu dang tho van dung, JSON cua cong cu khac khong in ra*/
+  try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="face"&&_pj.q&&_pj.lang===(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi")&&_pj.ctx==="fu-page:"+location.pathname&&_pj.ts&&Date.now()-_pj.ts<86400000)_pq=_pj.q;}}catch(e){_pq="";}/*riengTu1141: cau cho chi mo dung tieng/trang, Khong luu khong mo, ban tho cu khong in*//*kiemKhach1140: cau cho cu dang tho van dung, JSON cua cong cu khac khong in ra*/
   if(a&&_pq)a.value=_pq}
 }catch(e){}
 })();
@@ -779,7 +784,7 @@ try{
 <script src="ui.js?v=20261223admin0639" data-base="" defer></script>
 
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261223riengTu0919" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
+<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261223gop1141" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),sex=document.getElementById("palmSex");if(!need||!go)return;
 function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length&&go.dataset.imgReady1637==="1",coSex=sex&&sex.value;var msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người/.test(msg.textContent||"");need.textContent=ban&&coAnh?"Ảnh của con vẫn sẵn sàng rồi, thầy đang bận xem cho nhiều người. Con chờ hết giây trên nút rồi bấm xem lại giúp thầy nhé, chưa trừ điểm đâu.":(coAnh)?"Ảnh của con sẵn sàng rồi. Con bấm nút xem ngay trên dòng này giúp thầy nhé.":"Con chỉ cần chọn ảnh khuôn mặt giúp thầy nhé, xong nút xem ngay trên dòng này sẽ mở cho con bấm. Ô phần muốn xem kỹ và ô nam hay nữ con để trống cũng được.";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});
