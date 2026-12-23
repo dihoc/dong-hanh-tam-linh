@@ -297,11 +297,11 @@ function renderReading(){
 }
 function loginBox(q){
  var box=document.getElementById("palmFuBox");
- try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"face",ts:Date.now()}));}catch(e){}/*kiemKhach1140*/
+ try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"face",lang:(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi"),ctx:"fu-page:"+location.pathname,ts:Date.now()/*riengTu1141*/}));}catch(e){}/*kiemKhach1140*/
  var old=document.querySelector("#palmFu .palmLogin");
  if(old){old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
  box.innerHTML='<div class="palmLogin"><p><b>Log in to ask more</b></p>'
-  +'<p>Please log in and then ask the teacher again. New members receive 30 welcome points; each follow-up question is 10 points. Your question is kept here as it is.</p>'
+  +'<p>Please log in and then ask the teacher again. New members receive 30 welcome points; each follow-up question is 10 points. '+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?"You turned on Do not save, so the teacher has not kept this question; after signing in, please write it again.":"Your question is kept here exactly as you wrote it.";}catch(e){return "Your question is kept here exactly as you wrote it.";}})()+'</p>'/*riengTu1141*/
   +'<a href="/en/tai-khoan.html">Log in</a>'
   +'<a class="alt" href="/en/tai-khoan.html?dang=ky">Register as new · 30 welcome points</a></div>';
  box.scrollIntoView({behavior:"smooth",block:"center"});
@@ -351,17 +351,23 @@ function sendAsk(q){
  var hist=[{role:"user",text:"I have just sent a photo of my face for the teacher to read."},
   {role:"model",text:readingText()},{role:"user",text:q}];
  var _ca1328=new AbortController();var _ta1328=setTimeout(function(){_ca1328.abort();},35000);/*kiemKhach1328: hoi them cho 35s, het han thu lai cung ma khong tru trung*/
+ function _busyFu1141(){/*hoiThemBan1141: ban/du phong/mang treo -> giu cau + nut Thu lai dung ma luot cu, khong bao xong gia*/
+  box.innerHTML='<p class="palmMsg1345" aria-live="polite">The teacher is busy reading for many people right now, so this follow-up has not really been answered yet. '+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?"You turned on Do not save, so the teacher has not kept this question; after signing in, please write it again.":"Your question is kept here exactly as you wrote it.";}catch(e){return "Your question is kept here exactly as you wrote it.";}})()+'</p>'/*riengTu1141*/
+   +'<button class="palmBtn" id="palmFuRetry1141" type="button" style="margin-top:12px;min-height:52px">Try this question again</button>';
+  var _rb1141=document.getElementById("palmFuRetry1141");
+  if(_rb1141)_rb1141.addEventListener("click",function(){
+   var _pa1141=document.getElementById("palmAsk");
+   if(_pa1141&&_pa1141.value.trim()!==q){box.innerHTML='<p class="palmNote">You have just edited your question, so the teacher has cleared the retry button for the old question and nothing more has been sent. Please tap Ask the teacher more to confirm the new question.</p>';return;}
+   sendAsk(q);});
+  box.scrollIntoView({behavior:"smooth",block:"center"});}
  fetch(API+"/agent",{method:"POST",signal:_ca1328.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+tkS2048},/*kiemKhach2048*/
   body:JSON.stringify({history:hist,followupRef:fuRef})})
  .then(function(r){return r.json().then(function(d){clearTimeout(_ta1328);return{s:r.status,d:d}})})
  .then(function(x){
   fuBusy=false;
   if(token()!==tkS2048){box.innerHTML='<p class="palmNote">You have just changed account, so the teacher will not show the previous account’s answer here. Please log back into the previous account and ask again.</p>';return}/*kiemKhach2048: dap an/so du tai khoan cu khong hien cho tai khoan moi*/
-  if(x.d&&x.d.ok&&x.d.fallback){/*tarotDiem1121Boi: hoi them du phong khong phai tra loi that - giu ma luot+cau hoi, nut Thu lai cung luot khong tru hai lan*/
-    box.innerHTML='<p class="palmMsg1345" aria-live="polite">The teacher is busy reading for many people right now, so this question has not really been answered yet. Your question is kept exactly as it is. Please wait a few minutes and tap Try again; retrying this same question will not charge points twice.</p><button class="palmBtn" id="palmFuRetry1121Boi" type="button" style="margin-top:12px;min-height:52px">Try again · no double charge</button>';
-    var _frBoi=document.getElementById("palmFuRetry1121Boi");if(_frBoi)_frBoi.addEventListener("click",function(){sendAsk(q);});
-    box.scrollIntoView({behavior:"smooth",block:"center"});return;}
-   if(x.d&&x.d.ok&&x.d.text){
+  if(x.d&&x.d.ok&&x.d.fallback){_busyFu1141();return;}/*hoiThemBan1141+tarotDiem1121Boi: du phong chua luan that, giu ma luot+cau, nut Thu lai cung luot*/
+   if(x.d&&x.d.ok&&!x.d.fallback/*hoiThemBan1141*/&&typeof x.d.text==="string"&&x.d.text.trim()){
    var charged=x.d.charged||0;var _bal1538=soDiem1538(x.d.balance);/*kiemKhach1538*/
    box.innerHTML='<div class="palmAns">'+x.d.text.split(/\n+/).filter(Boolean).map(function(y){return '<p>'+esc(y)+'</p>';}).join("")
     +'<p class="palmNote">'+(charged?"10 points have been charged.":"No further points were charged for this question.")+(_bal1538===null?"":" You have "+_bal1538+" points left.")/*kiemKhach1538*/+'</p></div>';
@@ -372,7 +378,7 @@ function sendAsk(q){
   }
   if(x.s===401){loginBox(q);return}
   if(x.d&&x.d.error==="insufficient"){var _b1538=soDiem1538(x.d.balance);/*kiemKhach1538*/box.innerHTML='<div class="palmLogin"><p>'+(_b1538===null?"You do not have enough points for a follow-up question yet.":"You have "+_b1538+" points, not yet enough for a follow-up question.")+' Go to Points to collect free points.</p><a href="/en/diem.html">Get free points</a>';return}
-  box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->The teacher could not answer yet. Please tap Ask the teacher more again; retrying this same question will not charge points twice.</p>';
+  _busyFu1141();/*hoiThemBan1141*/
  })
  .catch(function(){clearTimeout(_ta1328);fuBusy=false;
   box.innerHTML='<p class="palmMsg1345" aria-live="polite"><!--kiemKhach1345-->The teacher is busy reading for many people right now. Please wait a few minutes and tap Ask the teacher more again; retrying this same question will not charge points twice.</p>'});/*fixToanBo2121*/
@@ -382,8 +388,7 @@ try{
  if(saved){reading=chuanLuan1538(JSON.parse(saved));/*kiemKhach1538*/if(reading){renderReading();try{if(sessionStorage.getItem("dhtl_face_reading_old1637"))danhDauLuanCu1637();}catch(e){}}/*chiTayAnhMo1637*/else try{sessionStorage.removeItem("dhtl_face_reading")}catch(e){}}
  var pend=localStorage.getItem("dhtl_fu_pending");
  if(pend&&reading){var a=document.getElementById("palmAsk"),_pq="";
-  try{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="face"&&_pj.q&&Date.now()-(_pj.ts||0)<86400000)_pq=_pj.q;}
-  catch(e){_pq=pend;}/*kiemKhach1140: cau cho cu dang tho van dung, JSON cua cong cu khac khong in ra*/
+  try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else{var _pj=JSON.parse(pend);if(_pj&&_pj.kind==="face"&&_pj.q&&_pj.lang===(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi")&&_pj.ctx==="fu-page:"+location.pathname&&_pj.ts&&Date.now()-_pj.ts<86400000)_pq=_pj.q;}}catch(e){_pq="";}/*riengTu1141: cau cho chi mo dung tieng/trang, Khong luu khong mo, ban tho cu khong in*//*kiemKhach1140: cau cho cu dang tho van dung, JSON cua cong cu khac khong in ra*/
   if(a&&_pq)a.value=_pq}
 }catch(e){}
 })();
@@ -399,7 +404,7 @@ try{
 <script src="../ui.js?v=20261223admin0639" data-base="" defer></script>
 
 <!--enWorld-i18n--><script>(function(){var sc=document.createElement("script");sc.src="../i18n.js?v=20261223riengTu0919";document.body.appendChild(sc)})();</script>
-<script src="../assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="../dai-tu.js?v=20261223riengTu0919" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
+<script src="../assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="../dai-tu.js?v=20261223gop1141" defer></script><script>/*kiemKhach0814: loi nhac khuon mat cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile"),sex=document.getElementById("palmSex");if(!need||!go)return;
 function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length&&go.dataset.imgReady1637==="1",coSex=sex&&sex.value;var msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người|teacher is busy/i.test(msg.textContent||"");need.textContent=ban&&coAnh?"Your photo is still ready; the teacher is busy with many people. Please wait for the seconds on the button to finish, then tap view again. No points were deducted.":(coAnh)?"Your photo is ready. Please tap the view button just above this line.":"You only need to choose a photo of your face; then the view button just above this line will open for you. The part to look at closely and the male-or-female box may both be left blank.";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});
