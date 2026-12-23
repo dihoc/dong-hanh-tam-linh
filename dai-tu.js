@@ -291,7 +291,7 @@ document.addEventListener("click",function(ev){
 })();
 
 ;(function(){/*kiemKhach1222-0658: khach bat giam chuyen dong thi cuon thang, khong cuon muot gay chong mat*/try{if(window.__dhGiamCuon0658)return;window.__dhGiamCuon0658=1;var mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");if(!mq)return;var gocEl=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(o){if(mq.matches&&o&&typeof o==="object"&&o.behavior==="smooth"){o=Object.assign({},o,{behavior:"auto"});}return gocEl.call(this,o);};["scrollTo","scrollBy"].forEach(function(ten){var goc=window[ten];window[ten]=function(o){if(mq.matches&&o&&typeof o==="object"&&o.behavior==="smooth"){o=Object.assign({},o,{behavior:"auto"});return goc.call(window,o);}return goc.apply(window,arguments);};});}catch(e){}})();
-/*nhaLichBangTren95_0754: the tat dinh Nha o/phong thuy + Lich am + Bang tra 100 que A/B tien tieng Viet phia trang (dai-tu.js dung chung) - ap ho the >95 da dat: calc du gom chi co dinh, giay nguyen van gach noi x5 dieu kien/dau dung/dau sai/viec/cau hoi, ten/viec/ben kia/han neo than, dau hieu mo hinh loi thuong soi dung ca cam thuat ngu/marker/gan tam ly, khong echo cat/bia moc, mot chot, dieu kien B so moi, hai duong tinh lai, dung mot cau khong chac 100% + dong AI, assert render. Khong A/B tien/phu dinh tien giu duong cu; hoi-thay.html khong sua (CLAIM 0458), nha o qua hook nhaODoiB trong dai-tu.js.*/
+/*nhaLichV2_0810: vong 2 sua dung loi Checker 23/12 (Nha 95/95 moc-dau 14, Lich 94/88, Bang tra DAT 96/96 khong sua noi dung bang): nha dau dung dung ba muc nha + dau sai ca B them bep ngan cach that, assert ba muc/bep o dieu kien/dau dung/dau sai; lich ba moc/viec/dieu kien theo thu tu thoi gian that ca chot B ngay du phong som hon ngay chot (du giay+giam cham nhat ngay A can lai A, chua du ky ngay B khi giay du cham nhat B, qua B tra loi truoc han xin lui/huy), nhan ngay mot lop nhat quan xet chung/xet rieng viec ky/xet tuoi ca hai ngay + gop ba lop, cau ngay dep chi khi ngay con lai that dep hon (depScore), assert moc nguoc/nhan chong/cau ngay dep khuon. Nen: nhaLichBangTren95_0754: the tat dinh Nha o/phong thuy + Lich am + Bang tra 100 que A/B tien tieng Viet phia trang (dai-tu.js dung chung) - ap ho the >95 da dat: calc du gom chi co dinh, giay nguyen van gach noi x5 dieu kien/dau dung/dau sai/viec/cau hoi, ten/viec/ben kia/han neo than, dau hieu mo hinh loi thuong soi dung ca cam thuat ngu/marker/gan tam ly, khong echo cat/bia moc, mot chot, dieu kien B so moi, hai duong tinh lai, dung mot cau khong chac 100% + dong AI, assert render. Khong A/B tien/phu dinh tien giu duong cu; hoi-thay.html khong sua (CLAIM 0458), nha o qua hook nhaODoiB trong dai-tu.js.*/
 function dhBoPhuDinhTien95NLB(s){/*watchdogPhuDinh0512: phu dinh tien chi ap cho y/cau chua no, khong ap ca doan; y sau hoi ro gop von van tinh tien*/
  s=String(s||"");
  var negRe=/(không|đừng|chẳng|chớ)(\s+(muốn|cần|thích))?\s+(bàn|nói|hỏi|nhắc|đề cập|tư vấn|luận|xem|kể|thảo luận)[^.;!?]{0,18}?(tiền bạc|tài chính|góp vốn|góp tiền|đầu tư|học phí|chuyển tiền|ký hợp đồng|tiền|vốn)/i;
@@ -512,6 +512,25 @@ function dhAssertNLB95(text,ctx){
  if(ctx.kind==="bang"&&(_mp.indexOf("quẻ số")<0||_mp.indexOf("hạng")<0))v.push("bang-thieu-que-hang");
  if(ctx.nhipNghieng&&/khớp chốt/.test(x))v.push("nhip-nguoc-ma-khop-chot");
  if(ctx.nhipNghieng&&x.indexOf("không lấy nhịp")<0&&x.indexOf("chốt vẫn theo")<0&&x.indexOf("không lấy ngày đẹp đổi chốt")<0&&x.indexOf("không đổi được chốt")<0&&x.indexOf("không chốt chỉ vì hướng")<0)v.push("nhip-nguoc-thieu-noi-thang");
+ if(ctx.kind==="nha"){
+  [["dieu-kien",_dk],["dau-dung",_dd],["dau-sai",_ds]].forEach(function(pr){
+   ["số tiền cọc","hoàn cọc nếu vay không duyệt","đường rút lui"].forEach(function(muc){
+    if(pr[1].indexOf(muc)<0)v.push("nha-ba-muc-thieu:"+pr[0]+":"+muc);});
+   if(ctx.nhaBep&&pr[1].indexOf("ngăn cách thật")<0)v.push("nha-bep-thieu:"+pr[0]);});
+  if(/thời hạn trả/.test(_dd+_ds))v.push("nha-dau-thoi-han-tra");
+ }
+ if(ctx.kind==="lich"){
+  if(/ngày bình/.test(x))v.push("lich-nhan-ngay-binh");
+  if((_mp.match(/xét riêng việc ký kết/g)||[]).length<2)v.push("lich-thieu-hop-viec-hai-ngay");
+  if((_mp.match(/xét tuổi của con/g)||[]).length<2)v.push("lich-thieu-tuoi-hai-ngay");
+  x.split(/(?<=[.!?])\s+/).forEach(function(s){if(/không đẹp|tránh việc lớn/.test(s)&&/hợp việc ký/.test(s)&&s.indexOf("xét riêng")<0)v.push("lich-nhan-chong-lop");});
+  var _mocRe=/(?:chỉ đủ sau ngày|đủ sau ngày) (\d{1,2})\/(\d{1,2})\/(\d{4}), chậm nhất ngày (\d{1,2})\/(\d{1,2})\/(\d{4})/g,_mm;
+  while((_mm=_mocRe.exec(x))!==null){
+   var _d1=new Date(+_mm[3],+_mm[2]-1,+_mm[1]),_d2=new Date(+_mm[6],+_mm[5]-1,+_mm[4]);
+   if(_d2<=_d1)v.push("lich-moc-nguoc-thoi-gian");}
+  if(x.indexOf("không lấy ngày đẹp đổi chốt")>=0&&!(ctx.depOther>ctx.depPick))v.push("lich-cau-ngay-dep-khuon");
+  if(ctx.depOther>ctx.depPick&&x.indexOf("không lấy ngày đẹp đổi chốt")<0)v.push("lich-nghieng-thieu-noi-thang");
+ }
  return v;
 }
 function dhNeo95(c){return "khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu, phần dự phòng còn lại "+c.fmt(c.conLai)+" triệu"+(c.thangDu?" đủ khoảng "+c.fmt(c.thangDu)+" tháng "+c.tenChi:"")+", phía "+c.ben+(c.han?" và hạn ngày "+c.han:" và hạn con phải trả lời");}
@@ -533,26 +552,52 @@ function dhNLBPara95(kind,c,extra){
   var bepTxt=n.bepDoi?"bếp đối diện cửa chính, ngay lối con đi vào nhà mỗi ngày":n.bepLech?"bếp lệch khỏi cửa chính, không chặn lối con đi vào nhà mỗi ngày":"chỗ bếp con kể không chặn cửa chính";
   var cauThang=/cầu thang ngay sau cửa/i.test(c.matter)?" Cầu thang ngay sau cửa là chỗ con bước qua mỗi ngày, nhà ở thật sẽ chật lối vào hơn lời giới thiệu.":/cầu thang ở cuối nhà/i.test(c.matter)?" Cầu thang ở cuối nhà giữ lối vào thông thoáng, phần này ủng hộ việc ở thật hằng ngày.":"";
   var ung=c.chot==="A"
-   ?"Dấu hiệu nhà ở ủng hộ chốt A ở đúng chỗ này: cửa chính hướng "+huong+" là hướng con đi hằng ngày, "+bepTxt+", và tiền cọc "+fmt(c.gop)+" triệu còn chừa dự phòng "+fmt(c.conLai)+" triệu đủ khoảng "+fmt(c.thangDu)+" tháng chi cố định; phía cản chốt A là phần giấy "+ben+" phải đưa còn chưa đủ rõ trước ngày "+han+", nên con chỉ ký khi phần ấy rõ."
-   :"Dấu hiệu nhà ở cản chốt A ở đúng chỗ này: "+bepTxt+", tiền cọc "+fmt(c.gop)+" triệu đã quá mức an toàn "+fmt(c.muc)+" triệu thầy vừa tính và dự phòng sau cọc chỉ còn "+fmt(c.conLai)+" triệu; phía ủng hộ việc chờ là đường B thuê tiếp"+(huongB?" hướng "+huongB:"")+" giữ phần dư mỗi tháng "+(n.duB?fmt(n.duB)+" triệu ":"")+"cho con, thầy không chốt chỉ vì hướng cửa hay chữ tuổi của con.";
+   ?"Dấu hiệu nhà ở ủng hộ chốt A ở đúng chỗ này: cửa chính hướng "+huong+", "+bepTxt+", và tiền cọc "+fmt(c.gop)+" triệu còn chừa dự phòng "+fmt(c.conLai)+" triệu đủ khoảng "+fmt(c.thangDu)+" tháng chi cố định; phía cản chốt A là phần giấy "+ben+" phải đưa còn chưa đủ rõ trước ngày "+han+", nên con chỉ ký khi phần ấy rõ."
+   :"Dấu hiệu nhà ở cản chốt A ở đúng chỗ này: "+bepTxt+", tiền cọc "+fmt(c.gop)+" triệu đã quá mức an toàn "+fmt(c.muc)+" triệu thầy vừa tính và dự phòng sau cọc chỉ còn "+fmt(c.conLai)+" triệu; phía ủng hộ việc chờ là đường B thuê tiếp"+(huongB?" hướng "+huongB:"")+" giữ phần dư mỗi tháng "+(n.duB?fmt(n.duB)+" triệu ":"")+"cho con, thầy không chốt chỉ vì hướng cửa hay tuổi của con.";
   var para="Dấu hiệu nhà ở thầy soi riêng cho "+(ten||"con")+": "+c.viec+" cùng "+ben+", "+bepTxt+"."+cauThang
-   +" Thầy không kết luận chỉ từ hướng "+huong+" hay tuổi "+(c.tuoi||"")+" của con; hướng cửa phải đo ở cửa chính con đi hằng ngày, nhà lệch thì đo hai cạnh ranh, và chỗ quyết vẫn là "+neo+". "
+   +" Thầy không kết luận chỉ từ hướng "+huong+" hay tuổi "+(c.tuoi||"")+" của con; hướng cửa phải đo ở cửa chính con đi hằng ngày, nhà lệch thì đo hai cạnh ranh, và chỗ quyết vẫn là số cọc so với khoản dành cùng phần dự phòng thầy vừa tính ở thẻ chốt. "
    +ung+" Trước ngày "+han+", con tự đo lại hướng cửa chính, chụp chỗ bếp so với cửa chính và đối chiếu số cọc với mức an toàn "+fmt(c.muc)+" triệu; đo khác lời kể thì con kể thầy nghe, đừng ký theo lời giới thiệu.";
   return {para:para,nhipNghieng:c.chot==="B"&&!n.bepDoi};
  }
  if(kind==="lich"){
   var A=extra.A,B=extra.B;if(!A||!B)return null;
-  function sachWhy(w){return dhSach95NLB(w).replace(/giấy tờ/g,"phần giấy").replace(/tuổi [A-ZÀ-Ỹ][a-zà-ỹ]+ của con/g,"tuổi của con").replace(/không phạm ngày kiêng lớn/g,"không gặp ngày nên tránh việc lớn").replace(/, lại phạm ngày kiêng theo lịch cũ/g,", lại gặp ngày nên tránh việc lớn").replace(/phạm ngày kiêng/g,"ngày nên tránh việc lớn").replace(/gặp ngày kỵ [^;]+ thì càng nên tránh/g,"gặp ngày nên tránh việc lớn thì càng nên tránh").replace(/đúng tuổi cần lưu ý của ngày này/g,"cần lưu ý với ngày này theo lịch cũ, việc lớn càng phải chắc phần giấy");}
+  function sig(x){var w=x.why.join("; ");
+   return {dep:/là ngày đẹp/.test(w)&&!/không đẹp/.test(w),ky:/lại phạm ngày kiêng|gặp ngày kỵ/.test(w),
+    hop:/ngày này hợp việc/.test(w),khongHop:/ngày này không hợp việc/.test(w),
+    tuoiHop:/hợp với ngày này/.test(w),tuoiXung:/cần lưu ý của ngày này/.test(w),
+    gio:x.why.filter(function(y){return /giờ tốt ban ngày|giờ kiêng ban ngày/.test(y);}).map(function(y){return dhSach95NLB(y).replace(/giấy tờ/g,"phần giấy");})};
+  }
+  function depScore(s){return (s.dep?2:0)+(s.ky?-1:0)+(s.hop?1:0)+(s.khongHop?-1:0)+(s.tuoiHop?1:0)+(s.tuoiXung?-1:0);}
+  function moNgay(x,tenDuong){var s=sig(x);
+   var chung=s.dep?(s.ky?"đẹp cho việc lớn nhưng gặp ngày nên tránh việc lớn":"đẹp cho việc lớn, không gặp ngày nên tránh việc lớn")
+    :(s.ky?"không đẹp cho việc lớn, lại gặp ngày nên tránh việc lớn":"không đẹp cho việc lớn, không gặp ngày nên tránh việc lớn");
+   var viecRieng=s.hop?"hợp việc ký kết, đặt cọc":s.khongHop?"không hợp việc ký kết, đặt cọc":"không hợp riêng cũng không cản riêng việc ký kết, đặt cọc";
+   var tuoiRieng=s.tuoiXung?"tuổi của con cần lưu ý với ngày này, việc lớn càng phải chắc phần giấy":s.tuoiHop?"tuổi của con hợp với ngày này theo lịch cũ":"tuổi của con không hợp riêng cũng không cần lưu ý riêng";
+   var gop=(s.dep&&!s.ky&&s.hop)?"gộp ba lớp lại, ngày này thuận cho việc ký khi phần giấy đã đủ"
+    :(s.dep&&s.khongHop)?"gộp ba lớp lại, ngày này đẹp nói chung nhưng không thuận riêng việc ký, thầy không lấy cái đẹp nói chung thay cho việc ký"
+    :(s.dep&&s.ky)?"gộp ba lớp lại, ngày này đẹp nói chung nhưng gặp ngày nên tránh việc lớn, chỉ ký khi phần giấy đã đủ rõ, không vội vì ngày đẹp"
+    :(!s.dep&&s.hop)?"gộp ba lớp lại, ngày này chỉ dùng để ký khi phần giấy đã đủ rõ, không phải ngày để vội ký vì ngày"
+    :(!s.dep&&s.khongHop)?"gộp ba lớp lại, ngày này không thuận cho việc ký, con giữ việc nhẹ và chắc phần giấy"
+    :s.dep?"gộp ba lớp lại, ngày này đẹp nói chung, việc ký chỉ quyết khi phần giấy đủ rõ"
+    :"gộp ba lớp lại, ngày này không đẹp nói chung nhưng cũng không cản riêng việc ký, phần giấy đủ rõ mới quyết được";
+   return {txt:"Ngày "+tenDuong+" "+x.ngay+": xét ngày nói chung theo lịch cũ, ngày này "+chung+"; xét riêng việc ký kết, đặt cọc, ngày này "+viecRieng+"; xét tuổi của con với ngày này, "+tuoiRieng+"; "+gop+".",s:s,score:depScore(s)};
+  }
   var pick=c.chot==="A"?A:B,other=c.chot==="A"?B:A;
-  var nghieng=(c.chot==="A"&&B.score>A.score)||(c.chot==="B"&&A.score>B.score)||(/không đẹp|giữ việc nhẹ|đi chậm/.test(pick.why.join(" "))&&/là ngày đẹp/.test(other.why.join(" ")));
+  var mPick=moNgay(pick,"thầy chốt (đường "+c.chot+")"),mOther=moNgay(other,"còn lại (đường "+(c.chot==="A"?"B":"A")+")");
+  var nghieng=mOther.score>mPick.score;
+  var gioTxt=mPick.s.gio.length?" Ngày thầy chốt có "+mPick.s.gio.join("; ")+".":"";
+  var giamTxt=c.gop>c.muc?" và khoản tiền đã giảm còn không quá "+fmt(c.muc)+" triệu":"";
+  var mocTxt=c.chot==="A"
+   ?"Ba mốc phần giấy con tự đếm được theo thứ tự ngày thật: phần giấy đã gọi tên ở thẻ chốt đủ chậm nhất ngày "+A.ngay+" thì con ký ngày ấy trong giờ tốt ban ngày; phần giấy chỉ đủ sau ngày "+A.ngay+", chậm nhất ngày "+B.ngay+" thì con ký ngày dự phòng "+B.ngay+"; qua ngày "+B.ngay+" phần giấy vẫn chưa đủ thì con chưa ký cả hai ngày, trả lời "+ben+" trước ngày "+han+" xin lùi hoặc hủy và giữ nguyên tiền."
+   :"Ba mốc phần giấy con tự đếm được theo thứ tự ngày thật: phần giấy đã gọi tên ở thẻ chốt đủ"+giamTxt+" chậm nhất ngày "+A.ngay+" thì con kể thầy nghe để cân lại ký ngày "+A.ngay+", chưa tự ký một mình; tới ngày "+A.ngay+" chưa đủ mà tới ngày "+B.ngay+" phần giấy và khoản tiền cùng về mức thầy tính thì con ký ngày thầy chốt "+B.ngay+"; qua ngày "+B.ngay+" phần giấy hoặc khoản tiền vẫn chưa về mức thầy tính thì con chưa ký cả hai ngày, trả lời "+ben+" trước ngày "+han+" xin lùi hoặc hủy và giữ nguyên tiền.";
   var para="Dấu hiệu lịch âm thầy soi riêng cho "+(ten||"con")+": đường A là "+A.thu+" ngày "+A.ngay+" dương lịch, tức ngày "+A.am+" âm lịch; đường B là "+B.thu+" ngày "+B.ngay+" dương lịch, tức ngày "+B.am+" âm lịch, cùng việc "+c.viec+" với "+ben+". "
-   +"Ngày thầy chốt "+pick.ngay+" có "+pick.why.map(sachWhy).join("; ")+". Ngày dự phòng "+other.ngay+" có "+other.why.filter(function(w){return !/giờ tốt ban ngày|giờ kiêng ban ngày/.test(w);}).map(sachWhy).join("; ")+". "
-   +"Nói bằng lời thường: ngày đẹp theo lịch cũ là ngày lịch cũ ghi thuận cho việc lớn, ngày nên tránh việc lớn là ngày lịch cũ khuyên giữ việc nhẹ và chắc phần giấy, giờ đẹp ban ngày là khung giờ con hẹn ký trong giờ làm việc, giờ kiêng ban ngày là khung giờ con tránh ký và tránh chuyển tiền. "
-   +(nghieng?"Ngày dự phòng theo lịch cũ đẹp hơn ngày thầy chốt, thầy không lấy ngày đẹp đổi chốt tiền: chốt vẫn theo "+neo+"; ngày đẹp chỉ chọn giờ hẹn, không thay được phần giấy và số tiền thật. "
-     :c.chot==="A"?"Ngày thầy chốt cùng chiều với số tiền an toàn con kể, nhưng thầy vẫn không lấy ngày đẹp đổi chốt tiền: chốt vẫn theo "+neo+", ngày chỉ chọn giờ hẹn ký. "
-     :"Ngày thầy chốt muộn hơn cho con thêm ngày xem phần giấy của "+ben+", thầy không lấy ngày đẹp đổi chốt tiền: chốt vẫn theo "+neo+". ")
-   +"Ba mốc phần giấy con tự đếm được: phần giấy đã gọi tên ở thẻ chốt đủ chậm nhất ngày "+pick.ngay+" thì con ký ngày ấy trong giờ đẹp ban ngày; phần giấy chỉ đủ sau ngày "+pick.ngay+", chậm nhất ngày "+other.ngay+" thì con ký ngày dự phòng; qua ngày "+(extra.muon||other.ngay)+" phần giấy vẫn chưa đủ thì con chưa ký cả hai ngày, trả lời "+ben+" trước ngày "+han+" xin lùi hoặc hủy và giữ nguyên tiền.";
-  return {para:para,nhipNghieng:nghieng};
+   +mPick.txt+" "+mOther.txt+gioTxt
+   +" Nói bằng lời thường: ngày đẹp là ngày lịch cũ ghi thuận cho việc lớn, ngày nên tránh việc lớn là ngày lịch cũ khuyên giữ việc nhẹ và chắc phần giấy. "
+   +(nghieng?"Ngày còn lại theo lịch cũ đẹp hơn ngày thầy chốt, thầy không lấy ngày đẹp đổi chốt tiền: chốt vẫn theo "+neo+"; ngày đẹp chỉ chọn giờ hẹn, không thay được phần giấy và số tiền thật. "
+     :mPick.score>mOther.score?"Ngày thầy chốt theo lịch cũ đẹp hơn ngày còn lại, và chốt vẫn theo "+neo+"; ngày đẹp chỉ chọn giờ hẹn ký, phần giấy đủ rõ mới quyết việc ký. "
+     :"Hai ngày theo lịch cũ ngang nhau, không ngày nào đẹp hơn để đổi chốt: chốt vẫn theo "+neo+"; ngày chỉ chọn giờ hẹn ký, phần giấy đủ rõ mới quyết việc ký. ")
+   +mocTxt;
+  return {para:para,nhipNghieng:nghieng,depPick:mPick.score,depOther:mOther.score};
  }
  if(kind==="bang"){
   var q=extra.que;if(!q||!q.so)return null;
@@ -599,20 +644,30 @@ function dhTheNLB95(kind,story,extra){
    :"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" đã đủ, phần ghi điều đã hứa đủ ba mục số tiền, thời hạn "+c.huaNhan+" và đường rút lui, khoản tiền không quá "+fmt(c.muc)+" triệu và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa thiếu một trong ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui, hoặc số tiền bị đòi tăng quá "+fmt(c.muc)+" triệu, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
   viecTxt="Việc con làm tiếp: một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+(han||"hạn đã hẹn")+", và phần ghi ba mục "+(chot==="B"&&c.gop>c.muc?"theo số mới thầy vừa tính":c.baMuc)+" nằm ở đâu thì chỉ rõ giúp con”; hai, "+(c.ngayNhac?"tới ngày "+c.ngayNhac+" (một tuần trước hạn) con nhắc lại một lần và đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó":"khi nhận giấy con đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó")+"; ba, đúng hạn ấy con trả lời một đường cho rõ ràng — "
    +(chot==="A"?"đủ điều kiện ở trên thì đi đường A, thiếu một món hay một mục thì giữ tiền đường B":"chưa đủ điều kiện duy nhất ở trên thì giữ đường B và chưa chuyển tiền")+", đừng để qua hạn mới quyết.";
- if(kind==="nha"&&c.nha&&c.nha.bepDoi&&chot==="B"){
-  doi=doi.replace(/; thiếu một điều ấy/," và bếp được ngăn cách thật khỏi cửa chính trước khi con ký; thiếu một điều ấy");
-  dau=dau.replace("thì giữ đường B là đúng","hoặc bếp vẫn đối diện cửa chính chưa có cách ngăn cách thật, thì giữ đường B là đúng");
+ if(kind==="nha"){
+  dau=dau.split("ba mục số tiền, thời hạn "+c.huaNhan+" và đường rút lui").join("ba mục số tiền cọc, hoàn cọc nếu vay không duyệt và đường rút lui");
+  dau=dau.split("ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui").join("ba mục số tiền cọc, hoàn cọc nếu vay không duyệt, đường rút lui");
+  dau=dau.replace("phần ghi điều đã hứa rõ ba mục theo số mới ở điều kiện trên","phần ghi điều đã hứa rõ ba mục số tiền cọc không quá "+fmt(c.muc)+" triệu con bỏ ra, điều kiện hoàn cọc nếu vay không duyệt và đường rút lui khi giấy nhà không rõ");
+  dau=dau.replace(", khoản tiền đã giảm còn không quá "+fmt(c.muc)+" triệu và dự phòng"," và dự phòng");
+  if(c.nha&&c.nha.bepDoi&&chot==="B"){
+   doi=doi.replace(/; thiếu một điều ấy/," và bếp được ngăn cách thật khỏi cửa chính trước khi con ký; thiếu một điều ấy");
+   dau=dau.replace("thì giữ đường B là đúng","hoặc bếp vẫn đối diện cửa chính chưa có cách ngăn cách thật, thì giữ đường B là đúng");
+   dau=dau.replace("và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A","và dự phòng của con vẫn nguyên, bếp đã được ngăn cách thật khỏi cửa chính; khi ấy con kể thầy nghe để cân lại đường A");
+  }
  }
- if(kind==="nha"){dau=dau.split("ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui").join("ba mục số tiền cọc, hoàn cọc nếu vay không duyệt, đường rút lui");}
  if(kind==="lich"&&extra.A&&extra.B){
-  var _pick=chot==="A"?extra.A:extra.B,_other=chot==="A"?extra.B:extra.A,_muon=extra.muon||_other.ngay;
+  var _A=extra.A,_B=extra.B;
+  var _giam=c.gop>c.muc?"khoản tiền giảm còn không quá "+fmt(c.muc)+" triệu và ":"";
+  var _veMuc=c.gop>c.muc?" và khoản tiền đã về không quá "+fmt(c.muc)+" triệu":"";
   doi=chot==="B"
-   ?"Điều kiện duy nhất làm thầy đổi chốt: "+(c.gop>c.muc?"khoản tiền giảm còn không quá "+fmt(c.muc)+" triệu và ":"")+ben+" đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục "+(c.gop>c.muc?c.baMucMoi:c.baMuc)+" chậm nhất ngày "+_other.ngay+"; thiếu một điều ấy, con giữ nguyên đường B và chưa ký ngày "+_pick.ngay+" khi phần giấy chưa đủ."
-   :"Điều kiện duy nhất làm thầy đổi chốt: "+giayTxt+" chưa được đưa đủ chậm nhất ngày "+_pick.ngay+", hoặc phần ghi điều đã hứa chưa rõ ba mục "+c.baMuc+", hoặc khoản tiền bị đòi tăng quá "+fmt(c.muc)+" triệu; gặp một điều ấy, con lùi sang ngày dự phòng "+_other.ngay+", qua ngày "+_muon+" phần giấy vẫn chưa đủ thì con chưa ký cả hai ngày và trả lời "+ben+" trước ngày "+(han||"hạn con nêu")+" xin lùi hoặc hủy, giữ nguyên tiền.";
+   ?"Điều kiện duy nhất làm thầy đổi chốt: "+_giam+ben+" đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục "+(c.gop>c.muc?c.baMucMoi:c.baMuc)+" chậm nhất ngày "+_A.ngay+" thì thầy cân lại ký ngày "+_A.ngay+"; tới ngày "+_A.ngay+" chưa đủ mà tới ngày "+_B.ngay+" phần giấy và khoản tiền cùng về mức thầy tính thì con ký ngày thầy chốt "+_B.ngay+"; qua ngày "+_B.ngay+" phần giấy hoặc khoản tiền vẫn chưa về mức thầy tính thì con chưa ký cả hai ngày và trả lời "+ben+" trước ngày "+(han||"hạn con nêu")+" xin lùi hoặc hủy, giữ nguyên tiền; thiếu một điều ấy, con giữ nguyên đường B."
+   :"Điều kiện duy nhất làm thầy đổi chốt: "+giayTxt+" chưa được đưa đủ chậm nhất ngày "+_A.ngay+", hoặc phần ghi điều đã hứa chưa rõ ba mục "+c.baMuc+", hoặc khoản tiền bị đòi tăng quá "+fmt(c.muc)+" triệu; gặp một điều ấy, con lùi sang ngày dự phòng "+_B.ngay+", qua ngày "+_B.ngay+" phần giấy vẫn chưa đủ thì con chưa ký cả hai ngày và trả lời "+ben+" trước ngày "+(han||"hạn con nêu")+" xin lùi hoặc hủy, giữ nguyên tiền.";
   dau=chot==="B"
-   ?"Dấu hiệu luận đúng: tới ngày "+_pick.ngay+", con đếm được "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa còn thiếu một trong ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui"+(c.gop>c.muc?", hoặc khoản tiền vẫn quá "+fmt(c.muc)+" triệu":"")+", thì giữ đường B là đúng; qua ngày "+_muon+" phần giấy vẫn chưa đủ mà con chưa ký, chưa chuyển tiền và đã trả lời xin lùi hoặc hủy trước ngày "+(han||"hạn con nêu")+" cũng là đúng nhịp thầy dặn. Dấu hiệu luận sai: chậm nhất ngày "+_other.ngay+" mà "+ben+" đã đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục theo số mới ở điều kiện trên"+(c.gop>c.muc?", khoản tiền đã giảm còn không quá "+fmt(c.muc)+" triệu":"")+" và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự đổi một mình."
-   :"Dấu hiệu luận đúng: phần giấy đủ chậm nhất ngày "+_pick.ngay+" và con ký xong ngày ấy trong giờ đẹp ban ngày, "+giayTxt+" của "+ben+" đã đủ, phần ghi điều đã hứa đủ ba mục số tiền, thời hạn "+c.huaNhan+" và đường rút lui, khoản tiền không quá "+fmt(c.muc)+" triệu và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: tới ngày "+_pick.ngay+" mà "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa thiếu một trong ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui, hoặc số tiền bị đòi tăng quá "+fmt(c.muc)+" triệu; khi ấy con lùi sang ngày dự phòng "+_other.ngay+" và kể thầy nghe, đừng ký vội.";
-  viecTxt="Việc con làm tiếp: một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+_pick.ngay+", và phần ghi ba mục "+(chot==="B"&&c.gop>c.muc?"theo số mới thầy vừa tính":c.baMuc)+" nằm ở đâu thì chỉ rõ giúp con”; hai, trước ngày "+_pick.ngay+" con nhắc lại một lần và đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó, phần giấy chỉ đủ sau ngày "+_pick.ngay+" thì con ký ngày dự phòng "+_other.ngay+"; ba, đúng hạn "+(han||"con phải trả lời")+" con trả lời một đường cho rõ ràng — "+(chot==="A"?"đủ điều kiện ở trên thì ký ngày "+_pick.ngay+", thiếu một món hay một mục thì lùi ngày dự phòng hoặc giữ tiền đường B":"chưa đủ điều kiện duy nhất ở trên thì giữ đường B và chưa chuyển tiền")+", đừng để qua hạn mới quyết.";
+   ?"Dấu hiệu luận đúng: tới ngày "+_A.ngay+", con đếm được "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa còn thiếu một trong ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui"+(c.gop>c.muc?", hoặc khoản tiền vẫn quá "+fmt(c.muc)+" triệu":"")+", thì giữ đường B là đúng; qua ngày "+_B.ngay+" phần giấy hoặc khoản tiền vẫn chưa về mức thầy tính mà con chưa ký, chưa chuyển tiền và đã trả lời xin lùi hoặc hủy trước ngày "+(han||"hạn con nêu")+" cũng là đúng nhịp thầy dặn. Dấu hiệu luận sai: chậm nhất ngày "+_A.ngay+" mà "+ben+" đã đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục "+(c.gop>c.muc?c.baMucMoi:c.baMuc)+" và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại ký ngày "+_A.ngay+", đừng tự đổi một mình."
+   :"Dấu hiệu luận đúng: phần giấy đủ chậm nhất ngày "+_A.ngay+" và con ký xong ngày ấy trong giờ tốt ban ngày, "+giayTxt+" của "+ben+" đã đủ, phần ghi điều đã hứa đủ ba mục số tiền, thời hạn "+c.huaNhan+" và đường rút lui, khoản tiền không quá "+fmt(c.muc)+" triệu và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: tới ngày "+_A.ngay+" mà "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa thiếu một trong ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui, hoặc số tiền bị đòi tăng quá "+fmt(c.muc)+" triệu; khi ấy con lùi sang ngày dự phòng "+_B.ngay+" và kể thầy nghe, đừng ký vội.";
+  viecTxt=chot==="B"
+   ?"Việc con làm tiếp: một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+_A.ngay+", và phần ghi ba mục "+(c.gop>c.muc?"theo số mới thầy vừa tính":c.baMuc)+" nằm ở đâu thì chỉ rõ giúp con”; hai, trước ngày "+_A.ngay+" con nhắc lại một lần và đối chiếu từng mục với số thầy vừa tính, đủ giấy"+_veMuc+" thì con kể thầy nghe để cân lại ký ngày "+_A.ngay+", chưa đủ thì con chờ ký ngày thầy chốt "+_B.ngay+" khi phần giấy và khoản tiền cùng về mức ấy chậm nhất ngày "+_B.ngay+"; ba, qua ngày "+_B.ngay+" phần giấy hoặc khoản tiền vẫn chưa về mức thầy tính thì con chưa ký cả hai ngày, trả lời "+ben+" trước hạn "+(han||"con phải trả lời")+" xin lùi hoặc hủy và giữ nguyên tiền, đừng để qua hạn mới quyết."
+   :"Việc con làm tiếp: một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+_A.ngay+", và phần ghi ba mục "+c.baMuc+" nằm ở đâu thì chỉ rõ giúp con”; hai, trước ngày "+_A.ngay+" con nhắc lại một lần và đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó, phần giấy chỉ đủ sau ngày "+_A.ngay+", chậm nhất ngày "+_B.ngay+" thì con ký ngày dự phòng "+_B.ngay+"; ba, đúng hạn "+(han||"con phải trả lời")+" con trả lời một đường cho rõ ràng — đủ điều kiện ở trên thì ký ngày "+_A.ngay+", thiếu một món hay một mục thì lùi ngày dự phòng hoặc giữ tiền đường B, đừng để qua hạn mới quyết.";
  }
  var closing="Thầy luận tối đa theo điều con kể, không chắc trọn mười phần, tức không chắc 100%; hai dấu hiệu trên là phần con tự kiểm được bằng giấy thật. Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.";
  var question="Thầy hỏi con: Trước "+(han||"hạn con nêu")+", "+ben+" đã đưa đủ "+giayTxt+" chưa, và phần ghi điều đã hứa ghi đường rút lui thế nào?";
@@ -625,7 +680,7 @@ function dhTheNLB95(kind,story,extra){
  var paras=[c.p1,m.para,p2,doi,dau,viecTxt];
  var ctx={kind:kind,story:c.story,chot:chot,ten:c.ten,ben:ben,han:han,giay:c.giay,ngayNhac:c.ngayNhac,
   gop:c.gop,muc:c.muc,danh:c.danh,conLai:c.conLai,viec:c.viec,gopTxt:c.gopTxt,mucTxt:c.mucTxt,
-  conLaiTxt:c.conLaiTxt,duPhongMoiTxt:c.duPhongMoiTxt,huaMoiTxt:c.huaMoiTxt,modelPara:m.para,nhipNghieng:!!m.nhipNghieng,extraDates:extra.extraDates||[],ngayHomNay:(function(){var _n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Ho_Chi_Minh"}));return _n.getDate()+"/"+(_n.getMonth()+1)+"/"+_n.getFullYear();})()};
+  conLaiTxt:c.conLaiTxt,duPhongMoiTxt:c.duPhongMoiTxt,huaMoiTxt:c.huaMoiTxt,modelPara:m.para,nhipNghieng:!!m.nhipNghieng,nhaBep:kind==="nha"&&!!(c.nha&&c.nha.bepDoi)&&chot==="B",depPick:m.depPick,depOther:m.depOther,extraDates:extra.extraDates||[],ngayHomNay:(function(){var _n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Ho_Chi_Minh"}));return _n.getDate()+"/"+(_n.getMonth()+1)+"/"+_n.getFullYear();})()};
  var full=[opening,summary].concat(paras).concat([closing,question]).join("\n\n");
  var viol=dhAssertNLB95(full,ctx);
  if(/trong bảy ngày tới|bảy ngày tới/.test(full))viol.push("moc-bay-ngay-bia");
@@ -643,7 +698,7 @@ function dhCardNLB95Html(r){
   +all.map(function(x){return "<p>"+dhEscNLB95(x)+"</p>";}).join("")+"</section>";
 }
 
-;(function(){/*nhaLichBangTren95_0754: nha o qua hook nhaODoiB, khong sua hoi-thay.html (CLAIM 0458 con mo); chi ap khi ke nha o A/B tien, con lai giu duong cu*/
+;(function(){/*nhaLichV2_0810: nha o qua hook nhaODoiB, khong sua hoi-thay.html (CLAIM 0458 con mo); chi ap khi ke nha o A/B tien, con lai giu duong cu*/
  try{
   if(typeof nhaODoiB!=="function"||typeof dhTheNLB95!=="function")return;
   var _goc95=nhaODoiB;
@@ -653,7 +708,7 @@ function dhCardNLB95Html(r){
     if(/nhà ở|căn hộ|căn nhà|mua nhà|ký cọc/i.test(w)&&/hướng|bếp/i.test(w)){
      var r=dhTheNLB95("nha",w,{});
      if(r)return [r.opening,r.summary].concat(r.paras).concat([r.closing,r.question,
-      "Con muốn hỏi thầy thêm không? Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm. "+r.sugs.join(" ")+" Hoặc con tự hỏi thầy. Hỏi thầy thêm · 10 điểm"]).join("\n\n");
+      "Con muốn hỏi thầy thêm không? Lượt đầu miễn phí, hỏi thêm 10 điểm. "+r.sugs.join(" ")+" Hoặc con tự hỏi thầy."]).join("\n\n");
     }
    }catch(e){}
    return _goc95(text,reply);
