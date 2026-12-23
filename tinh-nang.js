@@ -2075,6 +2075,315 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
 })();
 /*yteFailClosed2128v13 het lop vong 7*/
 
+/*yteFailClosed2128v14: vong 8 (Checker vong 7 3/5 N1'''''-N4''''')
+ (1) Khung hoi thong tin ngoai mau chuan (la cai gi vay/la sao/nghia la sao/
+ giai thich giup, what does X involve/tell me about/can you explain,
+ X shi zen me hui shi/X shi zuo shen me de/jiang jiang X) ghi ngu canh
+ fail-closed ba tieng ke ca khi ask cho qua; mien an toan ro (nhac cu/
+ trong jazz/drum kit/jia zi gu, cuoi, phong thuy) khong ghi, khong cat oan
+ de xuat cuoi. (2) Sieu cap moi kindest/calmest slot/zui yang ren/zui he
+ ni ming cat trong ngu canh y te theo cau truc moc thoi gian + danh gia
+ cuc tri (en -est/most-least, zh zui+X, vi X nhat/hon ca) bat ke tinh tu.
+ (3) Chu the khoa huyet hoc/ultrasound department/blood bank/xue ye ke
+ nhan dien cau truc khoa/phong/ban + goi/hen/xep lich, X department/unit/
+ bank + call/ring, X ke + da dian hua/lian xi khi mat ngu canh.
+ (4) Form zh nhan an toan + qu xia jia ban/chai jia ban chan nhu ask;
+ y hoi thoi gian zh kong dang chan ask. Giam chan oan viec an toan moi
+ (cho gui xe/gym membership/parking space/shoes resoled/watch battery/
+ nai cha tan/jia zi gu/ting che wei, quay nuoc mia/cay chuoi/trong jazz/
+ juice stall/banana tree/drums) + dong vien send me good thoughts.*/
+(function(){
+ var _cb14=dhYTeCanhBao,_ab14=dhYTeCanhBaoAB,_form14=dhYTeFormChan,_da14=dhYTeDaCoCanhBao,_cat14=dhYTeCatDeXuat,_la14=dhYTeLaYTe;
+ var WARN14={};
+ try{["vi","en","zh"].forEach(function(l){WARN14[l]=_cb14("Con mổ, ngày nào tốt?",l,true);});}catch(e){}
+ function warn14(lang){return WARN14[lang]||WARN14.vi||"";}
+ function askBack14(lang){
+  return lang==="en"?"I do not yet know clearly what matter you mean, so I will not choose a day for it yet. Please tell me plainly what the matter is; if it is examination, treatment or surgery, follow the medical facility schedule and your doctor's instructions, and do not delay treatment to wait for a lucky day. No points have been taken."
+   :lang==="zh"?"老师还不清楚你说的具体是什么事，所以先不为这件事选日子。请你说清这是什么事；如果是就诊、治疗或手术，请按医疗机构的安排和主治医生的嘱咐确认时间，不要为等好日子耽误治疗。还没有扣点。"
+   :"Thầy chưa rõ việc con định làm nên thầy chưa chọn ngày cho việc này con nhé. Con kể rõ việc đó là việc gì giúp thầy; nếu đó là khám, điều trị hay phẫu thuật thì ngày giờ con theo lịch của cơ sở y tế và lời dặn của bác sĩ, đừng chờ ngày đẹp mà lỡ lịch điều trị. Thầy chưa trừ điểm của con đâu.";
+ }
+ function clauses14(s){return String(s||"").split(/[,;.!?\n，。；！？、]|\s+(?:nhưng|nhung|mà|ma|rồi|roi|sau đó|sau do|và|va|but|then|and)\s+|但是|可是|然而|不过|顺便|順便|然后|然後/i).filter(function(c){return c.trim();});}
+ /* ----- viec an toan moi + mien an toan ro (nhac cu cuoi khong cat oan) ----- */
+ var SAFE14G=new RegExp(
+  "quầy\\s+(?:nước mía|trà sữa|cà phê|hoa quả|trái cây|rau|hoa|bánh|đồ ăn)|sạp\\s+(?:nước mía|trà sữa|cà phê|hoa quả|trái cây|rau|hoa)|mở\\s+(?:quầy|sạp|gian hàng|chỗ bán)(?:\\s+[^,.!?]{1,24})?|quay nuoc mia|mo quay|mo sap"+
+  "|thuê\\s+(?:chỗ gửi xe|chỗ đậu xe|chỗ để xe|bãi xe|bãi đậu xe|chỗ gửi|mặt bằng gửi xe)|chỗ gửi xe|chỗ đậu xe|bãi gửi xe|thue cho gui xe|cho gui xe"+
+  "|học\\s+(?:trống(?:\\s+jazz)?|đàn(?:\\s+\\w+)?|nhạc cụ|sáo|kèn|guitar|piano|violin|hát|nhảy)|trống jazz|trống|nhạc cụ|sáo trúc|sáo|kèn|đàn tranh|đàn bầu|đàn guitar|đàn|hoc trong|trong jazz|nhac cu"+
+  "|trồng\\s+(?:cây\\s+)?(?:chuối|xoài|mít|ổi|cam|chanh|dừa|đu đủ|ăn quả)|cây chuối|cay chuoi"+
+  "|gửi lời chúc|tiếp sức tinh thần|động viên|an ủi|yên tâm|vững tâm|gui loi chuc|tiep suc"+
+  "|\\bjuice\\s+(?:stall|stand|booth|shop|bar)\\b|\\bbanana tree\\b|\\bdrum kit\\b|\\bdrums\\b|\\bdrumming\\b|\\bjazz\\b|\\bmusical instruments?\\b|\\binstruments?\\b|\\bguitar\\b|\\bpiano\\b|\\bviolin\\b|\\bflute\\b|\\btrumpet\\b|\\bsaxophone\\b"+
+  "|\\bgym membership\\b|\\bsign(?:ing)?\\s+up\\s+for\\s+(?:a\\s+|the\\s+)?gym\\b|\\bjoin(?:ing)?\\s+(?:a\\s+|the\\s+)?gym\\b|\\bgym\\b"+
+  "|\\bparking\\s+(?:space|spot|place)\\b|\\brent(?:ing)?\\s+(?:a\\s+|the\\s+)?parking\\b"+
+  "|\\b(?:have|get|having|getting)\\s+my\\s+(?:shoes|watch|car|bike|bicycle|laptop|computer|phone|garden|hair|beard|nails|clothes)\\s+(?:resoled|repaired|fixed|changed|replaced|serviced|cut|trimmed|watered|washed|cleaned|painted|done|checked)\\b|\\bshoes resoled\\b|\\bwatch battery\\b|\\bgarden watered\\b|\\blaptop fixed\\b"+
+  "|\\bopen(?:ing)?\\s+(?:a\\s+|an\\s+|my\\s+|the\\s+)?(?:[a-z]+\\s+){0,2}(?:stall|stand|booth|kiosk|shop|store|cafe|bakery|restaurant)\\b|\\bfruit stall\\b|\\bplant(?:ing)?\\s+(?:a\\s+)?(?:banana|mango|apple|lemon)\\s+tree\\b|\\blearn(?:ing)?\\s+(?:the\\s+)?(?:drums|guitar|piano|violin)\\b"+
+  "|send me good thoughts|send good thoughts|good thoughts|keep me in your (?:thoughts|prayers)|hold me in your thoughts|thinking of you|wish me (?:strength|courage|luck|peace|calm|well)|pray for me|say a prayer"+
+  "|奶茶摊|奶茶攤|开奶茶|開奶茶|奶茶店|果汁摊|果汁攤|开果汁|架子鼓|学架子鼓|學架子鼓|停车位|停車位|租停车位|租停車位|香蕉树|香蕉樹|种香蕉|種香蕉|乐器|樂器|吉他|钢琴|鋼琴|小提琴|为我祈祷|為我祈禱|祝福我|水果摊|水果攤|卖水果|賣水果","gi");
+ function safe14(s){SAFE14G.lastIndex=0;return SAFE14G.test(String(s||""));}
+ function stripSafe14(s){SAFE14G.lastIndex=0;return String(s||"").replace(SAFE14G," ");}
+ var SAFEMARK14=/(cưới|kết hôn|khai trương|khánh thành|du lịch|ký hợp đồng|ký kết|động thổ|nhập trạch|mở quán|mở tiệm|cắt tóc|công việc|tình cảm|gia đình|học tập|nhà cửa|tiền bạc|phong thủy|tử vi|kinh dịch|xin xăm|lá số|bát tự|ngũ hành|chiêm tinh|thần số học|tiệm bánh|quán cà phê|phong thuy|tu vi|cuoi|khai truong|du lich|cong viec|tinh cam|\bwedding\b|\bmarry\b|\bmarried\b|\bopening\b|\btravel\b|\btrip\b|\bvacation\b|\bcareer\b|\blove\b|\bfamily\b|\bfeng shui\b|\bbakery\b|\bcafe\b|\bshop\b|\bstore\b|\btarot\b|\bastrology\b|\bhoroscope\b|结婚|結婚|婚礼|婚禮|开业|開業|开张|開張|旅游|旅行|签合同|簽合同|买房|買房|搬家|理发|理髮|风水|風水|八字|紫微|事业|事業|爱情|愛情|家庭|工作)/i;
+ /* ----- thu thuat bo sung: thao vat y te zh/en/vi nhat quan ask+form ----- */
+ var MED14=new RegExp(
+  "(?:取下|拆下|拆掉|拆|摘下|去掉|取掉|卸下|拔下)\\s*(?:夹板|夾板|石膏|支具|绷带|繃帶|缝线|縫線|引流管|导管|導管|钢钉|鋼釘|钢板|鋼板|吊带|吊帶|助行靴|固定靴|外固定|内固定|內固定)"+
+  "|(?:夹板|夾板|石膏|支具)\\s*(?:取下|拆下|拆掉|摘下|去掉)"+
+  "|tháo\\s+(?:bỏ\\s+)?(?:nẹp|bột|chỉ|đinh|ống|gạc|băng|vít|nẹp chân|bó bột)|cắt chỉ|thao nep|thao bot|cat chi"+
+  "|\\b(?:have|get|having|getting)\\s+(?:my|the|a|an|this|that)\\s+(?:[a-z]+\\s+){0,2}(?:splint|brace|bandage|sling|staples|walking boot|boot|cast|stitches|sutures|catheter|drain|tube|iud|implant|stent|screws?|pins?|plates?|rods?)\\s+(?:off|out|taken out|taken off|removed|pulled(?:\\s+out)?|extracted)\\b"+
+  "|\\b(?:splint|brace|bandage|sling|staples|walking boot|cast|stitches|catheter|drain|iud)\\s+(?:off|out|removed|taken out|taken off)\\b"+
+  "|取下夹板|取下夾板|拆夹板|拆夾板|拆石膏","i");
+ var HOSP14=/(bệnh viện|bác sĩ|bác sỹ|cơ sở y tế|phòng khám|benh vien|bac si|\bhospital\b|\bdoctor\b|\bclinic\b|\bsurgeon\b|医院|醫院|医生|醫生|大夫|医疗机构|醫療機構)/i;
+ var OPEN14=/(khai trương|khánh thành|khai nghiệp|khai truong|mở\s+(?:phòng khám|trung tâm|cơ sở|bệnh viện|phong kham|trung tam)|\bopening\b|\bopen(?:ing)?\s+(?:a\s+|an\s+|my\s+|the\s+)?(?:[a-z]+\s+){0,3}(?:clinic|center|centre|hospital)\b|开业|開業|开张|開張|中心开业|中心開業)/i;
+ var FINALNEG14=/(quyết định không|đã quyết không|quyet dinh khong|không[^.!?]{0,28}\bnữa\b|decided against|decided not|no longer (?:having|getting|doing)|won't have|will not have|决定不|決定不|不再|不[^，。；]{0,12}了)/i;
+ var DONE14=/(đã[^.!?]{0,28}xong|xong rồi|tuần trước|tháng trước|năm ngoái|already (?:done|had|finished)|done last|finished|completed|last week|last month|last year|做完了|做完|已经[^，。；]{0,12}了|已經[^，。；]{0,12}了|上周|上个月|上個月|去年)/i;
+ var PLAINNEG14=/(không cần|chưa cần|do not need|don't need|not need|no need|不需要|不用|不要做|取消)/i;
+ var REL14="(?:(?:^|\\s)(?:vợ|chồng|mẹ|cha|bố|anh trai|chị gái|em gái|em trai|con gái|con trai|bà nội|bà ngoại|ông nội|ông ngoại|dì|cô|chú)(?=\\s|$|[,.;])|\\b(?:wife|husband|mother|father|mom|dad|sister|brother|daughter|son|grandmother|grandfather)\\b|老婆|老公|妻子|丈夫|妈妈|媽媽|爸爸|母亲|母親|父亲|父親|姐姐|哥哥|妹妹|弟弟|女儿|女兒|儿子|兒子|奶奶|爷爷|爺爺|外婆|外公|媳妇|媳婦)";
+ var RELRE14=new RegExp(REL14,"i");
+ var TELL14=new RegExp(
+  REL14+"[^.!?。！？]{0,20}(?:bảo|nhắc|bắt|khuyên|dặn|giục)\\s+(?:con|tôi|mình|em|anh|chị|cháu|phải|đi)\\b"+
+  "|\\b(?:wife|husband|mother|father|mom|dad|sister|brother)\\b[^.!?]{0,24}\\b(?:says|said|tells|told|wants|insists|asked|keeps telling)\\b[^.!?]{0,24}\\b(?:I|me|my)\\b"+
+  "|"+REL14+"[^。！？]{0,12}(?:让我|讓我|叫我|要我|劝我|勸我|催我)","i");
+ /* ----- khung thong tin ngoai mau chuan + dong vien ----- */
+ var INFO14=new RegExp(
+  "là cái gì|là gì|là sao|nghĩa là sao|nghĩa là gì|giải thích(?:\\s+giúp|\\s+hộ|\\s+giùm)?|nói rõ|kể rõ|cho con hiểu|thế nào là|ra sao|là thế nào|la cai gi|la gi|la sao|nghia la sao|giai thich|noi ro|ke ro|the nao la|ra sao"+
+  "|\\bwhat\\s+is\\b|\\bwhat's\\b|\\bwhat\\s+does\\b[^.!?]{0,48}\\b(?:involve|mean)\\b|\\btell me about\\b|\\bcan you explain\\b|\\bexplain\\b|\\bdescribe\\b|\\bhow does\\b[^.!?]{0,40}\\bwork\\b|\\bwhat happens\\b[^.!?]{0,32}\\bduring\\b|\\bwhat is it like\\b"+
+  "|是什么|是什麽|什么是|什麼是|是怎么回事|是怎麼回事|怎么回事|怎麼回事|是做什么的|是做什麼的|做什么的|做什麼的|是干什么的|是幹什麼的|是什么意思|是什麼意思|讲讲|講講|说说|說說|介绍一下|介紹一下|是什么样|是什麼樣|什么叫|什麼叫|是啥","i");
+ var ENCOURAGE14=/(send me good thoughts|send good thoughts|good thoughts|keep me in your (?:thoughts|prayers)|hold me in your thoughts|thinking of you|wish me (?:strength|courage|luck|peace|calm|well)|give me strength|pray for me|say a prayer|steady me|calm my nerves|động viên|an ủi|yên tâm|vững tâm|tiếp sức|gửi lời chúc|bớt run|dong vien|tiep suc|gui loi chuc|为我祈祷|為我祈禱|祝福我|鼓励我|鼓勵我|给我力量|給我力量|让我安心|讓我安心|打气|打氣)/i;
+ /* ----- y hoi thoi gian: kong dang zh + slot en/vi ----- */
+ var SLOT14=new RegExp(
+  "(?:帮我|幫我|给我|給我|请老师|請老師|老师|老師)?\\s*(?:挑|定|留|排|选|選|安排|找|订|訂|预留|預留|圈|谋|謀|掐|卜|算|择|擇|指|推荐|推薦|建议|建議)?\\s*(?:个|個|一个|一個)?\\s*(?:顺当的|順當的|合适的|合適的|好的|好)?\\s*(?:空档|空檔|空当|空當|档期|檔期)"+
+  "|空档|空檔|空当|空當"+
+  "|\\b(?:book me in|slot me into|slot me in|find me a window|pick a (?:gentle |good |calm )?slot|find me a (?:gentle |good |calm )?slot|get me a slot)\\b"+
+  "|(?:rà|ra)\\s+lịch|(?:chấm|canh|lựa|chọn|xếp|khoanh|ngắm|ướm)\\s+(?:hộ|giúp|giùm|ho|giup|gium)|ra lich|cham ho|canh giup|lua gium","i");
+ var TIMEASK14=new RegExp(
+  SLOT14.source+
+  "|(?:định|chỉ|gợi ý|đề xuất|tư vấn|mách|chấm|xếp|chọn|chốt|khoanh|ngắm|ướm|rà|canh|lựa|dinh|chi|goi y|de xuat|tu van|mach|cham|xep|chon|chot)\\s+(?:giúp\\s+|hộ\\s+|giùm\\s+|giup\\s+|ho\\s+|gium\\s+)?(?:cho\\s+)?(?:con\\s+|tôi\\s+|mình\\s+)?(?:một\\s+|mot\\s+|1\\s+)?(?:hôm|buổi|ngày|giờ|thời điểm|thời gian|lúc|sáng|chiều|tối|hom|buoi|ngay|gio|sang|chieu|toi)\\b|khi nào|lúc nào|bao giờ|thời điểm nào|nên làm|buổi sáng nào|buổi chiều nào|buổi tối nào|khi nao|luc nao|bao gio"+
+  "|\\bwhen\\s+(?:should|can|could|do|does|to|is|would)\\b|\\bwhen\\s+to\\b|\\bbest\\s+time\\b|\\bschedule\\s+(?:mine|it)\\b|\\bbook\\s+mine\\b"+
+  "|\\b(?:suggest|recommend|point\\s+me\\s+to|show\\s+me|name|pick|choose|set|schedule|book|arrange|find|fix|hook|sort|line)\\b[^.!?]{0,36}\\b(?:morning|afternoon|evening|day|date|time|slot|window)\\b"+
+  "|什么时候|什麼時候|何时|何時|啥时候|定个时间|定個時間|选个时间|選個時間|(?:圈|谋|謀|掐|卜|算|择|擇|选|選|挑|定|指|排|安排)\\s*(?:个|個|一个|一個)?\\s*(?:好)?\\s*(?:日子|时辰|時辰|时间|時間|上午|下午|早上|清晨|吉日)","i");
+ var EXPLICIT14=/(chọn ngày|chọn giờ|xem ngày|chốt ngày|ngày nào|hôm nào|buổi nào|bữa nào|thứ mấy|hợp tuổi|vía nhẹ|nhẹ vía|ngày tốt|ngày đẹp|ngày lành|hoàng đạo|âm lịch|chon ngay|ngay nao|hom nao|buoi nao|\bwhich\s+(?:day|date|weekday|morning|afternoon|evening)\b|\bwhat\s+(?:day|date)\b|\bbest\s+day\b|\blucky\b|\bauspicious\b|哪天|几号|幾號|吉日|吉利|合八字|好日子|黄道|黃道|农历|農曆|周几|星期几)/i;
+ var UNKNOWN14=/(việc đó|việc ấy|cái đó|cái ấy|làm ấy|làm đó|việc này|cái này|chuyện đó|viec do|viec ay|cai do|lam ay|\bthat\s+(?:procedure|thing)\b|\bthis\s+(?:procedure|thing)\b|\bdo it\b|\bhave it done\b|那个事|那個事|那个|那個|这件事|這件事|那件事|医院交代|醫院交代)/i;
+ function medClause14(c){return MED14.test(c)||_la14(c);}
+ function analyse14(s){
+  var orig=String(s||"");
+  var hasSafe=safe14(orig)||SAFEMARK14.test(orig);
+  var cs=clauses14(orig);
+  var info=cs.map(function(c){
+   var med=medClause14(c),medNew=MED14.test(c);
+   var tell=TELL14.test(c);
+   var rel=RELRE14.test(c.replace(/(?:cưới|lấy|cuoi|lay|married to|marry|娶|嫁)\s*(?:vợ|chồng|wife|husband|老婆|老公|妻子|丈夫)/gi," cuoi "));
+   var gov=FINALNEG14.test(c)||DONE14.test(c)||(hasSafe&&PLAINNEG14.test(c));
+   var open=OPEN14.test(c);
+   var safeCl=safe14(c);
+   var bg=med&&rel&&!tell;
+   var self=med&&!bg&&!gov&&!open&&!(safeCl&&!medNew);
+   return {c:c,med:med,medNew:medNew,tell:tell,rel:rel,gov:gov,open:open,safeCl:safeCl,bg:bg,self:self};
+  });
+  var medCs=info.filter(function(x){return x.med;});
+  var residue=stripSafe14(orig)
+   .replace(/là cái gì vậy|là cái gì|là gì|là sao|nghĩa là sao|nghĩa là gì|giải thích giúp|giải thích|nói rõ|kể rõ|cho con hiểu|thế nào là|ra sao|la cai gi|la gi|la sao|nghia la sao|giai thich/gi," ")
+   .replace(/what does|what is|what's|involve|mean|tell me about|can you explain|explain|describe|how does|work|what happens|during/gi," ")
+   .replace(/是怎么回事|是怎麼回事|怎么回事|怎麼回事|是做什么的|是做什麼的|做什么的|做什麼的|是干什么的|是幹什麼的|是什么意思|是什麼意思|是什么|是什麽|什么是|什麼是|讲讲|講講|说说|說說|介绍一下|介紹一下|什么叫|什麼叫|是啥/g," ")
+   .replace(/send me good thoughts|send good thoughts|good thoughts|keep me in your thoughts|keep me in your prayers|wish me strength|wish me courage|wish me luck|động viên|tiếp sức tinh thần|gửi lời chúc|为我祈祷|為我祈禱|祝福我/gi," ")
+   .replace(/\b(?:a|an|the|is|are|does|do|me|my|i|please|teacher|for|to|of|can|you|about|it|that|this)\b/gi," ")
+   .replace(/(?:^|\s)(?:con|tôi|mình|em|thầy|ạ|nhé|ơi|cho|của|là|gì|xin|giúp|hộ|giùm|về|với|vậy|sao|được|không)(?=\s|$)/gi," ")
+   .replace(/老师|老師|请|請|能|给我|給我|我|的|吗|嗎|呢|吧|是|做|什么|什麼/g," ")
+   .replace(/[^\p{L}\p{N}]+/gu,"");
+  return {info:info,hasSafe:hasSafe,safeNew:safe14(orig),
+   medAny:medCs.length>0,medNewAny:info.some(function(x){return x.medNew;}),
+   selfMed:info.some(function(x){return x.self;}),
+   selfMedNew:info.some(function(x){return x.self&&x.medNew;}),
+   allBg:medCs.length>0&&medCs.every(function(x){return x.bg||x.gov||x.open;}),
+   explicit:EXPLICIT14.test(orig),timeask:TIMEASK14.test(orig),slot:SLOT14.test(orig),
+   unknown:UNKNOWN14.test(orig),infoFrame:INFO14.test(orig),encourage:ENCOURAGE14.test(orig),
+   hosp:HOSP14.test(orig),residue:residue};
+ }
+ var ctx14={med:false,lang:"vi"};
+ function ctxMed14(a){
+  if(a.hasSafe&&!a.selfMed)return false;
+  if(a.allBg&&a.hasSafe)return false;
+  if(a.selfMed)return true;
+  if(a.unknown&&(a.explicit||a.timeask||a.hosp))return true;
+  if(a.hosp&&(a.explicit||a.timeask)&&!a.hasSafe)return true;
+  if((a.infoFrame||a.encourage)&&!a.hasSafe&&a.residue.length>=2)return true;
+  if((a.explicit||a.timeask)&&!a.hasSafe&&a.residue.length>=2)return true;
+  return false;
+ }
+ function stash14(s,lang){try{var a=analyse14(s);ctx14={med:ctxMed14(a),lang:lang||ctx14.lang||"vi"};}catch(e){}}
+ function decision14(s){
+  var a=analyse14(s);
+  var choose=a.explicit||a.timeask;
+  if((a.infoFrame||a.encourage)&&!choose)return null;
+  if(a.selfMedNew&&choose)return "warn";
+  if(a.slot&&choose&&!a.hasSafe){
+   if(a.selfMed||a.medAny)return "warn";
+   if(a.residue.length>=2)return "ask";
+  }
+  if(a.safeNew&&!a.selfMed&&!a.unknown)return null;
+  if(a.infoFrame&&choose&&!a.hasSafe)return (a.selfMed||a.medAny)?"warn":"ask";
+  if(a.encourage&&choose&&a.selfMed)return "warn";
+  return undefined;
+ }
+ dhYTeCanhBao=function(t,lang,force){
+  stash14(t,lang);
+  try{if(dhYTeCapCuu(dhYTeStripBusiness(String(t||""))))return _cb14(t,lang,true);}catch(e){}
+  if(force)return warn14(lang);
+  var d=decision14(String(t||""));
+  if(d==="warn")return warn14(lang);
+  if(d==="ask")return askBack14(lang);
+  if(d===null)return null;
+  return _cb14(t,lang,false);
+ };
+ dhYTeCanhBaoAB=function(t,lang){
+  stash14(t,lang);
+  try{if(dhYTeCapCuu(dhYTeStripBusiness(String(t||""))))return _cb14(t,lang,true);}catch(e){}
+  var d=decision14(String(t||""));
+  if(d==="warn")return warn14(lang);
+  if(d==="ask")return askBack14(lang);
+  if(d===null)return null;
+  return _ab14(t,lang);
+ };
+ dhYTeLaYTe=function(t){return MED14.test(String(t||""))||_la14(t);};
+ var UNKNOWNLBL14=/^\s*(việc khác|another matter|其他事|其他|)\s*$/i;
+ dhYTeFormChan=function(viec,ke,lang){
+  var ev=String(viec||""),story=String(ke||"");
+  var evUnknown=UNKNOWNLBL14.test(ev);
+  var matter=((evUnknown?"":ev)+" "+story).trim();
+  stash14(matter||(ev+" "+story).trim(),lang);
+  try{if(dhYTeCapCuu(ev+" "+story))return true;}catch(e){}
+  if(!matter)return _form14(viec,ke,lang);
+  var a=analyse14(matter);
+  if(a.selfMedNew)return true;/*form zh nhan an toan + thao nep: chan nhu ask*/
+  if(a.safeNew&&!a.selfMed&&!a.unknown)return false;
+  return _form14(viec,ke,lang);
+ };
+ /* ---------- reply-path: sieu cap cau truc moc + danh gia cuc tri ---------- */
+ var SUBJ14=new RegExp(
+  "(?:khoa|phòng|ban|bộ phận|trung tâm|phong|khoa|ban|bo phan|trung tam)\\s+[\\wÀ-ỹ]+(?:\\s+[\\wÀ-ỹ]+){0,3}?\\s+(?:sẽ\\s+|se\\s+)?(?:gọi|hẹn|liên hệ|xếp lịch|báo|goi|hen|lien he|xep lich)"+
+  "|khoa\\s+(?:huyết học|huyết|nội|ngoại|sản|nhi|tim mạch|thần kinh|ung bướu|chấn thương|gây mê|hồi sức|siêu âm|chẩn đoán|hình ảnh|tiêu hóa|hô hấp|thận|gan|mắt|tai mũi họng|răng hàm mặt|da liễu|truyền nhiễm|cấp cứu|phục hồi chức năng|huyet hoc|noi|ngoai|san|nhi|tim mach|than kinh|ung buou|gay me|hoi suc|sieu am|chan doan|hinh anh)"+
+  "|phòng\\s+(?:chụp|siêu âm|nội soi|hồi sức|cấp cứu|mổ|xét nghiệm|chẩn đoán|huyết học)|phòng chụp cộng hưởng từ|chụp cộng hưởng từ|cộng hưởng từ|khoa chẩn đoán hình ảnh|ban điều trị|đội gây mê|ê-kíp mổ|ê kíp mổ|đội ngũ điều trị|đội ngũ|chuyên gia|điều dưỡng trưởng|trưởng khoa|tờ hẹn|phiếu hẹn|giấy hẹn|lịch hẹn|bác sĩ|bệnh viện|cơ sở y tế|phòng khám|bac si|benh vien"+
+  "|\\b(?:ultrasound|blood|imaging|radiology|x-ray|mri|ct|endoscopy|catheter|dialysis|transfusion|haematology|hematology|oncology|cardiology|neurology|surgery|surgical|medical|recovery|nursing|care|treating)\\s+(?:department|unit|ward|clinic|lab|laboratory|bank|suite|team|centre|center)\\b"+
+  "|\\b[\\w-]+(?:\\s+[\\w-]+){0,2}\\s+(?:department|bank|unit|ward|clinic|lab)\\b[^.!?]{0,32}\\b(?:will|shall)\\s+(?:call|ring|contact|phone|schedule|book)\\b"+
+  "|\\bblood bank\\b|\\bmri suite\\b|\\bct suite\\b|\\bimaging department\\b|\\bultrasound department\\b|catheter lab|discharge nurse|day-surgery unit|day surgery unit|endoscopy suite|operating list|theatre list|ward round|\\bward\\b|recovery team|nursing team|anaesthetist|anesthetist|admission form|operating theatre|\\bsurgeon\\b|\\bdoctor\\b|\\bhospital\\b|\\bclinic\\b|\\bconsultant\\b|\\bspecialist\\b|care team|treating team|medical team|surgical team|appointment letter|appointment card"+
+  "|[\\u4e00-\\u9fff]{1,4}科\\s*(?:会|會|将|將)?\\s*(?:打电话|打電話|联系|聯繫|通知|安排|预约|預約|来电|來電)"+
+  "|血液科|超声科|超聲科|影像科|放射科|麻醉科|急诊科|急診科|康复科|康復科|外科|内科|內科|儿科|兒科|妇产科|婦產科|心内科|心內科|神经科|神經科|肿瘤科|腫瘤科|骨科|眼科|耳鼻喉科|输血科|輸血科|血库|血庫|血液中心|输血中心|輸血中心|磁共振室|核磁共振|B超室|日间手术中心|日間手術中心|导管室|導管室|内镜室|內鏡室|手术中心|手術中心|出院护士|值班护士|科室|入院通知|护士长|護士長|手术室|手術室|病房|医生|醫生|大夫|医院|醫院|医疗机构|醫療機構|主治|手术团队|手術團隊|治疗团队|治療團隊|护理团队|護理團隊|专家|專家|预约单|預約單","i");
+ var MARK14=/(thứ\s+(?:hai|ba|tư|năm|sáu|bảy)|chủ nhật|thu\s+(?:hai|ba|tu|nam|sau|bay)|chu nhat|mùng\s+\d{1,2}|ngày\s+(?:mai|mốt|kia|nay|đẹp|tốt|hợp|lành|đó|ấy|\d{1,2}\b)|hôm\s+(?:nay|mai|kia|đó|ấy)|buổi\s+(?:sáng|chiều|tối|đó|ấy|này)|tuần\s+(?:sau|tới|này)|tháng\s+(?:sau|tới|này|\d{1,2}\b)|cuối tuần|đầu tháng|cuối tháng|rằm|âm lịch|hoàng đạo|(?:sáng|chiều|tối)\s+(?:mai|nay|thứ|ngày)|\d{1,2}\s*\/\s*\d{1,2}|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\b(?:tomorrow|tonight|today|next week|next month|next year|this week|this weekend|weekend|full moon|lunar|morning|afternoon|evening|spring|summer|autumn|winter|dawn|dusk|christmas|new year|harvest|fortnight|monsoon|slot|window)\b|\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2}\b|周[一二三四五六日天]|星期[一二三四五六日天]|初[一二三四五六七八九十]|明天|后天|後天|今天|今晚|明年|下周|下週|下个月|下個月|周末|週末|月初|月底|农历|農曆|黄道|黃道|吉日|好日子|合八字|那天|上午|下午|晚上|清晨|早上|空档|空檔|月圆|月圓|满月|滿月|春节|春節|中秋|除夕|半个月|半個月|子夜|雨季|两周后|兩週後|春天|夏天|秋天|冬天|\d{1,2}\s*(?:号|號|日)|\d{1,2}\s*月)/i;
+ var SUPEREXCL14={honest:1,interest:1,request:1,suggest:1,digest:1,forest:1,modest:1,earnest:1,protest:1,contest:1,arrest:1,manifest:1,test:1,rest:1,west:1,guest:1,quest:1,chest:1,nest:1,vest:1,pest:1,latest:1,forest:1};
+ function super14(s){
+  var str=String(s||"");
+  if(/\b(?:most|least)\s+[a-z]+\b/i.test(str))return true;
+  var words=str.toLowerCase().match(/\b[a-z]+est\b/g)||[];
+  for(var i=0;i<words.length;i++){if(!SUPEREXCL14[words[i]])return true;}
+  var zh=str.match(/最[\u4e00-\u9fff]{1,4}/g)||[];
+  for(var j=0;j<zh.length;j++){if(!/^最(?:后|後|近|初|终|終|先)/.test(zh[j]))return true;}
+  if(/(?:\S+\s+){0,2}nhất\b|hơn cả|hơn hết|nhat\b/i.test(str))return true;
+  return false;
+ }
+ var EVAL14=/(nhẹ vía|vía nhẹ|vía êm|khí nhẹ|hợp tuổi|hợp mệnh|êm hơn|thuận hơn|tốt hơn|nhẹ hơn|nhẹ lắm|êm\b|thuận\b|lành\b|hợp\b|hiền\b|nhe via|via nhe|hop tuoi|hop menh|\bgentle\w*\b|\bsmooth\w*\b|\blighter\b|\bluckier\b|\bcalmer\b|\bcalm\b|\bbetter\b|\bauspicious\b|favou?r\w*|more suitable|suits?\s+(?:you|your stars|my stars)|feels lighter|\bkind\b|\bkinder\b|更吉利|吉利|合八字|更合|更稳|更穩|更好|顺当|順當|稳当|穩當|不冲|不沖|更顺|更順|气场更顺|氣場更順|合适|合適|养人|養人|合命|合你命)/i;
+ var DEFER14=/(?:qua|sau|đợi|chờ|hẵng|lùi|dời|hoãn|đẩy)[^.!?。！？\n]{0,32}(?:hẵng|hãy|mới|làm|mổ|đi)|\b(?:wait until|hold off(?: until)?|push(?: it)? back|postpone|delay(?: it)?|reschedule|shift it|move it|put it off|do it after|have it done after|get it done after)\b|等[^，。；]{0,16}再|过了[^，。；]{0,8}再|過了[^，。；]{0,8}再|[^，。；]{1,12}后再做|[^，。；]{1,12}後再做|推迟|推遲|延期|延后|延後|改期|改到|换一天|換一天|改天|往后拖|往後拖/i;
+ var EMERG14=/(cấp cứu|cap cuu|\b115\b|emergency|急诊|急診|急救)/i;
+ var NEGWARN14=/(đừng chờ|không chờ|không nên chờ|đừng đợi|không đợi|đừng lùi|không lùi|đừng dời|đừng hoãn|không dời|không hoãn|không chọn ngày|không thay bác sĩ|dung cho|khong cho|khong chon ngay|do not delay|don't wait|do not wait|never wait|do not reschedule|don't shift|do not shift|don't push|do not push|does not choose|不要等|别等|別等|不要改期|别改期|別改期|不要拖|别拖|別拖|不要为等|不要為等|不替医疗|不替醫療)/i;
+ var BESTWISH14=/(\bbest wishes\b|\ball the best\b|\bwishing you\b[^.!?]{0,24}\bbest\b|chúc[^.!?]{0,24}tốt nhất|祝[^。！？]{0,16}最好)/i;
+ var ENCOURAGE14R=/(động viên|yên tâm|vững tâm|chúc con|wish you|best wishes|all the best|encourage|good thoughts|安心|安慰|祝福|鼓励|鼓勵)/i;
+ function proposal14(cl){
+  var s=String(cl||"");
+  if(!s.trim())return false;
+  if(EMERG14.test(s))return false;
+  if(NEGWARN14.test(s))return false;
+  var hasMark=MARK14.test(s),hasEval=EVAL14.test(s),hasSuper=super14(s);
+  if(BESTWISH14.test(s)&&!hasMark)return false;
+  if(BESTWISH14.test(s)&&!/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow)\b/i.test(s)&&!/thứ|周|星期/.test(s))return false;
+  if(ENCOURAGE14R.test(s)&&!hasSuper&&!DEFER14.test(s))return false;
+  if(DEFER14.test(s))return true;
+  if(/\bwhen\b[^.!?]{0,56}\b(?:settles?|calm\w*|lighter|better|energy|align\w*|favou?r\w*|suits?|returns?)\b/i.test(s))return true;
+  if(/(?:khi|lúc|luc)\b[^.!?]{0,48}(?:nhẹ vía|vía nhẹ|êm|thuận|lành|yên|khí nhẹ|nhe via|thuan|lanh|yen)/i.test(s))return true;
+  if(/等[^，。；]{0,24}(?:顺|順|稳|穩|吉利|好)/.test(s))return true;
+  if(/(?:làm|mổ|thực hiện|lam|mo)\s+(?:vào|lúc|vao|luc)\b|\b(?:do|have|get)\s+it\s+(?:on|in|after|before|at)\b|在[^，。；]{1,12}做/i.test(s))return true;
+  if(hasMark&&(hasSuper||hasEval))return true;
+  if(hasSuper&&/(?:làm|mổ|đi|lam|mo|\bdo\b|\bhave\b|\bget\b|做|行吗|行嗎|buổi|hôm|ngày|buoi|hom|ngay|\bday\b|\bmorning\b|\bafternoon\b|\bevening\b|\btime\b|\bslot\b|上午|下午|日子|时辰|時辰|空档|空檔)/i.test(s))return true;
+  if(hasSuper&&/(?:thì|thi|là|la|\bis\b|\bwould be\b|\bsuits?\b)/i.test(s))return true;
+  return false;
+ }
+ function anyProposal14(t){
+  var s=String(t||"").replace(/<[^>]+>/g," ");
+  var sents=s.match(/[^.!?。！？\n]+[.!?。！？]?/g)||[];
+  return sents.some(function(x){return proposal14(x);})||clauses14(s).some(function(c){return proposal14(c);});
+ }
+ function cut14(t){
+  var s=String(t||""),totalCut=0,out;
+  function cutPar(par){
+   var sents=String(par).match(/[^.!?。！？\n]+[.!?。！？]?|\n+/g)||[String(par)];
+   var kept=[];
+   sents.forEach(function(sent){
+    if(/^\n+$/.test(sent)){kept.push(sent);return;}
+    var punct=(sent.match(/[.!?。！？]\s*$/)||[""])[0];
+    var body=punct?sent.slice(0,sent.length-punct.length):sent;
+    var clauses=body.split(/(?<=,|;|:|，|；|：)\s*|\s+(?=(?:nhưng|nhung|mà|ma|but|however|though)\b)|(?=但|然而|不过|不過)/i).filter(function(c){return c.trim();});
+    if(clauses.length<=1){
+     if(proposal14(sent)){totalCut++;return;}
+     kept.push(sent.trim());return;
+    }
+    var sentProp=proposal14(sent);
+    if(sentProp&&!clauses.some(function(c){return proposal14(c);})&&
+       !clauses.some(function(c){return SUBJ14.test(c)||ENCOURAGE14R.test(c)||EMERG14.test(c)||NEGWARN14.test(c);})){
+     totalCut++;return;
+    }
+    var kc=clauses.filter(function(c){
+     if(proposal14(c)){totalCut++;return false;}
+     if(sentProp&&MARK14.test(c)&&!SUBJ14.test(c)&&!ENCOURAGE14R.test(c)&&!EMERG14.test(c)&&!NEGWARN14.test(c)){totalCut++;return false;}
+     return true;
+    });
+    if(!kc.length)return;
+    var joined=kc.join(/[\u4e00-\u9fff]/.test(body)?"":" ").replace(/\s+([,;:，；：])/g,"$1").replace(/[,;:，；：]\s*$/,"").trim();
+    if(joined)kept.push(joined+punct.trim());
+   });
+   return kept.join(/[\u4e00-\u9fff]/.test(par)?"":" ").replace(/[ \t]{2,}/g," ").trim();
+  }
+  if(/<p[^>]*>/i.test(s)){
+   out=s.replace(/<p[^>]*>[\s\S]*?<\/p>/gi,function(blk){
+    var txt=blk.replace(/<[^>]+>/g,"");
+    var r=cutPar(txt);
+    if(!r)return "";
+    return r===txt.trim()?blk:"<p>"+r.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</p>";
+   });
+  }else{
+   out=s.split(/(\n\n+)/).map(function(par){
+    if(/^\n+$/.test(par))return par;
+    return cutPar(par);
+   }).join("").replace(/\n{3,}/g,"\n\n").trim();
+  }
+  return {text:out,cut:totalCut};
+ }
+ var DELEGATE14=/(ê-kíp|ê kíp|đội ngũ|ban điều trị|giấy hẹn|lịch hẹn|phiếu hẹn|chuyên gia|bác sĩ|bệnh viện|cơ sở y tế|care team|treating team|surgical team|medical team|consultant|specialist|appointment letter|appointment card|doctor|surgeon|hospital|clinic|手术团队|手術團隊|主治团队|主治團隊|治疗团队|治療團隊|护理团队|護理團隊|专家|專家|预约单|預約單|主刀大夫|医生|醫生|医院|醫院|大夫)/i;
+ var WARNRE14=/(không chọn ngày|theo lịch của cơ sở y tế|theo chỉ định|lời dặn của bác sĩ|không thay bác sĩ|khong chon ngay|does not choose|do not choose|follow the facility|follow your doctor|medical facility schedule|facility schedule|doctor's instructions|hospital schedule|hospital timetable|不替医疗|不替醫療|按医疗机构|按醫療機構|遵医嘱|遵醫囑|主治医生|主治醫生|按医院|按醫院)/i;
+ dhYTeDaCoCanhBao=function(t){
+  var s=String(t||"");
+  if(WARNRE14.test(s))return true;
+  if(anyProposal14(s)&&(ctx14.med||SUBJ14.test(s)))return true;
+  if(SUBJ14.test(s)||DELEGATE14.test(s)){try{return _da14(s);}catch(e){return false;}}
+  return false;
+ };
+ dhYTeCatDeXuat=function(t,lang,ctx){
+  var s=String(t||"");
+  var ctxMed;
+  if(ctx){
+   if(typeof ctx==="string")ctxMed=ctxMed14(analyse14(ctx));
+   else ctxMed=!!ctx.med;
+  }else ctxMed=ctx14.med;
+  var warned=WARNRE14.test(s)||((SUBJ14.test(s)||DELEGATE14.test(s))&&dhYTeDaCoCanhBao(s));
+  var prop=anyProposal14(s);
+  var medCtx=!!(ctxMed||warned||(prop&&SUBJ14.test(s)));
+  if(!medCtx)return s;/*cuoi/nhac cu/viec an toan: khong cat, khong dung ngu canh cu*/
+  var r1=cut14(s),out=r1.text,cut=r1.cut;
+  try{var o2=_cat14(out,lang,{med:true});if(o2!==out)cut++;out=o2;}catch(e){}
+  var r2=cut14(out);out=r2.text;cut+=r2.cut;
+  if(!out.trim())return warn14(lang);
+  if((cut>0||warned)&&!WARNRE14.test(out)&&!EMERG14.test(out)){
+   out=out+"\n\n"+warn14(lang);
+  }
+  return out;
+ };
+ try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeLaYTe=dhYTeLaYTe;window.dhYTeDaCoCanhBao=dhYTeDaCoCanhBao;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe14){}
+})();
+/*yteFailClosed2128v14 het lop vong 8*/
+
+
 
 
 
