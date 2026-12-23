@@ -18,7 +18,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-/* admin0722: khong tran ngang 1px tren iPhone, ke ca o ngay Safari */
+/* admin0739: khong tran ngang 1px tren iPhone, ke ca o ngay Safari */
 html,body{width:100%;max-width:100vw;overflow-x:hidden}
 body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -90,15 +90,18 @@ tbody tr:nth-child(even){background:#fffdf7}
 .chart{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
 .chart h3{margin-top:0}
 .chart .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart .scroll svg{display:block;max-width:none}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:16px;font-weight:600;margin:6px 0}
 .sw{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid var(--muted)}
 .empty{padding:16px;color:var(--muted);font-weight:600}
 .print-head{display:none}
 [hidden]{display:none!important}
 @media (max-width:560px){
-  .wrap{padding-top:12px;padding-bottom:40px}
+  .wrap{padding-top:12px;padding-bottom:40px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
   .toolbar{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
-  .toolbar .grow{flex:none;width:100%;min-width:0;max-width:100%}
+  .toolbar .grow{flex:none;display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;max-width:100%}
+  /* admin0739: iOS Safari date input intrinsic width vuot container du width:100% */
+  .toolbar input[type="date"]{inline-size:100%;min-inline-size:0;max-inline-size:100%;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;-webkit-appearance:none;appearance:none;font-size:16px;padding:10px;margin:0}
   .toolbar button{width:100%;min-width:0;max-width:100%}
   .presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .presets button{min-width:0;max-width:100%;padding:10px 8px}
@@ -174,7 +177,7 @@ tbody tr:nth-child(even){background:#fffdf7}
     </div>
 
     <div id="reportBody"></div>
-    <p class="version no-print">Bản admin0722</p>
+    <p class="version no-print">Bản admin0739</p>
   </main>
 </div>
 
@@ -364,7 +367,7 @@ function loginWithAccount(email, password) {
 var REPORT_TIMEOUT_MS = 15000;
 var PREV_TIMEOUT_MS = 8000;
 function fetchReport(from, to, timeoutMs) {
-  /* admin0722: dong ho canh doc lap voi abort — het han la hien Thu lai
+  /* admin0739: dong ho canh doc lap voi abort — het han la hien Thu lai
      that tren iPhone ke ca khi fetch/abort treo; no-store + query version
      de khong ket ban cache cu */
   var t = adminToken();
@@ -373,7 +376,7 @@ function fetchReport(from, to, timeoutMs) {
   var opts = { headers: { "Authorization": "Bearer " + t }, cache: "no-store" };
   if (ctrl) opts.signal = ctrl.signal;
   var url = API + "/admin/report?from=" + encodeURIComponent(from)
-    + "&to=" + encodeURIComponent(to) + "&v=admin0722&_=" + Date.now();
+    + "&to=" + encodeURIComponent(to) + "&v=admin0739&_=" + Date.now();
   var work = fetch(url, opts).then(function (res) {
     return res.json().catch(function () { return null; }).then(function (json) {
       if (!res.ok) throw { status: res.status };
@@ -855,7 +858,7 @@ function handleLoginError(err) {
   else showStatus("warn", networkMessage());
 }
 function cleanOldCache() {
-  /* admin0722: trang quan tri khong duoc phuc vu tu cache/service worker cu */
+  /* admin0739: trang quan tri khong duoc phuc vu tu cache/service worker cu */
   try {
     if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
       navigator.serviceWorker.getRegistrations().then(function (rs) {
