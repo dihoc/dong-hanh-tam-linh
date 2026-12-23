@@ -131,8 +131,8 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
   }catch(e){}
 })();
 </script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Your account · "+a.email):"Your account";}}catch(e){}</script><script src="../ui.js?v=20261223admin0639" data-base="" defer></script><!--enWorld-i18n--><script>(function(){var sc=document.createElement("script");sc.src="../i18n.js?v=20261223riengTu0919";document.body.appendChild(sc)})();</script>
-<script src="../assets/dh-motion.js?v=20261223seoTocDo1123" defer data-dh-gsap-lazy></script><script src="../share.js?v=20261223kiemKhach1223-0423" defer></script><script src="../dai-tu.js?v=20261223riengTu0919" defer></script><script src="../pwa.js?v=20261223kiemKhach1223-0423" defer></script>
-<script src="../tool-reading.js?v=20261223riengTu0919"></script>
+<script src="../assets/dh-motion.js?v=20261223tarotDiem1121" defer data-dh-gsap-lazy></script><script src="../share.js?v=20261223kiemKhach1223-0423" defer></script><script src="../dai-tu.js?v=20261223riengTu0919" defer></script><script src="../pwa.js?v=20261223kiemKhach1223-0423" defer></script>
+<script src="../tool-reading.js?v=20261223tarotDiem1121"></script>
 <script>/*toolReading2104*/
 (function(){"use strict";
 function dhCrisis1140(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKhach1222-1028*/,"end my life","want to die","do not want to live","don't want to live","hurt myself","harm myself","suicide","hang myself","jump off","slit my wrist","cut my wrist","take poison","end it all","tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
@@ -205,6 +205,11 @@ go.addEventListener("click",function(){
     if(KIND==="cards"&&window.__deckSel&&window.__deckSel().length<3)go.textContent="Choose all three cards · chosen "+window.__deckSel().length+"/3";
     msg.textContent="You changed what you wrote while the teacher was looking, so the reading of the old text is not shown. Please check what you have written and tap the button again; this part is free and costs you no points.";
     msg.scrollIntoView({behavior:"smooth",block:"center"});return;}
+   if(x.d&&x.d.ok&&x.d.fallback){/*tarotDiem1121: du phong khong phai luan that - giu nguyen cau khach, khong lat la, khong doi nhan nut nhu da xong*/
+    var _fld1121=document.getElementById(KIND==="dream"?"dreamText":KIND==="cards"?"cardText":null);
+    if(_fld1121&&p.text&&!_fld1121.value.trim())_fld1121.value=p.text;
+    var _m1121=window.DHToolReading.mount({kind:KIND,resultEl:result,contextText:contextText(p),headerHtml:""});
+    _m1121.render(x.d);return;}
    if(x.d&&x.d.ok){
    var m=window.DHToolReading.mount({kind:KIND,resultEl:result,
     contextText:contextText(p),headerHtml:headerHtml(x.d,p)});

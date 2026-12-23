@@ -29,6 +29,8 @@
   if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 1500 });
   else setTimeout(load, 900);
   function init(lazy) {
+  if (window.__dhMotionInit1121) return; /*tarotDiem1121: hieu ung khoi tao dung mot lan, pointerdown/keydown/idle khong gan handler trung*/
+  window.__dhMotionInit1121 = 1;
   var gsap = window.gsap;
   var weak = (navigator.connection && navigator.connection.saveData) ||
     (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
@@ -93,8 +95,10 @@
   document.addEventListener("pointerup", releasePress, { passive: true });
   document.addEventListener("pointercancel", releasePress, { passive: true });
   addEventListener("blur", releasePress);
+  var navigating1121 = false; /*tarotDiem1121: mot cu bam mot lan chuyen trang*/
   addEventListener("pageshow", function (ev) {
     if (!ev.persisted) return;
+    navigating1121 = false;
     releasePress();
     gsap.set("main", { clearProps: "opacity,transform" });
   });
@@ -105,6 +109,8 @@
     try { url = new URL(a.href, location.href); } catch (e) { return; }
     if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
     if (/\.(png|jpg|jpeg|webp|svg|pdf|mp4|mp3)$/i.test(url.pathname)) return;
+    if (navigating1121) return;
+    navigating1121 = true;
     ev.preventDefault();
     gsap.to("main", { opacity: 0, y: -14, duration: 0.22, ease: "power2.in",
       onComplete: function () { location.href = url.href; } });
