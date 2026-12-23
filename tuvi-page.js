@@ -868,7 +868,7 @@ function dhParse95KyTu(story){
    ||num(/(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(matter.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
- var ben=((matter.match(/(cậu ruột|dì ruột|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|trưởng phòng|đồng nghiệp|người quen|thím|dượng|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
+ var ben=((matter.match(/(bạn học cũ|bạn học|bạn cũ|hàng xóm|cậu ruột|dì ruột|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|trưởng phòng|đồng nghiệp|người quen|thím|dượng|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
  var han="";var dates=[...matter.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];
  for(var i=0;i<dates.length;i++){var pre=matter.slice(Math.max(0,dates[i].index-48),dates[i].index);
   if(/trả lời|trước|hạn|chốt|quyết|ký|nộp|hẹn/i.test(pre)&&!/ngày sinh|sinh ngày/i.test(pre)){han=dates[i][1];break;}}
@@ -927,7 +927,7 @@ function dhKyTuPara95(kind,c,extra){
  var fmt=c.fmt,ben=c.ben,han=c.han||"hạn con nêu",tenKhach=c.ten?c.ten+", ":"";
  var soiChot=c.chot==="A"
   ?"chiều ấy nghiêng về đường A đúng bằng phần số đã tính, khoản "+fmt(c.gop)+" triệu còn chừa dự phòng "+fmt(c.conLai)+" triệu, và chỉ gãy khi phần ghi điều đã hứa chưa rõ trước ngày "+han
-  :"chiều ấy giữ con ở đường B đúng bằng phần số đã tính, khoản "+fmt(c.gop)+" triệu chưa qua được mức an toàn "+fmt(c.muc)+" triệu, và chỉ đổi khi "+ben+" gỡ xong phần ghi điều đã hứa theo số mới trước ngày "+han;
+  :(c.gop>c.muc?"chiều ấy giữ con ở đường B đúng bằng phần số đã tính, khoản "+fmt(c.gop)+" triệu còn quá mức an toàn "+fmt(c.muc)+" triệu, và chỉ đổi khi "+ben+" gỡ xong phần ghi điều đã hứa theo số mới trước ngày "+han:"chiều ấy giữ con ở đường B đúng bằng phần số đã tính, khoản "+fmt(c.gop)+" triệu đã nằm trong mức an toàn "+fmt(c.muc)+" triệu nên chỗ giữ con ở đường B không nằm ở mức tiền mà ở phần ghi điều đã hứa chưa rõ, và chỉ đổi khi "+ben+" gỡ xong phần ghi ấy theo đúng số con kể trước ngày "+han); /*khachThuLuan1118tuVi*/
  if(kind==="ky"){
   var b=extra&&extra.ban;if(!b||!b.cung)return null;
   var ngay=b.cung[b.canNgayCung],gio=b.cung[b.canGioCung];if(!ngay||!gio)return null;
@@ -957,7 +957,7 @@ function dhKyTuPara95(kind,c,extra){
    :(tb>=7)?"Phần tiền bạc khá thuận, phần ấy ủng hộ con ở chỗ giữ được tiền, nhưng thầy vẫn chốt theo số tiền và phần ghi con kể, không lấy điểm lá số thay cho văn bản."
    :(ql<5&&tb>=5)?"Công việc "+ql+"/10 là phần cần chăm nhất trong bốn phần, còn tiền bạc "+tb+"/10 giữ được ở mức giữa: lá số cản con lấy nhịp việc đang chậm làm cớ dồn tiền vội, phần ủng hộ nằm ở chỗ con còn giữ được dự phòng "+fmt(c.conLai)+" triệu, và chốt vẫn theo số tiền cùng phần ghi con kể."
    :"Bốn phần trên không phần nào đủ sức đổi chốt tiền; phần ghi và số tiền con kể mới là căn cứ quyết định, lá số chỉ cho con biết chỗ nên dựa và chỗ nên chậm lại.";
-  return {para:tenKhach+"thầy đọc lá số cho việc "+c.viec+" cùng "+ben+". Bốn phần thầy soi kỹ nhất là tiền bạc và cách con giữ tiền "+tb+"/10, công việc "+ql+"/10, bản thân con "+menh+"/10 và anh chị em cùng người ngang hàng "+hd+"/10. Phần tiền bạc "+tb+"/10 thầy đối chiếu thẳng với khoản "+fmt(c.gop)+" triệu và dự phòng còn lại "+fmt(c.conLai)+" triệu: điểm ấy nói cách con giữ tiền, không nói khoản góp này sẽ lời. Phần công việc "+ql+"/10 thầy soi vào việc "+c.viec+" trước hạn "+han+": nhịp làm việc của con thuận hay chậm cũng không thay được phần ghi điều đã hứa của "+ben+". Phần bản thân "+menh+"/10 là chỗ con tự quyết, thầy chốt theo đúng số con kể và người quyết vẫn là con. Phần người ngang hàng "+hd+"/10 thầy soi vào phía "+ben+": càng thân càng phải rõ phần của mỗi người trên phần ghi, không dựa vào tình thân thay điều khoản."
+  return {para:tenKhach+"thầy đọc lá số cho việc "+c.viec+" cùng "+ben+". Bốn phần thầy soi kỹ nhất là tiền bạc và cách con giữ tiền "+tb+"/10, công việc "+ql+"/10, bản thân con "+menh+"/10 và anh chị em cùng người ngang hàng "+hd+"/10. Phần tiền bạc "+tb+"/10 thầy đối chiếu thẳng với khoản "+fmt(c.gop)+" triệu và dự phòng còn lại "+fmt(c.conLai)+" triệu: điểm ấy nói cách con giữ tiền, không nói khoản góp này sẽ lời. Phần công việc "+ql+"/10 thầy soi vào việc "+c.viec+" trước hạn "+han+": nhịp làm việc của con thuận hay chậm cũng không thay được phần ghi điều đã hứa của "+ben+". Phần bản thân "+menh+"/10 là chỗ con tự quyết, thầy chốt theo đúng số con kể và người quyết vẫn là con. Phần người ngang hàng "+hd+"/10 thầy soi vào "+(ben.indexOf("phía ")===0?ben:"phía "+ben)+": phần của mỗi người phải rõ trên phần ghi, không dựa vào quan hệ quen biết thay điều khoản."
    +(dv?" Khoảng mười năm con đang ở là tuổi "+dv.fromAge+"–"+dv.toAge+", nổi bật là "+dhPlain95(dv.plain)+" ("+(dv.diem||"–")+"/10)":"")
    +(namNay?"; năm nay con "+namNay.tuoi+" tuổi âm, nổi bật là "+dhPlain95(namNay.plain)+" ("+(namNay.diem||"–")+"/10). Thầy chỉ dùng hai mốc ấy để con đối chiếu nhịp đời, không lấy khoảng mười năm hay năm nay thay phần ghi của việc này.":".")
    +" "+canTxt+" Nối bốn phần ấy với khoảng mười năm và năm nay lại, "+soiChot+". Lá số không quyết thay con và thầy không lấy điểm lá số đổi chốt tiền.",
@@ -990,6 +990,8 @@ function dhAssertKyTu95(text,ctx){
  if((x.match(/giấy tờ/g)||[]).length>6)v.push("lap-giay-to");
  if((x.match(/ba mục/g)||[]).length>5)v.push("lap-ba-muc");
  if(/trước trước ngày/.test(x))v.push("lap-truoc-ngay");
+ if(/phía phía/.test(x))v.push("phia-phia"); /*khachThuLuan1118tuVi*/
+ if(ctx.gop<=ctx.muc&&/chưa qua được mức an toàn|khoản tiền về mức an toàn|theo số mới/.test(x))v.push("nguong-nguoc-chieu");
  var _hd=x.slice(x.indexOf("Hai đường cho con nhìn rõ:"));
  _hd=_hd.slice(0,_hd.indexOf("Điều kiện duy nhất")>0?_hd.indexOf("Điều kiện duy nhất"):_hd.length);
  var _gd=_hd.match(/giữ đúng ([\d,]+) triệu[^.;]*không quá (?:mức )?([\d,]+) triệu/);
@@ -1067,7 +1069,7 @@ function dhTheKyTu95(kind,story,extra){
   ?"Điều kiện duy nhất làm thầy đổi chốt: "+(c.gop>c.muc?"khoản tiền giảm còn không quá "+fmt(c.muc)+" triệu và ":"")+ben+" đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục "+(c.gop>c.muc?c.baMucMoi:c.baMuc)+" "+moc+"; thiếu một điều ấy, con giữ nguyên đường B, không đổi vì lời hứa miệng."
   :"Điều kiện duy nhất làm thầy đổi chốt: "+giayTxt+" chưa được đưa đủ, hoặc phần ghi điều đã hứa chưa rõ ba mục "+c.baMuc+" "+moc+", hoặc khoản tiền bị đòi tăng quá "+fmt(c.muc)+" triệu; gặp một điều ấy, con dừng đường A và giữ tiền.";
  var dau=chot==="B"
-  ?"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa còn thiếu một trong ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui"+(c.gop>c.muc?", hoặc khoản tiền vẫn quá "+fmt(c.muc)+" triệu":"")+", thì giữ đường B là đúng. Dấu hiệu luận sai: "+moc+" mà "+ben+" đã đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục theo số mới ở điều kiện trên"+(c.gop>c.muc?", khoản tiền đã giảm còn không quá "+fmt(c.muc)+" triệu":"")+" và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự đổi một mình."
+  ?"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa còn thiếu một trong ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui"+(c.gop>c.muc?", hoặc khoản tiền vẫn quá "+fmt(c.muc)+" triệu":"")+", thì giữ đường B là đúng. Dấu hiệu luận sai: "+moc+" mà "+ben+" đã đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục "+(c.gop>c.muc?"theo số mới":"theo đúng số con kể")+" ở điều kiện trên"+(c.gop>c.muc?", khoản tiền đã giảm còn không quá "+fmt(c.muc)+" triệu":"")+" và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự đổi một mình."
   :"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" đã đủ, phần ghi điều đã hứa đủ ba mục số tiền, thời hạn "+c.huaNhan+" và đường rút lui, khoản tiền không quá "+fmt(c.muc)+" triệu và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa thiếu một trong ba mục số tiền, thời hạn "+c.huaNhan+", đường rút lui, hoặc số tiền bị đòi tăng quá "+fmt(c.muc)+" triệu, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
  var viecTxt="Việc con làm tiếp: một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+(han||"hạn đã hẹn")+", và phần ghi ba mục "+(chot==="B"&&c.gop>c.muc?"theo số mới thầy vừa tính":c.baMuc)+" nằm ở đâu thì chỉ rõ giúp con”; hai, "+(c.ngayNhac?"tới ngày "+c.ngayNhac+" (một tuần trước hạn) con nhắc lại một lần và đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó":"khi nhận giấy con đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó")+"; ba, đúng hạn ấy con trả lời một đường cho rõ ràng — "
    +(chot==="A"?"đủ điều kiện ở trên thì đi đường A, thiếu một món hay một mục thì giữ tiền đường B":"chưa đủ điều kiện duy nhất ở trên thì giữ đường B và chưa chuyển tiền")+", đừng để qua hạn mới quyết.";
@@ -1076,7 +1078,7 @@ function dhTheKyTu95(kind,story,extra){
  var sugs=[
   "Nếu "+ben+" chưa đưa đủ giấy trước "+(han||"hạn con nêu")+" thì con trả lời thế nào cho êm mà vẫn giữ được tiền?",
   chot==="A"?"Khoản "+fmt(c.gop)+" triệu, con nên chuyển một lần hay chia đợt sau khi đối chiếu đủ điều kiện thầy vừa chốt?"
-            :"Khoản "+fmt(c.gop)+" triệu, con trả lời giữ tiền thế nào cho êm với "+ben+" mà vẫn còn đường quay lại khi khoản tiền về mức an toàn?",
+            :(c.gop>c.muc?"Khoản "+fmt(c.gop)+" triệu, con trả lời giữ tiền thế nào cho êm với "+ben+" mà vẫn còn đường quay lại khi khoản tiền về mức an toàn?":"Khoản "+fmt(c.gop)+" triệu, con trả lời giữ tiền thế nào cho êm với "+ben+" mà vẫn còn đường quay lại khi "+ben+" đưa đủ giấy và phần ghi rõ ba mục?"),
   chot==="A"?"Đường rút lui ghi thế nào thì con mới yên tâm đi đường A trong việc "+c.viec+"?"
             :(c.gop>c.muc?"Đường rút lui ghi thế nào, và khoản tiền giảm tới đâu, thì thầy mới cân lại đường A cho việc "+c.viec+"?":"Đường rút lui ghi thế nào thì thầy mới cân lại đường A cho việc "+c.viec+"?")];
  var paras=[c.p1,m.para,p2,doi,dau,viecTxt];
@@ -1085,7 +1087,7 @@ function dhTheKyTu95(kind,story,extra){
   conLaiTxt:c.conLaiTxt,duPhongMoiTxt:c.duPhongMoiTxt,huaMoiTxt:c.huaMoiTxt,modelPara:m.para};
  if(m.extra)Object.keys(m.extra).forEach(function(k){ctx[k]=m.extra[k];});
  var full=[opening,summary].concat(paras).concat([closing,question]).join("\n\n");
- var viol=dhAssertKyTu95(full,ctx);
+ var viol=dhAssertKyTu95(full+"\n"+sugs.join("\n"),ctx); /*khachThuLuan1118tuVi*/
  if(viol.length)return null;
  return {chot:chot,paras:paras,ben:ben,han:han,opening:opening,summary:summary,closing:closing,
   question:question,sugs:sugs,violations:viol,ctx:ctx};
