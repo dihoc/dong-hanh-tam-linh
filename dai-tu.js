@@ -7939,6 +7939,12 @@ function dhHuaTra1314(text){
   if(verb==="还"&&/^款/.test(between))continue;
   if(/^(hứa|promis|承诺|答应)/.test(verb)&&/^(trả lời|reply)/.test(between.trim()))continue;
   var amtStart=m.index+m[0].indexOf(amtRaw);
+  /*hoiThayDiHoTro1801: tach ho tro gia dinh/doanh thu gop khoi hoan von - di hua ho tro sinh hoat 12tr/thang khong phai hua tra/chia cua doi tac, doanh thu gop khong phai tien hoan von; chi hua tra/chia/loi nhuan ro moi tinh hoan von*/
+  var _cs1801=Math.max(t.lastIndexOf('.',m.index-1),t.lastIndexOf(';',m.index-1),t.lastIndexOf(',',m.index-1),t.lastIndexOf('。',m.index-1),t.lastIndexOf('，',m.index-1))+1;var _ce1801=t.length;['.',';',',','。','，'].forEach(function(c){var k=t.indexOf(c,m.index+m[0].length);if(k>=0&&k<_ce1801)_ce1801=k;});var _seg1801=t.slice(_cs1801,_ce1801);
+  var _traChia1801=/(trả(?!\s*lời|\s*góp)|trả lại|hoàn lại|hoàn vốn|chia(?!\s*sẻ)|lợi nhuận|phân chia|repay|pay back|dividend|payout|share|分红|回本|净利润)/.test(verb+" "+between)&&!/(không|chẳng|chưa|no|not|不是|不给|没有)[^.;]{0,60}(chia|lợi nhuận|dividend|payout|分红)/.test(_seg1801);
+  if(!_traChia1801&&/(hỗ trợ|trợ cấp|chu cấp|phụ cấp|cấp dưỡng|trợ giúp|tài trợ|biếu|cho con|cho tiền|gửi tiền|gửi|nuôi|help|support|cover|give|send|provide|资助|补贴|帮付|给我|承担)/.test(between))continue;
+  if(!_traChia1801&&/(sinh hoạt|chi tiêu|ăn ở|tiền nhà|tiền ăn|học phí|tiền học|chi phí|living|expenses|rent|tuition|生活|房租|学费)/.test(_seg1801))continue;
+  if(!_traChia1801&&/(doanh thu|doanh số|tổng thu|tiền bán hàng|thu về|sales|turnover|revenue|营业额|销售额|流水)/.test(_seg1801))continue;
   var payer=payerOf(m.index,p.promise);if(p.promise&&/^\s*cho\s+(con|mình|tôi)(?=[\s,;:.!?]|$)/.test(between)&&!/(^|[\s,;.])(con|mình|tôi)\s+$/.test(t.slice(Math.max(0,m.index-12),m.index)))payer="other";/*khachThuLuan1358chonNgay*/
   if(payer==="self")continue; /*con tra/hua tra la khoan con phai tra, khong phai tien hua nhan*/
   var amount=parseFloat(amtRaw.replace(",","."));
@@ -7954,6 +7960,7 @@ function dhHuaTra1314(text){
  if(!cands.length){
   /* hua tra/chia co nhac tien ma khong doc duoc so ro (vd khoang 5-6 trieu, hua tra mot khoan) */
   var mm=t.match(/(hứa\s*(trả|chia)|promis\w*\s*(?:to\s*)?(pay|share|repay)|承诺|答应)[^.;。；]{0,40}?(triệu|tỷ|million|billion|万|亿)/);
+  if(mm&&/(hỗ trợ|trợ cấp|chu cấp|phụ cấp|cấp dưỡng|support|资助|补贴|给我|承担)/.test(mm[0])&&/(sinh hoạt|chi tiêu|living|expenses|生活|房租|学费)/.test(mm[0])&&!/(chia|lợi nhuận|dividend|分红)/.test(mm[0]))return null;/*hoiThayDiHoTro1801 fallback*/
   if(mm&&!/trả lời|reply|答复/.test(mm[0])&&payerOf(mm.index,true)!=="self")return{found:true,index:mm.index,amount:null,period:periodNear(mm.index,mm.index+mm[0].length,mm.index),label:"",monthlyEq:0,verb:/chia|share/.test(mm[0])?"chia":"trả",payer:"other",payerKnown:true,ambiguous:true,promise:true};
   return null;}
  cands.sort(function(a,b){return a.index-b.index;});
@@ -8938,6 +8945,7 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
  var benMoiGioi=matter.match(/(anh|chị|em)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+)\s+môi giới/i);
  var _benTen1058=matter.match(/(anh họ|chị họ|em họ|dì họ|cậu họ|thím họ|bạn thân|đồng nghiệp|sếp cũ|người quen|đối tác)\s+của con là\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)/i);/*khachThuLuan1058chonNgayTot*/
  var ben=_benTen1058?(_benTen1058[1].toLowerCase()+" "+dhSach95NLB(_benTen1058[2])):benMoiGioi?(benMoiGioi[1].toLowerCase()+" "+benMoiGioi[2]):((matter.match(/(cô hiệu trưởng|thầy hiệu trưởng|hiệu trưởng|trường song ngữ|trường mới|trường tư|gia sư|cậu ruột|dì ruột|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|dì họ|cậu họ|thím họ|đối tác|sếp cũ|trưởng phòng|đồng nghiệp|người quen|thím|dượng|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
+ try{if(/đối tác/i.test(matter)&&ben!=="đối tác"&&new RegExp(ben+"( của con)?\s+(hứa\s+)?(hỗ trợ|trợ cấp|chu cấp|phụ cấp|tài trợ|lo|biếu|cho|gửi|cấp)[^.;]{0,50}(sinh hoạt|chi tiêu|ăn ở|tiền nhà|tiền ăn|học phí|tiền học|chi phí)","i").test(matter)&&/(đối tác[^.;]{0,80}(góp|hùn|rủ|hứa|chia|trả)|(góp|hùn)[^.;]{0,50}đối tác)/i.test(matter))ben="đối tác";}catch(_e1801){}/*hoiThayDiHoTro1801*/
  var han=dhHanChu1530(matter)||""; /*tuViNhacHan1530: mot bo trich han chu/so co guard, khong fallback ngay cuoi*/
  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
  var tenM=matter.match(/(?:Con là|con là|Tên con là|con tên là|Con tên)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s*[,，]/)
