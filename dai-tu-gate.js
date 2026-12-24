@@ -2,6 +2,8 @@
    Chỉ thêm khung điều hướng/lối tắt/chip thông tin; không đổi luồng tính toán. */
 (function(){
 "use strict";
+globalThis.dhSoTien1813=function(raw,unit){/*tienChuanHoa1813: mot bo chuan hoa so tien dung chung - vi cham nghin phay thap phan (1.050 trieu=1050 trieu=1,05 ty, 1.050.000 dong=1,05 trieu), en/zh phay nghin cham thap phan theo don vi million/billion/wan/yi; tra ve thang trieu dong*/var s=String(raw==null?"":raw).trim().replace(/\s+/g,""),u=String(unit||"").trim().toLowerCase();var mult=1;if(/^(tỷ|tỉ|ty|billion)$/.test(u))mult=1000;else if(u==="亿")mult=100;else if(u==="万")mult=0.01;else if(/^(nghìn|ngàn|nghin|ngan|thousand)$/.test(u))mult=0.001;else if(/^(đồng|dong|vnđ|vnd|đ)$/.test(u))mult=0.000001;if(!/^\d+(?:[.,]\d+)*$/.test(s))return NaN;var en=/^(million|billion|thousand|万|亿)$/.test(u);var hasDot=s.indexOf(".")>=0,hasComma=s.indexOf(",")>=0,v;if(hasDot&&hasComma){var dec=s.lastIndexOf(".")>s.lastIndexOf(",")?".":",";var th=dec==="."?",":".";var ip=s.slice(0,s.lastIndexOf(dec)).split(th);if(ip.length>1&&!ip.slice(1).every(function(p){return p.length===3;}))return NaN;v=parseFloat(ip.join("")+"."+s.slice(s.lastIndexOf(dec)+1));}else if(hasDot||hasComma){var sep=hasDot?".":",";var parts=s.split(sep);var thousand=false;if(parts.length>2){thousand=(en?sep===",":sep===".")&&parts.slice(1).every(function(p){return p.length===3;});if(!thousand)return NaN;}else if(parts[1].length===3&&parts[0].length<=3&&parseInt(parts[0],10)>0)thousand=en?(sep===","):(sep===".");v=thousand?parseFloat(parts.join("")):parseFloat(parts.join("."));}else v=parseFloat(s);return v*mult;};
+
 /*chanYTeChonNgay yteFailClosed2128v8: canh bao y te dung truoc moi chon ngay ba tieng, khong lop nao ghi de*/
 /*yteChecker3_2226: X hay Y/mung may/sang chieu/tuan sau + kham thai/gap bac si/tieu phau/cat u/ghep/tiem/nieng/implant en/zh + phu dinh/tranh zh + bao cao khong dau/dong nghia + 31 thang 2/khoang trang + tu khai sai doi luan van chan + canh bao kem de xuat ngay phia sau thi cat + form o tranh khong chan oan; yteClauseRole2202: menh de vai tro - chi chan khi viec y te la viec duoc chon ngay; y te da xong/tranh trung/mo phong kham la nen, viec khac duoc chon thi khong chan oan; them thu thuat + cau hoi thu may/gio nao/khi nao/bao gio/thang nao, en weekday-or, zh jihao/heshi/jiyuejiri, khong dau*/
 /*yteChecker5_2313: thay khop/hut thai/dinh chi thai/may tao nhip/thong tim/trong rang/filler/sinh thiet/choc oi/truyen dich/doi thuoc/nha si/tam soat/MRI en/zh + cap cuu dau nguc/chay mau/kho tho/ngat/co giat/di vien ER + cat thuan nhat/nghieng/uu tien + hoan doi bao cao hai chieu + thu sai/ngay qua*/
@@ -7927,8 +7929,8 @@ function dhHuaTra1314(text){
   for(var k=0;k<ev.length;k++){if(ev[k].kind==="other"&&/^\s*(con\s+)?(rủ|mời|đề nghị|yêu cầu|invited|asked)(?=[ \s,.:;]|$)/.test(before.slice(ev[k].end,ev[k].end+24)))return"other";}
   return ev[0].kind;}
  var pats=[
-  {promise:true,re:/(hứa\s*(trả|chia)|hứa|promis\w*(?:\s+to)?(?:\s+(pay|share|repay))?|承诺|答应)([^0-9]{0,30}?)([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|triệu|tr|billion|million|亿|万)/g},
-  {promise:false,re:/(trả lại|hoàn lại|trả(?!\s*lời|\s*góp)|chia(?!\s*sẻ)|repay|pay back|pay|share|dividend|payout|分红|支付|还)([^0-9]{0,24}?)([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|triệu|tr|billion|million|亿|万)/g}];
+  {promise:true,re:/(hứa\s*(trả|chia)|hứa|promis\w*(?:\s+to)?(?:\s+(pay|share|repay))?|承诺|答应)([^0-9]{0,30}?)([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|tr(?![a-zà-ỹ])|billion|million|亿|万|đồng|vnđ|vnd|nghìn|ngàn|đ(?![a-zà-ỹ]))/g},
+  {promise:false,re:/(trả lại|hoàn lại|trả(?!\s*lời|\s*góp)|chia(?!\s*sẻ)|repay|pay back|pay|share|dividend|payout|分红|支付|还)([^0-9]{0,24}?)([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|tr(?![a-zà-ỹ])|billion|million|亿|万|đồng|vnđ|vnd|nghìn|ngàn|đ(?![a-zà-ỹ]))/g}];
  var cands=[];
  pats.forEach(function(p){var m;while((m=p.re.exec(t))!==null){
   var verb=m[1],between=m[m.length-3]||"",amtRaw=m[m.length-2],unit=m[m.length-1];
@@ -7944,8 +7946,7 @@ function dhHuaTra1314(text){
   if(!_traChia1801&&/(doanh thu|doanh số|tổng thu|tiền bán hàng|thu về|sales|turnover|revenue|营业额|销售额|流水)/.test(_seg1801))continue;
   var payer=payerOf(m.index,p.promise);if(p.promise&&/^\s*cho\s+(con|mình|tôi)(?=[\s,;:.!?]|$)/.test(between)&&!/(^|[\s,;.])(con|mình|tôi)\s+$/.test(t.slice(Math.max(0,m.index-12),m.index)))payer="other";/*khachThuLuan1358chonNgay*/
   if(payer==="self")continue; /*con tra/hua tra la khoan con phai tra, khong phai tien hua nhan*/
-  var amount=parseFloat(amtRaw.replace(",","."));
-  if(unit==="tỷ"||unit==="billion")amount*=1000;else if(unit==="亿")amount*=100;else if(unit==="万")amount*=0.01;
+  var amount=dhSoTien1813(amtRaw,unit);
   var after=t.slice(m.index+m[0].length,m.index+m[0].length+16);
   var ambiguous=/khoảng|tầm|chừng|about|around|大约|左右/.test(between)||/^\s*(?:[-–—~]|hoặc|or|到)\s*[0-9]/.test(after);
   var period=periodNear(m.index,m.index+m[0].length,amtStart);
@@ -7977,12 +7978,11 @@ function dhHuaThieu1314(hp,gop,lang){
  return out;}
 /*hoanVon1418: cong chan Hoi thay - khoan hua tra/chia thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi chi hoi bo sung dung muc thieu ba tieng, cam quay cong thuc cu tu coi tien moi thang (the tat dinh return null roi roi ve dhAB2115 cu la goc loi thay bao 14:18 23/12/2026)*/
 function dhGop1418(t){
- var pats=[/(?:hùn vốn|góp vốn|góp tiền|góp|đóng|nộp|đầu tư|bỏ vào|hùn)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|triệu)/i,
-  /(?:contribute|invest|put in)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(billion|million)/i,
-  /(?:出资|投入|投资|入股)[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)\s*(亿|万)/];
+ var pats=[/(?:hùn vốn|góp vốn|góp tiền|góp|đóng|nộp|đầu tư|bỏ vào|hùn)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|đồng|vnđ|vnd)/i,
+  /(?:contribute|invest|put in)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)*)\s*(billion|million)/i,
+  /(?:出资|投入|投资|入股)[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)*)\s*(亿|万)/];
  for(var i=0;i<pats.length;i++){var m=String(t||"").match(pats[i]);if(m){
-  var v=parseFloat(m[1].replace(",","."));
-  if(m[2]==="tỷ"||m[2]==="billion")v*=1000;else if(m[2]==="亿")v*=100;else if(m[2]==="万")v*=0.01;
+  var v=dhSoTien1813(m[1],m[2]);
   return v;}}
  return null;}
 function dhHoiThayThieu1418(text,lang){
@@ -8012,10 +8012,10 @@ function dhGoCauSaiKy1442(story,text){/*hoanVon1518: bien so + tung menh de, chi
   var hp=(typeof dhHuaTra1314==="function")?dhHuaTra1314(story):((typeof window!=="undefined"&&window.dhHuaTra1314)?window.dhHuaTra1314(story):null);
   if(!hp||!hp.period||hp.amount==null||!(hp.amount>0))return text; /*hoanVon1724: ky hua thang cung sua cau sai ky chieu nguoc*/
   var fmt=function(x){return String(Math.round(x*10)/10).replace(".",",");};
-  var amtRe="(?<![0-9.,])0*"+fmt(hp.amount).replace(",","[.,]")+"(?:[.,]0+)?";
-  var gopM=String(story||"").match(/(?:góp|hùn|đóng|nộp|đầu tư|contribute|invest|put in|出资|投入|投资)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)?)\s*(tỷ|triệu|billion|million|亿|万)/i);
+  var _a1813=fmt(hp.amount),_ai1813=(hp.amount>=1000&&Math.round(hp.amount)===hp.amount)?String(Math.round(hp.amount)).replace(/\B(?=(\d{3})+(?!\d))/g,"[.,]"):null;var amtRe="(?<![0-9.,])0*(?:"+_a1813.replace(",","[.,]")+(_ai1813&&_ai1813!==_a1813?"|"+_ai1813:"")+")(?:[.,]0+)?";
+  var gopM=String(story||"").match(/(?:góp|hùn|đóng|nộp|đầu tư|contribute|invest|put in|出资|投入|投资)[^0-9]{0,24}([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|billion|million|亿|万|đồng|vnđ|vnd)/i);
   var gop=null;
-  if(gopM){gop=parseFloat(gopM[1].replace(",","."));if(/tỷ|billion/i.test(gopM[2]))gop*=1000;else if(gopM[2]==="亿")gop*=100;else if(gopM[2]==="万")gop*=0.01;}
+  if(gopM){gop=dhSoTien1813(gopM[1],gopM[2]);}
   var dungThang=(hp.monthlyEq&&gop)?gop/hp.monthlyEq:null;
   var kyVi=hp.label||"một lần";
   var kyEn={once:"one time",month:"every month",quarter:"every quarter",year:"every year",week:"every week"}[hp.period];
@@ -8170,24 +8170,24 @@ function dhGoCauSaiKy1442(story,text){/*hoanVon1518: bien so + tung menh de, chi
    var nao21={month:"Tháng nào",quarter:"Quý nào",year:"Năm nào",week:"Tuần nào"};
    saiKy21.forEach(function(k){var p=KY21[k];
     if(nao21[k])pats.push({re:new RegExp("("+nao21[k].toLowerCase()+")([^.;]{0,60}?"+amtRe+"\\s*triệu)","gi"),
-     guard:function(m){return /\d+\s*(?:triệu|million|万)|báo\s*giá|bảng\s*(?:báo\s*)?giá|quotation|报价/.test(m[2].toLowerCase().replace(/\d+(?:[.,]\d+)?\s*(?:triệu|million|万)\s*$/,""));}, /*vaiTroDuKien1947: ky khong nhay qua so tien/dau bao gia khac*/
+     guard:function(m){return /\d+\s*(?:triệu|million|万)|báo\s*giá|bảng\s*(?:báo\s*)?giá|quotation|报价/.test(m[2].toLowerCase().replace(/\d+(?:[.,]\d+)*\s*(?:triệu|million|万|đồng|vnđ|vnd)\s*$/,""));}, /*vaiTroDuKien1947: ky khong nhay qua so tien/dau bao gia khac*/
      build:function(m){return (hp.period==="once"?"Một lần":nao21[hp.period])+m[2];}});
     pats.push({re:new RegExp("("+amtRe+"\\s*triệu[^.;]{0,16}?)(?:"+p.vi+")","gi"),
      build:function(m){return m[1]+kyVi;}});
     pats.push({re:new RegExp("(?:"+p.vi+")([^.;]{0,80}?"+amtRe+"\\s*triệu)","gi"),
-     guard:function(m){return rao1830.test(m[1].toLowerCase())||/\d+\s*(?:triệu|million|万)/.test(m[1].replace(/\d+(?:[.,]\d+)?\s*(?:triệu|million|万)\s*$/,""));}, /*hoanVon1830: rao lop nghia giua ky va so tien*/ /*vaiTroDuKien1947: ky dung truoc khong nhay qua so tien khac (bao gia 13tr roi hua 3tr)*/
+     guard:function(m){return rao1830.test(m[1].toLowerCase())||/\d+\s*(?:triệu|million|万)/.test(m[1].replace(/\d+(?:[.,]\d+)*\s*(?:triệu|million|万|đồng|vnđ|vnd)\s*$/,""));}, /*hoanVon1830: rao lop nghia giua ky va so tien*/ /*vaiTroDuKien1947: ky dung truoc khong nhay qua so tien khac (bao gia 13tr roi hua 3tr)*/
      build:function(m){return (/^[A-ZÀ-Ỹ]/.test(m[0])?kyVi.charAt(0).toUpperCase()+kyVi.slice(1):kyVi)+m[1];}});
     pats.push({re:new RegExp("("+amtRe+"\\s*million[^.;]{0,16}?)(?:"+p.en+")","gi"),
      build:function(m){return m[1]+kyEn;}});
     pats.push({re:new RegExp("(?:"+p.en+")([^.;]{0,80}?"+amtRe+"\\s*million)","gi"),
-     guard:function(m){return /(rent|salary|tuition|expenses|bills|insurance|loan|quotation|quoted\s+price|price\s+quote)/.test(m[1].toLowerCase())||/\d+\s*(?:triệu|million|万)/.test(m[1].replace(/\d+(?:[.,]\d+)?\s*(?:triệu|million|万)\s*$/,""));}, /*vaiTroDuKien1947*/
+     guard:function(m){return /(rent|salary|tuition|expenses|bills|insurance|loan|quotation|quoted\s+price|price\s+quote)/.test(m[1].toLowerCase())||/\d+\s*(?:triệu|million|万)/.test(m[1].replace(/\d+(?:[.,]\d+)*\s*(?:triệu|million|万|đồng|vnđ|vnd)\s*$/,""));}, /*vaiTroDuKien1947*/
      build:function(m){return (/^[A-Z]/.test(m[0])?kyEn.charAt(0).toUpperCase()+kyEn.slice(1):kyEn)+m[1];}});
     pats.push({re:new RegExp("(?:"+p.zh+")\\s*(都)?\\s*([还分打付转汇]|支付)?\\s*("+amtZh+"\\s*万)","g") /*hoanVon1912: zh dong tu chuyen tien chen giua ky va so tien, nguoi nhan sau so tien quyet dinh sua/gia ky*/,
      build:function(m){return kyZh+(m[1]||'')+(m[2]||'')+m[3];}});
      pats.push({re:new RegExp("("+amtZh+"\\s*万)\\s*(?:"+p.zh+")","g"),
      build:function(m){return m[1]+kyZh;}});
     pats.push({re:new RegExp("(?:"+p.zh+")\\s*([^，。；]{0,14}?)(\\s*"+amtZh+"\\s*万)","g") /*hoanVon1930fix28: zh ky + cum giua bat ky + so tien (mei yue shoudao hehuoren 300 wan, mei yue da jin wo zhanghu 300 wan), rao giua ky va so tien chan, dich tien quyet dinh o cong candidate*/,
-     guard:function(m){return rao1830.test(m[1].toLowerCase())||/\d+\s*(?:triệu|million|万)/.test(m[1].replace(/\d+(?:[.,]\d+)?\s*(?:triệu|million|万)\s*$/,""));}, /*vaiTroDuKien1947*/
+     guard:function(m){return rao1830.test(m[1].toLowerCase())||/\d+\s*(?:triệu|million|万)/.test(m[1].replace(/\d+(?:[.,]\d+)*\s*(?:triệu|million|万|đồng|vnđ|vnd)\s*$/,""));}, /*vaiTroDuKien1947*/
      build:function(m){return kyZh+m[1]+m[2];}});
    });
    var cands=[];
@@ -8198,7 +8198,7 @@ function dhGoCauSaiKy1442(story,text){/*hoanVon1518: bien so + tung menh de, chi
     if(dauTien21&&dich31(truoc21,'','')!==1&&dich30(truoc21,'','')!==1&&dich29b(truoc21,'','')!==1&&dich29(truoc21,'','')!==1&&dich28(truoc21,'','')!==1&&dongTien28c(truoc21,'','')!==1&&!/(hoàn|chuyển\s*về|trả\s*về|thu\s*hồi|(?:về|lại|bù)\s+cho\s+(?:con|mình|tôi)|về\s+tay\s+(?:con|mình|tôi)|về\s+tài\s*khoản|về\s+(?:cho\s+)?(?:con|mình|tôi)|lại\s+cho\s+(?:con|mình|tôi)|về\s+tay\s+(?:con|mình|tôi)|về\s+tài\s*khoản|trả(?!\s*góp|\s*lời)|chia|đối\s*tác|bên\s*kia)/.test(dauTien21[1]))continue; /*hoanVon1724: dau khoan chi tien+danh tu khong chuyen tien/ben kia (tien gui xe/cho/thuoc) giu nguyen du ben kia tra/chia khoan chi do*/
     var raoM1812=truoc21.match(raoReset1830);if(raoM1812&&!(benKia21&&benKia21.index>raoM1812.index&&/\d+\s*(?:triệu|million|万)[^.;]{0,24}?(?:mỗi|per|every|each|每)/.test(truoc21.slice(raoM1812.index,benKia21.index))&&!rao1830.test(truoc21.slice(benKia21.index)) /*hoanVon1830: khong rao lop nghia nao sau ben kia thi rao thuoc khoan truoc*/))continue; /*hoanVon1812: rao chi giu khi rao la dau khoan cua chinh so tien do (thue/luong/hoc phi/tra gop vay/chi phi ke ca cua doi tac/cung so tien hua, tien thue 13tr/thang nguyen); ben kia dung sau rao va khong rao nao sau ben kia thi rao thuoc khoan truoc (rent 13 cung menh de buy-back from partner 3 van sua dung khoan hoan von)*/ 
     var amtPos=m.index+Math.max(0,m[0].search(new RegExp(amtRe+"|"+amtZh)));
-    var pre1848=low.slice(0,amtPos),prev1848=null,pm1848,preRe1848=/\d+(?:[.,]\d+)?\s*(?:triệu|million|万)/g;while((pm1848=preRe1848.exec(pre1848))!==null)prev1848=pm1848;var win1848=prev1848?pre1848.slice(prev1848.index+prev1848[0].length):pre1848;if(!huongVe1848(win1848,low.slice(m.index,m.index+m[0].length),low.slice(m.index+m[0].length).replace(/^\s*,\s*(?=(?:đó\s*là|là|chính\s*là|is|are)\s)/,'').split(/[,;.，。；]/)[0].slice(0,72))&&!(prevPart1848&&huongVe1848(String(prevPart1848).toLowerCase(),'','')&&win1848.replace(/mỗi\s*(?:tháng|quý|năm|tuần)|per\s*(?:month|quarter|year|week)|every\s*(?:month|quarter|year|week)|每月|每季度|每年|每周|\s/g,'').length<=4))continue; /*hoanVon1848: huong ve menh de truoc phay (money flows back from partner, 3 million per month / khoan doi tac gui tra dan, 3 trieu moi thang / hehuoren fenqi fanhuan de qian, mei yue 300 wan) chi ap cho so tien tran sau phay, dau khoan chi sau phay van giu*/ /*hoanVon1848: MAC DINH GIU ky khoan chi (meal money for staff/shift premium/Montessori charges/piano instruction/shopfront letting/pitch fee/occupancy charge, tien thuong/phu cap ca dem/phi giu sap/tien ben bai/phi dau xe, shebao fei/gongjijin/huoshi fei/tanwei fei/cangchu fei/tingchewei fei) du nguon doi tac tran; chi sua candidate co dau tien quay ve khach ro gan dung so tien hua (partner pays/sends back/instalments sends back, doi tac tra/gui/hoan cho con, hehuoren fenqi fan huan de qian hai chieu), cua so cat sau so tien truoc de menh de tron chi sua dung khoan huong ve, thue 13tr giu nguyen*/
+    var pre1848=low.slice(0,amtPos),prev1848=null,pm1848,preRe1848=/\d+(?:[.,]\d+)*\s*(?:triệu|million|万|đồng|vnđ|vnd)/g;while((pm1848=preRe1848.exec(pre1848))!==null)prev1848=pm1848;var win1848=prev1848?pre1848.slice(prev1848.index+prev1848[0].length):pre1848;if(!huongVe1848(win1848,low.slice(m.index,m.index+m[0].length),low.slice(m.index+m[0].length).replace(/^\s*,\s*(?=(?:đó\s*là|là|chính\s*là|is|are)\s)/,'').split(/[,;.，。；]/)[0].slice(0,72))&&!(prevPart1848&&huongVe1848(String(prevPart1848).toLowerCase(),'','')&&win1848.replace(/mỗi\s*(?:tháng|quý|năm|tuần)|per\s*(?:month|quarter|year|week)|every\s*(?:month|quarter|year|week)|每月|每季度|每年|每周|\s/g,'').length<=4))continue; /*hoanVon1848: huong ve menh de truoc phay (money flows back from partner, 3 million per month / khoan doi tac gui tra dan, 3 trieu moi thang / hehuoren fenqi fanhuan de qian, mei yue 300 wan) chi ap cho so tien tran sau phay, dau khoan chi sau phay van giu*/ /*hoanVon1848: MAC DINH GIU ky khoan chi (meal money for staff/shift premium/Montessori charges/piano instruction/shopfront letting/pitch fee/occupancy charge, tien thuong/phu cap ca dem/phi giu sap/tien ben bai/phi dau xe, shebao fei/gongjijin/huoshi fei/tanwei fei/cangchu fei/tingchewei fei) du nguon doi tac tran; chi sua candidate co dau tien quay ve khach ro gan dung so tien hua (partner pays/sends back/instalments sends back, doi tac tra/gui/hoan cho con, hehuoren fenqi fan huan de qian hai chieu), cua so cat sau so tien truoc de menh de tron chi sua dung khoan huong ve, thue 13tr giu nguyen*/
     var sau1830=low.slice(m.index+m[0].length).split(/[,;.，。；]/)[0].slice(0,56),sauRao1830=sau1830.search(rao1830);if(sauRao1830>=0&&sauRao1830<=22&&!/(buy-back|repayment|refund|reimburs|remittance|coming\s+back|payback|back\s+(?:to|into|with|for)\s+(?:me|us|my|our)\b|inbound|incoming|hoàn|chuyển\s*về|trả\s*về|thu\s*hồi|(?:về|lại|bù)\s+cho\s+(?:con|mình|tôi)|给我|到我|回补|回款|转回|汇回|打回|返还|退还|退款)/.test(truoc21+sau1830)&&!/\d+\s*(?:triệu|million|万)/.test(sau1830.slice(sauRao1830))&&!/(hứa|cam\s*kết|promis\w*|承诺|保证|答应)/.test(truoc21))continue; /*vaiTroDuKien1947: hua ro truoc so tien thi dau bao gia sau so khong chan sua khoan hua*/ /*hoanVon1830: rao dung sau so tien nhu dau khoan bo nghia (3 million per month for staff pay/in nursery fees, mei yue 300 wan shi yuan gong xin shui, 3 trieu moi thang la tien luong tho) giu nguyen bat ke nguon doi tac; dau hoan von ro truoc so tien hoac rao thuoc so tien khac sau do (and rent is 13 million) thi khong chan sua khoan hoan von*/
     var payerMe1812=low.search(/(?:^|[\s,;])(?:con|tôi|mình)\s+(?:phải\s+|sẽ\s+)?(?:trả|đóng|thanh\s*toán)|\bi\s+(?:must\s+|have\s+to\s+|will\s+)?pay\b|我[^，。；]{0,8}?还/);if(payerMe1812>=0&&payerMe1812<amtPos&&!/(hứa|cam\s*kết|promis\w*|承诺|保证|答应)/.test(low.slice(0,payerMe1812))&&!/(đối\s*tác|bên\s*kia|partner|合伙人|对方)[^.;]{0,30}?(hứa|trả|chia|pay|share|承诺|还|分|支付)/.test(low.slice(payerMe1812,amtPos)))continue; /*hoanVon1812: chu the tra la chinh khach (doi tac biet con tra/he zuo ren zhi dao wo huan/partner knows I pay) la nghia vu cua khach, khong sua ky nhu khoan ben kia tra ve*/
     if(explicitIdx>=0&&amtPos<explicitIdx&&dich31(win1848,low.slice(m.index,m.index+m[0].length),low.slice(m.index+m[0].length).split(/[,;.，。；]/)[0].slice(0,72))!==1&&dich30(win1848,low.slice(m.index,m.index+m[0].length),low.slice(m.index+m[0].length).split(/[,;.，。；]/)[0].slice(0,72))!==1&&dich29b(win1848,low.slice(m.index,m.index+m[0].length),low.slice(m.index+m[0].length).split(/[,;.，。；]/)[0].slice(0,72))!==1&&dich29(win1848,low.slice(m.index,m.index+m[0].length),low.slice(m.index+m[0].length).split(/[,;.，。；]/)[0].slice(0,72))!==1&&dich28(win1848,low.slice(m.index,m.index+m[0].length),low.slice(m.index+m[0].length).split(/[,;.，。；]/)[0].slice(0,72))!==1&&dongTien28c(win1848,low.slice(m.index,m.index+m[0].length),low.slice(m.index+m[0].length).split(/[,;.，。；]/)[0].slice(0,72))!==1&&!/(là khoản|chính là|đó là|is what|is the amount|是|为)/.test(low.slice(m.index+m[0].length,explicitIdx)))continue; /*hoanVon1930fix28: doi tac sau so tien la nguon nhan tu (con nhan lai tu doi tac, I receive from my partner) thi dich khach gan so tien, khong chan candidate*/
@@ -8278,7 +8278,7 @@ function dhGoCauSaiKy1442(story,text){/*hoanVon1518: bien so + tung menh de, chi
    /*dongBoNam2047v2: khoi phuc ky bao gia sai san trong cau tra loi theo dung so/ky khach ke, sua ca khoan hua thu hai, hoan von dao ky nguoc (quy->thang dung so thang), dao so bao gia/hua; chi dung menh de dau bao gia/hua khop so tien trong story, khoan khac giu nguyen*/
   (function(){
    function clauses2047(s){return String(s||"").split(/(\n\n+|(?<=[.!?])\s+|。\s*|；\s*|;\s*|(?<!\d),(?!\d)\s*|，\s*|\s+và\s+rồi\s+|\s+rồi\s+|\s+sau\s+đó\s+|\s+and\s+then\s+|\s+then\s+|，?\s*然后\s*|，?\s*之后\s*|\s+và\s+|\s+nhưng\s+|\s+and\s+|\s+but\s+)/);}
-   function amt2047(cl){var m=String(cl||"").match(/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu|billion|million|亿|万)/i);if(!m)return null;var v=parseFloat(m[1].replace(",","."));if(/tỷ|billion/i.test(m[2]))v*=1000;else if(m[2]==="亿")v*=100;else if(m[2]==="万")v*=0.01;return{v:v,txt:m[1],unit:m[2]};}
+   function amt2047(cl){var m=String(cl||"").match(/(\d+(?:[.,]\d+)*)\s*(tỷ|tỉ|triệu|billion|million|亿|万|đồng|vnđ|vnd)/i);if(!m)return null;var v=dhSoTien1813(m[1],m[2]);return{v:v,txt:m[1],unit:m[2]};}
    function per2047(cl){var m,s=String(cl||"");
     if(m=s.match(/mỗi\s+(tháng|quý|năm|tuần)/i))return{p:{tháng:"month",quý:"quarter",năm:"year",tuần:"week"}[m[1].toLowerCase()],txt:m[0],index:m.index};
     if(m=s.match(/\bper\s+(month|quarter|year|week)\b/i))return{p:m[1].toLowerCase(),txt:m[0],index:m.index};
@@ -8456,10 +8456,9 @@ function dhHuongTien1709(text){/*tuViTienHuong1709: gan tung so tien voi huong t
   if(/^(thanh\s*toán|chi\s*trả|đóng(\s*tiền)?|nộp(\s*tiền)?|đặt\s*cọc|cọc|paid|缴纳|支付|付款|交)$/.test(verb))return "chi";
   return null;
  }
- var out=[],re=/(\d+(?:[.,]\d+)?)\s*(tỷ|triệu|billion|million|亿|万)/gi,m;
+ var out=[],re=/(\d+(?:[.,]\d+)*)\s*(tỷ|tỉ|triệu|billion|million|亿|万|đồng|vnđ|vnd)/gi,m;
  while((m=re.exec(low))!==null){
-  var v=parseFloat(m[1].replace(",","."));
-  if(m[2]==="tỷ"||m[2]==="billion")v*=1000;else if(m[2]==="亿")v*=100;else if(m[2]==="万")v*=0.01;
+  var v=dhSoTien1813(m[1],m[2]);
   var cs=Math.max(low.lastIndexOf(".",m.index-1),low.lastIndexOf(";",m.index-1),low.lastIndexOf("。",m.index-1),low.lastIndexOf("；",m.index-1),low.lastIndexOf("\n",m.index-1))+1;
   var ce=low.length;[".",";","。","；","\n"].forEach(function(ch){var i=low.indexOf(ch,m.index+m[0].length);if(i>=0&&i<ce)ce=i;});
   var preFull=low.slice(cs,m.index),post=low.slice(m.index+m[0].length,ce);
@@ -8575,13 +8574,13 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
  if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(dhBoPhuDinhTien95NLB(t)))return null;
  var matter=t.split("Việc con đang cân nhắc:").pop();
  var s=" "+matter.toLowerCase()+" ";
- function num(re){var m=s.match(re);if(!m)return 0;var v=String(m[m.length-1]);if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."));}
+ function num(re){var m=s.match(re);if(!m)return 0;var amt=m[m.length-1];var tail=m[0].slice(m[0].lastIndexOf(amt)+String(amt).length);var um=tail.match(/^\s*(tỷ|tỉ|triệu|đồng|vnđ|vnd|billion|million|亿|万)/i);return dhSoTien1813(amt,um?um[1]:"triệu");}
  function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
  function defOf(X){var m=matter.match(new RegExp("(?:đường\\s*"+X+"|\\b"+X+"\\s*là|\\b"+X+"\\s*:)\\s*(?:là|:)?\\s*([^.;]+)","i"));
   if(!m)return"";var d=dhSach95NLB(m[1].replace(/,?\s*(?:đường\s*[AB]|[AB]\s*là|[AB]\s*:).*$/i,""));
   return d.length>140?"":d;}
  var defA=defOf("A"),defB=defOf("B");
- var danh=num(/(?:để dành|dành được|dành|tiết kiệm được|tiết kiệm|có sẵn|đang có|khoản dành|giữ nguyên|giữ lại|đang giữ|giữ)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);/*tuViTienHuong1709: giu nguyen/gio la khoan danh, khong phai khoan chi*/
+ var danh=num(/(?:để dành|dành được|dành|tiết kiệm được|tiết kiệm|có sẵn|đang có|khoản dành|giữ nguyên|giữ lại|đang giữ|giữ)[^0-9]{0,20}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);/*tuViTienHuong1709: giu nguyen/gio la khoan danh, khong phai khoan chi*/
  var _hA1709=dhHuongPhia1709(defA),_hB1709=dhHuongPhia1709(defB);/*tuViTienHuong1709: gan huong tung phia truoc so A/B, so thu/giu khong thanh khoan phai chi*/
  var _dao1709=false,_thuGiu1709=null;
  var gop=_hA1709.chi||0;
@@ -8608,10 +8607,10 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
     _thuGiu1709={thu:_thuNgoai1709[0].v,thuSide:_ts1709,giuSide:_giuA1709?"A":"B",
      giu:(_giuA1709?_hA1709.giu:_hB1709.giu)||danh};}}
  if(!danh||(!gop&&!_thuGiu1709))return null;
- var luong=num(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+ var luong=num(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
- var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);var tenChi="chi cố định";
- if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
+ var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);var tenChi="chi cố định";
+ if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
  var _hp1314=(typeof dhHuaTra1314==="function"?dhHuaTra1314(s):null);/*khachThuLuan1358chonNgay*/
  if(!_thuGiu1709&&_hp1314&&!(typeof dhHuaHopLe1314==="function"&&dhHuaHopLe1314(_hp1314,gop))&&!(typeof kind!=="undefined"&&kind==="nha"))return null; /*tuViHoanVon1314: thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi khong chot A/B theo so dien bua*/
  var hua=_hp1314&&_hp1314.amount?_hp1314.amount:0;
@@ -8648,9 +8647,9 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
  var chot=(quaNua||thieuDu||hoanDai)?"B":((chi&&thangDu>=12&&(huaMotLanDu||(hoanVon&&hoanVon<=24)))?"A":"B");
  var nha={};
  if(kind==="nha"){
-  nha.thue=num(/(?:đang thuê nhà|thuê nhà|thuê tiếp|thuê)[^0-9.;]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  nha.traVay=num(/(?:vay[^.;]*?trả|trả góp|trả ngân hàng)[^0-9.;]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var _gia=[...matter.matchAll(/([\d]+(?:[.,][\d]+)?)\s*tỷ/g)].map(function(x){return parseFloat(x[1].replace(",","."));});
+  nha.thue=num(/(?:đang thuê nhà|thuê nhà|thuê tiếp|thuê)[^0-9.;]{0,20}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
+  nha.traVay=num(/(?:vay[^.;]*?trả|trả góp|trả ngân hàng)[^0-9.;]{0,20}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
+  var _gia=[...matter.matchAll(/([\d]+(?:[.,][\d]+)*)\s*(?:tỷ|tỉ)/g)].map(function(x){return dhSoTien1813(x[1],"tỷ")/1000;});
   nha.giaA=_gia[0]||0;nha.giaB=_gia[1]||0;
   var _tc=matter.match(/tháng\s*(\d{1,2})\/(\d{4})/);nha.thangCho=_tc?(_tc[1]+"/"+_tc[2]):"";
   nha.thangThu=0;var _hp1530=dhDocHan1530(han);if(_tc&&_hp1530){nha.thangThu=(+_tc[2]-_hp1530[2])*12+(+_tc[1]-_hp1530[1]);} /*tuViNhacHan1530*/
@@ -8724,14 +8723,14 @@ function dhAssertNLB95(text,ctx){
  if(/trước trước ngày/.test(x))v.push("lap-truoc-ngay");
  var _hd=x.slice(x.indexOf("Hai đường cho con nhìn rõ:"));
  _hd=_hd.slice(0,_hd.indexOf("Điều kiện duy nhất")>0?_hd.indexOf("Điều kiện duy nhất"):_hd.length);
- var _gd=_hd.match(/giữ đúng ([\d,]+) triệu[^.;]*không quá (?:mức )?([\d,]+) triệu/);
- if(_gd&&parseFloat(_gd[1].replace(",","."))>parseFloat(_gd[2].replace(",",".")))v.push("hai-duong-giu-dung-qua-nguong");
+ var _gd=_hd.match(/giữ đúng ([\d.,]+) triệu[^.;]*không quá (?:mức )?([\d.,]+) triệu/);
+ if(_gd&&dhSoTien1813(_gd[1],"triệu")>dhSoTien1813(_gd[2],"triệu"))v.push("hai-duong-giu-dung-qua-nguong");
  if(ctx.gop<=ctx.muc&&/giảm[^.;]{0,24}không quá|khoản đã giảm|khoản về không quá/.test(x))v.push("giam-khi-da-duoi-nguong");
  _hd.split(/[.;]/).forEach(function(cl){
-  var dm=cl.match(/dự phòng (?:còn lại |tính lại theo khoản mới còn )?([\d,]+) triệu/);
+  var dm=cl.match(/dự phòng (?:còn lại |tính lại theo khoản mới còn )?([\d.,]+) triệu/);
   if(!dm)return;
   var exp=/giảm còn không quá/.test(cl)?(ctx.danh-ctx.muc):ctx.conLai;
-  if(Math.abs(parseFloat(dm[1].replace(",","."))-exp)>0.05)v.push("hai-duong-du-phong-lech-calc:"+dm[1]+"!="+exp);
+  if(Math.abs(dhSoTien1813(dm[1],"triệu")-exp)>0.05)v.push("hai-duong-du-phong-lech-calc:"+dm[1]+"!="+exp);
  });
  if(ctx.kind!=="hieucon"&&ctx.chot==="B"&&ctx.gop>ctx.muc){
   if(_hd.indexOf("khoản tiền giảm còn không quá "+ctx.mucTxt+" triệu")<0)v.push("hai-duong-B-thieu-giam-con");
@@ -9190,7 +9189,7 @@ function dhCardNLB95Html(r){
    try{
     var matter=String(w||"").split("Việc con đang cân nhắc:").pop();
     var s=" "+matter.toLowerCase()+" ";
-    function num(re){var m=s.match(re);return m?parseFloat(String(m[1]).replace(",",".")):0;}
+    function num(re){var m=s.match(re);if(!m)return 0;var amt=m[m.length-1];var tail=m[0].slice(m[0].lastIndexOf(amt)+String(amt).length);var um=tail.match(/^\s*(tỷ|tỉ|triệu|đồng|vnđ|vnd|billion|million|亿|万)/i);return dhSoTien1813(amt,um?um[1]:"triệu");}
     function fmt(x){var v=String(Math.round(x*10)/10).replace(".",",");var p=v.split(",");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p.join(",");}
     var tenM=matter.match(/(?:Con tên|con tên|Tên con là|Con là)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s*[,，]/);
     var ten=tenM?tenM[1]:"";
@@ -9203,15 +9202,15 @@ function dhCardNLB95Html(r){
     var han=(typeof dhHanChu1530==="function")?(dhHanChu1530(matter)||""):"";
     var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
     var viec=/động thổ/i.test(w)?"động thổ":/nhập trạch/i.test(w)?"nhập trạch":/khai trương|mở hàng/i.test(w)?"khai trương":/cưới/i.test(w)?"cưới hỏi":/xuất hành|đi xa/i.test(w)?"xuất hành":"việc con đang chọn ngày";
-    var danh=num(/(?:dành được|dành|tiết kiệm được|có sẵn|đang có)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-    var duToan=0;var dtM=s.match(/(?:tổng dự toán|dự toán|tổng chi phí|chi phí)[^0-9]{0,16}([\d]+(?:[.,][\d]+)?)\s*tỷ(?:\s*([\d]+)\s*triệu)?/);
-    if(dtM)duToan=parseFloat(dtM[1].replace(",","."))*1000+(dtM[2]?+dtM[2]:0);
-    if(!duToan)duToan=num(/(?:tổng dự toán|dự toán|tổng chi phí|chi phí)[^0-9]{0,16}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-    var vay=num(/(?:vay ngân hàng|vay)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-    if(!vay)vay=num(/(?:thiếu|còn thiếu)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu[^.]{0,40}vay/);
-    var chenh=num(/(?:đội thêm|tốn thêm|đỡ tốn thêm|tiết kiệm|chênh)[^0-9]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-    var luong=num(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-    var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+    var danh=num(/(?:dành được|dành|tiết kiệm được|có sẵn|đang có)[^0-9]{0,20}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
+    var duToan=0;var dtM=s.match(/(?:tổng dự toán|dự toán|tổng chi phí|chi phí)[^0-9]{0,16}([\d]+(?:[.,][\d]+)*)\s*(?:tỷ|tỉ)(?:\s*([\d]+(?:[.,][\d]+)*)\s*triệu)?/);
+    if(dtM)duToan=dhSoTien1813(dtM[1],"tỷ")+(dtM[2]?dhSoTien1813(dtM[2],"triệu"):0);
+    if(!duToan)duToan=num(/(?:tổng dự toán|dự toán|tổng chi phí|chi phí)[^0-9]{0,16}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
+    var vay=num(/(?:vay ngân hàng|vay)[^0-9]{0,20}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
+    if(!vay)vay=num(/(?:thiếu|còn thiếu)[^0-9]{0,20}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)[^.]{0,40}vay/);
+    var chenh=num(/(?:đội thêm|tốn thêm|đỡ tốn thêm|tiết kiệm|chênh)[^0-9]{0,20}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
+    var luong=num(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
+    var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
     function dep(X){return X.why.some(function(y){return /là ngày đẹp/.test(y)&&!/không đẹp/.test(y);});}
     var muonHon=(new Date(B.ngay.split("/")[2],B.ngay.split("/")[1]-1,B.ngay.split("/")[0])>new Date(A.ngay.split("/")[2],A.ngay.split("/")[1]-1,A.ngay.split("/")[0]))?"B":"A";
     var chot=giayThieu?muonHon:(dep(A)&&!dep(B)?"A":dep(B)&&!dep(A)?"B":muonHon);
