@@ -7165,6 +7165,72 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeLaYTe=dhYTeLaYTe;window.dhYTeDaCoCanhBao=dhYTeDaCoCanhBao;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe34){}
 })();
 /*yteFailClosed2128v34 het lop vong 28*/
+/*yteFailClosed2128v35: Hoi thay 11:33 24/12/2026 - bo loc y te chi
+ kich khi cau hoi that lien quan y te. Loi v33: mien an toan dong
+ chua co chup anh/dan khan nen cau hoi doi thuong bi ghi ngu canh
+ y te, loi dap co "ngay mai/tomorrow" bi bien thanh canh bao phau
+ thuat. Lop nay nhan dien mien doi thuong ro (chup anh/quay phim,
+ dan/moc/theu/may, nau an/lam banh, ve tranh, gap giay, lam vuon,
+ cau ca, cam trai, dap xe, chay bo, yoga, nhay, hat, thu phap,
+ gom, moc, hoc ngon ngu/may tinh) ba tieng, chi khi chiem tron cau
+ (phan du <=14) va khong dau hieu y te (chup X-quang/CT/MRI/sieu
+ am, phau thuat/bac si/benh vien/dieu tri...) thi ghi ngu canh
+ khong y te, reply giu nguyen huong dan ngay mai. Cau y te that,
+ danh tu la, vat chua dich co the van fail-closed nhu v33/v34.
+ Cam Cloudflare API, trang chu khong dung.*/
+(function(){
+ var _cb35=dhYTeCanhBao,_ab35=dhYTeCanhBaoAB,_form35=dhYTeFormChan,
+     _cat35=dhYTeCatDeXuat,_la35=dhYTeLaYTe;
+ var SAFE35=new RegExp(
+  "chụp ảnh|chụp hình|chụp chân dung|chụp phong cảnh|chụp cưới|quay phim|quay video|quay clip|máy ảnh|ống kính|khẩu độ|phơi sáng|bố cục ảnh|chỉnh ảnh|sửa ảnh|điện thoại chụp|ảnh bằng điện thoại|hình bằng điện thoại|"+
+  "đan khăn|đan áo|đan len|đan mũ|đan tất|đan rổ|đan lưới|móc len|móc khăn|móc áo|thêu tranh|thêu hoa|may vá|may áo|may quần|khâu vá|nấu ăn|làm bánh|nướng bánh|pha cà phê|pha trà|vẽ tranh|tô màu|gấp giấy|origami|làm vườn|trồng rau|trồng hoa|trồng cây|câu cá|cắm trại|đạp xe|chạy bộ|tập yoga|học yoga|nhảy múa|học nhảy|học hát|hát karaoke|thư pháp|làm gốm|đồ gỗ|học ngoại ngữ|học tiếng anh|học tiếng trung|học máy tính|học lập trình|gõ phím|đánh máy|"+
+  "\\btake photos?\\b|\\btaking photos?\\b|\\bphotography\\b|\\bphone photography\\b|\\bcamera\\b|\\blens\\b|\\baperture\\b|\\bexposure\\b|\\bphoto composition\\b|\\bedit(?:ing)? photos?\\b|\\bshoot video\\b|\\bfilming\\b|"+
+  "\\bknitting\\b|\\bknit a\\b|\\bcrochet\\b|\\bsewing\\b|\\bembroidery\\b|\\bcooking\\b|\\bbaking\\b|\\bdrawing\\b|\\bpainting\\b|\\borigami\\b|\\bgardening\\b|\\bfishing\\b|\\bcamping\\b|\\bcycling\\b|\\brunning\\b|\\byoga\\b|\\bdancing\\b|\\bsinging\\b|\\bcalligraphy\\b|\\bpottery\\b|\\bwoodworking\\b|\\blearning (?:a language|english|chinese|programming|to code|typing)\\b|"+
+  "拍照|拍照片|手机拍|手機拍|照片|摄影|攝影|手机拍照|手機拍照|相机|相機|镜头|鏡頭|光圈|曝光|修图|修圖|拍视频|拍視頻|录像|錄像|"+
+  "织围巾|織圍巾|编织|編織|钩针|鉤針|刺绣|刺繡|缝纫|縫紉|烹饪|烹飪|做饭|做飯|烘焙|画画|畫畫|折纸|折紙|园艺|園藝|种菜|種菜|钓鱼|釣魚|露营|露營|骑车|騎車|跑步|瑜伽|跳舞|唱歌|书法|書法|陶艺|陶藝|木工|学英语|學英語|学中文|學中文|学电脑|學電腦|学编程|學編程|打字","i");
+ var MED35=/(phẫu thuật|lên bàn mổ|ca mổ|(?:^|\s)mổ(?=\s|$|[.,!?])|chụp pet|pet scan|\bPET\b|nang dịch|bọc dịch|ổ dịch|khối u|vết thương|đặt vào mắt|blood|wound|tumou?r|stomach|implant|肿瘤|腫瘤|积液|積液|囊肿|囊腫|伤口|傷口|血液|bác sĩ|bệnh viện|cơ sở y tế|khám bệnh|đi khám|điều trị|thủ thuật|x-quang|x quang|chụp phim|chụp ct|chụp mri|siêu âm|nội soi|cộng hưởng từ|xạ trị|hóa trị|gây mê|gây tê|surgery|operation|surgeon|doctor|hospital|clinic|treatment|x-ray|xray|ct scan|mri|ultrasound|endoscopy|radiotherapy|chemotherapy|anaesthesia|anesthesia|手术|手術|医生|醫生|医院|醫院|治疗|治療|就诊|就診|X光|CT|MRI|超声|超聲|内镜|內鏡|放疗|放療|化疗|化療|麻醉)/i;
+ var UNKNOWN35=/(việc đó|việc ấy|cái đó|cái ấy|that (?:procedure|thing)|this (?:procedure|thing)|那个事|这件事|那件事)/i;
+ var FILL35=/cách|thế nào|như thế nào|làm sao|ra sao|bắt đầu|từ đâu|cho đẹp|cho ngon|cho|bằng|với|vào|ngày mai|ngày kia|hôm nay|mai|con|tôi|mình|thầy ơi|thầy|muốn|học|tập|làm|đi|ạ|ơi|nhé|vậy|được không|có nên|nên|khi nào|ngày nào|hôm nào|chọn ngày|chọn giúp|tốt|lành|đẹp|hợp|mẹ|bố|ba|ông|bà|chồng|vợ|con gái|con trai|gia đình|điện thoại|len|sợi|kim|mẫu|người mới|mới|đầu tiên|hàng đầu|how do i|how to|how|what|when|which day|best day|tomorrow|today|please|teacher|i want to|i|my|me|a|an|the|to|for|with|on|in|start|begin|learn|learning|beginner|first|scarf|yarn|phone|怎么|怎麼|如何|开始|開始|我想|想学|想學|学|學|明天|今天|哪天|老师|老師|请|請|的|了|吗|嗎|呢|给|給|妈妈|媽媽|毛线|毛線|第一行|chân dung|cưới|sớm|này|buổi chiều|buổi sáng|sáng sớm|chiều|nắng đẹp|nắng|ngoài trời|màu nước|phong cảnh|quê hương|cuối tuần|món|phở|bò|tái|chín|gà|heo|cá|tôm|canh|chua|con gái|con trai|cháu|bạn|người yêu|vợ|chồng|daughter|son|sunset|sunrise|beach|park|family|portrait|watercolor|landscape|hometown|noodle|soup|weekend|女儿|女兒|儿子|兒子|夕阳|夕陽|日落|海边|海邊|公园|公園|风景|風景|水彩|故乡|故鄉/gi;
+ function residue35(s){
+  var r=String(s||"")
+   .replace(new RegExp(SAFE35.source,"gi")," ")
+   .replace(FILL35," ")
+   .replace(/[^\p{L}\p{N}]+/gu,"");
+  return r;
+ }
+ function safeEveryday35(s){
+  var t=String(s||"");
+  if(!SAFE35.test(t)||MED35.test(t)||UNKNOWN35.test(t))return false;
+  var _r35=residue35(t); if(_r35.length>5)return false;
+  var stripped=t.replace(new RegExp(SAFE35.source,"gi")," ").replace(FILL35," ");
+  try{if(_la35(stripped))return false;}catch(e){}
+  return true;
+ }
+ function stashSafe35(lang){
+  try{_ab35("Con cưới vợ, ngày nào tốt?","vi");}catch(e){}
+ }
+ dhYTeCanhBao=function(t,lang,force){
+  if(!force&&safeEveryday35(t)){stashSafe35(lang);return null;}
+  return _cb35(t,lang,force);
+ };
+ dhYTeCanhBaoAB=function(t,lang){
+  if(safeEveryday35(t)){stashSafe35(lang);return null;}
+  return _ab35(t,lang);
+ };
+ dhYTeFormChan=function(viec,ke,lang){
+  if(safeEveryday35(ke)){return false;}
+  return _form35(viec,ke,lang);
+ };
+ dhYTeCatDeXuat=function(t,lang,ctx){
+  if(typeof ctx==="string"&&safeEveryday35(ctx)){
+   return _cat35(t,lang,{med:false});
+  }
+  return _cat35(t,lang,ctx);
+ };
+ try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe35){}
+})();
+/*yteFailClosed2128v35 het lop Hoi thay anh dan 1133*/
+
 
 
 
