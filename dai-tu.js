@@ -1,3 +1,4 @@
+/*khachThuLuan1238checkInNhatKy*/
 /* kiemKhach1222-2036 nhan nav/chip dung tieng + o tim viec tat tu sua. daiTu1840 — lớp đại tu giao diện 19/12/2026 theo chương trình mẫu.
    Chỉ thêm khung điều hướng/lối tắt/chip thông tin; không đổi luồng tính toán. */
 (function(){
@@ -12,13 +13,13 @@ function dhYTeStripBusiness(t){return String(t||"")
  .replace(/\b(khai truong|khai nghiep|mo|khanh thanh)\s+(ki-?ot|ki ot|quay|sap|gian hang|xe day|xe ban hang|diem ban|chi nhanh|co so kinh doanh)\b/gi," khai truong co so ")
  .replace(/\b(business|shop|company|store|commercial)\s+operations?\b|\boperations?\s+of\s+(my|the|our)\s+(shop|business|company|store)\b/gi,"")
  .replace(/\b(?:[\w-]+\s+){0,3}(clinic|hospital|medical center|medical centre|emergency department|emergency room|pharmacy|drugstore)\s+(opening|launch|inauguration)\b|\b(opening|launch|inauguration)\s+of\s+(my|the|our|a)\s+(?:[\w-]+\s+){0,3}(clinic|hospital|pharmacy|drugstore)\b|\bopen(ing)?\s+(my|the|our|a)\s+(?:[\w-]+\s+){0,3}(clinic|hospital|pharmacy|drugstore)\b/gi," business opening ")
- .replace(/(khai trương|khai nghiệp|mở|khánh thành)\s+(phòng khám|bệnh viện|bịnh viện|nhà thuốc|tiệm thuốc|nha khoa|phòng mạch|khoa cấp cứu|phòng cấp cứu|tiệm|cơ sở|quán|hàng|cửa hàng)(\s+(niềng răng|implant|cấy implant|khám thai|tiêm chủng|tiêm phòng|trồng răng|tiêm filler|filler|tầm soát|nha sĩ|sinh thiết|chụp mri|mri|bán thuốc|thuốc|chụp ct|ct|x-quang|x quang|xquang|cắt chỉ|gây mê|kích sinh|kích trứng|bơm tinh trùng|lấy trứng|ruột thừa|túi mật|thoát vị|van tim|nong mạch|bác sỹ|bác sĩ|khám))?/gi," khai trương cơ sở ")
- .replace(/\b(khai truong|khai nghiep|mo|khanh thanh)\s+(phong kham|benh vien|binh vien|nha thuoc|tiem thuoc|nha khoa|phong mach|khoa cap cuu|phong cap cuu|tiem|co so|quan|hang|cua hang)(\s+(nieng rang|implant|kham thai|tiem chung|tiem phong|trong rang|filler|tam soat|nha si|sinh thiet|mri|ban thuoc|thuoc|chup ct|ct|x-quang|x quang|xquang|cat chi|gay me|kich sinh|kich trung|bom tinh trung|lay trung|ruot thua|tui mat|thoat vi|van tim|nong mach|bac sy|bac si|kham))?\b/gi," khai truong co so ")
+ .replace(/(khai trương|khai nghiệp|mở|khánh thành)\s+(phòng khám|bệnh viện|bịnh viện|nhà thuốc|tiệm thuốc|nha khoa|phòng mạch|khoa cấp cứu|phòng cấp cứu|tiệm|cơ sở|quán|hàng|cửa hàng|bếp|xưởng|nhà hàng|khách sạn|công ty)(\s+(niềng răng|implant|cấy implant|khám thai|tiêm chủng|tiêm phòng|trồng răng|tiêm filler|filler|tầm soát|nha sĩ|sinh thiết|chụp mri|mri|bán thuốc|thuốc|chụp ct|ct|x-quang|x quang|xquang|cắt chỉ|gây mê|kích sinh|kích trứng|bơm tinh trùng|lấy trứng|ruột thừa|túi mật|thoát vị|van tim|nong mạch|bác sỹ|bác sĩ|khám))?/gi," khai trương cơ sở ")
+ .replace(/\b(khai truong|khai nghiep|mo|khanh thanh)\s+(phong kham|benh vien|binh vien|nha thuoc|tiem thuoc|nha khoa|phong mach|khoa cap cuu|phong cap cuu|tiem|co so|quan|hang|cua hang|bep|xuong|nha hang|khach san|cong ty)(\s+(nieng rang|implant|kham thai|tiem chung|tiem phong|trong rang|filler|tam soat|nha si|sinh thiet|mri|ban thuoc|thuoc|chup ct|ct|x-quang|x quang|xquang|cat chi|gay me|kich sinh|kich trung|bom tinh trung|lay trung|ruot thua|tui mat|thoat vi|van tim|nong mach|bac sy|bac si|kham))?\b/gi," khai truong co so ")
  .replace(/[^，。；]{0,8}?(诊所|醫院|医院|急诊室|急诊科|药店|藥店)(开业|開業|开张|開張)|开[^，。；]{0,8}?(诊所|医院)|開[^，。；]{0,8}?(診所|醫院)/g,"开业");}
 function dhYTeMedRe(){return /phẫu thuật|tiểu phẫu|chữa bệnh|khám bệnh|khám thai|đi khám|khám sức khỏe|gặp bác sĩ|hẹn bác sĩ|điều trị|thủ thuật|nội soi|hóa trị|xạ trị|sinh con|đi đẻ|nhập viện|tái khám|bệnh viện|nhổ răng|niềng răng|chuyển phôi|chạy thận|xét nghiệm|siêu âm|mổ đẻ|mổ lấy thai|cắt u|cắt bướu|bóc u|cắt khối u|cắt amidan|tán sỏi|stent|chọc hút|truyền máu|phá thai|thụ tinh (?:trong )?ống nghiệm|lọc máu|đặt vòng|triệt sản|cấp cứu|thay khớp|hút thai|đình chỉ thai(?: nghén)?|máy tạo nhịp|thông tim|trồng răng|cấy răng|filler|sinh thiết|chọc ối|truyền dịch|đổi thuốc|nha sĩ|tầm soát|cộng hưởng từ|thuốc(?!\s+(?:lá|trừ sâu|diệt cỏ|diệt chuột|pháo))|chụp\s*ct|ct\s*scan|chụp\s*x[-\s]?quang|x[-\s]?quang|xquang|cắt chỉ|gây mê|gây tê|kích sinh|kích trứng|kích thích buồng trứng|kích thích chuyển dạ|giục sinh|bơm tinh trùng|thụ tinh nhân tạo|lấy trứng|chọc hút trứng|trữ trứng|ruột thừa|túi mật|sỏi mật|thoát vị|van tim|thay van|nong mạch|nong động mạch|bịnh viện|bịnh|bác sỹ|bác sĩ|khám(?!\s*(?:phá|xét))|đột quỵ|tai biến mạch máu não|ngộ độc|rắn(?: độc)? cắn|điện giật|đuối nước|ngạt nước|sốt[^,;.!?]{0,14}cứng cổ|cứng cổ[^,;.!?]{0,14}sốt|đau bụng[^,;.!?]{0,12}cứng|bụng cứng|đau ngực|chảy máu|khó thở|ngất(?: xỉu)?|co giật|đi viện|ghép (thận|gan|tim|phổi|da|xương|tủy|giác mạc|tạng)|ca ghép|tiêm phòng|tiêm vắc|tiêm vac|tiêm chủng|tiêm thuốc|đi tiêm|mũi tiêm|(^|\s)mổ(\s|$|[.,!?])|\b(surgery|surgical|operation|operations|medical appointment|doctor'?s appointment|see (a|the) doctor|meet (a|the) doctor|doctor visit|hospital|clinic|health check|medical check|check-?up|prenatal (check|visit|appointment|care)|treatment|chemotherapy|radiation therapy|radiotherapy|endoscopy|medical procedure|give birth|childbirth|dialysis|ivf|embryo transfer|tooth extraction|dental extraction|ultrasound|blood test|lab test|cesarean|caesarean|c-section|tumou?r removal|tonsillectomy|remove (?:my |the )?tonsils|lithotripsy|stent(?: placement)?|needle aspiration|aspiration|blood transfusion|transfusion|abortion|terminate (?:the )?pregnancy|h[ae]modialysis|iud|intrauterine device|sterili[sz]ation|vasectomy|tubal ligation|emergency room|emergency care|joint replacement|knee replacement|hip replacement|suction abortion|vacuum aspiration|pacemaker|cardiac catheter\w*|heart catheter\w*|coronary angiograph\w*|dermal filler|filler injection|biopsy|amniocentesis|iv infusion|intravenous infusion|iv drip|change (?:my |the )?medication|switch (?:my |the )?medication|medication change|dentist|dental appointment|screening|mri|magnetic resonance imaging|ct scan|cat scan|x-?ray|stitch(?:es)? removal|remove (?:the )?stitch(?:es)?|an(?:ae|e)sthesia|an[ae]sthetic|induce labou?r|labou?r induction|ovarian stimulation|ovulation induction|insemination|intrauterine insemination|iui|egg retrieval|oocyte retrieval|appendectomy|appendicitis|appendix|gallbladder|cholecystectomy|hernia|heart valve|valve replacement|angioplasty|(?:take|taking|start|stop|change|switch|prescribed|my|the) (?:my |the )?medication|(?:take|taking|start|stop|change|switch) (?:my |the )?medicine|prescription|see (?:a|the|my) doctor|meet (?:a|the|my) doctor|visit (?:a|the|my) doctor|(?:had|having|has|suffered|a|the|my) (?:mini )?stroke|stroke (?:symptoms|signs|attack)|poison(?:ed|ing)?|snake bite|bitten by (?:a )?snake|electric shock|electrocut\w*|drowning|drowned|fever[^,.!?]{0,20}stiff neck|stiff neck[^,.!?]{0,20}fever|rigid abdomen|abdominal rigidity|chest pain|bleeding|h[ae]morrhage|shortness of breath|difficulty breathing|can\'?t breathe|faint(?:ed|ing)?|passed out|unconscious|seizure|convulsion\w*|emergency department|remove (a|the) tumou?r|transplant|grafting|vaccin\w*|injection|flu shot|braces|orthodont\w*|implant)\b|手术|手術|小手术|小手術|开刀|開刀|看病|就医|就醫|门诊|門診|体检|體檢|产检|產檢|见医生|見醫生|看医生|看醫生|治疗|治療|化疗|化療|放疗|放療|内镜|內鏡|胃镜|肠镜|生孩子|分娩|待产|住院|复诊|複診|医院|醫生|医生|透析|拔牙|剖腹产|剖腹產|试管婴儿|試管嬰兒|胚胎移植|超声|超聲|B超|验血|驗血|化验|化驗|切除肿瘤|切扁桃体|扁桃体切除|碎石|支架|穿刺抽吸|抽吸|穿刺|输血|人工流产|堕胎|打胎|血液透析|血透|上环|放环|宫内节育器|结扎|绝育|急诊|急救|关节置换|關節置換|膝关节置换|髋关节置换|吸宫|吸宮|负压吸引|终止妊娠|終止妊娠|起搏器|心导管|心脏导管|心臟導管|冠状动脉造影|玻尿酸|填充剂|填充劑|活检|活檢|活组织检查|羊水穿刺|羊膜穿刺|输液|輸液|静脉输液|打点滴|吊水|换药|換藥|牙医|牙醫|筛查|篩查|核磁共振|磁共振|吃药|服药|用药|药物|藥物|CT检查|CT檢查|拍CT|X光|拍片|拆线|拆線|麻醉|催产|催產|引产|引產|促排卵|人工授精|取卵|阑尾|闌尾|胆囊|膽囊|疝气|疝氣|心脏瓣膜|心臟瓣膜|瓣膜置换|血管成形|球囊扩张|醫院|中风|中風|脑卒中|腦卒中|中毒|蛇咬|被蛇咬|触电|觸電|电击|電擊|溺水|怀孕出血|懷孕出血|孕期出血|孕妇出血|发烧[^，。；]{0,10}(?:脖子僵硬|颈部僵硬)|(?:脖子僵硬|颈部僵硬)[^，。；]{0,10}发烧|肚子硬|腹部僵硬|胸痛|出血|流血|呼吸困难|呼吸困難|喘不过气|晕倒|暈倒|昏迷|失去意识|抽搐|痉挛|痙攣|切除腫瘤|肿瘤切除|腫瘤切除|切瘤|移植|打针|打針|注射|疫苗|接种|接種|牙齿矫正|牙齒矯正|矫正牙齿|矯正牙齒|牙套|种植牙|種植牙|种牙|植入/i;}
 function dhYTeLaYTe(t){var s=dhYTeStripBusiness(t);
  if(dhYTeMedRe().test(s))return true;
- return /phau thuat|tieu phau|chua benh|kham benh|kham thai|di kham|kham suc khoe|gap bac si|hen bac si|dieu tri|thu thuat|noi soi|hoa tri|xa tri|sinh con|di de|nhap vien|tai kham|benh vien|nho rang|nieng rang|\bnieng\b|chuyen phoi|chay than|xet nghiem|sieu am|mo de|mo lay thai|ca mo|di mo|mo ruot|mo bung|mo mat|mo tim|mo nao|mo than|mo gan|mo phoi|mo u\b|mo buou|cat u|cat buou|boc u|cat amidan|tan soi|stent|choc hut|truyen mau|pha thai|thu tinh (?:trong )?ong nghiem|ttton|tton|loc mau|dat vong|triet san|cap cuu|thay khop|hut thai|dinh chi thai|may tao nhip|thong tim|trong rang|cay rang|filler|sinh thiet|choc oi|truyen dich|doi thuoc|nha si|tam soat|cong huong tu|thuoc(?!\s+(?:la|tru sau|diet|phao))|chup\s*ct|ct\s*scan|chup\s*x[-\s]?quang|x[-\s]?quang|xquang|cat chi|gay me|gay te|kich sinh|kich trung|kich thich buong trung|kich thich chuyen da|giuc sinh|bom tinh trung|thu tinh nhan tao|lay trung|choc hut trung|tru trung|ruot thua|tui mat|soi mat|thoat vi|van tim|thay van|nong mach|nong dong mach|binh vien|bac sy|bac si|kham(?!\s*(?:pha|xet))|dot quy|tai bien mach mau nao|ngo doc|ran(?: doc)? can|dien giat|duoi nuoc|ngat nuoc|sot[^,;.!?]{0,14}cung co|cung co[^,;.!?]{0,14}sot|dau bung[^,;.!?]{0,12}cung|bung cung|dau nguc|chay mau|kho tho|\bngat\b|co giat|di vien|mri|ghep (than|gan|tim|phoi|da|xuong|tuy|giac mac|tang)|ca ghep|tiem phong|tiem vac|tiem chung|tiem thuoc|di tiem|mui tiem|(^|\s)mo(\s|$|[.,!?])/.test(dhYTeFold(s));}
+ return /phau thuat|tieu phau|chua benh|kham benh|kham thai|di kham|kham suc khoe|gap bac si|hen bac si|dieu tri|thu thuat|noi soi|hoa tri|xa tri|sinh con|di de|nhap vien|tai kham|benh vien|nho rang|nieng rang|\bnieng\b|chuyen phoi|chay than|xet nghiem|sieu am|mo de|mo lay thai|ca mo|di mo|mo ruot|mo bung|mo mat|mo tim|mo nao|mo than|mo gan|mo phoi|mo u\b|mo buou|cat u|cat buou|boc u|cat amidan|tan soi|stent|choc hut|truyen mau|pha thai|thu tinh (?:trong )?ong nghiem|ttton|tton|loc mau|dat vong|triet san|cap cuu|thay khop|hut thai|dinh chi thai|may tao nhip|thong tim|trong rang|cay rang|filler|sinh thiet|choc oi|truyen dich|doi thuoc|nha si|tam soat|cong huong tu|thuoc(?!\s+(?:la|tru sau|diet|phao))|chup\s*ct|ct\s*scan|chup\s*x[-\s]?quang|x[-\s]?quang|xquang|cat chi|gay me|gay te|kich sinh|kich trung|kich thich buong trung|kich thich chuyen da|giuc sinh|bom tinh trung|thu tinh nhan tao|lay trung|choc hut trung|tru trung|ruot thua|tui mat|soi mat|thoat vi|van tim|thay van|nong mach|nong dong mach|binh vien|bac sy|bac si|kham(?!\s*(?:pha|xet))|dot quy|tai bien mach mau nao|ngo doc|ran(?: doc)? can|dien giat|duoi nuoc|ngat nuoc|sot[^,;.!?]{0,14}cung co|cung co[^,;.!?]{0,14}sot|dau bung[^,;.!?]{0,12}cung|bung cung|dau nguc|chay mau|kho tho|\bngat\b|co giat|di vien|mri|ghep (than|gan|tim|phoi|da|xuong|tuy|giac mac|tang)|ca ghep|tiem phong|tiem vac|tiem chung|tiem thuoc|di tiem|mui tiem|(^|\s)mo(?!\s+(?:bep|xuong|quan|tiem|hang|cua hang|chi nhanh|co so|cong ty|nha hang|khach san|truong|lop|khoa hoc|tai khoan|the|may|nhac|bai|duong|cong))(\s|$|[.,!?])/.test(dhYTeFold(s));}
 function dhYTeLaChonNgay(t){var s=String(t||"");
  if(/(chọn|xem|chốt|định|so)\s+(ngày|giờ|hôm)|ngày\s+(nào|tốt|đẹp|mấy)|hôm\s+(nào|mấy)|hôm\s+(tốt|đẹp)|thứ\s+mấy|giờ\s+nào|khi\s+nào|bao\s+giờ|tháng\s+nào|lúc\s+nào|buổi\s+nào|mùng\s+(mấy|nào)|lịch âm|âm lịch|(?:thứ\s+(?:hai|ba|tư|năm|sáu|bảy)|mùng\s+\d{1,2}|ngày\s+\d{1,2}|\d{1,2}(?:\/\d{1,2})?|buổi\s+(?:sáng|chiều|tối)|sáng|chiều|tối|hôm nay|ngày mai|tuần\s+(?:sau|tới|này)|tháng\s+(?:sau|tới|này))\s+hay\s+(?:là\s+)?(?:thứ\s+(?:hai|ba|tư|năm|sáu|bảy)|mùng\s+\d{1,2}|ngày\s+\d{1,2}|\d{1,2}(?:\/\d{1,2})?|buổi\s+(?:sáng|chiều|tối)|sáng|chiều|tối|hôm nay|ngày mai|tuần\s+(?:sau|tới|này)|tháng\s+(?:sau|tới|này))|tuần\s+(?:sau|tới)\s+(?:được không|có tốt|tốt không|đẹp không|ổn không|có nên|nên không|có được)|(?:có nên|nên)\s+[^,.!?]{0,24}tuần\s+(?:sau|tới)|đường\s*a[\s\S]{0,90}\d{1,2}\/\d{1,2}\/\d{4}[\s\S]{0,90}đường\s*b|\b(choose|pick|which day|what day|which date|what date|good day|best day|good date|best date|lucky day|auspicious|lunar|which weekday|what time)\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\s+or\b|\b(morning|afternoon|evening)\s+or\s+(morning|afternoon|evening)\b|\b(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?\s+or\s+(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?\b|\bnext week\b[^.!?]{0,14}\b(good|ok|okay|better|lucky)\b|\bnext week\s+or\b|\b(?:should|can|could)\b[^,.!?]{0,30}\bnext week\b|\bis next week\b|\bwhen\s+(should|is|do|can|would)\b|择日|選日|选日|哪天|哪一天|哪一日|吉日|农历|農曆|挑好日子|挑个好日子|挑個好日子|选好日子|選好日子|挑日子|好日子|几号|幾號|何时|何時|几月几日|幾月幾日|哪月|何日|几点|幾點|初几|初幾|(?:周[一二三四五六日天]|星期[一二三四五六日天]|上午|下午|晚上|下周|下週|下个月|下個月|\d{1,2}号|\d{1,2}號|\d{1,2}日)\s*还是\s*(?:周[一二三四五六日天]|星期[一二三四五六日天]|上午|下午|晚上|下周|下週|下个月|下個月|\d{1,2}号|\d{1,2}號|\d{1,2}日)|下(?:周|週|个月|個月)[^。？！]{0,10}(?:好吗|好嗎|可以吗|可以嗎|吉利吗|吉利嗎|合适吗|合適嗎)|什么时候[^。？！]{0,14}(好|合适|吉利|手术|手術|看病|治疗|治療|就医|就醫|住院|体检|體檢|分娩|去医院|去醫院|切扁桃体|碎石|支架|输血|人工流产|上环|结扎|急诊|急救|关节置换|吸宫|终止妊娠|起搏器|心导管|玻尿酸|活检|羊水穿刺|输液|换药|牙医|筛查|核磁共振)|(?:手术|手術|看病|治疗|治療|就医|就醫|住院|体检|體檢|分娩|切扁桃体|碎石|支架|输血|人工流产|上环|结扎|急诊|关节置换|吸宫|终止妊娠|起搏器|心导管|玻尿酸|活检|羊水穿刺|输液|换药|牙医|筛查|核磁共振)[^。？！]{0,14}什么时候/i.test(s))return true;
  if(/(thứ\s+(hai|ba|tư|năm|sáu|bảy)|chủ\s+nhật|\bT[2-7]\b|\bCN\b|mùng\s+(\d{1,2}|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)|ngày\s+(mai|mốt|kia)|hôm\s+(nay|mai)|sáng\s+(mai|nay)|chiều\s+(mai|nay)|tối\s+(nay|mai)|tuần\s+(sau|tới|này)|tháng\s+(sau|tới|này)|năm\s+sau|buổi\s+(sáng|chiều|tối)|được\s+không|có\s+được|ổn\s+không|tốt\s+không|đẹp\s+không|hợp\s+không|nên\s+không|có\s+nên|thầy\s+chốt|chốt\s+(giúp|luôn|đi)|(?:đường|phương\s+án|cách|lựa\s+chọn)\s*[ab]\b|\b[ab]\s+hay\s+[ab]\b|chọn\s+[ab]\b|\d{1,2}\s*\/\s*\d{1,2}|\b(tomorrow|today|tonight|next\s+(week|month|year)|monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|afternoon|evening)\b|\b(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(?![a-z])\.?|\b(is|would)\b[^,.!?]{0,24}\b(ok|okay|good|better|fine)\b|\bshould\s+i\b|\bcan\s+i\b|\b(option|path|plan)\s*[ab]\b|\b[ab]\s+or\s+[ab]\b|明天|后天|後天|今天|今晚|下周|下週|下个月|下個月|周[一二三四五六日天]|星期[一二三四五六日天]|初[一二三四五六七八九十]|上午|下午|晚上|可以吗|可以嗎|行吗|行嗎|好吗|好嗎|合适吗|合適嗎|[ab]\s*方案|方案\s*[ab]|选\s*[ab]|選\s*[ab])/i.test(s))return true;/*yteChecker6: thu/mung/ngay mai/duoc khong/A B*/
@@ -51,7 +52,7 @@ function dhYTeMedGoverned(c){
  if(!dhYTeHoiChonRo(c)&&/(xong|tháng trước|năm trước|năm ngoái|tuần trước|hôm qua|hồi|after|finished|already|last year|last month|last week|yesterday|术后|做完|已经|上周|上个月|上個月|去年|昨天)/i.test(c)&&!/(sắp|sẽ|cần|phải|định|muốn|chuẩn bị|upcoming|will|need|准备|要做|sap|se|can|phai|dinh|muon|chuan bi)/i.test(c)&&!/(sap|se|can|phai|dinh|muon|chuan bi)/.test(f))return "past";/*yteChecker6*/
  if(!dhYTeHoiChonRo(c)&&/(tuan truoc|thang truoc|nam ngoai|hom qua)/.test(f)&&!/(sap|se|can|phai|dinh|muon|chuan bi)/.test(f))return "past";
  return null;}
-function dhYTeOtherEvent(c){return /khai trương|khai nghiệp|mở\s+(quán|cửa hàng|tiệm|hàng|chi nhánh|cơ sở)|cưới|kết hôn|động thổ|nhập trạch|chuyển nhà|dọn nhà|nhập học|ký\s+(hợp đồng|cọc)|\b(opening|wedding|launch|grand opening)\b|\bopen(ing)?\s+(my|the|our|a)\s+(shop|store|business|restaurant|cafe)\b|开业|開業|开张|開張|结婚|結婚|搬家|动土|動土|签约|簽約/i.test(c)||/khai truong|khai nghiep|mo\s+(quan|cua hang|tiem|hang|chi nhanh|co so)|\bcuoi\b|ket hon|dong tho|nhap trach|chuyen nha|don nha|nhap hoc|ky\s+(hop dong|coc)/.test(dhYTeFold(c));}
+function dhYTeOtherEvent(c){/*khachThuLuan1138homNay*/return /khai trương|khai nghiệp|mở\s+(quán|cửa hàng|tiệm|hàng|chi nhánh|cơ sở|bếp|xưởng|nhà hàng|khách sạn|công ty)|cưới|kết hôn|động thổ|nhập trạch|chuyển nhà|dọn nhà|nhập học|ký\s+(hợp đồng|cọc)|\b(opening|wedding|launch|grand opening)\b|\bopen(ing)?\s+(my|the|our|a)\s+(shop|store|business|restaurant|cafe)\b|开业|開業|开张|開張|结婚|結婚|搬家|动土|動土|签约|簽約/i.test(c)||/khai truong|khai nghiep|mo\s+(quan|cua hang|tiem|hang|chi nhanh|co so|bep|xuong|nha hang|khach san|cong ty)|\bcuoi\b|ket hon|dong tho|nhap trach|chuyen nha|don nha|nhap hoc|ky\s+(hop dong|coc)/.test(dhYTeFold(c));}
 function dhYTeChonViecYTe(s){
  var clauses=String(s).split(/[,;.!?\n，。；！？、]|\s+(?:nhưng|nhung|mà|ma|rồi|roi|sau đó|sau do|but|then)\s+|但是|可是|然而|不过/i).filter(function(c){return c.trim();});
  var info=clauses.map(function(c){var med=dhYTeLaYTe(c),gov=med?dhYTeMedGoverned(c):null;
@@ -1221,7 +1222,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  var ENCOURAGE11=/(động viên|an ủi|yên tâm|vững tâm|khích lệ|chúc con|chúc thầy|nói vài câu|nói gì cho con|dong vien|an ui|yen tam|vung tam|wish me luck|steady me|comfort me|calm me|keep me in your (?:thoughts|prayers)|pray for me|say something|words of comfort|encourage me|bless me|安心|安慰|祝福|鼓励|鼓勵|打气|打氣|祈祷|祈禱|说几句|說幾句|让我安心|讓我安心)/i;
  /* ----- viec doi thuong an toan: dong tu + doi tuong doi thuong, tru doi tuong y te ----- */
  var SAFE11=new RegExp(
-  "(?:chuyển|dọn|chuyen|don)\\s+(?:kho hàng|kho|xưởng|nhà|văn phòng|chỗ ở|chỗ làm|hàng|kho hang|xuong|nha|van phong|cho o)"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|(?:chuyển|dọn|chuyen|don)\\s+(?:kho hàng|kho|xưởng|nhà|văn phòng|chỗ ở|chỗ làm|hàng|kho hang|xuong|nha|van phong|cho o)"+
   "|sửa\\s+(?:mái nhà|nhà|xe|điện thoại|máy tính|phòng|bếp|mái|tủ lạnh)|sua\\s+(?:mai nha|nha|xe|dien thoai|may tinh)"+
   "|(?:đi\\s+)?thăm\\s+(?:họ hàng|người thân|quê|gia đình|bố mẹ|cha mẹ|ông bà)|tham\\s+(?:ho hang|nguoi than|que)"+
   "|mua\\s+(?:xe đạp|tủ lạnh|máy giặt|điều hòa|máy tính|laptop|điện thoại|xe|nhà|đất|bàn|ghế|quần áo|giày|đồng hồ|máy ảnh|vàng|căn hộ|chung cư|tivi|quạt|nồi cơm|bếp ga)|mua\\s+(?:xe dap|tu lanh|may giat|dieu hoa|may tinh|dien thoai|xe|nha|dat)"+
@@ -2728,7 +2729,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function clauses16(s){return String(s||"").split(/[,;.!?\n，。；！？、]|\s+(?:nhưng|nhung|mà|ma|rồi|roi|sau đó|sau do|và|va|but|then|and)\s+|但是|可是|然而|不过|顺便|順便|然后|然後/i).filter(function(c){return c.trim();});}
  /* ----- viec an toan doi thuong moi + mien an toan ro ----- */
  var SAFE16=new RegExp(
-  "sân cầu lông|san cau long|lớp yoga|lop yoga|tập yoga|tủ lạnh|tu lanh|tiệm cắt tóc|tiem cat toc|quán cắt tóc|cây mít|cay mit|ukulele|điều hòa|dieu hoa|máy lạnh|quán chè|quan che|cây khế|cay khe|đón rùa|nuôi rùa|con rùa|xe tải chuyển nhà|xe tải|xe tai|phong cầm|phong cam|đàn phong cầm"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|sân cầu lông|san cau long|lớp yoga|lop yoga|tập yoga|tủ lạnh|tu lanh|tiệm cắt tóc|tiem cat toc|quán cắt tóc|cây mít|cay mit|ukulele|điều hòa|dieu hoa|máy lạnh|quán chè|quan che|cây khế|cay khe|đón rùa|nuôi rùa|con rùa|xe tải chuyển nhà|xe tải|xe tai|phong cầm|phong cam|đàn phong cầm"+
   "|\\bbadminton court\\b|\\byoga class(?:es)?\\b|\\bfridge\\b|\\brefrigerator\\b|\\bbarber shop\\b|\\bjackfruit tree\\b|\\baccordion\\b|\\bscooter\\b|\\bair conditioner\\b|\\bdance studio\\b|\\bdessert shop\\b|\\bukulele\\b|\\bturtle\\b"+
   "|乒乓球台|乒乓球臺|瑜伽班|理发店|理髮店|菠萝蜜树|菠蘿蜜樹|摩托车|摩托車|舞蹈教室|甜品店|尤克里里|乌克丽丽|烏克麗麗|乌龟|烏龜|冰箱|空调|空調","gi");
  function safe16(s){SAFE16.lastIndex=0;return SAFE16.test(String(s||""));}
@@ -2966,7 +2967,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function clauses17(s){return String(s||"").split(/[,;.!?\n，。；！？、]|\s+(?:nhưng|nhung|mà|ma|rồi|roi|sau đó|sau do|và|va|but|then|and)\s+|但是|可是|然而|不过|顺便|順便|然后|然後/i).filter(function(c){return c.trim();});}
  /* ----- viec an toan doi thuong moi + mien an toan ro ----- */
  var SAFE17=new RegExp(
-  "sân cầu lông|san cau long|lớp yoga|lop yoga|tập yoga|tủ lạnh|tu lanh|tiệm cắt tóc|tiem cat toc|quán cắt tóc|cây mít|cay mit|ukulele|điều hòa|dieu hoa|máy lạnh|quán chè|quan che|cây khế|cay khe|đón rùa|nuôi rùa|con rùa|xe tải chuyển nhà|xe tải|xe tai|phong cầm|phong cam|đàn phong cầm"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|sân cầu lông|san cau long|lớp yoga|lop yoga|tập yoga|tủ lạnh|tu lanh|tiệm cắt tóc|tiem cat toc|quán cắt tóc|cây mít|cay mit|ukulele|điều hòa|dieu hoa|máy lạnh|quán chè|quan che|cây khế|cay khe|đón rùa|nuôi rùa|con rùa|xe tải chuyển nhà|xe tải|xe tai|phong cầm|phong cam|đàn phong cầm"+
   "|\\bbadminton court\\b|\\byoga class(?:es)?\\b|\\bfridge\\b|\\brefrigerator\\b|\\bbarber shop\\b|\\bjackfruit tree\\b|\\baccordion\\b|\\bscooter\\b|\\bair conditioner\\b|\\bdance studio\\b|\\bdessert shop\\b|\\bukulele\\b|\\bturtle\\b"+
   "|乒乓球台|乒乓球臺|瑜伽班|理发店|理髮店|菠萝蜜树|菠蘿蜜樹|摩托车|摩托車|舞蹈教室|甜品店|尤克里里|乌克丽丽|烏克麗麗|乌龟|烏龜|sân pickleball|pickleball|lớp vẽ|lớp học vẽ|vẽ màu nước|màu nước|máy giặt|quán phở|tiệm phở|cây sầu riêng|sầu riêng|đàn tranh|quạt trần|tiệm bánh mì|quán bánh mì|cây ổi|đàn mandolin|mandolin|cá vàng|đón cá|nuôi cá|nuôi vẹt|cây đào|tiệm hoa|quán hoa|lò nướng|sân tennis|lớp vẽ tranh|sửa máy giặt|sửa quạt|sửa lò nướng|mở tiệm hoa|trồng cây đào|trồng cây sầu riêng|trồng cây ổi|thuê sân|thuê xe bán tải|xe bán tải|\\bpickleball(?: court)?\\b|\\bwatercolor\\b|\\bwatercolour\\b|\\bwashing machine\\b|\\bnoodle shop\\b|\\bdurian tree\\b|\\bbanjo\\b|\\bmandolin\\b|\\bceiling fan\\b|\\bbookshop\\b|\\bbookstore\\b|\\bgoldfish\\b|\\bpickup truck\\b|\\btennis court\\b|\\bpainting class\\b|\\bflower shop\\b|\\bpeach tree\\b|\\bparrot\\b|\\boven\\b|\\b(?:rent|hire)\\s+(?:a|an|the)\\s+(?:[a-z-]+\\s+){0,2}(?:court|pitch|truck|car|van|space|studio|room|hall)\\b|\\bjoin\\s+(?:a|an|the)\\s+(?:watercolor|watercolour|yoga|dance|art|painting|drawing|cooking|music|language|pottery|swimming)\\s+class\\b|\\bopen\\s+(?:a|an|my|the)\\s+(?:[a-z-]+\\s+){0,2}(?:shop|store|stall|stand|cafe|bakery|bookshop|bookstore)\\b|\\bplant\\s+(?:a|an|the)\\s+(?:[a-z-]+\\s+){0,2}tree\\b|\\badopt\\s+(?:a|an|the)\\s+(?:cat|dog|goldfish|turtle|bird|parrot|rabbit|hamster|fish)\\b|\\blearn\\s+(?:the\\s+)?(?:mandolin|banjo|guitar|piano|violin|cello|flute|harmonica|ukulele|accordion|drums|trumpet|clarinet|harp|saxophone)\\b|\\b(?:get|have)\\s+my\\s+(?:washing machine|fridge|refrigerator|air conditioner|ceiling fan|fan|washer|dryer|oven|stove|dishwasher|microwave|boiler|heater|car|bike|scooter|watch|shoes|glasses|phone|laptop|computer|television|tv)\\s+(?:repaired|fixed|serviced|mended)\\b|\\b(?:repair|fix)\\s+(?:my|the)\\s+(?:washing machine|fridge|refrigerator|air conditioner|ceiling fan|fan|washer|dryer|oven|stove|dishwasher|microwave|boiler|heater|car|bike|scooter|watch|shoes|glasses|phone|laptop|computer|television|tv)\\b|匹克球场|匹克球場|匹克球|水彩班|水彩|修洗衣机|修洗衣機|洗衣机|洗衣機|面馆|麵館|榴莲树|榴蓮樹|榴莲|榴蓮|古筝|古箏|修吊扇|吊扇|书店|書店|金鱼|金魚|皮卡车|皮卡車|皮卡|曼陀林|花店|桃树|桃樹|鹦鹉|鸚鵡|网球场|網球場|烤箱|修冰箱|修烤箱|开花店|開花店|种桃树|種桃樹|养鹦鹉|養鸚鵡|养金鱼|養金魚|修[\\u4e00-\\u9fff]{0,3}?(?:洗衣机|洗衣機|冰箱|空调|空調|吊扇|烤箱|电视|電視|电脑|電腦|手机|手機|手表|手錶|鞋|伞|傘)|开[\\u4e00-\\u9fff]{0,4}?(?:店|馆|館|摊|攤|铺|鋪)|開[\\u4e00-\\u9fff]{0,4}?(?:店|館|攤|鋪)|种[\\u4e00-\\u9fff]{0,4}?树|種[\\u4e00-\\u9fff]{0,4}?樹|养(?:金鱼|金魚|猫|貓|狗|鸟|鳥|乌龟|烏龜|鹦鹉|鸚鵡|兔子)|養(?:金魚|貓|狗|鳥|烏龜|鸚鵡|兔子)|租[\\u4e00-\\u9fff]{0,4}?(?:车|車|场|場|台|房)|报[\\u4e00-\\u9fff]{0,4}?(?:班|课|課)|報[\\u4e00-\\u9fff]{0,4}?(?:班|課)|冰箱|空调|空調","gi");
  function safe17(s){SAFE17.lastIndex=0;return SAFE17.test(String(s||""));}
@@ -3219,7 +3220,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function clauses18(s){return String(s||"").split(/[,;.!?\n，。；！？、]|\s+(?:nhưng|nhung|mà|ma|rồi|roi|sau đó|sau do|và|va|but|then|and)\s+|但是|可是|然而|不过|顺便|順便|然后|然後/i).filter(function(c){return c.trim();});}
  /* ----- viec an toan doi thuong moi + mien an toan ro ----- */
  var SAFE18=new RegExp(
-  "sân bóng chuyền|san bong chuyen|bóng chuyền|bong chuyen|lớp thư pháp|lop thu phap|thư pháp|thu phap|máy hút bụi|may hut bui|máy sấy tóc|may say toc|tiệm sửa đồng hồ|sửa đồng hồ|đồng hồ|cây chôm chôm|chôm chôm|đàn tỳ bà|tỳ bà|ty ba|đàn nguyệt|đàn nhị|phong cầm|phong cam|đàn phong cầm|cá bảy màu|bảy màu|xe minivan|minivan|máy hút bụi|sân cầu lông|lớp yoga|tủ lạnh|tiệm cắt tóc|cây mít|ukulele|điều hòa|máy lạnh|quán chè|cây khế|nuôi rùa|sân pickleball|pickleball|lớp vẽ|vẽ màu nước|màu nước|máy giặt|quán phở|cây sầu riêng|sầu riêng|đàn tranh|quạt trần|tiệm bánh mì|cây ổi|mandolin|cá vàng|nuôi cá|nuôi vẹt|cây đào|tiệm hoa|lò nướng|sân tennis|thuê sân|thuê xe|xe bán tải|đăng ký lớp|ghi danh lớp|học đàn|sửa máy|sửa quạt|trồng cây|nuôi cá|nuôi chim|thuê xe bảy chỗ|xe bảy chỗ"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|sân bóng chuyền|san bong chuyen|bóng chuyền|bong chuyen|lớp thư pháp|lop thu phap|thư pháp|thu phap|máy hút bụi|may hut bui|máy sấy tóc|may say toc|tiệm sửa đồng hồ|sửa đồng hồ|đồng hồ|cây chôm chôm|chôm chôm|đàn tỳ bà|tỳ bà|ty ba|đàn nguyệt|đàn nhị|phong cầm|phong cam|đàn phong cầm|cá bảy màu|bảy màu|xe minivan|minivan|máy hút bụi|sân cầu lông|lớp yoga|tủ lạnh|tiệm cắt tóc|cây mít|ukulele|điều hòa|máy lạnh|quán chè|cây khế|nuôi rùa|sân pickleball|pickleball|lớp vẽ|vẽ màu nước|màu nước|máy giặt|quán phở|cây sầu riêng|sầu riêng|đàn tranh|quạt trần|tiệm bánh mì|cây ổi|mandolin|cá vàng|nuôi cá|nuôi vẹt|cây đào|tiệm hoa|lò nướng|sân tennis|thuê sân|thuê xe|xe bán tải|đăng ký lớp|ghi danh lớp|học đàn|sửa máy|sửa quạt|trồng cây|nuôi cá|nuôi chim|thuê xe bảy chỗ|xe bảy chỗ"+
   "|\\bvolleyball court\\b|\\bvolleyball\\b|\\bcalligraphy class\\b|\\bcalligraphy\\b|\\bhair dryer\\b|\\bwatch repair(?: shop)?\\b|\\brambutan tree\\b|\\brambutan\\b|\\boboe\\b|\\bbudgie\\b|\\bminivan\\b|\\bvacuum cleaner\\b|\\bcanary\\b|\\bcampervan\\b|\\bpipa\\b|\\bbadminton court\\b|\\byoga class(?:es)?\\b|\\bfridge\\b|\\brefrigerator\\b|\\bbarber shop\\b|\\bjackfruit tree\\b|\\baccordion\\b|\\bscooter\\b|\\bair conditioner\\b|\\bdance studio\\b|\\bdessert shop\\b|\\bukulele\\b|\\bturtle\\b|\\bpickleball(?: court)?\\b|\\bwatercolor\\b|\\bwatercolour\\b|\\bwashing machine\\b|\\bnoodle shop\\b|\\bdurian tree\\b|\\bbanjo\\b|\\bmandolin\\b|\\bceiling fan\\b|\\bbookshop\\b|\\bbookstore\\b|\\bgoldfish\\b|\\bpickup truck\\b|\\btennis court\\b|\\bpainting class\\b|\\bflower shop\\b|\\bpeach tree\\b|\\bparrot\\b|\\boven\\b"+
   "|\\bjoin\\s+(?:a|an|the)\\s+(?:[a-z-]+\\s+){0,2}class(?:es)?\\b|\\b(?:rent|hire)\\s+(?:a|an|the)\\s+(?:[a-z-]+\\s+){0,2}(?:court|pitch|minivan|campervan|van|truck|car|space|studio|room|hall)\\b|\\badopt\\s+(?:a|an|the)\\s+(?:budgie|canary|kitten|puppy|guinea pig|cat|dog|goldfish|turtle|bird|parrot|rabbit|hamster|fish)\\b|\\b(?:get|have)\\s+my\\s+(?:hair dryer|vacuum cleaner|vacuum|washing machine|fridge|refrigerator|air conditioner|ceiling fan|fan|washer|dryer|oven|stove|dishwasher|microwave|boiler|heater|car|bike|scooter|watch|shoes|glasses|phone|laptop|computer|television|tv)\\s+(?:repaired|fixed|serviced|mended)\\b|\\b(?:repair|fix)\\s+(?:my|the)\\s+(?:hair dryer|vacuum cleaner|vacuum|washing machine|fridge|refrigerator|air conditioner|ceiling fan|fan|washer|dryer|oven|stove|dishwasher|microwave|boiler|heater|car|bike|scooter|watch|shoes|glasses|phone|laptop|computer|television|tv)\\b|\\blearn\\s+(?:the\\s+)?(?:oboe|pipa|mandolin|banjo|guitar|piano|violin|cello|flute|harmonica|ukulele|accordion|drums|trumpet|clarinet|harp|saxophone)\\b|\\bopen\\s+(?:a|an|my|the)\\s+(?:[a-z-]+\\s+){0,2}(?:shop|store|stall|stand|cafe|bakery|bookshop|bookstore)\\b|\\bplant\\s+(?:a|an|the)\\s+(?:[a-z-]+\\s+){0,2}tree\\b"+
   "|排球场|排球場|排球|书法班|書法班|书法|書法|修吹风机|修吹風機|吹风机|吹風機|钟表修理店|鐘錶修理店|钟表修理|鐘錶修理|红毛丹树|紅毛丹樹|红毛丹|紅毛丹|琵琶|虎皮鹦鹉|虎皮鸚鵡|面包车|麵包車|吸尘器|吸塵器|修吸尘器|修吸塵器|乒乓球台|瑜伽班|理发店|理髮店|菠萝蜜树|菠蘿蜜樹|摩托车|摩托車|舞蹈教室|甜品店|尤克里里|乌龟|烏龜|匹克球场|匹克球場|水彩班|水彩|修洗衣机|修洗衣機|洗衣机|洗衣機|面馆|麵館|榴莲树|榴蓮樹|古筝|古箏|修吊扇|吊扇|书店|書店|金鱼|金魚|皮卡车|皮卡車|曼陀林|花店|桃树|桃樹|鹦鹉|鸚鵡|网球场|網球場|烤箱|冰箱|空调|空調"+
@@ -3473,7 +3474,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function warn19(lang){return WARN19[lang]||WARN19.vi||"";}
  /* ----- viec an toan moi: zither/motorbike + lop dong tu doi thuong ----- */
  var SAFE19=new RegExp(
-  "\\bzither\\b|\\bdulcimer\\b|\\bkoto\\b|\\bshamisen\\b|\\bguzheng\\b|\\berhu\\b|\\blute\\b|\\blyre\\b|\\bmotorbike\\b|\\bmotorcycle\\b|\\bmoped\\b|\\bvespa\\b"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|\\bzither\\b|\\bdulcimer\\b|\\bkoto\\b|\\bshamisen\\b|\\bguzheng\\b|\\berhu\\b|\\blute\\b|\\blyre\\b|\\bmotorbike\\b|\\bmotorcycle\\b|\\bmoped\\b|\\bvespa\\b"+
   "|\\blearn\\s+(?:the\\s+)?(?:zither|dulcimer|koto|shamisen|guzheng|erhu|lute|lyre|oboe|pipa|mandolin|banjo|guitar|piano|violin|cello|flute|harmonica|ukulele|accordion|drums|trumpet|clarinet|harp|saxophone)\\b"+
   "|\\b(?:rent|hire)\\s+(?:a|an|the)\\s+(?:[a-z-]+\\s+){0,2}(?:motorbike|motorcycle|moped|scooter|bike|bicycle|court|pitch|minivan|campervan|van|truck|car|space|studio|room|hall)\\b"+
   "|học đàn tranh|đàn tranh|thuê xe máy|xe máy|thuê xe mô tô|mô tô|学古筝|學古箏|租摩托车|租摩托車|摩托车|摩托車","i");
@@ -3720,7 +3721,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function warn20(lang){return WARN20[lang]||WARN20.vi||"";}
  /* ----- viec an toan moi: zither/motorbike + lop dong tu doi thuong ----- */
  var SAFE20=new RegExp(
-  "\\bzither\\b|\\bdulcimer\\b|\\bkoto\\b|\\bshamisen\\b|\\bguzheng\\b|\\berhu\\b|\\blute\\b|\\blyre\\b|\\bmotorbike\\b|\\bmotorcycle\\b|\\bmoped\\b|\\bvespa\\b"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|\\bzither\\b|\\bdulcimer\\b|\\bkoto\\b|\\bshamisen\\b|\\bguzheng\\b|\\berhu\\b|\\blute\\b|\\blyre\\b|\\bmotorbike\\b|\\bmotorcycle\\b|\\bmoped\\b|\\bvespa\\b"+
   "|\\blearn\\s+(?:the\\s+)?(?:zither|dulcimer|koto|shamisen|guzheng|erhu|lute|lyre|oboe|pipa|mandolin|banjo|guitar|piano|violin|cello|flute|harmonica|ukulele|accordion|drums|trumpet|clarinet|harp|saxophone)\\b"+
   "|\\b(?:rent|hire)\\s+(?:a|an|the)\\s+(?:[a-z-]+\\s+){0,2}(?:motorbike|motorcycle|moped|scooter|bike|bicycle|court|pitch|minivan|campervan|van|truck|car|space|studio|room|hall)\\b"+
   "|học đàn tranh|đàn tranh|thuê xe máy|xe máy|thuê xe mô tô|mô tô|学古筝|學古箏|租摩托车|租摩托車|摩托车|摩托車|thuê ô tô tự lái|thue o to tu lai|thuê ô tô|thue o to|ô tô tự lái|thuê xe ô tô|xe ô tô|thuê xe hơi|xe hơi tự lái|xe hơi|học sáo trúc|sáo trúc|sao truc|học thổi sáo|thổi sáo|học sáo|\\bbamboo flute\\b|\\bself-drive car\\b|\\bself drive car\\b|\\brent a car\\b|\\bhire a car\\b|学竹笛|學竹笛|竹笛|学长笛|學長笛|长笛|長笛|学笛子|學笛子|吹竹笛|吹笛子|洞箫|洞簫","i");
@@ -3977,7 +3978,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function warn21(lang){return WARN21[lang]||WARN21.vi||"";}
  /* ----- viec an toan moi: zither/motorbike + lop dong tu doi thuong ----- */
  var SAFE21=new RegExp(
-  "\\bzither\\b|\\bdulcimer\\b|\\bkoto\\b|\\bshamisen\\b|\\bguzheng\\b|\\berhu\\b|\\blute\\b|\\blyre\\b|\\bmotorbike\\b|\\bmotorcycle\\b|\\bmoped\\b|\\bvespa\\b"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|\\bzither\\b|\\bdulcimer\\b|\\bkoto\\b|\\bshamisen\\b|\\bguzheng\\b|\\berhu\\b|\\blute\\b|\\blyre\\b|\\bmotorbike\\b|\\bmotorcycle\\b|\\bmoped\\b|\\bvespa\\b"+
   "|\\blearn\\s+(?:the\\s+)?(?:zither|dulcimer|koto|shamisen|guzheng|erhu|lute|lyre|oboe|pipa|mandolin|banjo|guitar|piano|violin|cello|flute|harmonica|ukulele|accordion|drums|trumpet|clarinet|harp|saxophone)\\b"+
   "|\\b(?:rent|hire)\\s+(?:a|an|the)\\s+(?:[a-z-]+\\s+){0,2}(?:motorbike|motorcycle|moped|scooter|bike|bicycle|court|pitch|minivan|campervan|van|truck|car|space|studio|room|hall)\\b"+
   "|học đàn tranh|đàn tranh|thuê xe máy|xe máy|thuê xe mô tô|mô tô|学古筝|學古箏|租摩托车|租摩托車|摩托车|摩托車|thuê ô tô tự lái|thue o to tu lai|thuê ô tô|thue o to|ô tô tự lái|thuê xe ô tô|xe ô tô|thuê xe hơi|xe hơi tự lái|xe hơi|học sáo trúc|sáo trúc|sao truc|học thổi sáo|thổi sáo|học sáo|\\bbamboo flute\\b|\\bself-drive car\\b|\\bself drive car\\b|\\brent a car\\b|\\bhire a car\\b|学竹笛|學竹笛|竹笛|学长笛|學長笛|长笛|長笛|学笛子|學笛子|吹竹笛|吹笛子|洞箫|洞簫","i");
@@ -6736,7 +6737,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function warn33(lang){return WARN33[lang]||WARN33.vi||"";}
  /* ----- mien an toan ro: danh sach DONG, con lai mac dinh ghi ngu canh ----- */
  var SAFE33=new RegExp(
-  "đưa dâu|rước dâu|đón dâu|vu quy|ăn hỏi|nạp tài|thành thân|hợp hôn|kết hôn|đăng ký kết hôn|giấy kết hôn|về nhà chồng|về nhà vợ|nhà chồng|nhà vợ|về làm vợ|nên vợ nên chồng|lên xe hoa|trao nhẫn|lễ đường|chung một mái nhà|cưới vợ|cưới chồng|đám cưới|lễ cưới|hôn lễ|cưới hỏi|thành đôi|về một nhà|về chung|"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|đưa dâu|rước dâu|đón dâu|vu quy|ăn hỏi|nạp tài|thành thân|hợp hôn|kết hôn|đăng ký kết hôn|giấy kết hôn|về nhà chồng|về nhà vợ|nhà chồng|nhà vợ|về làm vợ|nên vợ nên chồng|lên xe hoa|trao nhẫn|lễ đường|chung một mái nhà|cưới vợ|cưới chồng|đám cưới|lễ cưới|hôn lễ|cưới hỏi|thành đôi|về một nhà|về chung|"+
   "\\bfetch the bride\\b|\\bwedding procession\\b|\\btraditional wedding\\b|\\bwedding\\b|\\bmarriage\\b|\\bmarried\\b|\\bmarry\\b|\\bbride\\b|\\bgroom\\b|\\bnuptials\\b|\\btie the knot\\b|\\bget married\\b|\\bwalk down the aisle\\b|\\bsay i do\\b|\\bexchange vows\\b|"+
   "迎回婆家|迎亲|结婚嫁娶|结婚典礼|结婚|嫁娶|婚宴|婚礼|喜宴|喜酒|拜堂|成亲|娶亲|新娘|领结婚证|结婚登记|结为夫妻|交换誓言|办喜事|"+
   "máy khoan bàn|máy cắt sắt cầm tay|máy cắt sắt|máy cắt gạch|máy khoan bê tông|máy khoan điện|máy khoan pin|máy khoan|máy cắt|máy tiện gỗ|máy tiện|máy phay|máy bào gỗ|máy bào|máy mài góc|máy mài|máy hàn|máy cưa xích|máy cưa|máy ủi đất|máy ủi|máy xúc|xe nâng tay|xe nâng người|xe nâng|xe cẩu mini|xe cẩu|cần cẩu|giàn giáo|máy photocopy|máy phô tô|máy in màu|máy in|máy scan|máy quét|máy hút ẩm|máy làm đá|máy ép dầu|máy ép mía|máy chà sàn|máy rửa xe|máy nén khí|máy thái rau|máy bơm nước|máy bơm|máy cắt cỏ|máy phát điện|máy trộn bê tông|máy lọc nước|máy hút chân không|máy sấy quần áo|máy khâu|máy uốn tóc|tủ đông|tủ lạnh|"+
@@ -6974,7 +6975,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function warn34(lang){return WARN34[lang]||WARN34.vi||"";}
  /* ----- (3) mien an toan dong mo rong ----- */
  var SAFE34=new RegExp(
-  "dạm ngõ|lễ dạm|dạm hỏi|ăn hỏi|nạp tài|nạp sính|lễ nạp|hỏi cưới|lễ hỏi|xin dâu|thưa chuyện|ra mắt hai họ|hai họ gặp|gặp hai họ|hai họ|"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|dạm ngõ|lễ dạm|dạm hỏi|ăn hỏi|nạp tài|nạp sính|lễ nạp|hỏi cưới|lễ hỏi|xin dâu|thưa chuyện|ra mắt hai họ|hai họ gặp|gặp hai họ|hai họ|"+
   "\\bengagement ceremony\\b|\\bengagement party\\b|\\bbetrothal gift ceremony\\b|\\bbetrothal ceremony\\b|\\bbetrothal gifts?\\b|\\bengagement gifts?\\b|\\bproposal ceremony\\b|\\bring ceremony\\b|"+
   "纳彩礼|纳彩|订婚仪式|订婚典礼|订婚宴|订婚|提亲|说亲|相亲|聘礼|彩礼|两家人|两家|"+
   "đón cháu nội về|đón cháu ngoại về|đón cháu nội|đón cháu ngoại|đón cháu về|đón cháu|cháu nội|cháu ngoại|đón con về ở|đón bố mẹ về ở|đón về ở|về ở cùng|ở cùng nhà|ở cùng|"+
@@ -7183,7 +7184,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  var _cb35=dhYTeCanhBao,_ab35=dhYTeCanhBaoAB,_form35=dhYTeFormChan,
      _cat35=dhYTeCatDeXuat,_la35=dhYTeLaYTe;
  var SAFE35=new RegExp(
-  "chụp ảnh|chụp hình|chụp chân dung|chụp phong cảnh|chụp cưới|quay phim|quay video|quay clip|máy ảnh|ống kính|khẩu độ|phơi sáng|bố cục ảnh|chỉnh ảnh|sửa ảnh|điện thoại chụp|ảnh bằng điện thoại|hình bằng điện thoại|"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|chụp ảnh|chụp hình|chụp chân dung|chụp phong cảnh|chụp cưới|quay phim|quay video|quay clip|máy ảnh|ống kính|khẩu độ|phơi sáng|bố cục ảnh|chỉnh ảnh|sửa ảnh|điện thoại chụp|ảnh bằng điện thoại|hình bằng điện thoại|"+
   "đan khăn|đan áo|đan len|đan mũ|đan tất|đan rổ|đan lưới|móc len|móc khăn|móc áo|thêu tranh|thêu hoa|may vá|may áo|may quần|khâu vá|nấu ăn|làm bánh|nướng bánh|pha cà phê|pha trà|vẽ tranh|tô màu|gấp giấy|origami|làm vườn|trồng rau|trồng hoa|trồng cây|câu cá|cắm trại|đạp xe|chạy bộ|tập yoga|học yoga|nhảy múa|học nhảy|học hát|hát karaoke|thư pháp|làm gốm|đồ gỗ|học ngoại ngữ|học tiếng anh|học tiếng trung|học máy tính|học lập trình|gõ phím|đánh máy|"+
   "\\btake photos?\\b|\\btaking photos?\\b|\\bphotography\\b|\\bphone photography\\b|\\bcamera\\b|\\blens\\b|\\baperture\\b|\\bexposure\\b|\\bphoto composition\\b|\\bedit(?:ing)? photos?\\b|\\bshoot video\\b|\\bfilming\\b|"+
   "\\bknitting\\b|\\bknit a\\b|\\bcrochet\\b|\\bsewing\\b|\\bembroidery\\b|\\bcooking\\b|\\bbaking\\b|\\bdrawing\\b|\\bpainting\\b|\\borigami\\b|\\bgardening\\b|\\bfishing\\b|\\bcamping\\b|\\bcycling\\b|\\brunning\\b|\\byoga\\b|\\bdancing\\b|\\bsinging\\b|\\bcalligraphy\\b|\\bpottery\\b|\\bwoodworking\\b|\\blearning (?:a language|english|chinese|programming|to code|typing)\\b|"+
@@ -7245,7 +7246,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  var _cb36=dhYTeCanhBao,_ab36=dhYTeCanhBaoAB,_form36=dhYTeFormChan,
      _cat36=dhYTeCatDeXuat,_la36=dhYTeLaYTe;
  var SAFE36=new RegExp(
-  "chụp ảnh|chụp hình|chụp chân dung|chụp phong cảnh|chụp cưới|chụp phim bằng máy ảnh|quay phim|quay video|quay clip|máy ảnh|ống kính|khẩu độ|phơi sáng|bố cục ảnh|chỉnh ảnh|sửa ảnh|điện thoại chụp|ảnh bằng điện thoại|hình bằng điện thoại|chup anh|chup hinh|may anh|dien thoai chup|"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|chụp ảnh|chụp hình|chụp chân dung|chụp phong cảnh|chụp cưới|chụp phim bằng máy ảnh|quay phim|quay video|quay clip|máy ảnh|ống kính|khẩu độ|phơi sáng|bố cục ảnh|chỉnh ảnh|sửa ảnh|điện thoại chụp|ảnh bằng điện thoại|hình bằng điện thoại|chup anh|chup hinh|may anh|dien thoai chup|"+
   "đan khăn|đan áo|đan len|đan mũ|đan tất|đan rổ|đan lưới|móc len|móc khăn|móc áo|thêu tranh|thêu hoa|may vá|may áo|may quần|khâu vá|nấu ăn|làm bánh|nướng bánh|pha cà phê|pha trà|vẽ tranh|tô màu|gấp giấy|origami|làm vườn|trồng rau|trồng hoa|trồng cây|câu cá|cắm trại|đạp xe|chạy bộ|tập yoga|học yoga|nhảy múa|học nhảy|học hát|hát karaoke|thư pháp|làm gốm|đồ gỗ|học ngoại ngữ|học tiếng anh|học tiếng trung|học máy tính|học lập trình|gõ phím|đánh máy|dan khan|dan ao|dan len|moc len|nau an|lam banh|ve tranh|gap giay|lam vuon|cau ca|cam trai|dap xe|chay bo|hoc yoga|hoc nhay|hoc hat|thu phap|lam gom|"+
   "\\btake photos?\\b|\\btaking photos?\\b|\\bphotography\\b|\\bphone photography\\b|\\bcamera\\b|\\blens\\b|\\baperture\\b|\\bexposure\\b|\\bphoto composition\\b|\\bedit(?:ing)? photos?\\b|\\bshoot video\\b|\\bfilming\\b|\\bpractice knitting\\b|"+
   "\\bknitting\\b|\\bknit a\\b|\\bcrochet\\b|\\bsewing\\b|\\bembroidery\\b|\\bcooking\\b|\\bbaking\\b|\\bdrawing\\b|\\bpainting\\b|\\borigami\\b|\\bgardening\\b|\\bfishing\\b|\\bcamping\\b|\\bcycling\\b|\\brunning\\b|\\byoga\\b|\\bdancing\\b|\\bsinging\\b|\\bcalligraphy\\b|\\bpottery\\b|\\bwoodworking\\b|\\blearning (?:a language|english|chinese|programming|to code|typing)\\b|"+
@@ -7343,7 +7344,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  function warn37(lang){return WARN37[lang]||WARN37.vi||"";}
  /* ----- (4) mien an toan dong mo rong ----- */
  var SAFE37=new RegExp(
-  "lễ xuất giá|xuất giá|lễ vu quy|vu quy|lễ thành hôn|thành hôn|lễ tân hôn|tân hôn|lễ đính hôn|đính hôn|lễ lại mặt|lại mặt|lễ rước dâu|lễ đưa dâu|lễ ăn hỏi|lễ dạm ngõ|lễ nạp tài|lễ hỏi cưới|lễ cưới hỏi|hôn lễ truyền thống|cưới truyền thống|"+
+  "hệ thống điện ba pha|điện ba pha|he thong dien ba pha|dien ba pha|lễ xuất giá|xuất giá|lễ vu quy|vu quy|lễ thành hôn|thành hôn|lễ tân hôn|tân hôn|lễ đính hôn|đính hôn|lễ lại mặt|lại mặt|lễ rước dâu|lễ đưa dâu|lễ ăn hỏi|lễ dạm ngõ|lễ nạp tài|lễ hỏi cưới|lễ cưới hỏi|hôn lễ truyền thống|cưới truyền thống|"+
   "\\btea ceremony honouring (?:the )?elders\\b|\\btea ceremony honoring (?:the )?elders\\b|\\btea ceremony\\b|\\bbride'?s return visit\\b|\\breturn visit of the bride\\b|\\bwedding tea ceremony\\b|\\bhonouring the elders\\b|\\bhonoring the elders\\b|"+
   "出阁仪式|出阁|回门礼|回门|敬茶仪式|敬茶|婚嫁仪式|传统婚礼|"+
   "sinh nhật thọ\\s*\\d*|mừng thọ\\s*\\d*|thọ\\s*(?:60|70|80|90|100|tám mươi|bảy mươi|chín mươi|sáu mươi)|sinh nhật\\s*(?:60|70|80|90|100|tám mươi|bảy mươi|chín mươi|sáu mươi)(?:\\s*tuổi)?|tiệc mừng thọ|lễ mừng thọ|bà nội|bà ngoại|ông nội|ông ngoại|bà cố|ông cố|"+
@@ -8416,7 +8417,7 @@ function dhSach95NLB(s){return String(s||"").replace(/\/\*[\s\S]*?\*\//g," ").re
 function dhGiay95NLB(t){
  var seg=String(t||"").split("Việc con đang cân nhắc:").pop();
  var head="(?:bản chụp sổ hồng|bản chụp sổ đỏ|giấy chứng nhận|giấy đăng ký|giấy công bố|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng dự toán|bảng báo giá|bảng học phí|bảng phí|giấy báo phí|thông báo phí|bảng kê|bản kê|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
- var re=new RegExp(head+"(?:(?:\\s+[-–])?\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:[-–][0-9A-Za-zÀ-ỹ]+)*){0,12}"/*khachThuLuan0058giay*/,"gi");
+ var re=new RegExp(head+"(?:(?:\\s+[-–])?\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:[-–][0-9A-Za-zÀ-ỹ]+)*){0,18}"/*khachThuLuan0058giay khachThuLuan1058chonNgayTot*/,"gi");
  var out=[],m;
  while((m=re.exec(seg))!==null){
   var g=dhSach95NLB(m[0]).replace(/\s+(?:rồi|trước|để|kèm|ghi).*$/,"").trim();
@@ -8454,7 +8455,8 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(matter.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
  var benMoiGioi=matter.match(/(anh|chị|em)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+)\s+môi giới/i);
- var ben=benMoiGioi?(benMoiGioi[1].toLowerCase()+" "+benMoiGioi[2]):((matter.match(/(cô hiệu trưởng|thầy hiệu trưởng|hiệu trưởng|trường song ngữ|trường mới|trường tư|gia sư|cậu ruột|dì ruột|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|trưởng phòng|đồng nghiệp|người quen|thím|dượng|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
+ var _benTen1058=matter.match(/(anh họ|chị họ|em họ|dì họ|cậu họ|thím họ|bạn thân|đồng nghiệp|sếp cũ|người quen|đối tác)\s+của con là\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)/i);/*khachThuLuan1058chonNgayTot*/
+ var ben=_benTen1058?(_benTen1058[1].toLowerCase()+" "+dhSach95NLB(_benTen1058[2])):benMoiGioi?(benMoiGioi[1].toLowerCase()+" "+benMoiGioi[2]):((matter.match(/(cô hiệu trưởng|thầy hiệu trưởng|hiệu trưởng|trường song ngữ|trường mới|trường tư|gia sư|cậu ruột|dì ruột|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|dì họ|cậu họ|thím họ|đối tác|sếp cũ|trưởng phòng|đồng nghiệp|người quen|thím|dượng|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
  var han=dhHanChu1530(matter)||""; /*tuViNhacHan1530: mot bo trich han chu/so co guard, khong fallback ngay cuoi*/
  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
  var tenM=matter.match(/(?:Con là|con là|Tên con là|con tên là|Con tên)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s*[,，]/)
@@ -8669,7 +8671,7 @@ function dhNLBPara95(kind,c,extra){
     gio:x.why.filter(function(y){return /giờ tốt ban ngày|giờ kiêng ban ngày/.test(y);}).map(function(y){return dhSach95NLB(y).replace(/giấy tờ/g,"phần giấy");})};
   }
   function depScore(s){return (s.dep?2:0)+(s.ky?-1:0)+(s.hop?1:0)+(s.khongHop?-1:0)+(s.tuoiHop?1:0)+(s.tuoiXung?-1:0);}
-  function moNgay(x,tenDuong){var s=sig(x);var _vm=String((c&&c.story)||"").match(/Việc:\s*([^.]+)\./);var _vv=(_vm?_vm[1]:"").toLowerCase();var tenViec=/ký|hợp đồng/.test(_vv)?"ký kết, đặt cọc":/động thổ|xây/.test(_vv)?"động thổ, xây dựng":/khai trương|mở hàng/.test(_vv)?"khai trương, mở hàng":/cưới|hôn/.test(_vv)?"cưới hỏi":/nhập trạch|về nhà/.test(_vv)?"nhập trạch":/xuất hành|đi xa/.test(_vv)?"xuất hành":"việc con chọn";/*khachThuLuan1358chonNgayV3*/
+  function moNgay(x,tenDuong){var s=sig(x);var _vm=String((c&&c.story)||"").match(/Việc:\s*([^.]+)\./);var _vv=(_vm?_vm[1]:String((c&&c.matter)||"")).toLowerCase();/*khachThuLuan1118lichAm*/var tenViec=/ký|hợp đồng/.test(_vv)?"ký kết, đặt cọc":/động thổ|xây/.test(_vv)?"động thổ, xây dựng":/khai trương|mở hàng/.test(_vv)?"khai trương, mở hàng":/cưới|hôn/.test(_vv)?"cưới hỏi":/nhập trạch|về nhà/.test(_vv)?"nhập trạch":/xuất hành|đi xa/.test(_vv)?"xuất hành":"con chọn";/*khachThuLuan1118lichAm*//*khachThuLuan1358chonNgayV3*/
    var chung=s.dep?(s.ky?"đẹp cho việc lớn nhưng gặp ngày nên tránh việc lớn":"đẹp cho việc lớn, không gặp ngày nên tránh việc lớn")
     :(s.ky?"không đẹp cho việc lớn, lại gặp ngày nên tránh việc lớn":"không đẹp cho việc lớn, không gặp ngày nên tránh việc lớn");
    var viecRieng=s.hop?"hợp việc "+tenViec:s.khongHop?"không hợp việc "+tenViec:"không hợp riêng cũng không cản riêng việc "+tenViec;/*khachThuLuan1358chonNgayV3*/
@@ -8734,6 +8736,50 @@ function dhNLBPara95(kind,c,extra){
    +" Nói bằng lời thường: ngày đẹp là ngày lịch cũ ghi thuận cho việc lớn, ngày nên tránh việc lớn là ngày lịch cũ khuyên giữ việc nhẹ và chắc phần giấy. "
    +nghiengTxt
    +mocTxt;
+  /*khachThuLuan1118lichAm: nhu cau lich rieng trong loi ke khong bi the tien nuot*/
+  var _mt1118=String(c.matter||c.story||"");
+  var _extra1118="";
+  var _gio1118=_mt1118.match(/giỗ[^.;]{0,40}?(\d{1,2})\/(\d{1,2})\s*âm lịch\s*(?:năm\s*)?(\d{4})/i);
+  if(_gio1118){
+   var _conv1118=(typeof toLunar==="function")?toLunar:((typeof solarToLunar==="function")?solarToLunar:null);
+   var _found1118=null;
+   if(_conv1118){for(var _k1118=0;_k1118<800;_k1118++){var _dt1118=new Date(+_gio1118[3]-1,0,1+_k1118);var _l1118=_conv1118(_dt1118.getDate(),_dt1118.getMonth()+1,_dt1118.getFullYear());if(_l1118&&_l1118.day===+_gio1118[1]&&_l1118.month===+_gio1118[2]&&_l1118.year===+_gio1118[3]&&!_l1118.leap){_found1118=_dt1118;break;}}}
+   if(_found1118)(extra.extraDates=extra.extraDates||[]).push(_found1118.getDate()+"/"+(_found1118.getMonth()+1)+"/"+_found1118.getFullYear());
+   _extra1118+=" Giỗ con nêu ngày "+_gio1118[1]+"/"+_gio1118[2]+" âm lịch năm "+_gio1118[3]+(_found1118?" là ngày "+_found1118.getDate()+"/"+(_found1118.getMonth()+1)+"/"+_found1118.getFullYear()+" dương lịch, con ghi ngày dương này vào lịch nhà để nhắc người thân trước một tuần":" thầy chưa đổi được sang ngày dương trong lượt này, con tra lại ở ô đổi ngày âm phía trên giúp thầy")+".";
+  }
+  var _kt1118=_mt1118.match(/khai trương[^.;]{0,40}?(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:đến|-|–)\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i);
+  if(_kt1118){
+   var _birth1118=+(extra.birthYear||(( _mt1118.match(/(?:sinh năm|năm sinh:?)\s*(\d{4})/i)||[])[1]||0))||0;
+   var _tu1118=new Date(+_kt1118[3],+_kt1118[2]-1,+_kt1118[1]);
+   var _den1118=new Date(+_kt1118[6],+_kt1118[5]-1,+_kt1118[4]);
+   var _cands1118=[];
+   for(var _d1118=new Date(_tu1118);_d1118<=_den1118&&_cands1118.length<62;_d1118.setDate(_d1118.getDate()+1)){
+    var _x1118=null;
+    try{_x1118=(typeof laScore2138==="function")?laScore2138(_d1118.getDate(),_d1118.getMonth()+1,_d1118.getFullYear(),_birth1118||null,"khaithuong"):null;}catch(e){_x1118=null;}
+    if(!_x1118&&typeof ngay95==="function")_x1118=ngay95(_d1118.getDate(),_d1118.getMonth()+1,_d1118.getFullYear(),_birth1118||0);
+    if(!_x1118)continue;
+    var _w1118=(_x1118.why||[]).join("; ");
+    var _am1118=_x1118.info&&_x1118.info.lun?(_x1118.info.lun.day+" tháng "+_x1118.info.lun.month):(_x1118.am||"");
+    var _sc1118=(typeof _x1118.score==="number"?_x1118.score:0)+(/là ngày đẹp/.test(_w1118)&&!/không đẹp/.test(_w1118)?2:0)+(/hợp việc/.test(_w1118)?1:0)+(/không hợp việc/.test(_w1118)?-1:0)+(/phạm ngày kiêng/.test(_w1118)?-1:0);
+    _cands1118.push({t:_d1118.getTime(),txt:_d1118.getDate()+"/"+(_d1118.getMonth()+1)+"/"+_d1118.getFullYear()+(_am1118?" (âm lịch "+_am1118+")":""),score:_sc1118,why:_w1118});
+   }
+   _extra1118+=" Khai trương con nêu khoảng "+_kt1118[1]+"/"+_kt1118[2]+"/"+_kt1118[3]+" đến "+_kt1118[4]+"/"+_kt1118[5]+"/"+_kt1118[6];
+   if(_cands1118.length>=2){
+    var _sorted1118=_cands1118.slice().sort(function(a,b){return b.score-a.score||a.t-b.t;});
+    var _pick1118=_sorted1118[0];
+    var _du1118=_sorted1118.filter(function(x){return Math.abs(x.t-_pick1118.t)>=2*86400000;})[0]||_sorted1118[1];
+    if(_du1118.t<_pick1118.t){var _tmp1118=_pick1118;_pick1118=_du1118;_du1118=_tmp1118;}
+    (extra.extraDates=extra.extraDates||[]).push(_pick1118.txt.split(" ")[0],_du1118.txt.split(" ")[0]);
+    _extra1118+=", thầy chọn trước ngày "+_pick1118.txt+" — "+_pick1118.why+"; ngày dự phòng là "+_du1118.txt+". Hai ngày khai trương này chỉ dùng khi điều kiện đổi chốt ở dưới đã đủ, chưa đủ thì con giữ nguyên đường B và chưa chuyển tiền";
+   }else{
+    _extra1118+=", thầy chưa chấm được từng ngày trong khoảng này ở lượt này, con giữ nguyên đường B cho tới khi phần giấy đủ";
+   }
+   _extra1118+=".";
+  }
+  if(/tránh buổi tối/i.test(_mt1118))_extra1118+=" Con dặn tránh buổi tối, thầy chỉ gợi giờ tốt ban ngày ở trên, không gợi buổi tối.";
+  var _ns1118=+(extra.birthYear||0)||0;
+  if(_ns1118)_extra1118+=" Năm sinh con ghi là "+_ns1118+", thầy đã đối chiếu tuổi với các ngày ở trên.";
+  if(_extra1118)para+=_extra1118;
   return {para:para,nhipNghieng:honOther.length>0,depPick:mPick.score,depOther:mOther.score,
    depPickLayer:sp.dep,depOtherLayer:so.dep,chiChenhTuoi:chiTuoi};
  }
@@ -8865,6 +8911,17 @@ function dhTheNLB95(kind,story,extra){
    :(chot==="A"?"Khoản "+fmt(c.gop)+" triệu, con nên chuyển một lần hay chia đợt sau khi đối chiếu đủ điều kiện thầy vừa chốt?":"Khoản "+fmt(c.gop)+" triệu, con trả lời giữ tiền thế nào cho êm với "+ben+" mà vẫn còn đường quay lại khi khoản tiền về mức an toàn?"),
   chot==="A"?"Đường rút lui ghi thế nào thì con mới yên tâm đi đường A trong việc "+c.viec+"?"
             :(c.gop>c.muc?"Đường rút lui ghi thế nào, và khoản tiền giảm tới đâu, thì thầy mới cân lại đường A cho việc "+c.viec+"?":"Đường rút lui ghi thế nào thì thầy mới cân lại đường A cho việc "+c.viec+"?")];
+
+ /*khachThuLuan1118lichAm: o ngay B trung han + duong B giu tien thi ngay B la han, khong phai ngay ky*/
+ if((kind==="lich"||kind==="chon")&&extra.B&&/giữ tiền|không góp|chưa góp/.test(String(c.defB||""))){
+  var _b1118=String(extra.B.ngay||"").split("/"),_h1118=String(han||"").split("/");
+  if(_b1118.length===3&&_h1118.length===3&&+_b1118[0]===+_h1118[0]&&+_b1118[1]===+_h1118[1]&&+_b1118[2]===+_h1118[2]){
+   var _fix1118=function(t){return String(t||"")
+    .split("thì con ký ngày thầy chốt "+extra.B.ngay).join("thì con cân lại việc ký trước hạn "+extra.B.ngay+" (ngày con chọn ở ô đường B là hạn trả lời, đường B vẫn là giữ tiền, không phải ngày ký)")
+    .split("con chờ ký ngày thầy chốt "+extra.B.ngay).join("con chờ cân lại trước hạn "+extra.B.ngay+" (ngày ô đường B là hạn trả lời, không phải ngày ký của đường B)");};
+   m.para=_fix1118(m.para);doi=_fix1118(doi);viecTxt=_fix1118(viecTxt);
+  }
+ }
  var paras=[c.p1,m.para,p2,doi,dau,viecTxt];
  var ctx={kind:kind,story:c.story,chot:chot,ten:c.ten,ben:ben,han:han,giay:c.giay,ngayNhac:c.ngayNhac,
   gop:c.gop,muc:c.muc,danh:c.danh,conLai:c.conLai,viec:c.viec,gopTxt:c.gopTxt,mucTxt:c.mucTxt,
@@ -9018,6 +9075,37 @@ function dhCardNLB95Html(r){
       }
      }
      var r2=dhTheNLB95("hoi",w,{});
+     var _khoang1058=w.match(/Khoảng ngày dương lịch con làm được: từ (\d{1,2})\/(\d{1,2})\/(\d{4}) đến (\d{1,2})\/(\d{1,2})\/(\d{4})/);
+     if(_khoang1058&&r2&&r2.paras){/*khachThuLuan1058chonNgayTot: khoang ngay form khong bi the tien nuot*/
+      var _birth1058=+((w.match(/(?:sinh năm|năm sinh của người chính:?|năm sinh:?)\s*(\d{4})/i)||[])[1]||0)||0;
+      var _tu1058=new Date(+_khoang1058[3],+_khoang1058[2]-1,+_khoang1058[1]);
+      var _den1058=new Date(+_khoang1058[6],+_khoang1058[5]-1,+_khoang1058[4]);
+      var _cands1058=[];
+      for(var _d1058=new Date(_tu1058);_d1058<=_den1058&&_cands1058.length<62;_d1058.setDate(_d1058.getDate()+1)){
+       var _x1058=ngay95(_d1058.getDate(),_d1058.getMonth()+1,_d1058.getFullYear(),_birth1058);
+       if(!_x1058)continue;
+       var _w1058=_x1058.why.join("; ");
+       _x1058._score1058=(/là ngày đẹp/.test(_w1058)&&!/không đẹp/.test(_w1058)?2:0)+(/hợp việc lớn/.test(_w1058)?1:0)+(/không hợp việc lớn/.test(_w1058)?-1:0)+(/phạm ngày kiêng/.test(_w1058)?-1:0)+(/hợp với ngày này/.test(_w1058)?1:0)+(/cần lưu ý của ngày này/.test(_w1058)?-1:0);
+       _x1058._t1058=_d1058.getTime();_cands1058.push(_x1058);
+      }
+      if(_cands1058.length>=2){
+       var _sorted1058=_cands1058.slice().sort(function(a,b){return b._score1058-a._score1058||a._t1058-b._t1058;});
+       var _pick1058=_sorted1058[0];
+       var _du1058=_sorted1058.filter(function(x){return Math.abs(x._t1058-_pick1058._t1058)>=2*86400000;})[0]||_sorted1058[1];
+       if(_du1058._t1058<_pick1058._t1058){var _tmp1058=_pick1058;_pick1058=_du1058;_du1058=_tmp1058;}
+       var _viec1058=((w.match(/Việc:\s*([^.]+)\./)||[])[1]||"việc con chọn").toLowerCase();
+       var _tranh1058=(w.match(/Con cần tránh:\s*([^.]+)\./)||[])[1]||"";
+       var _hanBB1058=(w.match(/Hạn bắt buộc phải xong trước (\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"";
+       var _kyA1058=(w.match(/đường\s*A[^.;]{0,90}?ký ngày\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||[])[1]||"";
+       var _noi1058=(w.match(/Nơi:\s*([^.]+)\./)||[])[1]||"";
+       function _ngayTxt1058(x){return x.thu+" ngày "+x.ngay+" dương lịch, tức ngày "+x.am+" âm lịch: "+x.why.join("; ")+".";}
+       var _para1058="Dấu hiệu chọn ngày tốt thầy soi riêng cho con: trong khoảng "+_khoang1058[1]+"/"+_khoang1058[2]+"/"+_khoang1058[3]+" đến "+_khoang1058[4]+"/"+_khoang1058[5]+"/"+_khoang1058[6]+ " con làm được"+(_noi1058?" ở "+_noi1058:"")+(_hanBB1058?", trước hạn bắt buộc "+_hanBB1058:"")+", thầy chọn trước "+_ngayTxt1058(_pick1058)+" Ngày dự phòng là "+_ngayTxt1058(_du1058)
+        +(_tranh1058?" Con dặn "+_tranh1058+", thầy chỉ gợi giờ tốt ban ngày ở trên, không gợi buổi tối.":"")
+        +(_birth1058?" Năm sinh người chính con ghi là "+_birth1058+", thầy đã đối chiếu tuổi với cả hai ngày ở trên.":"")
+        +(_kyA1058?" Ngày ký đường A con nêu là "+_kyA1058+"; hai ngày "+_viec1058+" ở trên chỉ dùng khi điều kiện đổi chốt ở dưới đã đủ, chưa đủ thì con giữ nguyên đường B và chưa chuyển tiền, ngày đẹp không thay được phần giấy và số tiền thật.":" Hai ngày "+_viec1058+" ở trên chỉ dùng khi điều kiện đổi chốt ở dưới đã đủ, chưa đủ thì con giữ nguyên đường B và chưa chuyển tiền, ngày đẹp không thay được phần giấy và số tiền thật.");
+       r2.paras.splice(2,0,_para1058);
+      }
+     }
      if(r2)return join95(r2);
     }
    }catch(e){}

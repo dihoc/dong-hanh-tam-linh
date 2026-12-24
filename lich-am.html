@@ -62,7 +62,7 @@ details.la-more{margin-top:12px}details.la-more summary{min-height:48px;display:
 <p class="la-price"><!--khachThuLuan2138-->Lượt đầu con đọc miễn phí. Hỏi thầy thêm mỗi lượt 10 điểm, con đăng ký tài khoản mới được thầy tặng 30 điểm.</p>
 <div class="la-today"><div class="la-big"><span id="laThu">Hôm nay</span><b id="laDuong">—</b><span id="laDuongTxt"></span></div>
 <div class="la-big" style="background:#A33E22"><span>Âm lịch</span><b id="laAm">—</b><span id="laAmTxt"></span></div></div>
-<section class="la-card" aria-label="Lịch tháng"><div class="la-nav"><button type="button" id="laPrev" data-kk1813="1" aria-label="Tháng trước">‹</button><h2 id="laMonth" aria-live="polite" data-kk0923="1"></h2><button type="button" id="laNext" data-kk1813="1" aria-label="Tháng sau">›</button></div>
+<section class="la-card" aria-label="Lịch tháng"><div class="la-nav"><button type="button" id="laPrev" data-kk1813="1" aria-label="Tháng trước">‹</button><h2 id="laMonth" aria-live="polite" data-kk0923="1" data-kk1613="1">Lịch tháng</h2><button type="button" id="laNext" data-kk1813="1" aria-label="Tháng sau">›</button></div>
 <button type="button" id="laToday" style="display:none;width:100%;min-height:52px;margin-top:12px;border:2px solid #A33E22;border-radius:14px;background:#fff;color:#A33E22;font:inherit;font-size:18px;font-weight:800;cursor:pointer">Về hôm nay</button><!--kiemKhach1856--><div class="la-week"><div>Hai</div><div>Ba</div><div>Tư</div><div>Năm</div><div>Sáu</div><div>Bảy</div><div>CN</div></div><div class="la-grid" id="laGrid"></div>
 <p style="margin:12px 0 0">Số nhỏ là ngày âm. Con bấm một ngày để xem chi tiết ngày đó.</p>
 <div class="la-jump"><label>Tháng <select id="laJumpM" aria-label="Chọn tháng" autocomplete="off" data-kk0143="1"></select></label><label>Năm <select id="laJumpY" aria-label="Chọn năm" autocomplete="off" data-kk0143="1"></select></label><button type="button" id="laJumpBtn">Đi tới</button></div>
@@ -264,7 +264,7 @@ function laChot2138(matter,a,b,birthYear){if(window.dhYTeFormChan?dhYTeFormChan(
  if(typeof dhTheNLB95==="function"&&viec==="ky"&&jd(a.d,a.m,a.y)<jd(b.d,b.m,b.y)){try{/*nhaLichBangTren95_0754: the lich am A/B tien, khong A/B tien/phu dinh tra null giu duong cu*/
   var _thu95=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
   var _mk95=function(x,p){return{ngay:p.d+"/"+p.m+"/"+p.y,thu:_thu95[new Date(p.y,p.m-1,p.d).getDay()],am:x.info.lun.day+" tháng "+x.info.lun.month+(x.info.lun.leap?" nhuận":""),score:x.score,why:x.why};};
-  var _r95=dhTheNLB95("lich",matter,{A:_mk95(laScore2138(a.d,a.m,a.y,birthYear,viec),a),B:_mk95(laScore2138(b.d,b.m,b.y,birthYear,viec),b),muon:b.d+"/"+b.m+"/"+b.y,extraDates:[a.d+"/"+a.m+"/"+a.y,b.d+"/"+b.m+"/"+b.y]});
+  var _r95=dhTheNLB95("lich",matter,{A:_mk95(laScore2138(a.d,a.m,a.y,birthYear,viec),a),B:_mk95(laScore2138(b.d,b.m,b.y,birthYear,viec),b),muon:b.d+"/"+b.m+"/"+b.y,birthYear:birthYear,extraDates:/*khachThuLuan1118lichAm*/[a.d+"/"+a.m+"/"+a.y,b.d+"/"+b.m+"/"+b.y]});
   if(_r95)return dhCardNLB95Html(_r95);
  }catch(e){}}
  var A=laScore2138(a.d,a.m,a.y,birthYear,viec),B=laScore2138(b.d,b.m,b.y,birthYear,viec);
