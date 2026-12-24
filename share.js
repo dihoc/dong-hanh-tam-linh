@@ -226,13 +226,13 @@
       var status2209="pending";
       if(m.classList.contains("user")){status2209="completed";seenUser2209=true;claimed2209=false;}
       else if(m.classList.contains("teacher")&&seenUser2209&&!claimed2209&&t2209&&!dhPdfWaiting1601(t2209)&&!dhNonReadingPdf2209(m,t2209)&&!(m.querySelector&&m.querySelector(".typing"))){
-        status2209="completed";claimed2209=true;pick2209=m;}
+        status2209="completed";claimed2209=true;/*pdfHoiThay1145: pick theo ma luot hoan tat lon nhat, khong theo do dai/DOM order*/if(!pick2209||parseInt(m.getAttribute("data-dh-turn-id")||"0",10)>=parseInt(pick2209.getAttribute("data-dh-turn-id")||"0",10))pick2209=m;}
       m.setAttribute("data-dh-turn-status",status2209);
     });
-    var pending2209=false;
-    if(pick2209){var idx2209=msgs.indexOf(pick2209);
-      for(var i2209=idx2209+1;i2209<msgs.length;i2209++)
-        if(msgs[i2209].classList.contains("user")){pending2209=true;break;}}
+    var pending2209=false;/*pdfHoiThay1145: pending khi co luot user ma lon hon pick*/
+    if(pick2209){var pickId2209=parseInt(pick2209.getAttribute("data-dh-turn-id")||"0",10);
+      pending2209=msgs.some(function(m){return m.classList.contains("user")&&
+        parseInt(m.getAttribute("data-dh-turn-id")||"0",10)>pickId2209;});}
     return {msgs:msgs,pick:pick2209,pending:pending2209};}
   window.dhTurnPdf2209=dhTurnPdf2209;/*pdfHoiThay2209*/
   function dhStampPdf1601(initial){var log=document.getElementById("log");if(!log)return;
