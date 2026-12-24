@@ -3,4 +3,3 @@ Allow: /
 Disallow: /*?hoi= # seoIdx1106: cau hoi cua khach trong URL, khong de may tim kiem crawl
 Disallow: /*&hoi=
 Sitemap: https://lll.vn/sitemap.xml
-Sitemap: https://lll.vn/sitemap-lich-am.xml
