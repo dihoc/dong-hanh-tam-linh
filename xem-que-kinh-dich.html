@@ -519,11 +519,11 @@ function dhGiay95Que(t){/*khachThuLuan0018giay*/
 function dhHanTraLoi1114(matter){/*kinhDichNgay1114: han tra loi phan loai theo menh de su kien, ngay tra tien/ky/sinh khong thanh han; chi ngay co that tren lich*/
  var s=String(matter||""),toks=null;
  try{if(window.dhNgayToken2129)toks=window.dhNgayToken2129(s,"vi");}catch(e){}
- if(!toks){toks=[];var m,re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g;
-  while((m=re.exec(s))!==null){var d=+m[1],mo=+m[2],y=m[3]?+m[3]:null;
+ if(!toks){toks=[];var m;/*kinhDichNgayNhac1448: fallback nhan ISO y/m/d truoc d/m/y*/var reIso=/\b(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})\b/g;while((m=reIso.exec(s))!==null){var _y=+m[1],_mo=+m[2],_d=+m[3];var _nh=(_y%4===0&&_y%100!==0)||_y%400===0;var _dm=[31,_nh?29:28,31,30,31,30,31,31,30,31,30,31][_mo-1];toks.push({raw:m[0],index:m.index,d:_d,m:_mo,y:_y,valid:(_mo>=1&&_mo<=12&&_d>=1&&_d<=_dm),phanSo:false});}var re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b|\b(\d{1,2})-(\d{1,2})-(\d{4})\b/g;
+  while((m=re.exec(s))!==null){var d=+(m[1]||m[4]),mo=+(m[2]||m[5]),y=(m[3]||m[6])?+(m[3]||m[6]):null;/*kinhDichNgayNhac1448*/
    var nhuan=y?((y%4===0&&y%100!==0)||y%400===0):true;
    var dm=[31,nhuan?29:28,31,30,31,30,31,31,30,31,30,31][mo-1];
-   toks.push({raw:m[0],index:m.index,d:d,m:mo,y:y,valid:(mo>=1&&mo<=12&&d>=1&&d<=dm),phanSo:/^\s*(triệu|tỷ|vốn|tiền|%)/i.test(s.slice(m.index+m[0].length))});}}
+   if(toks.some(function(_t){return m.index<_t.index+_t.raw.length&&_t.index<m.index+m[0].length;}))continue;toks.push({raw:m[0],index:m.index,d:d,m:mo,y:y,valid:(mo>=1&&mo<=12&&d>=1&&d<=dm),phanSo:/^\s*(triệu|tỷ|vốn|tiền|%)/i.test(s.slice(m.index+m[0].length))});}}
  function nearestEv(tok){
   var pre=s.slice(Math.max(0,tok.index-90),tok.index).toLowerCase();
   var post=s.slice(tok.index+tok.raw.length,tok.index+tok.raw.length+40).split(/[,;.\n]/)[0].toLowerCase();
@@ -535,12 +535,17 @@ function dhHanTraLoi1114(matter){/*kinhDichNgay1114: han tra loi phan loai theo 
   if(best)return best;
   if(/hạn trả lời|là hạn|hạn chót/.test(post))return "reply";
   return null;}
+ function dhChuanHan1448(t){/*kinhDichNgayNhac1448: han chuan hoa tu d/m/y cua token, khong giu raw 2027/01/10*/
+  if(!t||!t.d||!t.m)return "";
+  var dd=String(t.d).padStart(2,"0"),mm=String(t.m).padStart(2,"0");
+  return t.y?(dd+"/"+mm+"/"+t.y):t.raw;}
+ toks.sort(function(a,b){return a.index-b.index;});/*kinhDichNgayNhac1448: token theo thu tu van ban, fallback ISO khong nhay truoc d/m/y*/
  var tier1="",tier2="";
  for(var i=0;i<toks.length;i++){var t=toks[i];
   if(!t.valid||t.phanSo)continue;
   var ev=nearestEv(t);
-  if(ev==="reply")tier1=tier1||t.raw;
-  else if(ev==="deadline")tier2=tier2||t.raw;}
+  if(ev==="reply")tier1=tier1||dhChuanHan1448(t);
+  else if(ev==="deadline")tier2=tier2||dhChuanHan1448(t);}
  return tier1||tier2||"";
 }
 function dhParse95Que(story){
@@ -588,8 +593,8 @@ function dhParse95Que(story){
  var chot=(quaNua||thieuDu||hoanDai)?"B":((chi&&thangDu>=12&&((_hv1418&&_hv1418.onceOk)||(hoanVon&&hoanVon<=24)))?"A":"B");
  var defChot=chot==="A"?defA:defB;
  var ngayNhac="";
- if(han&&han.split("/").length===3){var hp=han.split("/");var hd=new Date(+hp[2],+hp[1]-1,+hp[0]);/*kinhDichNgay1114*/hd.setDate(hd.getDate()-7);
-  ngayNhac=String(hd.getDate()).padStart(2,"0")+"/"+String(hd.getMonth()+1).padStart(2,"0")+"/"+hd.getFullYear();}
+ if(han){var _ht1448=null;try{if(window.dhNgayToken2129)_ht1448=window.dhNgayToken2129(han,"vi")[0];}catch(e){}if(!_ht1448||!_ht1448.y){var _hm1448=han.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/)||han.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);if(_hm1448)_ht1448=_hm1448[1].length===4?{d:+_hm1448[3],m:+_hm1448[2],y:+_hm1448[1]}:{d:+_hm1448[1],m:+_hm1448[2],y:+_hm1448[3]};}if(_ht1448&&_ht1448.y&&_ht1448.d&&_ht1448.m){var hd=new Date(_ht1448.y,_ht1448.m-1,_ht1448.d);/*kinhDichNgayNhac1448: ngay nhac tu d/m/y chuan hoa*/if(hd.getFullYear()===_ht1448.y&&hd.getMonth()===_ht1448.m-1&&hd.getDate()===_ht1448.d){hd.setDate(hd.getDate()-7);
+  ngayNhac=String(hd.getDate()).padStart(2,"0")+"/"+String(hd.getMonth()+1).padStart(2,"0")+"/"+hd.getFullYear();}}}
  var baMuc="số tiền "+fmt(gop)+" triệu con bỏ ra, thời hạn "+huaNhan+(hua?" "+fmt(hua)+" triệu "+huaKy:"")+(batDau?" từ tháng "+batDau:"")+" và đường rút lui khi việc không đi tiếp";
  var huaMoi=(hua&&gop>mucAnToan)?hua*mucAnToan/gop:0;
  var baMucMoi="số tiền không quá "+fmt(mucAnToan)+" triệu con bỏ ra, thời hạn "+huaNhan+(huaMoi?" "+fmt(huaMoi)+" triệu "+huaKy:"")+(batDau?" từ tháng "+batDau:"")+(hoanVon?" (mức "+huaNhan+" tính lại theo khoản mới, khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn)":"")+" và đường rút lui khi việc không đi tiếp";
