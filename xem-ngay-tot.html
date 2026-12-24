@@ -116,6 +116,13 @@ function dhSoNgay1512(tu,den,han){
  var cuoi=ms(den);if(han)cuoi=Math.min(cuoi,ms(han)-864e5);
  var n=Math.round((cuoi-ms(tu))/864e5)+1;return n>0?n:0;
 }
+function dhNgayKhaThi1709(tu,den,han){
+ function ms(s){var p=String(s||"").split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+ function iso(msv){var d=new Date(msv);function z(n){return (n<10?"0":"")+n;}return d.getUTCFullYear()+"-"+z(d.getUTCMonth()+1)+"-"+z(d.getUTCDate());}
+ var dau=ms(tu),cuoi=ms(den);if(han)cuoi=Math.min(cuoi,ms(han)-864e5);
+ var ds=[];for(var t=dau;t<=cuoi;t+=864e5)ds.push(iso(t));
+ return {ds:ds,n:ds.length,cuoi:ds.length?ds[ds.length-1]:""};
+}
 function compose(){
  var viec=$("ngayViec").value,khac=viec==="Việc khác"?$("ngayViecKhac").value.trim():"",noi=$("ngayNoi").value.trim();
  var tu=$("ngayTu").value,den=$("ngayDen").value,am="",nhuan=false;
@@ -147,6 +154,9 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
  if(nam&&!/^(19|20)\d{2}$/.test(nam))return loi("Năm sinh con ghi chỉ cần bốn chữ số thôi, ví dụ 1990. Thầy giữ nguyên như con ghi, con sửa lại giúp thầy nhé.",$("ngayNamSinh"));
  if(nam&&+nam>+vnToday1400().slice(0,4))/*kiemKhach1400*/return loi("Năm sinh con ghi đang ở tương lai, người chính chưa sinh nên thầy chưa chọn ngày theo năm đó được. Thầy giữ nguyên như con ghi, con kiểm lại năm sinh giúp thầy nhé.",$("ngayNamSinh"));/*kiemKhach0800*/
  var _soNgay1512=dhSoNgay1512(tu,den,han);
+ var _kt1709=dhNgayKhaThi1709(tu,den,han);
+ var _ds1709=_kt1709.ds.slice(0,31).map(vn).join(", ");
+ var _cuoi1709=vn(_kt1709.cuoi);
  var viecTxt=viec==="Việc khác"?khac:viec;
  var basis="Việc: "+viecTxt+". Nơi: "+noi+". Khoảng ngày dương lịch con làm được: từ "+vn(tu)+" đến "+vn(den)+"."
   +(am?" Ngày âm lịch con đang nhắm: "+am+(nhuan?", thuộc tháng nhuận":"")+".":" Con chưa nhắm ngày âm lịch nào.")
@@ -154,7 +164,7 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
   +(tranh?" Con cần tránh: "+tranh+".":"")+(nam?" Năm sinh của người chính: "+nam+".":"")
   +(huong?" Hướng cửa chính: "+huong+".":"")+(ke?" Việc con đang cân nhắc: "+ke:"");/*khachThuLuan2118*/
  var q="Thầy xem ngày giúp con ạ. "+basis /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
-  +(_soNgay1512===1?" Khoảng này chỉ có đúng một ngày con làm được, thầy xem đúng ngày duy nhất đó kèm lý do và giờ gợi ý giúp con, không thêm ngày dự phòng ngoài khoảng con làm được nhé.":" Thầy cho con hai lựa chọn ngày trong khoảng con làm được, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng nhé.")+(han?(_soNgay1512===1?" Ngày đó phải trước hạn bắt buộc "+vn(han)+" giúp con nhé.":" Cả hai lựa chọn đều phải trước hạn bắt buộc "+vn(han)+" giúp con nhé."):"");/*kiemKhach1559*/
+  +" Danh sách ngày khả thi đã lọc theo khoảng con làm được"+(han?" và hạn bắt buộc":"")+": "+(_kt1709.n<=31?_ds1709:("từ "+vn(tu)+" đến "+_cuoi1709+", gồm "+_kt1709.n+" ngày liên tiếp"))+". Thầy chỉ chọn ngày trong danh sách này giúp con, không tự tính lại khoảng khác và không đề xuất ngày ngoài danh sách, kể cả ngày dự phòng."+(_soNgay1512===1?" Danh sách chỉ có đúng một ngày là "+vn(tu)+", thầy xem đúng ngày duy nhất đó kèm lý do và giờ gợi ý giúp con, không thêm ngày dự phòng nào khác nhé.":" Thầy cho con hai lựa chọn ngày trong danh sách trên, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng, cả hai đều nằm trong danh sách trên nhé.")+(han?(_soNgay1512===1?" Ngày đó phải trước hạn bắt buộc "+vn(han)+" giúp con nhé.":" Cả hai lựa chọn đều phải trước hạn bắt buộc "+vn(han)+" giúp con nhé."):"");/*kiemKhach1559*/
  return {basis:basis,q:q};
 }
 $("ngayGo").onclick=function(){

@@ -116,6 +116,13 @@ function dhSoNgay1512(tu,den,han){
  var cuoi=ms(den);if(han)cuoi=Math.min(cuoi,ms(han)-864e5);
  var n=Math.round((cuoi-ms(tu))/864e5)+1;return n>0?n:0;
 }
+function dhNgayKhaThi1709(tu,den,han){
+ function ms(s){var p=String(s||"").split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+ function iso(msv){var d=new Date(msv);function z(n){return (n<10?"0":"")+n;}return d.getUTCFullYear()+"-"+z(d.getUTCMonth()+1)+"-"+z(d.getUTCDate());}
+ var dau=ms(tu),cuoi=ms(den);if(han)cuoi=Math.min(cuoi,ms(han)-864e5);
+ var ds=[];for(var t=dau;t<=cuoi;t+=864e5)ds.push(iso(t));
+ return {ds:ds,n:ds.length,cuoi:ds.length?ds[ds.length-1]:""};
+}
 function compose(){
  var viec=$("ngayViec").value,khac=viec==="Another matter"?$("ngayViecKhac").value.trim():"",noi=$("ngayNoi").value.trim();
  var tu=$("ngayTu").value,den=$("ngayDen").value,am="",nhuan=false;
@@ -147,6 +154,9 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
  if(nam&&!/^(19|20)\d{2}$/.test(nam))return loi("The birth year needs only four digits, for example 1990. The teacher keeps it as you wrote it; please correct it.",$("ngayNamSinh"));
  if(nam&&+nam>+vnToday1400().slice(0,4))/*kiemKhach1400*/return loi("The birth year you wrote is in the future; the main person is not born yet, so the teacher cannot choose a day by it. The teacher keeps it as you wrote it; please check the birth year.",$("ngayNamSinh"));/*kiemKhach0800*/
  var _soNgay1512=dhSoNgay1512(tu,den,han);
+ var _kt1709=dhNgayKhaThi1709(tu,den,han);
+ var _ds1709=_kt1709.ds.slice(0,31).map(vn).join(", ");
+ var _cuoi1709=vn(_kt1709.cuoi);
  var viecTxt=viec==="Another matter"?khac:viec;
  var basis="Matter: "+viecTxt+". Place: "+noi+". Solar dates I can do it: from "+vn(tu)+" to "+vn(den)+"."
   +(am?" Lunar date I am aiming at: "+am+(nhuan?", in a leap month":"")+".":" I am not aiming at a lunar date.")
@@ -154,7 +164,7 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
   +(tranh?" I must avoid: "+tranh+".":"")+(nam?" Birth year of the main person: "+nam+".":"")
   +(huong?" Front door direction: "+huong+".":"")+(ke?" What I am weighing: "+ke:"");/*khachThuLuan2118*/
  var q="Teacher, please choose a good day for me. "+basis /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
-  +(_soNgay1512===1?" This range has exactly one day I can do it; please read that single day with reasons and a suggested hour, and do not add a backup day outside the range I can do it.":" Please give me two date options within the range I can do it, each with reasons and a suggested hour, then settle on the one day I should choose most and one backup day.")+(han?(_soNgay1512===1?" That day must fall before the hard deadline "+vn(han)+", please.":" Both options must fall before the hard deadline "+vn(han)+", please."):"");/*kiemKhach1559*/
+  +" The feasible days, already filtered by the range I can do it"+(han?" and the hard deadline":"")+", are: "+(_kt1709.n<=31?_ds1709:("from "+vn(tu)+" to "+_cuoi1709+", "+_kt1709.n+" consecutive days"))+". Please choose only from this list, do not work out a different range, and do not suggest any day outside the list, including a backup day."+(_soNgay1512===1?" The list has exactly one day, "+vn(tu)+"; please read that single day with reasons and a suggested hour, and do not add any other backup day.":" Please give me two date options from the list above, each with reasons and a suggested hour, then settle on the one day I should choose most and one backup day, both from the list above.")+(han?(_soNgay1512===1?" That day must fall before the hard deadline "+vn(han)+", please.":" Both options must fall before the hard deadline "+vn(han)+", please."):"");/*kiemKhach1559*/
  return {basis:basis,q:q};
 }
 $("ngayGo").onclick=function(){

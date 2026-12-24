@@ -131,6 +131,13 @@ function dhSoNgay1512(tu,den,han){
  var cuoi=ms(den);if(han)cuoi=Math.min(cuoi,ms(han)-864e5);
  var n=Math.round((cuoi-ms(tu))/864e5)+1;return n>0?n:0;
 }
+function dhNgayKhaThi1709(tu,den,han){
+ function ms(s){var p=String(s||"").split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+ function iso(msv){var d=new Date(msv);function z(n){return (n<10?"0":"")+n;}return d.getUTCFullYear()+"-"+z(d.getUTCMonth()+1)+"-"+z(d.getUTCDate());}
+ var dau=ms(tu),cuoi=ms(den);if(han)cuoi=Math.min(cuoi,ms(han)-864e5);
+ var ds=[];for(var t=dau;t<=cuoi;t+=864e5)ds.push(iso(t));
+ return {ds:ds,n:ds.length,cuoi:ds.length?ds[ds.length-1]:""};
+}
 function compose(){
  var viec=$("ngayViec").value,khac=viec==="其他事"?$("ngayViecKhac").value.trim():"",noi=$("ngayNoi").value.trim();
  var tu=$("ngayTu").value,den=$("ngayDen").value,am="",nhuan=false;
@@ -162,6 +169,9 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
  if(nam&&!/^(19|20)\d{2}$/.test(nam))return loi("出生年份只填四位数字，例如1990。老师原样保留，请修改。",$("ngayNamSinh"));
  if(nam&&+nam>+vnToday1400().slice(0,4))/*kiemKhach1400*/return loi("你填的出生年份在未来，主要人物还没出生，老师还不能按该年择日。老师原样保留，请核对出生年份。",$("ngayNamSinh"));/*kiemKhach0800*/
  var _soNgay1512=dhSoNgay1512(tu,den,han);
+ var _kt1709=dhNgayKhaThi1709(tu,den,han);
+ var _ds1709=_kt1709.ds.slice(0,31).map(vn).join(", ");
+ var _cuoi1709=vn(_kt1709.cuoi);
  var viecTxt=viec==="其他事"?khac:viec;
  var basis="事项："+viecTxt+"。地点："+noi+"。可办的公历区间：从 "+vn(tu)+" 到 "+vn(den)+"。"
   +(am?" 你瞄准的农历日期： "+am+(nhuan?"，在闰月":"")+".":" 我还没瞄准农历日期。")
@@ -169,7 +179,7 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
   +(tranh?" 需要避开： "+tranh+".":"")+(nam?" 主要人物出生年份："+nam+"。":"")
   +(huong?" 大门朝向： "+huong+".":"")+(ke?" 我正在权衡的事： "+ke:"");/*khachThuLuan2118*/
  var q="请老师帮我择日。 "+basis /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
-  +(_soNgay1512===1?" 这个区间我只有一天能办，请只看那唯一的一天，附理由和建议时辰，不要在可办区间外再加备选日子。":" 请在可办区间给我两个日期选择，每个附理由和建议时辰，然后帮我定一个最该选的日子和一个备选日子。")+(han?(_soNgay1512===1?" 那一天必须在硬期限之前 "+vn(han)+"。":" 两个选择都必须在硬期限之前 "+vn(han)+"。"):"");/*kiemKhach1559*/
+  +" 已经按我能办的区间"+(han?"和硬期限":"")+"筛好的可行日子是："+(_kt1709.n<=31?_ds1709:("从 "+vn(tu)+" 到 "+_cuoi1709+"，共 "+_kt1709.n+" 天连续"))+"。请只在这份清单里选，不要另算区间，也不要提出清单外的日子，包括备选日子。"+(_soNgay1512===1?" 清单里只有一天，就是 "+vn(tu)+"，请只看那唯一的一天，附理由和建议时辰，不要再加任何备选日子。":" 请在上面的清单里给我两个日期选择，每个附理由和建议时辰，然后帮我定一个最该选的日子和一个备选日子，两个都在上面的清单里。")+(han?(_soNgay1512===1?" 那一天必须在硬期限之前 "+vn(han)+"。":" 两个选择都必须在硬期限之前 "+vn(han)+"。"):"");/*kiemKhach1559*/
  return {basis:basis,q:q};
 }
 $("ngayGo").onclick=function(){
