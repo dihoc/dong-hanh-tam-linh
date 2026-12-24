@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--lienHoaDonPage20261224--><html lang="vi"><head><meta charset="utf-8">
+<!DOCTYPE html><!--lienHoaDonPage20261224--><!--lienHoaTheoDauDonSau20261224--><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Liên Hoa Độn — lập quẻ hai số, theo giờ âm lịch và bản 12 giờ | Đồng Hành Tâm Linh</title>
 <meta name="description" content="Liên Hoa Độn: con nghĩ hai số tay phải tay trái, hoặc lập quẻ theo năm tháng ngày giờ âm lịch, thầy luận từ bảng Chánh Hổ Biến và chuỗi chủ sự. Lượt đầu miễn phí.">
@@ -31,7 +31,7 @@ textarea,input,select{width:100%;box-sizing:border-box;font:inherit;padding:12px
 .lhTable td,.lhTable th{border:1px solid #cbb877;padding:10px 8px;text-align:left;vertical-align:top;line-height:1.5}
 .lhTable thead th{background:#173831;color:#FFF6E3}
 .lhFocus{background:#fdf0ee}
-.lhBang,.lhLuan{margin:14px 0}
+.lhBang,.lhLuan{margin:14px 0}.lhChips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lhChip{min-height:48px;padding:10px 14px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#173831;font:inherit;font-weight:700;cursor:pointer}.lhChip[aria-pressed="true"]{background:#173831;color:#FFF6E3}.lhChip:focus-visible,.lhDeepBtn:focus-visible{outline:3px solid #8a2f1d;outline-offset:2px}.lhTrace{border-left:4px solid #A33E22;background:#fff8ea;border-radius:0 12px 12px 0;padding:6px 14px;margin:10px 0}.lhDeepBtn{background:#173831}.lhPulled{background:#fdf0ee}.lhDeep{margin:14px 0}
 .skip{position:absolute;left:-9999px;top:0;background:#241b12;color:#ffe9a8;padding:12px 18px;z-index:99;min-height:48px;box-sizing:border-box}
 .skip:focus{left:8px;top:8px}
 a.inline{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;font-weight:700}
@@ -733,8 +733,225 @@ function maiHoaReadingHtml(mh, lang, focusGio) {
 }
 
 
+/* lienHoaTheoDauDonSau20261224: theo dau chu de ba muc bang chung +
+   nut don sau keo quy dao du 12 khung, ghi ro khung keo.
+   Port logic deep.py (24/12/2026): chu su > cu Menh > hien dien
+   Chanh/Ho/Bien; vang chu su khong phai vang mat; keo qua bang dung
+   phai ghi ro la keo quy dao, khong phai du kien cua bang goc. */
+var LH_TOPICS = ["TA","T","Q","P","C","H"];
+/* Ti le nen vang chu su tren 192 trang thai hai so (deep.py), chi dung
+   cho che do don; noi bang phan so thuong, khong hien %. */
+var LH_ABSENT_FRAC = {
+ 5:{H:"9/10",P:"1/2",C:"1/2",Q:"1/2",T:"1/2"},
+ 9:{H:"7/10",P:"1/4",C:"1/4",Q:"1/4",T:"1/4"},
+ 13:{H:"8/10",P:"1/5",C:"1/5",Q:"1/5",T:"1/5"}};
+function deepFrames(bang) {
+  var firstTriOfCode = {}, frames = [];
+  function codeOf(tri) { return tri === bang.taTri ? "TA" : lucCode(TRI[tri].el, bang.taElem); }
+  function cell(u, l) { var h = hexOf(u, l);
+    return {num:h.num, nameVi:h.nameVi, upper:u, lower:l,
+            upperCode:codeOf(u), lowerCode:codeOf(l)}; }
+  for (var i = 0; i < 12; i++) {
+    var u = triOf(bang.upper + 4 * i), l = triOf(bang.lower + 6 * i);
+    var d = ((bang.moving - 1 + 4 * i) % 6) + 1;
+    var hb = hoBien(u, l, d);
+    var conclTri = d >= 4 ? hb.bienLower : hb.bienUpper;
+    var concl = codeOf(conclTri);
+    if (!(concl in firstTriOfCode)) firstTriOfCode[concl] = conclTri;
+    var label = (concl !== "TA" && firstTriOfCode[concl] !== conclTri) ? concl + "′" : concl;
+    var menhTaTri = bang.taSide === "upper" ? hb.hoUpper : hb.hoLower;
+    var menhSuTri = bang.taSide === "upper" ? hb.hoLower : hb.hoUpper;
+    frames.push({idx:i + 1, upper:u, lower:l, moving:d,
+      chanh:cell(u, l), ho:cell(hb.hoUpper, hb.hoLower),
+      bien:cell(hb.bienUpper, hb.bienLower),
+      chuSu:label, chuSuCode:concl, chuSuTri:conclTri, ketLuan:concl,
+      menhTa:{tri:menhTaTri, code:codeOf(menhTaTri)},
+      menhSu:{tri:menhSuTri, code:codeOf(menhSuTri)},
+      pulled:(i + 1) > bang.distinct});
+  }
+  return frames;
+}
+function topicTrace(bang, code) {
+  var frames = deepFrames(bang), stopped = bang.distinct;
+  var hits = {chuSu:[], menhTa:[], menhSu:[], chanh:[], ho:[], bien:[]};
+  frames.forEach(function (f) {
+    if (f.chuSuCode === code) hits.chuSu.push(f.idx);
+    if (f.menhTa.code === code) hits.menhTa.push(f.idx);
+    if (f.menhSu.code === code) hits.menhSu.push(f.idx);
+    ["chanh","ho","bien"].forEach(function (layer) {
+      if (f[layer].upperCode === code || f[layer].lowerCode === code)
+        hits[layer].push(f.idx);
+    });
+  });
+  var inStopped = hits.chuSu.filter(function (i) { return i <= stopped; });
+  var onlyPulled = hits.chuSu.filter(function (i) { return i > stopped; });
+  var presentStopped = ["menhTa","menhSu","chanh","ho","bien"].some(function (k) {
+    return hits[k].some(function (i) { return i <= stopped; }); });
+  return {code:code, hits:hits, chuSuInStopped:inStopped,
+          chuSuOnlyPulled:onlyPulled,
+          absentStopped:inStopped.length === 0,
+          presentStopped:presentStopped,
+          absentOrbit12:hits.chuSu.length === 0};
+}
+function topicData(bang) {
+  var traces = {};
+  LH_TOPICS.forEach(function (c) { traces[c] = topicTrace(bang, c); });
+  return {version:"lienHoaTheoDauDonSau20261224",
+          orbit12ChuSu:deepFrames(bang).map(function (f) { return f.chuSuCode; }),
+          stoppedDistinct:bang.distinct, traces:traces};
+}
+var DEEP_STR = {
+ vi:{h:"Theo dấu một chủ đề trong bảng",
+     intro:"Con chọn điều con muốn đào sâu. Thầy theo dấu đúng một phía qua cả bảng, tách ba mức bằng chứng, không trộn lẫn: mức một là khung nào phía ấy làm chủ giai đoạn, mức hai là phía ấy nằm ở lõi ẩn Mệnh cung, mức ba là phía ấy chỉ có mặt trong cảnh Chánh, Hổ hoặc Biến.",
+     topic:{TA:"Bản thân con",T:"Tiền và bạn đời",Q:"Áp lực và việc phải gánh",
+            P:"Giấy tờ và người nâng đỡ",C:"Đầu ra, con cái, lối thoát",
+            H:"Người ngang hàng, cạnh tranh"},
+     lv1:"Mức một — làm chủ giai đoạn: ", lv2:"Mức hai — lõi ẩn Mệnh cung: ",
+     lv2a:"phía con khung ", lv2b:"phía việc khung ",
+     lv3:"Mức ba — có mặt trong cảnh: ", chanh:"Chánh khung ", ho:"Hổ khung ",
+     bien:"Biến khung ", none:"không có", frame:"khung ",
+     strong:"Chủ đề này làm chủ giai đoạn ở khung ",
+     strong2:" — đây là dấu mạnh nhất trong bảng, thầy luận trục việc theo đúng các khung ấy trước.",
+     pulledOnly:"Trong bảng gốc chủ đề này chưa làm chủ giai đoạn nào; chỉ khi kéo quỹ đạo tới khung ",
+     pulledOnly2:" nó mới làm chủ. Phần kéo thêm là để đào sâu, không phải dữ kiện của bảng gốc, con đừng lấy nó làm mốc chắc.",
+     present:"Chủ đề này chưa làm chủ giai đoạn nào trong bảng gốc, nhưng vẫn còn dấu ở mức hai hoặc mức ba trên đây: vắng chủ sự không phải vắng mặt. Thầy chỉ luận nó như phần nền, không dựng thành trục chính.",
+     presentShort:" Trong bảng gốc chủ đề vẫn còn dấu ở mức hai hoặc mức ba trên đây: vắng chủ sự không phải vắng mặt, thầy luận phần ấy như nền, không dựng thành trục chính.",
+     absent:"Chủ đề này thiếu dấu ở cả ba mức trong bảng gốc. Thầy nói thẳng là thiếu dữ kiện về phía này, không nặn luận; con bổ sung dữ kiện thật rồi thầy xét tiếp.",
+     base:" Vắng chủ sự là chuyện thường: khoảng ",
+     base2:" số bảng cùng dạng cũng vắng phía này, nên riêng việc vắng không phải dấu chắc điều gì sẽ hay sẽ không xảy ra.",
+     deepBtn:"Độn sâu — kéo đủ 12 khung", deepBtnOff:"Thu lại bảng gốc",
+     deepNote:"Bảng kéo sâu dưới đây đi tiếp quỹ đạo Độn gia đủ 12 khung. Khung ghi “kéo quỹ đạo” nằm ngoài bảng gốc. Mười hai khung không phải mười hai sự kiện riêng: chỉ có bốn cảnh Chánh lặp lại qua ba pha hào động, nên thầy so khung cùng cảnh khác pha để thấy chi tiết đổi phía, chứ không kể thành mười hai việc.",
+     pulled:"kéo quỹ đạo", phase:"Cùng một cảnh Chánh ở khung 1, 5, 9 — chủ sự lần lượt là ",
+     phase2:". Chi tiết đổi phía theo pha hào động nằm ở đó.",
+     fullNote:"Bảng gốc của con đã đủ 12 khung phân biệt, khung 13 đóng vòng trùng khung đầu, nên không còn khung kéo thêm. Mười hai khung là bốn cảnh Chánh lặp qua ba pha hào động, không phải mười hai sự kiện riêng."},
+ en:{h:"Follow one theme through the table",
+     intro:"Choose what you want to dig into. The teacher follows one side through the whole table in three separate levels of evidence: level one, frames where that side presides over the stage; level two, that side sitting in the hidden destiny palace; level three, that side merely present in the Main, Hidden or Changed scene.",
+     topic:{TA:"Yourself",T:"Money and partner",Q:"Pressure and burdens",
+            P:"Documents and supporters",C:"Output, children, way out",
+            H:"Peers and competition"},
+     lv1:"Level one — presides over the stage: ", lv2:"Level two — hidden destiny palace: ",
+     lv2a:"your side, frames ", lv2b:"the matter side, frames ",
+     lv3:"Level three — present in the scene: ", chanh:"Main frames ", ho:"Hidden frames ",
+     bien:"Changed frames ", none:"none", frame:"frame ",
+     strong:"This theme presides over the stage at frames ",
+     strong2:" — the strongest mark in the table; the teacher reads the axis of the matter by those frames first.",
+     pulledOnly:"In the original table this theme presides over no stage; only when the orbit is pulled to frames ",
+     pulledOnly2:" does it preside. The pulled part is for digging deeper, not data of the original table — do not take it as a firm milestone.",
+     present:"This theme presides over no stage in the original table, yet still leaves marks at level two or three above: absent as presider is not absent altogether. The teacher reads it as background only, not the main axis.",
+     presentShort:" In the original table the theme still leaves marks at level two or three above: absent as presider is not absent altogether, and that part is read as background, not the main axis.",
+     absent:"This theme leaves no mark at any of the three levels in the original table. The teacher says plainly the data on this side is lacking and will not invent a reading; add real facts and the teacher will look again.",
+     base:" Absence as presider is common: about ",
+     base2:" of tables of this shape also lack this side, so absence alone is no firm sign of what will or will not happen.",
+     deepBtn:"Go deeper — pull the full 12 frames", deepBtnOff:"Back to the original table",
+     deepNote:"The deep table below continues the orbit to a full 12 frames. Frames marked “pulled orbit” lie outside the original table. Twelve frames are not twelve separate events: only four Main scenes repeat through three moving-line phases, so the teacher compares the same scene across phases to see details change sides, rather than telling twelve stories.",
+     pulled:"pulled orbit", phase:"The same Main scene at frames 1, 5, 9 — presiding in turn: ",
+     phase2:". That is where details change sides with the moving-line phase.",
+     fullNote:"Your original table already holds 12 distinct frames, frame 13 closing the cycle back to frame 1, so there is nothing further to pull. The twelve frames are four Main scenes repeated through three moving-line phases, not twelve separate events."},
+ cn:{h:"在表中追踪一个主题",
+     intro:"选你想深挖的那一面。老师在全表中追踪同一方，分三层证据，不混在一起：一层是该方主事的框架，二层是该方居于隐藏的命宫，三层是该方只出现在正卦、互卦或变卦的场景里。",
+     topic:{TA:"你自己",T:"钱财和伴侣",Q:"压力和要承担的事",
+            P:"文件和扶持者",C:"产出、子女、出路",H:"同辈和竞争"},
+     lv1:"一层 — 主事阶段：", lv2:"二层 — 隐藏命宫：",
+     lv2a:"你这一方框架 ", lv2b:"事情一方框架 ",
+     lv3:"三层 — 出现在场景：", chanh:"正卦框架 ", ho:"互卦框架 ",
+     bien:"变卦框架 ", none:"无", frame:"框架 ",
+     strong:"这个主题在框架 ",
+     strong2:" 主事 — 这是表中最强的记号，老师先按这些框架读事情的主轴。",
+     pulledOnly:"原表中这个主题不主事任何阶段；只有把轨道拉到框架 ",
+     pulledOnly2:" 它才主事。拉出的部分是为深挖，不是原表的数据，不要当作确定的节点。",
+     present:"这个主题在原表中不主事任何阶段，但在上面二层或三层仍有记号：不主事不等于不在场。老师只把它读作背景，不立为主轴。",
+     presentShort:" 原表中这个主题在二层或三层仍有记号：不主事不等于不在场，这部分只读作背景，不立为主轴。",
+     absent:"这个主题在原表三层都没有记号。老师直说这一方数据不足，不编解读；你补充真实事实，老师再看。",
+     base:" 不主事是常事：同类表约 ",
+     base2:" 也缺这一方，所以单凭缺席不是事情会或不会发生的确定记号。",
+     deepBtn:"深遁 — 拉满12框架", deepBtnOff:"收回原表",
+     deepNote:"下面的深表把轨道继续到满12框架。标“拉轨道”的框架在原表之外。十二框架不是十二件独立的事：只有四个正卦场景在三个动爻相位中重复，所以老师比较同一场景的不同相位，看细节如何换边，而不是讲十二个故事。",
+     pulled:"拉轨道", phase:"同一正卦场景在框架1、5、9 — 主事依次为 ",
+     phase2:"。细节随动爻相位换边，就在这里。",
+     fullNote:"你的原表已有12个不同框架，第13框架闭环回到第1框架，没有可再拉的框架。十二框架是四个正卦场景在三个动爻相位中重复，不是十二件独立的事。"}};
+function lhList(arr, lang) {
+  return arr.length ? arr.join(", ") : DEEP_STR[lang].none;
+}
+function deepHtml(bang, lang, topic, deepOn) {
+  lang = DEEP_STR[lang] ? lang : "vi";
+  var s = STR[lang], D = DEEP_STR[lang];
+  topic = LH_TOPICS.indexOf(topic) >= 0 ? topic : bang.suCode;
+  var tr = topicTrace(bang, topic), frames = deepFrames(bang);
+  var chips = LH_TOPICS.map(function (c) {
+    return "<button type=\"button\" class=\"lhChip\" data-lh-topic=\"" + c +
+      "\" aria-pressed=\"" + (c === topic ? "true" : "false") + "\">" +
+      c + " · " + esc(D.topic[c]) + "</button>";
+  }).join("");
+  var verdict;
+  if (tr.chuSuInStopped.length)
+    verdict = D.strong + tr.chuSuInStopped.join(", ") + D.strong2;
+  else if (tr.chuSuOnlyPulled.length)
+    verdict = D.pulledOnly + tr.chuSuOnlyPulled.join(", ") + D.pulledOnly2 +
+      (tr.presentStopped ? D.presentShort : "");
+  else if (tr.presentStopped)
+    verdict = D.present;
+  else
+    verdict = D.absent;
+  if (tr.absentStopped && bang.mode === "don" &&
+      LH_ABSENT_FRAC[bang.frames] && LH_ABSENT_FRAC[bang.frames][topic])
+    verdict += D.base + LH_ABSENT_FRAC[bang.frames][topic] + D.base2;
+  var trace = "<div class=\"lhTrace\" aria-live=\"polite\">" +
+    "<p><b>" + topic + " — " + esc(lucName(topic, lang)) + ":</b> " +
+    esc(plainOf(topic, lang)) + ".</p>" +
+    "<p>" + D.lv1 + lhList(tr.chuSuInStopped, lang) + ".</p>" +
+    "<p>" + D.lv2 + D.lv2a + lhList(tr.hits.menhTa.filter(function (i) {
+      return i <= bang.distinct; }), lang) + "; " + D.lv2b +
+    lhList(tr.hits.menhSu.filter(function (i) {
+      return i <= bang.distinct; }), lang) + ".</p>" +
+    "<p>" + D.lv3 + D.chanh + lhList(tr.hits.chanh.filter(function (i) {
+      return i <= bang.distinct; }), lang) + "; " + D.ho +
+    lhList(tr.hits.ho.filter(function (i) {
+      return i <= bang.distinct; }), lang) + "; " + D.bien +
+    lhList(tr.hits.bien.filter(function (i) {
+      return i <= bang.distinct; }), lang) + ".</p>" +
+    "<p>" + esc(verdict) + "</p></div>";
+  var deep = "";
+  if (deepOn) {
+    if (bang.distinct >= 12) {
+      deep = "<p>" + D.fullNote + "</p>";
+    } else {
+      var rows = frames.map(function (k) {
+        return "<tr" + (k.pulled ? " class=\"lhPulled\"" : "") +
+          "><th scope=\"row\">" + k.idx + "<br>" + esc(k.chuSu) + " · " +
+          esc(triName(k.chuSuTri, lang)) + "<br><span>" +
+          esc(lucName(k.chuSuCode, lang)) + "</span>" +
+          (k.pulled ? "<br><span>" + D.pulled + "</span>" : "") + "</th>" +
+          "<td>" + cellHtml(k.chanh, lang, s.moving + " " + k.moving) + "</td>" +
+          "<td>" + cellHtml(k.ho, lang, "") + "</td>" +
+          "<td>" + cellHtml(k.bien, lang, "") + "</td>" +
+          "<td>" + s.taSide + ": " + esc(triName(k.menhTa.tri, lang)) +
+          " (" + k.menhTa.code + ")<br>" + s.suSide + ": " +
+          esc(triName(k.menhSu.tri, lang)) + " (" + k.menhSu.code + ")</td>" +
+          "<td><b>" + esc(k.chuSu) + "</b><br>" +
+          esc(lucName(k.ketLuan, lang)) + "</td></tr>";
+      }).join("");
+      deep = "<p>" + D.deepNote + "</p>" +
+        "<p>" + D.phase + [frames[0], frames[4], frames[8]].map(function (f) {
+          return f.chuSu; }).join(", ") + D.phase2 + "</p>" +
+        "<div class=\"lhWrap\" tabindex=\"0\" role=\"region\" aria-label=\"" +
+        esc(D.deepBtn) + "\"><table class=\"lhTable\"><thead><tr>" +
+        "<th scope=\"col\">" + s.frame + "</th><th scope=\"col\">" + s.chanh +
+        "</th><th scope=\"col\">" + s.ho + "</th><th scope=\"col\">" + s.bien +
+        "</th><th scope=\"col\">" + s.menh + "</th><th scope=\"col\">" + s.ket +
+        "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+    }
+  }
+  return "<section class=\"lhDeep\" id=\"lhDeepBox\" aria-label=\"" + esc(D.h) + "\">" +
+    "<h3>" + D.h + "</h3><p>" + D.intro + "</p>" +
+    "<div class=\"lhChips\" role=\"group\" aria-label=\"" + esc(D.h) + "\">" +
+    chips + "</div>" + trace +
+    "<button type=\"button\" class=\"btn lhDeepBtn\" data-lh-deep=\"1\" " +
+    "aria-pressed=\"" + (deepOn ? "true" : "false") + "\">" +
+    (deepOn ? D.deepBtnOff : D.deepBtn) + "</button>" + deep + "</section>";
+}
+
 var LANG=document.documentElement.lang.indexOf('zh')===0?'cn':(document.documentElement.lang.indexOf('en')===0?'en':'vi');
-var S=window.__lhStr, mode='don', lastBang=null, lastQuestion='';
+var S=window.__lhStr, mode='don', lastBang=null, lastQuestion='', lhTopic='T', lhDeep=false;
 function $(id){return document.getElementById(id);}
 function crisis(t){var raw=String(t||'').toLowerCase();
  if(['tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại','muốn chết','không muốn sống','kết liễu','treo cổ','nhảy lầu','nhảy cầu','uống thuốc độc','rạch tay','cắt tay','muốn biến mất','kết thúc cuộc đời','chán sống','giết mình',
@@ -777,6 +994,16 @@ function bindAskMore(){var a=$('askMore');if(!a)return;a.addEventListener('click
   sessionStorage.setItem('dhtl_draft_hoi',JSON.stringify({q:draft,lang:LANG==='cn'?'zh':LANG,ctx:'transfer:'+location.pathname,ts:Date.now()}));
   if(JSON.parse(sessionStorage.getItem('dhtl_draft_hoi')||'{}').q!==draft)throw new Error('luu hong');
  }catch(e){ev.preventDefault();var m=$('askMsg');m.textContent=S.draftfail;m.style.display='block';}});}
+
+function bindDeep(){var box=$('lhDeepBox');if(!box||!lastBang)return;
+ box.querySelectorAll('[data-lh-topic]').forEach(function(b){
+  b.addEventListener('click',function(){lhTopic=b.getAttribute('data-lh-topic');
+   box.outerHTML=deepHtml(lastBang,LANG,lhTopic,lhDeep);bindDeep();
+   var nb=document.querySelector('[data-lh-topic="'+lhTopic+'"]');if(nb)nb.focus();});});
+ var d=box.querySelector('[data-lh-deep]');
+ if(d)d.addEventListener('click',function(){lhDeep=!lhDeep;
+  box.outerHTML=deepHtml(lastBang,LANG,lhTopic,lhDeep);bindDeep();
+  var nd=document.querySelector('[data-lh-deep]');if(nd)nd.focus();});}
 function sendApi(bang,summary){var el=$('apiBox');if(!el)return;
  var headers={'Content-Type':'application/json'};
  try{var tk=localStorage.getItem('dhtl_session');if(tk)headers.Authorization='Bearer '+tk;}catch(e){}
@@ -822,11 +1049,11 @@ $('lap').addEventListener('click',function(){
   html=maiHoaReadingHtml(bang,LANG,focus)+maiHoaHtml(bang,LANG,focus);
   summary='Mai Hoa 12 gio: nam '+bang.nam+' thang '+bang.thang+' ngay '+bang.ngay+' tong '+bang.sum+'; chu su 12 gio '+bang.frames.map(function(f){return f.chuSu;}).join(',');
  }else{
-  html=readingHtml(bang,LANG)+bangHtml(bang,LANG);
-  summary='Lien Hoa Don '+mode+': P='+bang.P+' T='+bang.T+' thuong '+bang.upper+' ha '+bang.lower+' dong '+bang.moving+'; chu su '+bang.chuSu.join(',');
+  lhTopic=bang.suCode;lhDeep=false;bang.theoDau=topicData(bang);html=readingHtml(bang,LANG)+deepHtml(bang,LANG,lhTopic,lhDeep)+bangHtml(bang,LANG);
+  summary='Lien Hoa Don '+mode+': P='+bang.P+' T='+bang.T+' thuong '+bang.upper+' ha '+bang.lower+' dong '+bang.moving+'; chu su '+bang.chuSu.join(',')+'; quy dao 12 '+bang.theoDau.orbit12ChuSu.join(',')+'; theo dau chu de ba muc trong extra.lienHoaBang.theoDau, khung keo ghi ro keo quy dao';
  }
  $('ket').innerHTML='<div class="card"><div id="apiBox" aria-live="polite"><p>'+S.waiting+'</p></div>'+html+askMoreHtml()+'</div>';
- bindAskMore();
+ bindAskMore();bindDeep();
  var sh=$('shareBox');if(sh){sh.style.display='';if(window.dhShareBind)window.dhShareBind(document);}
  $('ket').scrollIntoView({behavior:'smooth'});
  sendApi(bang,summary);
