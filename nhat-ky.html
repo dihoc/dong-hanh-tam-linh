@@ -214,7 +214,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function addDays(iso,n){var p=iso.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmt(iso){if(!iso)return"";var p=iso.split("-");return L==="en"?p[1]+"/"+p[2]+"/"+p[0]:p[2]+"/"+p[1]+"/"+p[0];}
 function noSave(){try{return localStorage.getItem("dhtl_guest_nosave")==="1";}catch(e){return false;}}/*machViecRiengTu1913*/
-function purgeMach(){try{localStorage.removeItem(KEY);}catch(e){}data={v:1,items:[],days:[]};}
+function purgeMach(){try{var titles=data.items.map(function(i){return i.t;}).filter(Boolean);var inp=document.getElementById("input");if(inp&&titles.some(function(t){return inp.value.indexOf(t)>=0;})){inp.value=inp.value.split("\n").filter(function(line){return !titles.some(function(t){return line.indexOf(t)>=0;});}).join("\n").trim();inp.dispatchEvent(new Event("input",{bubbles:true}));}["dhtl_draft_composer1615","dhtl_draft_hoi","dhtl_pending_retry"].forEach(function(k){try{var raw=sessionStorage.getItem(k);if(!raw)return;var q="";try{q=(JSON.parse(raw)||{}).q||"";}catch(e){q=raw;}if(titles.some(function(t){return String(q).indexOf(t)>=0;}))sessionStorage.removeItem(k);}catch(e){}});}catch(e){}try{localStorage.removeItem(KEY);}catch(e){}data={v:1,items:[],days:[]};}/*machViecDangXuat2105*/
 function load(){if(noSave()){try{localStorage.removeItem(KEY);}catch(e){}return{v:1,items:[],days:[]};}try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.v===1&&Array.isArray(d.items))return d;}catch(e){}return{v:1,items:[],days:[]};}
 function save(d){if(noSave()){try{localStorage.removeItem(KEY);}catch(e){}return;}try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
 var data=load(),td=today(),wasNoSave=noSave();
@@ -332,8 +332,23 @@ function wire(){
    });
  });
 }
-function syncNoSave(){var now=noSave();if(now!==wasNoSave){wasNoSave=now;if(now)purgeMach();else data=load();render();}}
-window.addEventListener("storage",function(e){if(!e||e.key==="dhtl_guest_nosave"||e.key===KEY)syncNoSave();});
+function sessionId2105(){try{var s=localStorage.getItem("dhtl_session")||"";
+ var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");
+ return {tok:s,email:(a&&a.email)?String(a.email).toLowerCase():""};}
+ catch(e){return {tok:"",email:""};}}/*machViecDangXuat2105*/
+var wasSession2105=sessionId2105();
+function syncNoSave(){var now=noSave();
+ if(now!==wasNoSave){wasNoSave=now;wasSession2105=sessionId2105();
+  if(now)purgeMach();else data=load();render();return;}
+ var sess=sessionId2105(),prev=wasSession2105;
+ if(sess.tok!==prev.tok||sess.email!==prev.email){
+  var sameAccount=sess.tok&&prev.email&&sess.email&&prev.email===sess.email;
+  var emailAddedSameToken=prev.tok&&sess.tok===prev.tok&&!prev.email&&sess.email;
+  wasSession2105=sess;
+  if(prev.tok&&!sameAccount&&!emailAddedSameToken){purgeMach();render();return;}}
+ try{if(!now&&localStorage.getItem(KEY)===null&&(data.items.length||data.days.length)){
+  purgeMach();render();}}catch(e){}}
+window.addEventListener("storage",function(e){if(!e||e.key==="dhtl_guest_nosave"||e.key===KEY||e.key==="dhtl_session"||e.key==="dhtl_account")syncNoSave();});
 document.addEventListener("change",function(){setTimeout(syncNoSave,0);},true);
 setInterval(syncNoSave,500);
 render();
@@ -372,8 +387,8 @@ render();
 var NHOM=[
  {id:'nhatky',ten:'Nhật ký của con',khoa:['dhtl_journal','dhtl_journal_draft','dhtl_checkin'], /*docx19p3-xoa-du*/
   mo:function(v){var n=dem(v.dhtl_journal),p=[];if(n)p.push(n+' dòng nhật ký');if(v.dhtl_journal_draft)p.push('một dòng con viết dở chưa lưu');if(dem(v.dhtl_checkin))p.push(dem(v.dhtl_checkin)+' ngày ghi cảm xúc');return p.length?p.join(', '):'Chưa có dòng nhật ký nào'}},
- {id:'trochuyen',ten:'Hội thoại và điều con đã kể trên máy này',khoa:['dhtl_guest_history','dhtl_readings','dhtl_fu_pending'],khoaTam:['dhtl_draft_hoi','dhtl_draft_composer1615','dhtl_pending_retry','dhtl_subject_confirmed','dhtl_subject_removed','dhtl_palm_reading','dhtl_face_reading'],tienToTam:['dhtl_tool_reading_'],
-  mo:function(v){var p=[];var g=dem(v.dhtl_guest_history),r=dem(v.dhtl_readings);
+ {id:'trochuyen',ten:'Hội thoại và điều con đã kể trên máy này',khoa:['dhtl_guest_history','dhtl_readings','dhtl_fu_pending','dhtl_mach1826']/*machViecDangXuat2105*/,khoaTam:['dhtl_draft_hoi','dhtl_draft_composer1615','dhtl_pending_retry','dhtl_subject_confirmed','dhtl_subject_removed','dhtl_palm_reading','dhtl_face_reading'],tienToTam:['dhtl_tool_reading_'],
+  mo:function(v){var p=[];var g=dem(v.dhtl_guest_history),r=dem(v.dhtl_readings),mv=dem(v.dhtl_mach1826&&v.dhtl_mach1826.items);if(mv)p.push(mv+' mạch việc đang theo');else if(v.dhtl_mach1826)p.push('sổ mạch việc trên máy này');
    if(g)p.push(g+' lượt trò chuyện khi chưa đăng nhập');
    if(r)p.push(r+' điều con đã kể');
    if(v.dhtl_fu_pending||v.dhtl_draft_hoi||v.dhtl_draft_composer1615||v.dhtl_pending_retry||v.dhtl_palm_reading||v.dhtl_face_reading||Object.keys(v).some(function(k){return k.indexOf('dhtl_tool_reading_')===0&&v[k]}))p.push('một câu hỏi con đang hỏi dở');

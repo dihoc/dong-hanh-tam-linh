@@ -304,7 +304,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function addDays(iso,n){var p=iso.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmt(iso){if(!iso)return"";var p=iso.split("-");return L==="en"?p[1]+"/"+p[2]+"/"+p[0]:p[2]+"/"+p[1]+"/"+p[0];}
 function noSave(){try{return localStorage.getItem("dhtl_guest_nosave")==="1";}catch(e){return false;}}/*machViecRiengTu1913*/
-function purgeMach(){try{localStorage.removeItem(KEY);}catch(e){}data={v:1,items:[],days:[]};}
+function purgeMach(){try{var titles=data.items.map(function(i){return i.t;}).filter(Boolean);var inp=document.getElementById("input");if(inp&&titles.some(function(t){return inp.value.indexOf(t)>=0;})){inp.value=inp.value.split("\n").filter(function(line){return !titles.some(function(t){return line.indexOf(t)>=0;});}).join("\n").trim();inp.dispatchEvent(new Event("input",{bubbles:true}));}["dhtl_draft_composer1615","dhtl_draft_hoi","dhtl_pending_retry"].forEach(function(k){try{var raw=sessionStorage.getItem(k);if(!raw)return;var q="";try{q=(JSON.parse(raw)||{}).q||"";}catch(e){q=raw;}if(titles.some(function(t){return String(q).indexOf(t)>=0;}))sessionStorage.removeItem(k);}catch(e){}});}catch(e){}try{localStorage.removeItem(KEY);}catch(e){}data={v:1,items:[],days:[]};}/*machViecDangXuat2105*/
 function load(){if(noSave()){try{localStorage.removeItem(KEY);}catch(e){}return{v:1,items:[],days:[]};}try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.v===1&&Array.isArray(d.items))return d;}catch(e){}return{v:1,items:[],days:[]};}
 function save(d){if(noSave()){try{localStorage.removeItem(KEY);}catch(e){}return;}try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
 var data=load(),td=today(),wasNoSave=noSave();
@@ -422,8 +422,23 @@ function wire(){
    });
  });
 }
-function syncNoSave(){var now=noSave();if(now!==wasNoSave){wasNoSave=now;if(now)purgeMach();else data=load();render();}}
-window.addEventListener("storage",function(e){if(!e||e.key==="dhtl_guest_nosave"||e.key===KEY)syncNoSave();});
+function sessionId2105(){try{var s=localStorage.getItem("dhtl_session")||"";
+ var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");
+ return {tok:s,email:(a&&a.email)?String(a.email).toLowerCase():""};}
+ catch(e){return {tok:"",email:""};}}/*machViecDangXuat2105*/
+var wasSession2105=sessionId2105();
+function syncNoSave(){var now=noSave();
+ if(now!==wasNoSave){wasNoSave=now;wasSession2105=sessionId2105();
+  if(now)purgeMach();else data=load();render();return;}
+ var sess=sessionId2105(),prev=wasSession2105;
+ if(sess.tok!==prev.tok||sess.email!==prev.email){
+  var sameAccount=sess.tok&&prev.email&&sess.email&&prev.email===sess.email;
+  var emailAddedSameToken=prev.tok&&sess.tok===prev.tok&&!prev.email&&sess.email;
+  wasSession2105=sess;
+  if(prev.tok&&!sameAccount&&!emailAddedSameToken){purgeMach();render();return;}}
+ try{if(!now&&localStorage.getItem(KEY)===null&&(data.items.length||data.days.length)){
+  purgeMach();render();}}catch(e){}}
+window.addEventListener("storage",function(e){if(!e||e.key==="dhtl_guest_nosave"||e.key===KEY||e.key==="dhtl_session"||e.key==="dhtl_account")syncNoSave();});
 document.addEventListener("change",function(){setTimeout(syncNoSave,0);},true);
 setInterval(syncNoSave,500);
 render();
@@ -1839,7 +1854,7 @@ $("loginBtn").onclick=()=>auth("/auth/login");
 $("registerBtn").onclick=()=>auth("/auth/register");
 $("logoutBtn").onclick=async()=>{try{const _cl1338=new AbortController();setTimeout(()=>_cl1338.abort(),10000);/*kiemKhach1338*/await fetch(API+"/auth/logout",{method:"POST",signal:_cl1338.signal,headers:{Authorization:"Bearer "+syncToken2008()}});}catch(e){}/*kiemKhach2008*/
   token="";history=[];log.innerHTML="";
-  ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));dhClearSavedQ1141();/*riengTu1141*/
+  ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth","dhtl_mach1826"]/*machViecDangXuat2105*/.forEach(k=>localStorage.removeItem(k));dhClearSavedQ1141();/*riengTu1141*/
   authUi();$("authDlg").close();renderSubjectCard();renderGuestBox();
   addMsg("model","亲爱的你好。老师已忘掉这台设备上的旧事。今天心情怎样？");};
 $("wipeBtn").onclick=async()=>{/*quenHoiThay1528: chi bao da quen khi may chu xac nhan xoa xong*/
@@ -1855,7 +1870,7 @@ $("wipeBtn").onclick=async()=>{/*quenHoiThay1528: chi bao da quen khi may chu xa
   btn.disabled=false;btn.textContent=oldLabel;
   if(curToken2008()!==tkWipe){if(msg)msg.textContent="你账户里保存的内容还没有删除成功，所以还没有忘掉。请检查网络后再点一次删除。";return;}
   if(!done){if(msg)msg.textContent="你账户里保存的内容还没有删除成功，所以还没有忘掉。请检查网络后再点一次删除。";return;}
-  history=[];turns=0;log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");
+  history=[];turns=0;log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");localStorage.removeItem("dhtl_mach1826");/*machViecDangXuat2105*/
   try{sessionStorage.removeItem("dhtl_draft_composer1615");sessionStorage.removeItem("dhtl_draft_hoi");sessionStorage.removeItem("dhtl_pending_retry");}catch(e){}
   $("authDlg").close();renderGuestBox();
   addMsg("model","亲爱的你好。老师已按你说的忘掉全部旧事。今天心情怎样？");

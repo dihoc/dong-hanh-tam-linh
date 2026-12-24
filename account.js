@@ -146,7 +146,7 @@
   function saveSession(token, email, points, profile) {
     try { localStorage.setItem(SESSION_KEY, token); localStorage.removeItem('dhtl_token'); } catch (e) {}
     var a = lsGet(ACCOUNT_KEY, {}) || {};
-    if (a.email && email && a.email !== email) { try { localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); localStorage.removeItem('dhtl_sdt_opened'); localStorage.removeItem('dhtl_sdt_ref'); localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {} } /*kiemKhach2058: doi tai khoan xoa ngay sinh + lich su khach nguoi truoc tren may*/ /*kiemKhach1644 kiemKhach1812: doi tai khoan khong keo ma moi/token nap/bai xem ky so dien thoai da tra tien cua tai khoan cu*/
+    if (a.email && email && a.email !== email) { try { localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); localStorage.removeItem('dhtl_sdt_opened'); localStorage.removeItem('dhtl_sdt_ref'); localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); localStorage.removeItem('dhtl_mach1826'); } catch (e) {} } /*machViecDangXuat2105*/ /*kiemKhach2058: doi tai khoan xoa ngay sinh + lich su khach nguoi truoc tren may*/ /*kiemKhach1644 kiemKhach1812: doi tai khoan khong keo ma moi/token nap/bai xem ky so dien thoai da tra tien cua tai khoan cu*/
     a.email = email; a.points = points;
     if (profile) { a.name = profile.name || ''; a.birthdate = profile.birthdate || '';
       a.provider = profile.provider || 'email'; a.hasGoogle = !!profile.hasGoogle; }
@@ -154,7 +154,7 @@
   }
   function profile() { return lsGet(ACCOUNT_KEY, {}) || {}; }
   function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem('dhtl_token'); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); localStorage.removeItem('dhtl_sdt_opened'); localStorage.removeItem('dhtl_sdt_ref'); localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); } catch (e) {} /*kiemKhach2058: xoa phien xoa luon ngay sinh + lich su khach tren may*/ /*kiemKhach1644 kiemKhach1812: dang xuat xoa ma moi + token/don nap cho + bai xem ky so dien thoai da tra tien tren may, nguoi dung may chung sau khong doc duoc bai cua nguoi truoc*/
+    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem('dhtl_token'); localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(PENDING_KEY); localStorage.removeItem('dhtl_invite_code'); localStorage.removeItem('dhtl_pay_pending'); localStorage.removeItem('dhtl_pay_order'); localStorage.removeItem('dhtl_sdt_opened'); localStorage.removeItem('dhtl_sdt_ref'); localStorage.removeItem('dhtl_birth'); localStorage.removeItem('dhtl_guest_history'); localStorage.removeItem('dhtl_mach1826'); } catch (e) {} /*machViecDangXuat2105*/ /*kiemKhach2058: xoa phien xoa luon ngay sinh + lich su khach tren may*/ /*kiemKhach1644 kiemKhach1812: dang xuat xoa ma moi + token/don nap cho + bai xem ky so dien thoai da tra tien tren may, nguoi dung may chung sau khong doc duoc bai cua nguoi truoc*/
   }
   function isLoggedIn() { return !!session(); }
   function tok2020() { return (session() || {}).token || null; } /*kiemKhach2020: chup phien luc bam/tai*/
@@ -960,6 +960,7 @@
         try {
           localStorage.removeItem('dhtl_guest_history');
           localStorage.removeItem('dhtl_birth');
+          localStorage.removeItem('dhtl_mach1826'); /*machViecDangXuat2105*/
         } catch (e) {}
         wbtn1527.disabled = false; say('Thầy đã quên hết chuyện cũ như con dặn rồi nhé.');
       }).catch(function (err) { wbtn1527.disabled = false; if (sameTok2020(tk2020)) say(errMsg(err && err.code)); }); /*kiemKhach1527 kiemKhach2020*/

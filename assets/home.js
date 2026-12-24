@@ -1495,13 +1495,16 @@ $("loginBtn").onclick=()=>auth("/auth/login");
 $("registerBtn").onclick=()=>auth("/auth/register");
 $("logoutBtn").onclick=async()=>{try{await fetch(API+"/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch(e){}
   token="";history=[];log.innerHTML="";
-  ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth"].forEach(k=>localStorage.removeItem(k));
+  ["dhtl_session","dhtl_account","dhtl_guest_history","dhtl_birth","dhtl_mach1826"]/*machViecDangXuat2105*/.forEach(k=>localStorage.removeItem(k));
   authUi();$("authDlg").close();
   addMsg("model","Chào con thân mến. Thầy đã quên chuyện cũ trên máy này. Hôm nay lòng con thế nào?");};
-$("wipeBtn").onclick=async()=>{
+$("wipeBtn").onclick=async()=>{/*machViecDangXuat2105: chi bao da quen khi may chu xac nhan*/
   if(!confirm("Xoá toàn bộ điều thầy nhớ về con? Việc này không khôi phục được."))return;
-  try{await fetch(API+"/agent/history",{method:"DELETE",headers:{Authorization:"Bearer "+token}});}catch(e){}
-  history=[];log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");
+  const tkWipe2105=token;let done2105=false;
+  try{const r=await fetch(API+"/agent/history",{method:"DELETE",headers:{Authorization:"Bearer "+tkWipe2105}});
+   const d=await r.json().catch(()=>({}));done2105=!!(r.ok&&d&&d.ok===true);}catch(e){done2105=false;}
+  if(token!==tkWipe2105||!done2105){addMsg("model","Thầy chưa xoá được chuyện đã lưu trong tài khoản của con, nên thầy chưa quên đâu. Con kiểm tra mạng rồi bấm xoá lại giúp thầy nhé.");return;}
+  history=[];log.innerHTML="";localStorage.removeItem("dhtl_guest_history");localStorage.removeItem("dhtl_birth");localStorage.removeItem("dhtl_mach1826");
   $("authDlg").close();
   addMsg("model","Chào con thân mến. Thầy đã quên hết chuyện cũ như con dặn. Hôm nay lòng con thế nào?");
 };
