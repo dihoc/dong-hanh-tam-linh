@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--lienHoaDonPage20261224--><!--lienHoaTheoDauDonSau20261224--><html lang="vi"><head><meta charset="utf-8">
+<!DOCTYPE html><!--lienHoaDonPage20261224--><!--lienHoaTheoDauDonSau20261224--><!--lienHoaChuan0839--><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Liên Hoa Độn — lập quẻ hai số, theo giờ âm lịch và bản 12 giờ | Đồng Hành Tâm Linh</title>
 <meta name="description" content="Liên Hoa Độn: con nghĩ hai số tay phải tay trái, hoặc lập quẻ theo năm tháng ngày giờ âm lịch, thầy luận từ bảng Chánh Hổ Biến và chuỗi chủ sự. Lượt đầu miễn phí.">
@@ -947,7 +947,120 @@ function deepHtml(bang, lang, topic, deepOn) {
     chips + "</div>" + trace +
     "<button type=\"button\" class=\"btn lhDeepBtn\" data-lh-deep=\"1\" " +
     "aria-pressed=\"" + (deepOn ? "true" : "false") + "\">" +
-    (deepOn ? D.deepBtnOff : D.deepBtn) + "</button>" + deep + "</section>";
+    (deepOn ? D.deepBtnOff : D.deepBtn) + "</button>" + deep + monthDeepHtml(bang, lang, topic) + "</section>";
+}
+
+/* lienHoaChuan0839: dao sau mot khung/giai doan theo chuan thay 08:39
+   24/12/2026. Cach 1: chu su + dong phia con/phia viec (tha ta/tha su,
+   ghep Chanh->Ho->Bien thanh que dien tien dau-giua-cuoi giai doan).
+   Cach 3: xet suc tung hao theo thang am lich (nguyet kien luc hao,
+   loi thuong). Cach 2 (ban moi rieng thang) chi huong dan, khong gieo
+   lai trong cung bang. Gia [464] tu khung giua khong tao tang 2. */
+var lhFrame = 1, lhMonth = 0;
+var LH_NAP = {1:[["Tý","Dần","Thìn"],["Ngọ","Thân","Tuất"]],
+ 2:[["Tỵ","Mão","Sửu"],["Hợi","Dậu","Mùi"]],
+ 3:[["Mão","Sửu","Hợi"],["Dậu","Mùi","Tỵ"]],
+ 4:[["Tý","Dần","Thìn"],["Ngọ","Thân","Tuất"]],
+ 5:[["Sửu","Hợi","Dậu"],["Mùi","Tỵ","Mão"]],
+ 6:[["Dần","Thìn","Ngọ"],["Thân","Tuất","Tý"]],
+ 7:[["Thìn","Ngọ","Thân"],["Tuất","Tý","Dần"]],
+ 8:[["Mùi","Tỵ","Mão"],["Sửu","Hợi","Dậu"]]};
+var LH_CHI = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+var LH_CHI_EL = {"Tý":"Thuỷ","Sửu":"Thổ","Dần":"Mộc","Mão":"Mộc","Thìn":"Thổ",
+ "Tỵ":"Hoả","Ngọ":"Hoả","Mùi":"Thổ","Thân":"Kim","Dậu":"Kim","Tuất":"Thổ","Hợi":"Thuỷ"};
+function lhThaRow(seq) {
+  return [[seq[0],seq[1]],[seq[1],seq[2]],[seq[0],seq[2]]].map(function (pr) {
+    return hexOf(pr[0], pr[1]); });
+}
+function lhStrength(elem, monthElem, lang) {
+  var k = elem === monthElem ? 0 : SINH[monthElem] === elem ? 1 :
+    SINH[elem] === monthElem ? 2 : KHAC[elem] === monthElem ? 3 : 4;
+  return ({vi:["rất mạnh","mạnh","hơi yếu","yếu","rất yếu"],
+           en:["very strong","strong","a little weak","weak","very weak"],
+           cn:["很旺","旺","稍弱","弱","很弱"]}[lang] || [])[k];
+}
+var LH_MSTR = {
+ vi:{h:"Đào sâu một giai đoạn",
+  intro:"Con chọn khung ứng với mốc con đang hỏi, thầy bóc riêng giai đoạn ấy: phía nào làm chủ, dòng phía con và dòng phía việc diễn tiến đầu, giữa rồi cuối giai đoạn ra sao. Khung không phải tháng lịch cố định; con gắn khung vào mốc thật của việc con.",
+  frame:"Khung ", chu:"Giai đoạn này do phía ", chu2:" làm chủ. ",
+  thaTa:"Dòng phía con: ", thaSu:"Dòng phía việc: ",
+  arrow:" → ", month:"Xét thêm theo tháng âm lịch",
+  month0:"Chưa chọn tháng", monthPre:"Tháng ",
+  monthNote:"Sức từng hào trong tháng ấy, hào động và hào ứng chủ đề con đang theo dấu được ghi rõ. Ngày cụ thể phát động cần ngày tháng thật của con, thầy không tự bịa ngày.",
+  hao:"Hào ", moving:"động", dung:"ứng chủ đề", pha:"bị tháng xung, dễ biến động",
+  cach2:"Muốn phóng to riêng một tháng, con lập một bản mới chỉ hỏi đúng tháng ấy ở chế độ hai số hoặc theo giờ âm lịch phía trên; bản mới độc lập cho phạm vi hẹp, không thay bản này."},
+ en:{h:"Dig into one stage",
+  intro:"Choose the frame that matches the milestone you are asking about. The teacher opens that stage alone: which side presides, and how your line and the matter line unfold at the start, middle and end of the stage. A frame is not a fixed calendar month; anchor it to the real milestone of your matter.",
+  frame:"Frame ", chu:"This stage is presided over by ", chu2:". ",
+  thaTa:"Your line: ", thaSu:"The matter line: ",
+  arrow:" → ", month:"Also weigh it by lunar month",
+  month0:"No month chosen", monthPre:"Lunar month ",
+  monthNote:"The strength of each line in that month, with the moving line and the lines answering your chosen theme marked. A concrete trigger day needs your real date; the teacher will not invent one.",
+  hao:"Line ", moving:"moving", dung:"answers the theme", pha:"clashes with the month, easily stirred",
+  cach2:"To zoom into one month alone, cast a new table asking only about that month, using the two numbers or lunar time mode above; the new table is independent for the narrower scope and does not replace this one."},
+ cn:{h:"深挖一个阶段",
+  intro:"选与你所问节点对应的框架，老师单独打开这个阶段：哪一方主事，你这一线和事情一线在阶段的开始、中间、结尾如何展开。框架不是固定的日历月份；请把它对应到你事情的真实节点。",
+  frame:"框架", chu:"这个阶段由", chu2:"主事。",
+  thaTa:"你这一线：", thaSu:"事情一线：",
+  arrow:" → ", month:"再按农历月份衡量",
+  month0:"未选月份", monthPre:"农历",
+  monthNote:"该月中每一爻的强弱，动爻和与你所追踪主题相应的爻会标明。具体发动的日子需要你的真实日期，老师不会编造。",
+  hao:"第", moving:"动爻", dung:"应主题", pha:"与月相冲，容易变动",
+  cnHao:"爻",
+  cach2:"想单独放大某一个月，请用上面的两个数或农历时间方式，只问那个月另立一表；新表是针对更小范围的独立表，不替代这一表。"}};
+function monthDeepHtml(bang, lang, topic) {
+  lang = LH_MSTR[lang] ? lang : "vi";
+  var M = LH_MSTR[lang], frames = deepFrames(bang);
+  if (lhFrame < 1 || lhFrame > bang.distinct) lhFrame = 1;
+  var f = frames[lhFrame - 1];
+  var chips = frames.slice(0, bang.distinct).map(function (k) {
+    return "<button type=\"button\" class=\"lhChip\" data-lh-frame=\"" + k.idx +
+      "\" aria-pressed=\"" + (k.idx === lhFrame ? "true" : "false") + "\">" +
+      M.frame + k.idx + " · " + esc(k.chuSu) + "</button>"; }).join("");
+  function rowSeq(side) {
+    return [f.chanh[side], f.ho[side], f.bien[side]]; }
+  var taSide = bang.taSide === "upper" ? "upper" : "lower";
+  var suSide = taSide === "upper" ? "lower" : "upper";
+  function thaText(side) {
+    return lhThaRow(rowSeq(side)).map(function (h) {
+      return h.num + ". " + esc(h.nameVi); }).join(M.arrow); }
+  var opts = "<option value=\"0\"" + (lhMonth === 0 ? " selected" : "") + ">" +
+    M.month0 + "</option>";
+  for (var m = 1; m <= 12; m++)
+    opts += "<option value=\"" + m + "\"" + (lhMonth === m ? " selected" : "") +
+      ">" + M.monthPre + m + "</option>";
+  var monthHtml = "";
+  if (lhMonth >= 1 && lhMonth <= 12) {
+    var nk = LH_CHI[(lhMonth + 1) % 12], nkEl = LH_CHI_EL[nk];
+    var pha = LH_CHI[(LH_CHI.indexOf(nk) + 6) % 12];
+    var rows = [];
+    for (var pos = 1; pos <= 6; pos++) {
+      var tri = pos <= 3 ? f.lower : f.upper;
+      var chi = LH_NAP[tri][pos <= 3 ? 0 : 1][(pos - 1) % 3];
+      var elem = LH_CHI_EL[chi], code = lucCode(elem, bang.taElem);
+      var marks = [];
+      if (pos === f.moving) marks.push(M.moving);
+      if (code === topic) marks.push(M.dung);
+      if (chi === pha) marks.push(M.pha);
+      rows.push("<li>" + M.hao + pos + (M.cnHao || "") + " · " + esc(chi) +
+        " · " + code + " " + esc(lucName(code, lang)) + " · " +
+        lhStrength(elem, nkEl, lang) +
+        (marks.length ? " · <b>" + marks.join(", ") + "</b>" : "") + "</li>");
+    }
+    monthHtml = "<div class=\"lhTrace\"><p>" + M.monthNote + "</p><ul>" +
+      rows.join("") + "</ul></div>";
+  }
+  return "<h3>" + M.h + "</h3><p>" + M.intro + "</p>" +
+    "<div class=\"lhChips\" role=\"group\" aria-label=\"" + esc(M.h) + "\">" +
+    chips + "</div>" +
+    "<div class=\"lhTrace\" aria-live=\"polite\"><p>" + M.chu + "<b>" +
+    esc(f.chuSu) + " — " + esc(lucName(f.chuSuCode, lang)) + "</b>" + M.chu2 +
+    esc(plainOf(f.chuSuCode, lang)) + ".</p>" +
+    "<p>" + M.thaTa + thaText(taSide) + ".</p>" +
+    "<p>" + M.thaSu + thaText(suSide) + ".</p></div>" +
+    "<p><label>" + M.month + " <select data-lh-month " +
+    "style=\"min-height:48px;font:inherit\">" + opts + "</select></label></p>" +
+    monthHtml + "<p>" + M.cach2 + "</p>";
 }
 
 var LANG=document.documentElement.lang.indexOf('zh')===0?'cn':(document.documentElement.lang.indexOf('en')===0?'en':'vi');
@@ -1000,6 +1113,14 @@ function bindDeep(){var box=$('lhDeepBox');if(!box||!lastBang)return;
   b.addEventListener('click',function(){lhTopic=b.getAttribute('data-lh-topic');
    box.outerHTML=deepHtml(lastBang,LANG,lhTopic,lhDeep);bindDeep();
    var nb=document.querySelector('[data-lh-topic="'+lhTopic+'"]');if(nb)nb.focus();});});
+ box.querySelectorAll('[data-lh-frame]').forEach(function(b){
+  b.addEventListener('click',function(){lhFrame=+b.getAttribute('data-lh-frame');
+   box.outerHTML=deepHtml(lastBang,LANG,lhTopic,lhDeep);bindDeep();
+   var nf=document.querySelector('[data-lh-frame="'+lhFrame+'"]');if(nf)nf.focus();});});
+ var ms=box.querySelector('[data-lh-month]');
+ if(ms)ms.addEventListener('change',function(){lhMonth=+ms.value;
+  box.outerHTML=deepHtml(lastBang,LANG,lhTopic,lhDeep);bindDeep();
+  var nm=document.querySelector('[data-lh-month]');if(nm)nm.focus();});
  var d=box.querySelector('[data-lh-deep]');
  if(d)d.addEventListener('click',function(){lhDeep=!lhDeep;
   box.outerHTML=deepHtml(lastBang,LANG,lhTopic,lhDeep);bindDeep();
@@ -1049,7 +1170,7 @@ $('lap').addEventListener('click',function(){
   html=maiHoaReadingHtml(bang,LANG,focus)+maiHoaHtml(bang,LANG,focus);
   summary='Mai Hoa 12 gio: nam '+bang.nam+' thang '+bang.thang+' ngay '+bang.ngay+' tong '+bang.sum+'; chu su 12 gio '+bang.frames.map(function(f){return f.chuSu;}).join(',');
  }else{
-  lhTopic=bang.suCode;lhDeep=false;bang.theoDau=topicData(bang);html=readingHtml(bang,LANG)+deepHtml(bang,LANG,lhTopic,lhDeep)+bangHtml(bang,LANG);
+  lhTopic=bang.suCode;lhDeep=false;lhFrame=1;lhMonth=0;bang.theoDau=topicData(bang);html=readingHtml(bang,LANG)+deepHtml(bang,LANG,lhTopic,lhDeep)+bangHtml(bang,LANG);
   summary='Lien Hoa Don '+mode+': P='+bang.P+' T='+bang.T+' thuong '+bang.upper+' ha '+bang.lower+' dong '+bang.moving+'; chu su '+bang.chuSu.join(',')+'; quy dao 12 '+bang.theoDau.orbit12ChuSu.join(',')+'; theo dau chu de ba muc trong extra.lienHoaBang.theoDau, khung keo ghi ro keo quy dao';
  }
  $('ket').innerHTML='<div class="card"><div id="apiBox" aria-live="polite"><p>'+S.waiting+'</p></div>'+html+askMoreHtml()+'</div>';
