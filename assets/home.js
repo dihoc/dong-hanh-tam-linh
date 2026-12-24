@@ -685,14 +685,14 @@ function dhAssertXam95(text,ctx){
  if((x.match(/ba mục/g)||[]).length>5)v.push("lap-ba-muc");
  var _hd=x.slice(x.indexOf("Hai đường cho con nhìn rõ:"));
  _hd=_hd.slice(0,_hd.indexOf("Điều kiện duy nhất")>0?_hd.indexOf("Điều kiện duy nhất"):_hd.length);
- var _gd=_hd.match(/giữ đúng ([\d,]+) triệu[^.;]*không quá (?:mức )?([\d,]+) triệu/);
- if(_gd&&parseFloat(_gd[1].replace(",","."))>parseFloat(_gd[2].replace(",",".")))v.push("hai-duong-giu-dung-qua-nguong");
+ var _gd=_hd.match(/giữ đúng ([\d.,]+) triệu[^.;]*không quá (?:mức )?([\d.,]+) triệu/);
+ if(_gd&&parseFloat(_gd[1].replace(/\./g,"").replace(",","."))>parseFloat(_gd[2].replace(/\./g,"").replace(",",".")))v.push("hai-duong-giu-dung-qua-nguong");/*khachThuLuan0018xinXamQuanAm*/
  if(ctx.gop<=ctx.muc&&/giảm[^.;]{0,24}không quá|khoản đã giảm|khoản về không quá/.test(x))v.push("giam-khi-da-duoi-nguong");
  _hd.split(/[.;]/).forEach(function(cl){
-  var dm=cl.match(/dự phòng (?:còn lại |tính lại theo khoản mới còn )?([\d,]+) triệu/);
+  var dm=cl.match(/dự phòng (?:còn lại |tính lại theo khoản mới còn )?([\d.,]+) triệu/);
   if(!dm)return;
   var exp=/giảm còn không quá/.test(cl)?(ctx.danh-ctx.muc):ctx.conLai;
-  if(Math.abs(parseFloat(dm[1].replace(",","."))-exp)>0.05)v.push("hai-duong-du-phong-lech-calc:"+dm[1]+"!="+exp);
+  if(Math.abs(parseFloat(dm[1].replace(/\./g,"").replace(",","."))-exp)>0.05)v.push("hai-duong-du-phong-lech-calc:"+dm[1]+"!="+exp);
  });
  if(ctx.chot==="B"&&ctx.gop>ctx.muc){
   if(_hd.indexOf("khoản tiền giảm còn không quá "+ctx.mucTxt+" triệu")<0)v.push("hai-duong-B-thieu-giam-con");
@@ -748,7 +748,7 @@ function dhTheXam95(story,stick){
  if(/(không bàn|đừng bàn|không nói|đừng nói|không hỏi|đừng hỏi)[^.;]{0,24}(tiền|tài chính|góp vốn)/.test(s)&&!/góp\s*[\d]/.test(s))return null;/*xinXamTren95_0625: phu dinh tien khong chen tai chinh*/
  if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(t))return null;
  function num(re){var m=s.match(re);if(!m)return 0;var v=String(m[m.length-1]);if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."));}
- function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
+ function fmt(x){var v=Math.round(x*10)/10,pt=String(Math.abs(v)).split("."),ip=pt[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (v<0?"-":"")+ip+(pt[1]?","+pt[1]:"");}/*khachThuLuan0018xinXamQuanAm*/
  function defOf(X){var m=t.match(new RegExp("(?:đường\\s*"+X+"|\\b"+X+"\\s*là|\\b"+X+"\\s*:)\\s*(?:là|:)?\\s*([^.;]+)","i"));
   if(!m)return"";var d=dhSachX95(m[1].replace(/,?\s*(?:đường\s*[AB]|[AB]\s*là|[AB]\s*:).*$/i,""));
   return d.length>140?"":d;}
@@ -760,7 +760,7 @@ function dhTheXam95(story,stick){
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);var tenChi="chi cố định";
  if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
- var mPay=t.match(/(dì họ|cậu họ|mợ họ|chú họ|bác họ|cô họ|anh họ|chị họ|em họ|dì|cậu|mợ|chú|bác|cô)(?: của con)? là ([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?) hứa hỗ trợ ([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)?(?:\s*từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4}))?/i);/*khachThuLuan1318xinXam: payer tinh luoc*/
+ var mPay=t.match(/(dì họ|cậu họ|mợ họ|chú họ|bác họ|cô họ|anh họ|chị họ|em họ|chị dâu|anh rể|em dâu|em rể|chị gái|anh trai|em gái|em trai|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|bạn thân|dì|cậu|mợ|chú|bác|cô)(?: của con)? (?:là )?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?) hứa hỗ trợ ([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)?(?:\s*từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4}))?/i);/*khachThuLuan1318xinXam: payer tinh luoc*/
  if(mPay)s=s.replace(mPay[0].toLowerCase()," ");
  var hua=num(/hứa\s*(?:trả|chia)?[^0-9]{0,30}([\d]+(?:[.,][\d]+)?)\s*triệu/)
    ||num(/(?:mỗi tháng|một tháng)\s*(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu/)
@@ -772,7 +772,7 @@ function dhTheXam95(story,stick){
  var _benTen=(ben!=="phía bên kia")?((tBen.match(new RegExp(ben+"\\s+(?:con là\\s+|là\\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)(?=(?:\\s+(?:rủ|chưa|cần|hứa)|,|\\.))","i"))||["",""])[1]):"";if(_benTen)ben=ben+" "+_benTen;/*khachThuLuan0618giay*/
  var han="";var ngayKy="";var dates=[...t.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];/*khachThuLuan1318xinXam: han tra loi truoc ngay ky*/
  for(var i=0;i<dates.length;i++){var preK=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
-  if(/ký|nộp|đặt cọc/i.test(preK)&&!/ngày sinh|sinh ngày/i.test(preK)){ngayKy=dates[i][1];break;}}
+  if(/ký|nộp|đặt cọc|góp|chuyển tiền|xuống tiền|đóng tiền/i.test(preK)/*khachThuLuan0018xinXamQuanAm*/&&!/ngày sinh|sinh ngày/i.test(preK)){ngayKy=dates[i][1];break;}}
  for(var i=0;i<dates.length;i++){var pre=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
   if(/trả lời|hạn chốt|hạn quyết|chốt trước|quyết trước/i.test(pre)&&!/ngày sinh|sinh ngày/i.test(pre)){han=dates[i][1];break;}}
  if(!han)for(var i=0;i<dates.length;i++){var pre2=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
@@ -780,7 +780,7 @@ function dhTheXam95(story,stick){
  if(!han){var cand=dates.filter(function(d){return !/ngày sinh|sinh ngày/i.test(t.slice(Math.max(0,d.index-32),d.index));});
   han=cand.length?cand[cand.length-1][1]:"";}
  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
- var tenM=t.match(/(?:Con là|con là|Tên con là|con tên là|Con tên|con tên)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s*[,，]/);
+ var tenM=t.match(/(?:Con là|con là|Tên con là|con tên là|Con tên|con tên)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s*(?:[,，]|\d{1,2}\s*tuổi)/);/*khachThuLuan0018xinXamQuanAm*/
  var ten=tenM?dhSachX95(tenM[1]):"";
  if(/^(Con|Thầy|Đường|Việc)$/.test(ten))ten="";
  var tuoi=(t.match(/(\d{1,2})\s*tuổi/)||["",""])[1];
@@ -822,7 +822,7 @@ function dhTheXam95(story,stick){
  var doi=chot==="B"
   ?"Điều kiện duy nhất làm thầy đổi chốt: "+(gop>mucAnToan?"khoản tiền giảm còn không quá "+fmt(mucAnToan)+" triệu và ":"")+ben+" đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục "+(gop>mucAnToan?baMucMoi:baMuc)+" "+moc+"; thiếu một điều ấy, con giữ nguyên đường B, không đổi vì lời hứa miệng."
   :"Điều kiện duy nhất làm thầy đổi chốt: "+giayTxt+" chưa được đưa đủ, hoặc phần ghi điều đã hứa chưa rõ ba mục "+baMuc+" "+moc+", hoặc khoản tiền bị đòi tăng quá "+fmt(mucAnToan)+" triệu; gặp một điều ấy, con dừng đường A và giữ tiền.";
- if(ngayKy&&ngayKy!==han)doi+=" Ngày ký con nêu là "+ngayKy+", hạn trả lời vẫn là "+han+"; con trả lời rõ trước hạn ấy, đừng để ngày ký trôi qua trong im lặng.";/*khachThuLuan1318xinXam: neo ngay ky*/
+ if(ngayKy&&ngayKy!==han)doi+=" Mốc ngày xuống tiền con nêu là "+ngayKy+", hạn trả lời vẫn là "+han+"; con trả lời rõ trước hạn ấy, đừng để ngày ký trôi qua trong im lặng.";/*khachThuLuan1318xinXam: neo ngay ky*/
  var dau=chot==="B"
   ?"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa còn thiếu một trong ba mục số tiền, thời hạn "+huaNhan+", đường rút lui"+(gop>mucAnToan?", hoặc khoản tiền vẫn quá "+fmt(mucAnToan)+" triệu":"")+", thì giữ đường B là đúng. Dấu hiệu luận sai: "+moc+" mà "+ben+" đã đưa đủ "+giayTxt+", phần ghi điều đã hứa rõ ba mục "+(gop>mucAnToan?"theo số mới ở điều kiện trên, khoản tiền đã giảm còn không quá "+fmt(mucAnToan)+" triệu":"ở điều kiện trên")+" và dự phòng của con vẫn nguyên; khi ấy con kể thầy nghe để cân lại đường A, đừng tự đổi một mình."
   :"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" đã đủ, phần ghi điều đã hứa đủ ba mục số tiền, thời hạn "+huaNhan+" và đường rút lui, khoản tiền không quá "+fmt(mucAnToan)+" triệu và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa thiếu một trong ba mục số tiền, thời hạn "+huaNhan+", đường rút lui, hoặc số tiền bị đòi tăng quá "+fmt(mucAnToan)+" triệu, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
@@ -878,7 +878,7 @@ function abCore2112(t,thuan){
  var ab=/(đường\s*a|a\s*là|a\s*:)/.test(s)&&/(đường\s*b|b\s*là|b\s*:)/.test(s);
  if(!ab)return null;
  function so(re){var m=s.match(re);return m?parseFloat(m[1].replace(",",".")):0;}
- function fmt(x){return String(Math.round(x*10)/10).replace(".",",");}
+ function fmt(x){var v=Math.round(x*10)/10,pt=String(Math.abs(v)).split("."),ip=pt[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (v<0?"-":"")+ip+(pt[1]?","+pt[1]:"");}/*khachThuLuan0018xinXamQuanAm*/
  function defOf(X){var m=String(t).match(new RegExp("đường\\s*"+X+"\\s*(?:là|:)?\\s*([^.;]+)","i"));
    return m?m[1].replace(/,?\s*đường\s*[AB]\s*(?:là|:).*$/i,"").trim().slice(0,90):"";}
  var defA=defOf("A"),defB=defOf("B");
@@ -1269,6 +1269,7 @@ function abCore2112(t,thuan){
   let drawing=false;
   async function drawXam(){
     if(drawing||xamPhase==="hero"||xamPhase==="show")return;
+    if(isCrisis($("xamWish").value||"")){showCrisis1624();return;}/*khachThuLuan0018xinXamQuanAm: loi khan khung hoang khong gui vong luan thuong*/
     if(lit<3){ msg.textContent="Con thắp đủ ba nén nhang ở lư hương dưới ống xăm, cúi đầu khấn một việc rồi mới lắc ống nhé.";
       btn.hidden=false; btn.disabled=false;
       btn.textContent=lit===0?"Thắp nén nhang đầu tiên · 1/3":(lit===1?"Thắp nén nhang thứ hai · 2/3":"Thắp nén nhang thứ ba · 3/3");
@@ -1331,6 +1332,7 @@ function abCore2112(t,thuan){
     drawXam();
   }
   btn.onclick=ritual;
+  let xamCrisis0018=false;$("xamWish").addEventListener("input",e=>{const c=isCrisis(e.target.value||"");if(c&&!xamCrisis0018){xamCrisis0018=true;showCrisis1624();}else if(!c&&xamCrisis0018){xamCrisis0018=false;hideCrisis1624();}});/*khachThuLuan0018xinXamQuanAm*/
   hideResult(); /* mo trang khong hien ket qua, ke ca que hom nay cu */
   setTimeout(()=>{ if(window.__dh3dImportFail&&!document.body.classList.contains("xam3d-on"))
     document.body.classList.add("xam3d-fail"); },8000); /*raSoatNgoai1652: chi bao loi khi import that su hong, khong an canvas dang tai*/
