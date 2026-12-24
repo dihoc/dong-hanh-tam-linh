@@ -293,6 +293,30 @@ function bangClient(){ /*kinhDichThuanKhon1510 lucHaoFallbackQt73ay: may chu ban
   rows:castVals.map(function(v,i){return {pos:i+1,yang:lines[i]===1,dong:(v===6||v===9)};})}});
 }
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function dhNgayChan1114(q,lang){/*kinhDichNgay1114: dung chung bo kiem ngay, dai-tu.js loi tai thi tu kiem ngay slash*/
+ try{if(window.dhNgayChan2129)return window.dhNgayChan2129(q,lang);}catch(e){}
+ var s=String(q||""),m,re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g;
+ var _extra1114=[];var _mon1114={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+ var _reEn1114=/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?\b/gi;
+ while((m=_reEn1114.exec(s))!==null)_extra1114.push([m[0],+m[2],_mon1114[m[1].toLowerCase()],m[3]?+m[3]:null]);
+ var _reZh1114=/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*[日号號]|(\d{1,2})\s*月\s*(\d{1,2})\s*[日号號]/g;
+ while((m=_reZh1114.exec(s))!==null){if(m[1])_extra1114.push([m[0],+m[3],+m[2],+m[1]]);else _extra1114.push([m[0],+m[5],+m[4],null]);}
+ for(var _ei1114=0;_ei1114<_extra1114.length;_ei1114++){var _e1114=_extra1114[_ei1114],_d1114=_e1114[1],_mo1114=_e1114[2],_y1114=_e1114[3];
+  var _nh1114=_y1114?((_y1114%4===0&&_y1114%100!==0)||_y1114%400===0):true;
+  var _dm1114=[31,_nh1114?29:28,31,30,31,30,31,31,30,31,30,31][_mo1114-1];
+  if(_mo1114<1||_mo1114>12||_d1114<1||_d1114>_dm1114){
+   if(lang==="en")return "Let us pause on that date first: "+_e1114[0]+" does not exist on the calendar, so I cannot read from it yet. Please check the correct date (day/month/year) and send it again; I will not change it to another day for you.";
+   if(lang==="zh")return "先停在这一天："+_e1114[0]+" 在日历上不存在，老师还不能按这一天来论。请你核对正确的日期（年/月/日）再发一次；老师不会替你改成别的日子。";
+   return "Thầy dừng ở ngày này đã con: "+_e1114[0]+" không có trên lịch, nên thầy chưa luận theo ngày ấy được. Con kiểm lại giúp thầy ngày đúng (ngày/tháng/năm) rồi gửi lại nhé; thầy không tự đổi sang ngày khác cho con.";}}
+ while((m=re.exec(s))!==null){var d=+m[1],mo=+m[2],y=m[3]?+m[3]:null;
+  if(/^\s*(triệu|tỷ|vốn|tiền|%)/i.test(s.slice(m.index+m[0].length)))continue;
+  var nhuan=y?((y%4===0&&y%100!==0)||y%400===0):true;
+  var dm=[31,nhuan?29:28,31,30,31,30,31,31,30,31,30,31][mo-1];
+  if(mo<1||mo>12||d<1||d>dm){
+   if(lang==="en")return "Let us pause on that date first: "+m[0]+" does not exist on the calendar, so I cannot read from it yet. Please check the correct date (day/month/year) and send it again; I will not change it to another day for you.";
+   if(lang==="zh")return "先停在这一天："+m[0]+" 在日历上不存在，老师还不能按这一天来论。请你核对正确的日期（年/月/日）再发一次；老师不会替你改成别的日子。";
+   return "Thầy dừng ở ngày này đã con: "+m[0]+" không có trên lịch, nên thầy chưa luận theo ngày ấy được. Con kiểm lại giúp thầy ngày đúng (ngày/tháng/năm) rồi gửi lại nhé; thầy không tự đổi sang ngày khác cho con.";}}
+ return null;}
 var askSig1721=null;function sig1721(){return JSON.stringify([qEl.value,castVals.join(',')]);}/*kiemKhach1721: chu ky du kien luc gui, phan hoi muon lech thi khong hien/luu duoi du kien moi*/
 function crisis(t){var raw=String(t||"").toLowerCase();if(["tự tử","tự sát","tự vẫn","làm hại mình","tự hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").replace(/từ hai/g,"tu2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");if(/(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu")return true;if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(s)||s.trim()==="tu hai")return true;return ["tu sat","lam hai minh","muon chet","khong muon song","khong thiet song","ket lieu","treo co","nhay lau","nhay cau","uong thuoc doc","rach tay","cat tay","muon bien mat","ket thuc cuoc doi","chan song","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=askSig1721;/*kiemKhach1721*//*kiemKhach1108: loi tam tu thu lai mot lan nhu ba la/giac mo/con so, khach khong phai bam lai*/
@@ -492,6 +516,33 @@ function dhGiay95Que(t){/*khachThuLuan0018giay*/
  }
  return out;
 }
+function dhHanTraLoi1114(matter){/*kinhDichNgay1114: han tra loi phan loai theo menh de su kien, ngay tra tien/ky/sinh khong thanh han; chi ngay co that tren lich*/
+ var s=String(matter||""),toks=null;
+ try{if(window.dhNgayToken2129)toks=window.dhNgayToken2129(s,"vi");}catch(e){}
+ if(!toks){toks=[];var m,re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g;
+  while((m=re.exec(s))!==null){var d=+m[1],mo=+m[2],y=m[3]?+m[3]:null;
+   var nhuan=y?((y%4===0&&y%100!==0)||y%400===0):true;
+   var dm=[31,nhuan?29:28,31,30,31,30,31,31,30,31,30,31][mo-1];
+   toks.push({raw:m[0],index:m.index,d:d,m:mo,y:y,valid:(mo>=1&&mo<=12&&d>=1&&d<=dm),phanSo:/^\s*(triệu|tỷ|vốn|tiền|%)/i.test(s.slice(m.index+m[0].length))});}}
+ function nearestEv(tok){
+  var pre=s.slice(Math.max(0,tok.index-90),tok.index).toLowerCase();
+  var post=s.slice(tok.index+tok.raw.length,tok.index+tok.raw.length+40).split(/[,;.\n]/)[0].toLowerCase();
+  var EV=[["reply",/trả lời|phản hồi|hồi đáp/g],["pay",/phải trả|trả tiền|chuyển tiền|nộp tiền|thanh toán|trả\s*\d|chuyển\s*\d|nộp\s*\d|đóng\s*\d|cọc\s*\d|trả khoản|chuyển khoản/g],
+   ["sign",/ký\s*(hợp đồng|kết|cọc)|ngày ký|ký ngày/g],["birth",/sinh ngày|ngày sinh|sinh nhật/g],
+   ["deadline",/hạn chót|hạn cuối|hạn trả|chốt[^,;.]{0,20}trước|quyết[^,;.]{0,20}trước/g]];
+  var best=null,bestPos=-1;
+  EV.forEach(function(ev){var m;ev[1].lastIndex=0;while((m=ev[1].exec(pre))!==null){if(m.index>bestPos){bestPos=m.index;best=ev[0];}}});
+  if(best)return best;
+  if(/hạn trả lời|là hạn|hạn chót/.test(post))return "reply";
+  return null;}
+ var tier1="",tier2="";
+ for(var i=0;i<toks.length;i++){var t=toks[i];
+  if(!t.valid||t.phanSo)continue;
+  var ev=nearestEv(t);
+  if(ev==="reply")tier1=tier1||t.raw;
+  else if(ev==="deadline")tier2=tier2||t.raw;}
+ return tier1||tier2||"";
+}
 function dhParse95Que(story){
  var t=String(story||"");
  if(!/(đường\s*a|a\s*là|a\s*:)/i.test(t)||!/(đường\s*b|b\s*là|b\s*:)/i.test(t))return null;
@@ -517,11 +568,7 @@ function dhParse95Que(story){
  var huaKy=_hv1418?_hv1418.kyTxt:"",huaThieu=_hv1418?_hv1418.thieu:[];
  var batDau=(matter.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
  var ben=((matter.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();var _benTen0718=(matter.match(/(?:[Aa]nh họ|[Cc]hị họ|[Ee]m họ|[Aa]nh trai|[Cc]hị gái|[Ee]m trai|[Ee]m gái|[Aa]nh rể|[Cc]hị dâu|[Ee]m rể|[Ee]m dâu|[Bb]ạn thân|[Đđ]ối tác|[Đđ]ồng nghiệp|[Nn]gười quen)(?: của con)? là ([A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+)?)(?=[\s,.]|$)/)||[])[1];if(_benTen0718&&ben!=="phía bên kia"&&ben.indexOf(_benTen0718)<0)ben=ben+" "+_benTen0718;/*khachThuLuan0718han*/
- var han="";var dates=[...matter.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];/*khachThuLuan0718han: han tra loi that thang ngay ky duong A*/
- for(var _p0718=0;_p0718<2&&!han;_p0718++)for(var i=0;i<dates.length;i++){var pre=matter.slice(Math.max(0,dates[i].index-48),dates[i].index);var _cl0718=pre.split(/[.;]/).pop();
-  if((_p0718===0?/trả lời|phản hồi|hạn chót|hạn trả|phải trả/i.test(_cl0718):/trả lời|trước|hạn|chốt|quyết|ký|nộp|hẹn/i.test(pre))&&!/ngày sinh|sinh ngày/i.test(pre)){han=dates[i][1];break;}}
- if(!han){var cand=dates.filter(function(d){return !/ngày sinh|sinh ngày/i.test(matter.slice(Math.max(0,d.index-32),d.index));});
-  han=cand.length?cand[cand.length-1][1]:"";}
+ var han=dhHanTraLoi1114(matter);/*kinhDichNgay1114*/
  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
  var tenM=matter.match(/(?:Con là|con là|Tên con là|con tên là|Con tên)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s*[,，]/)
    ||matter.match(/^\s*(?:Thầy xem giúp con một việc ạ:\s*)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s+\d{1,2}\s*tuổi/);
@@ -541,7 +588,7 @@ function dhParse95Que(story){
  var chot=(quaNua||thieuDu||hoanDai)?"B":((chi&&thangDu>=12&&((_hv1418&&_hv1418.onceOk)||(hoanVon&&hoanVon<=24)))?"A":"B");
  var defChot=chot==="A"?defA:defB;
  var ngayNhac="";
- if(han){var hp=han.split("/");var hd=new Date(+hp[2],+hp[1]-1,+hp[0]);hd.setDate(hd.getDate()-7);
+ if(han&&han.split("/").length===3){var hp=han.split("/");var hd=new Date(+hp[2],+hp[1]-1,+hp[0]);/*kinhDichNgay1114*/hd.setDate(hd.getDate()-7);
   ngayNhac=String(hd.getDate()).padStart(2,"0")+"/"+String(hd.getMonth()+1).padStart(2,"0")+"/"+hd.getFullYear();}
  var baMuc="số tiền "+fmt(gop)+" triệu con bỏ ra, thời hạn "+huaNhan+(hua?" "+fmt(hua)+" triệu "+huaKy:"")+(batDau?" từ tháng "+batDau:"")+" và đường rút lui khi việc không đi tiếp";
  var huaMoi=(hua&&gop>mucAnToan)?hua*mucAnToan/gop:0;
@@ -1002,6 +1049,7 @@ async function sendFu(q){if(origBasisMissing2252){fuSay(basisMissingMsg2252());r
   fuSay('<p data-fu-err="1" style="color:#A33E22!important;font-weight:700;line-height:1.6">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.")+"</p>");
   if(t){t.style.setProperty("border","3px solid #A33E22","important");t.setAttribute("aria-invalid","true");t.focus({preventScroll:true});t.scrollIntoView({behavior:"smooth",block:"center"});}return;}/*kiemKhach1140*/
  if(crisis(q)){fuCrisis1549(true);fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}/*kiemKhach1549*/
+ var _ngayChanFu1114=dhNgayChan1114(q,"vi");/*kinhDichNgay1114*/if(_ngayChanFu1114){fuSay('<p data-fu-err="1" style="color:#A33E22!important;font-weight:700;line-height:1.6">'+esc(_ngayChanFu1114)+"</p>");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  var tEl=document.getElementById("fuText");if(tEl&&tEl.value.trim()!==q)tEl.value=q;
  if(!tk){try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",lang:(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi"),ctx:"fu-page:"+location.pathname,ts:Date.now()/*riengTu1141*/}));}catch(e){}/*kiemKhach1557 mot hop dang nhap duy nhat*/
@@ -1033,6 +1081,7 @@ async function doSendFu(q,tkConfirm2018){if(origBasisMissing2252){fuSay(basisMis
   fuSay('<p data-fu-err="1" style="color:#A33E22!important;font-weight:700;line-height:1.6">'+(q?"Con viết thêm một chút nữa giúp thầy nhé: điều gì đang làm con băn khoăn nhất. Con viết đủ một câu ngắn là thầy trả lời đúng việc của con được.":"Con ghi điều muốn hỏi thêm giúp thầy nhé.")+"</p>");
   if(t){t.style.setProperty("border","3px solid #A33E22","important");t.setAttribute("aria-invalid","true");t.focus({preventScroll:true});t.scrollIntoView({behavior:"smooth",block:"center"});}return;}/*kiemKhach1140*/
  if(crisis(q)){fuCrisis1549(true);fuSay("Thầy ở đây với con. Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé.");return;}/*kiemKhach1549*/
+ var _ngayChanFu1114=dhNgayChan1114(q,"vi");/*kinhDichNgay1114*/if(_ngayChanFu1114){fuSay('<p data-fu-err="1" style="color:#A33E22!important;font-weight:700;line-height:1.6">'+esc(_ngayChanFu1114)+"</p>");return;}
  var tk=null;try{tk=localStorage.getItem("dhtl_session");}catch(e){}
  if(!tk){try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending"/*riengTu0925*/,JSON.stringify({q:q,page:location.pathname.split("/").pop(),kind:"fu",lang:(location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi"),ctx:"fu-page:"+location.pathname,ts:Date.now()/*riengTu1141*/}));}catch(e){}/*kiemKhach1557*/
    fuSay('<span style="display:block;background:#fff7e0;border:2px solid #d9a94f;border-radius:10px;padding:16px;color:#2b2118"><b style="font-size:20px">Đăng nhập để hỏi thêm</b><br>Con đăng nhập hoặc đăng ký mới, thầy tặng 30 điểm hỏi thêm. '+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?"Con đã bật Không lưu nên thầy không lưu câu hỏi này, đăng nhập xong con ghi lại giúp thầy nhé.":"Câu hỏi của con thầy đã giữ lại.";}catch(e){return "Câu hỏi của con thầy đã giữ lại.";}})()+'<br>'/*riengTu1141*/+'<a href="tai-khoan" style="display:inline-block;margin:10px 8px 0 0;background:#8c2f22;color:#fff;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng nhập</a><a href="tai-khoan?dang=ky" style="display:inline-block;margin-top:10px;background:#d9a94f;color:#2b2118;padding:14px 22px;border-radius:10px;font-weight:800;text-decoration:none">Đăng ký mới · tặng 30 điểm</a></span>');return;}
@@ -1142,6 +1191,7 @@ form.addEventListener("submit",function(e){
  var q=qEl.value.trim();
  if(!q){say("Con kể ngắn gọn việc đang băn khoăn trước nhé, rồi gieo cho đúng việc ấy.",qEl);return;}
  if(crisis(q)){show("<h2>Thầy ở đây với con</h2><p>Xin con gọi 115 ngay, hoặc gọi một người thân tới bên con lúc này nhé. Con đừng ở một mình lúc này.</p>");return;}
+ var _ngayChan1114=dhNgayChan1114(q,"vi");/*kinhDichNgay1114*/if(_ngayChan1114){say(_ngayChan1114,qEl);return;}
  if(q.split(/\s+/).filter(Boolean).length<4){say("Con kể rõ hơn một chút giúp thầy nhé: việc gì, con đang phân vân điều gì. Con kể đủ một câu ngắn là thầy xem đúng việc của con được.",qEl);return;}/*kiemKhach0235*/
  if(castVals.length!==6){say("Con gieo đủ sáu lần giúp thầy nhé, còn "+(6-castVals.length)+" lần nữa.");document.getElementById("tossBtn").focus();return;}/*lucHaoThat1217*/
  say("");
