@@ -348,7 +348,7 @@ function dhKhongTien2130(story,text){/*doiD2130: A/B khong tien thi khong chen m
           .replace(/[ \t]{2,}/g," ").replace(/\n{3,}/g,"\n\n").trim();
  if(cleanOnly||!han)return text;
  var ben=(story.match(/(bạn lớp trưởng|lớp trưởng|mẹ|bố|cha|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|sếp|cô giáo|thầy giáo)/i)||[])[1]||"người đang chờ con trả lời";
- ben=ben.charAt(0).toLowerCase()+ben.slice(1);
+ ben=ben.charAt(0).toLowerCase()+ben.slice(1);try{if(/đối tác/i.test(story)&&ben!=="đối tác"&&new RegExp(ben+"( của con)?\s+(hứa\s+)?(hỗ trợ|trợ cấp|chu cấp|phụ cấp|tài trợ|lo|biếu|cho|gửi|cấp)[^.;]{0,50}(sinh hoạt|chi tiêu|ăn ở|tiền nhà|tiền ăn|học phí|tiền học|chi phí)","i").test(story)&&/(đối tác[^.;]{0,80}(góp|hùn|rủ|hứa|chia|trả)|(góp|hùn)[^.;]{0,50}đối tác)/i.test(story))ben="đối tác";}catch(_e1801){}/*hoiThayDiHoTro1801: di ho tro sinh hoat khong phai doi tac gop von*/
  var chotM=text.match(/chọn đường\s*([AB])|chốt[^.!?\n]*đường\s*([AB])/i);
  var chot=chotM?(chotM[1]||chotM[2]).toUpperCase():"B";
  var conLai=chot==="A"?"B":"A";
@@ -698,7 +698,7 @@ function doiC95Clean(story,text){/*doiC95: mot chot/mot dieu kien/dau dem duoc/c
  var _hp95=(typeof window!=="undefined"&&typeof window.dhHuaTra1314==="function")?window.dhHuaTra1314(story):null; /*hoanVon1418: doiC95Clean cung qua bo trich ky/ai tra, cam tu coi moi thang*/
  var tuThang=(story.match(/hứa[^.;]*?từ tháng\s*(\d{1,2}\/\d{4})/i)||[])[1]||"";
  var ben=(story.match(/(anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|cậu|mợ|dì|chú|bác|cô|đồng nghiệp|bạn thân)/i)||[])[1]||"phía bên kia";
- ben=ben.charAt(0).toLowerCase()+ben.slice(1);
+ ben=ben.charAt(0).toLowerCase()+ben.slice(1);try{if(/đối tác/i.test(story)&&ben!=="đối tác"&&new RegExp(ben+"( của con)?\s+(hứa\s+)?(hỗ trợ|trợ cấp|chu cấp|phụ cấp|tài trợ|lo|biếu|cho|gửi|cấp)[^.;]{0,50}(sinh hoạt|chi tiêu|ăn ở|tiền nhà|tiền ăn|học phí|tiền học|chi phí)","i").test(story)&&/(đối tác[^.;]{0,80}(góp|hùn|rủ|hứa|chia|trả)|(góp|hùn)[^.;]{0,50}đối tác)/i.test(story))ben="đối tác";}catch(_e1801){}/*hoiThayDiHoTro1801: di ho tro sinh hoat khong phai doi tac gop von*/
  var han=(story.match(/trả lời trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/i)||story.match(/trước\s*(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con nêu";
  var giay=[];["bản kê","bảng kê","hợp đồng","giấy phép","sổ chi","sổ sách","biên bản"].forEach(function(k){
   var m=story.match(new RegExp(k+"[^.,;]{0,30}","i"));
@@ -786,7 +786,7 @@ function dhAB2115(story,text,cleanOnly2115){
  var hua=num(/hứa\s*(trả|chia)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*triệu/i);
  var huaNhan=/hứa\s*chia/i.test(story)&&!/hứa\s*trả/i.test(story)?"chia":"trả";
  var ben=(story.match(/(cậu ruột|dì ruột|mợ|thím|dượng|cậu|dì|chú|bác|cô|anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|trưởng phòng|sếp cũ|đối tác|người quen)/i)||[])[1]||(story.match(/((?:chị|anh|em|cô|chú|bác)\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)(?=\s+(?:chủ nhà|chủ mặt bằng|môi giới))/)||[])[1]||'phía bên kia'; /*doiB90_2147 khachThuLuan2155coc: ten chu nha rieng*/
- ben=ben.charAt(0).toLowerCase()+ben.slice(1);
+ ben=ben.charAt(0).toLowerCase()+ben.slice(1);try{if(/đối tác/i.test(story)&&ben!=="đối tác"&&new RegExp(ben+"( của con)?\s+(hứa\s+)?(hỗ trợ|trợ cấp|chu cấp|phụ cấp|tài trợ|lo|biếu|cho|gửi|cấp)[^.;]{0,50}(sinh hoạt|chi tiêu|ăn ở|tiền nhà|tiền ăn|học phí|tiền học|chi phí)","i").test(story)&&/(đối tác[^.;]{0,80}(góp|hùn|rủ|hứa|chia|trả)|(góp|hùn)[^.;]{0,50}đối tác)/i.test(story))ben="đối tác";}catch(_e1801){}/*hoiThayDiHoTro1801: di ho tro sinh hoat khong phai doi tac gop von*/
  var hanM=story.match(/(?:trả lời trước|phải xong trước|hạn[^0-9]{0,40}trước|trước ngày)\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);/*khachThuLuan2128b*/
  var han=hanM?hanM[1]:((story.match(/(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||"hạn con nêu");
  var duPhong0458=(text.match(/dự phòng (?:là )?(\d{1,2}\/\d{1,2}\/\d{4})/)||[])[1]||null;/*khachThuLuan0458: giu ngay du phong may chu de xuat truoc bo loc moc*/
