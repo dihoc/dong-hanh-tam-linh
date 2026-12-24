@@ -258,6 +258,7 @@ crisis:"Con ơi, thầy nghe thấy con đang rất đau. Con gọi cấp cứu 
 call:"Con gọi cấp cứu 115 ngay nhé",ok:"Con đã ổn hơn",
 morning:["Sáng nay, việc «%s» có gì mới không con?","Hôm nay việc «%s» nhích được chút nào chưa con?","Thầy vẫn nhớ việc «%s». Sáng nay lòng con về việc ấy thế nào?","Việc «%s» hôm nay có tin gì chưa con? Kể thầy nghe nhé."],
 fill:"Thầy ơi, về việc «%s» hôm nay con muốn kể thêm: ",
+nosave:"Con đang bật Không lưu, nên thầy không ghi tiêu đề việc vào máy này. Tắt Không lưu nếu con muốn thầy nhớ mạch việc.",
 open:"Mở mạch việc của con",sumDue:function(n){return "Có "+n+" việc tới mốc kiểm chứng.";},
 sumUng:function(n){return "Sổ ứng nghiệm đã có "+n+" điều.";},
 sumEmpty:"Ghi một việc đang chờ, thầy nhớ và hỏi tiếp mỗi sáng ngay trên máy này."},
@@ -275,6 +276,7 @@ crisis:"I hear how much pain you are in. Please call emergency services now; a r
 call:"Call emergency services now (115 in Vietnam)",ok:"I feel steadier now",
 morning:["This morning, is there any news on «%s»?","Has «%s» moved at all today?","The teacher still remembers «%s». How does your heart feel about it this morning?","Any news on «%s» today? Tell the teacher."],
 fill:"Teacher, about «%s», today I want to share more: ",
+nosave:"You have Do not save on, so the teacher does not store any thread title on this device. Turn Do not save off if you want the teacher to remember your thread.",
 open:"Open your thread",sumDue:function(n){return n+" matter(s) reached the check date.";},
 sumUng:function(n){return "Your book already holds "+n+" thing(s) that came true.";},
 sumEmpty:"Write down one matter you are waiting on; the teacher remembers and asks again each morning, right on this device."},
@@ -292,6 +294,7 @@ crisis:"老师听见你现在非常痛苦。请立刻拨打急救电话，会有
 call:"立刻拨打急救电话（越南115）",ok:"我好一些了",
 morning:["今早，「%s」有什么新消息吗？","今天「%s」有一点进展吗？","老师还记着「%s」。今早你心里对这件事感觉如何？","「%s」今天有消息吗？讲给老师听。"],
 fill:"老师，关于「%s」，今天我想再讲讲：",
+nosave:"你已开启“不保存”，老师不会把跟进事情的标题存到这台设备上。想让老师记住这件事，请先关闭“不保存”。",
 open:"打开你跟进的事情",sumDue:function(n){return "有 "+n+" 件事到了核对日子。";},
 sumUng:function(n){return "应验账本里已有 "+n+" 条。";},
 sumEmpty:"写下一件你正在等待的事，老师记在这台设备上，每天早上再问你。"}};
@@ -300,10 +303,12 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function addDays(iso,n){var p=iso.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmt(iso){if(!iso)return"";var p=iso.split("-");return L==="en"?p[1]+"/"+p[2]+"/"+p[0]:p[2]+"/"+p[1]+"/"+p[0];}
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.v===1&&Array.isArray(d.items))return d;}catch(e){}return{v:1,items:[],days:[]};}
-function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
-var data=load(),td=today();
-if(data.days.indexOf(td)<0){data.days.push(td);if(data.days.length>400)data.days=data.days.slice(-400);save(data);}
+function noSave(){try{return localStorage.getItem("dhtl_guest_nosave")==="1";}catch(e){return false;}}/*machViecRiengTu1913*/
+function purgeMach(){try{localStorage.removeItem(KEY);}catch(e){}data={v:1,items:[],days:[]};}
+function load(){if(noSave()){try{localStorage.removeItem(KEY);}catch(e){}return{v:1,items:[],days:[]};}try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.v===1&&Array.isArray(d.items))return d;}catch(e){}return{v:1,items:[],days:[]};}
+function save(d){if(noSave()){try{localStorage.removeItem(KEY);}catch(e){}return;}try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+var data=load(),td=today(),wasNoSave=noSave();
+if(!wasNoSave&&data.days.indexOf(td)<0){data.days.push(td);if(data.days.length>400)data.days=data.days.slice(-400);save(data);}
 var full=!!document.getElementById("input");
 var box=document.getElementById("machViec1826");if(!box)return;
 box.setAttribute("aria-label",t.title);
@@ -319,6 +324,9 @@ function morningQ(){var pool=dueItems().length?dueItems():dang();if(!pool.length
  return t.morning[doy%t.morning.length].replace("%s",it.t);}
 var btn="min-height:48px;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;cursor:pointer";
 function render(){
+ if(noSave()){if(data.items.length||data.days.length)purgeMach();
+  box.innerHTML='<h2 style="margin:0 0 6px;font-size:21px;color:#173831">'+esc(t.title)+'</h2>'
+   +'<p aria-live="polite" style="margin:0;font-size:16px;line-height:1.55">'+esc(t.nosave)+'</p>';return;}
  var d=dang(),u=ung(),due=dueItems(),q=morningQ();
  var h='<h2 style="margin:0 0 6px;font-size:21px;color:#173831">'+esc(t.title)+'</h2>';
  h+='<p style="margin:0 0 10px;font-size:16px;line-height:1.55">'+esc(t.sub)+'</p>';
@@ -402,14 +410,22 @@ function wire(){
      else if(act==="chua"){it.d=addDays(td,7);}
      else if(act==="tell"){
        var input=document.getElementById("input");
-       if(input){input.value=t.fill.replace("%s",it.t);input.dispatchEvent(new Event("input",{bubbles:true}));
-         input.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){input.focus();},350);}
+       if(input){var fill=t.fill.replace("%s",it.t),cur=input.value||"";
+         if(cur.trim()){if(cur.indexOf(fill)<0)input.value=cur.replace(/\s+$/,"")+"\n"+fill;}
+         else input.value=fill;
+         input.dispatchEvent(new Event("input",{bubbles:true}));
+         input.scrollIntoView({behavior:"smooth",block:"center"});
+         setTimeout(function(){input.focus();try{input.setSelectionRange(input.value.length,input.value.length);}catch(e){}},350);}
        return;
      }
      save(data);render();
    });
  });
 }
+function syncNoSave(){var now=noSave();if(now!==wasNoSave){wasNoSave=now;if(now)purgeMach();else data=load();render();}}
+window.addEventListener("storage",function(e){if(!e||e.key==="dhtl_guest_nosave"||e.key===KEY)syncNoSave();});
+document.addEventListener("change",function(){setTimeout(syncNoSave,0);},true);
+setInterval(syncNoSave,500);
 render();
 })();
 </script>
