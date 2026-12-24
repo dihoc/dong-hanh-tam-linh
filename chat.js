@@ -81,7 +81,7 @@ function addMsg(html,me,src){
  var d=document.createElement("div");
  d.className="chatMsg"+(me?" me":"");
  if(src)d.dataset.src=src;
- d.innerHTML=html;
+ d.innerHTML=String(html||"").replace(/\/\*[\s\S]*?\*\//g,"")/*markerLo0844-chat*/.replace(/<!--[\s\S]*?-->/g,"");
  log.appendChild(d);
  scrollChat(d);
  return d;
@@ -726,7 +726,7 @@ function addMsg(html,me){
  var log=$("chatLog");if(!log)return null;
  var d=document.createElement("div");
  d.className="chatMsg"+(me?" me":"");
- d.innerHTML=html;
+ d.innerHTML=String(html||"").replace(/\/\*[\s\S]*?\*\//g,"")/*markerLo0844-chat*/.replace(/<!--[\s\S]*?-->/g,"");
  log.appendChild(d);
  scrollToEl(d);
  return d;

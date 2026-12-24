@@ -251,7 +251,7 @@
     var _log2209=document.getElementById("log");if(_log2209)dhTurnPdf2209(_log2209);/*pdfHoiThay2209: cap nhat ma luot/trang thai truoc khi chon*/
     var src=dhReadingEl2130();
     if(!src){dhPdfMsg2130(ev,T.none);return;}
-    var c=src.cloneNode(true);
+    var c=src.cloneNode(true);/*markerLo0844-pdf*/(function(){var w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/\/\*[\s\S]*?\*\//g,"").replace(/<!--[\s\S]*?-->/g,"");}})();
     var scope1543=SC1543.plain;
     if(src.id==="log"){
       var msgs1543=Array.prototype.slice.call(c.querySelectorAll(".msg"));
@@ -300,7 +300,7 @@
     de muc, cau dan, cau lap lai loi khach hoi, loi chao/cau chuc, cu chi
     dien ta, cau hoi cuoi, khai bao AI, gia/diem va loi keu goi chia se. */
   function dhVideoClean0600(t){
-    t=String(t||"").replace(/\*\*/g,"").replace(/^#{1,6}\s+/gm,"")
+    t=String(t||"").replace(/\/\*[\s\S]*?\*\//g,"")/*markerLo0844*/.replace(/<!--[\s\S]*?-->/g,"").replace(/\*\*/g,"").replace(/^#{1,6}\s+/gm,"")
       .replace(/\s+/g," ").trim();
     /* Bo nhan muc dung truoc than luan, giu nguyen cau luan phia sau. */
     t=t.replace(/^(?:\d+[.)]\s*)?(?:Lời xăm nói gì|Lời luận(?: của thầy)?|Thầy mở lời|Thầy dặn con|Thầy tóm tắt(?: cho con)?|Ý chung(?: của lá xăm)?|Kết luận|Tóm tắt|Dấu hiệu luận đúng|Dấu hiệu luận sai|Việc con nên làm|Điều con cần tránh|Your reading|The reading|老师的解读|解读正文)\s*[.:]\s*/i,"");

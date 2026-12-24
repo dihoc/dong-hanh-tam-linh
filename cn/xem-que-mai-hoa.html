@@ -378,6 +378,7 @@ function dhQueTien1418(story,html,lang,daCoThe){
   +paras.concat([ai]).map(function(x){return "<p>"+dhEsc1418(x)+"</p>";}).join("")+"</section>";}
 
 function renderA(text){
+ text=String(text||"").replace(/\/\*[\s\S]*?\*\//g,"")/*markerLo0844*/.replace(/<!--[\s\S]*?-->/g,"");
  var paras=text.split(/\n+/).map(function(x){return x.trim().replace(/\*\*/g,"").replace(/([?!])\.(?=\s+[A-Z\u00c0-\u1ef8])/g,"$1\u201d").replace(/([?!])\.(?=[\u201d"\s]|$)/g,"$1").replace(/(^|[.!?]\s+)([a-z\u00e0-\u1ef9])/g,function(m,a,b){return a+b.toUpperCase();});})/*kiemKhach0003: chuan dau cau + viet hoa dau cau*/.filter(function(x){return x&&!/Thầy trả lời ngay bằng lời thường|Thầy mở đầu phần luận|Thầy luôn ở đây để đồng hành và giúp con giữ kín/.test(x);});/*kiemKhach1651: go markdown + loc echo chi dan*/
  function isHead(x){return x.length<=48&&!/[.!?…:;]$/.test(x)&&!/^Thầy khuyên con/.test(x);}
  var intro=[],secs=[],cur=null;

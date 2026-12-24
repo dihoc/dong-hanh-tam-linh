@@ -858,7 +858,7 @@ function abCore90(t,thuan,modelText){
  return {chot:chot,paras:paras,ben:ben,han:han};
 }
 function clean90(text,story){
- var x=String(text||"").replace(/^#{1,6}\s+/gm,"").replace(/\/\*[^*]*\*\//g,"")/*khachThuLuan0018b*/.replace(/Việc con hỏi: “[^”]*”\.?\s*/g,"").replace(/\s+([,.!?;:])/g,"$1").replace(/[ 	]{2,}/g," ")/*khachThuLuan0038maiHoa*/.replace(/trước trước/g,"trước")
+ var x=String(text||"").replace(/^#{1,6}\s+/gm,"").replace(/\/\*[\s\S]*?\*\//g,"")/*markerLo0844*/.replace(/<!--[\s\S]*?-->/g,"")/*khachThuLuan0018b*/.replace(/Việc con hỏi: “[^”]*”\.?\s*/g,"").replace(/\s+([,.!?;:])/g,"$1").replace(/[ 	]{2,}/g," ")/*khachThuLuan0038maiHoa*/.replace(/trước trước/g,"trước")
   .replace(/đường sinh đạo/gi,"đường sức sống").replace(/sinh đạo/gi,"đường sức sống")
   .replace(/đường tâm đạo/gi,"đường tình cảm").replace(/tâm đạo/gi,"đường tình cảm")
   .replace(/trí đạo/gi,"đường suy nghĩ").replace(/gò cái/gi,"phần thịt dưới ngón cái")
@@ -909,6 +909,7 @@ function abCard90Kinh(queObj){/*doiA90*/
   +r.paras.map(function(x){return "<p>"+esc(x)+"</p>";}).join("")+"</section>";
 }
 function renderA(text){
+ text=String(text||"").replace(/\/\*[\s\S]*?\*\//g,"")/*markerLo0844*/.replace(/<!--[\s\S]*?-->/g,"");
  var paras=text.split(/\n+/).map(function(x){return x.trim().replace(/\*\*/g,"").replace(/([?!])\.(?=\s+[A-Z\u00c0-\u1ef8])/g,"$1\u201d").replace(/([?!])\.(?=[\u201d"\s]|$)/g,"$1").replace(/(^|[.!?]\s+)([a-z\u00e0-\u1ef9])/g,function(m,a,b){return a+b.toUpperCase();});})/*kiemKhach0003: chuan dau cau + viet hoa dau cau*/.filter(function(x){return x&&!/Thầy trả lời ngay bằng lời thường|Thầy mở đầu phần luận|Thầy luôn ở đây để đồng hành và giúp con giữ kín/.test(x);});/*kiemKhach1651: go markdown + loc echo chi dan*/
  function isHead(x){return x.length<=48&&!/[.!?…:;]$/.test(x)&&!/^Thầy khuyên con/.test(x);}
  var intro=[],secs=[],cur=null;

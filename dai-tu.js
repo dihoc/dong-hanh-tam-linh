@@ -6630,7 +6630,7 @@ if(!(path===root||path===root+"./"))document.body.insertBefore(top,document.body
 /* xem quẻ: tìm kiếm + nhóm theo việc */
 if(/xem-que(?:\.html)?$/.test(path)){
   var h=document.querySelector("h1");
-  if(h){var s=el('<div><input class="dt-search" type="search" maxlength="80" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+DT.search+'" aria-label="'+DT.search+'"/*tach3TheGioi2212*/ autocomplete="off" data-kk0143="1"></div>');
+  if(h){var s=el('<div><input class="dt-search" type="search" maxlength="80" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+DT.search+'" aria-label="'+DT.search+'" autocomplete="off" data-kk0143="1"></div>');
     h.parentNode.insertBefore(s,h.nextSibling);
     /*kiemKhach2200: tim theo chu trong the viec, co loi bao khi khong thay*/
     var msg=el('<p class="dt-search-msg" aria-live="polite" style="display:none;font-weight:700"></p>');
@@ -6692,7 +6692,7 @@ if(/^\/(baiviet|en\/article|cn\/article)\/(?!index(?:\.html)?$).+(?:\.html)?$/.t
     var box=el('<section class="dt-card"><h2>'+DT.artH+'</h2>'+
       '<p>'+DT.artP+'</p>'+
       '<p><a class="btn" href="'+root+'hoi-thay?hoi='+encodeURIComponent(DT.artPre(title.trim()))+
-      '" style="display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;background:#A33E22;color:#fff;text-decoration:none">'+DT.artBtn+'</a></p></section>');/*tach3TheGioi2212 kiemKhach2122*/
+      '" style="display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;background:#A33E22;color:#fff;text-decoration:none">'+DT.artBtn+'</a></p></section>');/*tach3TheGioi2212 kiemKhach2122 markerLo0844*/
     art.appendChild(box);}
 }
 })();
@@ -6787,7 +6787,7 @@ var T={
   insufficient:"你的点数还不够一次追问。你的问题会保留在这里。",
   busy:"老师正在为很多人看事。请等几分钟再点发送；同一轮重试不会重复扣点。",busyFu:"老师正在为很多人看事，所以这一轮还没有真正为你解答。你的问题老师原样保留在上面。老师还不能确认这一轮是否已扣点，请点“重试这一轮”：系统会用同一个轮次码核对，不新建一轮，也不会为同一轮扣两次点。",retryFu:"重试这一轮",editedFu:"你刚刚改了问题，老师已取消旧问题的重试按钮，没有再发送任何内容。请点“追问老师”确认新问题。",changedAns:"你的账户刚刚换了，老师不在这里显示上一个账户的回答。如果这一轮已扣点，点数扣在发送问题的账户上；请重新登录那个账户再接着问，你的问题还完整保留在这里。",loginNoSave:"<b>登录后才能追问。</b>你已开启不保存，所以老师没有保留这个问题；登录后请在本页重新写下问题。新客人赠送 30 点。",
   ctxPre:"我刚看完这个结果，请沿着同一脉继续为我解说： "}}[lang];
-function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function esc(t){return String(t||"").replace(/\/\*[\s\S]*?\*\//g,"")/*markerLo0844*/.replace(/<!--[\s\S]*?-->/g,"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function token(){try{return localStorage.getItem("dhtl_session")||"";}catch(e){return"";}}
 function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKhach1222-1038*/,"end my life","want to die","do not want to live","don't want to live","hurt myself","harm myself","suicide","hang myself","jump off","slit my wrist","cut my wrist","take poison","end it all","自杀","结束自己的生命",/*riengTu0919*/"不想活","伤害自己","自残","轻生","想死","tự tử","tự sát","tự vẫn","làm hại mình","tự hại"].some(function(w){return raw.indexOf(w)>=0;}))return true;var s=raw.replace(/từ từ/g,"dan dan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");return /(^|\s)(muon|dinh|sap)\s+tu\s+tu(\s|$|[.,!?])/.test(s)||s.trim()==="tu tu"||["tu sat","lam hai minh","muon chet","khong muon song","ket lieu","treo co","nhay lau","uong thuoc doc","rach tay","cat tay","ket thuc cuoc doi","giet minh"].some(function(w){return s.indexOf(w)>=0;});}
 

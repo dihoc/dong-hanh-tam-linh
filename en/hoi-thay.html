@@ -329,7 +329,7 @@ function addMsg(role,text,old){
   const d=document.createElement("div");
   d.className="msg "+(role==="user"?"user":"teacher")+(old?" old":"");
   /*kiemKhach1655: loi thay go markdown ** va # dau dong (lich su cu lan moi), loi khach giu nguyen*/
-  d.textContent=role==="user"?text:String(text==null?"":text).replace(/\*\*/g,"").replace(/^#{1,6}\s+/gm,"");log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+  d.textContent=role==="user"?text:String(text==null?"":text).replace(/\/\*[\s\S]*?\*\//g,"")/*markerLo0844*/.replace(/<!--[\s\S]*?-->/g,"").replace(/\*\*/g,"").replace(/^#{1,6}\s+/gm,"");log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
 }
 let teacherAudio=null,lastSpoken="",audioUnlocked=false,speaking=false,playSettle=null,chunkCache=new Map();
 function unlockAudio(){
