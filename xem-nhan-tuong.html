@@ -276,7 +276,7 @@ function dhSach95Mat(s){return String(s||"").replace(/\/\*[\s\S]*?\*\//g," ").re
 function dhGiay95Mat(t){
  var seg=String(t||"").split("Việc con đang cân nhắc:").pop();
  var head="(?:giấy chứng nhận|giấy đăng ký|giấy công bố|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng dự toán|bảng kê|bản kê|bảng báo giá|bản báo giá|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
- var re=new RegExp(head+"(?:(?:\\s+[-–])?\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:[-–][0-9A-Za-zÀ-ỹ]+)*){0,12}"/*khachThuLuan0058giay*/,"gi");
+ var re=new RegExp(head+"(?:(?:\\s+[-–])?\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:[-–][0-9A-Za-zÀ-ỹ]+)*){0,18}"/*khachThuLuan0058giay*//*khachThuLuan1038nhanTuong giay*/,"gi");
  var out=[],m;
  while((m=re.exec(seg))!==null){
   var g=dhSach95Mat(m[0]).replace(/\s+(?:rồi|trước|để|kèm|ghi).*$/,"").trim();
@@ -393,7 +393,7 @@ function dhNet95Mat(kind,reading){/*khachThuLuan2018chiTay*/
  var out=[];
  texts.forEach(function(t){
   String(t).split(/(?<=[.!?])\s+/).forEach(function(sn){
-   if(out.length>=3)return;
+   if(out.length>=4)return;/*khachThuLuan1038nhanTuong net4*/
    var clause=sn.split(/,?\s*(?:cho thấy|chứng tỏ|thể hiện|phản ánh|là dấu hiệu|đây là nét|biểu hiện cho|, con là người|, con có)\b/i)[0];
    clause=dhSach95Mat(clause)
     .replace(/^(căn cứ vào|dựa trên|nhìn tổng thể,?|nhìn vào|theo ảnh con gửi,?)\s+/i,"")
