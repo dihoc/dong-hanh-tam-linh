@@ -644,8 +644,8 @@ let fuPendingRef=null;
 /*xinXamTren95_0625: the xin xam Quan Am tat dinh phia trang cho duong A/B tien tieng Viet - giay trich nguyen van dung ten o dieu kien/dau dung/dau sai/viec/cau hoi (x5, cam bia bang thu chi), ten khach/viec/ben kia/han neo than, tich que soi dung ca tu hinh/nghia rieng cua la xam + hang + mot dong tho, loc gan tam ly/thuat ngu/marker/san khau (rot tra, cao nhan ngoai tho/y chung goc, quy du phong 3 thang lech calc), echo khong cat, mot chot nhat quan the/than, dieu kien so moi nhat quan ca B, moc nhan tien chi khi dieu kien doi chot xay ra, assert render cam khuon loi; chi logic luan, khong dung bo cuc trang chu chot; than may chu generic bo han o duong nay, worker cho quyen repo*/
 function dhSachX95(s){return String(s||"").replace(/\/\*[\s\S]*?\*\//g," ").replace(/\b(?:khachThuLuan|kiemKhach|doi[A-E])\w*/g," ").replace(/\s+/g," ").trim();}
 function dhGiayX95(t){
- var head="(?:giấy chứng nhận|giấy đăng ký|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng dự toán|bảng kê|bản kê|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
- var re=new RegExp(head+"(?:\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+){0,12}","gi");
+ var head="(?:giấy chứng nhận|giấy đăng ký|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng báo giá|bảng dự toán|bảng kê|bản kê|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
+ var re=new RegExp(head+"(?:(?:\\s+-\\s+|\\s+)(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:-[0-9A-Za-zÀ-ỹ]+)*){0,12}","gi");/*khachThuLuan0618giay*/
  var out=[],m;
  while((m=re.exec(String(t||"")))!==null){
   var g=dhSachX95(m[0]).replace(/\s+(?:rồi|trước|để|kèm|ghi).*$/,"").trim();
@@ -765,6 +765,7 @@ function dhTheXam95(story,stick){
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(t.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
  var ben=((t.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
+ var _benTen=(ben!=="phía bên kia")?((t.match(new RegExp(ben+"\\s+(?:con là\\s+|là\\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)(?=(?:\\s+(?:rủ|chưa|cần|hứa)|,|\\.))","i"))||["",""])[1]):"";if(_benTen)ben=ben+" "+_benTen;/*khachThuLuan0618giay*/
  var han="";var dates=[...t.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];
  for(var i=0;i<dates.length;i++){var pre=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
   if(/trả lời|trước|hạn|chốt|quyết|ký|nộp|hẹn/i.test(pre)&&!/ngày sinh|sinh ngày/i.test(pre)){han=dates[i][1];break;}}
