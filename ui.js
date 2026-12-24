@@ -467,3 +467,37 @@ sc.defer=true;
 (document.body||document.head).appendChild(sc);
 }catch(e){}})();
 /*admin0639*/
+
+/*raSoat1826: doc tiep do dang - chi trang bai /baiviet/*.html, luu tren may khach*/
+(function(){try{
+var p=location.pathname;
+if(!/^\/baiviet\/[^\/]+\.html$/.test(p))return;
+var href=p.split('/').pop();
+var title=(document.querySelector('h1')||{}).textContent||document.title;
+title=String(title).trim().slice(0,180);
+function save(pct){
+ try{
+  if(pct>=92){
+   var done=JSON.parse(localStorage.getItem('dhtl_da_doc')||'{}');
+   done[href]=1;localStorage.setItem('dhtl_da_doc',JSON.stringify(done));
+   var cur=JSON.parse(localStorage.getItem('dhtl_doc_tiep')||'null');
+   if(cur&&cur.h===href)localStorage.removeItem('dhtl_doc_tiep');
+  }else{
+   localStorage.setItem('dhtl_doc_tiep',JSON.stringify({h:href,a:title,pct:pct,at:Date.now()}));
+  }
+ }catch(e){}
+}
+var last=0;
+function onScroll(){
+ var now=Date.now();if(now-last<800)return;last=now;
+ var max=document.documentElement.scrollHeight-innerHeight;
+ var pct=max>0?Math.round(scrollY/max*100):0;
+ if(pct>=3)save(pct);
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('pagehide',function(){
+ var max=document.documentElement.scrollHeight-innerHeight;
+ var pct=max>0?Math.round(scrollY/max*100):0;
+ if(pct>=3)save(pct);
+});
+}catch(e){}})();
