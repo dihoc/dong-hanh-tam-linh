@@ -125,7 +125,7 @@ a.guide,a.card{text-decoration:none}.guide h3,.card h3{color:var(--ink)}div.bloc
 <div id="dlDanhSach"></div>
 <button class="btn" id="dlTaiVe" type="button" style="background:#fffdf6;color:#8c2f22;border:1.5px solid #8c2f22">下载这台设备上的数据副本</button>
 <button class="btn" id="dlXoaChon" type="button" disabled>先选想删除的部分</button><!--kiemKhach0509: chua chon thi nut tat-->
-<div id="dlXacNhan" hidden style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
+<div id="dlXacNhan" hidden tabindex="-1" role="group" aria-label="删除前请再确认" data-kk0923="1" style="border:1.5px solid #c0392b;background:#fdf1ef;color:#2b2118;border-radius:16px;padding:18px;margin-top:16px">
 <b>删除前请再确认。</b>
 <p id="dlXacNhanChu"></p>
 <p>删除后老师恢复不了。重新打开页面也看不到已删部分了。</p>
@@ -198,10 +198,10 @@ document.getElementById('dlXoaChon').onclick=function(){
   chon.map(function(n){return n.ten.toLowerCase()}).join('; ')+
   '。你的点数和账户完整保留。';/*kiemKhach0643*/
  choXoa1658=chon.map(function(n){return n.id});/*kiemKhach1658*/
- xacNhan.hidden=false;
+ xacNhan.hidden=false;xacNhan.focus({preventScroll:true});/*kiemKhach1224-0923*/
  xacNhan.scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('dlThoi').onclick=function(){
- choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;bao.textContent='老师为你原样保留。'};
+ choXoa1658=null;/*kiemKhach1658*/xacNhan.hidden=true;document.getElementById('dlXoaChon').focus({preventScroll:true});bao.textContent='老师为你原样保留。'};
 document.getElementById('dlXoaThat').onclick=function(){
  var chon=choXoa1658?NHOM.filter(function(n){return choXoa1658.indexOf(n.id)>=0}):[];/*kiemKhach1658: khong xoa phan chua xac nhan*/
  choXoa1658=null;if(!chon.length){xacNhan.hidden=true;bao.textContent='请选择想删除的部分，再看一遍确认。老师什么都还没删。';return}
