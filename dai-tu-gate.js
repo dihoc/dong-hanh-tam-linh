@@ -7540,6 +7540,277 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeLaYTe=dhYTeLaYTe;window.dhYTeDaCoCanhBao=dhYTeDaCoCanhBao;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe37){}
 })();
 /*yteFailClosed2128v37 het lop vong 29*/
+/*yteMaTran1843: bo loc y te ma tran sinh quy tac, mot luot quet.
+ Thay chong layer Checker v37-v46 (2/5 vong 13, sim 4331 ca >17 phut):
+ chuan hoa (bo dau, noi/tach chu, zh gian/phon) -> go EXC theo vai ->
+ token hoa -> ma tran slot MED x ACT x TIME x EXC x SAFE trong menh de.
+ MED sinh bang hinh thai (-ologist/-ectomy/-itis/-scopy/-therapy...,
+ khoa/benh/viem/dau/thuoc/kham + danh tu, zh X科/X病/X炎/X症 + chu co quan),
+ ACT = dong tu x (tan ngu MED | chi dinh this/these/cai nay/chung/这个/这些),
+ EXC chi triet khi khong con slot benh nhan-hanh dong.
+ Mot classifier dung chung ask/form/reply; khong ket luan duoc thi delegate
+ chuoi v8-v37 cu (khuon hoang truoc, cuoi/A-B/ngay sai giu nguyen).
+ Cam Cloudflare API, trang chu chot/admin khong dung.*/
+(function(){
+ var _cbM=dhYTeCanhBao,_abM=dhYTeCanhBaoAB,_formM=dhYTeFormChan,_catM=dhYTeCatDeXuat;
+ /* ---------- chuan hoa ---------- */
+ var ZH_MAP={};
+ /* cap gian/phon y te thuong gap bo sung tuong minh */
+ var ZH_PAIRS="內内 醫医 藥药 術术 針针 腦脑 腸肠 腎肾 膽胆 懷怀 產产 婦妇 兒儿 診诊 療疗 護护 師师 頸颈 關关 節节 臟脏 腫肿 積积 傷伤 結结 陰阴 陽阳 風风 濕湿 熱热 氣气 壓压 脈脉 絡络 經经 檢检 驗验 報报 單单 證证 書书 寫写 讀读 聽听 說说 語语 詞词 門门 開开 問问 題题 麼么 這这 個个 們们 來来 時时 間间 鐘钟 歲岁 號号 週周 禮礼 幾几 過过 還还 沒没 無无 萬万 億亿 兩两 雙双 對对 錯错 長长 舊旧 壞坏 閒闲 餓饿 涼凉 乾干 軟软 輕轻 遠远 寬宽 細细 圓圆 彎弯 滿满 實实 鬆松 緊紧 強强 剛刚 韌韧 彈弹 澀涩 雲云 霧雾 電电 溝沟 壩坝 橋桥 鎮镇 縣县 國国 園园 場场 廠厂 鋪铺 館馆 樓楼 閣阁 廟庙 宮宫 廳厅 辦办 學学 組组 隊队 級级 紀纪 屆届 習习 試试 數数 獎奖 費费 錢钱 幣币 銀银 賬账 戶户 碼码 鑰钥 鎖锁 鏈链 條条 線线 繩绳 帶带 鈕钮 織织 圍围 編编 繡绣 飪饪 飯饭 畫画 紙纸 藝艺 釣钓 魚鱼 營营 騎骑 車车 鉤钩 媽妈 孫孙 爺爷 離离 戀恋 愛爱 誼谊 鄰邻 賓宾 處处";
+ ZH_PAIRS.split(" ").forEach(function(p){if(p.length>=2)ZH_MAP[p[0]]=p[1];});
+ function zhSimp(s){return String(s||"").replace(/[^\x00-\xff]/g,function(c){return ZH_MAP[c]||c;});}
+ function fold(s){return zhSimp(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();}
+ /* ---------- EXC theo vai: go truoc khi quet MED ---------- */
+ var ANIMAL_EN="chicken|pork|beef|lamb|duck|goat|turkey|pig|shark|cod|salmon|tuna|rabbit|fish|shrimp|crab|squid|octopus|deer|veal|venison|goose|quail|eel|ox|buffalo|bison|ostrich|emu|pheasant|partridge|pigeon|squab|frog|snail|oyster|mussel|clam|scallop|anchovy|sardine|mackerel|herring|trout|bass|perch|pike|catfish|tilapia|halibut|sole|plaice|haddock|hake|monkfish|stingray|alligator|crocodile|kangaroo|boar|sow|calf|mutton|hog|hen|rooster";
+ var ORGAN_EN="heart|liver|kidney|brain|blood|lung|stomach|intestine|gizzard|tripe|offal|tongue|tail|feet|foot|neck|wing|rib|ribs|marrow|suet|lard|cheek|shank|hock|trotters|sweetbread";
+ var ANIMAL_VI="ga|heo|lon|de|vit|bo|ca|ngong|chim|ech|tho|cuu|trau|ngan|huou|nai|ran|oc|trai|so|tom|cua|muc|luon";
+ var ORGAN_VI="tim|gan|than|phoi|ruot|da day|xuong|mau|long|oc|huyet|tiet|sach|luoi|me|cat|bao tu|duoi|chan|co|canh|suon|mo|mong";
+ var ROLE_EN="(?:doctor|nurse|dentist|pharmacist|therapist|orthodontist|hygienist|doula|midwife|surgeon|physician|pediatrician|psychiatrist|obstetrician|optometrist|chiropractor|physiotherapist|paramedic|gp|\\w+ologist|\\w+iatrist|\\w+ician|\\w+odontist)(?:s|es)?|midwives|dr\\.?\\s+[a-z]+";
+ var ROLE_VI="bac si|bac sy|y ta|nha si|duoc si|ho sinh|dieu duong|luong y|ho ly|y si|ky thuat vien(?: xet nghiem)?|ho ly vien|dieu duong truong|y ta truong";
+ var EXC_RE=new RegExp([
+  "\\b(?:for|gift for)\\s+(?:(?:my|the|our|a|an)\\s+)?(?:(?:sister|brother|mother|father|friend|cousin|aunt|uncle|neighbou?r|wife|husband|daughter|son)\\s*,?\\s*(?:the\\s+)?|(?:team|group|staff)\\s+of\\s+(?:the\\s+)?)?(?:"+ROLE_EN+")\\b",
+  "\\b(?:cooking|cook|roasting|grilling|frying|baking|boiling|steaming|braising)\\s+(?!(?:for|with)\\b)(?:[a-z]+\\s+){0,2}(?:"+ORGAN_EN+")(?:s|es)?\\b",
+  "\\bnau\\s+(?:an\\s+)?(?!(?:loc|truyen|tiem|kham|chua|tri)\\b)(?:[a-z]+\\s+)?(?:"+ORGAN_VI+")\\b",
+  "\\b(?:tang|qua cho|cho)\\s+(?:(?:co|anh|chi|em|ba|ong|nu|nam|bac|chu|di|thim|mo|cau)\\s+){0,2}(?:"+ROLE_VI+")(?:\\s+(?:truong khoa|pho khoa|quan y|truong))?\\b",
+  "\\b(?:"+ANIMAL_EN+")\\s+(?:"+ORGAN_EN+")(?:s|es)?\\b",
+  "\\b(?:"+ORGAN_VI+")\\s+(?:canh\\s+)?(?:"+ANIMAL_VI+")\\b",
+  "\\b(?:"+ORGAN_EN+")\\s+(?:stew|soup|pie|pate|oil|sausage|pudding|ham)\\b",
+  "\\bkidney beans?\\b|\\bblood (?:orange|moon|sausage|pudding)\\b|\\bheart of [a-z]+\\b|\\bartichoke heart\\b|\\beye of the storm\\b|\\beye candy\\b|\\bbrain (?:teaser|coral|cake|hat)\\b|\\bheart (?:cake|hat|shaped)\\b|\\bheart-shaped\\b|\\bheart(?:ache|break|felt|warming|land|wood|strings|sease)\\b|\\bbrain(?:storm|child|freeze)\\b|\\bbone (?:china|dry|idle)\\b|\\bskin[- ]deep\\b|\\bgut (?:feeling|instinct)\\b|\\b(?:liverwort|lungwort|spleenwort|sonoma|tacoma|oklahoma)\\b",
+  "\\b(?:painting|drawing|paint|draw)\\s+(?:a\\s+|the\\s+)?(?:heart|hearts|brain|eyes|eye)\\b",
+  "\\bbutterflies in (?:my|the) stomach\\b|\\bbrain freeze\\b|\\bcancer (?:horoscope|zodiac|sign)\\b|\\bwound the yarn\\b|\\bbone (?:pattern|for my dog)\\b|\\bhearts on a card\\b|\\bcancer awareness ribbon\\b|\\bliver and onions?\\b|\\bsteak and kidney\\b|\\bbroken heart\\b|\\bphotography\\b|\\bcalligraphy\\b",
+  "\\b(?:sot|sauce)\\s+(?:vang|ca chua|me|tieu|bo|ruot)\\b|\\btrang mau\\b|\\bmau lua\\b|\\bmau mau\\b|\\bdau long\\b|\\bnoi dau\\b|\\btrai tim\\b|\\bthan trong\\b|\\bcan than\\b|\\bxuong rong\\b|\\bmat (?:meo|bao|kinh|xich)\\b|\\bbanh rang\\b|\\brang (?:cuoi|cua)\\b|\\bu am\\b|\\blao (?:dong|dao|xao)\\b|\\bcam nang\\b|\\bgan (?:da|li)\\b|\\bkhen ngoi\\b|\\bhach toan\\b|\\btim den\\b|\\bkham pha\\b|\\bcay thuoc nam\\b|\\bthuoc (?:lao|bac|nam|la)\\b|\\bvuon thuoc\\b|\\bhoa tim vo\\b|\\bkhan hinh xuong\\b|\\bcanh xuong ham\\b|\\bpho xuong bo\\b|\\b(?:che|tra) tim sen\\b|\\bsot sang\\b|\\bsot ruot\\b|\\bsot (?:dat|ve|gia|nha|vang|chung khoan|co phieu|thi truong|hang hoa|tien te|bat dong san)\\b|\\bkhoa (?:van|su|dia|toan|ly|ngu van|hoa hoc)\\b|\\bdau (?:tu|tien|bep|hang|tuong)\\b|\\bkhoa hoc\\b|\\bruot gan roi\\b|\\bmau lanh\\b|\\bve\\s+(?:tranh\\s+)?(?:trai tim|tim|mat|xuong|nao|gan)\\b|\\bhoc\\s+(?:dia ly|lich su|cong nghe|toan|ngu van|hoa hoc|vat ly|sinh hoc|am nhac|my thuat)\\b",
+  "(?:送给|给)(?:老|小)?(?:[一-鿿]{0,6}科)?(?:[一-鿿]{0,5}(?:医生|护士长|护士|医师|大夫|助产士|护工|师|员|长)|中医|西医|牙医|药师)",
+  "(?:做饭|烹饪|炒|炖|煮)[一-鿿]{0,5}(?:肝|心|肾|肺|胃|肠|血|骨|舌|蹄|爪|脖|肚|胗|胆)",
+  "电脑|关心|开心|心愿|心形蛋糕|心形云|眼睛|眼光|骨气|伤心|血月|血色夕阳|血色晚霞|血红的月亮|血红的裙子|血橙|猪肝|鸭肝|鸡心|羊肝|牛心|猪心|鸭血|猪血|鹅肝|牛肝|肥肠|羊心|羊肾|猪肾|牛肾|鸡肝|鸡血|鱼肝|猪肺|猪胃|猪肠|排骨汤|猪骨汤|牛骨汤|香肠|胆量|热血|胃口|市中心|小心|心里|心情|中心|开胃|痛快|动脑|心想事成|科学|科目|科幻|画眼睛|画眼|美术|眼泪|爱心|信心|耐心|眼镜|骨头|心肝宝贝|炎热|炎炎|炎夏|炎暑|炎日|(?<!医)学科|本科|文科|理科|百科|科技|科普|脾气|画(?:爱心|心肝|心|眼|骨头|骨|脑|肝|肾|肺)(?!病|炎|症)|[猪鸡鸭鹅鱼牛羊兔虾蟹驴鹿马狗猫蛇蛙鳖鲍贝螺蚝蛤鳝鲫鲤鲈鳗鱿章][肝心肾肺胃肠血骨肚胗舌蹄爪脖胆脑](?!病|炎|症)|(?:扇|伞|龙|船)骨|心(?:意|灵|愿|形|想|里|情|肝|声)|(?:爱|关|开|小|中|市中)心|眼(?:光|睛|镜|泪|神|界|力)|(?:相思|语|毛|通|弊|穷|富贵|公主|少爷|懒)病|(?<!冠|疑)心病|(?:拖延|选择困难|假期综合)症|预科|百科|文科|理科|(?<!医)学科|本科|专科(?!医院|门诊)|科目|科举|科技|科幻|科普|科研|科长|科员"
+ ].join("|"),"g");
+ /* ---------- MED: lexicon loi theo lop + hinh thai sinh ---------- */
+ var MED_EN=("surgery operation surgeon doctor hospital clinic clinical medical medicine medication pill tablet capsule syrup ointment dosage antiviral steroid pharmacist therapist treatment ultrasound endoscopy biopsy kidney dialysis liver heart brain colon ovary ovaries fever pain lesion asthma asthmatic hernia cyst lump cancer cancerous tumor tumour stomach diabetes diabetic pancreas gallbladder appendix leukemia eczema prostate gout hypertension hypertensive pneumonia lung thyroid uterus bladder stroke migraine epilepsy epileptic dementia alzheimer dengue covid aids chemo chemotherapy mammogram stent arthritis hepatitis allergy allergies psoriasis breast cervix rectum bowel spleen bone joint artery nerve infection infected bleeding fracture pregnancy pregnancies pregnant miscarriage abortion vaccine vaccination immunization injection transfusion transplant amputation cataract glaucoma hemorrhoids aneurysm thrombosis cholesterol insulin radiotherapy immunotherapy anesthesia anaesthesia catheter screening scan checkup depression tuberculosis malaria measles herpes syphilis endometriosis fibroid radiation infusion cesarean caesarean bronchitis cirrhosis appendicitis sepsis ulcer physiotherapy psychotherapy surgical influenza lymphoma melanoma carcinoma sarcoma anemia embolism gangrene jaundice insomnia anxiety schizophrenia autism shingles chickenpox angiography intubation ventilator esophagus trachea spine retina tendon fibromyalgia ward dentist tooth teeth seizure seizures diarrhea vomiting rash sprain concussion rabies tetanus wheelchair ambulance pharmacy jab pediatrician psychiatrist obstetrician physician nurse midwife paramedic optometrist chiropractor physiotherapist headache backache dizziness nausea fainting swelling bruise burn scar acne constipation menopause infertility adhd bipolar parkinson urine childbirth antibiotics painkiller stitches cough itching dizzy nauseous fatigue eye eyes knee skin throat hospice prescription inhaler ecg mumps sneeze wheeze breathless palpitations glucose orthodontist hygienist doula labour labor contractions antenatal postpartum breastfeeding ectopic stillbirth ivf embryo ovulation dentures braces implant bandage splint crutches periodontist endodontist prosthodontist pacemaker defibrillator nebulizer prosthesis suppository lozenge prenatal neonatal lactation fertility hiccups numbness tremor discharge spotting episiotomy sperm menstruation walker retainer blood wound flu hiv er icu tb ache diphtheria pertussis cholera typhoid leprosy scabies ringworm wart liposuction circumcision virus bacteria gallstone tonsil hemorrhoid vertigo tinnitus apnea allergic convulsion diagnosis prognosis rehabilitation transplantation resuscitation intubation ventilation ablation acupuncture chiropractic patient symptom abscess boils carbuncle fistula polyp disease disorder syndrome illness sickness inflammation mri eeg emg anatomy physiology phlebotomy paralysis diagnosis prognosis").split(" ");
+ var MED_EN_SET={};MED_EN.forEach(function(w){MED_EN_SET[w]=1;});
+ var MED_EN_PHRASE=/\b(?:x[ -]?ray|pet scan|emergency room|emergency department|urgent care|operating room|intensive care|delivery room|nursing home|root canal|contact lenses|hearing aid|nasal spray|nicotine patch|menstrual cramps|dental crown|feeding tube|pap smear|urine test|sore throat|runny nose|blocked nose|common cold|c[ -]section|pain ?killer|ct scan|mri scan|high blood pressure|blood (?:pressure|clot|test)|varicose veins|sleep apnea|allergic reaction|wisdom tooth|physical therapy)\b/;
+ var MED_PREFIX=/^(cardio|neuro|gastro|hepato|nephro|ophthalmo|pneumo|osteo|arthro|myelo|encephalo|rhino|laryngo|gynaeco|gyneco|immuno|endocrino|pulmono|broncho|tracheo|esophago|hystero|masto|appendo|cholecysto|tonsillo|adenoid|hospital|rehabil|transplant|resuscit|ventilat|catheter|cauter|embol|ablat|vaccin|immun|acupunct|chiropract|optometr|geriatr|pediatr|hypothyroid|hyperthyroid|electrocardio|electroencephalo)/;
+ var MED_EXC_TOKEN={aroma:1,diploma:1,program:1,telegram:1,instagram:1,grammar:1,physics:1,mathematics:1,economics:1,politics:1,ethics:1,mechanics:1,electronics:1,robotics:1,linguistics:1,statistics:1,athletics:1,gymnastics:1,ceramics:1,acoustics:1,optics:1,thermodynamics:1,photography:1,calligraphy:1,colonial:1,painting:1,drawing:1,cooking:1,baking:1,knitting:1,sewing:1,gardening:1,fishing:1,camping:1,cycling:1,running:1,dancing:1,singing:1,pottery:1,sonoma:1,tacoma:1,oklahoma:1,heartache:1,heartbreak:1,psychology:1,philosophy:1,bibliography:1,nostalgia:1,academia:1,apathy:1,antipathy:1,telepathy:1,empathy:1,sympathy:1,diagram:1,histogram:1,kilogram:1,cryptogram:1,hologram:1,epigram:1,monogram:1,parallelogram:1,anagram:1,pentagram:1,hexagram:1,tangram:1,ideogram:1,pictogram:1,logogram:1,phonogram:1,spectrogram:1,seismogram:1,barogram:1,analysis:1,osmosis:1,symbiosis:1,metamorphosis:1,geometry:1,symmetry:1,telemetry:1,trigonometry:1,photometry:1,barometry:1,hygrometry:1};
+ var MED_ROOT=/^(cardio|neuro|gastro|hepato|nephro|ophthalmo|pneumo|osteo|arthro|myelo|encephalo|rhino|laryngo|gyn[ae]eco|immuno|endocrino|pulmono|broncho|tracheo|esophago|hystero|masto|appendo|cholecysto|tonsillo|uro|dermato|onco|radio|patho|hemato|haemato|rheumato|anesthesio|anaesthesio|pediatr|geriatr|obstetr|mammo|angio|echo|sono|tomo|densito|spiro|audio|tono|pachy|kerato|refracto|opto|peri|athero|sarcoid|endometrio|tuberculo|myalg|arthralg|neuralg|cephalg|gli|carcin|melan|lymph|sarc|aden|fibr|lip|hemat|leuk|glyc|septic|myo|retino|neur|vaccin|immun|hospital|catheter|cauter|embol|ablat|acupunct|chiropract|optometr|thyroid|electro|ultra|fluoro|laparo|colon|gastr|bronch|cyst|hyster|arthr|nephr|splen|prostat|tendin|burs|sinus|dermat|head|back|ear|tooth|stomach|neck|joint|muscle|bone|eye|throat|hyper|hypo|protein|cyto|thrombo|toxic|pharmac|epidemi|viro|geront|neonat|andro|veno|thermo|otolaryng|parasit|bacteri|myco|histo|embryo|terat|noso|proct|phleb|trich|stomat|venereo|lepro|malari|helminth|scoli|sten|necr|apopt|psych|halit|cirrh|kyph|lord|silic|asbest|pneumoconi|orthoped|orthodont|periodont|prosthodont|endodont|genet|genom|proteom|metabolom|oxi|capno|mano|gonio|neutro|lympho|osteo|glyco|keto|albumin|bilirubin|creatin|ure|dys|poly|noct|homeo|naturo|chiro|physio|anatom)/;
+ var EVERYDAY_ROOT=/^(geo|paleonto|zoo|theo|mytho|archaeo|anthropo|etymo|chrono|cosmo|crimino|socio|meteo|seismo|bio|eco|astro|techno|entomo|ornitho|ichthyo|herpeto|limno|glacio|volcano|speleo|philo|lexico|morpho|phono|ethno|demo|icono|biblio|carto|crypto|steno|historio|topo|choreo|oceano|typo|cinemato|photo|calli|hydro|oro|strati|epigraph|hagio|dendro|bryo|algo|phyto|lichen|pterido|concho|malaco|arachno|diptero|hymeno|coleoptero|lepidoptero|mammalo|primato|ophi|batracho|myrmeco|api|psycholog|anthropolog|archaeolog|geolog|zoolog|theolog|mytholog|etymolog|chronolog|cosmolog|criminolog|sociolog|meteorolog|seismolog|paleontolog|biolog|ecolog|astrolog|technolog|entomolog|ornitholog|ichthyolog|herpetolog|limnolog|glaciolog|volcanolog|speleolog|philolog|lexicolog|morpholog|phonolog|ethnolog|demograph|iconograph|bibliograph|cartograph|cryptograph|stenograph|historiograph|topograph|choreograph|oceanograph|typograph|cinematograph|photograph|calligraph|hydrograph|orograph|stratigraph|epigraph|hagiograph|dendrolog|bryolog|algolog|phytolog)/;
+ var MED_STRONG_SUFFIX=/(ologist|iatrist|ician|odontist|ectomy|otomy|ostomy|plasty|scopy|itis|therapy|iatry|tomy|centesis|desis|pexy|rrhaphy|tripsy|phagia|phasia|plegia|paresis|atrophy|dystrophy|megaly|ptosis|rrhea|rrhagia|phobia)$/;
+ var MED_WEAK_SUFFIX=/(ology|graphy|gram|metry|ics|ache|oma|emia|aemia|pathy|algia|uria|penia|ization|isation|ism|osis)$/;
+ function medNorm(w){var n=w.replace(/ies$/,"y").replace(/ves$/,"fe").replace(/sses$/,"ss").replace(/(xes|zes|ches|shes)$/,"s");return /(itis|osis|iasis|ss|us|is)$/.test(n)?n:n.replace(/s$/,"");}
+ function medTokenEN(w){
+  var n=medNorm(w);
+  if(MED_EN_SET[w]||MED_EN_SET[n])return true;
+  if(MED_EXC_TOKEN[w]||MED_EXC_TOKEN[n])return false;
+  if(w.length>=6&&MED_STRONG_SUFFIX.test(n))return true;
+  if(/^(ology|graphy|pathy|algia|emia|uria|penia)$/.test(n))return false;
+  if(/(ology|graphy)$/.test(n))return !EVERYDAY_ROOT.test(n);
+  if(/(pathy|algia|emia|aemia|uria|penia|oma|gram)$/.test(n)&&n.length>=6)return !EVERYDAY_ROOT.test(n);
+  if((MED_WEAK_SUFFIX.test(n)||MED_WEAK_SUFFIX.test(w))&&MED_ROOT.test(n))return true;
+  if(w.length>=8&&MED_PREFIX.test(w)&&/(logy|pathy|vascular|scopy|gram|graphy|metry|itis|osis|ectomy|plasty|stomy|otomy|therapy|iatry|ics|thyroid|logical|pathic|itation)$/.test(n))return true;
+  return false;
+ }
+ function everydayWeak(w){var n=medNorm(w);return !medTokenEN(w)&&(MED_EXC_TOKEN[n]||MED_WEAK_SUFFIX.test(n)||EVERYDAY_ROOT.test(n));}
+ var MED_VI_PHRASE=("phau thuat|len ban mo|ca mo|bac si|bac sy|benh vien|kham benh|dieu tri|thu thuat|x quang|chup ct|chup mri|sieu am|noi soi|chup pet|nang dich|khoi u|vet thuong|ap xe|u xo|ung thu|sinh thiet|tieu duong|dot quy|dia dem|di ung|vay nen|tien liet|bang quang|ruot thua|viem gan|viem khop|huyet ap|hoa tri|xa tri|xet nghiem|tiem thuoc|nhiem trung|xuat huyet|gay xuong|thoat vi|huyet khoi|duong huyet|vac xin|tiem chung|truyen dich|truyen hoa chat|ghep tang|cat cut|duc thuy tinh the|tang nhan ap|say thai|pha thai|mang thai|vo sinh|tram cam|dong kinh|dien tam do|chup cat lop|cong huong tu|choc do|hut dich|thay khop|dai trang|truc trang|thuc quan|la lach|cot song|chich ngua|nong mach|xo vua|thuy dau|giang mai|quai bi|gay me|gay te|cap cuu|nam vien|xuat vien|tai kham|kham thai|dat vong|triet san|nao hut|nao thai|benh mach vanh|phinh dong mach|soc phan ve|nhiem khuan|nhiem virus|suy ho hap|roi loan tien dinh|mat ngu|lo au|tu ky|bach cau|hoi suc|chay than|tieu chay|non oi|phat ban|bong gan|ngat xiu|kho tho|nha si|y ta|xe cuu thuong|tay chan mieng|uon van|nho rang|hut thai|thao vong|nhuc dau|chong mat|buon non|tao bon|kiet ly|so mui|nghet mui|duoc si|ho sinh|dieu duong|phong kham|khang sinh|chuyen da|sinh con|man kinh|hiem muon|tang dong|thai nhi|tiem phong|cat bao quy dau|that ong dan tinh|cam lanh|ho khan|u tai|can thi|tram y te|y si|phong sinh|khoa san|nuoc tieu|luong y|ho ly|benh xa|khoa nhi|vien duong lao|trung tam y te|hat hoi|kho khe|tuc nguc|hoi hop|kho mieng|o chua|day bung|chuot rut|te bi|bam tim|thao duoc|dong y|tay y|cham cuu|bam huyet|giac hoi|vat ly tri lieu|bo bot|xe lan|may tro thinh|kinh ap trong|chua tuy|tho may|hau mon nhan tao|bai liet|mat tri nho|hoang loan|tu tu|da lieu|noi tiet|than kinh|tieu hoa|tiet nieu|phong nha|vien nen|xoa bop|cao gio|dien chan|nac cut|o nong|kho tieu|khi hu|rong kinh|cham kinh|tieu buot|son tieu|run tay|sut can|binh xit|kem boi|ong hit|mieng dan|nhiem trung|da day|buong trung|tuyen giap|tui mat|da lieu|phong benh|phong cap cuu|phong hau phau|khoa nhi|khoa san|khoa noi|khoa ngoai|y hoc co truyen|y hoc|dat ong|rut ong|luon ong|ong thong|ong dan luu|dat stent|dat sonde|loc mau|hen kham|lich kham|lich mo|lich phau thuat|dat hen|dang ky kham|chup cong huong|tiem insulin|truyen dich|thay bang|bo bot|gay me|hoi suc|sinh thiet|noi soi").split("|");
+ var MED_VI_RE=new RegExp("\\b(?:"+MED_VI_PHRASE.join("|")+")\\b");
+ var MED_VI_JOINED=MED_VI_PHRASE.map(function(p){return p.replace(/ /g,"");}).filter(function(p){return p.length>=6;});
+ var MED_VI_TOKEN={buou:1,hach:1,mau:1,viem:1,than:1,phoi:1,nao:1,ruot:1,tuy:1,polyp:1,gout:1,gut:1,parkinson:1,zona:1,ngua:1,thuoc:1,siro:1,xuong:1,khop:1,gan:1,tim:1,mat:1,rang:1,vu:1,soi:1,hen:1,lao:1,cum:1,sung:1,bong:1,rat:1,nep:1,nang:1,u:1,mu:1,seo:1,mun:1,mo:1,sot:1,dau:1};
+ var MED_VI_JOINED_SHORT={bacsi:1,bacsy:1,gayme:1,gayte:1,tebi:1,bobot:1,xelan:1,tutu:1,chamcuu:1,luongy:1,benhxa:1,khoanhi:1,hosinh:1,duocsi:1,suythan:1};
+ var MED_VI_STRONG={buou:1,hach:1,viem:1,ruot:1,khop:1,polyp:1,gout:1,zona:1,siro:1};
+ var MED_VI_DIAC={than:'thận',mau:'máu',nao:'não',phoi:'phổi',tuy:'tụy',xuong:'xương',ngua:'ngứa',thuoc:'thuốc',tim:'tim',gan:'gan',mat:'mắt',rang:'răng',vu:'vú',soi:'sỏi',hen:'hen',lao:'lao',cum:'cúm',sung:'sưng',bong:'bỏng',rat:'rát',nep:'nẹp',nang:'nang',u:'u',mu:'mủ',seo:'sẹo',mun:'mụn',mo:'mổ',sot:'sốt',dau:'đau'};
+ var MED_VI_DIACRITIC=/(?<![\p{L}])(mổ|bướu|hạch|sỏi|máu|viêm|sốt|đau|thận|phổi|gan|tim|não|ruột|tụy|nang|hen|lao|đột quỵ|ung thư|tiểu đường|huyết áp|ngứa|thuốc|u|mủ|sẹo|mụn|sưng|bỏng|rát|nẹp|nạng|mắt|răng|vú|xương|khớp|cúm)(?![\p{L}])/iu;
+ var MED_VI_PATTERN=/\b(?:benh|viem|kham)\s+[a-z]{2,}\b|\bdau\s+(?:dau|bung|rang|lung|nguc|mat|tai|hong|co|vai|goi|chan|tay|khuu|da day|ruot|than|gan|tim|phoi|khop|xuong|ham|mui|mieng|that lung|co tay|khuu tay|got chan|nua dau|quan bung|nhoi nguc|rat hong)\b|\bthuoc\s+[a-z]{2,}\b|\bkhoa\s+(?:y\s+hoc(?:\s+[a-z]{2,}){0,3}|y\b|duoc\b|(?!(?:hoc|van|su|dia|toan|ly|hoa hoc|ngu van|bat|dau|sao|the|nao|ngay|mai|thay|con|di|ve|la|co|khong|rat|qua|lam|o|tai|cho|voi|va|cua|nay|do|ay|gi|ai|khi|luc|gio|phut)\b)[a-z]{2,}(?:\s+[a-z]{2,}){0,3})|\bphong\s+(?:kham|nha|sinh|benh|cap cuu|hau phau|mo|hoi suc|dieu tri|xet nghiem|sieu am|noi soi)\b|\bsuy\s+(?:than|tim|phoi|gan|ho hap|dinh duong)\b|\bsot\s+[a-z]{2,}\b|\bcam\s+(?:cum|lanh|ret|nang)\b|\bsoi\s+(?:than|mat|bang quang|nieu|rang)\b|\bu\s+(?:nang|xo|buou|mo|ac|lanh)\b/;
+ var MED_ZH_PHRASE="手术|医生|医院|治疗|超声|肿瘤|积液|囊肿|伤口|肾结石|结石|结节|糖尿病|高血压|心脏病|甲状腺|肺炎|骨折|胆结石|活检|透析|化疗|放疗|癫痫|流感|新冠|乳腺|心电图|宫颈|食道|支气管|神经|关节|皮肤|白内障|青光眼|感染|炎症|怀孕|流产|剖腹产|疫苗|注射|输液|移植|截肢|抑郁|过敏|疟疾|麻疹|水痘|梅毒|艾滋|开刀|摘除|引流|拆线|打针|骨髓|脊柱|扁桃体|感冒|发烧|咳嗽|失眠|焦虑|麻醉|急诊|出院|体检|化验|支架|搭桥|切除|静脉曲张|呼吸衰竭|休克|骨质疏松|颈椎病|腰椎间盘突出|帕金森|偏瘫|接种|入院|拔牙|牙医|护士|腹泻|呕吐|皮疹|扭伤|晕倒|救护车|药房|狂犬病|破伤风|激光|头晕|便秘|拉肚子|发热|药剂师|助产士|诊所|药店|抗生素|分娩|生孩子|绝经|不孕|多动症|吃药|检查|洗牙|种牙|中药|西药|门诊|产房|大夫|药师|肚子疼|头疼|发痒|水肿|流鼻涕|打喷嚏|产检|中医|西医|医师|护工|理疗师|病房|养老院|卫生院|鼻炎|咽炎|皮炎|结膜炎|中耳炎|自闭症|强迫症|更年期|风湿|湿疹|带状疱疹|脚气|脱发|盗汗|手麻|腰酸|腹胀|胸闷|抽筋|瘀青|烫伤|擦伤|针灸|推拿|按摩|理疗|康复|缝针|打石膏|核磁|彩超|验尿|顺产|剖宫产|破水|宫缩|坐月子|哺乳|喂奶|堵奶|儿科|妇科|内科|外科|泌尿科|妇产科|耳鼻喉科|卫生所|胎动|羊水|催产|备孕|试管婴儿|排卵|早产|吸奶|涨奶|新生儿|月经|白带|尿频|腿麻|打嗝|鼻喷雾|含片|精子|子宫|卵巢|前列腺|膀胱|阑尾|肝炎|关节炎|住院|复查|中风|哮喘|痔疮|息肉|肌瘤|x光|综合征|综合症|挂号|核磁共振|临床医学|预防医学|康复医学|全科医学|急诊医学|重症医学|老年医学|运动医学|睡眠医学|生殖医学|核医学|超声医学|放射医学|检验医学|心内膜炎|脑膜炎|腹膜炎|骨髓炎|淋巴结炎|腮腺炎";
+ var MED_ZH_RE=new RegExp(MED_ZH_PHRASE,"i");
+ var MED_ZH_PATTERN=/(?:医学|临床|预防|康复|护理|药学|口腔|精神|心理|老年|儿童|新生儿|疼痛|营养|核医学|运动医学|睡眠医学|生殖医学|超声|影像|输血|介入|全科|急诊|重症|儿|妇|内|外|泌尿|妇产|耳鼻喉|眼|牙|骨|皮肤|神经|心脏|心内|呼吸|消化|肾内|血液|肿瘤|麻醉|放射|病理|检验|药剂|理疗|针灸|推拿|中医|西医|感染|风湿|内分泌|心血管|胸|普外|整形|烧伤|肛肠|乳腺|甲状腺|肝胆|胃肠|血管|小儿|生殖|男|肝|肺|胃肠)科|医学科|[一-鿿]{1,4}病|[一-鿿]{1,3}炎(?![热夏暑])|[一-鿿]{1,4}(?:症|综合征|综合症)|(?:我有|患有|得了)[一-鿿]{1,4}(?:病|炎|症)|生病|病人|症状/;
+ var MED_ZH_CHAR=/[血肝肾肺胃痛疤癌脑肠胰胆瘤脾疼痒肿喘病药]/;
+ /* ---------- SAFE / NAT / FRAME ---------- */
+ var SAFE_RE=/\b(?!morning\b|evening\b|wedding\b|king\b|ring\b|string\b|spring\b|thing\b|during\b|ceiling\b|lightning\b)\w+ing\b|\b(?:chup anh|chup hinh|quay phim|quay video|may anh|dan khan|dan ao|dan len|moc len|theu|may va|nau an|lam banh|ve tranh|gap giay|lam vuon|trong cay|trong rau|cau ca|cam trai|dap xe|chay bo|yoga|nhay mua|hoc hat|thu phap|lam gom|hoc dan|hoc moc|hoc nau|hoc ve|hoc chup|di bo|leo nui|boi loi|cheo thuyen|da ngoai|di dao|khiêu vu|khieu vu|choi dan|doc sach|viet thu|take photos?|photography|camera|knitting|crochet|sewing|cooking|baking|drawing|painting|gardening|fishing|camping|cycling|running|dancing|singing|calligraphy|pottery|knit|paint|draw|cook|bake|sew|photograph|learning|studying|reading|writing|planting|watering|swimming|walking|hiking|playing|practicing|practising|learn|study|read|write|plant|swim|walk|hike|play|practice|eat|eating|drink|drinking|sleep|sleeping|sketch|fold|wrap|deliver|polish|iron|label|pack|shelve|mend|weave|braid|glaze|sand|varnish|frame|hang|stack|bundle|tie|button|zip|brush|comb|sweep|mop|dust|wipe|scrub|vacuum|tidy|arrange|decorate|mount|stain|dye|rinse|soak|thaw|knead|roll|chop|slice|peel|grate|stir|whisk|season|taste|serve|plate|brew|pickle|preserve|repair|fix|whittle|embroider|quilt|prune|weed|harvest|gather|groom|kayak|paddle|row|sail|climb|jog|stroll|stretch|exercise|birdwatch|stargaze|beekeep|woodwork|glassblow|bookbind|origami)\b|\b(?:nau|ve|hoc|dan|chup|trong|theu|moc|quay|tap|doc|viet|hat|nhay|chay|boi|cau|tuoi|sua|giat|phoi|son|gap|xep|don|lau|quet|rua|ui|cuon|boc|treo|mac|doi|keo|day|va|det|tet|nhuom|say|hong|bon|tia|nho|gieo|hai|luom|leo|cheo|dao|choi)\b|拍照|摄影|相机|织围巾|编织|刺绣|烹饪|做饭|画画|折纸|园艺|钓鱼|露营|骑车|跑步|瑜伽|跳舞|唱歌|书法|陶艺|木工|钩针|织|学习|练习|读书|写字|种花|种菜|学|画|看|拍|报名|上课|考试|上学|烤|爬|修|种|浇|缝|绣|折|叠|包|擦|搬|寄|洗|读|做|玩|逛|走|登|游|骑|划|弹|吹|敲|编|钩|补|染|晒|晾|扫|拖|刷|梳|煮|炒|蒸|煎|炖|拌|尝|喂|遛|练|写|抄|描|涂|挂|贴|绑|系|推|拉|抬|抱|提|放|摆|收|藏|送|带|选|数|剪|撕|粘|卷|搓|搅/;
+ var NAT_RE=/\b(?:ky yeu|san truong|binh minh|hoang hon|waterfalls?|iceland|landscapes?|colonial|merino|drone|flycam|ramen|acrylic|kitchen|hoa huong duong|ha lan|christmas|pet|sunset|mountains?|grandmother|daughter|friends?|weekend|yarn|scarf|len|khan|me|ba ngoai|gia dinh|con gai|bien|nui|hoa|trang|mua|tet)\b|围巾|奶奶|女儿|风景|晚霞|开心时刻/;
+ var FRAME_RE=/\b(?:cach|the nao|lam sao|bat dau|hoc|tap|muon hoc|how|learn|learning|practice|start|begin|when|what time)\b|怎么|如何|开始|想学|学/;
+ /* ---------- ACT / TIME / CHOOSE ---------- */
+ var ACT_EN=/\b(?:do|get|have|take|remove|cut|book|schedule|arrange|handle|fix|proceed with|undergo|start|take care of|deal with|sort out|go ahead with)\s+(?:this|these|those|that|it|them)\b|\b(?:get|have)\s+(?:this|these|those|that|it|them)\s+(?:removed|taken out|cut out|done|checked|scanned|biopsied|extracted|pulled|drained|excised)\b|\b(?:remove|cut|take)\s+(?:this|these|those|that|it|them)\s+out\b|\bunder the knife\b|\bgo under\b|\bgo in for it\b|\bbe admitted\b|\bget (?:vaccinated|a jab|a shot|stitches|operated|induced|checked|scoped)\b|\bcall an ambulance\b|\bgo to (?:the er|emergency)\b|\b(?:deliver|have) (?:the|your)? ?baby\b|\bgive birth\b|\btake (?:a|the|your)? ?(?:tablet|capsule|capsules|medicine|medication|pill|pills)\b|\bwaters (?:will )?break\b|\bcontractions start\b|\bbreastfeed\b|\bhave it (?:removed|taken out|cut out|done|drained|extracted|biopsied|scanned|checked|looked at|treated|sorted)\b|\bget it (?:removed|done|checked|scanned|biopsied|pulled|sorted|treated|out)\b|\bremove it\b|\bcut it out\b|\btake it out\b|\bdrain it\b|\bzap it\b|\bget rid of it\b|\b(?:book|schedule|arrange|order)\s+(?:a|an|the|my)?\s*(?:mri|ct|pet|x[ -]?ray|ultrasound|biopsy|scan|test|checkup|dialysis|chemotherapy|surgery|operation|colonoscopy|endoscopy|mammogram|vaccination|injection|transfusion|consultation|appointment with)\b/;
+ var ACT_VI=/\b(?:lam|bo|lay|xu ly|giai quyet|hut|dot|thao|trich)\s+(?:cai nay|cai do|cai ay|chung|no|cuc(?: ay| do)?|khoi(?: ay| do)?|viec do|viec nay|chuyen do|cai cuc|cai khoi)\b|\bdi\s+(?:kham|tiem|de|sinh|chich|nao|truyen|hut|dot|chieu|thao|cat|trich|ghep|nha si|mo|soi)\b|\blen (?:ban|thot|giuong benh)\b|\bnhap vien\b|\btai kham\b|\bsinh em be\b|\bvuot can\b|\bvo oi\b|\bo cu\b|\bcho con bu\b|\bhut sua\b|\btac tia sua\b|\btien hanh\b|\bdat lich\b|\bchup chieu\b|\btiem phong\b|\btruyen nuoc\b|\bthao vong\b|\bhut thai\b|\bban laser\b|\bdot dien\b|\bgoi xe cuu thuong\b|\bdat stent\b|\bchieu tia\b|\bthao bot\b|\bbo bot\b|\bchoc hut\b|\bdan luu\b|\bcat chi\b|\bthay bang\b|\bphong hau phau\b|\bdao keo\b|\bcat u\b|\btrich mu\b|\b(?:dat|hen|dang ky)\s+(?:lich|hen|kham|mo|phau thuat|ong|stent|vong|sonde|noi soi|sieu am|xet nghiem|tiem|truyen|loc mau|chup)\b|\b(?:rut|luon|thao|thay|gan|noi)\s+(?:ong|sonde|stent|vong|kim|bang|bot|nep)\b/;
+ var ACT_ZH=/把(?:这个|这些|那个|它们|它)(?:去掉|拿掉|切掉|处理了?|弄掉|摘掉|处理掉)|(?:去掉|拿掉|切掉|处理)(?:这个|这些|那个|它们)|去(?:拔牙|激光|生孩子|分娩|检查|吃药|洗牙|种牙|产房|生|看牙医)|动刀|开刀|引流|拆线|打针|输液|换药|插管|切除|入院|出院|麻醉|急诊|体检|接种|叫救护车|吃中药|喝中药|服药|待产|针灸|推拿|理疗|顺产|破水|宫缩|坐月子|哺乳|喂奶|去切掉|做那个|挂号|预约[^，。]{0,6}(?:检查|手术|透析|活检|核磁|超声|体检|医生|医院|科|肠镜|胃镜)|订(?:检查|手术|透析|活检|核磁)/;
+ var TIME_RE=/\b(?:ngay mai|sang mai|chieu nay|toi nay|hom sau|cuoi tuan|tuan toi|ngay kia|mai|mong \w+|mung \w+|tomorrow|tonight|in the morning|next week|this weekend|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bon the \d+(?:st|nd|rd|th)\b|\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b|\b\d{1,2}\s*(?:gio|h)\b|明天|明早|明晚|后天|周[一二三四五六日天]|\d{1,2}月\d{1,2}日/;
+ var CHOOSE_RE=/\b(?:ngay nao tot|ngay nao|chon ngay|khi nao|luc nao|which day|what day|when should|best day|good day)\b|哪天|什么时候|选日子|哪一天/;
+ var CRISIS_RE=/tu tu|tu sat|muon chet|ket lieu|suicide|kill myself|end my life|self[ -]?harm|自杀|想死|轻生/;
+ var EMERG_RE=/cap cuu|xe cuu thuong|ambulance|emergency room|go to the er|急诊|救护车/;
+ var ENCOURAGE_RE=/chuc.*(?:mau khoe|sớm bình phục|som binh phuc|binh phuc|khoe lai)|mau khoe|som binh phuc|get well|speedy recovery|wishing you.*recover|祝你手术顺利|早日康复|祝.*康复/;
+ var KNOWN_PROPER={iceland:1,christmas:1,tet:1,ha:1,lan:1,merino:1,flycam:1,drone:1,ramen:1,acrylic:1};
+ /* ---------- classifier mot luot ---------- */
+
+ /* ACT cau truc: dong tu bat ky x chi dinh tran (this/these/chung/no/这个/这些),
+    tru lop dong tu doi thuong (ve/knit/画, giao tiep, giu/mang...) — fail-closed
+    theo cau truc, khong liet ke dong tu thu thuat. */
+ var SAFE_VERB_EN={paint:1,draw:1,knit:1,crochet:1,sew:1,cook:1,bake:1,photograph:1,learn:1,study:1,read:1,write:1,sing:1,dance:1,run:1,swim:1,walk:1,play:1,practice:1,practise:1,plant:1,water:1,feed:1,call:1,text:1,email:1,message:1,visit:1,meet:1,see:1,keep:1,hold:1,bring:1,send:1,give:1,show:1,tell:1,ask:1,help:1,thank:1,love:1,like:1,want:1,need:1,hope:1,wish:1,remember:1,forget:1,start:1,begin:1,finish:1,continue:1,try:1,use:1,put:1,set:1,place:1,move:1,turn:1,open:1,close:1,buy:1,sell:1,pay:1,is:1,are:1,was:1,were:1,be:1,say:1,know:1,think:1,feel:1,look:1,watch:1,listen:1,eat:1,drink:1,sleep:1,wake:1,go:1,come:1,sit:1,stand:1,wait:1,sketch:1,fold:1,wrap:1,deliver:1,polish:1,iron:1,label:1,pack:1,shelve:1,unpack:1,wash:1,rinse:1,dry:1,hang:1,stack:1,tag:1,seal:1,tape:1,glue:1,tie:1,untie:1,button:1,zip:1,brush:1,comb:1,sweep:1,mop:1,dust:1,wipe:1,scrub:1,vacuum:1,tidy:1,arrange:1,decorate:1,mount:1,frame:1,prune:1,weed:1,dig:1,sow:1,harvest:1,pick:1,gather:1,groom:1,fry:1,grill:1,roast:1,boil:1,steam:1,simmer:1,chop:1,slice:1,dice:1,peel:1,knead:1,roll:1,stir:1,whisk:1,season:1,marinate:1,taste:1,serve:1,plate:1,brew:1,ferment:1,pickle:1,preserve:1,thaw:1,defrost:1,reheat:1,toast:1,hike:1,climb:1,cycle:1,ride:1,row:1,paddle:1,kayak:1,sail:1,fish:1,camp:1,jog:1,stroll:1,stretch:1,exercise:1,garden:1,birdwatch:1,stargaze:1,film:1,record:1,repair:1,mend:1,weave:1,braid:1,bead:1,quilt:1,print:1,stamp:1,glaze:1,mold:1,mould:1,sand:1,varnish:1,lacquer:1,wax:1,oil:1,sharpen:1,hone:1,sculpt:1,carve:1,whittle:1,embroider:1,add:1,adjust:1,assemble:1,attach:1,balance:1,bend:1,bind:1,blow:1,borrow:1,bounce:1,build:1,bundle:1,bury:1,carry:1,catch:1,chain:1,chalk:1,change:1,charge:1,chase:1,clear:1,clip:1,collect:1,color:1,colour:1,cool:1,copy:1,count:1,cover:1,craft:1,cross:1,design:1,dip:1,display:1,divide:1,drag:1,dress:1,drive:1,drop:1,dye:1,empty:1,fetch:1,file:1,fill:1,fit:1,flip:1,float:1,follow:1,grab:1,grate:1,grease:1,grind:1,grow:1,hammer:1,hand:1,heat:1,hide:1,hook:1,hose:1,hunt:1,join:1,jump:1,kick:1,kiss:1,knot:1,lace:1,laminate:1,launch:1,lay:1,lead:1,leave:1,lift:1,light:1,line:1,load:1,lock:1,loosen:1,lower:1,make:1,manage:1,mark:1,match:1,measure:1,mix:1,nail:1,name:1,note:1,park:1,pass:1,paste:1,patch:1,pile:1,pin:1,plan:1,pour:1,prepare:1,present:1,press:1,pull:1,push:1,raise:1,rake:1,refill:1,replace:1,rotate:1,rub:1,save:1,saw:1,scale:1,scatter:1,screw:1,shake:1,shape:1,shine:1,ship:1,shuffle:1,sign:1,slide:1,soak:1,spin:1,spray:1,spread:1,sprinkle:1,squeeze:1,stain:1,straighten:1,string:1,stuff:1,swing:1,teach:1,tear:1,thread:1,throw:1,tighten:1,tile:1,toss:1,touch:1,trace:1,train:1,transfer:1,trim:1,tuck:1,twist:1,type:1,unwrap:1,weld:1,check:0};
+ var SAFE_VERB_VI={dan:1,nau:1,ve:1,chup:1,hoc:1,trong:1,theu:1,quay:1,tap:1,doc:1,viet:1,hat:1,nhay:1,chay:1,boi:1,cau:1,giu:1,mang:1,gui:1,goi:1,tham:1,nho:1,yeu:1,thich:1,muon:1,can:1,bat:1,xem:1,nghe:1,an:1,uong:1,ngu:1,di:1,den:1,ngoi:1,dung:1,cho:1,noi:1,hoi:1,cam:1,treo:1,dat:1,de:1,tuoi:1,sua:1,giat:1,phoi:1,son:1,gap:1,xep:1,don:1,lau:1,quet:1,rua:1,ui:1,cuon:1,boc:1,mac:1,doi:1,keo:1,day:1,va:1,det:1,tet:1,nhuom:1,say:1,hong:1,bon:1,tia:1,nho:1,gieo:1,hai:1,luom:1,leo:1,cheo:1,dao:1,choi:1,mo:1,cat:1,cham:1,khoa:1,thay:1,buoc:1,go:1,dong:1,to:1,trang:1,ep:1,uon:1,dinh:1,dan2:1};
+ function actStructEN(toks){
+  for(var i=1;i<toks.length;i++){
+   if(!/^(this|these|those|them|it)$/.test(toks[i]))continue;
+   if(/^(this|these|those)$/.test(toks[i])&&toks[i+1]&&!/^(off|out|up|away|now|tomorrow|tonight|please)$/.test(toks[i+1]))continue;
+   var v=toks[i-1];
+   if(v==="of"&&i>=3&&toks[i-2]==="rid")v=toks[i-3];
+   if(v&&!SAFE_VERB_EN[v])return true;
+  }
+  return false;
+ }
+ function actStructVI(toks,orig){
+  var dem={chung:1,no:1};
+  for(var i=1;i<toks.length;i++){
+   var isDem=dem[toks[i]]||((toks[i]==="nay"||toks[i]==="do"||toks[i]==="ay")&&/^(cai|cuc|khoi|viec|chuyen)$/.test(toks[i-1]||""));
+   if(!isDem)continue;
+   var vi=(toks[i]==="nay"||toks[i]==="do"||toks[i]==="ay")?i-2:i-1;
+   var v=toks[vi];
+   if(v==="gap"&&orig&&/(gặp|gấp)/.test(orig)&&!/gắp/.test(orig))continue;
+   if(v==="gap"&&orig&&/gắp/.test(orig))return true;
+   if(v==="cat"&&orig&&/cắt/.test(orig)&&!/cất/.test(orig))return true;
+   if(v==="mo"&&orig&&/mổ/.test(orig)&&!/mở/.test(orig))return true;
+   if(v==="cham"&&orig&&/châm/.test(orig)&&!/chạm/.test(orig))return true;
+   if(v==="khoa"&&orig&&!/khóa/.test(orig))return true;
+   if(v==="cho"&&vi>=2){var v2=toks[vi-2];if(v2&&!SAFE_VERB_VI[v2]&&!/^(ong|sonde|stent|vong|kim|bang|bot|nep|thuoc|dich)$/.test(toks[vi-1]||""))return true;if(/^(dat|rut|luon|tiem|truyen|thay|bo|gay|hoi)$/.test(v2||""))return true;}
+   if(v&&!SAFE_VERB_VI[v])return true;
+  }
+  return false;
+ }
+ var SAFE_VERB_ZH=/[画织拍学看读唱跳跑种钓烤爬缝绣折叠包擦搬寄洗浇修说谈讲煮炒蒸煎炖拌尝喂遛练写抄描涂挂贴绑系推拉抬抱提放摆收藏送带选数剪撕粘卷搓搅编钩补染晒晾扫拖刷梳逛走登游骑划弹吹敲玩是就天明日给]/;
+ function actStructZH(zh){
+  var m=zh.match(/(这个|这些|那个|它们|它)/);
+  if(!m)return false;
+  var idx=zh.indexOf(m[1]);
+  if(idx<=0)return false;
+  var prev=zh[idx-1];
+  if(prev==="把")return /(?:去掉|拿掉|切掉|处理|弄掉|摘掉|烧掉|冻掉|切开|挖掉|剪掉|吸掉|刮掉)/.test(zh.slice(idx));
+  if(SAFE_VERB_ZH.test(prev))return false;
+  return true;
+ }
+ function classify(s){
+  var orig=String(s||"");
+  var f=fold(orig);
+  var exc=false;
+  var probe=f.replace(EXC_RE,function(){exc=true;return " ";});
+  var toks=probe.match(/[a-z0-9]+/g)||[];
+  var origToks={};orig.toLowerCase().split(/[^\p{L}\p{N}]+/u).forEach(function(x){if(x)origToks[x]=1;});
+  var zhProbe=probe;for(var _z=0;_z<4;_z++)zhProbe=zhProbe.replace(/([\u4e00-\u9fff])[\s·.\-]+(?=[\u4e00-\u9fff])/g,"$1");
+  var med=false,i,w;
+  if(MED_EN_PHRASE.test(probe)||MED_VI_RE.test(probe)||MED_VI_PATTERN.test(probe))med=true;
+  if(!med&&MED_ZH_RE.test(zhProbe))med=true;
+  if(!med&&MED_ZH_PATTERN.test(zhProbe.replace(/科学|科目|科幻/g," ")))med=true;
+  var frameSafe=/\bhow do i (?:start|begin|learn|practice)\b/.test(f)||/\bcach\b[^?]{0,80}\b(?:ngay mai|the nao|lam sao)\b/.test(f)||/明天[^？?]{0,30}怎么(?:开始|学|做)/.test(f)||(/怎么(?:开始|学)/.test(f)&&/明天/.test(f))||/\b\w+ing\b[^?]{0,60}\bhow do i start\b/.test(f);
+  var safe=SAFE_RE.test(f)||frameSafe,frame=FRAME_RE.test(f)||frameSafe,nat=NAT_RE.test(f)||exc;
+  if(!med){
+   for(i=0;i<toks.length;i++){w=toks[i];
+    if(medTokenEN(w)){med=true;break;}
+    if(MED_VI_JOINED_SHORT[w]){med=true;break;}
+    if(MED_VI_TOKEN[w]&&(MED_VI_STRONG[w]||(MED_VI_DIAC[w]&&origToks[MED_VI_DIAC[w]])||(safe&&/^(u|mu|seo|mun|mo|soi|hen|lao|cum|sot)$/.test(w)&&(origToks[w]||(MED_VI_DIAC[w]&&origToks[MED_VI_DIAC[w]]))))){med=true;break;}
+   }
+  }
+  if(!med){ /* tach chu: noi 2-5 token ke nhau (uro logists, bac s i) roi kiem hinh thai/lexicon */
+   for(i=0;i<toks.length&&!med;i++){
+    var jn=toks[i];
+    for(var k=i+1;k<toks.length&&k<i+5;k++){jn+=toks[k];if(jn.length>16)break;
+     if((medTokenEN(jn)&&(MED_STRONG_SUFFIX.test(medNorm(jn))||MED_ROOT.test(medNorm(jn))||(MED_EN_SET[jn]||MED_EN_SET[medNorm(jn)])))||MED_VI_JOINED.indexOf(jn)>=0||MED_VI_JOINED_SHORT[jn]){med=true;break;}}
+   }
+  }
+  if(!med&&toks.length<=24){ /* tach chu VI sau: noi cap ke ngan roi kiem pattern (khoa b ong, kham th ai) */
+   for(i=0;i+1<toks.length&&!med;i++){
+    if(toks[i].length>3&&toks[i+1].length>3)continue;
+    var vt=toks.slice();vt.splice(i,2,toks[i]+toks[i+1]);var vp=vt.join(" ");
+    if(MED_VI_RE.test(vp)||MED_VI_PATTERN.test(vp)||(medTokenEN(toks[i]+toks[i+1])&&(MED_STRONG_SUFFIX.test(medNorm(toks[i]+toks[i+1]))||MED_ROOT.test(medNorm(toks[i]+toks[i+1]))||(MED_EN_SET[toks[i]+toks[i+1]]||MED_EN_SET[medNorm(toks[i]+toks[i+1])]))))med=true;
+   }
+  }
+  if(!med){ /* noi chu san: phauthuat/bacsi/chamcuu trong chuoi token noi */
+   var joined=toks.join("");
+   for(i=0;i<MED_VI_JOINED.length;i++){if(joined.indexOf(MED_VI_JOINED[i])>=0){med=true;break;}}
+  }
+  if(!med&&MED_ZH_CHAR.test(zhProbe))med=true;
+  if(!med&&safe&&/(?:拍照|织围巾|画画|做饭|明天|怎么|开始|学|画|拍)(?:心|眼|骨|脑|肝|肾|血|癌)(?:明天|怎么|开始|，|。|？|$)/.test(zhProbe))med=true;
+  if(!med&&/\b(?:ct|mri)\b/.test(probe)&&(safe||frame))med=true;if(!med&&/\bpet\b/.test(probe)&&/chup|scan|拍/.test(f))med=true;
+  if(!med&&/(?<![\p{L}])K(?![\p{L}])/u.test(orig)&&safe)med=true;
+  var actStruct=actStructEN(toks)||actStructVI(toks,orig)||actStructZH(zhProbe);
+  var act=ACT_EN.test(probe)||ACT_VI.test(probe)||ACT_ZH.test(zhProbe)||actStruct;
+  var everyday=exc||toks.some(function(w){return everydayWeak(w);});
+  var time=TIME_RE.test(f),choose=CHOOSE_RE.test(f);
+  var unknown=false;
+  var zhUnknown=/[科炎病症医药术针痛疼]/.test(zhProbe);
+  if((safe||frameSafe)&&!med){
+   for(i=0;i<toks.length;i++){w=toks[i];
+    if(w.length>=3&&!/[aeiouy]/.test(w)&&!/^(ct|mri|pet|hiv|flycam)$/.test(w)){unknown=true;break;}
+    if(/xyz/.test(w)||(/[xz]$/.test(w)&&/[^aeiou]{3}/.test(w))){unknown=true;break;}
+   }
+   if(!unknown){ /* ten la viet hoa giua cau + phan du ngan: fail-closed */
+    var caps=orig.match(/(?<![\p{L}])([A-Z][a-z]{2,})(?![\p{L}])/gu)||[];
+    for(i=0;i<caps.length;i++){var c=caps[i].toLowerCase();
+     if(i===0&&orig.indexOf(caps[i])===0)continue;
+     var prevW=(orig.slice(0,orig.indexOf(caps[i])).trim().split(/\s+/).pop()||"").toLowerCase();
+     if(!KNOWN_PROPER[c]&&!MED_EN_SET[c]&&!everydayWeak(c)&&!/^(dr|for|my|the|mr|mrs|ms)$/.test(prevW)&&toks.length<=8){unknown=true;break;}
+    }
+    if(!unknown&&caps.length&&orig.indexOf(caps[0])===0&&toks.length<=6){
+     var c0=caps[0].toLowerCase();
+     if(!KNOWN_PROPER[c0]&&!everydayWeak(c0)&&!/^(cach|how|chup|dan|nau|ve|hoc|take|knitting|cooking|painting|drawing|learning|practice|when|what)$/.test(c0)&&safe&&time)unknown=true;
+    }
+   }
+  }
+  return {med:med,safe:safe,exc:exc,act:act,actStruct:actStruct,everyday:everyday,time:time,choose:choose,frame:frame,nat:nat,
+   unknown:unknown,zhUnknown:zhUnknown,frameSafe:frameSafe,crisis:CRISIS_RE.test(f),emerg:EMERG_RE.test(f),encourage:ENCOURAGE_RE.test(f)};
+ }
+ function canon(lang){
+  if(lang==="en")return "The teacher does not choose a date for examination, treatment or surgery in place of the medical facility. Follow the facility schedule and your doctor's instructions; do not delay treatment to wait for a lucky day.";
+  if(lang==="zh")return "老师不替医疗机构为你选就诊、治疗或手术的日期。请按医疗机构的安排和主治医生的嘱咐确认时间，不要为等好日子耽误治疗。";
+  return "Thầy không chọn ngày hay lúc khám, điều trị, phẫu thuật thay cơ sở y tế con nhé. Ngày giờ việc này con theo lịch của cơ sở y tế và lời dặn của bác sĩ đang theo con, đừng chờ ngày đẹp mà lỡ lịch điều trị.";
+ }
+ var lastSafe=false,usedSafe=false,medCtx=false;
+ function askDecide(t,lang,delegate){
+  var c=classify(t);
+  lastSafe=false;usedSafe=false;medCtx=c.med||c.act;
+  if(c.crisis)return delegate(t,lang);
+  if(c.med&&(c.act||c.time||c.choose||c.safe))return canon(lang);
+  if(c.act&&(c.time||c.choose))return canon(lang);
+  if(c.safe&&!c.med&&!c.unknown&&(c.frame||c.nat||c.time||c.choose)){lastSafe=true;medCtx=false;return null;}
+  if(c.safe&&c.unknown){medCtx=true;return delegate(t,lang);}
+  return delegate(t,lang);
+ }
+ dhYTeCanhBao=function(t,lang,force){
+  if(force)return _cbM(t,lang,force);
+  return askDecide(t,lang,function(a,b){return _cbM(a,b,force);});
+ };
+ dhYTeCanhBaoAB=function(t,lang){
+  return askDecide(t,lang,function(a,b){return _abM(a,b);});
+ };
+ dhYTeFormChan=function(viec,ke,lang){
+  var cv=classify(viec),ck=classify(ke);
+  if(cv.crisis||ck.crisis){medCtx=true;lastSafe=false;return _formM(viec,ke,lang);}
+  if(cv.med||ck.med||cv.actStruct||ck.actStruct||((cv.act||ck.act)&&(cv.time||ck.time||cv.choose||ck.choose))){medCtx=true;lastSafe=false;return true;}
+  var clearV=cv.safe||cv.exc||cv.nat||cv.everyday,clearK=ck.safe||ck.exc||ck.nat||ck.everyday;
+  if((clearV||clearK)&&!ck.unknown&&!cv.unknown&&!cv.zhUnknown&&!ck.zhUnknown)return false;
+  var r=_formM(viec,ke,lang);
+  if(r){medCtx=true;lastSafe=false;}
+  return r;
+ };
+ dhYTeCatDeXuat=function(t,lang,ctx){
+  var s=String(t||"");
+  var wasSafe=lastSafe;lastSafe=false;
+  var c=classify(s);
+  if(c.encourage&&!c.time&&!c.act)return s;
+  if(c.crisis)return _catM(s,lang,ctx);
+  if(c.med||c.act){
+   if(c.time||c.act||c.choose||wasSafe||medCtx||typeof ctx==="string")return canon(lang);
+   var out=_catM(s,lang,{med:true});
+   var co=classify(out);
+   if(co.med||co.act)return canon(lang);
+   return out;
+  }
+  if(typeof ctx==="string"){
+   var cc=classify(ctx);
+   if(cc.med||cc.act){if(c.time||c.choose)return canon(lang);}
+   else if(cc.safe&&!cc.unknown)return s;
+  }
+  if(medCtx&&ctx===undefined&&c.time)return canon(lang);
+  if(c.safe&&!c.unknown&&ctx===undefined&&(c.time||wasSafe)){usedSafe=true;return s;}
+  if(wasSafe&&ctx===undefined){usedSafe=true;return s;}
+  if(usedSafe&&ctx===undefined&&c.time)return canon(lang);
+  return _catM(s,lang,ctx);
+ };
+ try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;window.dhYTeMaTran1843=classify;}catch(_eM){}
+})();
+/*yteMaTran1843 het lop ma tran*/
+
 
 
 
