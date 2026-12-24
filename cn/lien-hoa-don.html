@@ -31,7 +31,7 @@ textarea,input,select{width:100%;box-sizing:border-box;font:inherit;padding:12px
 .lhTable td,.lhTable th{border:1px solid #cbb877;padding:10px 8px;text-align:left;vertical-align:top;line-height:1.5}
 .lhTable thead th{background:#173831;color:#FFF6E3}
 .lhFocus{background:#fdf0ee}
-.lhBang,.lhLuan{margin:14px 0}.lhPlate{margin:14px 0}.lhPlateWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #d9c48a;border-radius:8px;background:#fff}.lhDlBtn{background:#173831}.lhChips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lhChip{min-height:48px;padding:10px 14px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#173831;font:inherit;font-weight:700;cursor:pointer}.lhChip[aria-pressed="true"]{background:#173831;color:#FFF6E3}.lhChip:focus-visible,.lhDeepBtn:focus-visible{outline:3px solid #8a2f1d;outline-offset:2px}.lhTrace{border-left:4px solid #A33E22;background:#fff8ea;border-radius:0 12px 12px 0;padding:6px 14px;margin:10px 0}.lhDeepBtn{background:#173831}.lhPulled{background:#fdf0ee}.lhDeep{margin:14px 0}
+.lhBang,.lhLuan{margin:14px 0}.lhPlate{margin:14px 0}.lhPlateWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #d9c48a;border-radius:8px;background:#fff}.lhDlBtn{background:#173831}.lhChips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lhChip{min-height:48px;padding:10px 14px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#173831;font:inherit;font-weight:700;cursor:pointer}.lhChip[aria-pressed="true"]{background:#173831;color:#FFF6E3}.lhChip:focus-visible,.lhDeepBtn:focus-visible{outline:3px solid #8a2f1d;outline-offset:2px}.lhTrace{border-left:4px solid #A33E22;background:#fff8ea;border-radius:0 12px 12px 0;padding:6px 14px;margin:10px 0}.lhDeepBtn{background:#173831}.lhPulled{background:#fdf0ee}.lhDeep{margin:14px 0}.lhPlateWrap.lhFit svg{width:100%!important;height:auto!important}.lhFitBtn{background:#173831;margin-right:8px}.lhFb{margin:14px 0}.lhFbBtns{display:flex;gap:10px;flex-wrap:wrap}.lhFbBtn{flex:1 1 140px;min-height:52px;border:1px solid #8a2f1d;border-radius:999px;background:#fffdf6;color:#8a2f1d;font:inherit;font-weight:800;cursor:pointer;padding:10px 14px}.lhFbBtn[aria-pressed=true]{background:#8a2f1d;color:#fff}.lhFbBtn:disabled{opacity:.75;cursor:default}.lhFbNote{margin:8px 0 0}/*lienHoaCaiTien1101*//*lienHoaCaiTien1001*/
 .skip{position:absolute;left:-9999px;top:0;background:#241b12;color:#ffe9a8;padding:12px 18px;z-index:99;min-height:48px;box-sizing:border-box}
 .skip:focus{left:8px;top:8px}
 a.inline{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;font-weight:700}
@@ -381,9 +381,9 @@ function cellHtml(cell, lang, extra) {
    goc theo du lieu bang (khong chep thuong hieu/code mau), tai duoc PNG.
    Luan hien ben duoi tam anh. */
 var LH_PLATE_STR = {
- vi:{plate:"BẢN QUÁI KIỆN LIÊN HOA",sub:"Đồng Hành Tâm Linh",moving:"ĐỘNG HÀO",dl:"Tải ảnh bản quái kiện",note:"Tấm bản quái kiện của con: ba cột Chánh, Hổ, Biến; ô Hổ tô góc đen là Mệnh cung phía con; mã đỏ trong ngoặc là phía làm chủ giai đoạn ấy. Phần luận ở bên dưới."},
- en:{plate:"LIEN HOA FRAME PLATE",sub:"Calm Heart Guidance",moving:"MOVING LINE",dl:"Download the frame plate image",note:"Your frame plate: the three columns are Main, Hidden and Changed; the corner-marked Hidden cell is your destiny palace; the red code in the brace presides over that stage. The reading follows below."},
- cn:{plate:"莲花遁框架图",sub:"同行心灵",moving:"动爻",dl:"下载框架图",note:"你的框架图：三列为正卦、互卦、变卦；互卦中标黑角的是你的命宫；括号里的红字主导该阶段。解读在下方。"}};
+ vi:{plate:"BẢN QUÁI KIỆN LIÊN HOA",sub:"Đồng Hành Tâm Linh",moving:"ĐỘNG HÀO",dl:"Tải ảnh bản quái kiện",fit:"Xem vừa màn hình",zoom:"Phóng lớn bản quái kiện",note:"Tấm bản quái kiện của con: ba cột Chánh, Hổ, Biến; ô Hổ tô góc đen là Mệnh cung phía con; mã đỏ trong ngoặc là phía làm chủ giai đoạn ấy. Phần luận ở bên dưới."},
+ en:{plate:"LIEN HOA FRAME PLATE",sub:"Calm Heart Guidance",moving:"MOVING LINE",dl:"Download the frame plate image",fit:"Fit to screen",zoom:"Enlarge the frame plate",note:"Your frame plate: the three columns are Main, Hidden and Changed; the corner-marked Hidden cell is your destiny palace; the red code in the brace presides over that stage. The reading follows below."},
+ cn:{plate:"莲花遁框架图",sub:"同行心灵",moving:"动爻",dl:"下载框架图",fit:"适应屏幕",zoom:"放大框架图",note:"你的框架图：三列为正卦、互卦、变卦；互卦中标黑角的是你的命宫；括号里的红字主导该阶段。解读在下方。"}};
 function lhTriLines(x, y, tri) {
   var lines = TRI[tri].lines, out = "";
   for (var i = 2; i >= 0; i--) {
@@ -445,9 +445,22 @@ function plateSvg(bang, lang) {
 function plateHtml(bang, lang) {
   var p = LH_PLATE_STR[lang] || LH_PLATE_STR.vi;
   return '<section class="lhPlate" aria-label="' + esc(p.plate) + '">' +
-    '<div class="lhPlateWrap" tabindex="0" role="region" aria-label="' + esc(p.plate) + '">' + plateSvg(bang, lang) + '</div>' +
+    '<div class="lhPlateWrap lhFit" tabindex="0" role="region" aria-label="' + esc(p.plate) + '">' + plateSvg(bang, lang) + '</div>' +
     '<p>' + esc(p.note) + '</p>' +
+    '<button type="button" class="btn lhFitBtn" data-lh-fit aria-pressed="true" data-fit-label="' + esc(p.fit) + '" data-zoom-label="' + esc(p.zoom) + '">' + esc(p.zoom) + '</button>' +
     '<button type="button" class="btn lhDlBtn" data-lh-png>' + esc(p.dl) + '</button></section>';
+}
+if (typeof document !== "undefined" && !window.__lhFitBound) {
+  window.__lhFitBound = true;
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-lh-fit]") : null;
+    if (!b) return;
+    var wrap = b.closest(".lhPlate") ? b.closest(".lhPlate").querySelector(".lhPlateWrap") : null;
+    if (!wrap) return;
+    var fit = wrap.classList.toggle("lhFit");
+    b.setAttribute("aria-pressed", fit ? "true" : "false");
+    b.textContent = fit ? b.getAttribute("data-zoom-label") : b.getAttribute("data-fit-label");
+  });
 }
 if (typeof document !== "undefined" && !window.__lhPngBound) {
   window.__lhPngBound = true;
@@ -703,6 +716,118 @@ var ABSENT = {
      C:"不见子孙主事：出路和产出未明，看不见出路前不要投入",
      Q:"不见官鬼主事：权威压力轻，但也缺拍板的人",
      T:"不见妻财主事：钱财尚未成门，守紧支出上限"}};
+
+/* lienHoaCaiTien1001: dong giai doan dau-giua-cuoi + ung trieu.
+   Khung gan theo moc khach ke, khong chia deu lich; ung trieu la cong
+   truoc khi luan sau: hoan canh khong khop thi noi thang, khong ep. */
+function stageTimeline(bang, lang) {
+  var frames = bang.kts.slice(0, bang.distinct), n = frames.length;
+  var cut1 = Math.ceil(n / 3), cut2 = Math.ceil(2 * n / 3);
+  function seg(list) {
+    return list.map(function (k) {
+      return k.idx + ":" + k.chuSuCode; }).join(", ");
+  }
+  var taBack = frames.filter(function (k) {
+    return k.idx > 1 && k.chuSuCode === "TA"; });
+  var taLast = taBack.length ? taBack[taBack.length - 1].idx : 0;
+  var S = {
+   vi:{gloss:" Mã trong đoạn này: TA là con, P nâng đỡ/giấy tờ, T tiền/bạn đời, Q áp lực/công việc, C đầu ra/lối thoát, H ngang hàng/cạnh tranh.",h:"Diễn biến theo giai đoạn: ", a:"đầu việc khung ", b:"; giữa việc khung ",
+       c:"; cuối việc khung ", ta:". Con quay lại làm chủ ở khung ",
+       taNone:". Sau khung đầu, con chưa quay lại làm chủ giai đoạn nào",
+       ung:". Con đối chiếu hoàn cảnh thật với chặng đầu: khớp thì đi tiếp theo mốc kiểm, chưa khớp thì kể thầy nghe chỗ lệch trước khi quyết, đừng ép quẻ vào việc.",
+       note:" Khung gắn theo mốc con kể, không phải chia đều tháng.",
+       close:" Khung 13 đóng vòng trùng khung đầu nên không kể riêng."},
+   en:{gloss:" Codes here: TA you, P support/documents, T money/partner, Q pressure/work, C output/way out, H peers/competition.",h:"How it unfolds by stage: ", a:"early frames ", b:"; middle frames ",
+       c:"; late frames ", ta:". You return to presiding at frame ",
+       taNone:". After the first frame, you do not return to presiding",
+       ung:". Compare your real circumstances with the early stage: if they match, proceed by the checks; if not, tell the teacher where they differ before deciding — do not force the reading onto the matter.",
+       note:" Frames follow the milestones you named, not equal calendar slices.",
+       close:" Frame 13 closes the cycle back to frame 1, so it is not counted separately."},
+   cn:{gloss:" 本段代码：TA 你本人，P 扶持/文件，T 钱财/伴侣，Q 压力/工作，C 产出/出路，H 同辈/竞争。",h:"按阶段展开：", a:"前期框架", b:"；中期框架", c:"；后期框架",
+       ta:"。你重新主事于框架", taNone:"。第一框架之后，你未再主事",
+       ung:"。把真实情况与前期对照：吻合就按检查推进，不吻合先告诉老师差异再决定，不要硬套。",
+       note:"框架按你说的节点对应，不是按月平均分。",
+       close:"框架13与框架1重合闭环，不单独计。"}}[lang] ||
+    null;
+  if (!S) return "";
+  return "<p><b>" + S.h + "</b>" + S.a + esc(seg(frames.slice(0, cut1))) +
+    S.b + esc(seg(frames.slice(cut1, cut2))) + S.c + esc(seg(frames.slice(cut2))) +
+    (taLast ? S.ta + taLast : S.taNone) + S.ung + S.note +
+    (bang.frames > bang.distinct ? S.close : "") + S.gloss + "</p>";
+}
+
+/* lienHoaCaiTien1101: phan hoi dung/chua dung mot cham. Rieng tu:
+   chi ghi vote + tieng + so khung (cau truc), KHONG cau hoi, KHONG
+   so P/T, KHONG noi dung luan; ton trong DNT/GPC nhu mau xem-que. */
+function feedbackHtml(bang, lang) {
+  var S = {
+   vi:{q:"Luận này đúng với hoàn cảnh của con không?",
+       note:"Một chạm thôi — thầy chỉ ghi đúng/chưa đúng để cải tiến, không lưu câu hỏi của con.",
+       dung:"Đúng với con", sai:"Chưa đúng",
+       thanks:"Cảm ơn con, thầy đã ghi nhận để luận sát hơn."},
+   en:{q:"Does this reading match your situation?",
+       note:"One tap only — we record match/not-match to improve, never your question.",
+       dung:"It matches", sai:"Not quite",
+       thanks:"Thank you, noted so readings can fit better."},
+   cn:{q:"这段解读符合你的情况吗？",
+       note:"只需点一下 — 只记录符合/不太符合用于改进，不保存你的问题。",
+       dung:"符合", sai:"不太符合",
+       thanks:"谢谢你，已记录，帮助解读更贴合。"}}[lang];
+  if (!S) return "";
+  return '<section class="lhFb" data-lh-fb-box data-frames="' + bang.frames +
+    '" data-lang="' + lang + '" aria-label="' + esc(S.q) + '">' +
+    "<p><b>" + esc(S.q) + "</b></p>" +
+    '<div class="lhFbBtns">' +
+    '<button type="button" class="lhFbBtn" data-lh-fb="dung" aria-pressed="false">' +
+    esc(S.dung) + "</button>" +
+    '<button type="button" class="lhFbBtn" data-lh-fb="sai" aria-pressed="false">' +
+    esc(S.sai) + "</button></div>" +
+    '<p class="lhFbNote" data-lh-fb-note aria-live="polite">' + esc(S.note) +
+    "</p></section>";
+}
+if (typeof document !== "undefined" && !window.__lhFbBound) {
+  window.__lhFbBound = true;
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-lh-fb]") : null;
+    if (!b || b.disabled) return;
+    var box = b.closest("[data-lh-fb-box]");
+    if (!box || box.getAttribute("data-done") === "1") return;
+    box.setAttribute("data-done", "1");
+    var vote = b.getAttribute("data-lh-fb");
+    var lang = box.getAttribute("data-lang") || "vi";
+    var frames = parseInt(box.getAttribute("data-frames"), 10) || 0;
+    box.querySelectorAll("[data-lh-fb]").forEach(function (x) {
+      x.disabled = true;
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    var thanks = {vi:"Cảm ơn con, thầy đã ghi nhận để luận sát hơn.",
+      en:"Thank you, noted so readings can fit better.",
+      cn:"谢谢你，已记录，帮助解读更贴合。"}[lang] || "";
+    var note = box.querySelector("[data-lh-fb-note]");
+    if (note && thanks) note.textContent = thanks;
+    try {
+      if (localStorage.getItem("dhtl_guest_nosave") !== "1") {
+        var o = JSON.parse(localStorage.getItem("dhtl_lh_feedback") || "{}");
+        o[vote] = (o[vote] || 0) + 1;
+        localStorage.setItem("dhtl_lh_feedback", JSON.stringify(o));
+      }
+    } catch (e) {}
+    try {
+      if (navigator.doNotTrack === "1" || window.doNotTrack === "1" ||
+          navigator.globalPrivacyControl) return;
+      var body = JSON.stringify({name: "lien_hoa_feedback",
+        props: {vote: vote, lang: lang, frames: frames}});
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("https://api.lll.vn/event",
+          new Blob([body], {type: "text/plain"}));
+      } else {
+        fetch("https://api.lll.vn/event", {method: "POST",
+          headers: {"Content-Type": "application/json"}, body: body,
+          keepalive: true}).catch(function () {});
+      }
+    } catch (e) {}
+  });
+}
 function readingHtml(bang, lang) {
   lang = STR[lang] ? lang : "vi";
   var s = STR[lang], k0 = bang.kts[0], tops = topCodes(bang);
@@ -767,7 +892,7 @@ function readingHtml(bang, lang) {
     T.chain + esc(chain) + T.frames + s.frames(bang.frames, bang.distinct) +
     T.counts + esc(countLine) + (absentLine ? T.absent + absentLine : "") +
     T.stage + (thuan.join(", ") || T.none) + T.stage2 + (nghich.join(", ") || T.none) +
-    T.basis + "</p><p><b>" + T.dir + "</b> " + DIR[lang][bang.suCode] + ".</p>" +
+    T.basis + "</p>" + stageTimeline(bang, lang) + "<p><b>" + T.dir + "</b> " + DIR[lang][bang.suCode] + ".</p>" +
     "<p><b>" + T.two + "</b> " + T.twoTxt + "</p><p><b>" + T.check + "</b></p><ul>" + miles + "</ul>" +
     "<p><b>" + T.now + "</b> " + T.nowTxt + "</p></section>";
 }
@@ -1033,8 +1158,8 @@ function deepHtml(bang, lang, topic, deepOn) {
           esc(lucName(k.ketLuan, lang)) + "</td></tr>";
       }).join("");
       deep = "<p>" + D.deepNote + "</p>" +
-        "<p>" + D.phase + [frames[0], frames[4], frames[8]].map(function (f) {
-          return f.chuSu; }).join(", ") + D.phase2 + "</p>" +
+        "<p>" + D.phase + [frames[0], frames[4], frames[8]].map(function (f, pi) {
+          return f.chuSu + (f.idx > bang.distinct ? " (" + D.pulled + ")" : ""); }).join(", ") + D.phase2 + "</p>" +
         "<div class=\"lhWrap\" tabindex=\"0\" role=\"region\" aria-label=\"" +
         esc(D.deepBtn) + "\"><table class=\"lhTable\"><thead><tr>" +
         "<th scope=\"col\">" + s.frame + "</th><th scope=\"col\">" + s.chanh +
@@ -1272,7 +1397,7 @@ $('lap').addEventListener('click',function(){
   html='<div id="apiBox" aria-live="polite"><p>'+S.waiting+'</p></div>'+maiHoaReadingHtml(bang,LANG,focus)+maiHoaHtml(bang,LANG,focus);
   summary='Mai Hoa 12 gio: nam '+bang.nam+' thang '+bang.thang+' ngay '+bang.ngay+' tong '+bang.sum+'; chu su 12 gio '+bang.frames.map(function(f){return f.chuSu;}).join(',');
  }else{
-  lhTopic=bang.suCode;lhDeep=false;lhFrame=1;lhMonth=0;bang.theoDau=topicData(bang);html=bangHtml(bang,LANG)+'<div id="apiBox" aria-live="polite"><p>'+S.waiting+'</p></div>'+readingHtml(bang,LANG)+deepHtml(bang,LANG,lhTopic,lhDeep);
+  lhTopic=bang.suCode;lhDeep=false;lhFrame=1;lhMonth=0;bang.theoDau=topicData(bang);html=bangHtml(bang,LANG)+'<div id="apiBox" aria-live="polite"><p>'+S.waiting+'</p></div>'+readingHtml(bang,LANG)+deepHtml(bang,LANG,lhTopic,lhDeep)+feedbackHtml(bang,LANG);
   summary='Lien Hoa Don '+mode+': P='+bang.P+' T='+bang.T+' thuong '+bang.upper+' ha '+bang.lower+' dong '+bang.moving+'; chu su '+bang.chuSu.join(',')+'; quy dao 12 '+bang.theoDau.orbit12ChuSu.join(',')+'; theo dau chu de ba muc trong extra.lienHoaBang.theoDau, khung keo ghi ro keo quy dao';
  }
  $('ket').innerHTML='<div class="card">'+html+askMoreHtml()+'</div>';
