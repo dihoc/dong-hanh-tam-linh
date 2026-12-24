@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--lienHoaDonPage20261224--><!--lienHoaTheoDauDonSau20261224--><!--lienHoaChuan0839--><html lang="zh-CN"><head><meta charset="utf-8">
+<!DOCTYPE html><!--lienHoaDonPage20261224--><!--lienHoaTheoDauDonSau20261224--><!--lienHoaChuan0839--><!--lienHoaAnhQuaiKien0849--><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>莲花遁 — 两数起卦、农历时间起卦与十二时辰表 | 同行心灵</title>
 <meta name="description" content="莲花遁：心里想右手数和左手数，或按农历年月日时起卦。老师按正卦、互卦、变卦表和主事链为你解读。首问免费。">
@@ -31,7 +31,7 @@ textarea,input,select{width:100%;box-sizing:border-box;font:inherit;padding:12px
 .lhTable td,.lhTable th{border:1px solid #cbb877;padding:10px 8px;text-align:left;vertical-align:top;line-height:1.5}
 .lhTable thead th{background:#173831;color:#FFF6E3}
 .lhFocus{background:#fdf0ee}
-.lhBang,.lhLuan{margin:14px 0}.lhChips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lhChip{min-height:48px;padding:10px 14px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#173831;font:inherit;font-weight:700;cursor:pointer}.lhChip[aria-pressed="true"]{background:#173831;color:#FFF6E3}.lhChip:focus-visible,.lhDeepBtn:focus-visible{outline:3px solid #8a2f1d;outline-offset:2px}.lhTrace{border-left:4px solid #A33E22;background:#fff8ea;border-radius:0 12px 12px 0;padding:6px 14px;margin:10px 0}.lhDeepBtn{background:#173831}.lhPulled{background:#fdf0ee}.lhDeep{margin:14px 0}
+.lhBang,.lhLuan{margin:14px 0}.lhPlate{margin:14px 0}.lhPlateWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #d9c48a;border-radius:8px;background:#fff}.lhDlBtn{background:#173831}.lhChips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lhChip{min-height:48px;padding:10px 14px;border:2px solid #A33E22;border-radius:999px;background:#fff;color:#173831;font:inherit;font-weight:700;cursor:pointer}.lhChip[aria-pressed="true"]{background:#173831;color:#FFF6E3}.lhChip:focus-visible,.lhDeepBtn:focus-visible{outline:3px solid #8a2f1d;outline-offset:2px}.lhTrace{border-left:4px solid #A33E22;background:#fff8ea;border-radius:0 12px 12px 0;padding:6px 14px;margin:10px 0}.lhDeepBtn{background:#173831}.lhPulled{background:#fdf0ee}.lhDeep{margin:14px 0}
 .skip{position:absolute;left:-9999px;top:0;background:#241b12;color:#ffe9a8;padding:12px 18px;z-index:99;min-height:48px;box-sizing:border-box}
 .skip:focus{left:8px;top:8px}
 a.inline{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;font-weight:700}
@@ -370,6 +370,104 @@ function cellHtml(cell, lang, extra) {
     s.lower + " " + esc(triName(cell.lower, lang)) + " (" + cell.lowerCode + ")" +
     (extra ? "<br>" + extra : "");
 }
+/* lienHoaAnhQuaiKien0849: tam ban quai kien hai cot nhu anh mau thay gui
+   08:49 24/12/2026 - khung danh so, so thuong/ha/dong ben trai, luoi
+   Chanh-Ho-Bien hai hang, vach hao, ma TA/P/T/Q/C/H do, Menh cung TA
+   to goc den, ngoac chu su do, mui ten tha quai tren/duoi. Ve bang SVG
+   goc theo du lieu bang (khong chep thuong hieu/code mau), tai duoc PNG.
+   Luan hien ben duoi tam anh. */
+var LH_PLATE_STR = {
+ vi:{plate:"BẢN QUÁI KIỆN LIÊN HOA",sub:"Đồng Hành Tâm Linh",moving:"ĐỘNG HÀO",dl:"Tải ảnh bản quái kiện",note:"Tấm bản quái kiện của con: ba cột Chánh, Hổ, Biến; ô Hổ tô góc đen là Mệnh cung phía con; mã đỏ trong ngoặc là phía làm chủ giai đoạn ấy. Phần luận ở bên dưới."},
+ en:{plate:"LIEN HOA FRAME PLATE",sub:"Calm Heart Guidance",moving:"MOVING LINE",dl:"Download the frame plate image",note:"Your frame plate: the three columns are Main, Hidden and Changed; the corner-marked Hidden cell is your destiny palace; the red code in the brace presides over that stage. The reading follows below."},
+ cn:{plate:"莲花遁框架图",sub:"同行心灵",moving:"动爻",dl:"下载框架图",note:"你的框架图：三列为正卦、互卦、变卦；互卦中标黑角的是你的命宫；括号里的红字主导该阶段。解读在下方。"}};
+function lhTriLines(x, y, tri) {
+  var lines = TRI[tri].lines, out = "";
+  for (var i = 2; i >= 0; i--) {
+    var yy = y + (2 - i) * 7;
+    if (lines[i]) out += '<rect x="' + x + '" y="' + yy + '" width="34" height="4" fill="#111"/>';
+    else out += '<rect x="' + x + '" y="' + yy + '" width="15" height="4" fill="#111"/><rect x="' + (x + 19) + '" y="' + yy + '" width="15" height="4" fill="#111"/>';
+  }
+  return out;
+}
+function lhFrameSvg(bang, k, x, y) {
+  var gx = x + 58, gw = 218, cw = gw / 3, rh = 30;
+  var cells = [[k.chanh.upper, k.chanh.upperCode], [k.ho.upper, k.ho.upperCode], [k.bien.upper, k.bien.upperCode],
+               [k.chanh.lower, k.chanh.lowerCode], [k.ho.lower, k.ho.lowerCode], [k.bien.lower, k.bien.lowerCode]];
+  var taRow = bang.taSide === "upper" ? 0 : 1;
+  var out = '<circle cx="' + (x + 14) + '" cy="' + (y + 30) + '" r="13" fill="#111"/>' +
+    '<text x="' + (x + 14) + '" y="' + (y + 36) + '" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">' + k.idx + '</text>' +
+    '<text x="' + (x + 42) + '" y="' + (y + 20) + '" font-size="15" text-anchor="middle">' + k.upper + '</text>' +
+    '<text x="' + (x + 42) + '" y="' + (y + 50) + '" font-size="15" text-anchor="middle">' + k.lower + '</text>' +
+    '<text x="' + (x + 42) + '" y="' + (y + 76) + '" font-size="15" text-anchor="middle">' + k.moving + '</text>' +
+    '<line x1="' + (x + 54) + '" y1="' + y + '" x2="' + (x + 54) + '" y2="' + (y + 82) + '" stroke="#111"/>' +
+    '<path d="M' + (gx + 18) + ' ' + (y - 8) + ' Q ' + (gx + gw / 2) + ' ' + (y - 26) + ' ' + (gx + gw - 14) + ' ' + (y - 8) + '" fill="none" stroke="#111" stroke-width="1.4"/>' +
+    '<path d="M' + (gx + gw - 22) + ' ' + (y - 15) + ' L' + (gx + gw - 13) + ' ' + (y - 7) + ' L' + (gx + gw - 24) + ' ' + (y - 4) + '" fill="none" stroke="#111" stroke-width="1.4"/>' +
+    '<path d="M' + (gx + 18) + ' ' + (y + 70) + ' Q ' + (gx + gw / 2) + ' ' + (y + 88) + ' ' + (gx + gw - 14) + ' ' + (y + 70) + '" fill="none" stroke="#111" stroke-width="1.4"/>' +
+    '<path d="M' + (gx + gw - 22) + ' ' + (y + 63) + ' L' + (gx + gw - 13) + ' ' + (y + 71) + ' L' + (gx + gw - 24) + ' ' + (y + 74) + '" fill="none" stroke="#111" stroke-width="1.4"/>';
+  for (var r = 0; r < 2; r++) for (var c = 0; c < 3; c++) {
+    var cx = gx + c * cw, cy = y + r * rh, cell = cells[r * 3 + c];
+    out += '<rect x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + rh + '" fill="#fff" stroke="#111"/>';
+    if (c === 1 && r === taRow) {
+      out += '<path d="M' + cx + ' ' + cy + ' h13 l-13 9 z M' + (cx + cw) + ' ' + cy + ' h-13 l13 9 z M' + cx + ' ' + (cy + rh) + ' h13 l-13 -9 z M' + (cx + cw) + ' ' + (cy + rh) + ' h-13 l13 -9 z" fill="#111"/>';
+    }
+    out += lhTriLines(cx + 7, cy + 6, cell[0]) +
+      '<text x="' + (cx + 47) + '" y="' + (cy + 21) + '" font-size="16" font-weight="bold" fill="#d40000">' + esc(cell[1]) + '</text>';
+  }
+  out += '<path d="M' + (gx + gw + 6) + ' ' + y + ' q10 15 0 30 q-6 0 -6 0 q6 0 6 0 q10 15 0 30" fill="none" stroke="#111"/>' +
+    '<text x="' + (gx + gw + 22) + '" y="' + (y + 37) + '" font-size="17" font-weight="bold" fill="#d40000">' + esc(k.chuSu) + '</text>';
+  return out;
+}
+function plateSvg(bang, lang) {
+  var p = LH_PLATE_STR[lang] || LH_PLATE_STR.vi;
+  var n = bang.kts.length, left = Math.ceil(n / 2), rows = left;
+  var W = 780, H = 118 + rows * 104 + 16;
+  var name = hexName(bang.kts[0].chanh, lang).replace(/^\d+\.\s*/, "").toUpperCase();
+  var out = '<svg id="lhPlateSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(p.plate) + '" style="max-width:none;display:block;background:#fff;font-family:Georgia,serif">' +
+    '<rect width="' + W + '" height="' + H + '" fill="#fff"/>' +
+    '<rect width="' + W + '" height="64" fill="#111"/>' +
+    '<text x="' + (W / 2) + '" y="30" font-size="25" letter-spacing="3" fill="#fff" text-anchor="middle">' + esc(p.plate) + '</text>' +
+    '<text x="' + (W / 2) + '" y="54" font-size="15" letter-spacing="4" fill="#fff" text-anchor="middle">' + esc(p.sub.toUpperCase()) + '</text>' +
+    '<text x="' + (W / 2) + '" y="92" font-size="21" font-weight="bold" text-anchor="middle">' + esc(name) + '</text>' +
+    '<text x="' + (W / 2) + '" y="112" font-size="13" letter-spacing="2" text-anchor="middle">' + esc(p.moving) + ' ' + bang.moving + '</text>';
+  var colLab = lang === "en" ? ["Main","Hidden","Changed"] : lang === "cn" ? ["正卦","互卦","变卦"] : ["Chánh","Hổ","Biến"];
+  for (var colI = 0; colI < 2; colI++) for (var labI = 0; labI < 3; labI++)
+    out += '<text x="' + (18 + colI * 392 + 58 + labI * (218 / 3) + 36) + '" y="130" font-size="12" fill="#555" text-anchor="middle">' + colLab[labI] + '</text>';
+  bang.kts.forEach(function (k, i) {
+    var col = i < left ? 0 : 1, row = i < left ? i : i - left;
+    out += lhFrameSvg(bang, k, 18 + col * 392, 140 + row * 104);
+  });
+  return out + '</svg>';
+}
+function plateHtml(bang, lang) {
+  var p = LH_PLATE_STR[lang] || LH_PLATE_STR.vi;
+  return '<section class="lhPlate" aria-label="' + esc(p.plate) + '">' +
+    '<div class="lhPlateWrap" tabindex="0" role="region" aria-label="' + esc(p.plate) + '">' + plateSvg(bang, lang) + '</div>' +
+    '<p>' + esc(p.note) + '</p>' +
+    '<button type="button" class="btn lhDlBtn" data-lh-png>' + esc(p.dl) + '</button></section>';
+}
+if (typeof document !== "undefined" && !window.__lhPngBound) {
+  window.__lhPngBound = true;
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-lh-png]") : null;
+    if (!b) return;
+    var svg = document.getElementById("lhPlateSvg"); if (!svg) return;
+    var xml = new XMLSerializer().serializeToString(svg);
+    var img = new Image();
+    img.onload = function () {
+      var cv = document.createElement("canvas");
+      cv.width = img.width * 2; cv.height = img.height * 2;
+      var ctx = cv.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      var a = document.createElement("a");
+      a.href = cv.toDataURL("image/png");
+      a.download = "ban-quai-kien-lien-hoa.png";
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+  });
+}
+
 function bangHtml(bang, lang) {
   lang = STR[lang] ? lang : "vi";
   var s = STR[lang], ex = explainText(bang, lang);
@@ -384,7 +482,7 @@ function bangHtml(bang, lang) {
       s.suSide + ": " + esc(triName(k.menhSu.tri, lang)) + " (" + k.menhSu.code + ")</td>" +
       "<td><b>" + esc(k.chuSu) + "</b><br>" + esc(lucName(k.ketLuan, lang)) + "</td></tr>";
   }).join("");
-  return "<section class=\"lhBang\" aria-label=\"" + esc(s.title) + "\">" +
+  return plateHtml(bang, lang) + "<section class=\"lhBang\" aria-label=\"" + esc(s.title) + "\">" +
     "<h3>" + s.title + "</h3>" +
     "<p>" + s.basis + ": P=" + bang.P + " (" + s.upper + " " + esc(triName(bang.upper, lang)) + "), T=" + bang.T +
     " (" + s.lower + " " + esc(triName(bang.lower, lang)) + "), " + s.moving + " " + bang.moving +
@@ -1167,13 +1265,13 @@ $('lap').addEventListener('click',function(){
  lastBang=bang;
  if(mode==='maihoa12'){
   var focus=+$('gioDinh').value;
-  html=maiHoaReadingHtml(bang,LANG,focus)+maiHoaHtml(bang,LANG,focus);
+  html='<div id="apiBox" aria-live="polite"><p>'+S.waiting+'</p></div>'+maiHoaReadingHtml(bang,LANG,focus)+maiHoaHtml(bang,LANG,focus);
   summary='Mai Hoa 12 gio: nam '+bang.nam+' thang '+bang.thang+' ngay '+bang.ngay+' tong '+bang.sum+'; chu su 12 gio '+bang.frames.map(function(f){return f.chuSu;}).join(',');
  }else{
-  lhTopic=bang.suCode;lhDeep=false;lhFrame=1;lhMonth=0;bang.theoDau=topicData(bang);html=readingHtml(bang,LANG)+deepHtml(bang,LANG,lhTopic,lhDeep)+bangHtml(bang,LANG);
+  lhTopic=bang.suCode;lhDeep=false;lhFrame=1;lhMonth=0;bang.theoDau=topicData(bang);html=bangHtml(bang,LANG)+'<div id="apiBox" aria-live="polite"><p>'+S.waiting+'</p></div>'+readingHtml(bang,LANG)+deepHtml(bang,LANG,lhTopic,lhDeep);
   summary='Lien Hoa Don '+mode+': P='+bang.P+' T='+bang.T+' thuong '+bang.upper+' ha '+bang.lower+' dong '+bang.moving+'; chu su '+bang.chuSu.join(',')+'; quy dao 12 '+bang.theoDau.orbit12ChuSu.join(',')+'; theo dau chu de ba muc trong extra.lienHoaBang.theoDau, khung keo ghi ro keo quy dao';
  }
- $('ket').innerHTML='<div class="card"><div id="apiBox" aria-live="polite"><p>'+S.waiting+'</p></div>'+html+askMoreHtml()+'</div>';
+ $('ket').innerHTML='<div class="card">'+html+askMoreHtml()+'</div>';
  bindAskMore();bindDeep();
  var sh=$('shareBox');if(sh){sh.style.display='';if(window.dhShareBind)window.dhShareBind(document);}
  $('ket').scrollIntoView({behavior:'smooth'});
