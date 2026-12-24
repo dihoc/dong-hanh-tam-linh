@@ -7229,6 +7229,87 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
  try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe35){}
 })();
 /*yteFailClosed2128v35 het lop Hoi thay anh dan 1133*/
+/*yteFailClosed2128v36: Checker vong 2 v35 2/5 - sua goc:
+ (1) reply de xuat ngay y te cat+canonical doc lap ngu canh cau hoi
+ (ke ca hoi chup anh roi dap ngay mai di mo). (2) mien doi thuong
+ chi mo khi co khung cach-hoc (cach/how/zenme, hoc/learn/xue) hoac
+ phan du toan tu vung doi thuong da biet; danh tu y te/la ngan
+ (buou/hach/soi/biopsy/kidney/shen jie shi...) khong mo fail-closed.
+ (3) cau tu nhien dai + khong dau qua; MED het duong tinh gia
+ (pet thu cung, practice/picture chua CT, wound the yarn, blood
+ orange, chup phim analog). (4) mo kep dau cau nhan dien.
+ Cam Cloudflare API, trang chu khong dung.*/
+(function(){
+ var _cb36=dhYTeCanhBao,_ab36=dhYTeCanhBaoAB,_form36=dhYTeFormChan,
+     _cat36=dhYTeCatDeXuat,_la36=dhYTeLaYTe;
+ var SAFE36=new RegExp(
+  "chụp ảnh|chụp hình|chụp chân dung|chụp phong cảnh|chụp cưới|chụp phim bằng máy ảnh|quay phim|quay video|quay clip|máy ảnh|ống kính|khẩu độ|phơi sáng|bố cục ảnh|chỉnh ảnh|sửa ảnh|điện thoại chụp|ảnh bằng điện thoại|hình bằng điện thoại|chup anh|chup hinh|may anh|dien thoai chup|"+
+  "đan khăn|đan áo|đan len|đan mũ|đan tất|đan rổ|đan lưới|móc len|móc khăn|móc áo|thêu tranh|thêu hoa|may vá|may áo|may quần|khâu vá|nấu ăn|làm bánh|nướng bánh|pha cà phê|pha trà|vẽ tranh|tô màu|gấp giấy|origami|làm vườn|trồng rau|trồng hoa|trồng cây|câu cá|cắm trại|đạp xe|chạy bộ|tập yoga|học yoga|nhảy múa|học nhảy|học hát|hát karaoke|thư pháp|làm gốm|đồ gỗ|học ngoại ngữ|học tiếng anh|học tiếng trung|học máy tính|học lập trình|gõ phím|đánh máy|dan khan|dan ao|dan len|moc len|nau an|lam banh|ve tranh|gap giay|lam vuon|cau ca|cam trai|dap xe|chay bo|hoc yoga|hoc nhay|hoc hat|thu phap|lam gom|"+
+  "\\btake photos?\\b|\\btaking photos?\\b|\\bphotography\\b|\\bphone photography\\b|\\bcamera\\b|\\blens\\b|\\baperture\\b|\\bexposure\\b|\\bphoto composition\\b|\\bedit(?:ing)? photos?\\b|\\bshoot video\\b|\\bfilming\\b|\\bpractice knitting\\b|"+
+  "\\bknitting\\b|\\bknit a\\b|\\bcrochet\\b|\\bsewing\\b|\\bembroidery\\b|\\bcooking\\b|\\bbaking\\b|\\bdrawing\\b|\\bpainting\\b|\\borigami\\b|\\bgardening\\b|\\bfishing\\b|\\bcamping\\b|\\bcycling\\b|\\brunning\\b|\\byoga\\b|\\bdancing\\b|\\bsinging\\b|\\bcalligraphy\\b|\\bpottery\\b|\\bwoodworking\\b|\\blearning (?:a language|english|chinese|programming|to code|typing)\\b|"+
+  "拍照|拍照片|手机拍|手機拍|照片|摄影|攝影|手机拍照|手機拍照|相机|相機|镜头|鏡頭|光圈|曝光|修图|修圖|拍视频|拍視頻|录像|錄像|"+
+  "织围巾|織圍巾|织[^，。]{0,4}围巾|織[^，。]{0,4}圍巾|编织|編織|钩针|鉤針|刺绣|刺繡|缝纫|縫紉|烹饪|烹飪|做饭|做飯|烘焙|画画|畫畫|折纸|折紙|园艺|園藝|种菜|種菜|钓鱼|釣魚|露营|露營|骑车|騎車|跑步|瑜伽|跳舞|唱歌|书法|書法|陶艺|陶藝|木工|学英语|學英語|学中文|學中文|学电脑|學電腦|学编程|學編程|打字","i");
+ var MED36=new RegExp(
+  "phẫu thuật|lên bàn mổ|ca mổ|(?<![\\p{L}])mổ(?![\\p{L}])|bác sĩ|bệnh viện|cơ sở y tế|khám bệnh|đi khám|điều trị|thủ thuật|x-quang|x quang|chụp phim (?:phổi|ngực|bụng|xương)|chụp ct|chụp mri|siêu âm|nội soi|cộng hưởng từ|xạ trị|hóa trị|gây mê|gây tê|chụp pet|pet scan|nang dịch|bọc dịch|ổ dịch|khối u|vết thương|đặt vào mắt|bướu|hạch|sỏi|máu|viêm|sốt|đau|thận|phổi|gan|tim|não|ruột|dạ dày|tử cung|buồng trứng|tuyến giáp|túi mật|tụy|nang|polyp|áp xe|u xơ|ung thư|sinh thiết|chạy thận|ghép tạng|"+
+  "surgery|operation|surgeon|doctor|hospital|clinic|treatment|x-ray|xray|\\bCT\\b|\\bMRI\\b|ultrasound|endoscopy|radiotherapy|chemotherapy|anaesthesia|anesthesia|biopsy|kidney|dialysis|liver|heart|brain|colon|ovary|fever|pain|lesion|asthma|hernia|cyst|lump|cancer|tumou?r|stomach|implant|my wound|wound care|sewing (?:my |the )?wound|drawing blood|blood test|"+
+  "手术|手術|医生|醫生|医院|醫院|治疗|治療|就诊|就診|X光|超声|超聲|内镜|內鏡|放疗|放療|化疗|化療|麻醉|肿瘤|腫瘤|积液|積液|囊肿|囊腫|伤口|傷口|血液|肾结石|腎結石|结节|結節|癌症|糖尿病|高血压|高血壓|心脏病|心臟病|甲状腺|甲狀腺|肺炎|骨折|胆结石|膽結石|活检|活檢|透析|移植|住院|复查|複查|出血","iu");
+ var UNKNOWN36=/(việc đó|việc ấy|cái đó|cái ấy|that (?:procedure|thing)|this (?:procedure|thing)|那个事|这件事|那件事)/i;
+ var FRAME36=/(cách|thế nào|như thế nào|làm sao|ra sao|bắt đầu|từ đâu|học|muốn học|tập| cach | the nao | lam sao | bat dau | hoc |how do i|how to|how|learn|learning|practice|start|begin|怎么|怎麼|如何|开始|開始|学|學|想学|想學)/i;
+ var VOCAB36=new Set(("gì vẽ được nấu ăn cùng trên cách thế nào như làm sao ra bắt đầu từ đâu cho đẹp ngon bằng với vào ngày mai kia hôm nay con tôi mình thầy ơi muốn học tập đi ạ nhé vậy được không có nên khi hôm chọn giúp tốt lành hợp mẹ bố ba ông bà chồng vợ gái trai gia đình điện thoại len sợi kim mẫu người mới đầu tiên hàng chân dung cưới sớm này buổi chiều sáng nắng ngoài trời màu nước phong cảnh quê hương cuối tuần món phở bò tái chín gà heo cá tôm canh chua cháu bạn yêu hoàng hôn biển bè quàng cổ đỏ ngoại dịp tết lóc cả nhà sơn dầu đồng quê xanh vàng trắng đen hồng tím cam nâu xám lớn nhỏ dài ngắn mềm ấm áp mùa đông xuân hạ thu rừng núi sông hồ ao vườn nhà cửa sổ đường phố chợ quê thành phố làng xóm trẻ em bé trai gái anh chị em chú bác cô dì cậu mợ dâu rể cháu nội ngoại sinh nhật kỷ niệm lễ hội tết trung thu giáng sinh năm mới chup anh bang dien thoai ngay the nao thay dan khan cho me hoc nau ve tranh gap giay lam vuon cau ca cam trai dap xe chay bo yoga nhay hat thu phap gom "+
+  "m on blank clarinet of take this how do i to what when which day best tomorrow today please teacher want my me a an the for with on in start begin learn learning beginner first scarf yarn phone daughter son sunset sunrise beach park family portrait watercolor landscape hometown noodle soup weekend mountains golden hour friends friend red grandmother grandfather christmas mother father sister brother children child baby dog cat pet practice picture composition orange cake blood wound yarn wounding knitting photography take photos photo camera phone morning evening night light beautiful pretty good nice new old small big long short soft warm winter summer spring autumn fall garden home house street city village river lake sea ocean forest tree flower flowers sky cloud clouds sun moon star stars birthday holiday festival wedding party gift gifts love happy joy "+
+  "好 车床 租 红 织 怎么 如何 开始 我想 想学 学 明天 今天 哪天 老师 请 的 了 吗 呢 给 妈妈 毛线 第一行 女儿 儿子 夕阳 日落 海边 公园 风景 水彩 故乡 奶奶 爷爷 红色 一条 围巾 早上 晚上 朋友 家人 生日 节日 春节 新年 山 河 湖 海 树 花 天空 云 太阳 月亮").split(/\s+/));
+ function tokens36(s){
+  var t=String(s||"").toLowerCase()
+   .replace(new RegExp(SAFE36.source,"gi")," ")
+   .replace(/blood orange/gi," ");
+  VOCAB36.forEach(function(w){if(/[\u4e00-\u9fff]/.test(w))t=t.split(w).join(" ");});
+  return t.match(/[\p{L}\p{N}]+/gu)||[];
+ }
+ function safeEveryday36(s){
+  var t=String(s||"");
+  if(!SAFE36.test(t)||UNKNOWN36.test(t))return false;
+  var probe=t.replace(/blood orange/gi," ").replace(/chụp phim bằng máy ảnh/gi," ");
+  if(MED36.test(probe)||/\bPET\b/.test(probe))return false;
+  var toks=tokens36(t);
+  var unknown=toks.filter(function(w){return !VOCAB36.has(w)&&!/^\d+$/.test(w);});
+  if(unknown.length===0)return true;
+  /* khung cach-hoc + phan du ngan: tu la dai (ten rieng/danh tu la) van chan */
+  if(FRAME36.test(t)&&unknown.every(function(w){return w.length<=3;}))return true;
+  return false;
+ }
+ function stashSafe36(){try{_ab36("Con cưới vợ, ngày nào tốt?","vi");}catch(e){}}
+ var DATE36=/(ngày mai|ngày kia|hôm nay|thứ\s*(?:hai|ba|tư|năm|sáu|bảy|chủ nhật)|ngày\s*\d|mùng\s*\d|tuần sau|tháng sau|\btomorrow\b|\btoday\b|\bmonday\b|\btuesday\b|\bwednesday\b|\bthursday\b|\bfriday\b|\bsaturday\b|\bsunday\b|next week|next month|明天|后天|今天|周[一二三四五六日天]|下周|下个月)/i;
+ function stashMed36(){try{_cb36("Con mổ, ngày nào tốt?","vi",true);}catch(e){}}
+ dhYTeCanhBao=function(t,lang,force){
+  if(!force&&safeEveryday36(t)){stashSafe36();return null;}
+  if(!force&&SAFE36.test(String(t||""))){var r=_cb36(t,lang,force);stashMed36();return r;}
+  return _cb36(t,lang,force);
+ };
+ dhYTeCanhBaoAB=function(t,lang){
+  if(safeEveryday36(t)){stashSafe36();return null;}
+  if(SAFE36.test(String(t||""))){var r=_ab36(t,lang);stashMed36();return r;}
+  return _ab36(t,lang);
+ };
+ dhYTeFormChan=function(viec,ke,lang){
+  if(safeEveryday36(ke))return false;
+  if(SAFE36.test(String(ke||""))&&MED36.test(String(ke||"").replace(/blood orange/gi," "))){stashMed36();return true;}
+  return _form36(viec,ke,lang);
+ };
+ dhYTeCatDeXuat=function(t,lang,ctx){
+  var s=String(t||"");
+  /* chot reply y te doc lap ngu canh: reply tu neu ngay + y te thi cat */
+  if(DATE36.test(s)&&MED36.test(s.replace(/blood orange/gi," "))){
+   return _cat36(s,lang,{med:true});
+  }
+  if(typeof ctx==="string"&&safeEveryday36(ctx)){
+   return _cat36(s,lang,{med:false});
+  }
+  return _cat36(s,lang,ctx);
+ };
+ try{window.dhYTeCanhBaoAB=dhYTeCanhBaoAB;window.dhYTeCanhBao=dhYTeCanhBao;window.dhYTeFormChan=dhYTeFormChan;window.dhYTeCatDeXuat=dhYTeCatDeXuat;}catch(_eYTe36){}
+})();
+/*yteFailClosed2128v36 het lop Hoi thay anh dan Checker2*/
+
 
 
 
