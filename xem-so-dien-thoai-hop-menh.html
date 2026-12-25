@@ -407,7 +407,7 @@ function dhParse95Mat(story){
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var batDau=(matter.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
  var ben=((matter.match(/(cậu ruột|dì ruột|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn học cũ|bạn cũ|hàng xóm|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|trưởng phòng|đồng nghiệp|người quen|thím|dượng|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
- var _tenBen0958=(matter.match(/(?:[Cc]hị họ|[Aa]nh họ|[Ee]m họ|[Cc]hị gái|[Aa]nh trai|[Ee]m gái|[Ee]m trai|[Bb]ạn thân|[Bb]ạn cũ|[Đđ]ồng nghiệp|[Đđ]ối tác|[Hh]àng xóm)(?:\s+của con)?\s+(?:là\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+){0,2})\s+(?:rủ|hứa|mời|gọi)/)||[])[1];if(_tenBen0958&&ben!=="phía bên kia")ben=ben+" "+_tenBen0958;/*khachThuLuan0958sdt ten payer*/
+ var _tenBen0958=(matter.match(/(?:[Cc]hị họ|[Aa]nh họ|[Ee]m họ|[Cc]hị gái|[Aa]nh trai|[Ee]m gái|[Ee]m trai|[Bb]ạn thân|[Bb]ạn cũ|[Đđ]ồng nghiệp|[Đđ]ối tác|[Hh]àng xóm)(?:\s+của con)?\s+(?:là\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+){0,2})\s+(?:rủ|hứa|mời|gọi|góp|đề nghị|ngỏ ý|bàn|kêu gọi)/)||[])[1];if(_tenBen0958&&ben!=="phía bên kia")ben=ben+" "+_tenBen0958;/*khachThuLuan0958sdt ten payer khachThuLuan1318soDienThoaitenBen*/
  var han="",ngayKy0958="";var dates=[...matter.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];/*khachThuLuan0958han*/
  for(var i=0;i<dates.length;i++){var pre=matter.slice(Math.max(0,dates[i].index-24),dates[i].index)/*khachThuLuan0358soDienThoaingayKy*/;
   if(/ký/i.test(pre)&&!/trả lời|hạn/i.test(pre)&&!ngayKy0958)ngayKy0958=dates[i][1];
@@ -440,7 +440,7 @@ function dhParse95Mat(story){
  var baMuc="số tiền "+fmt(gop)+" triệu con bỏ ra, thời hạn "+huaNhan+(hua?" "+fmt(hua)+" triệu mỗi tháng":"")+(batDau?" từ tháng "+batDau:"")+" và đường rút lui khi việc không đi tiếp";
  var huaMoi=(hua&&gop>mucAnToan)?hua*mucAnToan/gop:0;
  var baMucMoi="số tiền không quá "+fmt(mucAnToan)+" triệu con bỏ ra, thời hạn "+huaNhan+(huaMoi?" "+fmt(huaMoi)+" triệu mỗi tháng":"")+(batDau?" từ tháng "+batDau:"")+(hoanVon?" (mức "+huaNhan+" tính lại theo khoản mới, khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn)":"")+" và đường rút lui khi việc không đi tiếp";
- var _pay0358=matter.match(/([Cc]hú họ|[Cc]ô họ|[Dd]ì ruột|[Cc]ậu ruột|[Dd]ì|[Cc]ậu|[Bb]ác|[Cc]hú|[Aa]nh họ|[Cc]hị họ|[Ee]m họ|[Mm]ẹ|[Bb]ố|[Cc]ha)(?:\s+của con)?\s+(?:là\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+){0,2})\s+hứa\s+(?:hỗ trợ|phụ|lo|cho|gửi)\s+([\d]+(?:[.,][\d]+)?)\s*triệu(?:\s*\/\s*tháng| mỗi tháng)?(?:\s+từ\s+(\d{1,2}\/\d{4}))?/);/*khachThuLuan0358soDienThoaipayer*/
+ var _pay0358=matter.match(/([Cc]hú họ|[Cc]ô họ|[Mm]ợ họ|[Tt]hím họ|[Dd]ượng họ|[Bb]ác họ|[Dd]ì ruột|[Cc]ậu ruột|[Cc]ô ruột|[Cc]hú ruột|[Dd]ì|[Cc]ậu|[Mm]ợ|[Tt]hím|[Dd]ượng|[Bb]ác|[Cc]hú|[Aa]nh họ|[Cc]hị họ|[Ee]m họ|[Mm]ẹ|[Bb]ố|[Cc]ha)(?:\s+của con)?\s+(?:là\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+){0,2})\s+hứa\s+(?:hỗ trợ|phụ|lo|cho|gửi)\s+([\d]+(?:[.,][\d]+)?)\s*triệu(?:\s*\/\s*tháng| mỗi tháng)?(?:\s+từ\s+(\d{1,2}\/\d{4}))?/);/*khachThuLuan0358soDienThoaipayer khachThuLuan1318soDienThoaipayer*/
  var _payTxt0358=_pay0358?", "+_pay0358[1]+" "+_pay0358[2]+" hứa hỗ trợ "+_pay0358[3]+" triệu/tháng"+(_pay0358[4]?" từ "+_pay0358[4]:"")+" (khoản hỗ trợ sinh hoạt, thầy không tính vào hoàn vốn góp)":"";
  var echo=(ten?ten+(tuoi?", "+tuoi+" tuổi":""):"Con kể rõ việc này"+(tuoi?", con "+tuoi+" tuổi":""))+", việc là "+viec+" cùng "+ben
   +(ngayKy0958&&ngayKy0958!==han?", ngày ký đường A là "+ngayKy0958:"")+(han?", hạn con phải trả lời là ngày "+han:"")/*khachThuLuan0958ngayKy*/+(batDau?", tiền hứa "+huaNhan+" bắt đầu từ tháng "+batDau:"")+_payTxt0358+".";
@@ -703,8 +703,8 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
  else thuan.push("Con nắm phần chủ động hơn phía bên ngoài, chỉ cần nói năng mềm để không thành cứng.");
  if(dung.rows.length){
   var dr=dung.rows[0];
-  if(dr.vuong==="vượng"||dr.vuong==="tướng")thuan.push("Mặt "+pur[0]+" của số đang có lực trong thời gian này, dùng thật dễ thấy kết quả.");
-  if(dr.vuong==="tù"||dr.vuong==="tử")luu.push("Mặt "+pur[0]+" của số chưa tới lúc mạnh, con nên thử một chặng ngắn trước khi chốt việc lớn.");
+  if(dr.vuong==="vượng"||dr.vuong==="tướng")thuan.push(strengthWord(dr)==="hơi yếu"?"Mặt "+pur[0]+" của số có một chỗ đang có lực, dù tổng thể mặt ấy đang hơi yếu nên con đừng dựa hẳn vào chỗ mạnh ấy.":"Mặt "+pur[0]+" của số đang có lực trong thời gian này, dùng thật dễ thấy kết quả.");/*khachThuLuan1318soDienThoaimat*/
+  if(dr.vuong==="tù"||dr.vuong==="tử")luu.push(strengthWord(dr)==="khá vững"?"Mặt "+pur[0]+" của số tổng thể khá vững nhưng có một chỗ chưa tới lúc mạnh, con nên thử một chặng ngắn trước khi chốt việc lớn.":"Mặt "+pur[0]+" của số chưa tới lúc mạnh, con nên thử một chặng ngắn trước khi chốt việc lớn.");/*khachThuLuan1318soDienThoaimat2*/
   if(dr.dong)thuan.push("Mặt "+pur[0]+" đang chuyển rõ, con dùng thật sẽ thấy nhanh hơn ngồi đoán.");
   if(dr.khong)luu.push("Mặt "+pur[0]+" lúc đầu dễ hụt, con chờ ít hôm rồi nhìn lại sẽ rõ hơn.");
   if(dr.the)thuan.push("Mặt "+pur[0]+" gắn ngay với chính con, con tự kiểm bằng số người đáp lại ở mục Thấy gì trên dãy số.");
