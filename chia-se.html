@@ -82,6 +82,7 @@ footer:not(.site) a{color:#8c2f22!important;min-height:48px;display:inline-flex;
 
 <label for="shareText">Đổi chữ trên thẻ (không bắt buộc)</label>
 <input id="shareText" type="text" maxlength="90" placeholder="Câu con muốn gửi bạn bè" autocomplete="off" enterkeyhint="done" data-kk0343="1">
+<div id="shareCrisis" role="alert" hidden style="border:1.5px solid #c0392b;background:#fdf1ef;border-radius:16px;padding:18px;margin-top:16px;color:#2b2118"><b>Thầy ở đây với con. Con đừng ở một mình lúc này nhé.</b><p>Điều con vừa viết làm thầy lo cho con. Con hãy gọi cấp cứu 115 ngay, hoặc nhờ người thân bên cạnh ở cùng con lúc này nhé. Thầy không đưa dòng này lên thẻ chia sẻ.</p><a href="tel:115" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:#A33E22;color:#fff!important;font-weight:800;font-size:18px;text-decoration:none;margin-top:12px;padding:12px">Con gọi cấp cứu 115 ngay nhé</a><button type="button" id="shareCrisisOk" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:12px;background:#fffdf6;color:#7c2415;border:1.5px solid #c0392b;font-weight:700;font-size:16px;margin-top:10px;padding:12px;cursor:pointer">Con đã ổn hơn</button></div><!--kiemKhach0958ChiaSeKhungHoang-->
 
 <div class="two" id="video-doc">
 <button class="btn" id="cardBtn" type="button">Tải thẻ ảnh</button>
@@ -212,6 +213,7 @@ hookGeneral:'Para tu día de hoy, veo una cosa…'}};
 if(k==='tagDot'){var b=(T[L]&&T[L].tag)||T.vi.tag;return b+(L==='ja'?'。':'.')}
 return (T[L]&&T[L][k])||T.vi[k]||k};
 function cardText(){var v=$('shareText').value.trim();
+ if(typeof dhShareCrisis0958==='function'&&dhShareCrisis0958(v))return dhCardTxt('calm');/*kiemKhach0958ChiaSeKhungHoang*/
  return v||dhCardTxt('calm')}
 function wrap(ctx,text,x,y,maxW,lh){var words=[];text.split(/\s+/).forEach(function(w){while(ctx.measureText(w).width>maxW&&w.length>1){var n=w.length;while(n>1&&ctx.measureText(w.slice(0,n)).width>maxW)n--;words.push(w.slice(0,n));w=w.slice(n)}if(w)words.push(w)});/*kiemKhach1818: tu dai khong dau cach be theo ky tu, khong tran ngang the*/var line='',yy=y;
  words.forEach(function(w){var t=line?line+' '+w:w;
@@ -240,10 +242,36 @@ function draw(ctx,W,H,t){
 function download(blob,name){if(!blob){$('makeNote').textContent='Máy của con chưa làm được thẻ lúc này. Con thử lại sau ít phút giúp thầy nhé.';return}/*kiemKhach1516*/var a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download=name;a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
-$('shareText').addEventListener('input',function(){
- var v=this.value.trim();
+function dhShareCrisis0958(s){/*kiemKhach0958ChiaSeKhungHoang: chuan isCrisis Hoi thay, "tu tu" khong bao oan, them en/zh*/
+ var raw=(s||'').toLowerCase().replace(/\s+/g,' ');
+ if(['tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại'].some(function(w){return raw.indexOf(w)>=0;}))return true;
+ if(/suicide|kill myself|end my life|want to die|hurt myself|harm myself|自杀|不想活|想死|自残|结束生命/.test(raw))return true;
+ var nd=raw.replace(/từ từ/g,'dan dan').replace(/từ hai/g,'tu2').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ if(/(^|\s)(muon|dinh|sap|se|con|toi|minh|em)\s+tu\s+tu(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu tu')return true;
+ if(/(^|\s)(muon|dinh|sap|con|toi|minh)\s+tu hai(\s|$|[.,!?])/.test(nd)||nd.trim()==='tu hai')return true;
+ return /tu sat|muon chet|khong muon song|khong thiet song|ket lieu|chan song|ket thuc tat ca|ket thuc cuoc doi|nhay cau|nhay lau|lam hai minh|lam dau minh|muon bien mat|treo co|rach tay|cat tay|giet minh/.test(nd)}
+var dhShareCrisisShown0958=false;
+function dhShareCrisisCheck0958(){
+ var v=$('shareText').value.trim(),box=$('shareCrisis'),btns=$('video-doc');
+ if(dhShareCrisis0958(v)){
+  $('previewTitle').textContent=dhCardTxt('calmTitle');
+  $('previewLine').textContent=dhCardTxt('calmLine');
+  if(btns){btns.hidden=true;btns.style.display='none';}
+  if(box&&box.hidden){box.hidden=false;if(!dhShareCrisisShown0958){dhShareCrisisShown0958=true;box.scrollIntoView({behavior:'smooth',block:'center'});}}
+  return true;
+ }
+ if(box)box.hidden=true;
+ dhShareCrisisShown0958=false;
+ if(btns){btns.hidden=false;btns.style.display='';}
  $('previewTitle').textContent=v||dhCardTxt('calmTitle');
  $('previewLine').textContent=v?'':dhCardTxt('calmLine');
+ return false;
+}
+$('shareText').addEventListener('input',dhShareCrisisCheck0958);
+var dhShareCrisisOk0958=$('shareCrisisOk');
+if(dhShareCrisisOk0958)dhShareCrisisOk0958.addEventListener('click',function(){
+ if(!dhShareCrisis0958($('shareText').value.trim())){dhShareCrisisCheck0958();return;}
+ var box=$('shareCrisis');if(box)box.hidden=true;
 });
 $('cardBtn').onclick=function(){var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
  draw(cv.getContext('2d'),720,1280,0);
