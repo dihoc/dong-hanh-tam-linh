@@ -68,7 +68,7 @@ function birth(){var b=parseInt(lsGet('dhtl_nam_sinh',0),10);return(b>=1900&&b<=
 function load(){
   if(cards)return Promise.resolve(cards);
   if(loading)return loading;
-  loading=fetch('../assets/baiviet-index-1826.json?v=raSoat1826').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  loading=fetch('../assets/baiviet-index-1826.json?v=kiemKhach1503HubIndex').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
     .then(function(d){cards=d;return d})
     .catch(function(){loading=null;if(countEl)countEl.textContent='Mạng đang chậm, thầy chưa tải được danh sách bài. Con bấm lại giúp thầy nhé.';throw new Error('load')});
   return loading;
