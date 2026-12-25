@@ -425,7 +425,7 @@ document.querySelectorAll('[data-pay-pack],[data-pay-custom]').forEach(function(
   var p=await r.json(); if(tok()!==t){doiTk1820=true;throw new Error('doi tai khoan')}/*kiemKhach1820: khong chuyen sang QR cua tai khoan truoc*/ if(!p.ok||typeof p.checkoutUrl!=='string'||!/^https:\/\//i.test(p.checkoutUrl)) throw new Error('还没生成 payOS 二维码。');/*kiemKhach1644: chi chuyen sang trang thanh toan https*/
   try{localStorage.removeItem('dhtl_pay_pending')}catch(e){}/*kiemKhach1338*/
   location.href=p.checkoutUrl;
- }catch(e){msg.textContent=doiTk1820?'设备上的账户刚变更，老师停下为之前账户生成二维码，你还没被扣钱。核对是你的账户再重新选套餐。':'老师此刻还生成不了二维码。你还没被扣钱。过几分钟再试。';/*kiemKhach1820*//*kiemKhach1318: khong in loi tho tieng Anh ra mat khach*/packs.forEach(function(b){b.disabled=false});if(_cIn1543)_cIn1543.disabled=false;/*riengTuUrl0759: loi/huy mo khoa o tien*/msg.scrollIntoView({behavior:'smooth',block:'center'})}
+ }catch(e){msg.textContent=doiTk1820?'设备上的账户刚变更，老师停下为之前账户生成二维码。核对是你的账户再重新选套餐。如果你已经为某个订单转了钱，请不要重新充值，写信到 hotro@lll.vn 并附上订单号。':'老师此刻还生成不了二维码。过几分钟再试。如果你已经为某个订单转了钱，请不要重新充值，写信到 hotro@lll.vn 并附上订单号。';/*kiemKhach1820*//*kiemKhach1318: khong in loi tho tieng Anh ra mat khach*/packs.forEach(function(b){b.disabled=false});if(_cIn1543)_cIn1543.disabled=false;/*riengTuUrl0759: loi/huy mo khoa o tien*/msg.scrollIntoView({behavior:'smooth',block:'center'})}
 }});
 window.addEventListener('storage',function(e){if(!e.key||e.key==='dhtl_session'||e.key==='dhtl_token'||e.key==='dhtl_account'){serverBalance=null;serverDays={};var _m1820=document.getElementById('checkinThanks');if(_m1820)_m1820.textContent='';if(window.dungChoNap2110)dungChoNap2110();var _pm2110=document.getElementById('payMsg');if(_pm2110)_pm2110.textContent='';render();syncCheckin()}});/*kiemKhach2110 doi phien dung cho nap + xoa loi bao nap nguoi truoc*/ /*kiemKhach1820: doi/dang xuat o tab khac bo so du/email/chuoi diem danh tai khoan cu*/
 /*kiemKhach2110: quay ve tu payOS thi bao ro dang cho ngan hang, hoi trang thai don that
@@ -434,21 +434,19 @@ window.addEventListener('storage',function(e){if(!e.key||e.key==='dhtl_session'|
 var _payPoll2110=null;
 function dungChoNap2110(){if(_payPoll2110){clearInterval(_payPoll2110);_payPoll2110=null}}
 window.dungChoNap2110=dungChoNap2110;
-function choNapVe2110(){
+function choNapVe2110(){/*napDiemGiuMa1923: giu ma don moi trang thai, khong xoa; khong khang dinh chua tru tien; chi bao da cong khi so xac nhan claimedAt+points>0*/
  var msg=document.getElementById('payMsg');if(!msg)return;
  var q;try{q=new URLSearchParams(location.search)}catch(e){q=null}
  var o=null;try{o=JSON.parse(localStorage.getItem('dhtl_pay_order')||'null')}catch(e){}
- var huy1503=!!(q&&q.get('cancel')==='true');/*kiemCheo1503: quay ve tu man hinh huy chua phai bang chung chua tru tien, giu ma don + hoi trang thai don that truoc khi ket luan*/
+ var huy1503=!!(q&&q.get('cancel')==='true');
  if(huy1503&&(!o||!o.code||!tok())){msg.textContent='正在核实你的充值单，请不要重新充值。';msg.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!o||!o.code||!tok())return;
  var email=(accountInfo()||{}).email||'';
- if(o.email&&email&&o.email!==email)return;/*kiemKhach2110: don cua tai khoan khac khong hien*/
- var qua30phut0515=!!(o.ts&&Date.now()-o.ts>30*60*1000);/*napDiem30Phut0515: qua 30 phut chi dung tu kiem, giu dau tra don, khong xoa khi chua ro*/
+ if(o.email&&email&&o.email!==email)return;
  var diemCho=o.amount?Math.round(+o.amount/1000):0;
- msg.textContent=qua30phut0515?('你的充值单 '+o.code+' 已超过30分钟，银行是否到账还不清楚。状态未明前请不要重新充值。点下面的再次核查订单，或写信到 hotro@lll.vn 并附订单号 '+o.code+'。'):huy1503?('正在核实你的充值单，请不要重新充值。你的订单号：'+o.code+'.'):('老师正在等银行通知钱到账'+(diemCho?' ('+diemCho+'点)':'')+'…不要重新扫码充值，点数会自动加进你的账户。');
+ msg.textContent=huy1503?('正在核实你的充值单，请不要重新充值。你的订单号：'+o.code+'.'):('老师正在等银行通知钱到账'+(diemCho?' ('+diemCho+'点)':'')+'…不要重新扫码充值，老师核查点数账本后马上告诉你。');
  msg.scrollIntoView({behavior:'smooth',block:'center'});
  var t0=tok(),lan=0;
- function hienNutTra0515(){var b=document.getElementById('traDon0515');if(!b){b=document.createElement('button');b.type='button';b.id='traDon0515';b.textContent='再次核查订单';b.style.cssText='display:block;width:100%;min-height:52px;margin:10px 0;font:inherit;font-size:17px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:999px;cursor:pointer';msg.parentNode.insertBefore(b,msg.nextSibling);b.onclick=function(){lan=0;msg.textContent='正在再次核查你的充值单，请不要重新充值。你的订单号：'+o.code+'.';hoi2110();dungChoNap2110();_payPoll2110=setInterval(hoi2110,4000);};}b.hidden=false;}
  function hoi2110(){
   if(tok()!==t0){dungChoNap2110();msg.textContent='';return}
   lan++;
@@ -456,19 +454,24 @@ function choNapVe2110(){
   .then(function(r){return r.json()}).then(function(d){
    if(tok()!==t0){dungChoNap2110();msg.textContent='';return}
    var don=(d&&d.ok&&Array.isArray(d.orders))?d.orders.filter(function(x){return x&&x.code===o.code})[0]:null;
-   if(don&&don.status==='paid'){dungChoNap2110();
-    try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
-    msg.textContent='银行已通知钱到账了。老师已加 '+(don.points||diemCho)+' 点进你的账户。';
-    syncCheckin();return}
-   if(don&&/cancel|fail|expired/i.test(String(don.status||''))){dungChoNap2110();/*kiemCheo1503: chi khi don that bao huy moi noi chua tru tien*/
-    try{localStorage.removeItem('dhtl_pay_order')}catch(e){}
-    msg.textContent='充值单 '+o.code+' 已取消，没有扣你的钱。想充值时重新选套餐就好。';return}
+   if(don&&don.status==='paid'){
+    var pts1923=+don.points||0;
+    if(don.claimedAt&&pts1923>0){dungChoNap2110();
+     msg.textContent='点数账本已确认。老师已加 '+pts1923+' 点进你的账户。你的订单号：'+o.code+'.';
+     syncCheckin();return}
+    if(lan>=15){dungChoNap2110();
+     msg.textContent='充值单 '+o.code+' 已记录为已付款，但点数账本还没确认加的点数。请不要重新充值；订单号保存在这台设备上方便你再查，请写信到 hotro@lll.vn 并附上订单号。';return}
+    msg.textContent='充值单 '+o.code+' 已记录为已付款，老师正在等点数账本确认加的点数。请不要重新充值。';return}
+   if(don&&/cancel|fail|expired/i.test(String(don.status||''))){dungChoNap2110();
+    var st1923=String(don.status).toLowerCase();
+    var ten1923=st1923.indexOf('cancel')>=0?'已取消':(st1923.indexOf('expired')>=0?'已过期':'出错了');
+    msg.textContent='充值单 '+o.code+' '+ten1923+'。老师还没有单独确认你的钱是否到账，所以如果你已经转了钱，请不要重新充值。订单号保存在这台设备上方便你再查，请写信到 hotro@lll.vn 并附上订单号。';return}
    if(lan>=15){dungChoNap2110();
-    msg.textContent='老师还没看到银行通知钱到账。不要再扫码充值；点下面的再次核查订单，或写信到 hotro@lll.vn 并附订单号 '+o.code+'。';hienNutTra0515()}
+    msg.textContent='老师还没看到银行通知钱到账。不要再扫码充值；等几分钟重新打开本页，如果点数没进，写信到 hotro@lll.vn。你的订单号：'+o.code+'.'}
   }).catch(function(){if(lan>=15){dungChoNap2110();
-   msg.textContent='老师还没连上核查你的充值单。不要再扫码充值；点下面的再次核查订单，或写信到 hotro@lll.vn 并附订单号 '+o.code+'。';hienNutTra0515()}});
+   msg.textContent='老师还没连上核查你的充值单。不要再扫码充值；等几分钟重新打开本页。你的订单号：'+o.code+'.'}});
  }
- hoi2110();if(qua30phut0515){hienNutTra0515()}else{_payPoll2110=setInterval(hoi2110,4000)}/*napDiem30Phut0515: qua 30 phut kiem mot lan + nut tra thu cong, khong tu kiem lien tuc*/
+ hoi2110();_payPoll2110=setInterval(hoi2110,4000);
 }
 render();syncCheckin();choNapVe2110();
 </script>
