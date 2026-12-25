@@ -1479,7 +1479,7 @@ function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").re
 function explainText(bang, lang) {
   var e = bang.longExplain; if (!e) return "";
   if (e.type === "longSingle") {
-    /* Ghi so khach ghi nguyen van (vd +84 975 709 643) kem day chu so da tinh,
+    /* Ghi so khach ghi nguyen van (vd so co ma quoc gia +84) kiemKhach0938RiengTu kem day chu so da tinh,
        khong bo chu so nao, ke ca 84. */
     var raw = (bang.rawP && bang.rawP !== e.digits) ? bang.rawP :
               (bang.rawT && bang.rawT !== e.digits) ? bang.rawT : "";
