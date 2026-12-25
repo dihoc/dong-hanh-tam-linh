@@ -760,7 +760,7 @@ function dhTheXam95(story,stick){
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);var tenChi="chi cố định";
  if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
- var mPay=t.match(/(dì họ|cậu họ|mợ họ|chú họ|bác họ|cô họ|anh họ|chị họ|em họ|chị dâu|anh rể|em dâu|em rể|chị gái|anh trai|em gái|em trai|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|bạn thân|dì|cậu|mợ|chú|bác|cô)(?: của con)? (?:là )?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?) hứa hỗ trợ ([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)?(?:\s*từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4}))?/i);/*khachThuLuan1318xinXam: payer tinh luoc*/
+ var mPay=t.match(/(dì họ|cậu họ|mợ họ|chú họ|bác họ|cô họ|anh họ|chị họ|em họ|chị dâu|anh rể|em dâu|em rể|chị gái|anh trai|em gái|em trai|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|bạn học cũ|bạn cũ|bạn học|hàng xóm|bạn thân|dì|cậu|mợ|chú|bác|cô)(?: của con)? (?:là )?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?) hứa hỗ trợ ([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)?(?:\s*từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4}))?/i);/*khachThuLuan1318xinXam: payer tinh luoc*/
  if(mPay)s=s.replace(mPay[0].toLowerCase()," ");
  var hua=num(/hứa\s*(?:trả|chia)?[^0-9]{0,30}([\d]+(?:[.,][\d]+)?)\s*triệu/)
    ||num(/(?:mỗi tháng|một tháng)\s*(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu/)
@@ -768,8 +768,8 @@ function dhTheXam95(story,stick){
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var tBen=mPay?t.replace(mPay[0]," "):t;/*khachThuLuan1318xinXam: payer khong vot ben/batDau*/
  var batDau=(tBen.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
- var ben=((tBen.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
- var _benTen=(ben!=="phía bên kia")?((tBen.match(new RegExp(ben+"\\s+(?:con là\\s+|là\\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)(?=(?:\\s+(?:rủ|chưa|cần|hứa)|,|\\.))","i"))||["",""])[1]):"";if(_benTen)ben=ben+" "+_benTen;/*khachThuLuan0618giay*/
+ var ben=((tBen.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn học cũ|bạn cũ|bạn học|hàng xóm|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
+ /*khachThuLuan0718xinXam*/var _benTen=(ben!=="phía bên kia")?((tBen.match(new RegExp(ben+"\\s+(?:con là\\s+|là\\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)(?=(?:\\s+(?:rủ|chưa|cần|hứa)|,|\\.))","i"))||["",""])[1]):"";if(_benTen)ben=ben+" "+_benTen;/*khachThuLuan0618giay*/
  var han="";var ngayKy="";var dates=[...t.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];/*khachThuLuan1318xinXam: han tra loi truoc ngay ky*/
  for(var i=0;i<dates.length;i++){var preK=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
   if(/ký|nộp|đặt cọc|góp|chuyển tiền|xuống tiền|đóng tiền/i.test(preK)/*khachThuLuan0018xinXamQuanAm*/&&!/ngày sinh|sinh ngày/i.test(preK)){ngayKy=dates[i][1];break;}}
@@ -894,7 +894,7 @@ function abCore2112(t,thuan){
  var chia=so(/(?:mỗi tháng (?:chia|trả)|chia mỗi tháng|hứa (?:chia|trả)|chia|trả)\s*(?:cho\s+(?:con|mình|em|tôi)\s*)?([\d.,]+)\s*triệu/)/*khachThuLuan2358: hua tra cho con X trieu*/
    ||so(/chia\s*(?:cho\s+(?:con|mình|em|tôi)\s*)?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
  var batDau=(String(t).match(/(?:kể từ|từ)\s*tháng\s*(\d{1,2}\/\d{4})/i)||["",""])[1];
- var benKia=(String(t).match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|người quen)/i)||["","phía bên kia"])[1].toLowerCase();
+ var benKia=(String(t).match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn học cũ|bạn cũ|bạn học|hàng xóm|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|người quen)/i)||["","phía bên kia"])[1].toLowerCase();
  var han=(String(t).match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
  var moc=han?("trước ngày "+han):"trước ngày con phải trả lời";
  var vay2147=so(/(?:vay ngân hàng|nợ ngân hàng|trả nợ ngân hàng|vay)[^.;,]{0,20}?([\d.,]+)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);/*khachThuLuan2147*/var coTien=!!(danh&&gop),conLai=coTien?danh-gop:0,tyLe=coTien?gop/danh*100:0;
@@ -1111,7 +1111,7 @@ function abCore2112(t,thuan){
     const tenCoDinh = /thuê/.test(s) ? "tiền thuê nhà" : "chi cố định";
     const nhanChia = /hứa trả/.test(s) ? "số hứa trả" : "số hứa chia";
     const batDau = (String(w||"").match(/từ tháng\s*(\d{1,2}\/\d{4})/)||["",""])[1];
-    const benKia = (String(w||"").match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|em rể|chị dâu|em dâu|anh rể|em trai|chị gái|anh trai|em gái|cháu gái|cháu trai|bạn thân|đối tác|sếp cũ|người quen|cậu|mợ|dì|chú|bác|chồng|vợ)/i/*khachThuLuan2358b*/)||["","phía bên kia"])[1].toLowerCase();
+    const benKia = (String(w||"").match(/(em chồng|chị chồng|anh vợ|em vợ|chị họ|anh họ|em họ|em rể|chị dâu|em dâu|anh rể|em trai|chị gái|anh trai|em gái|cháu gái|cháu trai|bạn học cũ|bạn cũ|bạn học|hàng xóm|bạn thân|đối tác|sếp cũ|người quen|cậu|mợ|dì|chú|bác|chồng|vợ)/i/*khachThuLuan2358b*/)||["","phía bên kia"])[1].toLowerCase();
     const dinhNghia = (function(){const m=String(w||"").match(/A\s+là\s+([^.;]+?)[,.;]\s*B\s+là\s+([^.;]+)/i);return m?(" Con kể rõ: đường A là "+m[1].trim()+", đường B là "+m[2].trim()+"."):"";})();
     const han = (String(w||"").match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[""])[0];
     const conLai = danh && gop ? danh - gop : 0;
