@@ -647,6 +647,8 @@ function dhGiayX95(t){
  var head="(?:giấy chứng nhận|giấy đăng ký|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng báo giá|bảng dự toán|bảng kê|bản kê|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
  var re=new RegExp(head+"(?:(?:\\s+-\\s+|\\s+)(?!(?:và(?=\\s+(?:giấy|hợp|bảng|bản|sổ|biên|báo|phiếu|chứng|thư|email)(?:\\s|$|[.,;]))|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:-[0-9A-Za-zÀ-ỹ]+)*){0,28}","gi");/*khachThuLuan0618giay khachThuLuan1318xinXam: giay dai nguyen van*/
  var out=[],m;
+ var _q=[...String(t||"").matchAll(/"([^"]{12,180})"/g)].map(function(x){return dhSachX95(x[1]).replace(/[.,;]+$/,"").trim();}).filter(function(g){return new RegExp("^(?:bản sao |bản chụp )?"+head+"\\b","i").test(g);});/*khachThuLuan1838xinXamQuanAm: giay ngoac kep nguyen van*/
+ if(_q.length)return _q.map(function(g){return g.charAt(0).toLowerCase()+g.slice(1);}).slice(0,3);
  while((m=re.exec(String(t||"")))!==null){
   var g=dhSachX95(m[0]).replace(/\s+(?:rồi|trước|để|kèm|ghi).*$/,"").trim();
   g=g.charAt(0).toLowerCase()+g.slice(1);
@@ -743,13 +745,13 @@ function dhAssertXam95(text,ctx){
 function dhTheXam95(story,stick){
  var t=String(story||"");
  if(!stick||!stick.so||!stick.ten)return null;
- if(!/(đường\s*a|a\s*là|a\s*:)/i.test(t)||!/(đường\s*b|b\s*là|b\s*:)/i.test(t))return null;
+ if(!/(đường\s*a|a\s*là|a\s*:|(?:^|[;,.]\s*)a\s+(?:góp|ký|mua|đi|chọn|thuê|giữ|chờ|đợi|không))/i.test(t)||!/(đường\s*b|b\s*là|b\s*:|(?:^|[;,.]\s*)b\s+(?:giữ|chờ|đợi|không|thuê|ở|về|góp|ký|mua|đi|chọn))/i.test(t))return null;/*khachThuLuan1838xinXamQuanAm: A/B viet tat sau dau cham phay*/
  var s=" "+t.toLowerCase()+" ";
  if(/(không bàn|đừng bàn|không nói|đừng nói|không hỏi|đừng hỏi)[^.;]{0,24}(tiền|tài chính|góp vốn)/.test(s)&&!/góp\s*[\d]/.test(s))return null;/*xinXamTren95_0625: phu dinh tien khong chen tai chinh*/
  if(!/góp vốn|góp tiền|đầu tư|cho vay|vay tiền|rút vốn|triệu|tỷ đồng|lương|thu nhập|chi cố định|tiền thuê|học phí|số tiền|khoản tiền|tiền bạc|ngân sách|chi phí|chuyển tiền/i.test(t))return null;
  function num(re){var m=s.match(re);if(!m)return 0;var v=String(m[m.length-1]);if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."));}
  function fmt(x){var v=Math.round(x*10)/10,pt=String(Math.abs(v)).split("."),ip=pt[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (v<0?"-":"")+ip+(pt[1]?","+pt[1]:"");}/*khachThuLuan0018xinXamQuanAm*/
- function defOf(X){var m=t.match(new RegExp("(?:đường\\s*"+X+"|\\b"+X+"\\s*là|\\b"+X+"\\s*:)\\s*(?:là|:)?\\s*([^.;]+)","i"));
+ function defOf(X){var m=t.match(new RegExp("(?:đường\\s*"+X+"|\\b"+X+"\\s*là|\\b"+X+"\\s*:|(?:^|[;,.]\\s*)"+X+"(?=\\s+(?:giữ|chờ|đợi|không|thuê|ở|về|góp|ký|mua|đi|chọn)))\\s*(?:là|:)?\\s*([^.;]+)","i"));/*khachThuLuan1838xinXamQuanAm*/
   if(!m)return"";var d=dhSachX95(m[1].replace(/,?\s*(?:đường\s*[AB]|[AB]\s*là|[AB]\s*:).*$/i,""));
   return d.length>140?"":d;}
  var defA=defOf("A"),defB=defOf("B");
@@ -760,7 +762,7 @@ function dhTheXam95(story,stick){
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);var tenChi="chi cố định";
  if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
- var mPay=t.match(/(dì họ|cậu họ|mợ họ|chú họ|bác họ|cô họ|anh họ|chị họ|em họ|chị dâu|anh rể|em dâu|em rể|chị gái|anh trai|em gái|em trai|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|bạn học cũ|bạn cũ|bạn học|hàng xóm|bạn thân|dì|cậu|mợ|chú|bác|cô)(?: của con)? (?:là )?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?) hứa hỗ trợ ([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)?(?:\s*từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4}))?/i);/*khachThuLuan1318xinXam: payer tinh luoc*/
+ var mPay=t.match(/((?:dì họ|cậu họ|mợ họ|chú họ|bác họ|cô họ|anh họ|chị họ|em họ|chị dâu|anh rể|em dâu|em rể|chị gái|anh trai|em gái|em trai|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|bạn học cũ|bạn cũ|bạn học|hàng xóm|bạn thân|dì|cậu|mợ|chú|bác|cô)(?:\s+(?:xa\s+)?bên\s+(?:nội|ngoại))?)(?: của con)? (?:là )?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?) hứa (?:hỗ trợ thêm|phụ thêm|hỗ trợ|phụ) ([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)?(?:\s*từ\s*(?:tháng\s*)?(\d{1,2}\/\d{4}))?/i);/*khachThuLuan1318xinXam khachThuLuan1838xinXamQuanAm: payer phu them ben noi ngoai*/
  if(mPay)s=s.replace(mPay[0].toLowerCase()," ");
  var hua=num(/hứa\s*(?:trả|chia)?[^0-9]{0,30}([\d]+(?:[.,][\d]+)?)\s*triệu/)
    ||num(/(?:mỗi tháng|một tháng)\s*(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu/)
@@ -768,8 +770,10 @@ function dhTheXam95(story,stick){
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
  var tBen=mPay?t.replace(mPay[0]," "):t;/*khachThuLuan1318xinXam: payer khong vot ben/batDau*/
  var batDau=(tBen.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
+ var phiM=t.match(/phí\s+([^.,;]{2,40}?)\s+([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng|một tháng)\s+cộng\s+([^.,;]{2,40}?)\s+([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng|một tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}))?/i);/*khachThuLuan1838xinXamQuanAm: phi cong*/
+ var phiTong=phiM?parseFloat(phiM[2].replace(",","."))+parseFloat(phiM[4].replace(",",".")):0;
  var ben=((tBen.match(/(em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn học cũ|bạn cũ|bạn học|hàng xóm|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|đồng nghiệp|người quen|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
- /*khachThuLuan0718xinXam*/var _benTen=(ben!=="phía bên kia")?((tBen.match(new RegExp(ben+"\\s+(?:con là\\s+|là\\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)(?=(?:\\s+(?:rủ|chưa|cần|hứa)|,|\\.))","i"))||["",""])[1]):"";if(_benTen)ben=ben+" "+_benTen;/*khachThuLuan0618giay*/
+ /*khachThuLuan0718xinXam khachThuLuan1838xinXamQuanAm*/var _benM=(ben!=="phía bên kia")?tBen.match(new RegExp(ben+"(\\s+(?:xa\\s+)?bên\\s+(?:nội|ngoại))?\\s+(?:con là\\s+|là\\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)(?=(?:\\s+(?:rủ|chưa|cần|hứa)|,|\\.))","i")):null;if(_benM&&_benM[2])ben=ben+(_benM[1]||"")+" "+_benM[2];/*khachThuLuan0618giay*/
  var han="";var ngayKy="";var dates=[...t.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];/*khachThuLuan1318xinXam: han tra loi truoc ngay ky*/
  for(var i=0;i<dates.length;i++){var preK=t.slice(Math.max(0,dates[i].index-48),dates[i].index);
   if(/ký|nộp|đặt cọc|góp|chuyển tiền|xuống tiền|đóng tiền/i.test(preK)/*khachThuLuan0018xinXamQuanAm*/&&!/ngày sinh|sinh ngày/i.test(preK)){ngayKy=dates[i][1];break;}}
@@ -808,7 +812,7 @@ function dhTheXam95(story,stick){
   +(thangDu?", đủ khoảng "+fmt(thangDu)+" tháng "+tenChi+" "+fmt(chi)+" triệu mỗi tháng":"")
   +(du?". "+luongNhan.charAt(0).toUpperCase()+luongNhan.slice(1)+" "+fmt(luong)+" triệu mỗi tháng trừ "+tenChi+" còn dư "+fmt(du)+" triệu mỗi tháng trước các chi khác con chưa kể, nên nếu mất khoản "+fmt(gop)+" triệu, con phải dành lại khoảng "+fmt(gayLai)+" tháng phần dư ấy mới bù đủ":"")
   +(hoanVon?"; số hứa "+huaNhan+" "+fmt(hua)+" triệu mỗi tháng"+(batDau?" kể từ tháng "+batDau:"")+" phải khoảng "+fmt(hoanVon)+" tháng mới hoàn vốn, và tiền hứa ấy chưa về tay con trước hạn con phải trả lời, chưa tính là tiền đã có":"")
-  +(chi?"; mức xuống tiền giữ được cả nửa khoản dành lẫn mười hai tháng "+tenChi+" là không quá "+fmt(mucAnToan)+" triệu":"")+(mPay?"; "+mPay[1].toLowerCase()+" "+mPay[2]+" hứa hỗ trợ "+fmt(parseFloat(mPay[3].replace(",",".")))+" triệu mỗi tháng"+(mPay[4]?" từ tháng "+mPay[4]:"")+", khoản hỗ trợ ấy chưa về tay con nên thầy chưa tính vào phần dư và dự phòng ở trên, con đừng lấy lời hứa ấy làm lý do xuống tiền quá mức an toàn":"")/*khachThuLuan1318xinXam*/+".";
+  +(chi?"; mức xuống tiền giữ được cả nửa khoản dành lẫn mười hai tháng "+tenChi+" là không quá "+fmt(mucAnToan)+" triệu":"")+(phiM&&du&&hua?"; phí "+phiM[1].trim()+" "+fmt(parseFloat(phiM[2].replace(",",".")))+" triệu/tháng cộng "+phiM[3].trim()+" "+fmt(parseFloat(phiM[4].replace(",",".")))+" triệu/tháng"+(phiM[5]?" từ "+phiM[5]:"")+" là "+fmt(phiTong)+" triệu mỗi tháng đường A phải gánh, phần dư "+fmt(du)+" cộng số hứa "+huaNhan+" "+fmt(hua)+" trừ phí "+fmt(phiTong)+" còn "+fmt(du+hua-phiTong)+" triệu mỗi tháng"+(mPay?", cộng khoản phụ thêm "+fmt(parseFloat(mPay[3].replace(",",".")))+" triệu của "+mPay[2]+(mPay[4]?" từ tháng "+mPay[4]:"")+" thành "+fmt(du+hua-phiTong+parseFloat(mPay[3].replace(",",".")))+" triệu":"")+"; giữ đường B con không gánh khoản phí ấy":"")/*khachThuLuan1838xinXamQuanAm*/+(mPay?"; "+mPay[1].toLowerCase()+" "+mPay[2]+" hứa hỗ trợ "+fmt(parseFloat(mPay[3].replace(",",".")))+" triệu mỗi tháng"+(mPay[4]?" từ tháng "+mPay[4]:"")+", khoản hỗ trợ ấy chưa về tay con nên thầy chưa tính vào phần dư và dự phòng ở trên, con đừng lấy lời hứa ấy làm lý do xuống tiền quá mức an toàn":"")/*khachThuLuan1318xinXam*/+".";
  var lyDo=chot==="A"?"Khoản này không quá nửa tiền con dành, phần dự phòng còn đủ mười hai tháng "+tenChi+" và số hứa "+huaNhan+" hoàn vốn trong khoảng "+fmt(hoanVon)+" tháng, nên đường A đi được; con chỉ chuyển tiền sau khi đối chiếu đủ điều kiện duy nhất ở dưới."
   :quaNua?"Khoản này đã quá nửa tiền con dành ("+fmt(tyLe)+"%), một lần xuống tiền là con mất phần đệm lớn nhất của mình; hạng quẻ có thuận cũng không bù được chỗ này, nên thầy giữ con ở đường B."
   :thieuDu?"Tiền còn lại sau khi xuống tiền chưa đủ mười hai tháng "+tenChi+", nhà con chưa có đệm an toàn để mạo hiểm, nên thầy giữ con ở đường B."
@@ -875,7 +879,7 @@ function dhTheXam95(story,stick){
 /*doiA2112-begin: may chot A/B tat dinh phia trang, dung chung Mai Hoa/Lien Hoa/xin xam/bang tra*/
 function abCore2112(t,thuan){
  var s=" "+String(t||"").toLowerCase()+" ";
- var ab=/(đường\s*a|a\s*là|a\s*:)/.test(s)&&/(đường\s*b|b\s*là|b\s*:)/.test(s);
+ var ab=/(đường\s*a|a\s*là|a\s*:|(?:^|[;,.]\s*)a\s+(?:góp|ký|mua|đi|chọn|thuê|giữ|chờ|đợi|không))/.test(s)&&/(đường\s*b|b\s*là|b\s*:|(?:^|[;,.]\s*)b\s+(?:giữ|chờ|đợi|không|thuê|ở|về|góp|ký|mua|đi|chọn))/.test(s);/*khachThuLuan1838xinXamQuanAm*/
  if(!ab)return null;
  function so(re){var m=s.match(re);return m?parseFloat(m[1].replace(",",".")):0;}
  function fmt(x){var v=Math.round(x*10)/10,pt=String(Math.abs(v)).split("."),ip=pt[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (v<0?"-":"")+ip+(pt[1]?","+pt[1]:"");}/*khachThuLuan0018xinXamQuanAm*/
