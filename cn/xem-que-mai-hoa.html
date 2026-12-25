@@ -821,7 +821,7 @@ function normalizeLong(digits) {
    mot dau cham/phay duy nhat dang 12.5 / 12,5 / 12. / .5 la so thap phan
    theo handler cu (numErr: /^[0-9]+[.,][0-9]*$/), giu nguyen ca dau de
    handler cu bao dung loi thap phan, capture khong rut gon, khong dung bang.
-   Cham nhom nhieu lan (0975.709.643) moi la dau phan cach so dai.
+   Cham nhom nhieu lan (0900.000.000 kiemKhach1043RiengTu) moi la dau phan cach so dai.
    So dai +84 (ke ca (+84), khoang trang/gach/cham nhom) duoc nhan: chi bo
    dau + va dau phan cach, giu tron chu so ke ca 84, ghi ro trong bang.
    Dau + khac, +84 ngan (tong <=4 chu so), dau tru dan dau: giu nguyen de
@@ -829,7 +829,7 @@ function normalizeLong(digits) {
 var LH_MAX_DIGITS = 24;
 function isDecimalForm(v) {
   /* Bo khoang trang roi moi xet: 12 . 5 cung la thap phan, giu nguyen bao loi cu.
-     Nhieu dau cham nhom (0975.709.643) khong khop dang nay. */
+     Nhieu dau cham nhom (0900.000.000) khong khop dang nay. */
   return /^(?:[0-9]+[.,][0-9]*|[.,][0-9]+)$/
     .test(String(v == null ? "" : v).trim().replace(/\s+/g, ""));
 }
