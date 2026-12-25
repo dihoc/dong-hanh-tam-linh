@@ -8219,7 +8219,7 @@ function dhHuaTra1314(text){
   var adj=ev[ev.length-1];
   if(/^(\s*(sẽ|đã|cũng|lại|vẫn|mới))?\s*$/.test(before.slice(adj.end)))return adj.kind;
   /*phia ben kia ru/moi con gop roi hua: nguoi ru la nguoi hua du con dung truoc trong cau ke*/
-  for(var k=0;k<ev.length;k++){if(ev[k].kind==="other"&&/^\s*(con\s+)?(rủ|mời|đề nghị|yêu cầu|invited|asked)(?=[ \s,.:;]|$)/.test(before.slice(ev[k].end,ev[k].end+24)))return"other";}
+  for(var k=0;k<ev.length;k++){if(ev[k].kind==="other"&&/^\s*(con\s+)?(rủ|mời|đề nghị|yêu cầu|invited|asked)(?=[ \s,.:;]|$)/.test(before.slice(ev[k].end,ev[k].end+24)))return"other";}/*khachThuLuan1758checkInNhatKy: nguoi ru co ben noi-ngoai/la/ten chen truoc dong tu ru van la nguoi hua*/for(var k2=0;k2<ev.length;k2++){if(ev[k2].kind==="other"&&/(?:^|[\s,;])(rủ|mời|đề nghị|yêu cầu|hẹn)(?=[\s,.:;]|$)/.test(before.slice(ev[k2].end,ev[k2].end+64)))return"other";}
   return ev[0].kind;}
  var pats=[
   {promise:true,re:/(hứa\s*(trả|chia)|hứa|promis\w*(?:\s+to)?(?:\s+(pay|share|repay))?|承诺|答应)([^0-9]{0,30}?)([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|tr(?![a-zà-ỹ])|billion|million|亿|万|đồng|vnđ|vnd|nghìn|ngàn|đ(?![a-zà-ỹ]))/g},
@@ -8245,7 +8245,7 @@ function dhHuaTra1314(text){
   var period=periodNear(m.index,m.index+m[0].length,amtStart);
   cands.push({found:true,index:m.index,amount:amount,period:period,label:period?LABEL[period]:"",
    monthlyEq:period&&FACTOR[period]?amount*FACTOR[period]:0,
-   verb:/chia|share|dividend|payout|分红/.test(verb)?"chia":"trả",
+   verb:/chia|share|dividend|payout|分红/.test(verb)?"chia":"trả",support:/^\s*(phụ thêm|phụ|hỗ trợ|bù thêm|gửi)\b/.test(between),/*khachThuLuan1758checkInNhatKy*/
    payer:payer,payerKnown:payer==="other",ambiguous:ambiguous,promise:p.promise});
  }});
  if(!cands.length){
@@ -8254,7 +8254,7 @@ function dhHuaTra1314(text){
   if(mm&&/(hỗ trợ|trợ cấp|chu cấp|phụ cấp|cấp dưỡng|support|资助|补贴|给我|承担)/.test(mm[0])&&/(sinh hoạt|chi tiêu|living|expenses|生活|房租|学费)/.test(mm[0])&&!/(chia|lợi nhuận|dividend|分红)/.test(mm[0]))return null;/*hoiThayDiHoTro1801 fallback*/
   if(mm&&!/trả lời|reply|答复/.test(mm[0])&&payerOf(mm.index,true)!=="self")return{found:true,index:mm.index,amount:null,period:periodNear(mm.index,mm.index+mm[0].length,mm.index),label:"",monthlyEq:0,verb:/chia|share/.test(mm[0])?"chia":"trả",payer:"other",payerKnown:true,ambiguous:true,promise:true};
   return null;}
- cands.sort(function(a,b){return a.index-b.index;});
+ cands.sort(function(a,b){return ((a.support?1:0)-(b.support?1:0))||(a.index-b.index);});/*khachThuLuan1758checkInNhatKy: hua chia/tra hoan von truoc hua phu/ho tro rieng*/
  return cands[0];
 }
 function dhHuaHopLe1314(hp,gop){return!!(hp&&hp.amount!=null&&hp.amount>0&&hp.period&&hp.payerKnown&&!hp.ambiguous&&!(hp.period==="once"&&gop!=null&&hp.amount<gop));}
