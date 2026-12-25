@@ -8590,7 +8590,8 @@ function keGate2158(mode){var el=document.getElementById("ke2158");var text=el?e
  var box=document.getElementById("crisis2158");var share=document.querySelector("[data-dh-share]");
  if(crisis2158(text)){if(box){box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"center"});}
   var kq=document.getElementById("kq");if(kq){kq.innerHTML="";kq.hidden=true;delete kq.dataset.done;}
-  if(share)share.style.display="none";return null;}
+  window.__dhCrisis1128=window.__dhCrisis1128||{};var _st=window.__dhCrisis1128.ke2158=window.__dhCrisis1128.ke2158||{};
+  if(share&&share.style.display!=="none"){share.style.display="none";_st.hidShare=true;}var _nap=document.getElementById("nap0518");if(_nap&&!_nap.hidden){_nap.hidden=true;_st.hidNap=true;}return null;}
  if(box)box.hidden=true;if(share)share.style.display="";
  return keHtml2158(text,mode);}
 try{window.__keAB2302=keHtml2158;}catch(e){}/*khachThuLuan2302: check-in/nhat ky dung chung may chot A/B*/
@@ -8660,7 +8661,8 @@ function keGate2218(ten){var el=document.getElementById("ke2218");var text=el?el
  var box=document.getElementById("crisis2218");var share=document.querySelector("[data-dh-share]");
  if(crisis2158(text)){if(box){box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"center"});}
   var kq=document.getElementById("kq");if(kq){kq.innerHTML="";kq.hidden=true;delete kq.dataset.done;}
-  if(share)share.style.display="none";return null;}
+  window.__dhCrisis1128=window.__dhCrisis1128||{};var _st=window.__dhCrisis1128.ke2218=window.__dhCrisis1128.ke2218||{};
+  if(share&&share.style.display!=="none"){share.style.display="none";_st.hidShare=true;}var _nap=document.getElementById("nap0518");if(_nap&&!_nap.hidden){_nap.hidden=true;_st.hidNap=true;}return null;}
  if(box)box.hidden=true;if(share)share.style.display="";
  return keChoCon2218(text,ten);}
 
@@ -8685,7 +8687,8 @@ function keGate2238(){var el=document.getElementById("ke2238");var text=el?el.va
  var box=document.getElementById("crisis2238");var share=document.querySelector("[data-dh-share]");
  if(crisis2158(text)){if(box){box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"center"});}
   var kq=document.getElementById("kq");if(kq){kq.innerHTML="";kq.hidden=true;delete kq.dataset.done;delete kq.dataset.err;}
-  if(share)share.style.display="none";return null;}
+  window.__dhCrisis1128=window.__dhCrisis1128||{};var _st=window.__dhCrisis1128.ke2238=window.__dhCrisis1128.ke2238||{};
+  if(share&&share.style.display!=="none"){share.style.display="none";_st.hidShare=true;}var _nap=document.getElementById("nap0518");if(_nap&&!_nap.hidden){_nap.hidden=true;_st.hidNap=true;}return null;}
  if(box)box.hidden=true;if(share)share.style.display="";
  return keHtml2158(text,"doi");}/*khachThuLuan2147: doi chieu neo han viec truoc mat, khong neo nam 2027*/
 /*khachThuLuan2238-end*/
@@ -9018,10 +9021,28 @@ try{document.addEventListener("DOMContentLoaded",function(){var kq=document.getE
 
 /*kiemKhach2235-doi: doi thong tin thi an ket qua cu, go tiep thi xoa loi sai*/
 try{document.addEventListener("DOMContentLoaded",function(){
- function doi(e){var kq=document.getElementById("kq");if(!kq)return;var src=e&&e.target;/*kiemKhach2225: o ke viec khung hoang hien hop 115 ngay khi go, sua an toan an hop + khoi phuc chia se*/if(src&&(src.id==="ke2158"||src.id==="ke2218"||src.id==="ke2238")){var _box2225=document.getElementById(src.id==="ke2158"?"crisis2158":src.id==="ke2218"?"crisis2218":"crisis2238");var _sh2225=document.querySelector("[data-dh-share]");if(window.__crisis2158&&window.__crisis2158(src.value))/*khachThuLuan2238*/{if(_box2225&&_box2225.hidden){_box2225.hidden=false;_box2225.scrollIntoView({behavior:"smooth",block:"center"});}/*kiemKhach0436*/kq.innerHTML="";kq.hidden=true;delete kq.dataset.done;delete kq.dataset.err;if(_sh2225)_sh2225.style.display="none";return;}if(_box2225&&!_box2225.hidden){_box2225.hidden=true;if(_sh2225)_sh2225.style.display="";}}/*kiemKhach1159: chi xoa loi dung o vua sua, go o khac khong xoa vien do/loi bao o con sai*//*kiemKhach1922: o vua sua con sai thi giu vien do + loi bao, sua dung moi xoa; rong chi dung o Hom nay*/var _ok1922=true;if(src&&src.id==="ns"){var _raw1922=String(src.value||"").trim(),_pg1922=location.pathname,_yr1922;try{_yr1922=+new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric"}).format(new Date())}catch(_e){_yr1922=new Date().getFullYear()}if(!_raw1922)_ok1922=_pg1922.indexOf("hom-nay-cua-con")>=0;else{var _v1922=/^\d{4}$/.test(_raw1922)?parseInt(_raw1922,10):0;_ok1922=_v1922>=(_pg1922.indexOf("tu-vi-cho-con")>=0?_yr1922-16:1920)&&_v1922<=_yr1922;}}if(src&&_ok1922){var grp=(src.name==="cam"||src.name==="gioi")?document.querySelectorAll('input[name="'+src.name+'"]'):[src];/*kiemKhach1255*/grp.forEach(function(o){o.style.outline="";o.removeAttribute("aria-invalid");});}
+ function doi(e){var kq=document.getElementById("kq");if(!kq)return;var src=e&&e.target;/*kiemKhach2225: o ke viec khung hoang hien hop 115 ngay khi go, sua an toan an hop + khoi phuc chia se*/if(src&&(src.id==="ke2158"||src.id==="ke2218"||src.id==="ke2238")){var _box2225=document.getElementById(src.id==="ke2158"?"crisis2158":src.id==="ke2218"?"crisis2218":"crisis2238");var _sh2225=document.querySelector("[data-dh-share]");var _nap1128=document.getElementById("nap0518");window.__dhCrisis1128=window.__dhCrisis1128||{};var _st1128=window.__dhCrisis1128[src.id]=window.__dhCrisis1128[src.id]||{};/*kiemKhach1128KhungHoang: mot cong duy nhat, okVal + hid flags*/if(window.__crisis2158&&window.__crisis2158(src.value)){if(_st1128.okVal===src.value)return;if(_box2225&&_box2225.hidden){_box2225.hidden=false;_box2225.scrollIntoView({behavior:"smooth",block:"center"});}kq.innerHTML="";kq.hidden=true;delete kq.dataset.done;delete kq.dataset.err;if(_sh2225&&_sh2225.style.display!=="none"){_sh2225.style.display="none";_st1128.hidShare=true;}if(_nap1128&&!_nap1128.hidden){_nap1128.hidden=true;_st1128.hidNap=true;}return;}_st1128.okVal=null;if(_box2225&&!_box2225.hidden){_box2225.hidden=true;if(_sh2225&&_st1128.hidShare){_sh2225.style.display="";_st1128.hidShare=false;}if(_nap1128&&_st1128.hidNap){_nap1128.hidden=false;_st1128.hidNap=false;}}}/*kiemKhach1159: chi xoa loi dung o vua sua, go o khac khong xoa vien do/loi bao o con sai*//*kiemKhach1922: o vua sua con sai thi giu vien do + loi bao, sua dung moi xoa; rong chi dung o Hom nay*/var _ok1922=true;if(src&&src.id==="ns"){var _raw1922=String(src.value||"").trim(),_pg1922=location.pathname,_yr1922;try{_yr1922=+new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric"}).format(new Date())}catch(_e){_yr1922=new Date().getFullYear()}if(!_raw1922)_ok1922=_pg1922.indexOf("hom-nay-cua-con")>=0;else{var _v1922=/^\d{4}$/.test(_raw1922)?parseInt(_raw1922,10):0;_ok1922=_v1922>=(_pg1922.indexOf("tu-vi-cho-con")>=0?_yr1922-16:1920)&&_v1922<=_yr1922;}}if(src&&_ok1922){var grp=(src.name==="cam"||src.name==="gioi")?document.querySelectorAll('input[name="'+src.name+'"]'):[src];/*kiemKhach1255*/grp.forEach(function(o){o.style.outline="";o.removeAttribute("aria-invalid");});}
   if(kq.dataset.err){if(document.querySelector('[aria-invalid="true"]'))return;kq.innerHTML="";kq.hidden=true;delete kq.dataset.err;var _ce0618=document.getElementById("camErr2302");if(_ce0618){_ce0618.hidden=true;_ce0618.textContent="";}return;}/*khachThuLuan0618: chon cam xuc xong an ca loi duoi nhom*/
   if(kq.dataset.done){kq.innerHTML=location.pathname.indexOf("/cn/")===0?"<p>你刚改了信息，老师先把旧的话收起来免得混淆。请再点一次查看。</p>":location.pathname.indexOf("/en/")===0?"<p>You just changed the details, so the teacher has hidden the old reading to avoid mixing them up. Please tap to view again.</p>":"<p>Con vừa đổi thông tin, thầy ẩn lời cũ đi để khỏi lẫn. Con bấm xem lại giúp thầy nhé.</p>";/*kiemKhach1222-1513*/kq.hidden=false;delete kq.dataset.done;if(/(hom-nay-cua-con|van-2027-theo-tuoi|tu-vi-cho-con|ung-nghiem-la-so)/.test(location.pathname)){var _sh1438=document.querySelector("[data-dh-share]");if(_sh1438)_sh1438.style.display="none";var _nap1438=document.getElementById("nap0518");if(_nap1438)_nap1438.hidden=true;}}/*khachThuLuan1438*/}
  ["ns","ten","ghiChu","ke2158","ke2218","ke2238"].forEach/*kiemKhach2320: go ghi chu cung an loi cu*/(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",doi);});
+/*kiemKhach1128KhungHoang: nut da on hon + sync gia tri co san luc tai, cong go la doi()*/
+(function(){window.__dhCrisis1128=window.__dhCrisis1128||{};
+var map={ke2158:"crisis2158",ke2218:"crisis2218",ke2238:"crisis2238"};
+Object.keys(map).forEach(function(id){var el=document.getElementById(id),box=document.getElementById(map[id]);if(!el||!box)return;
+var st=window.__dhCrisis1128[id]=window.__dhCrisis1128[id]||{};
+var sh=document.querySelector("[data-dh-share]"),nap=document.getElementById("nap0518");
+var lang=location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"cn":"vi";
+var btn=document.createElement("button");btn.type="button";btn.textContent=lang==="en"?"I feel steadier now":lang==="cn"?"\u6211\u73b0\u5728\u597d\u4e00\u4e9b\u4e86":"Con \u0111\u00e3 \u1ed5n h\u01a1n";
+btn.style.cssText="display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin-top:10px;border:1.5px solid #8c2415;border-radius:12px;background:#fff;color:#8c2415;font-weight:700;font-size:16px;cursor:pointer";
+btn.addEventListener("click",function(){st.okVal=el.value;box.hidden=true;
+ if(sh&&st.hidShare){sh.style.display="";st.hidShare=false;}
+ if(nap&&st.hidNap){nap.hidden=false;st.hidNap=false;}});
+box.appendChild(btn);
+if(window.__crisis2158&&window.__crisis2158(el.value)){box.hidden=false;
+ var kq=document.getElementById("kq");var _done=!!(kq&&kq.dataset.done);if(kq){kq.innerHTML="";kq.hidden=true;delete kq.dataset.done;delete kq.dataset.err;}
+ if(sh){if(sh.style.display!=="none"&&_done)st.hidShare=true;sh.style.display="none";}
+ if(nap&&!nap.hidden){nap.hidden=true;st.hidNap=true;}
+ try{box.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}}});})();
  /*kiemKhach1606: khong co the form, Enter tren ban phim dien thoai phai gui duoc nhu nut chinh; o ten Enter sang o nam sinh*/
  ["ns","ten","ghiChu"].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.setAttribute("enterkeyhint",id==="ten"?"next":"go");if(id==="ten")el.setAttribute("maxlength","40");el.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();if(id==="ten"){var ns=document.getElementById("ns");if(ns){ns.focus();return;}}var b=document.querySelector("button.btn");if(b)b.click();});});
  document.querySelectorAll('input[name="cam"]').forEach(function(r){r.addEventListener("change",doi);});
