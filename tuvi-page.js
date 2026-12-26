@@ -413,9 +413,9 @@ function dhHuaThieu1314(hp,gop,lang){
  if(!hp.payerKnown)out.push(L.ai);
  if(hp.period==="once"&&gop!=null&&hp.amount!=null&&hp.amount<gop)out.push(L.conLai);
  return out;}
-window.dhPackTuVi0653=function(q){/*uuTien3TuViHoiThay0653: dong goi dung dinh dang Hoi thay doc {q,lang,ctx transfer,ts}; chi sessionStorage mot lan, khong URL; Khong luu thi khong chuyen*/try{var cb=document.querySelector("[name=khongLuuChuyen]");if((cb&&cb.checked)||localStorage.getItem("dhtl_guest_nosave")==="1"){sessionStorage.removeItem("dhtl_draft_hoi");return false;}var lg=location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi";sessionStorage.setItem("dhtl_draft_hoi",JSON.stringify({q:String(q||"").slice(0,2000),lang:lg,ctx:"transfer:tu-vi-online",ts:Date.now()}));return true;}catch(e){return false;}};
+window.dhPackTuVi0653=function(q,choPhepKhongLuu1939){/*namXem1939: cau chi nam-thang khong chua chuyen rieng van chuyen du mac dinh khong luu; goi y/viec rieng van chan, khong-luu toan cuc van chan*/try{var cb=document.querySelector("[name=khongLuuChuyen]");if(localStorage.getItem("dhtl_guest_nosave")==="1"||((cb&&cb.checked)&&!choPhepKhongLuu1939)){sessionStorage.removeItem("dhtl_draft_hoi");return false;}var lg=location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi";sessionStorage.setItem("dhtl_draft_hoi",JSON.stringify({q:String(q||"").slice(0,2000),lang:lg,ctx:"transfer:tu-vi-online",ts:Date.now()}));return true;}catch(e){return false;}};
 window.dhSug0759=function(a){dhPackTuVi0653(a.getAttribute("data-dh-sug0759")||"");return true;};
-(function(){/*uuTien3TuViHoiThay0653: nut chinh Hoi thay ve la so mang chu de nam-thang-viec, khong mat mach; viec rieng chi di khi khach khong chon Khong luu*/var ask=document.getElementById("askBtn");if(!ask||ask.dataset.dh0653)return;ask.dataset.dh0653="1";ask.addEventListener("click",function(){try{var lg=location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi";var cb=document.querySelector("[name=khongLuuChuyen]");var giuViec=!(cb&&cb.checked)&&localStorage.getItem("dhtl_guest_nosave")!=="1";var viec="";var ta=document.querySelector("[name=viecCanNhac]");if(giuViec&&ta)viec=String(ta.value||"").trim().slice(0,600);var now=new Date();var yM=viec.match(/năm\s*(20\d\d)/i)||viec.match(/year\s*(20\d\d)/i)||viec.match(/(20\d\d)\s*年/);var mM=viec.match(/tháng\s*(1[0-2]|0?[1-9])\b/i)||viec.match(/\bmonth\s*(1[0-2]|0?[1-9])\b/i)||viec.match(/(1[0-2]|0?[1-9])\s*月/);var _h1326=null,_mocB1326=null;try{_h1326=dhNamHien2047(viec);_mocB1326=dhMocDuPhong1326(viec,viec);}catch(e){} /*tuViDuPhong1326: nam nut Hoi thay theo vai tro menh de, khong lay nam bao cao dau tien*/var _vyEl=document.querySelector("[name=viewYear1408]");var _vy1424=_vyEl?String(_vyEl.value||"").trim():"";var Y=String(_vy1424||(_h1326&&(_h1326.single||(_h1326.pair&&_h1326.pair[0])))||(_mocB1326&&_mocB1326.y)||(yM?yM[1]:now.getFullYear()));/*tuViTon1424: truyen nam xem sang Hoi thay*/var _kyM1326=_mocB1326&&_mocB1326.ky?_mocB1326.ky.match(/\d{1,2}[\/\-.](\d{1,2})[\/\-.]20\d\d/):null;var M=_kyM1326?String(+_kyM1326[1]):(mM?String(+mM[1]):String(now.getMonth()+1));var q;if(lg==="en")q=viec?("Teacher, I have just seen my chart. The matter I am weighing is: "+viec+" Please keep to this same matter in year "+Y+", month "+M+": what should I do first?"):("Teacher, I have just seen my chart. Please talk with me about year "+Y+", month "+M+" first: what should I pay attention to, and what should I do first?");else if(lg==="zh")q=viec?("老师，我刚看完命盘。我正在权衡的事是："+viec+" 请就同一件事，结合"+Y+"年"+M+"月继续为我讲解：我应先做什么？"):("老师，我刚看完命盘。请先结合"+Y+"年"+M+"月为我讲解：我应注意什么，应先做什么？");else q=viec?("Thầy ơi, con vừa xem lá số. Việc con đang cân nhắc là: "+viec+" Thầy luận tiếp giúp con đúng việc này trong năm "+Y+", tháng "+M+": con nên làm gì trước?"):("Thầy ơi, con vừa xem lá số. Thầy luận giúp con năm "+Y+", tháng "+M+" trước nhé: con nên chú ý điều gì và làm gì trước?");if(!giuViec){try{sessionStorage.removeItem("dhtl_draft_hoi");}catch(e){}return;}dhPackTuVi0653(q);}catch(e){}});})();
+(function(){/*uuTien3TuViHoiThay0653: nut chinh Hoi thay ve la so mang chu de nam-thang-viec, khong mat mach; viec rieng chi di khi khach khong chon Khong luu*/var ask=document.getElementById("askBtn");if(!ask||ask.dataset.dh0653)return;ask.dataset.dh0653="1";ask.addEventListener("click",function(){try{var lg=location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi";var cb=document.querySelector("[name=khongLuuChuyen]");var giuViec=!(cb&&cb.checked)&&localStorage.getItem("dhtl_guest_nosave")!=="1";var viec="";var ta=document.querySelector("[name=viecCanNhac]");if(giuViec&&ta)viec=String(ta.value||"").trim().slice(0,600);var now=new Date();var yM=viec.match(/năm\s*(20\d\d)/i)||viec.match(/year\s*(20\d\d)/i)||viec.match(/(20\d\d)\s*年/);var mM=viec.match(/tháng\s*(1[0-2]|0?[1-9])\b/i)||viec.match(/\bmonth\s*(1[0-2]|0?[1-9])\b/i)||viec.match(/(1[0-2]|0?[1-9])\s*月/);var _h1326=null,_mocB1326=null;try{_h1326=dhNamHien2047(viec);_mocB1326=dhMocDuPhong1326(viec,viec);}catch(e){} /*tuViDuPhong1326: nam nut Hoi thay theo vai tro menh de, khong lay nam bao cao dau tien*/var _vyEl=document.querySelector("[name=viewYear1408]");var _vy1424=_vyEl?String(_vyEl.value||"").trim():"";var Y=String(_vy1424||(_h1326&&(_h1326.single||(_h1326.pair&&_h1326.pair[0])))||(_mocB1326&&_mocB1326.y)||(yM?yM[1]:now.getFullYear()));/*tuViTon1424: truyen nam xem sang Hoi thay*/var _kyM1326=_mocB1326&&_mocB1326.ky?_mocB1326.ky.match(/\d{1,2}[\/\-.](\d{1,2})[\/\-.]20\d\d/):null;var M=_kyM1326?String(+_kyM1326[1]):(mM?String(+mM[1]):String(now.getMonth()+1));var q;if(lg==="en")q=viec?("Teacher, I have just seen my chart. The matter I am weighing is: "+viec+" Please keep to this same matter in year "+Y+", month "+M+": what should I do first?"):("Teacher, I have just seen my chart. Please talk with me about year "+Y+", month "+M+" first: what should I pay attention to, and what should I do first?");else if(lg==="zh")q=viec?("老师，我刚看完命盘。我正在权衡的事是："+viec+" 请就同一件事，结合"+Y+"年"+M+"月继续为我讲解：我应先做什么？"):("老师，我刚看完命盘。请先结合"+Y+"年"+M+"月为我讲解：我应注意什么，应先做什么？");else q=viec?("Thầy ơi, con vừa xem lá số. Việc con đang cân nhắc là: "+viec+" Thầy luận tiếp giúp con đúng việc này trong năm "+Y+", tháng "+M+": con nên làm gì trước?"):("Thầy ơi, con vừa xem lá số. Thầy luận giúp con năm "+Y+", tháng "+M+" trước nhé: con nên chú ý điều gì và làm gì trước?");dhPackTuVi0653(q,!viec);/*namXem1939: khong luu chuyen rieng thi q chi con nam-thang, van truyen Hoi thay; co viec thi chi di khi khong chon khong-luu*/}catch(e){}});})();
 function dhBoPhuDinhTien0457(s){/*watchdogPhuDinh0512: phu dinh tien chi ap cho y/cau chua no, khong ap ca doan; y sau hoi ro gop von van tinh tien*/
  s=String(s||"");
  var negRe=/(không|đừng|chẳng|chớ)(\s+(muốn|cần|thích))?\s+(bàn|nói|hỏi|nhắc|đề cập|tư vấn|luận|xem|kể|thảo luận)[^.;!?]{0,18}?(tiền bạc|tài chính|góp vốn|góp tiền|đầu tư|học phí|chuyển tiền|ký hợp đồng|tiền|vốn)/i;
@@ -6849,6 +6849,8 @@ function computeFrom(b){
  else basis+=" Ngày sinh thầy dùng để lập lá số: "+fmtDate(eff)+".";/*kiemKhach0211*/
  basis+=" Âm lịch của ngày lập: "+pad2(ds.lunarBirth.day)+"/"+pad2(ds.lunarBirth.month)+"/"+ds.lunarBirth.year+/*kiemKhach0620*/(ds.lunarBirth.leap?" nhuận":"")+", giờ "+CHI[hourChi-1]+".";
  if(young)basis+=" "+(subject==="self"?"Con":"Bé")+" năm nay khoảng "+age+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.";
+ var _vyBasis1939=ds.fullChart&&ds.fullChart.luuNien?ds.fullChart.luuNien.lunarYear:(_vy1408||vnToday1600().y);/*namXem1939: nam xem vao basis+summary de Hoi thay doc dung nam, khong mac dinh nam nay*/
+ basis+=" Năm xem hạn: "+_vyBasis1939+(ds.fullChart&&ds.fullChart.luuNien?" ("+ds.fullChart.luuNien.canName+" "+ds.fullChart.luuNien.chiName+", sao lưu của năm này hiện trên lá số)":"")+".";
  var ctx={subject:subject,label:label,age:age,young:young,basis:basis,viec:b.viec||""}; /* khachThuLuan1841 */
  renderAll(ds,ctx);
  out.style.display="";shareBox(true);/*kiemKhach0434*/
@@ -6864,11 +6866,12 @@ function computeFrom(b){
   subject:subject,label:label,age:age,young:young,
   birth:{day:b.day,month:b.month,year:b.year,calendar:b.calendar||"solar",leap:b.leap?1:0,
    gender:b.gender,hour:exact?b.hour:null,minute:exact?(b.minute||0):null,
-   hourChi:hourChi,birthplace:b.birthplace||"",tzOffset:tzKnown?tz:null},
+   hourChi:hourChi,birthplace:String(b.birthplace||"").trim(),tzOffset:tzKnown?tz:null},
   originalHour:exact?b.hour:null,originalMinute:exact?(b.minute||0):null,originalHourChi:exact?null:b.hourChi,/*kiemKhach1728*/
   vnHour:vnHour,vnMinute:vnMinute,chartDate:fmtDate(eff),basis:basis,summary:summary,
-  viec:(b.khongLuuChuyen?"":(b.viec||"")),khongLuuChuyen:!!b.khongLuuChuyen,viewYear1408:b.viewYear1408||"",createdAt:Date.now()};/*tuViTon1424: nam xem luu cung la*/ /* khachThuLuan1841 ra6Nhom0515: chon khong luu thi snapshot khong chua chuyen rieng */
+  viec:((b.khongLuuChuyen==null||b.khongLuuChuyen)?"":(b.viec||"")),khongLuuChuyen:(b.khongLuuChuyen==null?true:!!b.khongLuuChuyen),viewYear1408:String(b.viewYear1408||"").trim(),createdAt:Date.now()};/*namXem1939: mac dinh khong-luu khop checkbox form, chu ky khong lech lam an ket qua*//*tuViTon1424: nam xem luu cung la*/ /* khachThuLuan1841 ra6Nhom0515: chon khong luu thi snapshot khong chua chuyen rieng */
  lastSnapshot=snapshot;
+ try{if(snapshot.viewYear1408)localStorage.setItem("dhtl_tuvi_nam_xem",snapshot.viewYear1408);else if(b.tuForm1939)localStorage.removeItem("dhtl_tuvi_nam_xem");}catch(e){}/*namXem1939: luu nam xem, tai lai trang van dung nam da chon*/
  var _saveOk1600=true;/*kiemKhach1600: luu nen hong khong im lang, doc lai doi chieu*/
  try{
   var _snap1600=JSON.stringify(snapshot);
@@ -6912,14 +6915,14 @@ function fromBirth(b){if(!b||!b.day)return null;
   hourChi:(b.hour==null||b.hour==="")?(b.hourChi==null?null:+b.hourChi):chiFromHour(+b.hour),/*kiemKhach1728*/
   gender:b.gender||null,calendar:b.calendar||"solar",leap:!!b.leap,candidates:b.candidates||[],
   birthplace:b.birthplace||"",tzOffset:("tzOffset" in b?b.tzOffset:7)/*kiemKhach1647: ghi ro chua ro thi giu chua ro, ho so cu thieu truong van VN*/,
-  subject:b.subject||"self",subjectLabel:b.subjectLabel||"",viewYear1408:b.viewYear1408||""}}/*tuViTon1424*/
+  subject:b.subject||"self",subjectLabel:b.subjectLabel||"",viec:"",khongLuuChuyen:true,viewYear1408:b.viewYear1408||(function(){try{return localStorage.getItem("dhtl_tuvi_nam_xem")||""}catch(e){return ""}})()}}/*tuViTon1424 namXem1939*/
 function fromQuery(){if(!q.get("ngay"))return null;
  var hour=q.get("gio")===""||q.get("gio")==null?null:+q.get("gio");
  var b={day:+q.get("ngay"),month:+q.get("thang"),year:+q.get("nam"),hour:hour,
   minute:q.get("phut")===""||q.get("phut")==null?0:+q.get("phut"),
   hourChi:hour==null?null:chiFromHour(hour),
   gender:q.get("gioitinh")||null,calendar:q.get("lich")||"solar",leap:q.get("nhuan")==="1",candidates:[],
-  birthplace:"",tzOffset:7,subject:"self",subjectLabel:""};
+  birthplace:"",tzOffset:7,subject:"self",subjectLabel:"",viec:"",khongLuuChuyen:true,viewYear1408:""};/*namXem1939*/
  /* Link cu chua ngay gio sinh: doc xong xoa khoi thanh dia chi ngay */
  try{history.replaceState(null,"",location.pathname);}catch(e){}
  return b}
@@ -6946,10 +6949,10 @@ function formData(){
   subject:form.subject?form.subject.value:"self",
   subjectLabel:form.subjectLabel?String(form.subjectLabel.value).trim():"",
   viec:form.viecCanNhac?String(form.viecCanNhac.value).trim():"",khongLuuChuyen:form.khongLuuChuyen?!!form.khongLuuChuyen.checked:true,
-  viewYear1408:form.viewYear1408?String(form.viewYear1408.value).trim():""};}/*saoLuu1408*/ /* khachThuLuan1841 ra6Nhom0515 mac dinh khong luu */
+  viewYear1408:form.viewYear1408?String(form.viewYear1408.value).trim():"",tuForm1939:true};}/*saoLuu1408 namXem1939*/ /* khachThuLuan1841 ra6Nhom0515 mac dinh khong luu */
 function signature(b){
  return [b.subject,(b.subject==="self"?"":b.subjectLabel)/*kiemKhach1647: nhan cu trong o an khong an la so oan*/,b.day,b.month,b.year,b.calendar,b.leap?1:0,b.gender,
-  b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset,b.viec||"",b.khongLuuChuyen?1:0,b.viewYear1408||""].join("|");}/*saoLuu1408*/ /* khachThuLuan1841 ra6Nhom0515 */
+  b.hour,b.minute,b.hourChi,String(b.birthplace||"").trim(),b.tzOffset,(b.khongLuuChuyen==null||b.khongLuuChuyen)?"":(b.viec||""),(b.khongLuuChuyen==null||b.khongLuuChuyen)?1:0,String(b.viewYear1408||"").trim()].join("|");}/*saoLuu1408 namXem1939*/ /* khachThuLuan1841 ra6Nhom0515 */
 if(form){
  var sel=form.hourChi;
  sel.innerHTML=dich1458("<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){
@@ -7036,6 +7039,7 @@ function clearAuto2058(){if(!form)return;filling=true;
  if(form.minuteExact)form.minuteExact.value="";
  form.hourChi.value="";
  if(form.viecCanNhac)form.viecCanNhac.value="";
+ if(form.viewYear1408)form.viewYear1408.value="";if(form.khongLuuChuyen)form.khongLuuChuyen.checked=true;try{localStorage.removeItem("dhtl_tuvi_nam_xem");}catch(e){}/*namXem1939: doi tai khoan khong keo nam xem/chon luu cua nguoi truoc*/
  filling=false;clearLink();shareBox(false);if(staleNote)staleNote.hidden=true;out.style.display="";}
 function loadBirth2058(){var token=curSess2058();sess2058=token;
  if(!token){var lb=null;try{lb=fromBirth(JSON.parse(localStorage.getItem("dhtl_birth")||"null"))}catch(e){}

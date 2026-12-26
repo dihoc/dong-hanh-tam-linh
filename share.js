@@ -1030,27 +1030,52 @@
     if(src.id==="log"){var _pick1932=dhTurnPdf2209(c).pick;if(!_pick1932)return[];c.querySelectorAll(".msg").forEach(function(m){if(m!==_pick1932)m.remove();});}/*audioKhan1932: Hoi thay chi luan hien tai, khong cho/luan cu/chao*/
     c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,label,canvas,video,table,.dhShare,[data-dh-share],#samplePanel,.msg.user,.msg.old,[id$='FuBox'],a[href*='diem']").forEach(function(e){e.remove();});
     var blocks=[];
+    var _label1939=/^(?:▶\s*)?(?:Mở đọc|Thu lại|Hỏi thầy thêm|Nạp điểm|Xuất PDF|Xuất video|Nghe luận|Chia sẻ|Đăng nhập|Listen to the reading|Download audio|Export PDF|Log in|听解读|下载音频|导出 ?PDF|登录|登入|再问老师|充值)(?:\s|:|：|$)|^(?:▶\s*)?(?:Share|分享|展开|收起)\s*$/;/*audioZh1939: nhan nut 3 tieng khong doc, thay loc do dai*/
     c.querySelectorAll("h2,h3,h4,p,li,summary").forEach(function(e){
       if(e.closest("details")&&e.tagName!=="SUMMARY"&&!e.closest("details").open){/* van doc noi dung details dong: luan day du */}
       var t=(e.textContent||"").replace(/\s+/g," ").trim();
       t=t.replace(/\/\*[\s\S]*?\*\//g,"").replace(/<!--[\s\S]*?-->/g,"").trim();
-      if(t.length<12)return;
-      if(/^(Mở đọc|Thu lại|Hỏi thầy thêm|Nạp điểm|Xuất PDF|Xuất video|Nghe luận|Chia sẻ|Đăng nhập)/.test(t))return;
+      if(!/[0-9A-Za-zÀ-ỹ\u3400-\u9fff]/.test(t))return;/*audioZh1939: loi ngan van doc, bo loc <12 nuot ca cau zh/en ngan*/
+      if(_label1939.test(t))return;
       blocks.push(t);});/*tuViTon1424: khong khử trùng đoạn luận cố ý lặp*/
-    if(!blocks.length){var t0=(c.textContent||"").replace(/\s+/g," ").trim();if(t0.length>=50)blocks=[t0];}
+    if(!blocks.length){var t0=(c.textContent||"").replace(/\s+/g," ").trim();
+      if(/[0-9A-Za-zÀ-ỹ\u3400-\u9fff]/.test(t0)&&!_label1939.test(t0))blocks=[t0];}/*audioZh1939: tong ngan <50 van doc, nhan nut van khong doc*/
     var segs=[],cur="";
+    /*audioZh1939: quet tung ky tu, cat sau dau cau; dau Trung 。！？… khong can space
+      (regex cu doi (?=\s|$) nen zh lien dau chi con cau cuoi, 911->11); dau .!? chi cat khi
+      sau la space/cuoi/chu Han, so 004.02 khong cat; cau >700 cat tiep sau ；：、，;:,
+      (dau Trung khong can space); ghep doan khong chen space giua chu Han/dau Trung.
+      Phan chia theo thu tu, khong mat ky tu nao, cau cuoi khong dau cham giu nguyen.*/
+    function _cut1939(s,clause){
+      var out=[],start=0,i=0,n=s.length;
+      while(i<n){var ch=s[i],isZh="。！？…".indexOf(ch)>=0,isAscii=".!?".indexOf(ch)>=0,
+        isClauseZh="；：、，".indexOf(ch)>=0,isClauseAscii=";:,".indexOf(ch)>=0;
+        var hit=clause?(isZh||isAscii||isClauseZh||isClauseAscii):(isZh||isAscii);
+        if(!hit){i++;continue;}
+        if((ch==="."||ch===",")&&i>0&&i+1<n&&/\d/.test(s[i-1])&&/\d/.test(s[i+1])){i++;continue;}
+        var j=i+1;
+        while(j<n&&"。！？…；：、，.!?;:,".indexOf(s[j])>=0)j++;
+        while(j<n&&"\"'”’」』）)]".indexOf(s[j])>=0)j++;
+        var next=j<n?s[j]:"";
+        if(isZh||isClauseZh||next===""||/\s/.test(next)||/[\u3400-\u9fff]/.test(next)){
+          var piece=s.slice(start,j).trim();if(piece)out.push(piece);
+          start=j;while(start<n&&/\s/.test(s[start]))start++;i=start;
+        }else i=j;}
+      var tail=s.slice(start).trim();if(tail)out.push(tail);
+      return out.length?out:[s];}
+    function _join1939(a,b){if(!a)return b;
+      return (/[。！？；：、，…]$/.test(a)||(/[\u3400-\u9fff]$/.test(a)&&/^[\u3400-\u9fff]/.test(b)))?a+b:a+" "+b;}
     blocks.forEach(function(b){
-      var parts=[];/*audioKhan1927: quet cau theo thu tu, cau cuoi khong dau cham giu nguyen, so 004.02 khong cat*/
-      if(b.length>700){var _bb=b.replace(/(\d)\.(\d)/g,"$1\u0001$2"),_re=/[^.!?…。！？]+(?:[.!?…。！？]+(?=\s|$)|$)/g,_m;
-        while((_m=_re.exec(_bb))){var _s=_m[0].replace(/\u0001/g,".").trim();if(_s)parts.push(_s);if(_m.index===_re.lastIndex)_re.lastIndex++;}
-        if(!parts.length)parts=[b];}else parts=[b];
-      parts.forEach(function(part){
+      var parts=b.length>700?_cut1939(b,false):[b];
+      var flat=[];parts.forEach(function(p){
+        if(p.length>700)flat=flat.concat(_cut1939(p,true));else flat.push(p);});
+      flat.forEach(function(part){
         part=part.trim();if(!part)return;
         while(part.length>700){var cut=part.lastIndexOf(" ",700);if(cut<200)cut=700;
           if(cur){segs.push(cur);cur="";}
           segs.push(part.slice(0,cut).trim());part=part.slice(cut).trim();}
-        if((cur+" "+part).length>700){if(cur)segs.push(cur);cur=part;}
-        else cur=cur?cur+" "+part:part;});});
+        if(_join1939(cur,part).length>700){if(cur)segs.push(cur);cur=part;}
+        else cur=_join1939(cur,part);});});
     if(cur)segs.push(cur);
     return segs;}
   function dhWavMerge1406(blobs){
