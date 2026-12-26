@@ -39,6 +39,12 @@ var CACH_DK={"Tử Phủ đồng cung":"điều kiện riêng là Tử Vi và Th
 "Tam Kỳ gia hội":"điều kiện riêng là ba dấu Hoá Lộc, Hoá Quyền, Hoá Khoa cùng đóng ngay cung này"};
 var EL_EN={"Kim":"Metal","Mộc":"Wood","Thuỷ":"Water","Hoả":"Fire","Thổ":"Earth"};
 var EL_ZH={"Kim":"金","Mộc":"木","Thuỷ":"水","Hoả":"火","Thổ":"土"};
+var STAR_EN1424={"Thiên Phúc":"Tian Fu","Thiên Tài":"Tian Cai","Thiên Thọ":"Tian Shou","Thiên Thương":"Tian Shang","Thiên Sứ":"Tian Shi","Thiên La":"Tian Luo","Địa Võng":"Di Wang","Giải Thần":"Jie Shen","Nguyệt Giải":"Yue Jie","Thiên Giải":"Tian Jie","Địa Giải":"Di Jie","Thiên Đức":"Tian De","Nguyệt Đức":"Yue De","Thiên Hình":"Tian Xing","Thiên Diêu":"Tian Yao","Thiên Y":"Tian Yi","Hoa Cái":"Hua Gai","Thiên Không":"Tian Kong","Thai Phụ":"Tai Fu","Phong Cáo":"Feng Gao","Quốc Ấn":"Guo Yin","Đường Phù":"Tang Fu","Phá Toái":"Po Sui","Kiếp Sát":"Jie Sha","Đào Hoa":"Tao Hua","Hồng Loan":"Hong Luan","Thiên Hỷ":"Tian Xi","Long Trì":"Long Chi","Phượng Các":"Feng Ge","Tam Thai":"San Tai","Bát Tọa":"Ba Zuo","Trường Sinh":"Chang Sheng","Mộc Dục":"Mu Yu","Quan Đới":"Guan Dai","Lâm Quan":"Lin Guan","Đế Vượng":"Di Wang","Suy":"Shuai","Bệnh":"Bing","Tử":"Si","Mộ":"Mu","Tuyệt":"Jue","Thai":"Tai","Dưỡng":"Yang","Bác Sĩ":"Bo Shi","Lực Sĩ":"Li Shi","Thanh Long":"Qing Long","Tiểu Hao":"Xiao Hao","Tướng Quân":"Jiang Jun","Tấu Thư":"Zou Shu","Phi Liêm":"Fei Lian","Hỷ Thần":"Xi Shen","Bệnh Phù":"Bing Fu","Đại Hao":"Da Hao","Phục Binh":"Fu Bing","Quan Phủ":"Guan Fu","Thiếu Dương":"Shao Yang","Thiếu Âm":"Shao Yin","Quan Phù":"Guan Fu","Tử Phù":"Si Fu","Tuế Phá":"Sui Po","Long Đức":"Long De","Phúc Đức":"Fu De","Điếu Khách":"Diao Ke","Trực Phù":"Zhi Fu","Thái Tuế":"Tai Sui","Tang Môn":"Tang Men","Bạch Hổ":"Bai Hu","Thiên Khốc":"Tian Ku","Thiên Hư":"Tian Xu","Lộc Tồn":"Lu Cun","Kình Dương":"Qing Yang","Đà La":"Tuo Luo","Thiên Mã":"Tian Ma","Hỏa Tinh":"Huo Xing","Linh Tinh":"Ling Xing","Địa Không":"Di Kong","Địa Kiếp":"Di Jie","Cô Thần":"Gu Chen","Quả Tú":"Gua Su","Tả Phù":"Zuo Fu","Hữu Bật":"You Bi","Thiên Khôi":"Tian Kui","Thiên Việt":"Tian Yue","Văn Xương":"Wen Chang","Văn Khúc":"Wen Qu","Tuần Không":"Xun Kong","Triệt Không":"Jie Kong","Hoá Lộc":"Hua Lu","Hoá Quyền":"Hua Quan","Hoá Khoa":"Hua Ke","Hoá Kỵ":"Hua Ji","Tử Vi":"Zi Wei","Thiên Cơ":"Tian Ji","Thái Dương":"Tai Yang","Vũ Khúc":"Wu Qu","Thiên Đồng":"Tian Tong","Liêm Trinh":"Lian Zhen","Thiên Phủ":"Tian Fu","Thái Âm":"Tai Yin","Tham Lang":"Tan Lang","Cự Môn":"Ju Men","Thiên Tướng":"Tian Xiang","Thiên Lương":"Tian Liang","Thất Sát":"Qi Sha","Phá Quân":"Po Jun","Ân Quang":"En Guang","Thiên Quý":"Tian Gui","Thiên Quan":"Tian Guan"};
+var STAR_ZH1424={"Thiên Phúc":"天福","Thiên Tài":"天才","Thiên Thọ":"天寿","Thiên Thương":"天伤","Thiên Sứ":"天使","Thiên La":"天罗","Địa Võng":"地网","Giải Thần":"解神","Nguyệt Giải":"月解","Thiên Giải":"天解","Địa Giải":"地解","Thiên Đức":"天德","Nguyệt Đức":"月德","Thiên Hình":"天刑","Thiên Diêu":"天姚","Thiên Y":"天医","Hoa Cái":"华盖","Thiên Không":"天空","Thai Phụ":"台辅","Phong Cáo":"封诰","Quốc Ấn":"国印","Đường Phù":"唐符","Phá Toái":"破碎","Kiếp Sát":"劫煞","Đào Hoa":"桃花","Hồng Loan":"红鸾","Thiên Hỷ":"天喜","Long Trì":"龙池","Phượng Các":"凤阁","Tam Thai":"三台","Bát Tọa":"八座","Trường Sinh":"长生","Mộc Dục":"沐浴","Quan Đới":"冠带","Lâm Quan":"临官","Đế Vượng":"帝旺","Suy":"衰","Bệnh":"病","Tử":"死","Mộ":"墓","Tuyệt":"绝","Thai":"胎","Dưỡng":"养","Bác Sĩ":"博士","Lực Sĩ":"力士","Thanh Long":"青龙","Tiểu Hao":"小耗","Tướng Quân":"将军","Tấu Thư":"奏书","Phi Liêm":"飞廉","Hỷ Thần":"喜神","Bệnh Phù":"病符","Đại Hao":"大耗","Phục Binh":"伏兵","Quan Phủ":"官符","Thiếu Dương":"少阳","Thiếu Âm":"少阴","Quan Phù":"官符","Tử Phù":"死符","Tuế Phá":"岁破","Long Đức":"龙德","Phúc Đức":"福德","Điếu Khách":"吊客","Trực Phù":"直符","Thái Tuế":"太岁","Tang Môn":"丧门","Bạch Hổ":"白虎","Thiên Khốc":"天哭","Thiên Hư":"天虚","Lộc Tồn":"禄存","Kình Dương":"擎羊","Đà La":"陀罗","Thiên Mã":"天马","Hỏa Tinh":"火星","Linh Tinh":"铃星","Địa Không":"地空","Địa Kiếp":"地劫","Cô Thần":"孤辰","Quả Tú":"寡宿","Tả Phù":"左辅","Hữu Bật":"右弼","Thiên Khôi":"天魁","Thiên Việt":"天钺","Văn Xương":"文昌","Văn Khúc":"文曲","Tuần Không":"旬空","Triệt Không":"截空","Hoá Lộc":"化禄","Hoá Quyền":"化权","Hoá Khoa":"化科","Hoá Kỵ":"化忌","Tử Vi":"紫微","Thiên Cơ":"天机","Thái Dương":"太阳","Vũ Khúc":"武曲","Thiên Đồng":"天同","Liêm Trinh":"廉贞","Thiên Phủ":"天府","Thái Âm":"太阴","Tham Lang":"贪狼","Cự Môn":"巨门","Thiên Tướng":"天相","Thiên Lương":"天梁","Thất Sát":"七杀","Phá Quân":"破军","Ân Quang":"恩光","Thiên Quý":"天贵","Thiên Quan":"天官"};
+var PAL_EN1424={"Mệnh":"Self palace","Phụ Mẫu":"Parents palace","Phúc Đức":"Fortune palace","Điền Trạch":"Property palace","Quan Lộc":"Career palace","Nô Bộc":"Friends palace","Thiên Di":"Travel palace","Tật Ách":"Health palace","Tài Bạch":"Wealth palace","Tử Tức":"Children palace","Phu Thê":"Spouse palace","Huynh Đệ":"Siblings palace"};
+var PAL_ZH1424={"Mệnh":"命宫","Phụ Mẫu":"父母宫","Phúc Đức":"福德宫","Điền Trạch":"田宅宫","Quan Lộc":"官禄宫","Nô Bộc":"奴仆宫","Thiên Di":"迁移宫","Tật Ách":"疾厄宫","Tài Bạch":"财帛宫","Tử Tức":"子女宫","Phu Thê":"夫妻宫","Huynh Đệ":"兄弟宫"};
+function sn1424(n,lang){return lang==="en"?(STAR_EN1424[n]||n):lang==="zh"?(STAR_ZH1424[n]||n):n;}
+function pn1424(n,lang){return lang==="en"?(PAL_EN1424[n]||n):lang==="zh"?(PAL_ZH1424[n]||n):n;}
 var PLAIN_EN={"Mệnh":"self and character","Phụ Mẫu":"parents and supporters","Phúc Đức":"inner fortune and peace","Điền Trạch":"home and property","Quan Lộc":"work and career","Nô Bộc":"friends and colleagues","Thiên Di":"travel and outside world","Tật Ách":"health and care","Tài Bạch":"money","Tử Tức":"children and creativity","Phu Thê":"marriage and partner","Huynh Đệ":"siblings and peers"};
 var PLAIN_ZH={"Mệnh":"本人与性情","Phụ Mẫu":"父母与助力","Phúc Đức":"福德与内心","Điền Trạch":"田宅与居所","Quan Lộc":"事业","Nô Bộc":"朋友与同事","Thiên Di":"迁移与外在环境","Tật Ách":"健康与调养","Tài Bạch":"钱财","Tử Tức":"子女与创造","Phu Thê":"婚姻与伴侣","Huynh Đệ":"兄弟姐妹与同辈"};
 var ADVICE={
@@ -896,23 +902,36 @@ function tieuVanDeep(fc,ds,ctx,scored,lang,offset){
   var loc=byN["Lộc Tồn"],ma=byN["Thiên Mã"],tang=byN["Tang Môn"],ho=byN["Bạch Hổ"],
       khoc=byN["Thiên Khốc"],hu=byN["Thiên Hư"],kinh=byN["Kình Dương"],da=byN["Đà La"];
   var trung=luu1408.filter(function(x){return x.goc});
-  if(lang==="en")return " Annual moving stars "+year+": L.Thái Tuế stirs "+lnPl.name+
-   "; L.Lộc Tồn in "+loc.pl.name+" ("+PLAIN_EN[loc.pl.name]+")"+(loc.cat.length?", meeting "+loc.cat.join(", "):"")+
-   "; L.Thiên Mã in "+ma.pl.name+" points to movement in "+PLAIN_EN[ma.pl.name]+
-   "; L.Tang Môn in "+tang.pl.name+" and L.Bạch Hổ in "+ho.pl.name+" ask for care there"+
-   (ho.hung.length?", especially with "+ho.hung.join(", ")+" already present":"")+
-   "; L.Thiên Khốc in "+khoc.pl.name+", L.Thiên Hư in "+hu.pl.name+" (quiet worries, rest and clear words help)"+
-   "; L.Kình Dương in "+kinh.pl.name+", L.Đà La in "+da.pl.name+" flank the annual Lộc"+
-   (trung.length?". Moving star meets its birth star: "+trung.map(function(x){return "L."+x.n+" in "+x.pl.name}).join(", ")+", that theme doubles this year":"")+
+  var ky1424=hoa[3];/*tuViTon1424: Hoa Ky luu luan rieng*/
+  function meet1424(x,lang){var arr=(x.hung||[]).concat(x.cat||[]);
+    if(!arr.length)return "";
+    return lang==="en"?", meeting birth stars "+arr.map(function(n){return sn1424(n,"en")}).join(", ")
+      :lang==="zh"?"，会本命"+arr.map(function(n){return sn1424(n,"zh")}).join("、"):"";}
+  if(lang==="en")return " Annual moving stars "+year+": L."+sn1424("Thái Tuế","en")+" stirs "+pn1424(lnPl.name,"en")+
+   "; L."+sn1424("Lộc Tồn","en")+" in "+pn1424(loc.pl.name,"en")+" ("+PLAIN_EN[loc.pl.name]+")"+meet1424(loc,"en")+
+   (loc.pl.name==="Tật Ách"?"; the teacher only reminds you to keep a steady routine, this is not a diagnosis":"")+
+   "; L."+sn1424("Thiên Mã","en")+" in "+pn1424(ma.pl.name,"en")+" points to movement in "+PLAIN_EN[ma.pl.name]+
+   (ma.chi===loc.chi?", and Horse meets annual Lu Cun (Lu-Ma crossing), so travel ties to a money opening this year":"")+
+   "; L."+sn1424("Tang Môn","en")+" in "+pn1424(tang.pl.name,"en")+meet1424(tang,"en")+" and L."+sn1424("Bạch Hổ","en")+" in "+pn1424(ho.pl.name,"en")+meet1424(ho,"en")+" ask for care there"+
+   (ho.pl.name==="Tật Ách"||tang.pl.name==="Tật Ách"?"; for health the teacher only reminds you to rest and see a doctor if there are real signs, not a diagnosis":"")+
+   "; L."+sn1424("Thiên Khốc","en")+" in "+pn1424(khoc.pl.name,"en")+meet1424(khoc,"en")+", L."+sn1424("Thiên Hư","en")+" in "+pn1424(hu.pl.name,"en")+meet1424(hu,"en")+" (quiet worries, rest and clear words help)"+
+   "; L."+sn1424("Kình Dương","en")+" in "+pn1424(kinh.pl.name,"en")+meet1424(kinh,"en")+", L."+sn1424("Đà La","en")+" in "+pn1424(da.pl.name,"en")+meet1424(da,"en")+" flank the annual Lu"+
+   ". Annual "+sn1424("Hoá Kỵ","en")+" falls on "+sn1424(ky1424.star,"en")+" in "+pn1424(ky1424.toPalace,"en")+": that is the knot of the year, so slow down there, put paperwork in writing and do not decide while heated"+
+   (ky1424.toPalace==="Tật Ách"?"; for health this is only a reminder to rest and seek care for real signs, not a diagnosis":"")+
+   (trung.length?". Moving star meets its birth star: "+trung.map(function(x){return "L."+sn1424(x.n,"en")+" in "+pn1424(x.pl.name,"en")}).join(", ")+", that theme doubles this year":"")+
    ". Minor luck (age palace), annual stars (year stem-branch) and the ten-year decade are three different layers; the teacher reads them together, none alone decides the year.";
-  if(lang==="zh")return " "+year+"年流年九星：流太岁动"+lnPl.name+
-   "；流禄存在"+loc.pl.name+"（"+PLAIN_ZH[loc.pl.name]+"）"+(loc.cat.length?"，会"+loc.cat.join("、"):"")+
-   "；流天马在"+ma.pl.name+"，主"+PLAIN_ZH[ma.pl.name]+"方面的变动"+
-   "；流丧门在"+tang.pl.name+"、流白虎在"+ho.pl.name+"，这两处宜谨慎"+
-   (ho.hung.length?"，尤其本宫已有"+ho.hung.join("、"):"")+
-   "；流天哭在"+khoc.pl.name+"、流天虚在"+hu.pl.name+"（忧思宜静养、把话说清）"+
-   "；流擎羊在"+kinh.pl.name+"、流陀罗在"+da.pl.name+"，夹流禄"+
-   (trung.length?"。流星与本命同星重逢："+trung.map(function(x){return "流"+x.n+"在"+x.pl.name}).join("、")+"，此主题今年加倍":"")+
+  if(lang==="zh")return " "+year+"年流年九星：流太岁动"+pn1424(lnPl.name,"zh")+
+   "；流禄存在"+pn1424(loc.pl.name,"zh")+"（"+PLAIN_ZH[loc.pl.name]+"）"+meet1424(loc,"zh")+
+   (loc.pl.name==="Tật Ách"?"；健康方面老师只提醒作息规律，这不是诊断":"")+
+   "；流天马在"+pn1424(ma.pl.name,"zh")+"，主"+PLAIN_ZH[ma.pl.name]+"方面的变动"+
+   (ma.chi===loc.chi?"，马与流禄同宫成禄马交驰，出行与今年的钱财机会相连":"")+
+   "；流丧门在"+pn1424(tang.pl.name,"zh")+meet1424(tang,"zh")+"、流白虎在"+pn1424(ho.pl.name,"zh")+meet1424(ho,"zh")+"，这两处宜谨慎"+
+   (ho.pl.name==="Tật Ách"||tang.pl.name==="Tật Ách"?"；健康方面老师只提醒休息、有真实症状时就医，不是诊断":"")+
+   "；流天哭在"+pn1424(khoc.pl.name,"zh")+meet1424(khoc,"zh")+"、流天虚在"+pn1424(hu.pl.name,"zh")+meet1424(hu,"zh")+"（忧思宜静养、把话说清）"+
+   "；流擎羊在"+pn1424(kinh.pl.name,"zh")+meet1424(kinh,"zh")+"、流陀罗在"+pn1424(da.pl.name,"zh")+meet1424(da,"zh")+"，夹流禄"+
+   "。流年化忌落在"+sn1424(ky1424.star,"zh")+"（"+pn1424(ky1424.toPalace,"zh")+"）：这是今年的结，宜放慢、文书留痕、勿在气头上决定"+
+   (ky1424.toPalace==="Tật Ách"?"；健康方面这只是提醒休息、有真实症状时就医，不是诊断":"")+
+   (trung.length?"。流星与本命同星重逢："+trung.map(function(x){return "流"+sn1424(x.n,"zh")+"在"+pn1424(x.pl.name,"zh")}).join("、")+"，此主题今年加倍":"")+
    "。小运（岁宫）、流年星（年干支）与大运（十年）是三层，老师合看，不以单层定一年。";
   return " Bộ sao lưu năm "+year+": L.Thái Tuế đóng "+lnPl.name+" ("+lnPl.plain+") khuấy động phần này và cung đối diện, sao tốt sao xấu ở đó đều rõ hơn trong năm. "+
    "L.Lộc Tồn ở "+loc.pl.name+" ("+loc.pl.plain+")"+(loc.cat.length?", gặp "+loc.cat.join(", ")+" nên phần này có chỗ đỡ":"")+
@@ -924,22 +943,23 @@ function tieuVanDeep(fc,ds,ctx,scored,lang,offset){
    (ho.pl.name==="Tật Ách"||tang.pl.name==="Tật Ách"?"; phần sức khoẻ thầy chỉ nhắc nghỉ ngơi và đi khám khi có dấu hiệu thật, không chẩn đoán":"")+
    ". L.Thiên Khốc ở "+khoc.pl.name+", L.Thiên Hư ở "+hu.pl.name+": lo nghĩ thầm, dễ mệt tinh thần, con nói rõ điều cần nói và giữ giấc ngủ. "+
    "L.Kình Dương ở "+kinh.pl.name+", L.Đà La ở "+da.pl.name+" kẹp hai bên L.Lộc Tồn: lộc năm có mà phải qua cửa hẹp, việc tiền giấy tờ càng phải rõ."+
+   " Hoá Kỵ lưu rơi vào "+ky1424.star+" thuộc cung "+ky1424.toPalace+": đó là nút thắt của năm, con chậm lại ở phần này, giấy tờ ghi rõ, tránh quyết lúc nóng"+(ky1424.toPalace==="Tật Ách"?"; phần sức khoẻ thầy chỉ nhắc nghỉ ngơi và đi khám khi có dấu hiệu thật, không chẩn đoán":"")+"."+/*tuViTon1424*/
    (trung.length?" Sao lưu trùng sao gốc: "+trung.map(function(x){return "L."+x.n+" ở "+x.pl.name}).join(", ")+", chủ đề ấy nhân đôi trong năm này.":"")+
    " Tiểu hạn là cung theo tuổi, sao lưu là theo can chi của năm, đại vận là chặng mười năm: ba lớp khác nhau, thầy đọc chồng ba lớp chứ không lấy một lớp quyết cả năm.";}
  var scTv=scored&&scored[tvPl.name]!=null?scored[tvPl.name]:6;
  var scDv=dvPl&&scored&&scored[dvPl.name]!=null?scored[dvPl.name]:6;
- if(lang==="en")return "Minor luck "+year+" (lunar age "+age+"): the minor-luck palace is "+tvPl.name+
-  " ("+PLAIN_EN[tvPl.name]+"), while the annual palace is "+lnPl.name+". Annual transformations: "+
-  hoa.map(function(x){return x.hoa+" on "+x.star+" in "+x.toPalace}).join("; ")+
-  (tvKhong.length?". The minor-luck palace carries "+tvKhong.join(", ")+", so this year opens a void: slow first, clearer later":"")+
-  (tvChong.length?". Annual transformation overlaps the birth-year mark: "+tvChong.map(function(x){return x.hoa+" on "+x.star}).join(", "):"")+
-  ". Against the current decade "+(dvPl?dvPl.name:"")+", this year "+(scTv>=6&&scDv>=6?"moves with the decade"
+ if(lang==="en")return "Minor luck "+year+" (lunar age "+age+"): the minor-luck palace is "+pn1424(tvPl.name,"en")+
+  " ("+PLAIN_EN[tvPl.name]+"), while the annual palace is "+pn1424(lnPl.name,"en")+". Annual transformations: "+
+  hoa.map(function(x){return sn1424(x.hoa,"en")+" on "+sn1424(x.star,"en")+" in "+pn1424(x.toPalace,"en")}).join("; ")/*tuViTon1424*/+
+  (tvKhong.length?". The minor-luck palace carries "+tvKhong.map(function(n){return sn1424(n,"en")}).join(", ")+", so this year opens a void: slow first, clearer later":"")+
+  (tvChong.length?". Annual transformation overlaps the birth-year mark: "+tvChong.map(function(x){return sn1424(x.hoa,"en")+" on "+sn1424(x.star,"en")}).join(", "):"")+
+  ". Against the current decade "+(dvPl?pn1424(dvPl.name,"en"):"")+", this year "+(scTv>=6&&scDv>=6?"moves with the decade"
    :scTv<=5&&scDv>=6?"slows inside a good decade, so keep the long direction"
    :scTv>=6&&scDv<=5?"opens a window inside a heavy decade":"asks for care in both layers")+
   ". Do now: one concrete step in "+PLAIN_EN[tvPl.name]+" this month, recorded in writing."+luuTxt1408("en");/*saoLuu1408*/
- if(lang==="zh")return "小运"+year+"年（虚岁"+age+"）：小运宫为"+tvPl.name+"（"+PLAIN_ZH[tvPl.name]+
-  "），流年宫为"+lnPl.name+"。流年四化："+hoa.map(function(x){return x.hoa+"在"+x.star+"（"+x.toPalace+"）"}).join("；")+
-  "。"+(tvKhong.length?"小运宫带"+tvKhong.join("、")+"，今年空亡打开：先慢后明。":"")+(tvChong.length?"流年化与生年化重叠："+tvChong.map(function(x){return x.hoa+"在"+x.star}).join("、")+"。":"")+"与当前大运"+(dvPl?dvPl.name:"")+"对照，今年"+(scTv>=6&&scDv>=6?"与大运同顺"
+ if(lang==="zh")return "小运"+year+"年（虚岁"+age+"）：小运宫为"+pn1424(tvPl.name,"zh")+"（"+PLAIN_ZH[tvPl.name]+
+  "），流年宫为"+pn1424(lnPl.name,"zh")+"。流年四化："+hoa.map(function(x){return sn1424(x.hoa,"zh")+"在"+sn1424(x.star,"zh")+"（"+pn1424(x.toPalace,"zh")+"）"}).join("；")/*tuViTon1424*/+
+  "。"+(tvKhong.length?"小运宫带"+tvKhong.map(function(n){return sn1424(n,"zh")}).join("、")+"，今年空亡打开：先慢后明。":"")+(tvChong.length?"流年化与生年化重叠："+tvChong.map(function(x){return sn1424(x.hoa,"zh")+"在"+sn1424(x.star,"zh")}).join("、")+"。":"")+"与当前大运"+(dvPl?pn1424(dvPl.name,"zh"):"")+"对照，今年"+(scTv>=6&&scDv>=6?"与大运同顺"
    :scTv<=5&&scDv>=6?"在好大运中放慢，长方向不变":scTv>=6&&scDv<=5?"在重的大运中开一扇窗":"两层都要谨慎")+
   "。眼下先做一步：本月在"+PLAIN_ZH[tvPl.name]+"上完成一件具体事，并记录下来。"+luuTxt1408("zh");/*saoLuu1408*/
  var khoiChi=[10,7,4,1,10,7,4,1,10,7,4,1] /*tuViLuanSau1310 tieu han khoi dung chuan*/[((ds.pillars.raw.year.chi%12)+12)%12];
@@ -961,6 +981,6 @@ function tieuVanDeep(fc,ds,ctx,scored,lang,offset){
   ". Thầy chốt nhịp năm nghiêng về phần "+tvPl.plain+
   ". Việc làm ngay trong năm "+year+": con "+(ADVICE[tvPl.name]?ADVICE[tvPl.name][1]:"làm một việc cụ thể thuộc phần này")+", rồi ghi lại kết quả bằng văn bản để cuối năm đối chiếu. "+
   "Nếu việc tiền trong năm chưa rõ giấy tờ và số liệu, thầy giữ chốt cũ, không đổi chốt chỉ vì điểm cung."+luuTxt1408("vi")}/*saoLuu1408*/
-window.DH_TUVI_SAU={palaceDeep:palaceDeep,generalDeep:generalDeep,daiVanDeep:daiVanDeep,
+window.DH_TUVI_SAU={sn1424:sn1424,pn1424:pn1424,palaceDeep:palaceDeep,generalDeep:generalDeep,daiVanDeep:daiVanDeep,
  tieuVanDeep:tieuVanDeep,phiHoa:phiHoa,cachCuc:cachCuc,ngoaiLe:ngoaiLe,scoreDetail:scoreDetail,napAm:napAm};
 })();

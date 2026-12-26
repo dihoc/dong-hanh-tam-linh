@@ -15,7 +15,7 @@ main{max-width:760px;margin:0 auto;padding:24px 18px 40px;color:#1c2440!importan
 :focus-visible{outline:3px solid #8a6d1f;outline-offset:2px}
 label{display:block;font-weight:800;margin:6px 0 8px}
 input{width:100%;min-height:64px;font:inherit;font-size:26px;font-weight:800;letter-spacing:1px;text-align:center;text-transform:uppercase;padding:12px;border:2px solid #8a6d1f;border-radius:12px;background:#fffdf6!important;color:#101a3a!important}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:14px;background:#8c2f22!important;color:#fff!important;border:0;border-radius:12px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-decoration:none;padding:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:14px;background:#7a1f12!important;color:#fff!important;opacity:1!important;box-shadow:0 2px 8px rgba(0,0,0,.25);border:0;border-radius:12px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-decoration:none;padding:12px}
 .btn2{background:#173831!important}.err{color:#a33e22;font-weight:700;min-height:28px;margin:10px 0 0}
 .plate{display:flex;align-items:center;justify-content:center;min-height:96px;background:#fff!important;border:4px solid #101a3a;border-radius:14px;font-size:44px;font-weight:900;letter-spacing:2px;color:#101a3a;padding:14px 8px;text-align:center;word-break:break-all}
 table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #e5d9b8;padding:10px;text-align:left}th{background:#fff7e0}
@@ -52,6 +52,24 @@ function parsePlate1240(raw){
   if(!s)return{ok:false,err:"empty"};
   if(/[^0-9A-Z.\-]/.test(s))return{ok:false,err:"chars"};
   if((s.match(/\./g)||[]).length>1)return{ok:false,err:"dot"};
+  var pm=s.match(/^(\d{3})\.(\d{2})$/)||s.match(/^(\d{2})\.(\d{2})$/)||s.match(/^(\d{4,5})$/);
+  if(pm){/*tuViTon1424 16:45: rieng day 4-5 so co/khong cham, thieu ma tinh/seri khong chan*/
+    var pdig=pm[2]?pm[1]+pm[2]:pm[1];
+    var pfour=pdig.length===4;
+    var pbefore=pfour?pdig:pdig.slice(0,3),pafter=pfour?"":pdig.slice(3);
+    var psum=0;for(var pi=0;pi<pdig.length;pi++)psum+=+pdig[pi];
+    var pnut=psum%10;if(pnut===0)pnut=10;
+    var ppat=[];if(/^(\d)\1+$/.test(pdig))ppat.push("repeat");
+    var pasc=true,pdesc=true;
+    for(var pj=1;pj<pdig.length;pj++){if(+pdig[pj]!==+pdig[pj-1]+1)pasc=false;if(+pdig[pj]!==+pdig[pj-1]-1)pdesc=false;}
+    if(pasc)ppat.push("ascending");if(pdesc)ppat.push("descending");
+    var pev=0;for(var pk=0;pk<pdig.length;pk++)if(+pdig[pk]%2===0)pev++;
+    var plast=+pdig[pdig.length-1];
+    return{ok:true,partial1424:true,province:"",series:"",type:"digits",digits:pdig,before:pbefore,after:pafter,
+      four:pfour,display:pfour?pdig:pbefore+"."+pafter,sum:psum,nut:pnut,patterns:ppat,even:pev,
+      odd:pdig.length-pev,last:plast,
+      elem:{1:"water",6:"water",2:"fire",7:"fire",3:"wood",8:"wood",4:"metal",9:"metal",5:"earth",0:"earth"}[plast],
+      masked:pfour?"••"+pdig.slice(2):"•••."+pafter,ambiguous:false};}
   var m=s.match(/^(\d{2})(-?)([A-Z])(.*)$/);
   if(!m)return{ok:false,err:"format"};
   var province=m[1],dashProv=m[2]==="-",letter=m[3],rest=m[4];
@@ -78,6 +96,7 @@ function parsePlate1240(raw){
     }
     if(digits.length!==4&&digits.length!==5)return{ok:false,err:"digits"};
   }
+  var ambiguous1424=!!(!dashProv&&seriesDigit&&rest.indexOf("-")<0);/*tuViTon1424: khong gach seri+so khong ro o to/xe may*/
   var series=letter+seriesDigit;
   var type=(dashProv||(seriesDigit&&!/-/.test(rest.slice(seriesDigit.length))))?"moto":"car";
   if(!seriesDigit)type="car";
@@ -99,7 +118,7 @@ function parsePlate1240(raw){
   var masked=(type==="moto"?province+"-"+series+" ":""+province+series+"-")+(four?"••"+digits.slice(2):"•••."+after);
   return{ok:true,province:province,series:series,type:type,digits:digits,before:before,after:after,
     four:four,display:display,sum:sum,nut:nut,patterns:patterns,even:even,odd:digits.length-even,
-    last:last,elem:elem,masked:masked};
+    last:last,elem:elem,masked:masked,ambiguous:ambiguous1424};
 }
 /*plateCoreEnd1240*/
 
@@ -131,10 +150,21 @@ document.getElementById("plateForm").addEventListener("submit",function(e){
  var r=parsePlate1240(document.getElementById("plateInput").value);
  var err=document.getElementById("plateErr"),box=document.getElementById("plateResult");
  if(!r.ok){err.textContent=LBL.err;box.hidden=true;return;}
+ if(r.ambiguous&&!window.__plateType1424){/*tuViTon1424: dinh dang khong ro hoi o to/xe may*/
+  err.textContent="Dạng này chưa rõ là ô tô hay xe máy. Con chọn giúp thầy nhé:";box.hidden=true;
+  ["car","moto"].forEach(function(t){var b=document.createElement("button");
+   b.type="button";b.className="btn";b.textContent=t==="car"?LBL.car:LBL.moto;
+   b.onclick=function(){window.__plateType1424=t;
+    document.getElementById("plateForm").dispatchEvent(new Event("submit",{cancelable:true}));};
+   err.appendChild(b);});return;}
+ if(window.__plateType1424){r.type=window.__plateType1424;
+  r.display=r.type==="moto"?r.province+"-"+r.series+" "+(r.four?r.digits:r.before+"."+r.after)
+   :r.province+r.series+"-"+(r.four?r.digits:r.before+"."+r.after);
+  window.__plateType1424=null;}
  err.textContent="";box.hidden=false;
  document.getElementById("plateShown").textContent=r.display;
- document.getElementById("plateKind").textContent=(r.type==="moto"?LBL.moto:LBL.car)+(r.four?" · "+LBL.four:"");
- var rows=[[LBL.prov,r.province],[LBL.series,r.series]];
+ document.getElementById("plateKind").textContent=(r.partial1424?"Dãy số · Chưa có mã tỉnh và sê-ri, thầy luận riêng dãy số này cho con.":r.type==="moto"?LBL.moto:LBL.car)+(r.four?" · "+LBL.four:"");
+ var rows=r.partial1424?[]:[[LBL.prov,r.province],[LBL.series,r.series]];
  if(!r.four)rows.push([LBL.before,r.before],[LBL.after,r.after]);
  rows.push([LBL.whole,r.digits],[LBL.sum,String(r.sum)],[LBL.nut,String(r.nut)]);
  var tb=document.getElementById("plateTable");tb.innerHTML="";
@@ -156,5 +186,5 @@ document.getElementById("copyBtn").addEventListener("click",function(){
  else msg.textContent=lastText;
 });
 </script>
-<script src="ui.js?v=20261226xemBienSoXe1240" data-base="" defer></script>
+<script src="ui.js?v=20261226tuViTon1424" data-base="" defer></script>
 </body></html>

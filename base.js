@@ -222,7 +222,7 @@ var AUX_PLAIN={"Tả Phù":"người giúp bên cạnh","Hữu Bật":"người 
  "Tam Thai":"nâng đỡ, vị thế","Bát Tọa":"an vị, được nâng",
  "Cô Thần":"thích một mình","Quả Tú":"lặng lẽ, ít chia sẻ",
  "Phá Toái":"vụn vặt, hao tâm","Kiếp Sát":"cẩn trọng điều bất ngờ",
- "Tuần Không":"khoảng trống cần lấp bằng thực tế","Triệt Không":"đứt đoạn, đổi hướng"};
+ "Tuần Không":"khoảng trống cần lấp bằng thực tế","Triệt Không":"đứt đoạn, đổi hướng","Ân Quang":"ân nghĩa, được che chở","Thiên Quý":"quý hiển, được kính trọng","Thiên Quan":"đức độ, phụng sự","Thiên Phúc":"phúc ấm, quý nhân che chở","Thiên Tài":"tài năng, ứng biến","Thiên Thọ":"bền bỉ, phúc hậu","Thiên Thương":"hao tổn nhân hoà, cần chăm bạn bè","Thiên Sứ":"cần chăm sức khoẻ, tránh chủ quan","Thiên La":"ràng buộc, vướng mắc cần gỡ dần","Địa Võng":"ràng buộc phía thực tế","Giải Thần":"giải trừ, khoan hoà","Nguyệt Giải":"hoà giải nhẹ","Thiên Giải":"may mắn giải ách","Địa Giải":"giải ách từ nền nhà","Thiên Đức":"đức che chở","Nguyệt Đức":"hài hoà, bao dung","Thiên Hình":"kỷ luật, nguyên tắc","Thiên Diêu":"sức hút, cảm xúc","Thiên Y":"chăm sóc, y dược","Hoa Cái":"thanh cao, nghệ thuật, triết lý","Thiên Khốc":"buồn thầm, cần nói ra","Thiên Hư":"trống trải, hao hụt nhẹ","Thiên Không":"tư duy trừu tượng, hụt kỳ vọng","Thai Phụ":"phò tá, danh vị giấy tờ","Phong Cáo":"bằng sắc, khen thưởng","Quốc Ấn":"ấn tín, giữ chức","Đường Phù":"uy nghi, công danh"};
 var BRIGHT={"Tử Vi":"BĐMBVM MĐMBVB".replace(/ /g,""),"Thiên Cơ":"ĐĐHMMVĐĐVMMH","Thái Dương":"HĐVVVMMĐHHHH","Vũ Khúc":"VMVĐMHVMVĐMH","Thiên Đồng":"VHMĐHĐHHMHHĐ","Liêm Trinh":"VĐVH MHVĐVHMH".replace(/ /g,""),"Thiên Phủ":"MBMBVĐMĐMBVĐ","Thái Âm":"VĐHHHHHĐVMMM","Tham Lang":"HMĐHVHHMĐHVH","Cự Môn":"VHV MHHVHĐMHĐ".replace(/ /g,""),"Thiên Tướng":"VĐMHVĐVĐMHVĐ","Thiên Lương":"VĐVV MH MĐVHMH".replace(/ /g,""),"Thất Sát":"MĐMHHVMĐMHHV","Phá Quân":"MVHHĐHMVHHĐH"};
 var CHU_MENH=["Tham Lang","Cự Môn","Lộc Tồn","Văn Khúc","Liêm Trinh","Vũ Khúc","Phá Quân","Vũ Khúc","Liêm Trinh","Văn Khúc","Lộc Tồn","Cự Môn"];
 var CHU_THAN=["Hỏa Tinh","Thiên Tướng","Thiên Lương","Thiên Đồng","Văn Xương","Thiên Cơ","Hỏa Tinh","Thiên Tướng","Thiên Lương","Thiên Đồng","Văn Xương","Thiên Cơ"];
@@ -247,6 +247,28 @@ function buildChart(ds,when){
  var taPhu=4+(mo-1),huuBat=10-(mo-1),vanKhuc=4+(h-1),vanXuong=10-(h-1);
  put("Tả Phù",taPhu);put("Hữu Bật",huuBat);
  put("Văn Khúc",vanKhuc);put("Văn Xương",vanXuong);
+ /*tuViTon1424: An Quang/Thien Quy/Thien Quan kiem tay 2 nguon (Bach Viet + Nhat Nguyet):
+   An Quang tu Van Xuong dem thuan ngay am roi lui 1; Thien Quy di ban A sach Viet
+   tu Van Khuc dem nghich ngay am roi tien 1 (di ban Hoa dem thuan ghi chu giai);
+   Thien Quan theo can nam bang Bach Viet/Nhat Nguyet, di ban At/Binh/Ky/Nham ghi chu giai*/
+ put("Ân Quang",vanXuong+(day-2));
+ put("Thiên Quý",vanKhuc-(day-2));
+ put("Thiên Quan",[7,4,5,2,3,9,11,9,10,6][yearCan]);
+ /*tuViTon1424 crawl 15:20: sao phu con thieu kiem tay 2 nguon VN/Dai, di ban ghi chu giai*/
+ put("Thiên Phúc",[9,8,0,11,3,2,6,5,6,5][yearCan]);
+ put("Thiên Tài",menh+yearChi);put("Thiên Thọ",ds.chart.thanChi+yearChi);
+ put("Thiên Thương",menh+5,"hung");put("Thiên Sứ",menh+7,"hung");
+ put("Thiên La",4);put("Địa Võng",10);
+ put("Giải Thần",10-yearChi);
+ put("Nguyệt Giải",[8,8,10,10,0,0,2,2,4,4,6,6][mo-1]);
+ put("Thiên Giải",8+(mo-1));put("Địa Giải",7+(mo-1));
+ put("Thiên Đức",9+yearChi);put("Nguyệt Đức",5+yearChi);
+ put("Thiên Hình",9+(mo-1),"hung");put("Thiên Diêu",1+(mo-1));put("Thiên Y",1+(mo-1));
+ put("Hoa Cái",[4,1,10,7][tamHopGroup(yearChi)]);
+ put("Thiên Khốc",6-yearChi,"hung");put("Thiên Hư",6+yearChi,"hung");
+ put("Thiên Không",yearChi+1);
+ put("Thai Phụ",vanKhuc+2);put("Phong Cáo",vanKhuc-2);
+ put("Quốc Ấn",[2,3,5,6,5,6,8,9,11,0][yearCan]+8);put("Đường Phù",[2,3,5,6,5,6,8,9,11,0][yearCan]+5);
  var locTon=[2,3,5,6,5,6,8,9,11,0][yearCan];
  put("Lộc Tồn",locTon);put("Kình Dương",locTon+1,"hung");put("Đà La",locTon-1,"hung");
  var khoi=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[3,5],[3,5]][yearCan];
@@ -348,7 +370,7 @@ function napAmName(p){return NAP_AM_NAME[Math.floor(sexagenaryIndex(p)/2)]}
    Tham Lang Moc (di Thuy), Cu Mon Thuy (di Moc/Tho), Thien Tuong Thuy (di Moc),
    Thien Luong Moc (di Tho), That Sat Kim (di Hoa), Pha Quan Thuy. */
 var STAR_EL1408={"Tử Vi":"Thổ","Thiên Cơ":"Mộc","Thái Dương":"Hoả","Vũ Khúc":"Kim","Thiên Đồng":"Thuỷ","Liêm Trinh":"Hoả","Thiên Phủ":"Thổ","Thái Âm":"Thuỷ","Tham Lang":"Mộc","Cự Môn":"Thuỷ","Thiên Tướng":"Thuỷ","Thiên Lương":"Mộc","Thất Sát":"Kim","Phá Quân":"Thuỷ",
-"Lộc Tồn":"Thổ","Kình Dương":"Kim","Đà La":"Kim","Hỏa Tinh":"Hoả","Linh Tinh":"Hoả","Địa Không":"Hoả","Địa Kiếp":"Hoả","Kiếp Sát":"Hoả","Tả Phù":"Thổ","Hữu Bật":"Thuỷ","Văn Xương":"Kim","Văn Khúc":"Thuỷ","Thiên Khôi":"Hoả","Thiên Việt":"Hoả","Thiên Mã":"Hoả","Đào Hoa":"Mộc","Hồng Loan":"Thuỷ","Thiên Hỷ":"Thuỷ","Long Trì":"Thuỷ","Phượng Các":"Mộc","Tam Thai":"Thổ","Bát Tọa":"Mộc","Cô Thần":"Hoả","Quả Tú":"Thổ","Phá Toái":"Kim",
+"Lộc Tồn":"Thổ","Kình Dương":"Kim","Đà La":"Kim","Hỏa Tinh":"Hoả","Linh Tinh":"Hoả","Địa Không":"Hoả","Địa Kiếp":"Hoả","Kiếp Sát":"Hoả","Tả Phù":"Thổ","Hữu Bật":"Thuỷ","Văn Xương":"Kim","Văn Khúc":"Thuỷ","Thiên Khôi":"Hoả","Thiên Việt":"Hoả","Thiên Mã":"Hoả","Đào Hoa":"Mộc","Hồng Loan":"Thuỷ","Thiên Hỷ":"Thuỷ","Long Trì":"Thuỷ","Phượng Các":"Mộc","Tam Thai":"Thổ","Bát Tọa":"Mộc","Cô Thần":"Hoả","Quả Tú":"Thổ","Phá Toái":"Kim","Ân Quang":"Mộc","Thiên Quý":"Thổ","Thiên Quan":"Hoả","Thiên Phúc":"Thổ","Thiên Tài":"Thổ","Thiên Thọ":"Thổ","Thiên Thương":"Thổ","Thiên Sứ":"Thuỷ","Thiên La":"Thổ","Địa Võng":"Thổ","Giải Thần":"Mộc","Nguyệt Giải":"Mộc","Thiên Giải":"Hoả","Địa Giải":"Thổ","Thiên Đức":"Hoả","Nguyệt Đức":"Hoả","Thiên Hình":"Hoả","Thiên Diêu":"Thuỷ","Thiên Y":"Thuỷ","Hoa Cái":"Kim","Thiên Khốc":"Thuỷ","Thiên Hư":"Thuỷ","Thiên Không":"Hoả","Thai Phụ":"Thổ","Phong Cáo":"Thổ","Quốc Ấn":"Thổ","Đường Phù":"Mộc",/*tuViTon1424: Quan hanh di ban Hoa/Tho*/
 "Thái Tuế":"Hoả","Thiếu Dương":"Hoả","Tang Môn":"Mộc","Thiếu Âm":"Thuỷ","Quan Phù":"Hoả","Tử Phù":"Kim","Tuế Phá":"Hoả","Long Đức":"Thuỷ","Bạch Hổ":"Kim","Phúc Đức":"Thổ","Điếu Khách":"Hoả","Trực Phù":"Kim",
 "Trường Sinh":"Mộc","Mộc Dục":"Thuỷ","Quan Đới":"Kim","Lâm Quan":"Kim","Đế Vượng":"Hoả","Suy":"Thuỷ","Bệnh":"Hoả","Tử":"Thuỷ","Mộ":"Thổ","Tuyệt":"Kim","Thai":"Thổ","Dưỡng":"Mộc",
 "Bác Sĩ":"Thuỷ","Lực Sĩ":"Hoả","Thanh Long":"Thuỷ","Tiểu Hao":"Hoả","Tướng Quân":"Mộc","Tấu Thư":"Kim","Phi Liêm":"Hoả","Hỷ Thần":"Hoả","Bệnh Phù":"Thổ","Đại Hao":"Hoả","Phục Binh":"Hoả","Quan Phủ":"Hoả",
@@ -368,7 +390,7 @@ function luuStars1408(luuCan,luuChi){
   {name:"Bạch Hổ",chi:(luuChi+8)%12},{name:"Thiên Khốc",chi:khoc},{name:"Thiên Hư",chi:hu},
   {name:"Lộc Tồn",chi:loc},{name:"Kình Dương",chi:(loc+1)%12},{name:"Đà La",chi:(loc+11)%12},
   {name:"Thiên Mã",chi:ma}];}
-function chartGridHTML(ds){
+function chartGridHTML(ds){ var _lg1424=(typeof location!=="undefined"&&location.pathname.indexOf("/en/")===0)?"en":(typeof location!=="undefined"&&location.pathname.indexOf("/cn/")===0)?"zh":"vi";var _sn1424=function(n){return window.DH_TUVI_SAU&&window.DH_TUVI_SAU.sn1424?window.DH_TUVI_SAU.sn1424(n,_lg1424):n};/*tuViTon1424*/
  if(!ds||!ds.fullChart)return "";
  var fc=ds.fullChart,byChi={};
  fc.palaces.forEach(function(pl){byChi[pl.chi]=pl});
@@ -397,10 +419,10 @@ function chartGridHTML(ds){
    main.map(function(st){return "<div class=\"lsMain\" style=\"color:"+starColor1408(st.name)+"\"><span aria-hidden=\"true\">●</span> "+esc(st.name)+(st.bright?"("+st.bright+")":"")+(st.hoa?" <em>("+esc(st.hoa)+")</em>":"")+"</div>"}).join("")+/*mauNguHanh1408*/
    aux.map(function(st){return "<div class=\"lsAux"+(st.kind==="hung"||st.kind==="khong"?" lsHung":"")+"\" style=\"color:"+starColor1408(st.name)+(st.kind==="hung"?" ;font-weight:700":"")+"\">"+esc(st.name)+(st.hoa?" ("+esc(st.hoa)+")":"")+"</div>"}).join("")+
    (fc.luuStars||[]).filter(function(x){return x.chi===chi}).map(function(x){
-     return "<div class=\"lsLuu1408\" style=\"color:"+starColor1408(x.name)+";background:#fdf3d0;border:1px dashed #c9a45c;border-radius:6px;padding:0 4px;margin-top:2px;font-weight:700\">L."+esc(x.name)+"</div>"}).join("")+/*saoLuu1408*/
+     return "<div class=\"lsLuu1408\" style=\"color:"+starColor1408(x.name)+";background:#fdf3d0;border:1px dashed #c9a45c;border-radius:6px;padding:0 4px;margin-top:2px;font-weight:700\">"+(_lg1424==="zh"?"流":"L.")+esc(_sn1424(x.name))+"</div>"/*tuViTon1424*/}).join("")+/*saoLuu1408*/
    Object.keys(fc.luuNien.hoa||{}).filter(function(star){
      return pl.stars.some(function(x){return x.name===star})}).map(function(star){
-     return "<div class=\"lsLuuHoa1408\" style=\"color:#7a3b00;background:#fdeeda;border-radius:6px;padding:0 4px;margin-top:2px;font-weight:700\">L."+esc(fc.luuNien.hoa[star])+" "+esc(star)+"</div>"}).join("")+
+     return "<div class=\"lsLuuHoa1408\" style=\"color:#7a3b00;background:#fdeeda;border-radius:6px;padding:0 4px;margin-top:2px;font-weight:700\">"+(_lg1424==="zh"?"流":"L.")+esc(_sn1424(fc.luuNien.hoa[star]))+" "+esc(_sn1424(star))+"</div>"/*tuViTon1424*/}).join("")+
    "</div>"}
  var order=[5,6,7,8,4,-1,-2,9,3,-3,-4,10,2,1,0,11];
  var html="<style>/*kiemKhach1222-1658*/.lsWrap{overflow-x:auto;margin:10px 0}.lsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;border:2px solid #8a6d2f;background:#fffdf4;color:#222;font-size:12px;line-height:1.35}.lsCell{border:1px solid #cbb26a;padding:4px;min-height:92px;min-width:0;overflow-wrap:anywhere}.lsMenh{background:#fdf3d0}.lsHead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px;font-size:12px;color:#6b5310;border-bottom:1px dotted #cbb26a;padding-bottom:2px;margin-bottom:2px}.lsHead i{color:#b00;font-style:normal}.lsMain{font-weight:700;color:#7a1f1f}.lsMain em{color:#b8860b;font-style:normal;font-weight:600}.lsAux{color:#335}.lsHung{color:#a33}.lsCenter{grid-column:2/4;grid-row:2/4;border:1px solid #cbb26a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;gap:2px;background:#fff8e1}</style>"+
@@ -409,14 +431,19 @@ function chartGridHTML(ds){
  order.forEach(function(chi){
   if(chi<0){if(!centerDone){html+=center;centerDone=true}return}
   html+=cell(chi)});
- html+="</div></div>"+/*mauNguHanh1408 saoLuu1408 chu giai mau + sao luu*/
+ var _elN1424={vi:["Mộc","Hoả","Thổ","Kim","Thuỷ"],en:["Wood","Fire","Earth","Metal","Water"],zh:["木","火","土","金","水"]}[_lg1424];
+ html+="</div></div>"+
   "<div class=\"lsLegend1408\" style=\"font-size:14px;line-height:1.6;color:#2b2118;background:#fffdf4;border:1px solid #e8dcc4;border-radius:10px;padding:8px 10px;margin:6px 0\">"+
-  "<b>Màu sao theo ngũ hành:</b> "+
-  ["Mộc","Hoả","Thổ","Kim","Thuỷ"].map(function(el){
-    return "<span style=\"color:"+EL_COLOR1408[el]+";font-weight:800\">● "+el+"</span>"}).join(" · ")+
-  " (Mộc xanh lá, Hoả đỏ, Thổ vàng nâu, Kim xám, Thuỷ đen xanh). Chấm ● là chính tinh. "+
-  "<b>L.</b> là sao lưu của năm xem "+fc.luuNien.lunarYear+" ("+fc.luuNien.canName+" "+fc.luuNien.chiName+"), khác sao gốc không có chữ L. "+
-  "Dị bản hành giữa các sách: Liêm Trinh Hoả (có sách Mộc), Tham Lang Mộc (có sách Thuỷ), Cự Môn Thuỷ (có sách Mộc/Thổ), Thiên Tướng Thuỷ (có sách Mộc), Thiên Lương Mộc (có sách Thổ), Thất Sát Kim (có sách Hoả); thầy ghi theo bảng phổ biến.</div>";
+  "<b>"+(_lg1424==="en"?"Star colours by five elements:":_lg1424==="zh"?"星曜颜色按五行：":"Màu sao theo ngũ hành:")+"</b> "+
+  ["Mộc","Hoả","Thổ","Kim","Thuỷ"].map(function(el,i){
+    return "<span style=\"color:"+EL_COLOR1408[el]+";font-weight:800\">● "+_elN1424[i]+"</span>"}).join(" · ")+
+  (_lg1424==="en"?" (Wood green, Fire red, Earth ochre, Metal grey, Water dark blue). ● marks main stars. ":"" )+
+  (_lg1424==="zh"?"（木绿、火红、土赭、金灰、水深蓝）。● 为主星。":"")+
+  (_lg1424==="vi"?" (Mộc xanh lá, Hoả đỏ, Thổ vàng nâu, Kim xám, Thuỷ đen xanh). Chấm ● là chính tinh. ":"")+
+  "<b>L.</b> "+(_lg1424==="en"?"marks annual moving stars of year ":_lg1424==="zh"?"为流年星（":"là sao lưu của năm xem ")+fc.luuNien.lunarYear+" ("+(_lg1424==="en"?({Giáp:"Jia",Ất:"Yi",Bính:"Bing",Đinh:"Ding",Mậu:"Wu",Kỷ:"Ji",Canh:"Geng",Tân:"Xin",Nhâm:"Ren",Quý:"Gui"}[fc.luuNien.canName]||fc.luuNien.canName)+" "+({Tý:"Zi",Sửu:"Chou",Dần:"Yin",Mão:"Mao",Thìn:"Chen",Tỵ:"Si",Ngọ:"Wu",Mùi:"Wei",Thân:"Shen",Dậu:"You",Tuất:"Xu",Hợi:"Hai"}[fc.luuNien.chiName]||fc.luuNien.chiName):_lg1424==="zh"?({Giáp:"甲",Ất:"乙",Bính:"丙",Đinh:"丁",Mậu:"戊",Kỷ:"己",Canh:"庚",Tân:"辛",Nhâm:"壬",Quý:"癸"}[fc.luuNien.canName]||fc.luuNien.canName)+({Tý:"子",Sửu:"丑",Dần:"寅",Mão:"卯",Thìn:"辰",Tỵ:"巳",Ngọ:"午",Mùi:"未",Thân:"申",Dậu:"酉",Tuất:"戌",Hợi:"亥"}[fc.luuNien.chiName]||fc.luuNien.chiName):fc.luuNien.canName+" "+fc.luuNien.chiName)+")"/*tuViTon1424*/+(_lg1424==="en"?", unlike birth stars without L. ":_lg1424==="zh"?"），与本命星不同。":", khác sao gốc không có chữ L. ")+
+  (_lg1424==="en"?"Element variants between books: Lian Zhen Fire (some Wood), Tan Lang Wood (some Water), Ju Men Water (some Wood/Earth), Tian Xiang Water (some Wood), Tian Liang Wood (some Earth), Qi Sha Metal (some Fire); En Guang Wood, Tian Gui Earth (counted from Wen Qu against the day, Vietnamese books; Chinese books count forward), Tian Guan Fire (some Earth; stem table variants for Yi/Bing/Ji/Ren years).":
+   _lg1424==="zh"?"五行异本：廉贞火（或木）、贪狼木（或水）、巨门水（或木/土）、天相水（或木）、天梁木（或土）、七杀金（或火）；恩光木、天贵土（越南书自文曲逆数生日，中国书顺数）、天官火（或土；乙丙己壬年干表有异本）。":
+   "Dị bản hành giữa các sách: Liêm Trinh Hoả (có sách Mộc), Tham Lang Mộc (có sách Thuỷ), Cự Môn Thuỷ (có sách Mộc/Thổ), Thiên Tướng Thuỷ (có sách Mộc), Thiên Lương Mộc (có sách Thổ), Thất Sát Kim (có sách Hoả); Ân Quang Mộc, Thiên Quý Thổ (đếm nghịch từ Văn Khúc theo sách Việt, sách Hoa đếm thuận), Thiên Quan Hoả (có sách Thổ; bảng can Ất/Bính/Kỷ/Nhâm có dị bản); thầy ghi theo bảng phổ biến.")+"</div>";
  return html}
 function shortAnalysis(ds){
  if(!ds||!ds.fullChart)return "";
