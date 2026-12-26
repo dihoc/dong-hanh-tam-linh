@@ -1058,9 +1058,9 @@ function dhSau1310(fn){try{return window.DH_TUVI_SAU?fn(window.DH_TUVI_SAU):""}c
 function dhSauParas1310(txt){return String(txt||"").split(/\n\n+/).filter(Boolean).map(function(x){return "<p>"+esc(x)+"</p>"}).join("")} /*tuViLuanSau1310*/
 function tieuHanAges(chi,gender,yearChi){
  if(!gender||yearChi==null)return "";
- /* Tiểu hạn khởi theo tam hợp chi năm sinh: Dần/Ngọ/Tuất khởi Thìn,
-    Thân/Tý/Thìn khởi Tuất, Tỵ/Dậu/Sửu khởi Mùi, Hợi/Mão/Mùi khởi Sửu. /*tuViLuanSau1310*/
-    Tuổi 1 ở cung khởi, nam thuận nữ nghịch. */
+ /*tuViLuanSau1310+chanKhach1335: Tieu han khoi theo tam hop chi nam sinh:
+    Dan/Ngo/Tuat khoi Thin, Than/Ty/Thin khoi Tuat, Ty/Dau/Suu khoi Mui,
+    Hoi/Mao/Mui khoi Suu. Tuoi 1 o cung khoi, nam thuan nu nghich. */
  var start=[10,7,4,1,10,7,4,1,10,7,4,1] /*tuViLuanSau1310 tieu han khoi dung chuan*/[((yearChi%12)+12)%12];
  var ages=[];for(var age=1;age<=99;age++){
   var c=gender==="nam"?((start+age-1)%12):(((start-(age-1))%12)+12)%12;

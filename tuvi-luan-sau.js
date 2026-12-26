@@ -1,4 +1,4 @@
-/*tuViLuanSau1310: luan Tu Vi sau 8 lop x 12 cung + tong quat + dai van + tieu van.
+/*tuViLuanSau1310+tuViCachCuc1400: luan Tu Vi sau 8 lop x 12 cung + tong quat + dai van + tieu van.
   Thuan ham, khong DOM/fetch/tru diem; loi thi trang cu palaceText van chay.
   Hoc phuong phap tuvi.cohoc.net / Tan Bien / Thien Luong / Bac phai phi hoa,
   loi luan tu viet goc, khong chep nguyen van nguon nao. */
@@ -18,6 +18,25 @@ var CAT=["Lộc Tồn","Tả Phù","Hữu Bật","Thiên Khôi","Thiên Việt",
 var SAT=["Kình Dương","Đà La","Hỏa Tinh","Linh Tinh","Địa Không","Địa Kiếp","Kiếp Sát","Phá Toái","Cô Thần","Quả Tú"];
 var NHI={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
 var BRIGHT={M:"rất sáng",V:"sáng","Đ":"khá sáng",B:"bình hoà",H:"mờ"};
+var CACH_DK={"Tử Phủ đồng cung":"điều kiện riêng là Tử Vi và Thiên Phủ cùng đóng ngay một cung, sao lõi sáng thì cách mới trọn",
+"Phủ Tướng triều viên":"điều kiện riêng là Thiên Phủ và Thiên Tướng cùng hội về tam phương tứ chính của cung này, một trong hai sao phải đứng ngay cung hoặc chiếu thẳng về",
+"Nhật Nguyệt đồng cung":"điều kiện riêng là Thái Dương và Thái Âm cùng đóng ngay một cung",
+"Nhật Nguyệt chiếu":"điều kiện riêng là Thái Dương và Thái Âm cùng hội chiếu về cung này từ tam phương tứ chính",
+"Cơ Nguyệt Đồng Lương":"điều kiện riêng là đủ bốn sao Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội về tam phương tứ chính",
+"Sát Phá Tham":"điều kiện riêng là đủ ba sao Thất Sát, Phá Quân, Tham Lang hội về tam phương tứ chính, cách này mạnh về đổi hướng chứ không êm",
+"Liêm Phủ đồng cung":"điều kiện riêng là Liêm Trinh và Thiên Phủ cùng đóng ngay một cung, thành cách tại cung chứ không chỉ hội về",
+"Vũ Phủ đồng cung":"điều kiện riêng là Vũ Khúc và Thiên Phủ cùng đóng ngay một cung",
+"Vũ Phủ hội chiếu":"điều kiện riêng là Vũ Khúc và Thiên Phủ hội chiếu về cung này từ tam phương tứ chính",
+"Cự Nhật":"điều kiện riêng là Cự Môn và Thái Dương cùng hội về tam phương tứ chính, Thái Dương sáng thì mặt vướng của Cự Môn nhẹ đi",
+"Dương Lương":"điều kiện riêng là Thái Dương và Thiên Lương cùng hội về tam phương tứ chính, thành cách tại phía chiếu về cung này",
+"Khôi Việt giáp cung":"điều kiện riêng là Thiên Khôi và Thiên Việt đứng hai cung kề hai bên giáp cung này",
+"Tả Hữu giáp cung":"điều kiện riêng là Tả Phù và Hữu Bật đứng hai cung kề hai bên giáp cung này",
+"Xương Khúc giáp cung":"điều kiện riêng là Văn Xương và Văn Khúc đứng hai cung kề hai bên giáp cung này",
+"Không Kiếp giáp cung":"điều kiện riêng là Địa Không và Địa Kiếp đứng hai cung kề hai bên giáp cung này, đây là dấu vướng chứ không phải điểm đỡ",
+"Hoả Linh giáp cung":"điều kiện riêng là Hỏa Tinh và Linh Tinh đứng hai cung kề hai bên giáp cung này, đây là dấu nóng vội chứ không phải điểm đỡ",
+"Kình Đà giáp Kỵ":"điều kiện riêng là Kình Dương và Đà La giáp hai bên và Hoá Kỵ đóng ngay cung này ở giữa",
+"Lộc Mã giao trì":"điều kiện riêng là Lộc Tồn (hoặc sao mang Hoá Lộc) và Thiên Mã cùng đóng ngay cung này, thiếu một trong hai thì chưa thành cách",
+"Tam Kỳ gia hội":"điều kiện riêng là ba dấu Hoá Lộc, Hoá Quyền, Hoá Khoa cùng đóng ngay cung này"};
 var EL_EN={"Kim":"Metal","Mộc":"Wood","Thuỷ":"Water","Hoả":"Fire","Thổ":"Earth"};
 var EL_ZH={"Kim":"金","Mộc":"木","Thuỷ":"水","Hoả":"火","Thổ":"土"};
 var PLAIN_EN={"Mệnh":"self and character","Phụ Mẫu":"parents and supporters","Phúc Đức":"inner fortune and peace","Điền Trạch":"home and property","Quan Lộc":"work and career","Nô Bộc":"friends and colleagues","Thiên Di":"travel and outside world","Tật Ách":"health and care","Tài Bạch":"money","Tử Tức":"children and creativity","Phu Thê":"marriage and partner","Huynh Đệ":"siblings and peers"};
@@ -103,46 +122,54 @@ function cachCuc(fc,pl){
  frame.forEach(function(p){p.mainStars.forEach(function(s){inF[s.name]=p})});
  pl.mainStars.forEach(function(s){at[s.name]=1});
  var out=[];
- function add(ten,du,thieu,diem,cat){out.push({ten:ten,du:!!du,thieu:thieu||[],diem:du?diem:0,cat:cat!==false})}
+ function coreOf(names){return (names||[]).map(function(n){var pp=null,st=null;
+  fc.palaces.forEach(function(q){q.stars.forEach(function(x){if(x.name===n){pp=q;st=x}})});
+  return st?{name:n,palace:pp.name,chiName:pp.chiName,bright:st.bright||"",hoa:st.hoa||"",plain:st.plain||""}:null}).filter(Boolean)}
+ function add(ten,du,thieu,diem,cat,core){out.push({ten:ten,du:!!du,thieu:thieu||[],diem:du?diem:0,cat:cat!==false,core:coreOf(core),dk:CACH_DK[ten]||""})}
  function bothAt(a,b){return at[a]&&at[b]}
  function bothFrame(a,b){return inF[a]&&inF[b]&&(at[a]||at[b])}
- if(bothAt("Tử Vi","Thiên Phủ"))add("Tử Phủ đồng cung",1,[],0.9);
+ if(bothAt("Tử Vi","Thiên Phủ"))add("Tử Phủ đồng cung",1,[],0.9,true,["Tử Vi","Thiên Phủ"]);
  else if(inF["Tử Vi"]&&inF["Thiên Phủ"]&&(at["Tử Vi"]||at["Thiên Phủ"]))
   add("Tử Phủ đồng cung",0,["Tử Vi ở "+(inF["Tử Vi"]?inF["Tử Vi"].name:"")+", Thiên Phủ ở "+(inF["Thiên Phủ"]?inF["Thiên Phủ"].name:"")+", chưa cùng đứng một cung"],0);
- if(bothFrame("Thiên Phủ","Thiên Tướng"))add("Phủ Tướng triều viên",1,[],0.7);
- if(bothAt("Thái Dương","Thái Âm"))add("Nhật Nguyệt đồng cung",1,[],0.7);
- else if(bothFrame("Thái Dương","Thái Âm"))add("Nhật Nguyệt chiếu",1,[],0.5);
+ if(bothFrame("Thiên Phủ","Thiên Tướng"))add("Phủ Tướng triều viên",1,[],0.7,true,["Thiên Phủ","Thiên Tướng"]);
+ if(bothAt("Thái Dương","Thái Âm"))add("Nhật Nguyệt đồng cung",1,[],0.7,true,["Thái Dương","Thái Âm"]);
+ else if(bothFrame("Thái Dương","Thái Âm"))add("Nhật Nguyệt chiếu",1,[],0.5,true,["Thái Dương","Thái Âm"]);
  var cndl=["Thiên Cơ","Thái Âm","Thiên Đồng","Thiên Lương"].filter(function(n){return inF[n]});
  if(cndl.length===4&&(at["Thiên Cơ"]||at["Thái Âm"]||at["Thiên Đồng"]||at["Thiên Lương"]))
-  add("Cơ Nguyệt Đồng Lương",1,[],0.7);
+  add("Cơ Nguyệt Đồng Lương",1,[],0.7,true,["Thiên Cơ","Thái Âm","Thiên Đồng","Thiên Lương"]);
  else if(cndl.length===3&&(at["Thiên Cơ"]||at["Thái Âm"]||at["Thiên Đồng"]||at["Thiên Lương"]))
   add("Cơ Nguyệt Đồng Lương",0,["còn thiếu "+["Thiên Cơ","Thái Âm","Thiên Đồng","Thiên Lương"].filter(function(n){return !inF[n]}).join(", ")+" trong tam phương tứ chính"],0);
  var spt=["Thất Sát","Phá Quân","Tham Lang"].filter(function(n){return inF[n]});
- if(spt.length===3&&(at["Thất Sát"]||at["Phá Quân"]||at["Tham Lang"]))add("Sát Phá Tham",1,[],0.6);
+ if(spt.length===3&&(at["Thất Sát"]||at["Phá Quân"]||at["Tham Lang"]))add("Sát Phá Tham",1,[],0.6,true,["Thất Sát","Phá Quân","Tham Lang"]);
  else if(spt.length===2&&(at["Thất Sát"]||at["Phá Quân"]||at["Tham Lang"]))
   add("Sát Phá Tham",0,["còn thiếu "+["Thất Sát","Phá Quân","Tham Lang"].filter(function(n){return !inF[n]}).join(", ")+" trong tam phương tứ chính"],0);
- if(bothAt("Liêm Trinh","Thiên Phủ"))add("Liêm Phủ đồng cung",1,[],0.6);
- if(bothAt("Vũ Khúc","Thiên Phủ"))add("Vũ Phủ đồng cung",1,[],0.6);
- else if(bothFrame("Vũ Khúc","Thiên Phủ"))add("Vũ Phủ hội chiếu",1,[],0.4);
- if(bothFrame("Cự Môn","Thái Dương"))add("Cự Nhật",1,[],0.5);
- if(bothFrame("Thái Dương","Thiên Lương"))add("Dương Lương",1,[],0.5);
+ if(bothAt("Liêm Trinh","Thiên Phủ"))add("Liêm Phủ đồng cung",1,[],0.6,true,["Liêm Trinh","Thiên Phủ"]);
+ if(bothAt("Vũ Khúc","Thiên Phủ"))add("Vũ Phủ đồng cung",1,[],0.6,true,["Vũ Khúc","Thiên Phủ"]);
+ else if(bothFrame("Vũ Khúc","Thiên Phủ"))add("Vũ Phủ hội chiếu",1,[],0.4,true,["Vũ Khúc","Thiên Phủ"]);
+ if(bothFrame("Cự Môn","Thái Dương"))add("Cự Nhật",1,[],0.5,true,["Cự Môn","Thái Dương"]);
+ if(bothFrame("Thái Dương","Thiên Lương"))add("Dương Lương",1,[],0.5,true,["Thái Dương","Thiên Lương"]);
  /* giap cung: hai sao o hai cung ke hai ben */
  function giap(a,b){var L=byChi(fc,pl.chi-1),R=byChi(fc,pl.chi+1);
   function has(p,n){return p&&p.stars.some(function(s){return s.name===n})}
   return (has(L,a)&&has(R,b))||(has(L,b)&&has(R,a))}
- if(giap("Thiên Khôi","Thiên Việt"))add("Khôi Việt giáp cung",1,[],0.6);
- if(giap("Tả Phù","Hữu Bật"))add("Tả Hữu giáp cung",1,[],0.6);
- if(giap("Văn Xương","Văn Khúc"))add("Xương Khúc giáp cung",1,[],0.5);
- if(giap("Địa Không","Địa Kiếp"))add("Không Kiếp giáp cung",1,[],-0.7,false);
- if(giap("Hỏa Tinh","Linh Tinh"))add("Hoả Linh giáp cung",1,[],-0.5,false);
+ if(giap("Thiên Khôi","Thiên Việt"))add("Khôi Việt giáp cung",1,[],0.6,true,["Thiên Khôi","Thiên Việt"]);
+ if(giap("Tả Phù","Hữu Bật"))add("Tả Hữu giáp cung",1,[],0.6,true,["Tả Phù","Hữu Bật"]);
+ if(giap("Văn Xương","Văn Khúc"))add("Xương Khúc giáp cung",1,[],0.5,true,["Văn Xương","Văn Khúc"]);
+ if(giap("Địa Không","Địa Kiếp"))add("Không Kiếp giáp cung",1,[],-0.7,false,["Địa Không","Địa Kiếp"]);
+ if(giap("Hỏa Tinh","Linh Tinh"))add("Hoả Linh giáp cung",1,[],-0.5,false,["Hỏa Tinh","Linh Tinh"]);
  var kyHere=pl.stars.some(function(s){return s.hoa==="Hoá Kỵ"});
- if(giap("Kình Dương","Đà La")&&kyHere)add("Kình Đà giáp Kỵ",1,[],-0.9,false);
+ if(giap("Kình Dương","Đà La")&&kyHere)add("Kình Đà giáp Kỵ",1,[],-0.9,false,["Kình Dương","Đà La"]);
  else if(giap("Kình Dương","Đà La"))add("Kình Đà giáp Kỵ",0,["chưa có Hoá Kỵ đóng ngay cung này"],0,false);
- var locHere=pl.stars.some(function(s){return s.hoa==="Hoá Lộc"||s.name==="Lộc Tồn"});
+ var locStars=pl.stars.filter(function(s){return s.hoa==="Hoá Lộc"||s.name==="Lộc Tồn"});
  var maHere=pl.stars.some(function(s){return s.name==="Thiên Mã"});
- if(locHere&&maHere)add("Lộc Mã giao trì",1,[],0.7);
- var hoaCount=pl.stars.filter(function(s){return s.hoa&&s.hoa!=="Hoá Kỵ"}).length;
- if(hoaCount>=3)add("Tam Kỳ gia hội",1,[],0.8);
+ if(locStars.length&&maHere)add("Lộc Mã giao trì",1,[],0.7,true,
+  locStars.map(function(s){return s.name}).concat(["Thiên Mã"]));
+ else if(locStars.length||maHere)add("Lộc Mã giao trì",0,
+  [locStars.length?"đã có "+locStars.map(function(s){return s.name+(s.hoa==="Hoá Lộc"?" mang Hoá Lộc":"")}).join(", ")+" tại cung này nhưng còn thiếu Thiên Mã đóng ngay cung này"
+   :"đã có Thiên Mã tại cung này nhưng còn thiếu Lộc Tồn hoặc sao mang Hoá Lộc đóng ngay cung này"],0,true,
+  locStars.map(function(s){return s.name}).concat(maHere?["Thiên Mã"]:[]));
+ var hoaStars=pl.stars.filter(function(s){return s.hoa&&s.hoa!=="Hoá Kỵ"});
+ if(hoaStars.length>=3)add("Tam Kỳ gia hội",1,[],0.8,true,hoaStars.map(function(s){return s.name}));
  return out}
 function scoreDetail(pl,fc,ds,scored){
  var w={M:9,V:8,"Đ":6.5,B:5.5,H:3.5},nen;
@@ -188,12 +215,12 @@ function scoreDetail(pl,fc,ds,scored){
  var tong=Math.max(3,Math.min(10,Math.round(nen+extra)));
  return{nen:+nen.toFixed(2),l1:+l1.toFixed(2),l3:+l3.toFixed(2),l4:+l4.toFixed(2),
   l5:+l5.toFixed(2),l6:+l6.toFixed(2),l7:+l7.toFixed(2),tong:tong}}
-function relTextVi(r,naEl,menhEl){
- return{same:"cùng hành "+naEl+" với bản mệnh, đất cung cùng một chất với người con: bền và hợp đi đường dài, nhưng cũng dễ cứng, đã quen một cách thì khó đổi",
- aSinhB:"hành "+naEl+" sinh bản mệnh "+menhEl+", đất cung nuôi người con: phần này thường đỡ con, con dựa vào đây mà lớn dần",
- bSinhA:"bản mệnh "+menhEl+" sinh hành "+naEl+" của cung, con phải nuôi phần này trước: bỏ công, bỏ sức rồi thành quả mới đến sau",
- aKhacB:"hành "+naEl+" khắc bản mệnh "+menhEl+", đất cung ép người con: phần này là chỗ con phải đi chậm, rõ ràng và có người đỡ thì mới nhẹ",
- bKhacA:"bản mệnh "+menhEl+" khắc hành "+naEl+" của cung, con tự quyết được phần này: con tạo được đường đi, chỉ cần tránh cứng quá mà mất người đồng hành"}[r]}
+function relTextVi(r,naEl,menhEl,plain){plain=plain||"phần này";
+ return{same:"cùng hành "+naEl+" với bản mệnh, đất cung cùng một chất với người con ở phần "+plain+": bền và hợp đi đường dài, nhưng cũng dễ cứng, đã quen một cách thì khó đổi",
+ aSinhB:"hành "+naEl+" sinh bản mệnh "+menhEl+", đất cung nuôi người con: phần "+plain+" thường đỡ con, con dựa vào đây mà lớn dần",
+ bSinhA:"bản mệnh "+menhEl+" sinh hành "+naEl+" của cung, con phải nuôi phần "+plain+" trước: bỏ công, bỏ sức rồi thành quả mới đến sau",
+ aKhacB:"hành "+naEl+" khắc bản mệnh "+menhEl+", đất cung ép người con: phần "+plain+" là chỗ con phải đi chậm, rõ ràng và có người đỡ thì mới nhẹ",
+ bKhacA:"bản mệnh "+menhEl+" khắc hành "+naEl+" của cung, con tự quyết được phần "+plain+": con tạo được đường đi, chỉ cần tránh cứng quá mà mất người đồng hành"}[r]}
 function chiGroup(chi){return[2,5,8,11].indexOf(chi)>=0?"tứ sinh, đất khởi đầu và đổi mới"
  :[0,3,6,9].indexOf(chi)>=0?"tứ chính, đất đứng giữa và giữ nhịp":"tứ mộ, đất gom giữ và tích luỹ"}
 function chiRelVi(yearChi,chi){
@@ -221,12 +248,15 @@ function palaceDeep(pl,fc,ds,ctx,scored,lang){
  P.push("Đất cung và bản mệnh: cung "+pl.name+" ("+pl.plain+") đóng ở "+CAN[pl.can]+" "+pl.chiName+
   ", nạp âm của cung là "+na[0]+", hành "+na[1]+
   (pl.name==="Mệnh"?" — nạp âm là hành của cặp can chi của cung, thầy lấy hành này so với bản mệnh của con":"")+". "+
-  "Bản mệnh con hành "+menhEl+", nên "+relTextVi(rNa,na[1],menhEl)+". "+
-  "Riêng đất cung "+pl.chiName+" hành "+chiEl+" là hành phụ của vị trí, chiều của nó là: "+relTextVi(rChi,chiEl,menhEl)+
-  (rChi===rNa?". Hai hành cùng một chiều, thầy tính một lần để không đếm đôi."
-   :relScore(rChi)*relScore(rNa)>0
-    ?". Hai quan hệ khác nhau nhưng cùng một phía "+(relScore(rNa)>0?"thuận cho mệnh":"gánh cho mệnh")+", thầy lấy nạp âm làm chính, đất cung làm phụ."
-    :". Hai chiều này ngược phía nhau nên phần này có hai mặt; thầy lấy nạp âm làm chính, đất cung làm phụ, nêu cả hai không giấu mặt nào."));
+  "Bản mệnh con hành "+menhEl+", nên "+relTextVi(rNa,na[1],menhEl,pl.plain)+". "+
+  (rChi===rNa
+   ?"Đất cung "+pl.chiName+" hành "+chiEl+" cùng chiều với nạp âm, thầy tính một lần để không đếm đôi."
+   :"Riêng đất cung "+pl.chiName+" hành "+chiEl+" là hành phụ của vị trí: "+relTextVi(rChi,chiEl,menhEl,pl.plain)+
+    (function(){function phia(r){return r==="aSinhB"||r==="bKhacA"?"thuận":r==="same"?"cùng chất":"gánh"}
+     var pa=phia(rNa),pb=phia(rChi);
+     return pa===pb
+      ?". Ở phần "+pl.plain+", cả nạp âm lẫn đất cung đều ở phía "+pa+" cho mệnh, thầy lấy nạp âm làm chính, đất cung làm phụ."
+      :". Ở phần "+pl.plain+", nạp âm ở phía "+pa+" còn đất cung ở phía "+pb+" nên phần này có hai mặt; thầy lấy nạp âm làm chính, đất cung làm phụ, nêu cả hai không giấu mặt nào."})()));
  /* L2 */
  P.push("Tuổi và chỗ cung đứng: "+(pl.name==="Mệnh"?"con tuổi "+ds.pillars.year+", "+yy+", ":"")+"cung này toạ thủ ở đất "+pl.chiName+
   " thuộc "+chiGroup(pl.chi)+", "+chiRelVi(ds.pillars.raw.year.chi,pl.chi)+"."+
@@ -248,7 +278,7 @@ function palaceDeep(pl,fc,ds,ctx,scored,lang){
         (r==="aSinhB"||r==="bSinhA"?" nuôi nhau, phần này đi lên bằng cách nối hai mặt ấy lại."
          :r==="same"?" cùng một chất, mạnh thì mạnh hẳn, cứng thì cứng hẳn."
          :" kéo nhau, con phải chọn mặt nào dẫn trước tuỳ việc, đừng để hai mặt giành nhau.")})()
-    :"Một sao chính đứng riêng thì tính chất phần này rõ một đường, mạnh yếu theo độ sáng và hành của sao ấy so với đất cung."));
+    :"Một mình "+pl.mainStars[0].name+" đứng riêng nên tính chất phần "+pl.plain+" rõ một đường theo sao ấy, mạnh yếu theo độ sáng và hành của "+pl.mainStars[0].name+" so với đất cung."));
  }else{
   var opp=byName(fc,pl.oppositePalace);
   P.push("Sao chính trong cung: phần này không có sao chính đứng riêng, gọi là vô chính diệu, nên thầy mượn sao chính của cung đối diện là "+
@@ -265,9 +295,9 @@ function palaceDeep(pl,fc,ds,ctx,scored,lang){
    bSinhA:"được nạp âm cung sinh",aKhacB:"khắc nạp âm cung",bKhacA:"bị nạp âm cung khắc"}[_r])+")":"")+
    (s.plain?", "+s.plain:"")}).join(", ")}
  P.push("Sao phụ trong cung: "+
-  (cat.length?"sao đỡ có "+auxLine(cat)+". ":"không có sao đỡ nổi bật đóng ngay cung này, phần này dựa nhiều vào sao chính và các cung chiếu về. ")+
+  (cat.length?"sao đỡ có "+auxLine(cat)+". ":"không có sao đỡ nổi bật đóng ngay cung này, phần "+pl.plain+" dựa nhiều vào sao chính và các cung chiếu về. ")+
   (sat.length?"Sao vướng có "+auxLine(sat)+": ở phần này con chậm lại trước khi chốt, ghi rõ điều đã hứa và tránh quyết lúc đang nóng hay đang mệt. "
-   :"Không có sao vướng nặng đóng cung này, nhịp phần này tương đối êm. ")+
+   :"Không có sao vướng nặng đóng cung này, nhịp phần "+pl.plain+" tương đối êm. ")+
   (khong.some(function(s){return s.name==="Triệt Không"})
    ?"Dấu Triệt Không ở đây thường làm chặng đầu của phần này chậm và hay đứt quãng, đổi hướng một lần rồi mới thông; qua chặng đầu thì nhẹ dần. ":"")+
   (khong.some(function(s){return s.name==="Tuần Không"})
@@ -275,16 +305,30 @@ function palaceDeep(pl,fc,ds,ctx,scored,lang){
  /* L5 */
  var tam=fc.palaces.filter(function(p){return p.chi%4===pl.chi%4&&p.name!==pl.name});
  var oppP=byName(fc,pl.oppositePalace),nhiP=byChi(fc,NHI[pl.chi]);
- function side(p){var s=scored&&scored[p.name]!=null?scored[p.name]:6;
+ function side(p,role){var s=scored&&scored[p.name]!=null?scored[p.name]:6;
+  var lead=p.mainStars.slice().sort(function(a,b){return ({M:5,V:4,"Đ":3,B:2,H:1}[b.bright]||2)-({M:5,V:4,"Đ":3,B:2,H:1}[a.bright]||2)})[0];
+  var tinh=lead?("tính "+(lead.plain||lead.name)+" của "+lead.name+" đang "+(BRIGHT[lead.bright]||"bình hoà"))
+   :"phía trống sao chính, phải mượn sao đối diện nên tính chất mờ và đổi theo môi trường";
+  var tac=role==="xung"
+   ?(s>=7?"chiếu thẳng về nên mặt "+pl.plain+" được "+tinh+" đẩy rõ nhất"
+     :s<=4?"chiếu thẳng về mà yếu nên mặt "+pl.plain+" dễ bị "+tinh+" kéo chậm, đây là phía phải rõ ràng nhất"
+     :"chiếu thẳng về ở mức vừa, "+tinh+" lúc nâng lúc ép mặt "+pl.plain)
+   :role==="nhi"
+   ?(s>=7?"âm thầm đỡ mặt "+pl.plain+" bằng "+tinh+", đỡ kín chứ không phô ra"
+     :s<=4?"âm thầm mà yếu, "+tinh+" chưa đủ đỡ mặt "+pl.plain+", con phải tự tạo nề nếp thay phần đỡ kín này"
+     :"đỡ kín ở mức vừa bằng "+tinh+", mặt "+pl.plain+" bền nhờ nề nếp nhỏ đều đặn")
+   :(s>=7?"cùng nhóm đất nên nâng mặt "+pl.plain+" theo "+tinh
+     :s<=4?"cùng nhóm đất mà yếu, "+tinh+" chưa nâng nổi mặt "+pl.plain+", con chăm gốc cung trước"
+     :"cùng nhóm đất ở mức vừa, "+tinh+" nâng ép đều có với mặt "+pl.plain);
   return p.name+" ở "+p.chiName+(p.mainStars.length?" có "+p.mainStars.map(function(x){
      return x.name+(x.plain?" ("+x.plain+")":"")}).join(", "):" không sao chính, mượn phía đối diện")+
-   ", phía này "+(s>=7?"đang thuận nên nâng cung đang xét theo":s<=4?"đang yếu nên kéo cung đang xét chậm lại":"ở mức vừa, nâng ép đều có")}
+   ", phía này "+tac}
  P.push("Ba phía chiếu về: "+(pl.name==="Mệnh"
    ?"tam hợp là hai cung cùng nhóm đất với cung này, xung chiếu là cung đối diện tác động thẳng nhất, nhị hợp là cặp cung âm thầm đỡ nhau. ":"")+
-  "tam hợp: "+tam.map(side).join("; ")+". xung chiếu: "+side(oppP)+". nhị hợp: "+side(nhiP)+". "+
+  "tam hợp: "+tam.map(function(p){return side(p,"tam")}).join("; ")+". xung chiếu: "+side(oppP,"xung")+". nhị hợp: "+side(nhiP,"nhi")+". "+
   (function(){var ss=[tam[0],tam[1],oppP,nhiP].map(function(p){return scored&&scored[p.name]!=null?scored[p.name]:6});
     var avg=ss.reduce(function(a,b){return a+b},0)/4;
-    return "Cân cả ba phía: lực chiếu về "+(avg>=6.5?"đang nâng cung này lên rõ":avg<=4.5?"đang ép cung này xuống rõ, sao trong cung tốt cũng bị kéo chậm":"nâng và ép gần ngang nhau, nên kết quả phần này tuỳ con giữ nề nếp ra sao")+
+    return "Cân cả ba phía quanh phần "+pl.plain+": lực chiếu về "+(avg>=6.5?"đang nâng cung này lên rõ":avg<=4.5?"đang ép cung này xuống rõ, sao trong cung tốt cũng bị kéo chậm":"nâng và ép gần ngang nhau, nên kết quả phần này tuỳ con giữ nề nếp ra sao")+
      (sc>=8&&avg<=5?", gốc sao trong cung thắng phía chiếu nên điểm vẫn cao, nhưng mặt ép ấy là chỗ con không được chủ quan":"")+
      (sc<=4&&avg>=6?", phía chiếu đỡ được phần nào nhưng gốc sao trong cung thua nên vẫn phải chăm gốc trước":"")+
      (sc>=8&&avg>5&&avg<6.5?", gốc sao trong cung mạnh nên điểm cao dù phía chiếu chỉ vừa":"")+
@@ -295,19 +339,24 @@ function palaceDeep(pl,fc,ds,ctx,scored,lang){
  var cc=cachCuc(fc,pl),du=cc.filter(function(c){return c.du}),gan=cc.filter(function(c){return !c.du});
  P.push("Bộ sao đặc biệt: "+(du.length
   ?du.map(function(c){
-     var frame=frameOf(fc,pl),pos=[];
-     frame.forEach(function(p){p.mainStars.forEach(function(x){pos.push(x.name+" ở "+p.name+" đang "+(BRIGHT[x.bright]||"bình hoà")+(x.hoa?", mang "+x.hoa:""))})});
-     var mo=frame.some(function(p){return p.mainStars.some(function(x){return x.bright==="H"})});
-     var ky=frame.some(function(p){return p.stars.some(function(x){return x.hoa==="Hoá Kỵ"})});
+     var frame=frameOf(fc,pl);
+     var pos=(c.core||[]).map(function(x){return x.name+" ở cung "+x.palace+" đất "+x.chiName+
+       (x.bright?" đang "+(BRIGHT[x.bright]||"bình hoà"):"")+(x.hoa?", mang "+x.hoa:"")+
+       (x.plain?", chủ về "+x.plain:"")});
+     var mo=(c.core||[]).filter(function(x){return x.bright==="H"});
+     var coreNames=(c.core||[]).map(function(x){return x.name});
+     var ky=frame.some(function(p){return p.stars.some(function(x){return x.hoa==="Hoá Kỵ"&&coreNames.indexOf(x.name)<0})});
+     var kk=frame.some(function(p){return p.stars.some(function(x){return (x.name==="Địa Không"||x.name==="Địa Kiếp")&&coreNames.indexOf(x.name)<0})});
      return "bộ sao "+c.ten+(pl.name==="Mệnh"?" thành cách tại Mệnh":" hội về cung này")+
-      " — sao và vị trí thật: "+pos.join("; ")+
-      (mo?". Trong bộ có sao đang mờ nên cách này giảm lực, thầy không gọi là cách trọn vẹn sáng":"")+
-      (ky?". Có Hoá Kỵ trong tam phương tứ chính nên cách này bị vướng một phần":"")}).join(". ")+". "+
+      " — "+c.dk+"; sao lõi thật của riêng cách này là: "+pos.join("; ")+
+      (mo.length?". Ở cách "+c.ten+" tại phần "+pl.plain+", sao lõi "+mo.map(function(x){return x.name}).join(", ")+" đang mờ nên cách này giảm lực, thầy gọi là cách có mà chưa trọn sáng":"")+
+      (ky?". Hoá Kỵ nằm trong tam phương tứ chính ngoài sao lõi nên cách này bị vướng một phần":"")+
+      (kk&&c.cat?". Địa Không hoặc Địa Kiếp trong tam phương tứ chính cũng làm cách này hao lực một phần":"")}).join(". ")+". "+
    (du[0].cat
-    ?(sc<=4?"Bộ sao này đỡ được phần nào, nhưng gốc cung đang yếu nên thầy không gọi đây là chỗ dựa đường dài; con chăm gốc trước, bộ sao mới phát huy."
-      :"Bộ sao này là điểm đỡ của phần này, con dựa vào đây mà đi đường dài được.")
-    :"Bộ sao này là chỗ vướng của phần này, con đi chậm và rõ ràng ở đây thì gỡ được dần.")
-  :"phần này không thành bộ sao đặc biệt nào trọn vẹn, thầy không gán tên cách cho đẹp; mạnh yếu của nó nằm ở sao chính, sao phụ và ba phía chiếu về đã kể.")+
+    ?(sc<=4?"Bộ sao "+du[0].ten+" đỡ được phần "+pl.plain+" phần nào, nhưng gốc cung đang yếu nên thầy không gọi đây là chỗ dựa đường dài; con chăm gốc trước, bộ sao mới phát huy."
+      :"Bộ sao "+du[0].ten+" là điểm đỡ của phần "+pl.plain+", con dựa vào đây mà đi đường dài được.")
+    :"Bộ sao "+du[0].ten+" là chỗ vướng của phần "+pl.plain+", con đi chậm và rõ ràng ở đây thì gỡ được dần.")
+  :"phần "+pl.plain+" không thành bộ sao đặc biệt nào trọn vẹn, thầy không gán tên cách cho đẹp; mạnh yếu của phần "+pl.plain+" nằm ở sao chính, sao phụ và ba phía chiếu về đã kể.")+
   (gan.length?" Gần thành dạng "+gan.map(function(c){return c.ten+" nhưng còn thiếu: "+c.thieu.join(", ")}).join("; ")+
    ", nên thầy chưa gọi là cách trọn và không cộng điểm cách."+
    (gan.some(function(c){return c.ten==="Kình Đà giáp Kỵ"})?" Riêng Kình Đà giáp hai bên mà chưa có Kỵ ở giữa thì là dấu vướng vừa, không phải điểm đỡ.":""):""));
@@ -322,9 +371,9 @@ function palaceDeep(pl,fc,ds,ctx,scored,lang){
      (ky.tuHoa?", vướng ngay tại chỗ nên con tự gỡ nề nếp của mình trước":ky.kyXung?", vướng chiếu thẳng sang nên phía đối diện là nơi phải rõ ràng nhất":"")+". "})());
  /* L8 */
  var adv=ADVICE[pl.name]||["đi từng bước vững","làm một việc nhỏ đều trong tuần này"];
- var lean=sc>=7?"phần này là chỗ dựa được của con, con nên dựa vào đây mà mở việc"
-  :sc>=5?"phần này ở mức vừa, đi được nhưng phải chăm nề nếp thì mới bền"
-  :"phần này là chỗ cần chăm nhiều, con đi chậm và rõ ràng thì mới nhẹ dần";
+ var lean=sc>=7?"phần "+pl.plain+" là chỗ dựa được của con, con nên dựa vào đây mà mở việc"
+  :sc>=5?"phần "+pl.plain+" ở mức vừa, đi được nhưng phải chăm nề nếp thì mới bền"
+  :"phần "+pl.plain+" là chỗ cần chăm nhiều, con đi chậm và rõ ràng thì mới nhẹ dần";
  var matEp="";
  if(sc>=8){var ep=[];
   if(scored&&scored[oppP.name]<=4)ep.push("xung chiếu "+oppP.name+" đang yếu");
@@ -352,8 +401,9 @@ function palaceDeepForeign(pl,fc,ds,ctx,scored,lang){
  var sat=pl.stars.filter(function(s){return SAT.indexOf(s.name)>=0||s.kind==="hung"});
  var cc=cachCuc(fc,pl),du=cc.filter(function(c){return c.du}),gan=cc.filter(function(c){return !c.du});
  var phi=phiHoa(pl,fc);
- function side(p){return p.name+" ("+(en?PLAIN_EN[p.name]:PLAIN_ZH[p.name])+") "+
-  (p.mainStars.length?mainNames(p).join(", "):(en?"no main star":"无主星"))}
+ function side(p){var bw={M:en?"very bright":"甚亮",V:en?"bright":"亮","Đ":en?"fairly bright":"较亮",B:en?"even":"平",H:en?"dim":"陷"};
+  return p.name+" ("+(en?PLAIN_EN[p.name]:PLAIN_ZH[p.name])+") "+
+  (p.mainStars.length?p.mainStars.map(function(x){return x.name+" ("+(bw[x.bright]||"")+")"}).join(", "):(en?"no main star, borrowing the opposite side":"无主星，借对宫"))}
  if(en)return[
   "Palace ground and birth element: "+pl.name+" ("+plain+") sits at "+CAN[pl.can]+" "+pl.chiName+
    ", its nap-am (the element of the palace stem-branch pair) is "+na[0]+", "+elT(na[1],lang)+
@@ -370,9 +420,11 @@ function palaceDeepForeign(pl,fc,ds,ctx,scored,lang){
    ". Challenging stars: "+(sat.length?sat.map(function(s){return s.name}).join(", "):"none heavy")+".",
   "Three directions shining in: the trine palaces are "+tam.map(side).join("; ")+
    ". The opposite palace is "+side(oppP)+". The secret-combination palace is "+side(nhiP)+".",
-  "Special pattern: "+(du.length?"this palace forms "+du.map(function(c){return c.ten}).join(", ")+" with all conditions present."
+  "Special pattern: "+(du.length?du.map(function(c){return "this palace forms "+c.ten+
+     " — its own core stars are "+(c.core||[]).map(function(x){return x.name+" in "+x.palace+(x.hoa?" carrying "+x.hoa:"")}).join(", ")+
+     ((c.core||[]).some(function(x){return x.bright==="H"})?"; a core star is dim, so the pattern is present but not at full strength":"")}).join(". ")+"."
    :"no complete special pattern here, so none is claimed.")+
-   (gan.length?" Near "+gan.map(function(c){return c.ten}).join(", ")+" but a condition is missing.":""),
+   (gan.length?" Near "+gan.map(function(c){return c.ten+" ("+c.thieu.join("; ")+")"}).join(", ")+", so it is not claimed as complete.":""),
   "Flying transformations: the palace stem "+CAN[pl.can]+" sends "+phi.map(function(x){
    return x.hoa+" to "+x.star+" in "+x.toPalace+(x.tuHoa?" (self-transformation)":"")+(x.kyXung?" (clashing obstruction)":"")}).join("; ")+".",
   "My leaning: this area scores "+sc+"/10 as a reference only. Two paths: keep the old way here, safer but slower; "+
@@ -390,8 +442,10 @@ function palaceDeepForeign(pl,fc,ds,ctx,scored,lang){
   "辅星：吉星有"+(cat.length?cat.map(function(s){return s.name}).join("、"):"无突出者")+
    "；煞星有"+(sat.length?sat.map(function(s){return s.name}).join("、"):"无重者")+"。",
   "三方照会：三合宫为"+tam.map(side).join("；")+"。对宫为"+side(oppP)+"。暗合宫为"+side(nhiP)+"。",
-  "特殊格局："+(du.length?"此宫成"+du.map(function(c){return c.ten}).join("、")+"，条件俱足。"
-   :"此宫未成完整特殊格局，不强安格局名。")+(gan.length?"近"+gan.map(function(c){return c.ten}).join("、")+"而条件未足。":""),
+  "特殊格局："+(du.length?du.map(function(c){return "此宫成"+c.ten+"，其核心星为"+
+     (c.core||[]).map(function(x){return x.name+"在"+x.palace+(x.hoa?"带"+x.hoa:"")}).join("、")+
+     ((c.core||[]).some(function(x){return x.bright==="H"})?"；核心星有陷，格局虽成而力未足":"")}).join("；")+"。"
+   :"此宫未成完整特殊格局，不强安格局名。")+(gan.length?"近"+gan.map(function(c){return c.ten}).join("、")+"而条件未足，不称成格。":""),
   "飞化：宫干"+CAN[pl.can]+"飞出"+phi.map(function(x){
    return x.hoa+"入"+x.star+"（在"+x.toPalace+"）"+(x.tuHoa?"（自化）":"")+(x.kyXung?"（忌冲）":"")}).join("；")+"。",
   "我的倾向：此宫参考分"+sc+"/10。两条路：一是守旧法，稳而慢；二是把此事做明、做稳，我倾向后者。"+
@@ -430,7 +484,11 @@ function generalDeep(fc,ds,ctx,scored,lang){
    :", không có sao chính đứng riêng nên thầy mượn sao cung đối diện để đọc")+
   "; Thân cư "+(than?than.name:"")+". Bốn dấu ấn năm sinh: "+
   HOA.map(function(h){return hoaAt[h]?h+" ở "+hoaAt[h].star+" thuộc cung "+hoaAt[h].palace:""}).filter(Boolean).join("; ")+"."+
-  (cc.length?" Nền lá số thành dạng "+cc.map(function(c){return c.ten}).join(", ")+", đủ điều kiện sao hội về Mệnh.":"")+
+  (cc.length?" Nền lá số thành dạng "+cc.map(function(c){
+     var mo=(c.core||[]).filter(function(x){return x.bright==="H"});
+     return c.ten+" (sao lõi "+(c.core||[]).map(function(x){return x.name+" ở "+x.palace}).join(", ")+
+      (mo.length?"; sao lõi "+mo.map(function(x){return x.name}).join(", ")+" đang mờ nên cách giảm lực, chưa trọn sáng":"")+ ")"}).join("; ")+
+    ", đủ điều kiện riêng của từng cách hội về Mệnh.":"")+
   (function(){var tamM=fc.palaces.filter(function(x){return x.chi%4===menh.chi%4&&x.name!=="Mệnh"});
     var oppM=byName(fc,menh.oppositePalace);
     return " Tam phương tứ chính của Mệnh gồm "+tamM.map(function(x){return x.name+(x.mainStars.length?" có "+mainNames(x).join(", "):" không sao chính")}).join("; ")+
@@ -438,7 +496,8 @@ function generalDeep(fc,ds,ctx,scored,lang){
      " — nền người của con đọc từ cả bốn phía ấy, không chỉ sao tại Mệnh."})()+
   (function(){if(!scored)return "";var arr=fc.palaces.slice().sort(function(a,b){return (scored[b.name]||0)-(scored[a.name]||0)});
     var yeu=arr.filter(function(x){return (scored[x.name]||0)<=(scored[arr[arr.length-1].name]||0)});
-    return " Thầy tự đặt thang điểm tham khảo cho từng cung để so phần nào thuận phần nào cần chăm, điểm cao nhất là chỗ dựa tương đối chứ không phải trọn vẹn tuyệt đối."+
+    var thap=fc.palaces.filter(function(x){return (scored[x.name]||0)<=4}).length;
+    return " Thầy tự đặt thang điểm tham khảo cho từng cung để so phần nào thuận phần nào cần chăm, điểm cao nhất là chỗ dựa tương đối chứ không phải trọn vẹn tuyệt đối; trên lá này có "+thap+"/12 cung ở mức cần chăm (4 điểm trở xuống) nên thầy đọc điểm theo phân bố ấy, không lấy một cung cao làm thước cả lá."+
      " Hai chỗ dựa của con là "+arr[0].name+" ("+arr[0].plain+") và "+arr[1].name+" ("+arr[1].plain+")."+
      " Phần cần chăm nhất là "+arr[arr.length-1].name+" ("+arr[arr.length-1].plain+")"+
      (yeu.length>1?", ngang điểm với "+yeu.slice(0,-1).map(function(x){return x.name}).join(", ")+
@@ -472,7 +531,7 @@ function daiVanDeep(fc,ds,ctx,scored,lang){
    :d.fromAge<66?"Chặng này hợp giữ nền, truyền kinh nghiệm và chăm sức đều"
    :"Chặng này là khung tham khảo nhịp đời, việc chính là nghỉ ngơi, gia đình và truyền lại điều đã học";
   return "Tuổi "+d.fromAge+"–"+d.toAge+" (tuổi âm): đại vận vào cung "+pl.name+" ("+pl.plain+") ở đất "+pl.chiName+
-   ", nạp âm cung "+na[0]+" hành "+na[1]+", "+relTextVi(r,na[1],ds.yearNapAmEl)+
+   ", nạp âm cung "+na[0]+" hành "+na[1]+", "+relTextVi(r,na[1],ds.yearNapAmEl,pl.plain)+
    ". Sao chính của chặng: "+(pl.mainStars.length?pl.mainStars.map(function(s){
      return s.name+" đang "+(BRIGHT[s.bright]||"bình hoà")}).join(", "):"không có sao chính, mượn cung đối diện "+pl.oppositePalace)+
    ". Tam hợp chặng là "+tamD.map(function(p){return p.name+(p.mainStars.length?" có "+mainNames(p).join(", "):" không sao chính, mượn phía đối diện")}).join("; ")+

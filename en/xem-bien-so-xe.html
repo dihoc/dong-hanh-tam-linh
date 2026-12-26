@@ -25,7 +25,7 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <body data-funnel-page="xem-bien-so-xe"><a class="skip" href="#main">Read your Vietnamese licence plate</a>
 <header><nav><a href="../en/">Home</a><a href="../en/xem-que">Readings</a><a href="../en/hoi-thay">Ask</a><a href="../en/diem">Points</a></nav></header>
 <main id="main"><h1>Read your Vietnamese licence plate</h1><p>A Vietnamese plate with 5 digits is written <strong>3 digits + a dot + 2 digits</strong>: a car plate looks like <strong>51A-123.45</strong>, a motorbike plate like <strong>59-X1 123.45</strong>. The dot only separates the groups so the number is easy to read — it is not a decimal point. Type it with or without the dot, dashes or spaces; we rewrite it in the correct dotted form.</p>
-<section class="card"><form id="plateForm" method="post">
+<section class="card"><form id="plateForm" method="get" action="#plateResult" onsubmit="return false"><!--chanKhach1335-->
 <label for="plateInput">Your licence plate</label>
 <input id="plateInput" name="plate" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45" aria-describedby="plateErr">
 <p class="err" id="plateErr" aria-live="polite"></p>
