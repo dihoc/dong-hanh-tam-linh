@@ -482,6 +482,100 @@ var CHILD_ADVICE={
 "Nô Bộc":"Bạn chơi cùng lứa quan trọng với bé. Chọn bạn hiền, chơi an toàn và có người lớn trông chừng."};
 var HIDDEN_FOR_CHILD=["Phu Thê","Tài Bạch","Quan Lộc"];
 function anDiem1528(ctx,name){return !!(ctx&&ctx.young&&HIDDEN_FOR_CHILD.indexOf(name)>=0)} /*tuViDuoi181528: mot quy tac an diem moi noi hien thi*/
+/*tuViP02232: gio mat troi thuc + radar 12 cung + la mau hu cau chay may that.
+  Khong chep doi thu; diem tham khao tu dat, tre <18 an 3 cung nhu anDiem1528.*/
+var LG2232=(function(){try{return location.pathname.indexOf("/en/")===0?"en":location.pathname.indexOf("/cn/")===0?"zh":"vi"}catch(e){return "vi"}})();
+var T2232={
+ vi:{radar:"Biểu đồ 12 cung",radarNote:"Mỗi trục là một cung, điểm nguyên từ 3 đến 10: trục càng dài phần ấy càng thuận. Điểm là mức tham khảo thầy tự đặt từ độ sáng sao chính, sao đỡ và sao gây vướng, làm tròn thành số nguyên; không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người. Cung không có sao chính thì thầy xem thêm cung đối diện.",
+  later:"Để sau",childNote:" Bé còn nhỏ nên ba cung hôn nhân, tiền bạc, nghề nghiệp thầy để trống trên biểu đồ, không xếp hạng cho bé.",
+  warn:"Giờ sinh của con sát ranh đổi khoảng giờ (cách ranh ",warn2:" phút). Chỉ cần giờ ghi trên giấy lệch vài phút, hoặc nơi sinh thật lệch tỉnh lỵ, khoảng giờ có thể đổi sang lá kề. Con xem cả hai lá rồi đối chiếu mốc đời thật, đừng chốt vội một lá.",
+  adjBtn:"Xem lá kề phía bên kia ranh giờ · Không trừ điểm",adjTitle:"Lá kề (phía bên kia ranh giờ) — chỉ để đối chiếu, không thay lá chính ở trên.",
+  prov:"Nơi sinh ở Việt Nam — chọn tỉnh để thầy tính giờ mặt trời thực (không bắt buộc)",
+  provNone:"Con sinh ngoài Việt Nam / chưa chọn tỉnh",provNew:"34 tỉnh, thành mới (từ 01/07/2025)",provOld:"63 tỉnh, thành cũ (trước 01/07/2025)",
+  provNote:"Chọn tỉnh nơi sinh, thầy hiệu chỉnh giờ đồng hồ thành giờ mặt trời thực theo kinh độ tỉnh lỵ và mùa trong năm, ghi rõ từng phút cộng trừ ở phần kết quả. Sinh trước 1975 thầy tự xét múi giờ miền Bắc/miền Nam theo tỉnh. Kinh độ tỉnh lỵ là điểm đại diện gần đúng; sinh sát ranh giờ thì nơi sinh cấp huyện, xã càng chính xác càng tốt.",
+  sampleTitle:"Lá mẫu hư cấu chạy bằng máy thật — không phải lá số của con, không trừ điểm",
+  sampleWho:"Người mẫu hư cấu: nữ, sinh 15/08/1990 lúc 08:10 tại Hà Nội. Đây là dữ kiện bịa công khai để con xem máy lập lá số thật trông thế nào; không phải người thật, không phải kết quả của con.",
+  sampleSolar:"Ví dụ giờ mặt trời thực của người mẫu: giờ đồng hồ 08:10, hiệu chỉnh kinh độ Hà Nội và mùa cộng trừ thành giờ mặt trời thực khoảng ",
+  sampleTop:"Phần thuận nhất của người mẫu: ",sampleBot:". Phần cần chăm hơn: ",
+  sampleNote:"Bản thật của con lập từ ngày, giờ và nơi sinh của chính con, luận kỹ từng cung và từng chặng vận, dài hơn lá mẫu này. Chạm từng ô trong lưới để đọc luận của cung đó."},
+ en:{radar:"Chart of the 12 palaces",radarNote:"Each axis is one palace, scored in whole numbers from 3 to 10: the longer the axis, the smoother that area. Scores are a guide the teacher sets from main-star brightness, supporting stars and difficult stars, rounded to whole numbers; not an exact measure, not a probability and not a verdict on a life. Where a palace has no main star, the teacher also reads the opposite palace.",
+  later:"Later",childNote:" Your child is still young, so the marriage, money and career palaces are left blank on the chart and not ranked.",
+  warn:"Your birth time is close to an hour-range boundary (",warn2:" minutes away). If the recorded time is off by a few minutes, or the real birthplace differs from the provincial capital, the hour range could shift to the neighbouring chart. Look at both charts and compare with real life milestones before settling on one.",
+  adjBtn:"See the neighbouring chart across the boundary · No points charged",adjTitle:"Neighbouring chart (the other side of the boundary) — for comparison only, it does not replace the main chart above.",
+  prov:"Born in Vietnam — choose the province so the teacher can compute true solar time (optional)",
+  provNone:"Born outside Vietnam / no province chosen",provNew:"34 new provinces and cities (from 01/07/2025)",provOld:"63 former provinces and cities (before 01/07/2025)",
+  provNote:"Choose the birth province and the teacher adjusts clock time to true solar time by the provincial capital's longitude and the season, showing every minute added or subtracted in the result. For births before 1975 the teacher applies the northern or southern time zone by province. The capital's longitude is an approximate representative point; near an hour boundary, a district or commune birthplace is better.",
+  sampleTitle:"Fictional sample chart run by the real engine — not your chart, no points charged",
+  sampleWho:"Fictional sample person: female, born 15/08/1990 at 08:10 in Hanoi. This is openly made-up data so you can see what the real chart engine produces; not a real person, not your result.",
+  sampleSolar:"True solar time example for the sample: clock time 08:10, adjusted for Hanoi's longitude and the season to a true solar time of about ",
+  sampleTop:"The sample person's smoothest areas: ",sampleBot:". Areas needing more care: ",
+  sampleNote:"Your real chart is drawn from your own birth date, time and place, read palace by palace and stage by stage, longer than this sample. Tap each cell in the grid to read that palace."},
+ zh:{radar:"十二宫图",radarNote:"每条轴是一个宫，分数为3到10的整数：轴越长，该方面越顺。分数是老师按主星亮度、扶助星与碍事星自定的参考值，取整数；不是精确测量，不是发生概率，也不是对人生的判决。宫中无主星时，老师还会看对宫。",
+  later:"以后再看",childNote:" 孩子还小，婚姻、金钱、事业三宫在图上留空，不为孩子排名。",
+  warn:"你的出生时间接近时辰交界（距交界",warn2:"分钟）。只要记录时间差几分钟，或真实出生地与省会不同，时辰就可能换到相邻的命盘。请两张都看，并对照真实人生节点，不要急于只定一张。",
+  adjBtn:"看交界另一侧的相邻命盘 · 不扣点",adjTitle:"相邻命盘（交界另一侧）——仅供对照，不替代上面的主盘。",
+  prov:"在越南出生——选择省份，老师按真太阳时计算（可选）",
+  provNone:"在越南以外出生 / 未选省份",provNew:"34个新省市（2025年7月1日起）",provOld:"63个旧省市（2025年7月1日以前）",
+  provNote:"选择出生省份，老师按省会经度和季节把钟表时间校正为真太阳时，并在结果中写清每一分钟的加减。1975年以前出生，老师按省份区分南北时区。省会经度是近似代表点；接近时辰交界时，出生地到县、乡一级更准确。",
+  sampleTitle:"虚构样本命盘，由真实排盘引擎生成——不是你的命盘，不扣点",
+  sampleWho:"虚构样本人物：女，1990年8月15日08:10生于河内。这是公开编造的数据，让你看真实排盘的样子；不是真人，也不是你的结果。",
+  sampleSolar:"样本的真太阳时示例：钟表时间08:10，按河内经度和季节校正后，真太阳时约为",
+  sampleTop:"样本人物最顺的方面：",sampleBot:"。需要多留意的方面：",
+  sampleNote:"你的真实命盘按你自己的出生日期、时间和地点排，逐宫逐运细论，比样本更长。点按格子可读该宫论断。"}}[LG2232];
+var PAL12_2232=["Mệnh","Phụ Mẫu","Phúc Đức","Điền Trạch","Quan Lộc","Nô Bộc","Thiên Di","Tật Ách","Tài Bạch","Tử Tức","Phu Thê","Huynh Đệ"];
+var PAL_EN2232={"Mệnh":"Self","Phụ Mẫu":"Parents","Phúc Đức":"Fortune","Điền Trạch":"Home","Quan Lộc":"Career","Nô Bộc":"Friends","Thiên Di":"Travel","Tật Ách":"Health","Tài Bạch":"Money","Tử Tức":"Children","Phu Thê":"Marriage","Huynh Đệ":"Siblings"};
+var PAL_ZH2232={"Mệnh":"命宫","Phụ Mẫu":"父母","Phúc Đức":"福德","Điền Trạch":"田宅","Quan Lộc":"官禄","Nô Bộc":"交友","Thiên Di":"迁移","Tật Ách":"疾厄","Tài Bạch":"财帛","Tử Tức":"子女","Phu Thê":"夫妻","Huynh Đệ":"兄弟"};
+function palName2232(n){return LG2232==="en"?(PAL_EN2232[n]||n):LG2232==="zh"?(PAL_ZH2232[n]||n):n;}
+function radarHTML2232(ds,ctx,scored){
+ var fc=ds.fullChart,cx=170,cy=170,R=84,pts=[],dots="",labels="",grid="";
+ [0.3,0.5,0.7,0.85,1].forEach(function(f){var pp=[];
+  for(var i=0;i<12;i++){var a=-Math.PI/2+i*Math.PI/6;pp.push((cx+R*f*Math.cos(a)).toFixed(1)+","+(cy+R*f*Math.sin(a)).toFixed(1));}
+  grid+="<polygon points=\""+pp.join(" ")+"\" fill=\"none\" stroke=\"#d8c9a3\" stroke-width=\"1\"/>";});
+ PAL12_2232.forEach(function(name,i){
+  var a=-Math.PI/2+i*Math.PI/6,hidden=anDiem1528(ctx,name),sc=scored[name];
+  var lx=cx+(R+18)*Math.cos(a),ly=cy+(R+15)*Math.sin(a);
+  var anchor=Math.abs(Math.cos(a))<0.3||Math.abs(Math.cos(a))>0.9?"middle":(Math.cos(a)>0?"start":"end");
+  labels+="<text x=\""+lx.toFixed(1)+"\" y=\""+ly.toFixed(1)+"\" text-anchor=\""+anchor+"\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2b2118\">"+esc(palName2232(name))+(hidden?" · "+esc(T2232.later):" "+sc)+"</text>";
+  if(hidden){pts.push(null);return;}
+  var x=cx+R*(sc/10)*Math.cos(a),y=cy+R*(sc/10)*Math.sin(a);
+  pts.push(x.toFixed(1)+","+y.toFixed(1));
+  dots+="<circle cx=\""+x.toFixed(1)+"\" cy=\""+y.toFixed(1)+"\" r=\"3.5\" fill=\"#A33E22\"/>";});
+ var poly="",seg=[];
+ function flush(){if(seg.length>1)poly+="<polyline points=\""+seg.join(" ")+"\" fill=\"rgba(163,62,34,0.14)\" stroke=\"#A33E22\" stroke-width=\"2\" stroke-linejoin=\"round\"/>";seg=[];}
+ pts.forEach(function(pt){if(pt)seg.push(pt);else flush();});flush();
+ if(pts.every(Boolean))poly="<polygon points=\""+pts.join(" ")+"\" fill=\"rgba(163,62,34,0.14)\" stroke=\"#A33E22\" stroke-width=\"2\" stroke-linejoin=\"round\"/>";
+ var top=PAL12_2232.filter(function(n){return !anDiem1528(ctx,n)}).sort(function(a,b){return scored[b]-scored[a]});
+ var aria=T2232.radar+": "+top.slice(0,3).map(function(n){return palName2232(n)+" "+scored[n]+"/10"}).join(", ")+"; "+
+  top.slice(-3).map(function(n){return palName2232(n)+" "+scored[n]+"/10"}).join(", ")+".";
+ return "<section id=\"ls-radar-2232\" style=\"text-align:center;margin:14px 0\"><h3 style=\"text-align:left\">"+esc(T2232.radar)+"</h3>"+
+  "<svg viewBox=\"0 0 340 340\" role=\"img\" aria-label=\""+esc(aria)+"\" style=\"width:min(92vw,360px);height:auto;max-width:100%\">"+grid+poly+dots+labels+"</svg>"+
+  "<p style=\"text-align:left\">"+esc(T2232.radarNote)+(ctx&&ctx.young?esc(T2232.childNote):"")+"</p></section>";}
+function fmtMin2232(x){var v=Math.round(x*10)/10;return (v>0?"+":v<0?"−":"")+String(Math.abs(v)).replace(".",LG2232==="vi"?",":".");}
+function solarBasis2232(prov,r,clockTxt,solarTxt){
+ if(LG2232==="en")return " True solar time: born in "+prov.name+" (representative point "+prov.capital+", longitude "+prov.lon+"°E), time zone then UTC"+(r.offset>=0?"+":"")+r.offset+". Clock "+clockTxt+" "+fmtMin2232(r.lonCorr)+" minutes for longitude "+fmtMin2232(r.eot)+" minutes for the season (equation of time) = true solar time "+solarTxt+", and the chart uses this solar time.";
+ if(LG2232==="zh")return " 真太阳时：生于"+prov.name+"（代表点"+prov.capital+"，经度东经"+prov.lon+"°），当时时区UTC"+(r.offset>=0?"+":"")+r.offset+"。钟表时间"+clockTxt+"，经度校正"+fmtMin2232(r.lonCorr)+"分钟，季节校正（均时差）"+fmtMin2232(r.eot)+"分钟，真太阳时为"+solarTxt+"，命盘按此真太阳时排。";
+ return " Giờ mặt trời thực: sinh ở "+prov.name+" (điểm đại diện "+prov.capital+", kinh độ "+String(prov.lon).replace(".",",")+"°Đ), múi giờ lúc đó UTC"+(r.offset>=0?"+":"")+r.offset+". Giờ đồng hồ "+clockTxt+" "+fmtMin2232(r.lonCorr)+" phút theo kinh độ "+fmtMin2232(r.eot)+" phút theo mùa (phương trình thời gian) = giờ mặt trời thực "+solarTxt+", thầy lập lá số theo giờ mặt trời này.";}
+function solarNote2232(note){
+ var M={vi:{"1947control":" Giai đoạn 1947–1954 mỗi vùng kiểm soát dùng một múi giờ khác nhau; thầy đang tính theo UTC+7. Nếu nơi sinh lúc đó thuộc vùng dùng UTC+8, giờ mặt trời thực sớm hơn 60 phút và khoảng giờ có thể khác — con cho thầy biết thêm nơi sinh cụ thể nhé.",
+   "nam1960":" Miền Nam giai đoạn 1960–12/06/1975 dùng UTC+8, chạy trước miền Bắc một giờ; thầy đã trừ đúng phần này, không tính như UTC+7 ngày nay.",
+   "nam1955":" Miền Nam 01/07/1955–31/12/1959 dùng UTC+7 như miền Bắc, thầy không trừ thêm một giờ cho giai đoạn này.",
+   "nam1954":" Miền Nam ngay sau 1954 tới 30/06/1955 dùng UTC+8; thầy đã tính theo múi giờ đó.",
+   "1942":" Giai đoạn cuối 1942–03/1945 cả nước dùng UTC+8; thầy đã tính theo múi giờ đó.",
+   "1945tokyo":" Giai đoạn 03–09/1945 cả nước dùng giờ UTC+9; thầy đã tính theo múi giờ đó."},
+  en:{"1947control":" In 1947–1954 each controlled zone used a different time zone; the teacher is computing with UTC+7. If the birthplace then used UTC+8, true solar time is 60 minutes earlier and the hour range may differ — tell the teacher the exact birthplace.",
+   "nam1960":" The South in 1960–12/06/1975 used UTC+8, one hour ahead of the North; the teacher has subtracted this correctly, not computed as today's UTC+7.",
+   "nam1955":" The South from 01/07/1955 to 31/12/1959 used UTC+7 like the North; no extra hour is subtracted for this period.",
+   "nam1954":" The South just after 1954 until 30/06/1955 used UTC+8; the teacher has computed with that zone.",
+   "1942":" From late 1942 to 03/1945 the whole country used UTC+8; the teacher has computed with that zone.",
+   "1945tokyo":" From 03/1945 to 09/1945 the whole country used UTC+9; the teacher has computed with that zone."},
+  zh:{"1947control":" 1947–1954年各控制区时区不同；老师现按UTC+7计算。若当时出生地用UTC+8，真太阳时早60分钟，时辰可能不同——请告诉老师具体出生地。",
+   "nam1960":" 南方1960年至1975年6月12日用UTC+8，比北方快一小时；老师已正确扣除，没有按今天的UTC+7算。",
+   "nam1955":" 南方1955年7月1日至1959年12月31日与北方一样用UTC+7，此阶段不另扣一小时。",
+   "nam1954":" 南方1954年后至1955年6月30日用UTC+8；老师已按该时区计算。",
+   "1942":" 1942年底至1945年3月全国用UTC+8；老师已按该时区计算。",
+   "1945tokyo":" 1945年3月至9月全国用UTC+9；老师已按该时区计算。"}}[LG2232];
+ return M[note]||"";}
+
 function whoOf(ctx){return ctx&&ctx.subject!=="self"?ctx.label:"con"}
 function adviceFor(name,ctx){
  if(ctx&&ctx.young)return CHILD_ADVICE[name]||"";
@@ -1067,7 +1161,7 @@ function tieuHanAges(chi,gender,yearChi){
   if(c===chi)ages.push(age);}
  return ages.slice(0,4).join(", ");}
 function toneClass(sc){return sc>=8?"lsGood":sc>=6?"lsFair":sc>=5?"lsMid":"lsBad"}
-function gridHTML(ds,ctx){ /*tuViDuoi181528*/ var _lg1424=(typeof LANG1458!=="undefined"&&LANG1458==="en")?"en":((typeof location!=="undefined"&&location.pathname.indexOf("/cn/")===0)?"zh":"vi");/*tuViTon1424*/
+function gridHTML(ds,ctx,sfx2232){ /*tuViDuoi181528*/ var _lg1424=(typeof LANG1458!=="undefined"&&LANG1458==="en")?"en":((typeof location!=="undefined"&&location.pathname.indexOf("/cn/")===0)?"zh":"vi");/*tuViTon1424*/
  var fc=ds.fullChart,byChi={};fc.palaces.forEach(function(p){byChi[p.chi]=p});
  var dvAge={};fc.daiVans.forEach(function(d){dvAge[d.chi]=d.fromAge});
  var thanPl=fc.palaces.find(function(p){return p.isThan});
@@ -1126,7 +1220,7 @@ function gridHTML(ds,ctx){ /*tuViDuoi181528*/ var _lg1424=(typeof LANG1458!=="un
   (_lg1424==="en"?"The animal is the palace branch. Brightness: M brightest · V bright · Đ fairly bright · B even · H dim. Small number at right is the age the ten-year stage starts. <b>Tap a palace to read it in detail.</b>":
    _lg1424==="zh"?"动物为宫支。亮度：M 最亮 · V 亮 · Đ 较亮 · B 平 · H 暗。右上角小数字为大运起始年龄。<b>点按宫位看详解。</b>":
    "Hình con vật là con giáp của cung. Độ sáng sao: M rất sáng · V sáng · Đ khá sáng · B bình hoà · H mờ. Số nhỏ góc phải là tuổi bắt đầu giai đoạn mười năm ở cung đó. <b>Chạm một cung để đọc luận chi tiết.</b>")+"</p>"+
-  "<div id=\"lsZoom\" class=\"card\" hidden></div>";
+  "<div id=\"lsZoom"+(sfx2232||"")+"\" class=\"card\" hidden></div>";
  return html;}
 
 /* tuViSau0057: cach cuc + phoi hop sao tinh may tu tam phuong tu chinh
@@ -6700,14 +6794,14 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+(anDiem1528(ctx,p.name)?" · thầy chưa xếp hạng khi bé còn nhỏ":" · điểm "+scored[p.name]+"/10")+"</li>" /*tuViDuoi181528*/}).join("")+
   "</ul><p><b>Vì sao có điểm này?</b> Điểm mỗi cung là mức tham khảo do thầy tự đặt: sao chính càng sáng điểm càng cao, sao đỡ và sao tốt nâng điểm lên, sao xấu và sao gây vướng kéo điểm xuống, cung không có sao chính thì thầy xem thêm cung đối diện. Thầy làm tròn thành số nguyên từ 3 đến 10, vì đây không phải số đo chính xác, không phải khả năng xảy ra và không phải phán quyết về đời người.</p><p>Con đọc để cân nhắc thôi nhé, thầy không nói chắc điều gì sẽ xảy ra.</p></section>";
  html=(viec1902||tongQuan1902)+motViec1902+"<div id=\"lsAskSlot1902\"></div>" /*tuViThuTu1902: tra loi viec hoi -> mot viec nen lam -> hoi tiep (nut askBtn keo vao slot, gia tren nut) -> mo la so 12 cung*/
-  +"<details id=\"lsMoLaSo1902\"><summary>Mở lá số 12 cung · Chạm để mở đọc, chạm nữa để thu lại</summary>"+head1902+grid1902+toc1902+(viec1902?tongQuan1902:"")+nen1902+young1902+deep1902+"</details>";
+  +(ctx.warn2232?"<section id=\"ls-ranh-2232\" style=\"background:#fff7e0;border:2px solid #d9a94f;border-radius:12px;padding:14px;margin:14px 0\"><p style=\"margin:0 0 10px\"><b>"+esc(ctx.warn2232)+"</b></p>"+(ctx.adj2232?"<button type=\"button\" id=\"lsAdjBtn2232\" style=\"display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px;border-radius:12px;border:2px solid #c9a45c;background:#fff;color:#2b2118;font:inherit;font-size:17px;font-weight:800;cursor:pointer\">"+esc(T2232.adjBtn)+"</button><div id=\"lsAdjOut2232\" aria-live=\"polite\"></div>":"")+"</section>":"")+"<details id=\"lsMoLaSo1902\"><summary>Mở lá số 12 cung · Chạm để mở đọc, chạm nữa để thu lại</summary>"+head1902+grid1902+radarHTML2232(ds,ctx,scored)+toc1902+(viec1902?tongQuan1902:"")+nen1902+young1902+deep1902+"</details>";
  if(askBtn&&out.contains(askBtn))out.parentNode.insertBefore(askBtn,out.nextSibling); /*tuViThuTu1902: cuu nut hoi truoc khi ghi de ket qua*/
  out.innerHTML=dich1458(html);/*kiemKhach1222-1458*/
  dhBoTri1857(out);/*tuViBoTri1857*/
  var slot1902=document.getElementById("lsAskSlot1902");if(slot1902&&askBtn)slot1902.appendChild(askBtn); /*tuViThuTu1902*/
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
  /*kiemKhach0434e: phu luc hien san*/
- out.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
+ out.querySelectorAll("#lsMoLaSo1902 .lsCell[data-palace]").forEach(function(btn){
   btn.addEventListener("click",function(){
    var pl=fc.palaces.find(function(p){return p.name===btn.getAttribute("data-palace")});
    var z=document.getElementById("lsZoom");if(!pl||!z)return;
@@ -6715,7 +6809,22 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
    var an1528=anDiem1528(ctx,pl.name); /*tuViDuoi181528*/ z.innerHTML=dich1458("<h3>"+CON_GIAP[pl.chi]+" "+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+")"+(an1528?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+ /*tuViDuoi181528*/
     esc(an1528?"Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.":(dhSau1310(function(S){return S.palaceDeep(pl,fc,ds,ctx,scored)})||palaceText(pl,fc,ds,ctx))) /*tuViLuanSau1310*/ /*tuViDuoi181528*/+"</p><p><b>Sao trong cung:</b> "+
     pl.stars.map(function(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}).join(", ")+"</p>");/*kiemKhach1222-1458*/
-   z.scrollIntoView({behavior:"smooth",block:"nearest"});});});}
+   z.scrollIntoView({behavior:"smooth",block:"nearest"});});});
+ var _adjBtn2232=document.getElementById("lsAdjBtn2232");
+ if(_adjBtn2232&&ctx.adj2232)_adjBtn2232.addEventListener("click",function(){
+  var host=document.getElementById("lsAdjOut2232");if(!host||host.innerHTML)return;
+  var ads=B.compute({dob:ctx.adj2232.dob,hourChi:ctx.adj2232.hourChi,gender:ctx.adj2232.gender});
+  if(!ads||!ads.fullChart)return;
+  var asc={};ads.fullChart.palaces.forEach(function(pl){asc[pl.name]=score(pl,ads.fullChart,ads.chart.menhChi)});
+  host.innerHTML="<h3>"+esc(T2232.adjTitle)+"</h3><p>"+esc(ctx.adj2232.txt)+"</p>"+dich1458(gridHTML(ads,ctx,"Adj2232"))+radarHTML2232(ads,ctx,asc);
+  host.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
+   btn.addEventListener("click",function(){
+    var pl=ads.fullChart.palaces.find(function(x){return x.name===btn.getAttribute("data-palace")});
+    var z=document.getElementById("lsZoomAdj2232");if(!pl||!z)return;z.hidden=false;
+    var an=anDiem1528(ctx,pl.name);
+    z.innerHTML=dich1458("<h3>"+pl.name+(an?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+asc[pl.name]+"/10, "+label(asc[pl.name]))+"</h3><p>"+esc(an?"Bé còn nhỏ, thầy không xếp hạng phần này cho bé.":palaceText(pl,ads.fullChart,ads,ctx))+"</p>");
+    z.scrollIntoView({behavior:"smooth",block:"nearest"});});});
+  host.scrollIntoView({block:"nearest"});});}
 function lunarToSolar(d,m,y,leap){var base=new Date(y-1,11,1);
  for(var i=0;i<500;i++){var t=new Date(base.getTime()+i*864e5);
   var l=solarToLunar(t.getDate(),t.getMonth()+1,t.getFullYear());
@@ -6805,15 +6914,46 @@ function computeFrom(b){
   return fail("Ngày sinh con ghi không có trên lịch, con kiểm lại ngày, tháng và năm giúp thầy nhé. Thầy chưa lập lá số từ ngày chưa đúng.","day");/*kiemKhach1005 tuViNam1810: khong lap ngay sai*/}
  if(b.tzOffset==null||b.tzOffset==="")/*kiemKhach1647: chua ro mui gio thi chua lap, ke ca tu tai ho so*/
   return fail("Con chưa rõ múi giờ nơi sinh nên thầy chưa lập lá số vội, vì quy đổi sai múi giờ là sai khoảng giờ sinh. Sinh ở Việt Nam thì con chọn múi giờ Việt Nam (UTC+7) ở ô trên rồi lập lại nhé.","tzOffset");
- /* Quy doi mui gio noi sinh ve gio Viet Nam (UTC+7) */
+ /* Quy doi mui gio noi sinh ve gio Viet Nam (UTC+7); chon tinh VN thi gio mat troi thuc tuViP02232 */
  var tzKnown=b.tzOffset!=null&&b.tzOffset!=="";
  var tz=tzKnown?+b.tzOffset:7;
  var vnHour,vnMinute,dayShift=0,exact=b.hour!=null;
- if(exact){
+ var prov2232=(window.DHTL_TUVI_SOLAR&&b.birthProv)?window.DHTL_TUVI_SOLAR.resolve(b.birthProv):null;
+ var solar2232=null,warn2232="",adj2232=null;
+ if(prov2232&&prov2232.side==="nam"&&sol.y===1959&&sol.mo===12&&sol.d===31&&exact&&b.hour===23)
+  return fail(LG2232==="en"?"In the South, 23:00–23:59 on 31/12/1959 did not exist on the clock because clocks jumped to 00:00 on 01/01/1960. Please check the birth time again.":LG2232==="zh"?"南方1959年12月31日23:00–23:59在钟表上不存在，因为时钟直接跳到1960年1月1日00:00。请核对出生时间。":"Ở miền Nam, 23:00–23:59 ngày 31/12/1959 không tồn tại trên đồng hồ vì đồng hồ nhảy thẳng sang 00:00 ngày 01/01/1960. Con kiểm lại giờ sinh giúp thầy nhé.","hourExact");
+ if(prov2232&&exact){
+  solar2232=window.DHTL_TUVI_SOLAR.solar(sol.y,sol.mo,sol.d,b.hour,b.minute||0,prov2232);
+  dayShift=Math.floor(solar2232.total/1440);
+  var remS=solar2232.total-dayShift*1440;
+  vnHour=Math.floor(remS/60);vnMinute=Math.floor(remS%60);
+  var bd2232=window.DHTL_TUVI_SOLAR.boundaryDist(b.hour*60+(b.minute||0));
+  var bdS2232=window.DHTL_TUVI_SOLAR.boundaryDist(((solar2232.total%1440)+1440)%1440);
+  if(Math.min(bd2232.dist,bdS2232.dist)<35){
+   warn2232=T2232.warn+Math.round(Math.min(bd2232.dist,bdS2232.dist))+T2232.warn2;
+   var bnd2232=bdS2232.boundary,other2232=(solar2232.total<bnd2232)?bnd2232+30:bnd2232-30;
+   var oDay2232=Math.floor(other2232/1440),oRem2232=other2232-oDay2232*1440,oHour2232=Math.floor(oRem2232/60);
+   var oDate2232=new Date(sol.y,sol.mo-1,sol.d+oDay2232+(oHour2232>=23?1:0));
+   adj2232={dob:fmtDate(oDate2232),hourChi:chiFromHour(oHour2232),gender:b.gender,
+    txt:(LG2232==="en"?"Neighbouring hour range: ":"Lá kề thuộc khoảng giờ ")+CHI[chiFromHour(oHour2232)-1]+" ("+HOUR_RANGES[chiFromHour(oHour2232)-1]+"), "+fmtDate(oDate2232)+"."};
+  }
+  if(prov2232.side==="nam"&&sol.y===1975&&sol.mo===6&&sol.d===12&&b.hour===23)
+   warn2232=(warn2232?warn2232+" ":"")+(LG2232==="en"?"In the South, 23:00–23:59 on 12/06/1975 occurred twice when clocks went back one hour; the teacher is computing the first occurrence. If the record was the second, true solar time is 60 minutes earlier.":LG2232==="zh"?"南方1975年6月12日23:00–23:59因时钟拨回一小时而出现两次；老师按第一次计算。若记录是第二次，真太阳时早60分钟。":"Ở miền Nam, 23:00–23:59 ngày 12/06/1975 lặp hai lần khi đồng hồ lùi một giờ; thầy đang tính theo lần đầu. Nếu giấy tờ ghi lần sau, giờ mặt trời thực sớm hơn 60 phút.");
+ }else if(exact){
   var total=b.hour*60+(b.minute||0)+(7-tz)*60;
   dayShift=Math.floor(total/1440);
   var rem=total-dayShift*1440;
   vnHour=Math.floor(rem/60);vnMinute=rem%60;
+ }else if(prov2232){/*tuViP02232: khoang gio + hieu chinh mat troi cat ranh thi hoi gio dung*/
+  var _mid2232=window.DHTL_TUVI_SOLAR.solar(sol.y,sol.mo,sol.d,(((b.hourChi-1)*2+23)%24)+1,0,prov2232);
+  var _st2232=((b.hourChi-1)*2+23)%24*60+_mid2232.corr;
+  var _en2232=_st2232+119;
+  if(chiFromHour(((Math.floor(_st2232/60)%24)+24)%24)!==chiFromHour(((Math.floor(_en2232/60)%24)+24)%24))
+   return fail(LG2232==="en"?"The hour range you remember, after true-solar adjustment for the birth province, crosses an hour-range boundary, so the teacher cannot draw one single chart. Enter the exact birth time (hour and minute) above.":LG2232==="zh"?"你记得的时辰范围经出生省份真太阳时校正后跨过时辰交界，老师不能只排一张盘。请在上面填写确切出生时间（时和分）。":"Khoảng giờ sinh con nhớ được, sau khi thầy hiệu chỉnh giờ mặt trời thực theo tỉnh nơi sinh, đi qua ranh đổi khoảng giờ nên thầy chưa lập một lá số duy nhất được. Con ghi giờ sinh đúng (giờ và phút) ở ô trên giúp thầy nhé.","hourExact");
+  solar2232=_mid2232;
+  dayShift=Math.floor(_st2232/1440);
+  var _rem2232=_st2232-dayShift*1440;
+  vnHour=Math.floor(_rem2232/60);vnMinute=0;
  }else{/*kiemKhach1728: quy doi ca khoang gio noi sinh ve gio VN; khoang quy doi roi vao hai khoang gio thi chua lap, khong doan gio*/
   var _st1728=((b.hourChi-1)*2+23)%24*60+(7-tz)*60;
   var _ds1728=Math.floor(_st1728/1440);
@@ -6843,6 +6983,7 @@ function computeFrom(b){
  if(!tzKnown)basis+=" Con chưa cho thầy múi giờ nơi sinh, nên thầy lập theo đúng giờ con ghi, chưa quy đổi sang giờ Việt Nam. Sinh ngoài Việt Nam thì con chọn múi giờ rồi lập lại nhé.";
  else if(tz!==7&&exact)basis+=" Giờ ở nơi sinh theo UTC"+(tz>=0?"+":"")+tz+", thầy đã quy đổi về giờ Việt Nam là "+pad2(vnHour)+":"+pad2(vnMinute)+" ngày "+fmtDate(vnDate)+".";/*kiemKhach1728*/
  else if(tz!==7)basis+=" Khoảng giờ ở nơi sinh theo UTC"+(tz>=0?"+":"")+tz+", thầy đã quy đổi về giờ Việt Nam là khoảng giờ "+CHI[hourChi-1]+" ("+HOUR_RANGES[hourChi-1]+") ngày "+fmtDate(vnDate)+".";/*kiemKhach1728*/
+ else if(prov2232&&solar2232)basis+=solarBasis2232(prov2232,solar2232,exact?(pad2(b.hour)+":"+pad2(b.minute||0)):("khoảng giờ "+CHI[b.hourChi-1]),pad2(vnHour)+":"+pad2(vnMinute))+solarNote2232(solar2232.note);/*tuViP02232*/
  else basis+=" Giờ sinh theo giờ Việt Nam.";
  if(exact&&vnHour>=23)basis+=" Sinh vào 23 giờ nên ngày lập lá số tính sang hôm sau: "+fmtDate(eff)+".";/*kiemKhach1728*/
  else if(!exact&&vnHour===23)basis+=" Khoảng giờ quy đổi bắt đầu từ 23 giờ nên ngày lập lá số tính sang hôm sau: "+fmtDate(eff)+".";/*kiemKhach1728*/
@@ -6851,7 +6992,7 @@ function computeFrom(b){
  if(young)basis+=" "+(subject==="self"?"Con":"Bé")+" năm nay khoảng "+age+" tuổi, còn nhỏ, nên thầy xem sinh hoạt, sở thích và giao tiếp trước, không xếp hạng hôn nhân, tiền bạc và nghề nghiệp.";
  var _vyBasis1939=ds.fullChart&&ds.fullChart.luuNien?ds.fullChart.luuNien.lunarYear:(_vy1408||vnToday1600().y);/*namXem1939: nam xem vao basis+summary de Hoi thay doc dung nam, khong mac dinh nam nay*/
  basis+=" Năm xem hạn: "+_vyBasis1939+(ds.fullChart&&ds.fullChart.luuNien?" ("+ds.fullChart.luuNien.canName+" "+ds.fullChart.luuNien.chiName+", sao lưu của năm này hiện trên lá số)":"")+".";
- var ctx={subject:subject,label:label,age:age,young:young,basis:basis,viec:b.viec||""}; /* khachThuLuan1841 */
+ var ctx={subject:subject,label:label,age:age,young:young,basis:basis,viec:b.viec||"",warn2232:warn2232,adj2232:adj2232};/*tuViP02232*/ /* khachThuLuan1841 */
  renderAll(ds,ctx);
  out.style.display="";shareBox(true);/*kiemKhach0434*/
  if(staleNote)staleNote.hidden=true;
@@ -6866,7 +7007,7 @@ function computeFrom(b){
   subject:subject,label:label,age:age,young:young,
   birth:{day:b.day,month:b.month,year:b.year,calendar:b.calendar||"solar",leap:b.leap?1:0,
    gender:b.gender,hour:exact?b.hour:null,minute:exact?(b.minute||0):null,
-   hourChi:hourChi,birthplace:String(b.birthplace||"").trim(),tzOffset:tzKnown?tz:null},
+   hourChi:hourChi,birthplace:String(b.birthplace||"").trim(),tzOffset:tzKnown?tz:null,birthProv:b.birthProv||""},/*tuViP02232*/
   originalHour:exact?b.hour:null,originalMinute:exact?(b.minute||0):null,originalHourChi:exact?null:b.hourChi,/*kiemKhach1728*/
   vnHour:vnHour,vnMinute:vnMinute,chartDate:fmtDate(eff),basis:basis,summary:summary,
   viec:((b.khongLuuChuyen==null||b.khongLuuChuyen)?"":(b.viec||"")),khongLuuChuyen:(b.khongLuuChuyen==null?true:!!b.khongLuuChuyen),viewYear1408:String(b.viewYear1408||"").trim(),createdAt:Date.now()};/*namXem1939: mac dinh khong-luu khop checkbox form, chu ky khong lech lam an ket qua*//*tuViTon1424: nam xem luu cung la*/ /* khachThuLuan1841 ra6Nhom0515: chon khong luu thi snapshot khong chua chuyen rieng */
@@ -6901,6 +7042,7 @@ function fillForm(b){
  if(form.subject)Array.prototype.forEach.call(form.subject,function(r){r.checked=(r.value===(b.subject||"self"));r.dispatchEvent(new Event("change"));});
  if(form.subjectLabel)form.subjectLabel.value=b.subjectLabel||"";
  if(form.birthplace)form.birthplace.value=b.birthplace||"";
+ if(form.birthProv)form.birthProv.value=b.birthProv||"";/*tuViP02232*/
  if(form.tzOffset)form.tzOffset.value=(b.tzOffset==null?"":String(b.tzOffset));/*kiemKhach1647*/
  if(form.hourExact)form.hourExact.value=(b.hour==null?"":b.hour);
  if(form.minuteExact)form.minuteExact.value=(b.hour==null?"":(b.minute||0));
@@ -6914,7 +7056,7 @@ function fromBirth(b){if(!b||!b.day)return null;
   minute:(b.minute==null||b.minute==="")?0:+b.minute,
   hourChi:(b.hour==null||b.hour==="")?(b.hourChi==null?null:+b.hourChi):chiFromHour(+b.hour),/*kiemKhach1728*/
   gender:b.gender||null,calendar:b.calendar||"solar",leap:!!b.leap,candidates:b.candidates||[],
-  birthplace:b.birthplace||"",tzOffset:("tzOffset" in b?b.tzOffset:7)/*kiemKhach1647: ghi ro chua ro thi giu chua ro, ho so cu thieu truong van VN*/,
+  birthplace:b.birthplace||"",birthProv:b.birthProv||"",tzOffset:("tzOffset" in b?b.tzOffset:7)/*tuViP02232*//*kiemKhach1647: ghi ro chua ro thi giu chua ro, ho so cu thieu truong van VN*/,
   subject:b.subject||"self",subjectLabel:b.subjectLabel||"",viec:"",khongLuuChuyen:true,viewYear1408:b.viewYear1408||(function(){try{return localStorage.getItem("dhtl_tuvi_nam_xem")||""}catch(e){return ""}})()}}/*tuViTon1424 namXem1939*/
 function fromQuery(){if(!q.get("ngay"))return null;
  var hour=q.get("gio")===""||q.get("gio")==null?null:+q.get("gio");
@@ -6944,7 +7086,7 @@ function formData(){
   hour:hour,minute:minRaw===""?0:+minRaw,
   hourChi:hour!=null?chiFromHour(hour):(form.hourChi.value?+form.hourChi.value:null),
   leap:!!(form.leap&&form.leap.checked),candidates:[],
-  birthplace:form.birthplace?String(form.birthplace.value).trim():"",
+  birthplace:form.birthplace?String(form.birthplace.value).trim():"",birthProv:form.birthProv?String(form.birthProv.value):"",/*tuViP02232*/
   tzOffset:form.tzOffset?(form.tzOffset.value===""?null:+form.tzOffset.value):7,
   subject:form.subject?form.subject.value:"self",
   subjectLabel:form.subjectLabel?String(form.subjectLabel.value).trim():"",
@@ -6952,11 +7094,66 @@ function formData(){
   viewYear1408:form.viewYear1408?String(form.viewYear1408.value).trim():"",tuForm1939:true};}/*saoLuu1408 namXem1939*/ /* khachThuLuan1841 ra6Nhom0515 mac dinh khong luu */
 function signature(b){
  return [b.subject,(b.subject==="self"?"":b.subjectLabel)/*kiemKhach1647: nhan cu trong o an khong an la so oan*/,b.day,b.month,b.year,b.calendar,b.leap?1:0,b.gender,
-  b.hour,b.minute,b.hourChi,String(b.birthplace||"").trim(),b.tzOffset,(b.khongLuuChuyen==null||b.khongLuuChuyen)?"":(b.viec||""),(b.khongLuuChuyen==null||b.khongLuuChuyen)?1:0,String(b.viewYear1408||"").trim()].join("|");}/*saoLuu1408 namXem1939*/ /* khachThuLuan1841 ra6Nhom0515 */
+  b.hour,b.minute,b.hourChi,String(b.birthplace||"").trim(),b.tzOffset,b.birthProv||"",/*tuViP02232*/(b.khongLuuChuyen==null||b.khongLuuChuyen)?"":(b.viec||""),(b.khongLuuChuyen==null||b.khongLuuChuyen)?1:0,String(b.viewYear1408||"").trim()].join("|");}/*saoLuu1408 namXem1939*/ /* khachThuLuan1841 ra6Nhom0515 */
 if(form){
  var sel=form.hourChi;
  sel.innerHTML=dich1458("<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){
   return "<option value=\""+(i+1)+"\">Giờ "+c+" ("+HOUR_RANGES[i]+")</option>"}).join(""));/*kiemKhach1222-1458*/
+
+ /*tuViP02232: chon tinh noi sinh 34 moi + 63 cu, la mau hu cau chay may that*/
+ (function(){
+  var S=window.DHTL_TUVI_SOLAR;
+  if(S&&form.birthplace&&!form.birthProv){
+   var lab=document.createElement("label");lab.className="fld";
+   lab.style.cssText="display:flex;margin:10px 0;flex-direction:column;gap:6px;font-weight:600";
+   lab.appendChild(document.createTextNode(T2232.prov));
+   var selP=document.createElement("select");selP.name="birthProv";selP.autocomplete="off";
+   selP.style.cssText="width:100%;box-sizing:border-box;min-height:56px;font-size:17px;padding:10px 12px;margin-top:4px";
+   var o0=document.createElement("option");o0.value="";o0.textContent=T2232.provNone;selP.appendChild(o0);
+   function group(title,items,prefix){
+    var g=document.createElement("optgroup");g.label=title;
+    items.forEach(function(it){var o=document.createElement("option");
+     o.value=prefix+":"+it[0];o.textContent=it[0];g.appendChild(o);});
+    selP.appendChild(g);}
+   group(T2232.provNew,S.NEW34,"new");group(T2232.provOld,S.OLD63,"old");
+   lab.appendChild(selP);
+   var note=document.createElement("span");note.style.cssText="font-weight:400;font-size:15px;line-height:1.55";
+   note.textContent=T2232.provNote;lab.appendChild(note);
+   var anchor=form.birthplace.closest("label")||form.birthplace;
+   anchor.parentNode.insertBefore(lab,anchor.nextSibling);
+   selP.addEventListener("change",function(){
+    var pr=S.resolve(selP.value);
+    if(pr){form.birthplace.value=pr.name;if(form.tzOffset)form.tzOffset.value="7";}
+   });
+  }
+  var sBtn=document.getElementById("sampleBtn"),sPanel=document.getElementById("samplePanel");
+  if(sBtn&&sPanel)sBtn.addEventListener("click",function(){
+   if(sPanel.hidden||document.getElementById("sampleReal2232"))return;
+   var ds=B.compute({dob:"15/08/1990",hourChi:5,gender:"nu"});
+   if(!ds||!ds.fullChart)return;
+   var ctx={subject:"other",label:"người mẫu",age:36,young:false};
+   var sc={};ds.fullChart.palaces.forEach(function(pl){sc[pl.name]=score(pl,ds.fullChart,ds.chart.menhChi)});
+   var sorted=PAL12_2232.slice().sort(function(a,b){return sc[b]-sc[a]});
+   var solarTxt="08:10";
+   if(window.DHTL_TUVI_SOLAR){var pr=window.DHTL_TUVI_SOLAR.resolve("old:Hà Nội");
+    var r=window.DHTL_TUVI_SOLAR.solar(1990,8,15,8,10,pr);
+    var rem=((r.total%1440)+1440)%1440;
+    solarTxt=pad2(Math.floor(rem/60))+":"+pad2(Math.floor(rem%60))+" ("+fmtMin2232(r.lonCorr)+" + "+fmtMin2232(r.eot)+" "+(LG2232==="en"?"minutes":"phút")+")";}
+   var div=document.createElement("div");div.id="sampleReal2232";
+   div.innerHTML="<h3>"+esc(T2232.sampleTitle)+"</h3><p>"+esc(T2232.sampleWho)+"</p><p>"+esc(T2232.sampleSolar)+esc(solarTxt)+".</p>"+
+    dich1458(gridHTML(ds,ctx,"Sample2232"))+radarHTML2232(ds,ctx,sc)+
+    "<p>"+esc(T2232.sampleTop)+"<b>"+sorted.slice(0,3).map(function(n){return palName2232(n)+" ("+sc[n]+"/10)"}).join(", ")+"</b>"+
+    esc(T2232.sampleBot)+"<b>"+sorted.slice(-3).reverse().map(function(n){return palName2232(n)+" ("+sc[n]+"/10)"}).join(", ")+"</b>.</p>"+
+    "<p>"+esc(T2232.sampleNote)+"</p>";
+   sPanel.appendChild(div);
+   div.querySelectorAll(".lsCell[data-palace]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+     var pl=ds.fullChart.palaces.find(function(x){return x.name===btn.getAttribute("data-palace")});
+     var z=document.getElementById("lsZoomSample2232");if(!pl||!z)return;z.hidden=false;
+     z.innerHTML=dich1458("<h3>"+pl.name+" — "+sc[pl.name]+"/10, "+label(sc[pl.name])+"</h3><p>"+esc(palaceText(pl,ds.fullChart,ds,ctx))+"</p>");
+     z.scrollIntoView({behavior:"smooth",block:"nearest"});});});
+  });
+ })();
  /* Doi dau vao sau khi lap: an ket qua cu, an nut hoi, huy lien ket */
  var onEdit=function(){
   if(filling)return;
@@ -6969,7 +7166,7 @@ if(form){
   var snapSig=signature({subject:lastSnapshot.subject,subjectLabel:lastSnapshot.subject==="self"?"":lastSnapshot.label,
    day:snapBirth.day,month:snapBirth.month,year:snapBirth.year,calendar:snapBirth.calendar,leap:snapBirth.leap,
    gender:snapBirth.gender,hour:lastSnapshot.originalHour,minute:lastSnapshot.originalMinute||0,
-   hourChi:snapBirth.hourChi,birthplace:snapBirth.birthplace,tzOffset:snapBirth.tzOffset,viec:lastSnapshot.viec||"",khongLuuChuyen:!!lastSnapshot.khongLuuChuyen,viewYear1408:lastSnapshot.viewYear1408||""});/*tuViTon1424: chung kiem du kien, chinh khong doi khong an la*/ /* khachThuLuan1841 ra6Nhom0515 */
+   hourChi:snapBirth.hourChi,birthplace:snapBirth.birthplace,tzOffset:snapBirth.tzOffset,birthProv:snapBirth.birthProv||"",/*tuViP02232*/viec:lastSnapshot.viec||"",khongLuuChuyen:!!lastSnapshot.khongLuuChuyen,viewYear1408:lastSnapshot.viewYear1408||""});/*tuViTon1424: chung kiem du kien, chinh khong doi khong an la*/ /* khachThuLuan1841 ra6Nhom0515 */
   /* Gio chi trong ban chup la gio sau quy doi; khi so sanh dung gio goc kiemKhach1728 */
   var _origChi1728=lastSnapshot.originalHour!=null?chiFromHour(lastSnapshot.originalHour):(lastSnapshot.originalHourChi!=null?lastSnapshot.originalHourChi:snapBirth.hourChi);
   if(_origChi1728!==snapBirth.hourChi)snapSig=snapSig.replace("|"+snapBirth.hourChi+"|","|"+_origChi1728+"|");
@@ -7034,6 +7231,7 @@ function clearAuto2058(){if(!form)return;filling=true;
  if(form.subject)Array.prototype.forEach.call(form.subject,function(r){r.checked=(r.value==="self");});
  if(form.subjectLabel)form.subjectLabel.value="";
  if(form.birthplace)form.birthplace.value="";
+ if(form.birthProv)form.birthProv.value="";/*tuViP02232*/
  if(form.tzOffset)form.tzOffset.value="7";
  if(form.hourExact)form.hourExact.value="";
  if(form.minuteExact)form.minuteExact.value="";

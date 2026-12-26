@@ -369,18 +369,20 @@ function dhSach95Mat(s){return String(s||"").replace(/\/\*[\s\S]*?\*\//g," ").re
 function dhGiay95Mat(t){
  var seg=String(t||"").split("Việc con đang cân nhắc:").pop();
  var _gq2058=[];var _mq2058;var _rq2058=/"([^"]{8,220})"/g;while((_mq2058=_rq2058.exec(seg))!==null){var _g2058=_mq2058[1].trim();if(/^(bản|giấy|hợp đồng|biên bản|báo giá|bảng|sổ|phiếu|chứng từ|quyết định|thông báo|hóa đơn|hoá đơn|thư|email|đơn|ủy quyền)/i.test(_g2058)){_g2058=_g2058.charAt(0).toLowerCase()+_g2058.slice(1);if(_gq2058.indexOf(_g2058)<0)_gq2058.push(_g2058);}}if(_gq2058.length)return _gq2058.slice(0,3);/*khachThuLuan2058soDienThoai: giay ngoac kep nguyen van*/
- var head="(?:bản xác nhận|bản cam kết|bản thỏa thuận|bản thoả thuận|giấy chứng nhận|giấy đăng ký|giấy công bố|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|hợp đồng|bảng dự toán|bảng kê|bản kê|bảng báo giá|bản báo giá|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
+ var head="(?:bản xác nhận|bản cam kết|bản thỏa thuận|bản thoả thuận|giấy chứng nhận|giấy đăng ký|giấy công bố|giấy phép|giấy hẹn|sổ đỏ|sổ hồng|sổ theo dõi|sổ doanh thu|hợp đồng|bảng dự toán|bảng kê|bản kê|bảng báo giá|bản báo giá|bảng giá|báo giá|biên bản|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|phiếu thu|sổ chi|sổ sách|thư mời|email xác nhận)";
  var re=new RegExp(head+"(?:\\s+(?!(?:và|chưa|đã|thì|rồi|trước|để|kèm|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:[-–][0-9A-Za-zÀ-ỹ]+)*){0,18}(?:\\s+[-–]\\s+(?:(?!(?:và|chưa|đã|thì|rồi|trước|để|ghi|cho|của|còn|sẽ|mà|khi|nên|nhưng)(?:\\s|$|[.,;]))[0-9A-Za-zÀ-ỹ]+(?:[-–][0-9A-Za-zÀ-ỹ]+)*\\s*){1,10})?","gi");/*khachThuLuan1258sdt giay gach noi*//*khachThuLuan0958giay*/
  var out=[],m;
  while((m=re.exec(seg))!==null){
   var g=dhSach95Mat(m[0]).replace(/\s+(?:rồi|trước|để|ghi).*$/,"").trim();/*khachThuLuan1258sdt*/
   g=g.charAt(0).toLowerCase()+g.slice(1);
   if(g.length>3&&out.indexOf(g)<0)out.push(g);
-  if(out.length>=3)break;
+  if(out.length>=5)break;/*khachThuLuan2118nhanTuonggiaycap*/
  }
  var _q0358=[...seg.matchAll(/"([^"]{12,})"/g)].map(function(x){return x[1].trim();}).filter(function(x){return /^(giấy|hợp đồng|biên bản|phiếu|bảng|bản|sổ|quyết định|thông báo|hoá đơn|hóa đơn|chứng từ|thư mời|email)/i.test(x);});/*khachThuLuan0358soDienThoaigiay*/
  if(_q0358.length)out=_q0358.slice(0,3).map(function(x){return x.charAt(0).toLowerCase()+x.slice(1);});
- return out;
+ out=out.filter(function(g){return !/^(giấy phép|giấy chứng nhận|giấy đăng ký|giấy)\s+\d/.test(g);});/*khachThuLuan2118nhanTuonggiayphi*/
+ for(var _i2118=0;_i2118<out.length-1;_i2118++){if(/^sổ /.test(out[_i2118])&&/^hóa đơn|^hoá đơn/.test(out[_i2118+1])){out.splice(_i2118,2,out[_i2118]+" kèm "+out[_i2118+1]);break;}}
+ return out.slice(0,3);
 }
 function dhParse95Mat(story){
  var t=String(story||"");
@@ -405,7 +407,7 @@ function dhParse95Mat(story){
    ||num(/(?:mỗi tháng|một tháng)\s*(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu/)
    ||num(/(?:chia|trả)\s*([\d]+(?:[.,][\d]+)?)\s*triệu\s*(?:\/\s*tháng|một tháng|mỗi tháng)/);
  var huaNhan=/hứa\s*chia|mỗi tháng chia|chia[^.;]*triệu\s*(?:\/|một|mỗi)/.test(s)&&!/hứa\s*trả/.test(s)?"chia":"trả";
- var batDau=(matter.match(/(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];
+ var batDau=(matter.match(/(?:hứa\s*(?:chia|trả)|chia|trả)\s*[\d]+(?:[.,][\d]+)?\s*triệu[^.;]{0,40}?(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||matter.match(/(?:hứa\s*(?:chia|trả))[^.;]{0,60}?(?:kể từ|từ)\s*(?:tháng\s*)?(\d{1,2}\/\d{4})/i)||["",""])[1];/*khachThuLuan2118nhanTuongbatDau*/
  var ben=((matter.match(/(cậu ruột|dì ruột|em chồng|chị chồng|anh chồng|anh vợ|chị vợ|em vợ|chị họ|anh họ|em họ|chị gái|anh trai|em gái|em trai|bạn học cũ|bạn cũ|hàng xóm|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn thân|chị dâu|anh rể|em rể|em dâu|đối tác|sếp cũ|trưởng phòng|đồng nghiệp|người quen|thím|dượng|cậu|mợ|dì|chú|bác)/i)||["","phía bên kia"])[1]).toLowerCase();
  var _tenBen0958=(matter.match(/(?:[Cc]hị họ|[Aa]nh họ|[Ee]m họ|[Cc]hị gái|[Aa]nh trai|[Ee]m gái|[Ee]m trai|[Bb]ạn thân|[Bb]ạn cũ|[Đđ]ồng nghiệp|[Đđ]ối tác|[Hh]àng xóm)(?:\s+của con)?\s+(?:là\s+)?([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+){0,2})\s+(?:rủ|hứa|mời|gọi|góp|đề nghị|ngỏ ý|bàn|kêu gọi)/)||[])[1];if(_tenBen0958&&ben!=="phía bên kia")ben=ben+" "+_tenBen0958;/*khachThuLuan0958sdt ten payer khachThuLuan1318soDienThoaitenBen*/
  var han="",ngayKy0958="";var dates=[...matter.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)];/*khachThuLuan0958han*/
@@ -546,7 +548,7 @@ function dhMatPara95(kind,c,extra){
  if(!feats.length)return null;
  var laChi=kind==="chi";
  var netTxt=feats.map(function(f,i){
-  return "Nét thầy thấy rõ thứ "+["nhất","hai","ba"][i]+" là "+f+".";
+  return "Nét thầy thấy rõ thứ "+(["nhất","hai","ba","tư","năm"][i]||(i+1))+" là "+String(f).replace(/[.\s]+$/,"")+"."/*khachThuLuan2118nhanTuongord*/;
  }).join(" ");
  var moTa=laChi
   ?"thầy nhìn bàn tay trong ảnh con gửi cho việc "+c.viec+" cùng "+ben+". Thầy chỉ đọc nét nhìn thấy được trong ảnh, phần nào mờ thầy không đoán, và ảnh của con chỉ dùng để xem, không lưu lại trên hệ thống."
