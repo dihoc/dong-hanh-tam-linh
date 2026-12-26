@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--xemBienSoXe1240--><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html><!--xemBienSoXe1240--><!--bienSo00402-1927--><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vietnamese licence plate reading — the dot in the plate number — Calm Heart Guidance</title><meta name="description" content="Enter a Vietnamese licence plate. We split the province code, series, the 3 digits before the dot and the 2 after it, and read it on your own device. Free, the plate is never sent anywhere.">
 <link rel="canonical" href="https://lll.vn/en/xem-bien-so-xe">
 <link rel="alternate" hreflang="vi" href="https://lll.vn/xem-bien-so-xe"><link rel="alternate" hreflang="en" href="https://lll.vn/en/xem-bien-so-xe"><link rel="alternate" hreflang="zh-CN" href="https://lll.vn/cn/xem-bien-so-xe"><link rel="alternate" hreflang="x-default" href="https://lll.vn/xem-bien-so-xe">
@@ -15,8 +15,8 @@ main{max-width:760px;margin:0 auto;padding:24px 18px 40px;color:#1c2440!importan
 :focus-visible{outline:3px solid #8a6d1f;outline-offset:2px}
 label{display:block;font-weight:800;margin:6px 0 8px}
 input{width:100%;min-height:64px;font:inherit;font-size:26px;font-weight:800;letter-spacing:1px;text-align:center;text-transform:uppercase;padding:12px;border:2px solid #8a6d1f;border-radius:12px;background:#fffdf6!important;color:#101a3a!important}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:14px;background:#7a1f12!important;color:#fff!important;opacity:1!important;box-shadow:0 2px 8px rgba(0,0,0,.25);border:0;border-radius:12px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-decoration:none;padding:12px}
-.btn2{background:#173831!important}.err{color:#a33e22;font-weight:700;min-height:28px;margin:10px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:14px;background:#5f150b!important;color:#fff!important;opacity:1!important;box-shadow:0 3px 10px rgba(0,0,0,.35);border:2px solid #3d0d06!important;border-radius:12px;font:inherit;font-size:20px;font-weight:900;letter-spacing:.2px;cursor:pointer;text-decoration:none;padding:12px}
+.btn2{background:#0f2e27!important;border-color:#081f1a!important}.err{color:#a33e22;font-weight:700;min-height:28px;margin:10px 0 0}
 .plate{display:flex;align-items:center;justify-content:center;min-height:96px;background:#fff!important;border:4px solid #101a3a;border-radius:14px;font-size:44px;font-weight:900;letter-spacing:2px;color:#101a3a;padding:14px 8px;text-align:center;word-break:break-all}
 table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #e5d9b8;padding:10px;text-align:left}th{background:#fff7e0}
 .note{color:#43564d!important}main .note{color:#43564d!important}.dh-bottomnav{background:#fffdf6!important;color:#173831}.dh-bottomnav a{color:#173831!important}
@@ -27,7 +27,8 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <main id="main"><h1>Read your Vietnamese licence plate</h1><p>A Vietnamese plate with 5 digits is written <strong>3 digits + a dot + 2 digits</strong>: a car plate looks like <strong>51A-123.45</strong>, a motorbike plate like <strong>59-X1 123.45</strong>. The dot only separates the groups so the number is easy to read — it is not a decimal point. Type it with or without the dot, dashes or spaces; we rewrite it in the correct dotted form.</p>
 <section class="card"><form id="plateForm" method="get" action="#plateResult" onsubmit="return false"><!--chanKhach1335-->
 <label for="plateInput">Your licence plate</label>
-<input id="plateInput" name="plate" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45" aria-describedby="plateErr">
+<input id="plateInput" name="plate" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45 or 004.02" aria-describedby="plateErr">
+<p class="note" id="plateHint00402">No province code or series yet? That is fine: enter just the 4–5 digit sequence, for example <strong>004.02</strong> or 1234, and we read the sequence alone, marking what is not provided yet.</p>
 <p class="err" id="plateErr" aria-live="polite"></p>
 <button class="btn" type="submit">Read this plate · Free</button></form>
 <p class="note">Private: the plate is worked out on your device only. It is not sent to a server and not stored. Sharing or asking further only carries a partly hidden plate.</p></section>
@@ -65,11 +66,34 @@ function parsePlate1240(raw){
     if(pasc)ppat.push("ascending");if(pdesc)ppat.push("descending");
     var pev=0;for(var pk=0;pk<pdig.length;pk++)if(+pdig[pk]%2===0)pev++;
     var plast=+pdig[pdig.length-1];
-    return{ok:true,partial1424:true,province:"",series:"",type:"digits",digits:pdig,before:pbefore,after:pafter,
+    return{ok:true,partial1424:true,missingProvince:true,missingSeries:true,province:"",series:"",type:"digits",digits:pdig,before:pbefore,after:pafter,
       four:pfour,display:pfour?pdig:pbefore+"."+pafter,sum:psum,nut:pnut,patterns:ppat,even:pev,
       odd:pdig.length-pev,last:plast,
       elem:{1:"water",6:"water",2:"fire",7:"fire",3:"wood",8:"wood",4:"metal",9:"metal",5:"earth",0:"earth"}[plast],
       masked:pfour?"••"+pdig.slice(2):"•••."+pafter,ambiguous:false};}
+  var qm=s.match(/^(\d{3})-(\d{2})$/)||s.match(/^(\d{2})-(\d{3})\.(\d{2})$/)||s.match(/^(\d{2})-(\d{4,5})$/)||s.match(/^([A-Z]\d?)-(\d{3})\.(\d{2})$/)||s.match(/^([A-Z])-(\d{4,5})$/)||s.match(/^([A-Z])(\d{4,5})$/);
+  if(qm){/*bienSo00402-1927: thieu ma tinh hoac seri thi ghi chua co, khong chan; 004-02 cung nhan*/
+    var qprov="",qseries="",qdig="";
+    if(/^\d{3}-\d{2}$/.test(s)){qdig=qm[1]+qm[2];}
+    else if(/^\d{2}-/.test(s)){qprov=qm[1];qdig=qm[3]?qm[2]+qm[3]:qm[2];}
+    else{qseries=qm[1];qdig=qm[3]?qm[2]+qm[3]:qm[2];}
+    var qfour=qdig.length===4;
+    var qbefore=qfour?qdig:qdig.slice(0,3),qafter=qfour?"":qdig.slice(3);
+    var qshown=qfour?qdig:qbefore+"."+qafter;
+    var qdisp=(qprov?qprov+"-":"")+(qseries?qseries+"-":"")+qshown;
+    var qsum=0;for(var qi=0;qi<qdig.length;qi++)qsum+=+qdig[qi];
+    var qnut=qsum%10;if(qnut===0)qnut=10;
+    var qpat=[];if(/^(\d)\1+$/.test(qdig))qpat.push("repeat");
+    var qasc=true,qdesc=true;
+    for(var qj=1;qj<qdig.length;qj++){if(+qdig[qj]!==+qdig[qj-1]+1)qasc=false;if(+qdig[qj]!==+qdig[qj-1]-1)qdesc=false;}
+    if(qasc)qpat.push("ascending");if(qdesc)qpat.push("descending");
+    var qev=0;for(var qk=0;qk<qdig.length;qk++)if(+qdig[qk]%2===0)qev++;
+    var qlast=+qdig[qdig.length-1];
+    return{ok:true,partial1424:true,missingProvince:!qprov,missingSeries:!qseries,province:qprov,series:qseries,
+      type:"digits",digits:qdig,before:qbefore,after:qafter,four:qfour,display:qdisp,sum:qsum,nut:qnut,
+      patterns:qpat,even:qev,odd:qdig.length-qev,last:qlast,
+      elem:{1:"water",6:"water",2:"fire",7:"fire",3:"wood",8:"wood",4:"metal",9:"metal",5:"earth",0:"earth"}[qlast],
+      masked:(qprov?qprov+"-":"")+(qseries?qseries+"-":"")+(qfour?"••"+qdig.slice(2):"•••."+qafter),ambiguous:false};}
   var m=s.match(/^(\d{2})(-?)([A-Z])(.*)$/);
   if(!m)return{ok:false,err:"format"};
   var province=m[1],dashProv=m[2]==="-",letter=m[3],rest=m[4];
@@ -135,14 +159,14 @@ function reading(r){
  s.push("The last digit is "+r.last+", which in the Hà Đồ five-element scheme belongs to "+EL[r.elem]+" (1–6 Water, 2–7 Fire, 3–8 Wood, 4–9 Metal, 5–0 Earth). That is the basis used here; compare it with your own element for reference.");
  if(Math.abs(r.even-r.odd)<=1)s.push("Even and odd digits are fairly balanced ("+r.even+" even, "+r.odd+" odd), so the number reads smoothly.");
  else w.push("Even and odd digits lean one way ("+r.even+" even, "+r.odd+" odd); on long trips keep regular rests and never drive sleepy.");
- if(r.four)w.push("A 4-digit plate is the older form with no dot; ask the registration office about the correct procedure if you transfer or change plates.");
+ if(r.four&&!r.partial1424)w.push("A 4-digit plate is the older form with no dot; ask the registration office about the correct procedure if you transfer or change plates.");
  f.push("A number this easy to read suits daily commuting, family trips and work where others must remember your plate to reach you.");
  f.push("For business use its best point is being unmistakable over the phone; whether things go well rests on keeping your word and driving safely.");
  return{strong:s,watch:w.length?w:["Nothing in this number calls for worry. Keep your vehicle papers complete and slow down in heavy traffic."],fit:f,
  now:"One thing to do now: photograph the plate together with the registration paper, and check the inspection and insurance dates, so every trip feels calmer."};
 }
 
-var LBL={"prov": "Province code (first 2 digits)", "series": "Series", "before": "Group before the dot (3 digits)", "after": "Group after the dot (2 digits)", "whole": "Whole digit run", "sum": "Sum of the digits", "nut": "Digit total (nút)", "car": "Car", "moto": "Motorbike", "four": "This is a 4-digit plate (the older form), so it has no dot.", "err": "That is not a Vietnamese plate format yet. For example a car 51A-123.45, a motorbike 59-X1 123.45, or an older 4-digit plate 51A-1234. Please check the 2-digit province code, the letter series and the 4–5 digits. Nothing is charged for this try.", "copied": "Copied, with the plate partly hidden."};
+var LBL={"prov": "Province code (first 2 digits)", "series": "Series", "before": "Group before the dot (3 digits)", "after": "Group after the dot (2 digits)", "whole": "Whole digit run", "sum": "Sum of the digits", "nut": "Digit total (nút)", "car": "Car", "moto": "Motorbike", "four": "This is a 4-digit plate (the older form), so it has no dot.", "err": "That format is not right yet. For example 51A-123.45, 59-X1 123.45, or just a 4–5 digit sequence such as 004.02. A missing province code or series is fine — we mark it not provided yet and read the sequence. Please just check the digits; nothing is charged for this try.", "copied": "Copied, with the plate partly hidden."};
 var lastMasked="",lastText="";
 function paras(el,arr){el.innerHTML="";arr.forEach(function(t){var p=document.createElement("p");p.textContent=t;el.appendChild(p);});}
 document.getElementById("plateForm").addEventListener("submit",function(e){
@@ -163,8 +187,8 @@ document.getElementById("plateForm").addEventListener("submit",function(e){
   window.__plateType1424=null;}
  err.textContent="";box.hidden=false;
  document.getElementById("plateShown").textContent=r.display;
- document.getElementById("plateKind").textContent=(r.partial1424?"Digit sequence · No province code or series yet, so this reading is for the digit sequence alone.":r.type==="moto"?LBL.moto:LBL.car)+(r.four?" · "+LBL.four:"");
- var rows=r.partial1424?[]:[[LBL.prov,r.province],[LBL.series,r.series]];
+ document.getElementById("plateKind").textContent=(r.partial1424?(!r.province&&!r.series?"Digit sequence · No province code or series yet, so this reading is for the digit sequence alone.":!r.province?"No province code yet; this reading covers the series and digit sequence.":"No series yet; this reading covers the province code and digit sequence."):r.type==="moto"?LBL.moto:LBL.car)+(r.four&&!r.partial1424?" · "+LBL.four:"");
+ var rows=[[LBL.prov,r.province||"Not provided yet"],[LBL.series,r.series||"Not provided yet"]];
  if(!r.four)rows.push([LBL.before,r.before],[LBL.after,r.after]);
  rows.push([LBL.whole,r.digits],[LBL.sum,String(r.sum)],[LBL.nut,String(r.nut)]);
  var tb=document.getElementById("plateTable");tb.innerHTML="";

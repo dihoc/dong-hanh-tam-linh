@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--xemBienSoXe1240--><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html><!--xemBienSoXe1240--><!--bienSo00402-1927--><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>越南车牌解读 — 车牌号里的圆点 — 同行心灵</title><meta name="description" content="输入越南车牌，我们拆分省份代码、字母系列、圆点前的3位数字和圆点后的2位数字，直接在您的设备上解读。免费，车牌不会发送到任何地方。">
 <link rel="canonical" href="https://lll.vn/cn/xem-bien-so-xe">
 <link rel="alternate" hreflang="vi" href="https://lll.vn/xem-bien-so-xe"><link rel="alternate" hreflang="en" href="https://lll.vn/en/xem-bien-so-xe"><link rel="alternate" hreflang="zh-CN" href="https://lll.vn/cn/xem-bien-so-xe"><link rel="alternate" hreflang="x-default" href="https://lll.vn/xem-bien-so-xe">
@@ -15,8 +15,8 @@ main{max-width:760px;margin:0 auto;padding:24px 18px 40px;color:#1c2440!importan
 :focus-visible{outline:3px solid #8a6d1f;outline-offset:2px}
 label{display:block;font-weight:800;margin:6px 0 8px}
 input{width:100%;min-height:64px;font:inherit;font-size:26px;font-weight:800;letter-spacing:1px;text-align:center;text-transform:uppercase;padding:12px;border:2px solid #8a6d1f;border-radius:12px;background:#fffdf6!important;color:#101a3a!important}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:14px;background:#7a1f12!important;color:#fff!important;opacity:1!important;box-shadow:0 2px 8px rgba(0,0,0,.25);border:0;border-radius:12px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-decoration:none;padding:12px}
-.btn2{background:#173831!important}.err{color:#a33e22;font-weight:700;min-height:28px;margin:10px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:14px;background:#5f150b!important;color:#fff!important;opacity:1!important;box-shadow:0 3px 10px rgba(0,0,0,.35);border:2px solid #3d0d06!important;border-radius:12px;font:inherit;font-size:20px;font-weight:900;letter-spacing:.2px;cursor:pointer;text-decoration:none;padding:12px}
+.btn2{background:#0f2e27!important;border-color:#081f1a!important}.err{color:#a33e22;font-weight:700;min-height:28px;margin:10px 0 0}
 .plate{display:flex;align-items:center;justify-content:center;min-height:96px;background:#fff!important;border:4px solid #101a3a;border-radius:14px;font-size:44px;font-weight:900;letter-spacing:2px;color:#101a3a;padding:14px 8px;text-align:center;word-break:break-all}
 table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #e5d9b8;padding:10px;text-align:left}th{background:#fff7e0}
 .note{color:#43564d!important}main .note{color:#43564d!important}.dh-bottomnav{background:#fffdf6!important;color:#173831}.dh-bottomnav a{color:#173831!important}
@@ -27,7 +27,8 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <main id="main"><h1>解读您的越南车牌</h1><p>越南5位数字车牌写作<strong>3位数字 + 圆点 + 2位数字</strong>：汽车牌如 <strong>51A-123.45</strong>，摩托车牌如 <strong>59-X1 123.45</strong>。这个圆点只是分隔数字组、方便朗读，不是小数点。输入时有无圆点、横线或空格都可以，我们会改写成正确的带点形式。</p>
 <section class="card"><form id="plateForm" method="get" action="#plateResult" onsubmit="return false"><!--chanKhach1335-->
 <label for="plateInput">您的车牌号</label>
-<input id="plateInput" name="plate" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45" aria-describedby="plateErr">
+<input id="plateInput" name="plate" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45 或 004.02" aria-describedby="plateErr">
+<p class="note" id="plateHint00402">尚未提供省份代码或系列也没关系：只输入4–5位数字串即可，例如 <strong>004.02</strong> 或 1234，我们先只论这一串数字，并标明尚未提供的部分。</p>
 <p class="err" id="plateErr" aria-live="polite"></p>
 <button class="btn" type="submit">解读这个车牌 · 免费</button></form>
 <p class="note">隐私：车牌只在您的设备上计算，不发送到服务器，也不保存。分享或进一步询问时只附带部分遮挡的车牌。</p></section>
@@ -65,11 +66,34 @@ function parsePlate1240(raw){
     if(pasc)ppat.push("ascending");if(pdesc)ppat.push("descending");
     var pev=0;for(var pk=0;pk<pdig.length;pk++)if(+pdig[pk]%2===0)pev++;
     var plast=+pdig[pdig.length-1];
-    return{ok:true,partial1424:true,province:"",series:"",type:"digits",digits:pdig,before:pbefore,after:pafter,
+    return{ok:true,partial1424:true,missingProvince:true,missingSeries:true,province:"",series:"",type:"digits",digits:pdig,before:pbefore,after:pafter,
       four:pfour,display:pfour?pdig:pbefore+"."+pafter,sum:psum,nut:pnut,patterns:ppat,even:pev,
       odd:pdig.length-pev,last:plast,
       elem:{1:"water",6:"water",2:"fire",7:"fire",3:"wood",8:"wood",4:"metal",9:"metal",5:"earth",0:"earth"}[plast],
       masked:pfour?"••"+pdig.slice(2):"•••."+pafter,ambiguous:false};}
+  var qm=s.match(/^(\d{3})-(\d{2})$/)||s.match(/^(\d{2})-(\d{3})\.(\d{2})$/)||s.match(/^(\d{2})-(\d{4,5})$/)||s.match(/^([A-Z]\d?)-(\d{3})\.(\d{2})$/)||s.match(/^([A-Z])-(\d{4,5})$/)||s.match(/^([A-Z])(\d{4,5})$/);
+  if(qm){/*bienSo00402-1927: thieu ma tinh hoac seri thi ghi chua co, khong chan; 004-02 cung nhan*/
+    var qprov="",qseries="",qdig="";
+    if(/^\d{3}-\d{2}$/.test(s)){qdig=qm[1]+qm[2];}
+    else if(/^\d{2}-/.test(s)){qprov=qm[1];qdig=qm[3]?qm[2]+qm[3]:qm[2];}
+    else{qseries=qm[1];qdig=qm[3]?qm[2]+qm[3]:qm[2];}
+    var qfour=qdig.length===4;
+    var qbefore=qfour?qdig:qdig.slice(0,3),qafter=qfour?"":qdig.slice(3);
+    var qshown=qfour?qdig:qbefore+"."+qafter;
+    var qdisp=(qprov?qprov+"-":"")+(qseries?qseries+"-":"")+qshown;
+    var qsum=0;for(var qi=0;qi<qdig.length;qi++)qsum+=+qdig[qi];
+    var qnut=qsum%10;if(qnut===0)qnut=10;
+    var qpat=[];if(/^(\d)\1+$/.test(qdig))qpat.push("repeat");
+    var qasc=true,qdesc=true;
+    for(var qj=1;qj<qdig.length;qj++){if(+qdig[qj]!==+qdig[qj-1]+1)qasc=false;if(+qdig[qj]!==+qdig[qj-1]-1)qdesc=false;}
+    if(qasc)qpat.push("ascending");if(qdesc)qpat.push("descending");
+    var qev=0;for(var qk=0;qk<qdig.length;qk++)if(+qdig[qk]%2===0)qev++;
+    var qlast=+qdig[qdig.length-1];
+    return{ok:true,partial1424:true,missingProvince:!qprov,missingSeries:!qseries,province:qprov,series:qseries,
+      type:"digits",digits:qdig,before:qbefore,after:qafter,four:qfour,display:qdisp,sum:qsum,nut:qnut,
+      patterns:qpat,even:qev,odd:qdig.length-qev,last:qlast,
+      elem:{1:"water",6:"water",2:"fire",7:"fire",3:"wood",8:"wood",4:"metal",9:"metal",5:"earth",0:"earth"}[qlast],
+      masked:(qprov?qprov+"-":"")+(qseries?qseries+"-":"")+(qfour?"••"+qdig.slice(2):"•••."+qafter),ambiguous:false};}
   var m=s.match(/^(\d{2})(-?)([A-Z])(.*)$/);
   if(!m)return{ok:false,err:"format"};
   var province=m[1],dashProv=m[2]==="-",letter=m[3],rest=m[4];
@@ -135,14 +159,14 @@ function reading(r){
  s.push("末位数字是 "+r.last+"，按河图五行属"+EL[r.elem]+"（1–6水、2–7火、3–8木、4–9金、5–0土）。这是这里所用的依据，可与您自己的命局五行对照参考。");
  if(Math.abs(r.even-r.odd)<=1)s.push("奇偶数字较均衡（"+r.even+"个偶数、"+r.odd+"个奇数），读起来顺畅。");
  else w.push("奇偶数字偏向一侧（"+r.even+"个偶数、"+r.odd+"个奇数）；长途时请规律休息，不要疲劳驾驶。");
- if(r.four)w.push("4位牌是旧式、没有圆点；过户或换牌时请向登记机关询问正确流程。");
+ if(r.four&&!r.partial1424)w.push("4位牌是旧式、没有圆点；过户或换牌时请向登记机关询问正确流程。");
  f.push("这样好读的号码适合日常通勤、家庭出行，以及需要别人记住车牌联系您的工作。");
  f.push("用于生意时，它最大的好处是电话里不容易听错；顺利与否取决于守信和安全驾驶。");
  return{strong:s,watch:w.length?w:["这串数字没有值得担忧之处。证件带齐，车多时放慢速度即可。"],fit:f,
  now:"现在可以做的一件事：把车牌和登记证一起拍照存入手机，核对年检和保险日期，出行更安心。"};
 }
 
-var LBL={"prov": "省份代码（前2位）", "series": "字母系列", "before": "圆点前一组（3位）", "after": "圆点后一组（2位）", "whole": "整串数字", "sum": "数字总和", "nut": "数字总点（nút）", "car": "汽车", "moto": "摩托车", "four": "这是4位数字车牌（旧式），所以没有圆点。", "err": "这还不是越南车牌的格式。例如汽车 51A-123.45、摩托车 59-X1 123.45，或旧式4位牌 51A-1234。请检查2位省份代码、字母系列和4–5位数字。本次不扣点数。", "copied": "已复制，车牌已部分遮挡。"};
+var LBL={"prov": "省份代码（前2位）", "series": "字母系列", "before": "圆点前一组（3位）", "after": "圆点后一组（2位）", "whole": "整串数字", "sum": "数字总和", "nut": "数字总点（nút）", "car": "汽车", "moto": "摩托车", "four": "这是4位数字车牌（旧式），所以没有圆点。", "err": "这个格式还不对。例如 51A-123.45、59-X1 123.45，或只输入4–5位数字串如 004.02。缺少省份代码或系列没关系，我们会标明尚未提供并解读数字串；请只检查数字，本次不扣点数。", "copied": "已复制，车牌已部分遮挡。"};
 var lastMasked="",lastText="";
 function paras(el,arr){el.innerHTML="";arr.forEach(function(t){var p=document.createElement("p");p.textContent=t;el.appendChild(p);});}
 document.getElementById("plateForm").addEventListener("submit",function(e){
@@ -163,8 +187,8 @@ document.getElementById("plateForm").addEventListener("submit",function(e){
   window.__plateType1424=null;}
  err.textContent="";box.hidden=false;
  document.getElementById("plateShown").textContent=r.display;
- document.getElementById("plateKind").textContent=(r.partial1424?"数字串 · 尚未提供省份代码和系列，先只论这一串数字。":r.type==="moto"?LBL.moto:LBL.car)+(r.four?" · "+LBL.four:"");
- var rows=r.partial1424?[]:[[LBL.prov,r.province],[LBL.series,r.series]];
+ document.getElementById("plateKind").textContent=(r.partial1424?(!r.province&&!r.series?"数字串 · 尚未提供省份代码和系列，先只论这一串数字。":!r.province?"尚未提供省份代码，先论系列和这一串数字。":"尚未提供系列，先论省份代码和这一串数字。"):r.type==="moto"?LBL.moto:LBL.car)+(r.four&&!r.partial1424?" · "+LBL.four:"");
+ var rows=[[LBL.prov,r.province||"尚未提供"],[LBL.series,r.series||"尚未提供"]];
  if(!r.four)rows.push([LBL.before,r.before],[LBL.after,r.after]);
  rows.push([LBL.whole,r.digits],[LBL.sum,String(r.sum)],[LBL.nut,String(r.nut)]);
  var tb=document.getElementById("plateTable");tb.innerHTML="";
