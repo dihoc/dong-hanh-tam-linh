@@ -1027,6 +1027,7 @@
      giong server Thai Son nam mien Nam, loi thi bao that, CAM giong may du phong*/
   function dhAudioSegs1406(src){
     var c=src.cloneNode(true);
+    if(src.id==="log"){var _pick1932=dhTurnPdf2209(c).pick;if(!_pick1932)return[];c.querySelectorAll(".msg").forEach(function(m){if(m!==_pick1932)m.remove();});}/*audioKhan1932: Hoi thay chi luan hien tai, khong cho/luan cu/chao*/
     c.querySelectorAll("script,style,nav,header,footer,form,button,input,select,textarea,label,canvas,video,table,.dhShare,[data-dh-share],#samplePanel,.msg.user,.msg.old,[id$='FuBox'],a[href*='diem']").forEach(function(e){e.remove();});
     var blocks=[];
     c.querySelectorAll("h2,h3,h4,p,li,summary").forEach(function(e){
@@ -1169,7 +1170,7 @@
         .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");state.blobs[i]=b;return b;});}
     function playSeg(i){
       if(state.cancelled)return;
-      if(i>=segs.length){state.done1406=true;btn.removeAttribute("data-playing1406");btn.textContent=T.btn;say(T.done);progress(segs.length,0);showDown();if(state.player1424)state.player1424.bar.remove();dhAudioState1406=null;return;}
+      if(i>=segs.length){state.done1406=true;btn.removeAttribute("data-playing1406");btn.textContent=T.btn;say(T.done);progress(segs.length,0);showDown();if(state.player1424)state.player1424.bar.remove();if(dhAudioState1406===state)dhAudioState1406=null;return;}/*audioKhan1932*/
       state.idx=i;progress(i,0);var gen1927=++state.gen1927;/*audioKhan1927*/
       fetchSeg(i).then(function(blob){
         if(state.cancelled||gen1927!==state.gen1927)return;
@@ -1177,15 +1178,15 @@
         if(i+1<segs.length)fetchSeg(i+1,true).catch(function(){});
         var url=URL.createObjectURL(blob);
         var audio=new Audio(url);state.audio=audio;
-        audio.onloadedmetadata=function(){if(audio.duration&&isFinite(audio.duration))state.dur1424[i]=audio.duration;
+        audio.onloadedmetadata=function(){if(state.cancelled||gen1927!==state.gen1927||state.audio!==audio)return;if(audio.duration&&isFinite(audio.duration))state.dur1424[i]=audio.duration;
           if(state.seekOff1424){try{audio.currentTime=Math.min(state.seekOff1424,Math.max(0,audio.duration-0.2));}catch(e){}state.seekOff1424=0;}};/*tuViTon1424*/
-        audio.ontimeupdate=function(){if(audio.duration)progress(i,audio.currentTime/audio.duration);};
+        audio.ontimeupdate=function(){if(!state.cancelled&&gen1927===state.gen1927&&state.audio===audio&&audio.duration)progress(i,audio.currentTime/audio.duration);};/*audioKhan1932*/
         audio.onended=function(){URL.revokeObjectURL(url);if(!state.cancelled&&gen1927===state.gen1927)playSeg(i+1);};
         audio.onerror=function(){URL.revokeObjectURL(url);if(gen1927===state.gen1927)fail();};/*audioKhan1927*/
-        var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){btn.textContent=T.resume;});
+        var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){if(!state.cancelled&&gen1927===state.gen1927&&dhAudioState1406===state)btn.textContent=T.resume;});/*audioKhan1932: play reject cu muon khong doi nhan nut moi*/
         say(T.making+(i+1)+T.of+segs.length);
       }).catch(function(){if(!state.cancelled&&gen1927===state.gen1927)fail();});}
-    function fail(){state.cancelled=true;state.gen1927++;state.ctrls1927.forEach(function(c){try{c.abort();}catch(e){}});if(state.player1424&&state.player1424.bar)state.player1424.bar.remove();btn.removeAttribute("data-playing1406");btn.textContent=T.btn;say(T.fail);if(dhAudioState1406===state)dhAudioState1406=null;}/*audioKhan1927: loi thi go thanh, X khong chet*/
+    function fail(){if(dhAudioState1406!==state)return;/*audioKhan1932: loi cu muon khong dung phien moi*/state.cancelled=true;state.gen1927++;state.ctrls1927.forEach(function(c){try{c.abort();}catch(e){}});if(state.player1424&&state.player1424.bar)state.player1424.bar.remove();btn.removeAttribute("data-playing1406");btn.textContent=T.btn;say(T.fail);if(dhAudioState1406===state)dhAudioState1406=null;}/*audioKhan1927: loi thi go thanh, X khong chet*/
     function showDown(){
       if(!box||box.querySelector("[data-dh-audio-down1406]"))return;
       var d=document.createElement("button");d.type="button";d.setAttribute("data-dh-audio-down1406","");
@@ -1214,7 +1215,8 @@
     var src=dhReadingEl2130();
     var old=document.querySelector("[data-dh-audio-top1424]");
     if(!src){dhAudioCancel1424();if(old)old.remove();dhAudioHash1424="";return;}/*audioKhan1927*/
-    var h=(src.textContent||"").replace(/\s+/g," ").trim();
+    var _hsrc1932=src;if(src.id==="log"){var _pk1932=dhTurnPdf2209(src).pick;if(_pk1932)_hsrc1932=_pk1932;}/*audioKhan1932: hash tren pick*/
+    var h=(_hsrc1932.textContent||"").replace(/\s+/g," ").trim();
     var hash=dhAudioHash1927(h);/*audioKhan1927: hash toan van, doi giua luan cung huy*/
     if(hash!==dhAudioHash1424){if(dhAudioHash1424)dhAudioCancel1424();dhAudioHash1424=hash;}
     if(old&&old.nextSibling===src)return;
