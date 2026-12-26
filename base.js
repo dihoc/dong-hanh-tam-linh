@@ -312,7 +312,7 @@ function buildChart(ds,when){
  var lunarAge=ds.chart.lunarAge;
  var tieuVan=null;
  if(ds.profile.gender){
-  var tvStart=[8,5,2,11,8,5,2,11,8,5,2,11][((ds.pillars.raw.year.chi%12)+12)%12]; /* khachThuLuan1900: tieu han khoi theo tam hop chi nam sinh, khop tieuHanAges */
+  var tvStart=[10,7,4,1,10,7,4,1,10,7,4,1][((ds.pillars.raw.year.chi%12)+12)%12]; /* khachThuLuan1900: tieu han khoi theo tam hop chi nam sinh, khop tieuHanAges */
   var tvChi=((tvStart+(ds.profile.gender==="nam"?lunarAge-1:-(lunarAge-1)))%12+12)%12;
   tieuVan={chiName:CHI[tvChi],palace:PALACES[palaceIndexAtChi(menh,tvChi)],
    plain:PALACE_PLAIN[palaceIndexAtChi(menh,tvChi)]}}
@@ -329,8 +329,11 @@ function buildChart(ds,when){
    .map(function(x){return x.name})}}
  return{version:3,ziweiChi:zw,ziweiChiName:CHI[zw],palaces:palaces,daiVans:daiVans,
   hoa:hoa,locTonChiName:CHI[locTon],
-  luuNien:Object.assign(luuNode(luuChi,"năm nay"),{lunarYear:nowLun.year,
+  luuNien:Object.assign(luuNode(luuChi,"năm nay"),{lunarYear:nowLun.year,can:luuCan,chi:luuChi,
+   canName:CAN[luuCan],chiName:CHI[luuChi],
    hoa:luuHoa,locTonChiName:CHI[luuLoc]}),
+  luuStars:luuStars1408(luuCan,luuChi).map(function(x){return{name:x.name,chi:x.chi,chiName:CHI[x.chi],
+   palace:PALACES[palaceIndexAtChi(menh,x.chi)],plain:PALACE_PLAIN[palaceIndexAtChi(menh,x.chi)]}}),/*saoLuu1408*/
   tieuVan:tieuVan,
   luuNguyet:luuNode(luuNguyetChi,"tháng này"),
   luuNhat:luuNode(luuNhatChi,"hôm nay"),
@@ -340,6 +343,31 @@ function buildChart(ds,when){
 var NAP_AM_NAME=["Hải Trung Kim","Lư Trung Hoả","Đại Lâm Mộc","Lộ Bàng Thổ","Kiếm Phong Kim","Sơn Đầu Hoả","Giản Hạ Thuỷ","Thành Đầu Thổ","Bạch Lạp Kim","Dương Liễu Mộc","Tuyền Trung Thuỷ","Ốc Thượng Thổ","Tích Lịch Hoả","Tùng Bách Mộc","Trường Lưu Thuỷ","Sa Trung Kim","Sơn Hạ Hoả","Bình Địa Mộc","Bích Thượng Thổ","Kim Bạch Kim","Phú Đăng Hoả","Thiên Hà Thuỷ","Đại Dịch Thổ","Thoa Xuyến Kim","Tang Đố Mộc","Đại Khê Thuỷ","Sa Trung Thổ","Thiên Thượng Hoả","Thạch Lựu Mộc","Đại Hải Thuỷ"];
 var CUC_NAME={"Thuỷ":"Thuỷ nhị cục","Mộc":"Mộc tam cục","Kim":"Kim tứ cục","Thổ":"Thổ ngũ cục","Hoả":"Hoả lục cục"};
 function napAmName(p){return NAP_AM_NAME[Math.floor(sexagenaryIndex(p)/2)]}
+/*mauNguHanh1408: mau sao theo ngu hanh (hoc phuong phap tuvichanco, tu chon ma mau
+   tuong phan >=4.5 tren nen kem #fffdf4). Di ban ghi ro: Liem Trinh Hoa (mot so sach Moc),
+   Tham Lang Moc (di Thuy), Cu Mon Thuy (di Moc/Tho), Thien Tuong Thuy (di Moc),
+   Thien Luong Moc (di Tho), That Sat Kim (di Hoa), Pha Quan Thuy. */
+var STAR_EL1408={"Tử Vi":"Thổ","Thiên Cơ":"Mộc","Thái Dương":"Hoả","Vũ Khúc":"Kim","Thiên Đồng":"Thuỷ","Liêm Trinh":"Hoả","Thiên Phủ":"Thổ","Thái Âm":"Thuỷ","Tham Lang":"Mộc","Cự Môn":"Thuỷ","Thiên Tướng":"Thuỷ","Thiên Lương":"Mộc","Thất Sát":"Kim","Phá Quân":"Thuỷ",
+"Lộc Tồn":"Thổ","Kình Dương":"Kim","Đà La":"Kim","Hỏa Tinh":"Hoả","Linh Tinh":"Hoả","Địa Không":"Hoả","Địa Kiếp":"Hoả","Kiếp Sát":"Hoả","Tả Phù":"Thổ","Hữu Bật":"Thuỷ","Văn Xương":"Kim","Văn Khúc":"Thuỷ","Thiên Khôi":"Hoả","Thiên Việt":"Hoả","Thiên Mã":"Hoả","Đào Hoa":"Mộc","Hồng Loan":"Thuỷ","Thiên Hỷ":"Thuỷ","Long Trì":"Thuỷ","Phượng Các":"Mộc","Tam Thai":"Thổ","Bát Tọa":"Mộc","Cô Thần":"Hoả","Quả Tú":"Thổ","Phá Toái":"Kim",
+"Thái Tuế":"Hoả","Thiếu Dương":"Hoả","Tang Môn":"Mộc","Thiếu Âm":"Thuỷ","Quan Phù":"Hoả","Tử Phù":"Kim","Tuế Phá":"Hoả","Long Đức":"Thuỷ","Bạch Hổ":"Kim","Phúc Đức":"Thổ","Điếu Khách":"Hoả","Trực Phù":"Kim",
+"Trường Sinh":"Mộc","Mộc Dục":"Thuỷ","Quan Đới":"Kim","Lâm Quan":"Kim","Đế Vượng":"Hoả","Suy":"Thuỷ","Bệnh":"Hoả","Tử":"Thuỷ","Mộ":"Thổ","Tuyệt":"Kim","Thai":"Thổ","Dưỡng":"Mộc",
+"Bác Sĩ":"Thuỷ","Lực Sĩ":"Hoả","Thanh Long":"Thuỷ","Tiểu Hao":"Hoả","Tướng Quân":"Mộc","Tấu Thư":"Kim","Phi Liêm":"Hoả","Hỷ Thần":"Hoả","Bệnh Phù":"Thổ","Đại Hao":"Hoả","Phục Binh":"Hoả","Quan Phủ":"Hoả",
+"Thiên Khốc":"Kim","Thiên Hư":"Thuỷ"};
+var EL_COLOR1408={"Mộc":"#1B6B2A","Hoả":"#B3261E","Thổ":"#8A5A00","Kim":"#555555","Thuỷ":"#123A6B"};
+function starColor1408(name){var el=STAR_EL1408[name];return el?EL_COLOR1408[el]:"#333333"}
+/*saoLuu1408: cuu bo sao luu nien + tu hoa luu theo can/chi nam xem.
+   Thai Tue tai chi nam; Tang Mon Tu +2; Bach Ho xung Tang; Thien Khoc tu Ngo khoi Ty nghich,
+   Thien Hu thuan; Loc Ton theo can nam, Kinh +1 Da -1; Thien Ma theo tam hop chi nam. */
+function luuStars1408(luuCan,luuChi){
+ var loc=[2,3,5,6,5,6,8,9,11,0][luuCan];
+ var ma=[2,11,8,5][luuChi%4===2?0:luuChi%4===0?1:luuChi%4===1?2:3];
+ /* tam hop: Than/Ty/Thin(8,0,4)->Dan2; Dan/Ngo/Tuat(2,6,10)->Than8; Ty/Dau/Suu(5,9,1)->Hoi11; Hoi/Mao/Mui(11,3,7)->Ty5 */
+ ma={8:2,0:2,4:2,2:8,6:8,10:8,5:11,9:11,1:11,11:5,3:5,7:5}[luuChi];
+ var khoc=((6-luuChi)%12+12)%12, hu=(6+luuChi)%12;
+ return[{name:"Thái Tuế",chi:luuChi},{name:"Tang Môn",chi:(luuChi+2)%12},
+  {name:"Bạch Hổ",chi:(luuChi+8)%12},{name:"Thiên Khốc",chi:khoc},{name:"Thiên Hư",chi:hu},
+  {name:"Lộc Tồn",chi:loc},{name:"Kình Dương",chi:(loc+1)%12},{name:"Đà La",chi:(loc+11)%12},
+  {name:"Thiên Mã",chi:ma}];}
 function chartGridHTML(ds){
  if(!ds||!ds.fullChart)return "";
  var fc=ds.fullChart,byChi={};
@@ -359,15 +387,20 @@ function chartGridHTML(ds){
   "<div>Chủ Mệnh: "+CHU_MENH[ds.chart.menhChi]+" · Chủ Thân: "+CHU_THAN[ds.pillars.raw.year.chi]+"</div>"+
   (thanPl?"<div>Thân cư "+thanPl.name+"</div>":"")+
   (laiNhan?"<div>Lai nhân cung: "+laiNhan.name+"</div>":"")+
-  "<div>Năm xem: "+fc.luuNien.lunarYear+" · Tuổi âm: "+ds.chart.lunarAge+"</div></div>";
+  "<div>Năm xem: "+fc.luuNien.lunarYear+" ("+fc.luuNien.canName+" "+fc.luuNien.chiName+") · Tuổi âm: "+ds.chart.lunarAge+"</div></div>";/*saoLuu1408*/
  function cell(chi){
   var pl=byChi[chi];if(!pl)return "<div class=\"lsCell\"></div>";
   var main=pl.stars.filter(function(x){return x.kind==="main"});
   var aux=pl.stars.filter(function(x){return x.kind!=="main"});
   return "<div class=\"lsCell"+(pl.name==="Mệnh"?" lsMenh":"")+"\">"+
    "<div class=\"lsHead\"><span>"+CAN[pl.can]+"."+pl.chiName+"</span><b>"+pl.name.toUpperCase()+(pl.isThan?" <i>THÂN</i>":"")+"</b><span>"+(dvAge[chi]!=null?dvAge[chi]:"")+"</span></div>"+
-   main.map(function(st){return "<div class=\"lsMain\">"+esc(st.name)+(st.bright?"("+st.bright+")":"")+(st.hoa?" <em>("+esc(st.hoa)+")</em>":"")+"</div>"}).join("")+
-   aux.map(function(st){return "<div class=\"lsAux"+(st.kind==="hung"||st.kind==="khong"?" lsHung":"")+"\">"+esc(st.name)+(st.hoa?" ("+esc(st.hoa)+")":"")+"</div>"}).join("")+
+   main.map(function(st){return "<div class=\"lsMain\" style=\"color:"+starColor1408(st.name)+"\"><span aria-hidden=\"true\">●</span> "+esc(st.name)+(st.bright?"("+st.bright+")":"")+(st.hoa?" <em>("+esc(st.hoa)+")</em>":"")+"</div>"}).join("")+/*mauNguHanh1408*/
+   aux.map(function(st){return "<div class=\"lsAux"+(st.kind==="hung"||st.kind==="khong"?" lsHung":"")+"\" style=\"color:"+starColor1408(st.name)+(st.kind==="hung"?" ;font-weight:700":"")+"\">"+esc(st.name)+(st.hoa?" ("+esc(st.hoa)+")":"")+"</div>"}).join("")+
+   (fc.luuStars||[]).filter(function(x){return x.chi===chi}).map(function(x){
+     return "<div class=\"lsLuu1408\" style=\"color:"+starColor1408(x.name)+";background:#fdf3d0;border:1px dashed #c9a45c;border-radius:6px;padding:0 4px;margin-top:2px;font-weight:700\">L."+esc(x.name)+"</div>"}).join("")+/*saoLuu1408*/
+   Object.keys(fc.luuNien.hoa||{}).filter(function(star){
+     return pl.stars.some(function(x){return x.name===star})}).map(function(star){
+     return "<div class=\"lsLuuHoa1408\" style=\"color:#7a3b00;background:#fdeeda;border-radius:6px;padding:0 4px;margin-top:2px;font-weight:700\">L."+esc(fc.luuNien.hoa[star])+" "+esc(star)+"</div>"}).join("")+
    "</div>"}
  var order=[5,6,7,8,4,-1,-2,9,3,-3,-4,10,2,1,0,11];
  var html="<style>/*kiemKhach1222-1658*/.lsWrap{overflow-x:auto;margin:10px 0}.lsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;border:2px solid #8a6d2f;background:#fffdf4;color:#222;font-size:12px;line-height:1.35}.lsCell{border:1px solid #cbb26a;padding:4px;min-height:92px;min-width:0;overflow-wrap:anywhere}.lsMenh{background:#fdf3d0}.lsHead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px;font-size:12px;color:#6b5310;border-bottom:1px dotted #cbb26a;padding-bottom:2px;margin-bottom:2px}.lsHead i{color:#b00;font-style:normal}.lsMain{font-weight:700;color:#7a1f1f}.lsMain em{color:#b8860b;font-style:normal;font-weight:600}.lsAux{color:#335}.lsHung{color:#a33}.lsCenter{grid-column:2/4;grid-row:2/4;border:1px solid #cbb26a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;gap:2px;background:#fff8e1}</style>"+
@@ -376,7 +409,14 @@ function chartGridHTML(ds){
  order.forEach(function(chi){
   if(chi<0){if(!centerDone){html+=center;centerDone=true}return}
   html+=cell(chi)});
- html+="</div></div>";
+ html+="</div></div>"+/*mauNguHanh1408 saoLuu1408 chu giai mau + sao luu*/
+  "<div class=\"lsLegend1408\" style=\"font-size:14px;line-height:1.6;color:#2b2118;background:#fffdf4;border:1px solid #e8dcc4;border-radius:10px;padding:8px 10px;margin:6px 0\">"+
+  "<b>Màu sao theo ngũ hành:</b> "+
+  ["Mộc","Hoả","Thổ","Kim","Thuỷ"].map(function(el){
+    return "<span style=\"color:"+EL_COLOR1408[el]+";font-weight:800\">● "+el+"</span>"}).join(" · ")+
+  " (Mộc xanh lá, Hoả đỏ, Thổ vàng nâu, Kim xám, Thuỷ đen xanh). Chấm ● là chính tinh. "+
+  "<b>L.</b> là sao lưu của năm xem "+fc.luuNien.lunarYear+" ("+fc.luuNien.canName+" "+fc.luuNien.chiName+"), khác sao gốc không có chữ L. "+
+  "Dị bản hành giữa các sách: Liêm Trinh Hoả (có sách Mộc), Tham Lang Mộc (có sách Thuỷ), Cự Môn Thuỷ (có sách Mộc/Thổ), Thiên Tướng Thuỷ (có sách Mộc), Thiên Lương Mộc (có sách Thổ), Thất Sát Kim (có sách Hoả); thầy ghi theo bảng phổ biến.</div>";
  return html}
 function shortAnalysis(ds){
  if(!ds||!ds.fullChart)return "";
@@ -575,7 +615,7 @@ window.chartTopic=function(id){
  out.innerHTML="<p>"+(pack()?tpl("greetShort","Chào con thân mến, "):"Chào con thân mến, ")+esc(chartReading(ds,q))+"</p>"+extra+
   "<p class=\"note\">"+tpl("topicNote","Con đọc lời gợi ý từ lá số của con để cân nhắc thôi nhé. Thầy không nói chắc điều gì đâu. Con muốn hỏi tiếp điều gì không?")+"</p>"};
 window.DHTL_BASE={compute:compute,loadDataset:loadDataset,loadProfile:loadProfile,
- contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,chartReading:chartReading,chartGridHTML:chartGridHTML,shortAnalysis:shortAnalysis,chartUnlocked:chartUnlocked,coupleReading:coupleReading,morningChartLine:morningChartLine,palaceOf:palaceOf,topicOf:topicOf,MAIN_STARS:MAIN_STARS,STAR_PLAIN:STAR_PLAIN,AUX_PLAIN:AUX_PLAIN,CAN:CAN,CHI:CHI,CHI_EL:CHI_EL,napAmName:napAmName,CUC_NAME:CUC_NAME,CHU_MENH:CHU_MENH,CHU_THAN:CHU_THAN,
+ contextText:contextText,scopeOf:scopeOf,buildTree:buildTree,routeLevels:routeLevels,buildChart:buildChart,ziweiChi:ziweiChi,render:render,parseDob:parseDob,chartReading:chartReading,chartGridHTML:chartGridHTML,shortAnalysis:shortAnalysis,chartUnlocked:chartUnlocked,coupleReading:coupleReading,morningChartLine:morningChartLine,palaceOf:palaceOf,topicOf:topicOf,MAIN_STARS:MAIN_STARS,STAR_PLAIN:STAR_PLAIN,AUX_PLAIN:AUX_PLAIN,CAN:CAN,CHI:CHI,CHI_EL:CHI_EL,napAmName:napAmName,CUC_NAME:CUC_NAME,CHU_MENH:CHU_MENH,CHU_THAN:CHU_THAN,STAR_EL1408:STAR_EL1408,EL_COLOR1408:EL_COLOR1408,starColor1408:starColor1408,luuStars1408:luuStars1408,
  _test:{napAmEl:napAmEl,relation:relation}};
 if(document.readyState==="loading")
  document.addEventListener("DOMContentLoaded",function(){render();

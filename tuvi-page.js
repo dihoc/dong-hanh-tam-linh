@@ -1078,7 +1078,7 @@ function gridHTML(ds,ctx){ /*tuViDuoi181528*/
   "<div>Bản mệnh: <b>"+esc(B.napAmName(ds.pillars.raw.year))+"</b></div>"+
   "<div>Cục: <b>"+esc(B.CUC_NAME[ds.chart.cucEl])+"</b> · Thân cư "+esc(thanPl?thanPl.name:"")+"</div>"+
   "<div>Chủ Mệnh "+esc(B.CHU_MENH[ds.chart.menhChi])+" · Chủ Thân "+esc(B.CHU_THAN[ds.pillars.raw.year.chi])+"</div>"+
-  "<div>Năm xem "+fc.luuNien.lunarYear+" · tuổi âm "+ds.chart.lunarAge+"</div></div>";
+  "<div>Năm xem "+fc.luuNien.lunarYear+" ("+fc.luuNien.canName+" "+fc.luuNien.chiName+") · tuổi âm "+ds.chart.lunarAge+"</div></div>";/*saoLuu1408*/
  function cell(chi){
   var pl=byChi[chi];if(!pl)return "<div class=\"lsCell\"></div>";
   var sc=score(pl,fc,ds.chart.menhChi),an1528=anDiem1528(ctx,pl.name),tone=an1528?"lsMid":toneClass(sc); /*tuViDuoi181528*/
@@ -1091,7 +1091,7 @@ function gridHTML(ds,ctx){ /*tuViDuoi181528*/
    if(GOOD_STARS.indexOf(s.name)>=0)cls+=" lsGoodStar";
    if(s.hoa==="Hoá Kỵ")cls+=" lsHung";
    else if(s.hoa)cls+=" lsGoodStar";
-   return "<span class=\""+cls+"\">"+esc(s.name)+(s.hoa?" ("+esc(s.hoa)+")":"")+"</span>";}
+   return "<span class=\""+cls+"\" style=\"color:"+(B.starColor1408?B.starColor1408(s.name):"#333")+"\">"+esc(s.name)+(s.hoa?" ("+esc(s.hoa)+")":"")+"</span>";}/*mauNguHanh1408*/
   return "<button type=\"button\" class=\"lsCell "+tone+(pl.name==="Mệnh"?" lsMenh":"")+(pl.isThan?" lsThan":"")+"\" style=\"--el:"+(EL_COLOR[B.CHI_EL[chi]]||"#8a6d1f")+"\" data-palace=\""+esc(pl.name)+"\" aria-label=\"Xem cung "+esc(pl.name)+(an1528?", thầy chưa xếp hạng khi bé còn nhỏ, chạm để đọc":", "+label(sc)+", chạm để đọc luận chi tiết")+"\">"+
    "<span class=\"lsHead\"><span class=\"lsZodiac\" aria-hidden=\"true\">"+CON_GIAP[chi]+"</span><span class=\"lsCanChi\">"+CAN[pl.can]+" "+pl.chiName+"</span>"+
    (dvAge[chi]!=null?"<span class=\"lsDv\" title=\"Tuổi bắt đầu giai đoạn mười năm\">"+dvAge[chi]+"</span>":"")+"</span>"+
@@ -1099,15 +1099,25 @@ function gridHTML(ds,ctx){ /*tuViDuoi181528*/
    "<span class=\"lsTone\">"+(an1528?"Để sau":sc>=8?"Thuận":sc>=6?"Khá thuận":sc>=5?"Bình hoà":"Lưu ý") /*tuViDuoi181528*//*kiemKhach2200: nhan hien khop nhan doc*/+"</span></span>"+
    (pl.mainStars.length?pl.mainStars.map(function(s){
      var cls="lsMain "+(s.bright==="H"?"lsMainDim":(s.bright==="M"||s.bright==="V")?"lsMainBright":"lsMainMid");
-     return "<span class=\""+cls+"\">"+starLine(s)+"</span>"}).join("")
+     return "<span class=\""+cls+"\" style=\"color:"+(B.starColor1408?B.starColor1408(s.name):"#333")+"\"><span aria-hidden=\"true\">●</span> "+starLine(s)+"</span>"}).join("")/*mauNguHanh1408*/
     :"<span class=\"lsMain lsNone\">Vô chính diệu</span>")+
    "<span class=\"lsAuxCols\"><span>"+thuan.map(auxLine).join("")+"</span>"+
-   "<span>"+nghich.map(function(s){return "<span class=\"lsAux lsHung\">"+esc(s.name)+"</span>"}).join("")+"</span></span>"+
+   "<span>"+nghich.map(function(s){return "<span class=\"lsAux lsHung\" style=\"color:"+(B.starColor1408?B.starColor1408(s.name):"#a33")+";font-weight:700\">"+esc(s.name)+"</span>"}).join("")+"</span></span>"+/*mauNguHanh1408*/
+   (fc.luuStars||[]).filter(function(x){return x.chi===chi}).map(function(x){
+     return "<span class=\"lsLuu1408\" style=\"display:block;color:"+(B.starColor1408?B.starColor1408(x.name):"#333")+";background:#fdf3d0;border:1px dashed #c9a45c;border-radius:6px;padding:0 4px;margin-top:2px;font-weight:700\">L."+esc(x.name)+"</span>"}).join("")+/*saoLuu1408*/
+   Object.keys(fc.luuNien.hoa||{}).filter(function(star){
+     return pl.stars.some(function(x){return x.name===star})}).map(function(star){
+     return "<span class=\"lsLuuHoa1408\" style=\"display:block;color:#7a3b00;background:#fdeeda;border-radius:6px;padding:0 4px;margin-top:2px;font-weight:700\">L."+esc(fc.luuNien.hoa[star])+" "+esc(star)+"</span>"}).join("")+
    "<span class=\"lsFoot\">"+(tieuHanAges(chi,ds.profile.gender,ds.pillars.raw.year.chi)?"Tiểu hạn "+tieuHanAges(chi,ds.profile.gender,ds.pillars.raw.year.chi)+" · ":"")+(ts?esc(ts.name)+" · ":"")+esc(B.CHI_EL[chi])+"</span></button>";}
  var order=[5,6,7,8,4,-1,-2,9,3,-3,-4,10,2,1,0,11],html="<div class=\"lsGrid\">",done=false;
  order.forEach(function(chi){if(chi<0){if(!done){html+=center;done=true}return}html+=cell(chi)});
- html+="</div><p class=\"lsLegend\"><span class=\"lsKey lsKeyGood\"></span> <b class=\"lsGoodStar\">Xanh là chỗ thuận, sao đỡ</b> · "+
-  "<span class=\"lsKey lsKeyBad\"></span> <b class=\"lsHung\">Đỏ là chỗ cần lưu ý, sao xấu</b>. "+
+ html+="</div><p class=\"lsLegend\">"+/*mauNguHanh1408 saoLuu1408*/
+  "<b>Màu sao theo ngũ hành:</b> "+
+  ["Mộc","Hoả","Thổ","Kim","Thuỷ"].map(function(el){
+    return "<span style=\"color:"+((B.EL_COLOR1408||{})[el]||"#333")+";font-weight:800\">● "+el+"</span>"}).join(" · ")+
+  " (Mộc xanh lá, Hoả đỏ, Thổ vàng nâu, Kim xám, Thuỷ đen xanh). Chấm ● là chính tinh, sao phụ cùng màu nhạt vai hơn. "+
+  "<b>L.</b> là sao lưu của năm xem "+fc.luuNien.lunarYear+" ("+fc.luuNien.canName+" "+fc.luuNien.chiName+"), khác sao gốc không có chữ L. "+
+  "Dị bản hành: Liêm Trinh Hoả (có sách Mộc), Tham Lang Mộc (có sách Thuỷ), Cự Môn Thuỷ (có sách Mộc/Thổ), Thiên Tướng Thuỷ (có sách Mộc), Thiên Lương Mộc (có sách Thổ), Thất Sát Kim (có sách Hoả). "+
   "Hình con vật là con giáp của cung. Độ sáng sao: M rất sáng · V sáng · Đ khá sáng · B bình hoà · H mờ. "+
   "Số nhỏ góc phải là tuổi bắt đầu giai đoạn mười năm ở cung đó. <b>Chạm một cung để đọc luận chi tiết.</b></p>"+
   "<div id=\"lsZoom\" class=\"card\" hidden></div>";
@@ -6762,7 +6772,11 @@ function computeFrom(b){
  /* Gio Ty 23:00-23:59: ngay lap sang hom sau; 00:00-00:59: dung ngay ghi */
  var eff=new Date(vnDate.getFullYear(),vnDate.getMonth(),vnDate.getDate()+(vnHour>=23?1:0));
  var dob=fmtDate(eff);
- var ds=B.compute({dob:dob,hourChi:hourChi,gender:b.gender});
+ var _vy1408=parseInt(b.viewYear1408,10);/*saoLuu1408: nam xem han, de trong la nam nay*/
+ if(b.viewYear1408&&(!_vy1408||_vy1408<b.year||_vy1408>2200))
+  return fail("Năm xem hạn con ghi chưa đúng: năm xem phải từ năm sinh "+b.year+" trở đi, ví dụ "+vnToday1600().y+" hoặc "+(vnToday1600().y+1)+". Con sửa lại giúp thầy nhé, hoặc để trống là thầy xem năm nay.","viewYear1408");
+ var _when1408=(_vy1408>=1900&&_vy1408<=2200)?new Date(_vy1408,5,15):undefined;
+ var ds=B.compute({dob:dob,hourChi:hourChi,gender:b.gender},_when1408);
  if(!ds||!ds.fullChart)return fail("Thầy chưa lập được lá số từ dữ kiện này, con kiểm lại ngày giờ giúp thầy nhé.");
  var _vt1600=vnToday1600(),age=_vt1600.y-sol.y-((_vt1600.m<sol.mo||(_vt1600.m===sol.mo&&_vt1600.d<sol.d))?1:0);/*kiemKhach1600: tuoi theo ngay Viet Nam*/
  var subject=b.subject||"self",label=subjectLabelOf(b);
@@ -6876,10 +6890,11 @@ function formData(){
   tzOffset:form.tzOffset?(form.tzOffset.value===""?null:+form.tzOffset.value):7,
   subject:form.subject?form.subject.value:"self",
   subjectLabel:form.subjectLabel?String(form.subjectLabel.value).trim():"",
-  viec:form.viecCanNhac?String(form.viecCanNhac.value).trim():"",khongLuuChuyen:form.khongLuuChuyen?!!form.khongLuuChuyen.checked:true};} /* khachThuLuan1841 ra6Nhom0515 mac dinh khong luu */
+  viec:form.viecCanNhac?String(form.viecCanNhac.value).trim():"",khongLuuChuyen:form.khongLuuChuyen?!!form.khongLuuChuyen.checked:true,
+  viewYear1408:form.viewYear1408?String(form.viewYear1408.value).trim():""};}/*saoLuu1408*/ /* khachThuLuan1841 ra6Nhom0515 mac dinh khong luu */
 function signature(b){
  return [b.subject,(b.subject==="self"?"":b.subjectLabel)/*kiemKhach1647: nhan cu trong o an khong an la so oan*/,b.day,b.month,b.year,b.calendar,b.leap?1:0,b.gender,
-  b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset,b.viec||"",b.khongLuuChuyen?1:0].join("|");} /* khachThuLuan1841 ra6Nhom0515 */
+  b.hour,b.minute,b.hourChi,b.birthplace,b.tzOffset,b.viec||"",b.khongLuuChuyen?1:0,b.viewYear1408||""].join("|");}/*saoLuu1408*/ /* khachThuLuan1841 ra6Nhom0515 */
 if(form){
  var sel=form.hourChi;
  sel.innerHTML=dich1458("<option value=\"\">Con không nhớ giờ</option>"+CHI.map(function(c,i){

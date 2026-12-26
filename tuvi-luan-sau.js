@@ -1,4 +1,4 @@
-/*tuViLuanSau1310+tuViCachCuc1400: luan Tu Vi sau 8 lop x 12 cung + tong quat + dai van + tieu van.
+/*tuViLuanSau1310+tuViCachCuc1400+tuViNgoaiLe1359: luan Tu Vi sau 8 lop x 12 cung + tong quat + dai van + tieu van.
   Thuan ham, khong DOM/fetch/tru diem; loi thi trang cu palaceText van chay.
   Hoc phuong phap tuvi.cohoc.net / Tan Bien / Thien Luong / Bac phai phi hoa,
   loi luan tu viet goc, khong chep nguyen van nguon nao. */
@@ -171,6 +171,304 @@ function cachCuc(fc,pl){
  var hoaStars=pl.stars.filter(function(s){return s.hoa&&s.hoa!=="Hoá Kỵ"});
  if(hoaStars.length>=3)add("Tam Kỳ gia hội",1,[],0.8,true,hoaStars.map(function(s){return s.name}));
  return out}
+/*tuViNgoaiLe1359: lop truong hop dac biet/ngoai le, rule engine tat dinh.
+  Dieu kien dat/thieu/pha theo nghien cuu cohoc/Tan Bien/Thien Luong/Bac phai
+  26/12/2026, loi tu viet goc. Sao may chua an (An Quang, Thien Quy...) khong neu.*/
+var PAIR_DONG={
+"Thiên Phủ+Tử Vi":[0.7,"kho và đế cùng một nhà, nền giữ của và vị thế đi cùng nhau, cần người phò và lộc thì mới trọn"],
+"Tham Lang+Tử Vi":[-0.2,"đế gặp sao ham học đa tài, mặt ham muốn và đào hoa kéo mặt tự trọng, cần cát chế mới yên"],
+"Thiên Tướng+Tử Vi":[0.6,"đế gặp ấn, vị thế có người giữ nề nếp đi cùng"],
+"Thất Sát+Tử Vi":[0.4,"đế gặp tướng mạnh, quyết liệt và tự lập, hợp việc cần bản lĩnh"],
+"Phá Quân+Tử Vi":[0.1,"đế gặp sao phá cũ, đời phân hoá mạnh, cần người phò chế tính phá"],
+"Liêm Trinh+Thiên Phủ":[0.6,"kỷ luật gặp kho, giữ nền chắc, kỵ dấu vướng đóng ngay sao kỷ luật"],
+"Liêm Trinh+Tham Lang":[-0.5,"hai sao đào hoa và nguyên tắc cùng mờ ở thế này, tình cảm và ham muốn dễ làm rối nề nếp"],
+"Liêm Trinh+Thiên Tướng":[0.4,"nguyên tắc gặp ấn, làm việc có khuôn phép và được tin"],
+"Liêm Trinh+Thất Sát":[0.1,"nguyên tắc gặp tướng mạnh, hai mặt rõ, cần cát mạnh mới thành thế tốt"],
+"Liêm Trinh+Phá Quân":[-0.5,"cả hai cùng mờ, đổi hướng và va chạm dễ chồng nhau"],
+"Thái Âm+Thiên Đồng":[0.4,"ôn hoà gặp tích luỹ, hai đầu trục khác hẳn nhau nên thầy xét riêng độ sáng"],
+"Cự Môn+Thiên Đồng":[-0.4,"ôn hoà gặp lời nói phân tích mà cả hai mờ, dễ thị phi và do dự"],
+"Thiên Đồng+Thiên Lương":[0.6,"ôn hoà gặp che chở, phúc và ấm, hợp việc chăm người và giữ nền"],
+"Thiên Phủ+Vũ Khúc":[0.6,"tiền bạc gặp kho, giữ của có hệ thống, cần lộc đi cùng"],
+"Tham Lang+Vũ Khúc":[0.4,"tiền bạc gặp đa tài, thường phát muộn, đầu đời chậm mà sau mới rõ"],
+"Thiên Tướng+Vũ Khúc":[0.6,"tiền bạc gặp ấn, làm ăn có vị thế, kỵ nóng vội phá nhịp"],
+"Thất Sát+Vũ Khúc":[0.1,"tiền bạc gặp tướng mạnh, quyết đoán, va chạm tiền bạc phải rõ giấy tờ"],
+"Phá Quân+Vũ Khúc":[-0.5,"cả hai cùng mờ, tiền bạc đổi hướng mạnh, cần cát cứu"],
+"Thái Âm+Thái Dương":[0.3,"hai nguồn sáng cùng một cung, sáng bị san sẻ, thế này lại ưa khoảng trống điều tiết"],
+"Cự Môn+Thái Dương":[0.5,"lời nói gặp ánh sáng rõ ràng, mặt vướng của lời nói nhẹ đi khi sao sáng còn sáng"],
+"Thái Dương+Thiên Lương":[0.5,"cho đi gặp che chở, hợp việc giúp người và giữ uy tín"],
+"Thái Âm+Thiên Cơ":[0.3,"mưu trí gặp tích luỹ, hai đầu trục sáng mờ khác hẳn, thầy xét riêng độ sáng"],
+"Cự Môn+Thiên Cơ":[0.4,"mưu trí gặp phân tích, hợp việc nói và tính, đất Mão hợp cách hơn đất Dậu"],
+"Thiên Cơ+Thiên Lương":[0.6,"mưu trí gặp che chở, học và giúp người là đường chính"]};
+var SINGLE_DAC=[
+["Tử Vi",[6],"Cực hướng ly minh",0.6,"sao đế ở đất Ngọ sáng nhất, vị thế rõ, kỵ sao va chạm hội về"],
+["Tử Vi",[0],"Tử Vi đơn thủ Tý",0.4,"sao đế ở đất Tý, nền vị thế đi cùng tích luỹ"],
+["Thái Dương",[6],"Nhật lệ trung thiên",0.6,"sao cho đi ở giữa trời, rõ ràng và được nhìn thấy"],
+["Thái Âm",[11],"Nguyệt lãng thiên môn",0.6,"sao tích luỹ ở đất Hợi sáng, của và phúc gom dần"],
+["Thái Âm",[0],"Nguyệt sinh thương hải",0.5,"sao tích luỹ ở đất Tý, nền của cải sinh từ chỗ sâu lắng"],
+["Thiên Lương",[6],"Thọ tinh nhập miếu",0.6,"sao che chở ở đất Ngọ, phúc thọ và người đỡ rõ"],
+["Phá Quân",[0,6],"Anh tinh nhập miếu",0.5,"sao phá cũ ở Tý hoặc Ngọ thành thế đổi mới có kỷ luật"],
+["Cự Môn",[0,6],"Thạch trung ẩn ngọc",0.5,"lời nói ở Tý hoặc Ngọ sáng lên, ngọc trong đá, hợp việc nói và phân tích; một số trường phái chỉ nhận tuổi Tân hoặc Quý, thầy ghi cả dị bản này"],
+["Thất Sát",[2,8,0,6],"Thất Sát triều đẩu",0.5,"tướng mạnh ở đất đắc, bản lĩnh và tự lập rõ; tên triều đẩu hay ngưỡng đẩu tuỳ trường phái, thầy ghi cả dị bản tên gọi"],
+["Tham Lang",[0,6],"Tham Lang Tý Ngọ",0.2,"đa tài ở thế nước, ham học và duyên gặp gỡ mạnh, phải giữ nề nếp"],
+["Vũ Khúc",[4,10],"Vũ Khúc đơn thủ Thìn Tuất",0.4,"tiền bạc ở đất kho, giữ của và quyết đoán"],
+["Liêm Trinh",[2,8],"Liêm Trinh đơn thủ Dần Thân",0.4,"nguyên tắc ở đất đắc, khuôn phép rõ"]];
+function ngoaiLe(fc,pl,ds){
+ var out=[],frame=frameOf(fc,pl);
+ function at(n){return pl.stars.some(function(s){return s.name===n})}
+ function obj(n){var f=null;fc.palaces.forEach(function(p){p.stars.forEach(function(s){
+  if(s.name===n)f={p:p,s:s}})});return f}
+ function inFrame(n){return frame.some(function(p){return p.stars.some(function(s){return s.name===n})})}
+ function frameStars(n){return frame.filter(function(p){return p.stars.some(function(s){return s.name===n})})}
+ function giapPair(a,b){var L=byChi(fc,pl.chi-1),R=byChi(fc,pl.chi+1);
+  function has(p,n){return p&&p.stars.some(function(s){return s.name===n})}
+  return (has(L,a)&&has(R,b))||(has(L,b)&&has(R,a))}
+ function hoaHere(h){return pl.stars.filter(function(s){return s.hoa===h})}
+ function hoaFrame(h){var r=[];frame.forEach(function(p){p.stars.forEach(function(s){
+  if(s.hoa===h)r.push({p:p,s:s})})});return r}
+ function add(ten,diem,chung,y){out.push({ten:ten,diem:diem,chung:chung,y:y})}
+ var mains=mainNames(pl),opp=byName(fc,pl.oppositePalace);
+ var tuan=at("Tuần Không"),triet=at("Triệt Không");
+ var catF=["Tả Phù","Hữu Bật","Văn Xương","Văn Khúc","Thiên Khôi","Thiên Việt","Lộc Tồn"].filter(inFrame);
+ var satF=["Kình Dương","Đà La","Hỏa Tinh","Linh Tinh","Địa Không","Địa Kiếp"].filter(inFrame);
+ /* 1. Vo chinh dieu + ngoai le */
+ if(!mains.length){
+  var oppBright=opp.mainStars.length&&opp.mainStars.every(function(s){return s.bright==="M"||s.bright==="V"||s.bright==="Đ"});
+  var khongSet=["Địa Không","Địa Kiếp","Tuần Không","Triệt Không"].filter(inFrame);
+  if(khongSet.length>=3)add("Vô chính diệu đắc tam không (dị bản rộng)",0.6,
+   "cung không sao chính mà tam phương tứ chính có "+khongSet.join(", "),
+   "một số trường phái coi khoảng trống tụ lại thành thế buông bỏ mà sáng, thầy ghi là dị bản rộng chứ không chốt cứng; con đi đường ít ràng buộc thì hợp hơn ôm việc nặng");
+  else if(oppBright)add("Vô chính diệu mượn xung chiếu sáng",0.4,
+   "sao mượn "+pl.oppositeMain.join(", ")+" ở cung "+pl.oppositePalace+" đang sáng",
+   "phần này mượn lực phía đối diện mà vẫn có nền, con chọn môi trường và người đi cùng cho đúng thì phần này thành của con");
+  else add("Vô chính diệu thiếu cứu",-0.4,
+   "cung không sao chính, sao mượn "+(pl.oppositeMain.join(", ")||"không rõ")+" không sáng rõ, sao đỡ hội về "+(catF.length?catF.join(", "):"ít"),
+   "phần này dễ trôi theo môi trường, con tự đặt nề nếp và mốc kiểm chứng thì mới giữ được hướng");
+  if(tuan||triet)add("Vô chính diệu gặp "+(triet?"Triệt":"Tuần")+" Không",0.3,
+   (triet?"Triệt Không":"Tuần Không")+" đóng ngay cung trống sao chính",
+   "khoảng trống gặp khoảng trống lại thành điều tiết: chặng đầu chậm và đổi hướng, về sau nhẹ dần, thầy không tính đây là phá hẳn");
+  var nhatNguyetChieu=["Thái Dương","Thái Âm"].every(function(n){var o=obj(n);
+   return o&&frame.indexOf(o.p)>=0&&(o.s.bright==="M"||o.s.bright==="V")});
+  if(nhatNguyetChieu)add("Nhật Nguyệt chiếu hư không",0.5,
+   "Thái Dương và Thái Âm đều sáng cùng chiếu về cung trống sao chính",
+   "hai nguồn sáng chiếu vào chỗ trống nên phần này sáng nhờ phía ngoài, hợp việc được nhìn thấy và giúp người");
+ }
+ /* 2. Tuan/Triet */
+ if(triet&&mains.length)add("Triệt Không đương đầu",-0.5,"Triệt Không đóng ngay cung có "+mains.join(", "),
+  "chặng đầu của phần này hay đứt quãng và đổi hướng một lần, qua chặng đầu hoặc khi đại vận đi qua cung Triệt còn lại thì nhẹ dần");
+ if(tuan&&mains.length)add("Tuần Không án cung",-0.3,"Tuần Không đóng ngay cung có "+mains.join(", "),
+  "phần này lúc đầu chưa rõ, tích luỹ đều thì về sau mới thành nếp, đừng kết luận sớm");
+ if(giapPair("Tuần Không","Triệt Không"))add("Tuần Triệt giáp cung",-0.4,
+  "Tuần Không và Triệt Không kẹp hai bên cung này","phần này bị hai khoảng trống kẹp, đi chậm và rõ giấy tờ thì gỡ dần");
+ if(pl.name==="Mệnh"&&pl.isThan)add("Mệnh Thân đồng cung",0.3,
+  "Thân cư ngay Mệnh ở đất "+pl.chiName,"nền người và phần tự gây dựng về sau cùng một chỗ, con càng lớn càng rõ một đường, đổi hướng ít mà sâu");
+ /* 3. Dong cung chinh tinh + don thu dac biet */
+ if(mains.length>=2){var key=mains.slice().sort().join("+"),pr=PAIR_DONG[key];
+  if(pr){var mo=mains.filter(function(n){var o=obj(n);return o&&o.s.bright==="H"});
+   var phaPair=(hoaFrame("Hoá Kỵ").length||inFrame("Địa Không")||inFrame("Địa Kiếp"))?0.3:0;
+   add(mains.join(" – ")+" đồng cung",pr[0]+(mo.length?-0.3:0)-phaPair,
+    mains.join(" và ")+" cùng đóng đất "+pl.chiName+(mo.length?", sao "+mo.join(", ")+" đang mờ":""),
+    pr[1]+(mo.length?"; sao lõi mờ nên thế này chưa trọn sáng":"")+(phaPair?"; dấu vướng hoặc khoảng trống hội về nên thế này giảm lực":""))}}
+ if(mains.length===1)SINGLE_DAC.forEach(function(r){
+  if(r[0]===mains[0]&&r[1].indexOf(pl.chi)>=0)add(r[2],r[3],
+   r[0]+" đơn thủ đất "+pl.chiName,r[4])});
+ /* phan vi ky: ham gap Tuan/Triet dao */
+ var hamMain=pl.mainStars.filter(function(s){return s.bright==="H"});
+ if(hamMain.length&&(tuan||triet))add("Sao mờ gặp khoảng trống điều tiết",0.3,
+  hamMain.map(function(s){return s.name}).join(", ")+" đang mờ mà gặp "+(triet?"Triệt Không":"Tuần Không")+" ngay cung",
+  "một số trường phái coi đây là đảo thế: cái mờ bị khoảng trống làm nhẹ đi, thầy chỉ nâng một phần chứ không gọi là sáng hẳn");
+ /* 4. Bo lon tam phuong */
+ var five=["Tử Vi","Thiên Phủ","Vũ Khúc","Thiên Tướng","Liêm Trinh"].filter(inFrame);
+ if(five.length===5)add("Tử Phủ Vũ Tướng Liêm hội đủ",0.7,
+  "năm sao Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng, Liêm Trinh cùng trong tam phương tứ chính của cung này",
+  "bộ nền vị thế và giữ của hội đủ, cần người phò và lộc đi cùng mới thành tựu bền");
+ var amDuongLuong=["Thái Dương","Thái Âm","Thiên Lương"].filter(inFrame);
+ if(amDuongLuong.length===3&&mains.some(function(n){return amDuongLuong.indexOf(n)>=0}))
+  add("Âm Dương Lương hội chiếu",0.5,"Thái Dương, Thái Âm, Thiên Lương cùng hội về cung này",
+   "sáng và che chở cùng về một phía, hợp việc giúp người và giữ uy tín");
+ var coCuDong=["Thiên Cơ","Cự Môn","Thiên Đồng"].filter(inFrame);
+ if(coCuDong.length===3&&mains.some(function(n){return coCuDong.indexOf(n)>=0}))
+  add("Cơ Cự Đồng hội chiếu",0.3,"Thiên Cơ, Cự Môn, Thiên Đồng cùng hội về cung này",
+   "mưu trí, lời nói và ôn hoà cùng một nhóm, hợp việc tính và nói, kỵ thị phi");
+ var nn=["Thái Dương","Thái Âm"].map(obj);
+ if(nn[0]&&nn[1]&&frame.indexOf(nn[0].p)>=0&&frame.indexOf(nn[1].p)>=0&&
+    nn.every(function(o){return o.s.bright==="M"||o.s.bright==="V"})&&mains.length)
+  add("Nhật Nguyệt tịnh minh",0.6,
+   "Thái Dương ở "+nn[0].p.name+" và Thái Âm ở "+nn[1].p.name+" đều sáng cùng chiếu về",
+   "hai nguồn sáng cùng nâng phần này, rõ ràng và tích luỹ đi cùng nhau");
+ if(at("Thái Dương")&&at("Thiên Lương")&&pl.chi===3&&inFrame("Văn Xương")&&
+    (inFrame("Lộc Tồn")||hoaFrame("Hoá Lộc").length))
+  add("Dương Lương Xương Lộc",0.8,
+   "Thái Dương và Thiên Lương đồng cung Mão, Văn Xương và lộc cùng hội về",
+   "thế học, uy tín và lộc đi cùng nhau, thiếu một trong Xương hoặc lộc thì thầy không gọi tên này");
+ /* 5. Luc cat / luc sat phoi */
+ if(catF.length>=4)add("Lục cát hội nhiều",0.6,"sao đỡ hội về có "+catF.join(", "),
+  "người phò, học hành và quý nhân cùng về một phía, phần này có chỗ dựa thật");
+ if(satF.length>=3)add("Lục sát tụ hội",-0.6,"sao vướng hội về có "+satF.join(", "),
+  "va chạm, nóng vội và hao hụt cùng về một phía, con đi chậm, rõ giấy tờ và tránh quyết lúc nóng");
+ [["Tả Phù","Hữu Bật","Tả Hữu đồng cung",0.5],["Văn Xương","Văn Khúc","Xương Khúc đồng cung",0.5],
+  ["Thiên Khôi","Thiên Việt","Khôi Việt đồng cung",0.5],["Địa Không","Địa Kiếp","Không Kiếp đồng cung",-0.8],
+  ["Hỏa Tinh","Linh Tinh","Hoả Linh đồng cung",-0.5],["Tam Thai","Bát Tọa","Thai Toạ đồng cung",0.4],
+  ["Long Trì","Phượng Các","Long Phượng đồng cung",0.4]].forEach(function(r){
+  if(at(r[0])&&at(r[1]))add(r[2],r[3],r[0]+" và "+r[1]+" cùng đóng cung này",
+   r[3]>0?"cặp sao đỡ đứng cùng một chỗ, lực đỡ tập trung vào phần này"
+         :"cặp sao vướng đứng cùng một chỗ, phần này phải chăm kỹ hơn các phần khác")});
+ [["Tả Phù","Hữu Bật","Tả Hữu hội chiếu"],["Văn Xương","Văn Khúc","Xương Khúc hội chiếu"],
+  ["Thiên Khôi","Thiên Việt","Khôi Việt hội chiếu"],["Tam Thai","Bát Tọa","Thai Toạ hội chiếu"],
+  ["Long Trì","Phượng Các","Long Phượng hội chiếu"]].forEach(function(r){
+  if(inFrame(r[0])&&inFrame(r[1])&&!(at(r[0])&&at(r[1])))
+   add(r[2],0.35,r[0]+" ở "+obj(r[0]).p.name+", "+r[1]+" ở "+obj(r[1]).p.name+" cùng hội về",
+    "cặp sao đỡ cùng chiếu về, phần này được nâng từ phía ngoài")});
+ var daoHong=["Đào Hoa","Hồng Loan","Thiên Hỷ"].filter(function(n){return at(n)||inFrame(n)});
+ if(daoHong.length>=2)add("Đào Hồng Hỷ hội",0.3,"có "+daoHong.join(", ")+" hội về cung này",
+  "duyên gặp gỡ và tin vui rõ ở phần này, giữ nề nếp tình cảm thì duyên thành bền");
+ if(inFrame("Cô Thần")&&inFrame("Quả Tú"))add("Cô Quả hội chiếu",-0.4,
+  "Cô Thần ở "+obj("Cô Thần").p.name+", Quả Tú ở "+obj("Quả Tú").p.name+" cùng hội về",
+  "phần này dễ lặng lẽ một mình, con chủ động nói ra và giữ người thân gần thì nhẹ");
+ if(inFrame("Tang Môn")&&inFrame("Bạch Hổ"))add("Tang Hổ hội chiếu",-0.4,
+  "Tang Môn ở "+obj("Tang Môn").p.name+", Bạch Hổ ở "+obj("Bạch Hổ").p.name+" cùng hội về tam phương tứ chính",
+  "phần này dễ có chuyện buồn và va chạm lời nói, con chậm lại và rõ ràng thì giảm hao");
+ /* Hoa/Linh Tham + Linh Xuong Da Vu */
+ var thamObj=obj("Tham Lang");
+ if(thamObj&&frame.indexOf(thamObj.p)>=0){
+  var thamFrame=frameOf(fc,thamObj.p);
+  var hoaLinh=["Hỏa Tinh","Linh Tinh"].map(obj).filter(function(o){return o&&thamFrame.indexOf(o.p)>=0});
+  if(hoaLinh.length){
+   var hoaTham=hoaLinh.some(function(o){return o.p.chi===thamObj.p.chi});
+   add(hoaTham?"Hoả Linh Tham đồng cung":"Hoả Linh Tham hội chiếu",hoaTham?0.7:0.4,
+    "Tham Lang ở "+thamObj.p.name+" gặp "+hoaLinh.map(function(o){return o.s.name+" ở "+o.p.name}).join(", ")+
+     (hoaTham?" ngay cùng cung với Tham Lang":" trong tam phương tứ chính của cung Tham Lang"),
+    "đa tài gặp sức bùng phát, hợp mở việc nhanh có kiểm chứng, kỵ nóng vội và hao hụt đi kèm")}}
+ if(["Linh Tinh","Văn Xương","Đà La","Vũ Khúc"].every(inFrame))
+  add("Linh Xương Đà Vũ",-0.7,"đủ bốn sao Linh Tinh, Văn Xương, Đà La, Vũ Khúc hội về tam phương tứ chính",
+   "đây là bộ vướng cổ điển quanh tiền bạc và giấy tờ, con kiểm chứng kỹ trước khi ký và giữ dự phòng riêng");
+ /* giap mo rong */
+ [["Thái Dương","Thái Âm","Nhật Nguyệt giáp cung",0.6],
+  ["Cô Thần","Quả Tú","Cô Quả giáp cung",-0.4]].forEach(function(r){
+  if(giapPair(r[0],r[1]))add(r[2],r[3],r[0]+" và "+r[1]+" kẹp hai bên cung này",
+   r[3]>0?"hai nguồn sáng kẹp đỡ hai bên, phần này được nâng kín":"hai sao vướng kẹp hai bên, phần này đi chậm và rõ ràng thì gỡ dần")});
+ /* 6. Tu hoa ngoai le */
+ var locTonFrame=inFrame("Lộc Tồn"),hoaLocFrame=hoaFrame("Hoá Lộc");
+ if(locTonFrame&&hoaLocFrame.length)add("Song Lộc hội chiếu",(inFrame("Địa Không")||inFrame("Địa Kiếp")||inFrame("Tuần Không")||inFrame("Triệt Không"))?0.35:0.7,
+  "Lộc Tồn ở "+obj("Lộc Tồn").p.name+" và "+hoaLocFrame[0].s.name+" mang Hoá Lộc ở "+hoaLocFrame[0].p.name+" cùng hội về",
+  "hai đường lộc cùng về một phía, giữ của và mở của đi cùng nhau, gặp khoảng trống ở cung lộc thì giảm lực");
+ var hoaKinds=["Hoá Lộc","Hoá Quyền","Hoá Khoa"].filter(function(h){return hoaFrame(h).length});
+ if(hoaKinds.length===3&&!(hoaHere("Hoá Lộc").length&&hoaHere("Hoá Quyền").length&&hoaHere("Hoá Khoa").length))
+  add("Tam Kỳ hội chiếu",(hoaFrame("Hoá Kỵ").length||inFrame("Địa Không")||inFrame("Địa Kiếp"))?0.35:0.7,"Hoá Lộc, Hoá Quyền, Hoá Khoa rải trong tam phương tứ chính cùng chiếu về",
+   "mở đường, vị thế và danh tiếng cùng nâng phần này, dấu vướng hội cùng thì hạ một bậc");
+ if(hoaFrame("Hoá Lộc").length&&hoaFrame("Hoá Quyền").length&&hoaKinds.length<3)
+  add("Lộc Quyền hội chiếu",0.5,"sao mang Hoá Lộc và sao mang Hoá Quyền cùng hội về",
+   "của và vị thế đi cùng nhau ở phần này");
+ if(hoaHere("Hoá Lộc").length&&hoaHere("Hoá Kỵ").length)
+  add("Lộc Kỵ đồng cung",-0.3,hoaHere("Hoá Lộc")[0].name+" mang Hoá Lộc và "+hoaHere("Hoá Kỵ")[0].name+" mang Hoá Kỵ cùng đóng cung này",
+   "mở đường và vướng mắc cùng một chỗ: lộc đến kèm điều phải gỡ, thầy đọc phân tầng chứ không gọi là mất lộc");
+ if(hoaHere("Hoá Quyền").length&&hoaHere("Hoá Kỵ").length)
+  add("Quyền Kỵ đồng cung",-0.3,hoaHere("Hoá Quyền")[0].name+" mang Hoá Quyền và "+hoaHere("Hoá Kỵ")[0].name+" mang Hoá Kỵ cùng đóng cung này",
+   "vị thế đi kèm áp lực, rõ vai trò và giấy tờ thì giữ được thế");
+ if(hoaHere("Hoá Khoa").length&&hoaHere("Hoá Kỵ").length)
+  add("Khoa Kỵ đồng cung",0.2,hoaHere("Hoá Khoa")[0].name+" mang Hoá Khoa và "+hoaHere("Hoá Kỵ")[0].name+" mang Hoá Kỵ cùng đóng cung này",
+   "danh tiếng và học hành gỡ được một phần vướng mắc ở phần này");
+ var phi=phiHoa(pl,fc);
+ phi.forEach(function(x){
+  var target=byName(fc,x.toPalace);
+  var sinh=target?target.stars.filter(function(s){return s.name===x.star&&s.hoa===x.hoa}):[];
+  if(sinh.length&&x.toChi!==pl.chi)add(x.hoa+" chồng dấu",x.hoa==="Hoá Kỵ"?-0.5:0.5,
+   "can cung này phi "+x.hoa+" tới "+x.star+" ở "+x.toPalace+", trùng dấu năm sinh trên cùng sao ấy",
+   x.hoa==="Hoá Kỵ"?"vướng mắc chồng hai lớp ở phía ấy, con gỡ chậm và rõ ràng"
+    :"dấu mở chồng hai lớp ở phía ấy, phần này đổ duyên mạnh về phía ấy")});
+ phi.forEach(function(x){if(x.tuHoa)add("Tự hoá "+x.hoa.replace("Hoá ",""),x.hoa==="Hoá Kỵ"?-0.4:0.35,
+   "can cung này phi "+x.hoa+" tới "+x.star+" ngay trong cung",
+   x.hoa==="Hoá Kỵ"?"vướng mắc tự sinh trong phần này, con tự gỡ nề nếp của mình trước"
+    :"dấu mở tự sinh trong phần này, con chủ động thì phần này tự mở đường")});
+ if(hoaFrame("Hoá Khoa").length&&hoaFrame("Hoá Quyền").length&&hoaKinds.length<3)
+  add("Khoa Quyền hội chiếu",0.45,"sao mang Hoá Khoa và sao mang Hoá Quyền cùng hội về",
+   "danh tiếng và vị thế đi cùng nhau ở phần này");
+ /* Loc phung Khong Kiep + Ma bi can */
+ var locHere=at("Lộc Tồn")||hoaHere("Hoá Lộc").length;
+ if(locHere&&(at("Địa Không")||at("Địa Kiếp")))add("Lộc phùng Không Kiếp",-0.6,
+  "lộc đóng cùng "+(at("Địa Không")?"Địa Không":"Địa Kiếp")+" ngay cung này",
+  "của đến dễ hao nếu không tách khoản giữ riêng, con giữ dự phòng và ghi thu chi rõ");
+ if(at("Thiên Mã")&&(tuan||triet||at("Địa Không")||at("Địa Kiếp")||at("Đà La")))
+  add("Thiên Mã bị cản",-0.4,"Thiên Mã đóng cùng "+["Tuần Không","Triệt Không","Địa Không","Địa Kiếp","Đà La"].filter(at).join(", "),
+   "đường di chuyển và thay đổi bị cản một phần, lộc mã nếu có cũng chậm lại, con chuẩn bị đường lui trước khi đi");
+ return out.sort(function(a,b){return Math.abs(b.diem)-Math.abs(a.diem)})}
+
+var TEN_EN={"Vô chính diệu đắc tam không (dị bản rộng)":"Empty palace with three voids (broad variant)",
+"Vô chính diệu mượn xung chiếu sáng":"Empty palace borrowing a bright opposite side",
+"Vô chính diệu thiếu cứu":"Empty palace without rescue","Mệnh Thân đồng cung":"Life and Body in the same palace",
+"Triệt Không đương đầu":"Triet void at the palace","Tuần Không án cung":"Tuan void at the palace",
+"Tuần Triệt giáp cung":"Tuan and Triet flanking","Sao mờ gặp khoảng trống điều tiết":"Dim star met by a regulating void",
+"Tử Phủ Vũ Tướng Liêm hội đủ":"Five foundation stars gathered","Âm Dương Lương hội chiếu":"Sun, Moon and Liang gathered",
+"Cơ Cự Đồng hội chiếu":"Ji, Ju and Tong gathered","Nhật Nguyệt tịnh minh":"Sun and Moon both bright",
+"Dương Lương Xương Lộc":"Sun-Liang with scholarship and fortune","Lục cát hội nhiều":"Many supporting stars gathered",
+"Lục sát tụ hội":"Many challenging stars gathered","Đào Hồng Hỷ hội":"Romance and joy stars gathered",
+"Cô Quả hội chiếu":"Solitude stars gathered","Tang Hổ hội chiếu":"Mourning and Tiger stars gathered",
+"Hoả Linh Tham đồng cung":"Fire/Ling with Tham Lang in one palace","Hoả Linh Tham hội chiếu":"Fire/Ling meeting Tham Lang",
+"Linh Xương Đà Vũ":"Ling-Xuong-Da-Vu challenging set","Nhật Nguyệt giáp cung":"Sun and Moon flanking",
+"Cô Quả giáp cung":"Solitude stars flanking","Song Lộc hội chiếu":"Two fortunes gathered",
+"Tam Kỳ hội chiếu":"Three transformations gathered","Lộc Quyền hội chiếu":"Fortune and Power gathered",
+"Khoa Quyền hội chiếu":"Scholarship and Power gathered","Lộc Kỵ đồng cung":"Fortune and Obstruction in one palace",
+"Quyền Kỵ đồng cung":"Power and Obstruction in one palace","Khoa Kỵ đồng cung":"Scholarship and Obstruction in one palace",
+"Lộc phùng Không Kiếp":"Fortune met by void stars","Thiên Mã bị cản":"Heavenly Horse obstructed",
+"Cực hướng ly minh":"Zi Wei at noon branch","Tử Vi đơn thủ Tý":"Zi Wei alone at Ty",
+"Nhật lệ trung thiên":"Sun at midday","Nguyệt lãng thiên môn":"Moon bright at Hoi",
+"Nguyệt sinh thương hải":"Moon rising over the sea","Thọ tinh nhập miếu":"Liang in its temple",
+"Anh tinh nhập miếu":"Pha Quan in its temple","Thạch trung ẩn ngọc":"Jade hidden in stone",
+"Thất Sát triều đẩu":"Seven Killings in a strong seat","Tham Lang Tý Ngọ":"Tham Lang at Ty/Ngo",
+"Vũ Khúc đơn thủ Thìn Tuất":"Vu Khuc alone at Thin/Tuat","Liêm Trinh đơn thủ Dần Thân":"Liem Trinh alone at Dan/Than"};
+var TEN_ZH={"Vô chính diệu đắc tam không (dị bản rộng)":"无主星得三空（广义异本）",
+"Vô chính diệu mượn xung chiếu sáng":"无主星借对宫明亮主星","Vô chính diệu thiếu cứu":"无主星少救应",
+"Mệnh Thân đồng cung":"命身同宫","Triệt Không đương đầu":"截空当头","Tuần Không án cung":"旬空压宫",
+"Tuần Triệt giáp cung":"旬截夹宫","Sao mờ gặp khoảng trống điều tiết":"陷星遇空亡调剂",
+"Tử Phủ Vũ Tướng Liêm hội đủ":"紫府武相廉会齐","Âm Dương Lương hội chiếu":"日月梁会照",
+"Cơ Cự Đồng hội chiếu":"机巨同会照","Nhật Nguyệt tịnh minh":"日月并明","Dương Lương Xương Lộc":"阳梁昌禄",
+"Lục cát hội nhiều":"六吉多会","Lục sát tụ hội":"六煞聚会","Đào Hồng Hỷ hội":"桃红喜会",
+"Cô Quả hội chiếu":"孤寡会照","Tang Hổ hội chiếu":"丧虎会照","Hoả Linh Tham đồng cung":"火铃贪同宫",
+"Hoả Linh Tham hội chiếu":"火铃会贪狼","Linh Xương Đà Vũ":"铃昌陀武","Nhật Nguyệt giáp cung":"日月夹宫",
+"Cô Quả giáp cung":"孤寡夹宫","Song Lộc hội chiếu":"双禄会照","Tam Kỳ hội chiếu":"三奇会照",
+"Lộc Quyền hội chiếu":"禄权会照","Khoa Quyền hội chiếu":"科权会照","Lộc Kỵ đồng cung":"禄忌同宫",
+"Quyền Kỵ đồng cung":"权忌同宫","Khoa Kỵ đồng cung":"科忌同宫","Lộc phùng Không Kiếp":"禄逢空劫",
+"Thiên Mã bị cản":"天马受阻","Cực hướng ly minh":"极向离明","Tử Vi đơn thủ Tý":"紫微单守子",
+"Nhật lệ trung thiên":"日丽中天","Nguyệt lãng thiên môn":"月朗天门","Nguyệt sinh thương hải":"月生沧海",
+"Thọ tinh nhập miếu":"寿星入庙","Anh tinh nhập miếu":"英星入庙","Thạch trung ẩn ngọc":"石中隐玉",
+"Thất Sát triều đẩu":"七杀朝斗","Tham Lang Tý Ngọ":"贪狼子午","Vũ Khúc đơn thủ Thìn Tuất":"武曲单守辰戌",
+"Liêm Trinh đơn thủ Dần Thân":"廉贞单守寅申"};
+function tenT(ten,lang){
+ var m=lang==="en"?TEN_EN:TEN_ZH;if(m[ten])return m[ten];
+ if(/ đồng cung$/.test(ten))return ten.replace(/ đồng cung$/,lang==="en"?" in the same palace":"同宫");
+ if(/ hội chiếu$/.test(ten))return ten.replace(/ hội chiếu$/,lang==="en"?" gathered in support":"会照");
+ if(/ giáp cung$/.test(ten))return ten.replace(/ giáp cung$/,lang==="en"?" flanking this palace":"夹宫");
+ if(/^Hoá .+ chồng dấu$/.test(ten))return ten.replace(" chồng dấu",lang==="en"?" overlapping the birth-year mark":"与生年化重叠");
+ if(/^Tự hoá /.test(ten))return ten.replace("Tự hoá ",lang==="en"?"Self-transformation ":"自化");
+ if(/^Vô chính diệu gặp /.test(ten))return lang==="en"?"Empty palace met by a void":"无主星遇空亡";
+ if(/^Nhật Nguyệt chiếu/.test(ten))return lang==="en"?"Sun and Moon shining into an empty palace":"日月照虚空";
+ return ten}
+function chungT(x,fc,lang){
+ var stars=[],pals=[];
+ fc.palaces.forEach(function(p){p.stars.forEach(function(s){
+  if(x.chung.indexOf(s.name)>=0&&stars.indexOf(s.name)<0)stars.push(s.name)});
+  if(x.chung.indexOf(p.name)>=0&&pals.indexOf(p.name)<0)pals.push(p.name)});
+ return lang==="en"
+  ?"evidence stars: "+(stars.join(", ")||"this palace")+(pals.length?"; palaces: "+pals.join(", "):"")
+  :"证据星："+(stars.join("、")||"本宫")+(pals.length?"；宫位："+pals.join("、"):"")}
+
+function ngoaiLeText(pl,fc,ds,lang){
+ var list=ngoaiLe(fc,pl,ds),top=list.slice(0,6);
+ if(lang==="en")return "Special cases of this palace: "+(top.length
+  ?top.map(function(x){return tenT(x.ten,"en")+" ("+chungT(x,fc,"en")+") — "+(x.diem>0?"a supporting special case here":"a challenging special case here, to be handled slowly and explicitly")}).join("; ")+"."
+  :"no prominent special case here, so none is claimed.");
+ if(lang==="zh")return "此宫特殊情形："+(top.length
+  ?top.map(function(x){return tenT(x.ten,"zh")+"（"+chungT(x,fc,"zh")+"）——"+(x.diem>0?"为此宫的助力特殊情形":"为此宫需谨慎处理的特殊情形，宜慢宜明")}).join("；")+"。"
+  :"此宫无突出特殊情形，不强安名目。");
+ return "Trường hợp đặc biệt của cung này: "+(top.length
+  ?top.map(function(x){return x.ten+" — bằng chứng là "+x.chung+"; "+x.y}).join(". ")+"."+
+   (list.length>top.length?" Thầy còn thấy "+(list.length-top.length)+" dấu đặc biệt nhỏ hơn nữa, thầy nêu sáu dấu mạnh nhất để con không bị ngợp.":"")
+  :"phần này không có trường hợp ngoại lệ nổi bật, thầy không gán tên đặc biệt cho đẹp; mạnh yếu nằm ở sao chính, sao phụ và ba phía chiếu về đã kể.")}
+function ngoaiLeGeneral(fc,ds,lang){
+ var menh=byName(fc,"Mệnh"),list=ngoaiLe(fc,menh,ds).slice(0,4);
+ if(lang==="en")return list.length?" Special cases at the Life palace: "+list.map(function(x){return tenT(x.ten,"en")}).join(", ")+".":"";
+ if(lang==="zh")return list.length?"命宫特殊情形有："+list.map(function(x){return tenT(x.ten,"zh")}).join("、")+"。":"";
+ return list.length?" Trường hợp đặc biệt ngay tại Mệnh có: "+list.map(function(x){return x.ten+" ("+x.chung+")"}).join("; ")+".":""}
+
 function scoreDetail(pl,fc,ds,scored){
  var w={M:9,V:8,"Đ":6.5,B:5.5,H:3.5},nen;
  if(pl.mainStars.length)nen=pl.mainStars.reduce(function(a,s){return a+(w[s.bright]||5.5)},0)/pl.mainStars.length;
@@ -206,15 +504,25 @@ function scoreDetail(pl,fc,ds,scored){
  var cc=cachCuc(fc,pl).filter(function(c){return c.du}).sort(function(a,b){return Math.abs(b.diem)-Math.abs(a.diem)});
  var l6=cc.length?cc[0].diem+(cc[1]?cc[1].diem/2:0):0;
  l6=Math.max(-1,Math.min(1,l6));
+ var ccNames={};cc.forEach(function(c){ccNames[c.ten]=1});
+ var ccAlias={"Thiên Phủ – Tử Vi đồng cung":"Tử Phủ đồng cung","Tử Vi – Thiên Phủ đồng cung":"Tử Phủ đồng cung",
+  "Liêm Trinh – Thiên Phủ đồng cung":"Liêm Phủ đồng cung","Thiên Phủ – Vũ Khúc đồng cung":"Vũ Phủ đồng cung",
+  "Vũ Khúc – Thiên Phủ đồng cung":"Vũ Phủ đồng cung","Thái Âm – Thái Dương đồng cung":"Nhật Nguyệt đồng cung",
+  "Thái Dương – Thái Âm đồng cung":"Nhật Nguyệt đồng cung","Cự Môn – Thái Dương đồng cung":"Cự Nhật",
+  "Thái Dương – Cự Môn đồng cung":"Cự Nhật","Thái Dương – Thiên Lương đồng cung":"Dương Lương",
+  "Thiên Lương – Thái Dương đồng cung":"Dương Lương"};
+ var l6b=0;ngoaiLe(fc,pl,ds).forEach(function(x){
+  if(!ccNames[x.ten]&&!ccNames[ccAlias[x.ten]||""])l6b+=x.diem});
+ l6b=Math.max(-0.6,Math.min(0.6,l6b*0.5));
  var l7=0;phiHoa(pl,fc).forEach(function(x){
   if(x.toChi===pl.chi)l7+={ "Hoá Lộc":0.5,"Hoá Quyền":0.4,"Hoá Khoa":0.3,"Hoá Kỵ":-0.7}[x.hoa]*(x.tuHoa?0.5:1);
   if(x.kyXung)l7-=0.5});
  pl.stars.forEach(function(s){if(s.hoa)l7+=s.hoa==="Hoá Kỵ"?-1.2:0.7});
  l7=Math.max(-1,Math.min(1,l7));
- var extra=Math.max(-2,Math.min(2,l1+l3+l4+l5+l6+l7));
+ var extra=Math.max(-2,Math.min(2,l1+l3+l4+l5+l6+l6b+l7));
  var tong=Math.max(3,Math.min(10,Math.round(nen+extra)));
  return{nen:+nen.toFixed(2),l1:+l1.toFixed(2),l3:+l3.toFixed(2),l4:+l4.toFixed(2),
-  l5:+l5.toFixed(2),l6:+l6.toFixed(2),l7:+l7.toFixed(2),tong:tong}}
+  l5:+l5.toFixed(2),l6:+l6.toFixed(2),l6b:+l6b.toFixed(2),l7:+l7.toFixed(2),tong:tong}}
 function relTextVi(r,naEl,menhEl,plain){plain=plain||"phần này";
  return{same:"cùng hành "+naEl+" với bản mệnh, đất cung cùng một chất với người con ở phần "+plain+": bền và hợp đi đường dài, nhưng cũng dễ cứng, đã quen một cách thì khó đổi",
  aSinhB:"hành "+naEl+" sinh bản mệnh "+menhEl+", đất cung nuôi người con: phần "+plain+" thường đỡ con, con dựa vào đây mà lớn dần",
@@ -360,6 +668,7 @@ function palaceDeep(pl,fc,ds,ctx,scored,lang){
   (gan.length?" Gần thành dạng "+gan.map(function(c){return c.ten+" nhưng còn thiếu: "+c.thieu.join(", ")}).join("; ")+
    ", nên thầy chưa gọi là cách trọn và không cộng điểm cách."+
    (gan.some(function(c){return c.ten==="Kình Đà giáp Kỵ"})?" Riêng Kình Đà giáp hai bên mà chưa có Kỵ ở giữa thì là dấu vướng vừa, không phải điểm đỡ.":""):""));
+ P.push(ngoaiLeText(pl,fc,ds,"vi"));
  /* L7 */
  var phi=phiHoa(pl,fc);
  P.push("Phi hoá Bắc phái (phi hoá một bước): "+(pl.name==="Mệnh"?"phi hoá là cách xem can của một cung làm bốn sao nào đổi tính và bay về cung nào, để thấy phần này đổ duyên và áp lực về đâu. ":"")+"Can cung này là "+
@@ -425,6 +734,7 @@ function palaceDeepForeign(pl,fc,ds,ctx,scored,lang){
      ((c.core||[]).some(function(x){return x.bright==="H"})?"; a core star is dim, so the pattern is present but not at full strength":"")}).join(". ")+"."
    :"no complete special pattern here, so none is claimed.")+
    (gan.length?" Near "+gan.map(function(c){return c.ten+" ("+c.thieu.join("; ")+")"}).join(", ")+", so it is not claimed as complete.":""),
+  ngoaiLeText(pl,fc,ds,"en"),
   "Flying transformations: the palace stem "+CAN[pl.can]+" sends "+phi.map(function(x){
    return x.hoa+" to "+x.star+" in "+x.toPalace+(x.tuHoa?" (self-transformation)":"")+(x.kyXung?" (clashing obstruction)":"")}).join("; ")+".",
   "My leaning: this area scores "+sc+"/10 as a reference only. Two paths: keep the old way here, safer but slower; "+
@@ -446,6 +756,7 @@ function palaceDeepForeign(pl,fc,ds,ctx,scored,lang){
      (c.core||[]).map(function(x){return x.name+"在"+x.palace+(x.hoa?"带"+x.hoa:"")}).join("、")+
      ((c.core||[]).some(function(x){return x.bright==="H"})?"；核心星有陷，格局虽成而力未足":"")}).join("；")+"。"
    :"此宫未成完整特殊格局，不强安格局名。")+(gan.length?"近"+gan.map(function(c){return c.ten}).join("、")+"而条件未足，不称成格。":""),
+  ngoaiLeText(pl,fc,ds,"zh"),
   "飞化：宫干"+CAN[pl.can]+"飞出"+phi.map(function(x){
    return x.hoa+"入"+x.star+"（在"+x.toPalace+"）"+(x.tuHoa?"（自化）":"")+(x.kyXung?"（忌冲）":"")}).join("；")+"。",
   "我的倾向：此宫参考分"+sc+"/10。两条路：一是守旧法，稳而慢；二是把此事做明、做稳，我倾向后者。"+
@@ -464,13 +775,13 @@ function generalDeep(fc,ds,ctx,scored,lang){
   "; the Body resides in "+(than?than.name:"")+". Birth-year transformations: "+
   HOA.map(function(h){return hoaAt[h]?h+" on "+hoaAt[h].star+" in "+hoaAt[h].palace:""}).filter(Boolean).join("; ")+
   (cc.length?". Pattern at the Life palace: "+cc.map(function(c){return c.ten}).join(", ")+".":".")+
-  " My leaning: build on the strongest palace first and repair the weakest slowly; nothing here is certain.";
+  " My leaning: build on the strongest palace first and repair the weakest slowly; nothing here is certain."+ngoaiLeGeneral(fc,ds,"en");
  if(lang==="zh")return "命盘总纲：本命属"+elT(ds.yearNapAmEl,lang)+"，局属"+elT(ds.chart.cucEl,lang)+
   "。命宫主星为"+(menh.mainStars.length?mainNames(menh).join("、"):"无主星，借对宫")+
   "；身宫在"+(than?than.name:"")+"。生年四化："+
   HOA.map(function(h){return hoaAt[h]?h+"在"+hoaAt[h].star+"（"+hoaAt[h].palace+"）":""}).filter(Boolean).join("；")+
   (cc.length?"。命宫格局："+cc.map(function(c){return c.ten}).join("、")+"。":"。")+
-  "我的倾向：先靠最稳的一宫立足，最弱的一宫慢慢修；此处不作定论。";
+  "我的倾向：先靠最稳的一宫立足，最弱的一宫慢慢修；此处不作定论。"+ngoaiLeGeneral(fc,ds,"zh");
  var GEN=SINH,me=ds.yearNapAmEl,ce=ds.chart.cucEl;
  var mc=GEN[ce]===me?"nhịp đời nâng bản mệnh, hoàn cảnh thường nuôi con lớn dần"
   :GEN[me]===ce?"bản mệnh nuôi nhịp đời, con bỏ công trước, thành quả đến sau"
@@ -503,7 +814,7 @@ function generalDeep(fc,ds,ctx,scored,lang){
      (yeu.length>1?", ngang điểm với "+yeu.slice(0,-1).map(function(x){return x.name}).join(", ")+
       "; thầy nêu "+arr[arr.length-1].name+" trước vì nó chạm trực tiếp nhất tới nề nếp hằng ngày của con":"")+". "})()+
   " Thầy chốt nền người: con dựa phần thuận nhất làm chỗ đứng, phần yếu nhất sửa chậm bằng nề nếp, không lấy một chặng khó làm thước đo cả đời. "+
-  "Việc rèn dài hạn là giữ một việc chính cho chắc và ghi lại mốc thật để nghiệm lý cùng thầy."}
+  "Việc rèn dài hạn là giữ một việc chính cho chắc và ghi lại mốc thật để nghiệm lý cùng thầy."+ngoaiLeGeneral(fc,ds,"vi")}
 function daiVanDeep(fc,ds,ctx,scored,lang){
  if(!fc||!ds||(ctx&&ctx.young))return [];
  lang=langOf(lang);
@@ -512,16 +823,21 @@ function daiVanDeep(fc,ds,ctx,scored,lang){
   var sc=scored&&scored[pl.name]!=null?scored[pl.name]:6;
   var phi=phiHoa(pl,fc),loc=phi[0],ky=phi[3];
   var nhip=sc>=7?"mở":sc>=5?"giữ":"chậm";
+  var dvKhong=pl.stars.filter(function(x){return x.name==="Tuần Không"||x.name==="Triệt Không"}).map(function(x){return x.name});
+  var dvChong=phi.filter(function(x){var t=byName(fc,x.toPalace);
+   return t&&t.stars.some(function(y){return y.name===x.star&&y.hoa===x.hoa})});
   if(lang==="en")return "Age "+d.fromAge+"–"+d.toAge+": the decade enters "+pl.name+" ("+PLAIN_EN[pl.name]+
    ") at "+pl.chiName+", nap-am "+na[0]+" "+elT(na[1],lang)+" against birth element "+elT(ds.yearNapAmEl,lang)+
    ", main stars "+(pl.mainStars.length?mainNames(pl).join(", "):"borrowed from opposite")+
    ". Flying transformations of the decade stem send "+loc.hoa+" to "+loc.toPalace+" and "+ky.hoa+" to "+ky.toPalace+
+   (dvKhong.length?". This decade palace carries "+dvKhong.join(", ")+", so the void of the birth chart opens in this decade: slow at first, clearer later":"")+
+   (dvChong.length?". Decade transformation overlaps the birth-year mark: "+dvChong.map(function(x){return x.hoa+" on "+x.star}).join(", "):"")+
    ". Decade rhythm: "+(nhip==="mở"?"open":nhip==="giữ"?"hold":"slow")+
    " — do the work of this palace steadily, avoid forcing big irreversible moves when the rhythm is slow.";
   if(lang==="zh")return "年龄"+d.fromAge+"–"+d.toAge+"岁：大运入"+pl.name+"（"+PLAIN_ZH[pl.name]+"）在"+pl.chiName+
    "，纳音"+na[0]+"属"+elT(na[1],lang)+"，与本命"+elT(ds.yearNapAmEl,lang)+"对照，主星"+
    (pl.mainStars.length?mainNames(pl).join("、"):"借对宫")+"。大运宫干飞化："+loc.hoa+"入"+loc.toPalace+
-   "，"+ky.hoa+"入"+ky.toPalace+"。大运节奏为"+(nhip==="mở"?"开":nhip==="giữ"?"守":"缓")+
+   "，"+ky.hoa+"入"+ky.toPalace+"。"+(dvKhong.length?"此大运宫带"+dvKhong.join("、")+"，命盘的空亡在此运打开：先慢后明。":"")+(dvChong.length?"大运化与生年化重叠："+dvChong.map(function(x){return x.hoa+"在"+x.star}).join("、")+"。":"")+"大运节奏为"+(nhip==="mở"?"开":nhip==="giữ"?"守":"缓")+
    "——稳做此宫之事，节奏缓时不强推不可逆的大决定。";
   var tamD=fc.palaces.filter(function(p){return p.chi%4===pl.chi%4&&p.name!==pl.name});
   var oppD=byName(fc,pl.oppositePalace);
@@ -539,6 +855,8 @@ function daiVanDeep(fc,ds,ctx,scored,lang){
    ". Phi hoá can cung chặng đủ bốn hoá: "+phi.map(function(x){return x.hoa+" bay tới "+x.star+" ở cung "+x.toPalace}).join(", ")+
    " — chặng này mở đường cho phần "+(byName(fc,loc.toPalace)?byName(fc,loc.toPalace).plain:loc.toPalace)+
    ", chỗ phải gỡ chậm là phần "+(byName(fc,ky.toPalace)?byName(fc,ky.toPalace).plain:ky.toPalace)+
+   (dvKhong.length?". Cung chặng này có "+dvKhong.join(", ")+" đóng, khoảng trống của lá số mở ra trong chặng này: đầu chặng chậm và đổi hướng, sau mới rõ":"")+
+   (dvChong.length?". Hoá của chặng chồng dấu năm sinh: "+dvChong.map(function(x){return x.hoa+" ở "+x.star+" thuộc cung "+x.toPalace}).join(", ")+", dấu ấy mạnh gấp đôi ở chặng này":"")+
    ". "+tuoiViec+". Nhịp chặng là "+nhip+", việc của chặng gắn với phần "+pl.plain+": "+
    (d.fromAge>=66
      ?(nhip==="mở"?"hợp chia sẻ kinh nghiệm, sum họp và làm việc nhẹ có ích; tránh gánh việc nặng kéo dài."
@@ -559,20 +877,71 @@ function tieuVanDeep(fc,ds,ctx,scored,lang,offset){
   return{hoa:HOA[i],star:star,toPalace:to?to.name:""}});
  var dv=fc.daiVans.find(function(d){return age>=d.fromAge&&age<=d.toAge});
  var dvPl=dv?byChi(fc,dv.chi):null;
+ var tvKhong=tvPl.stars.filter(function(x){return x.name==="Tuần Không"||x.name==="Triệt Không"}).map(function(x){return x.name});
+ var tvChong=hoa.filter(function(x){var t=byName(fc,x.toPalace);
+  return t&&t.stars.some(function(y){return y.name===x.star&&y.hoa===x.hoa})});
+ /*saoLuu1408: cuu bo sao luu nam xem, luan han nam theo bo sao luu*/
+ var _loc1408=[2,3,5,6,5,6,8,9,11,0][yearCan];
+ var _ma1408={8:2,0:2,4:2,2:8,6:8,10:8,5:11,9:11,1:11,11:5,3:5,7:5}[yearChi];
+ var luu1408=[{n:"Thái Tuế",chi:yearChi},{n:"Tang Môn",chi:(yearChi+2)%12},
+  {n:"Bạch Hổ",chi:(yearChi+8)%12},{n:"Thiên Khốc",chi:((6-yearChi)%12+12)%12},
+  {n:"Thiên Hư",chi:(6+yearChi)%12},{n:"Lộc Tồn",chi:_loc1408},
+  {n:"Kình Dương",chi:(_loc1408+1)%12},{n:"Đà La",chi:(_loc1408+11)%12},
+  {n:"Thiên Mã",chi:_ma1408}].map(function(x){var pl=byChi(fc,x.chi);
+   return{n:x.n,chi:x.chi,pl:pl,goc:pl.stars.filter(function(y){return y.name===x.n}).length>0,
+    hung:pl.stars.filter(function(y){return y.kind==="hung"}).map(function(y){return y.name}),
+    cat:pl.stars.filter(function(y){return ["Lộc Tồn","Tả Phù","Hữu Bật","Thiên Khôi","Thiên Việt","Thiên Mã","Văn Xương","Văn Khúc"].indexOf(y.name)>=0}).map(function(y){return y.name})}});
+ function luuTxt1408(lang){
+  var byN={};luu1408.forEach(function(x){byN[x.n]=x});
+  var loc=byN["Lộc Tồn"],ma=byN["Thiên Mã"],tang=byN["Tang Môn"],ho=byN["Bạch Hổ"],
+      khoc=byN["Thiên Khốc"],hu=byN["Thiên Hư"],kinh=byN["Kình Dương"],da=byN["Đà La"];
+  var trung=luu1408.filter(function(x){return x.goc});
+  if(lang==="en")return " Annual moving stars "+year+": L.Thái Tuế stirs "+lnPl.name+
+   "; L.Lộc Tồn in "+loc.pl.name+" ("+PLAIN_EN[loc.pl.name]+")"+(loc.cat.length?", meeting "+loc.cat.join(", "):"")+
+   "; L.Thiên Mã in "+ma.pl.name+" points to movement in "+PLAIN_EN[ma.pl.name]+
+   "; L.Tang Môn in "+tang.pl.name+" and L.Bạch Hổ in "+ho.pl.name+" ask for care there"+
+   (ho.hung.length?", especially with "+ho.hung.join(", ")+" already present":"")+
+   "; L.Thiên Khốc in "+khoc.pl.name+", L.Thiên Hư in "+hu.pl.name+" (quiet worries, rest and clear words help)"+
+   "; L.Kình Dương in "+kinh.pl.name+", L.Đà La in "+da.pl.name+" flank the annual Lộc"+
+   (trung.length?". Moving star meets its birth star: "+trung.map(function(x){return "L."+x.n+" in "+x.pl.name}).join(", ")+", that theme doubles this year":"")+
+   ". Minor luck (age palace), annual stars (year stem-branch) and the ten-year decade are three different layers; the teacher reads them together, none alone decides the year.";
+  if(lang==="zh")return " "+year+"年流年九星：流太岁动"+lnPl.name+
+   "；流禄存在"+loc.pl.name+"（"+PLAIN_ZH[loc.pl.name]+"）"+(loc.cat.length?"，会"+loc.cat.join("、"):"")+
+   "；流天马在"+ma.pl.name+"，主"+PLAIN_ZH[ma.pl.name]+"方面的变动"+
+   "；流丧门在"+tang.pl.name+"、流白虎在"+ho.pl.name+"，这两处宜谨慎"+
+   (ho.hung.length?"，尤其本宫已有"+ho.hung.join("、"):"")+
+   "；流天哭在"+khoc.pl.name+"、流天虚在"+hu.pl.name+"（忧思宜静养、把话说清）"+
+   "；流擎羊在"+kinh.pl.name+"、流陀罗在"+da.pl.name+"，夹流禄"+
+   (trung.length?"。流星与本命同星重逢："+trung.map(function(x){return "流"+x.n+"在"+x.pl.name}).join("、")+"，此主题今年加倍":"")+
+   "。小运（岁宫）、流年星（年干支）与大运（十年）是三层，老师合看，不以单层定一年。";
+  return " Bộ sao lưu năm "+year+": L.Thái Tuế đóng "+lnPl.name+" ("+lnPl.plain+") khuấy động phần này và cung đối diện, sao tốt sao xấu ở đó đều rõ hơn trong năm. "+
+   "L.Lộc Tồn ở "+loc.pl.name+" ("+loc.pl.plain+")"+(loc.cat.length?", gặp "+loc.cat.join(", ")+" nên phần này có chỗ đỡ":"")+
+   (loc.pl.name==="Tật Ách"?", thầy chỉ nhắc giữ nhịp sinh hoạt đều, không chẩn đoán bệnh":"")+
+   "; L.Thiên Mã ở "+ma.pl.name+" ("+ma.pl.plain+") chỉ sự dịch chuyển, đi lại, đổi nhịp ở phần "+ma.pl.plain+
+   (ma.chi===loc.chi?", Mã gặp Lộc lưu thành Lộc Mã giao trì, việc đi lại gắn với cơ hội tiền bạc trong năm":"")+
+   ". L.Tang Môn ở "+tang.pl.name+" ("+tang.pl.plain+") và L.Bạch Hổ ở "+ho.pl.name+" ("+ho.pl.plain+") là hai chỗ cần chăm trong năm"+
+   (ho.hung.length?", nhất là cung Bạch Hổ lưu đã có "+ho.hung.join(", ")+" gốc, con chậm lại, giấy tờ rõ ràng, tránh va chạm lúc nóng":"")+
+   (ho.pl.name==="Tật Ách"||tang.pl.name==="Tật Ách"?"; phần sức khoẻ thầy chỉ nhắc nghỉ ngơi và đi khám khi có dấu hiệu thật, không chẩn đoán":"")+
+   ". L.Thiên Khốc ở "+khoc.pl.name+", L.Thiên Hư ở "+hu.pl.name+": lo nghĩ thầm, dễ mệt tinh thần, con nói rõ điều cần nói và giữ giấc ngủ. "+
+   "L.Kình Dương ở "+kinh.pl.name+", L.Đà La ở "+da.pl.name+" kẹp hai bên L.Lộc Tồn: lộc năm có mà phải qua cửa hẹp, việc tiền giấy tờ càng phải rõ."+
+   (trung.length?" Sao lưu trùng sao gốc: "+trung.map(function(x){return "L."+x.n+" ở "+x.pl.name}).join(", ")+", chủ đề ấy nhân đôi trong năm này.":"")+
+   " Tiểu hạn là cung theo tuổi, sao lưu là theo can chi của năm, đại vận là chặng mười năm: ba lớp khác nhau, thầy đọc chồng ba lớp chứ không lấy một lớp quyết cả năm.";}
  var scTv=scored&&scored[tvPl.name]!=null?scored[tvPl.name]:6;
  var scDv=dvPl&&scored&&scored[dvPl.name]!=null?scored[dvPl.name]:6;
  if(lang==="en")return "Minor luck "+year+" (lunar age "+age+"): the minor-luck palace is "+tvPl.name+
   " ("+PLAIN_EN[tvPl.name]+"), while the annual palace is "+lnPl.name+". Annual transformations: "+
   hoa.map(function(x){return x.hoa+" on "+x.star+" in "+x.toPalace}).join("; ")+
+  (tvKhong.length?". The minor-luck palace carries "+tvKhong.join(", ")+", so this year opens a void: slow first, clearer later":"")+
+  (tvChong.length?". Annual transformation overlaps the birth-year mark: "+tvChong.map(function(x){return x.hoa+" on "+x.star}).join(", "):"")+
   ". Against the current decade "+(dvPl?dvPl.name:"")+", this year "+(scTv>=6&&scDv>=6?"moves with the decade"
    :scTv<=5&&scDv>=6?"slows inside a good decade, so keep the long direction"
    :scTv>=6&&scDv<=5?"opens a window inside a heavy decade":"asks for care in both layers")+
-  ". Do now: one concrete step in "+PLAIN_EN[tvPl.name]+" this month, recorded in writing.";
+  ". Do now: one concrete step in "+PLAIN_EN[tvPl.name]+" this month, recorded in writing."+luuTxt1408("en");/*saoLuu1408*/
  if(lang==="zh")return "小运"+year+"年（虚岁"+age+"）：小运宫为"+tvPl.name+"（"+PLAIN_ZH[tvPl.name]+
   "），流年宫为"+lnPl.name+"。流年四化："+hoa.map(function(x){return x.hoa+"在"+x.star+"（"+x.toPalace+"）"}).join("；")+
-  "。与当前大运"+(dvPl?dvPl.name:"")+"对照，今年"+(scTv>=6&&scDv>=6?"与大运同顺"
+  "。"+(tvKhong.length?"小运宫带"+tvKhong.join("、")+"，今年空亡打开：先慢后明。":"")+(tvChong.length?"流年化与生年化重叠："+tvChong.map(function(x){return x.hoa+"在"+x.star}).join("、")+"。":"")+"与当前大运"+(dvPl?dvPl.name:"")+"对照，今年"+(scTv>=6&&scDv>=6?"与大运同顺"
    :scTv<=5&&scDv>=6?"在好大运中放慢，长方向不变":scTv>=6&&scDv<=5?"在重的大运中开一扇窗":"两层都要谨慎")+
-  "。眼下先做一步：本月在"+PLAIN_ZH[tvPl.name]+"上完成一件具体事，并记录下来。";
+  "。眼下先做一步：本月在"+PLAIN_ZH[tvPl.name]+"上完成一件具体事，并记录下来。"+luuTxt1408("zh");/*saoLuu1408*/
  var khoiChi=[10,7,4,1,10,7,4,1,10,7,4,1] /*tuViLuanSau1310 tieu han khoi dung chuan*/[((ds.pillars.raw.year.chi%12)+12)%12];
  return "Tiểu vận năm "+year+" (tuổi âm "+age+"): tiểu hạn khởi từ đất "+CHI[khoiChi]+
   " theo tam hợp chi năm sinh, "+(ds.profile.gender==="nu"?"nữ đi nghịch":"nam đi thuận")+
@@ -582,6 +951,8 @@ function tieuVanDeep(fc,ds,ctx,scored,lang,offset){
   " ("+lnPl.plain+"); tiểu hạn và lưu niên là hai lớp khác nhau, thầy đọc cả hai chứ không trộn làm một. "+
   "Lưu niên tứ hoá theo can "+CAN[yearCan]+": "+hoa.map(function(x){
    return x.hoa+" ở "+x.star+" thuộc cung "+x.toPalace}).join("; ")+". "+
+  (tvKhong.length?"Cung tiểu hạn năm nay có "+tvKhong.join(", ")+" đóng, khoảng trống mở trong năm này: đầu năm chậm, sau mới rõ. ":"")+
+  (tvChong.length?"Hoá lưu niên chồng dấu năm sinh: "+tvChong.map(function(x){return x.hoa+" ở "+x.star+" thuộc cung "+x.toPalace}).join(", ")+", dấu ấy rõ gấp đôi trong năm này. ":"")+
   "Đối chiếu đại vận đang chạy"+(dv?" (tuổi "+dv.fromAge+"–"+dv.toAge+", cung "+dvPl.name+")":"")+
   ": năm này "+(scTv>=6&&scDv>=6?"thuận chồng thuận, con dấn thêm một bước đã chuẩn bị kỹ"
    :scTv<=5&&scDv>=6?"chậm lại trong một chặng mười năm tốt, con giữ hướng dài, đừng vì một năm chậm mà đổi cả đường"
@@ -589,7 +960,7 @@ function tieuVanDeep(fc,ds,ctx,scored,lang,offset){
    :"cả chặng và năm cùng cần chăm, con giữ sức, giữ dự phòng, giấy tờ rõ ràng, hoãn việc mạo hiểm lớn")+
   ". Thầy chốt nhịp năm nghiêng về phần "+tvPl.plain+
   ". Việc làm ngay trong năm "+year+": con "+(ADVICE[tvPl.name]?ADVICE[tvPl.name][1]:"làm một việc cụ thể thuộc phần này")+", rồi ghi lại kết quả bằng văn bản để cuối năm đối chiếu. "+
-  "Nếu việc tiền trong năm chưa rõ giấy tờ và số liệu, thầy giữ chốt cũ, không đổi chốt chỉ vì điểm cung."}
+  "Nếu việc tiền trong năm chưa rõ giấy tờ và số liệu, thầy giữ chốt cũ, không đổi chốt chỉ vì điểm cung."+luuTxt1408("vi")}/*saoLuu1408*/
 window.DH_TUVI_SAU={palaceDeep:palaceDeep,generalDeep:generalDeep,daiVanDeep:daiVanDeep,
- tieuVanDeep:tieuVanDeep,phiHoa:phiHoa,cachCuc:cachCuc,scoreDetail:scoreDetail,napAm:napAm};
+ tieuVanDeep:tieuVanDeep,phiHoa:phiHoa,cachCuc:cachCuc,ngoaiLe:ngoaiLe,scoreDetail:scoreDetail,napAm:napAm};
 })();
