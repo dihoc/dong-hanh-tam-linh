@@ -1054,12 +1054,14 @@ function palaceText(pl,fc,ds,ctx){ var who=whoOf(ctx);
   ", đối diện là "+pl.oppositePalace.toLowerCase()+". Ba phần cùng nhóm thuận thì phần này được nâng theo, và ngược lại.");
  parts.push(adviceFor(pl.name,ctx));
  return parts.join(" ");}
+function dhSau1310(fn){try{return window.DH_TUVI_SAU?fn(window.DH_TUVI_SAU):""}catch(e){return ""}} /*tuViLuanSau1310 fail-open ve palaceText cu*/
+function dhSauParas1310(txt){return String(txt||"").split(/\n\n+/).filter(Boolean).map(function(x){return "<p>"+esc(x)+"</p>"}).join("")} /*tuViLuanSau1310*/
 function tieuHanAges(chi,gender,yearChi){
  if(!gender||yearChi==null)return "";
- /* Tiểu hạn khởi theo tam hợp chi năm sinh: Dần/Ngọ/Tuất khởi Dần,
-    Thân/Tý/Thìn khởi Thân, Tỵ/Dậu/Sửu khởi Tỵ, Hợi/Mão/Mùi khởi Hợi.
+ /* Tiểu hạn khởi theo tam hợp chi năm sinh: Dần/Ngọ/Tuất khởi Thìn,
+    Thân/Tý/Thìn khởi Tuất, Tỵ/Dậu/Sửu khởi Mùi, Hợi/Mão/Mùi khởi Sửu. /*tuViLuanSau1310*/
     Tuổi 1 ở cung khởi, nam thuận nữ nghịch. */
- var start=[8,5,2,11,8,5,2,11,8,5,2,11][((yearChi%12)+12)%12];
+ var start=[10,7,4,1,10,7,4,1,10,7,4,1] /*tuViLuanSau1310 tieu han khoi dung chuan*/[((yearChi%12)+12)%12];
  var ages=[];for(var age=1;age<=99;age++){
   var c=gender==="nam"?((start+age-1)%12):(((start-(age-1))%12)+12)%12;
   if(c===chi)ages.push(age);}
@@ -1837,7 +1839,7 @@ function dhTheTuVi95(ctx,scored,ds95,fc95){ /*kyTuDaiTren95_0710*/
     function byChi(chi){return fc95.palaces.find(function(p){return p.chi===((chi%12)+12)%12});}
     function sc(pl){return pl?(scored[pl.name]||5):5;}
     var luuChi=CHI.indexOf(fc95.luuNien.chiName);
-    var start=[8,5,2,11,8,5,2,11,8,5,2,11][((ds95.pillars.raw.year.chi%12)+12)%12];
+    var start=[10,7,4,1,10,7,4,1,10,7,4,1] /*tuViLuanSau1310 tieu han khoi dung chuan*/[((ds95.pillars.raw.year.chi%12)+12)%12];
     function tieuChi(a){return ds95.profile.gender==="nu"?(((start-(a-1))%12)+12)%12:((start+a-1)%12);}
     function yearOf(y){var o=y-fc95.luuNien.lunarYear,ln=byChi(luuChi+o),tn=ds95.profile.gender?byChi(tieuChi(age+o)):null;
      return {plain:ln?ln.plain:"",diem:sc(ln),plainRieng:tn?tn.plain:"",diemRieng:tn?sc(tn):0};}
@@ -6448,7 +6450,7 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
   function _byChi95(chi){return fc.palaces.find(function(p){return p.chi===((chi%12)+12)%12});}
   function _sc95(pl){return pl?(scored[pl.name]||5):5;}
   var _luuChi95=CHI.indexOf(fc.luuNien.chiName);
-  var _start95=[8,5,2,11,8,5,2,11,8,5,2,11][((ds.pillars.raw.year.chi%12)+12)%12];
+  var _start95=[10,7,4,1,10,7,4,1,10,7,4,1] /*tuViLuanSau1310 tieu han khoi dung chuan*/[((ds.pillars.raw.year.chi%12)+12)%12];
   function _tieuChi95(a){return ds.profile.gender==="nu"?((( _start95-(a-1))%12)+12)%12:((_start95+a-1)%12);}
   var _tnNow95=ds.profile.gender?_byChi95(_tieuChi95(_age95)):null;
   var _tnNext95=ds.profile.gender?_byChi95(_tieuChi95(_age95+1)):null;
@@ -6482,7 +6484,7 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
  function sc(pl){return pl?(scored[pl.name]||5):5}
  var luuChi=CHI.indexOf(fc.luuNien.chiName);
  var luuNow=byChi(luuChi),luuNext=byChi(luuChi+1);
- var start=[8,5,2,11,8,5,2,11,8,5,2,11][((ds.pillars.raw.year.chi%12)+12)%12];
+ var start=[10,7,4,1,10,7,4,1,10,7,4,1] /*tuViLuanSau1310 tieu han khoi dung chuan*/[((ds.pillars.raw.year.chi%12)+12)%12];
  function tieuChi(a){return ds.profile.gender==="nu"?(((start-(a-1))%12)+12)%12:((start+a-1)%12)}
  var tieuNow=ds.profile.gender?byChi(tieuChi(age)):null;
  var tieuNext=ds.profile.gender?byChi(tieuChi(age+1)):null;
@@ -6586,7 +6588,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
   (ctx.young?" Bé còn nhỏ nên thầy không xếp hạng chuyện hôn nhân, tiền bạc và nghề nghiệp cho bé. Thầy xem sinh hoạt, sở thích và cách bé giao tiếp trước.":" Thầy mời con đối chiếu một mốc thật trong đời, như năm đổi việc, năm chuyển nhà hay năm cưới, xem có khớp với chặng mười năm ở dưới không; khớp hay không con cứ nói thẳng khi hỏi thầy, thầy nghiệm lý cùng con chứ không bẻ nghĩa cho thành đúng.")+"</p></section>";
  var viec1902=viecSection1841(ctx,scored,ds,fc);/*doiD95*/ /*tuViThuTu1902*/
  if(viec1902&&viec1902.indexOf("data-dh1200")<0&&ctx&&!ctx.young&&ctx.subject==="self"){var _cau2047=dhCauNamViec1146(String(ctx.viec||""));if(_cau2047&&viec1902.indexOf(esc(_cau2047.trim()))<0)viec1902=viec1902.replace(/(<p>)/,"$1"+esc(_cau2047));} /*dongBoNam2047: hien thi nam viec chinh dong bo tinh toan o muc Viec*/
- var ccTxt=cachCucText(fc,ds,ctx,scored);var nen1902=ccTxt?"<section id=\"ls-cach-cuc\"><h3>Nền lá số của con</h3><p>"+esc(ccTxt)+"</p></section>":""; /*tuViThuTu1902*/
+ var ccTxt=cachCucText(fc,ds,ctx,scored);var _gen1310=dhSau1310(function(S){return S.generalDeep(fc,ds,ctx,scored)});var nen1902=(ccTxt||_gen1310)?"<section id=\"ls-cach-cuc\"><h3>Nền lá số của con</h3>"+dhSauParas1310(_gen1310)+"<p>"+esc(ccTxt)+"</p></section>":""; /*tuViThuTu1902 tuViLuanSau1310*/
  var young1902="";if(ctx.young){
   young1902="<section id=\"ls-sinh-hoat-va-so-thich-cua-be\"><h3>Sinh hoạt và sở thích của bé</h3>"+
   "<p><b>Sinh hoạt:</b> giữ giờ ngủ, giờ ăn và giờ chơi đều đặn mỗi ngày. Bé ngủ đủ thì ban ngày tỉnh táo, ít cáu và học nhanh hơn.</p>"+
@@ -6597,10 +6599,10 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
  var deep1902="";ORDER.forEach(function(name){ /*tuViThuTu1902*/
   var pl=name==="Thân"?thanPl:fc.palaces.find(function(p){return p.name===name});
   if(!pl)return;
-  var txt=(name==="Thân")?(anDiem1528(ctx,pl.name)?("Thân cư cung "+pl.name+", phần này thầy chưa luận khi bé còn nhỏ. Phần Thân nói về cách bé lớn lên bằng thói quen nhỏ đều đặn mỗi ngày. "+adviceFor("Thân",ctx)):("Thân cư cung "+pl.name+", nên sao trong cung thầy luận ở phần "+pl.name+(pl.name==="Mệnh"?" phía trên":" phía dưới")+", không lặp lại ở đây. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào nền cung "+pl.name+" của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+adviceFor("Thân",ctx))) /*tuViDuoi181528*//*kiemKhach1340: Than cu cung nao cung khong lap nguyen van phan cung do*/:palaceText(pl,fc,ds,ctx);
+  var txt=(name==="Thân")?(anDiem1528(ctx,pl.name)?("Thân cư cung "+pl.name+", phần này thầy chưa luận khi bé còn nhỏ. Phần Thân nói về cách bé lớn lên bằng thói quen nhỏ đều đặn mỗi ngày. "+adviceFor("Thân",ctx)):("Thân cư cung "+pl.name+", nên sao trong cung thầy luận ở phần "+pl.name+(pl.name==="Mệnh"?" phía trên":" phía dưới")+", không lặp lại ở đây. Phần Thân nói về cách tự tay gây dựng về sau: dựa vào nền cung "+pl.name+" của mình, đi từng bước vững, càng về sau càng tự quyết được nhiều hơn. "+adviceFor("Thân",ctx))) /*tuViDuoi181528*//*kiemKhach1340: Than cu cung nao cung khong lap nguyen van phan cung do*/:(dhSau1310(function(S){return S.palaceDeep(pl,fc,ds,ctx,scored)})||palaceText(pl,fc,ds,ctx)); /*tuViLuanSau1310*/
   if(ctx.young&&HIDDEN_FOR_CHILD.indexOf(name)>=0){
    deep1902+="<details id=\"ls-"+slug(name)+"\"><summary>"+name+" — thầy để ẩn khi bé còn nhỏ, chạm để mở nếu con thật cần</summary><p>Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.</p></details>";return;}
-  deep1902+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+(anDiem1528(ctx,pl.name)?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+esc(txt)+"</p></section>";}); /*tuViDuoi181528*/
+  deep1902+="<section id=\"ls-"+slug(name)+"\"><h3>"+name+(name==="Thân"?" (cư "+pl.name+")":"")+(anDiem1528(ctx,pl.name)?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3>"+dhSauParas1310(txt)+"</section>";}); /*tuViDuoi181528 tuViLuanSau1310*/
  var _han2125=dhHanViec1146(String(ctx.viec||"")); /*tuViDuKien1200: khong lay ngay khai truong/ngay cuoi cung lam han*/
  var _gmv0138=String(ctx.viec||"").toLowerCase().match(/chưa (?:có )?([^,.;+]{3,60}?)(?: và | \+ )([^,.;]{3,60}?)(?:[.,;]| đường a| đường b|$)/i);var _giayV0138=(_gmv0138&&/(giấy|bảng|bản kê|hợp đồng|báo giá|chứng|biên bản|sổ|phép)/.test(_gmv0138[1]+_gmv0138[2]))?(" gồm "+_gmv0138[1].trim()+" và "+_gmv0138[2].trim()):""; /*khachThuLuan0138tuVi*/
  var _chanMotViec1200=(ctx&&!ctx.young&&ctx.subject==="self"&&String(ctx.viec||"").trim().length>=10)?dhChan1200(ctx.viec):null; /*tuViDuKien1200fix: nhan dien trang thai chan truc tiep tu dhChan1200, khong dua vao chuoi data-dh1200 trong HTML muc Viec*/
@@ -6614,13 +6616,13 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
    return "<li><b>Tuổi "+d.fromAge+"–"+d.toAge+"</b>"+
    (timing1900v&&timing1900v.cur===d?" <b>(chặng con đang ở)</b>":"")+
    ": nổi bật là "+esc(d.plain)+(pl1900&&!anDiem1528(ctx,pl1900.name)?", nền "+(scored[pl1900.name]||"–")+"/10":"") /*tuViDuoi181528*/+
-   "" /*doiB95*/+".</li>"}).join("")+"</ul></section>";
+   "" /*doiB95*/+".</li>"+(function(){var _dv1310=dhSau1310(function(S){return S.daiVanDeep(fc,ds,ctx,scored)});return _dv1310&&_dv1310.length?"<li>"+esc(_dv1310[fc.daiVans.indexOf(d)]||"")+"</li>":""})()}).join("")+"</ul></section>"; /*tuViLuanSau1310*/
  var mo=ds.lunarBirth.month+(ds.lunarBirth.leap&&ds.lunarBirth.day>15?1:0);if(mo>12)mo-=12;
  var dauQuan=((fc.luuNien.chiName?CHI.indexOf(fc.luuNien.chiName):0)-(mo-1)+(ds.profile.hourChi-1))%12;
  dauQuan=((dauQuan%12)+12)%12;
  var luuNext1900=fc.palaces.find(function(p){return p.chi===(CHI.indexOf(fc.luuNien.chiName)+1)%12}); /* khachThuLuan1900 */
  var luuNext2_0938=fc.palaces.find(function(p){return p.chi===(CHI.indexOf(fc.luuNien.chiName)+2)%12}); /*khachThuLuan0938*/
- var _th1138=function(o){var a=ds.chart.lunarAge+o;var st=[8,5,2,11,8,5,2,11,8,5,2,11][((ds.pillars.raw.year.chi%12)+12)%12];var chi=ds.profile.gender==="nu"?(((st-(a-1))%12)+12)%12:((st+a-1)%12);var pl=fc.palaces.find(function(p){return p.chi===chi});return pl?(", tiểu hạn tuổi "+a+" rơi vào "+pl.plain+" ("+(scored[pl.name]||"–")+"/10)"):"";}; /*khachThuLuan1138daiVan*/
+ var _th1138=function(o){var a=ds.chart.lunarAge+o;var st=[10,7,4,1,10,7,4,1,10,7,4,1] /*tuViLuanSau1310 tieu han khoi dung chuan*/[((ds.pillars.raw.year.chi%12)+12)%12];var chi=ds.profile.gender==="nu"?(((st-(a-1))%12)+12)%12:((st+a-1)%12);var pl=fc.palaces.find(function(p){return p.chi===chi});return pl?(", tiểu hạn tuổi "+a+" rơi vào "+pl.plain+" ("+(scored[pl.name]||"–")+"/10)"):"";}; /*khachThuLuan1138daiVan*/
  deep1902+="<section id=\"ls-van-nam-nay-va-12-thang\"><h3>Vận năm nay và 12 tháng</h3><p><b>Năm "+fc.luuNien.lunarYear+
   "</b>: nổi bật là "+esc(fc.luuNien.plain)+" ("+(scored[fc.luuNien.palace]||"–")+"/10)"+_th1138(0)+". <b>Năm "+(fc.luuNien.lunarYear+1)+
   "</b> để con so nhịp: nổi bật là "+esc(luuNext1900?luuNext1900.plain:"")+" ("+(luuNext1900?scored[luuNext1900.name]||"–":"–")+"/10)"+_th1138(1)+". <b>Năm "+(fc.luuNien.lunarYear+2)+"</b>: nổi bật là "+esc(luuNext2_0938?luuNext2_0938.plain:"")+" ("+(luuNext2_0938?scored[luuNext2_0938.name]||"–":"–")+"/10)"+_th1138(2)+ /*khachThuLuan0938*/ /*khachThuLuan0138tuVi*/ /*khachThuLuan0158daiVan*/
@@ -6629,6 +6631,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
    var chi=(dauQuan+i)%12,pl=fc.palaces.find(function(p){return p.chi===chi});
    return "<li>Tháng "+(i+1)+" âm: nổi bật là "+esc(pl?pl.plain:"")+" ("+(pl?scored[pl.name]||"–":"–")+"/10)"+ /*khachThuLuan0158daiVan*/
     "" /*doiB95*/+".</li>"}).join("")+"</ul></section>";
+ var _tv1310=[0,1,2].map(function(o){return dhSau1310(function(S){return S.tieuVanDeep(fc,ds,ctx,scored,null,o)})}).filter(Boolean); if(_tv1310.length)deep1902+="<section id=\"ls-tieu-van-sau\"><h3>Tiểu vận từng năm</h3>"+_tv1310.map(function(x){return "<p>"+esc(x)+"</p>"}).join("")+"</section>"; /*tuViLuanSau1310*/
  deep1902+="<section id=\"ls-phu-luc-thong-ke-cung\"><h3>Phụ lục thống kê cung</h3><ul>"+/*kiemKhach0434e: hien san, khong nut mo thu*/
   fc.palaces.map(function(p){return "<li><b>"+p.name+"</b> ("+CAN[p.can]+" "+p.chiName+"): "+
    (p.mainStars.length?p.mainStars.map(starLine).join(", "):"vô chính diệu")+(anDiem1528(ctx,p.name)?" · thầy chưa xếp hạng khi bé còn nhỏ":" · điểm "+scored[p.name]+"/10")+"</li>" /*tuViDuoi181528*/}).join("")+
@@ -6646,7 +6649,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
    var z=document.getElementById("lsZoom");if(!pl||!z)return;
    z.hidden=false;
    var an1528=anDiem1528(ctx,pl.name); /*tuViDuoi181528*/ z.innerHTML=dich1458("<h3>"+CON_GIAP[pl.chi]+" "+pl.name+" ("+CAN[pl.can]+" "+pl.chiName+")"+(an1528?" — thầy chưa xếp hạng khi bé còn nhỏ":" — "+scored[pl.name]+"/10, "+label(scored[pl.name]))+"</h3><p>"+ /*tuViDuoi181528*/
-    esc(an1528?"Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.":palaceText(pl,fc,ds,ctx)) /*tuViDuoi181528*/+"</p><p><b>Sao trong cung:</b> "+
+    esc(an1528?"Bé còn nhỏ, thầy không xếp hạng phần này cho bé. Điều bé cần lúc này là sinh hoạt đều, được chơi, được nghe và được yêu thương. Khi bé lớn hơn, con lập lại lá số rồi thầy luận phần này sau.":(dhSau1310(function(S){return S.palaceDeep(pl,fc,ds,ctx,scored)})||palaceText(pl,fc,ds,ctx))) /*tuViLuanSau1310*/ /*tuViDuoi181528*/+"</p><p><b>Sao trong cung:</b> "+
     pl.stars.map(function(s){return esc(s.name)+(s.bright?" ("+s.bright+")":"")+(s.hoa?" · "+esc(s.hoa):"")}).join(", ")+"</p>");/*kiemKhach1222-1458*/
    z.scrollIntoView({behavior:"smooth",block:"nearest"});});});}
 function lunarToSolar(d,m,y,leap){var base=new Date(y-1,11,1);
