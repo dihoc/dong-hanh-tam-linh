@@ -1180,6 +1180,11 @@
     barEl.appendChild(fill);if(box)box.appendChild(barEl);
     var state={btn:btn,audio:null,blobs:[],idx:0,cancelled:false,dur1424:segs.map(function(x){return Math.max(2,x.length/14)}),seekOff1424:0,gen1927:0,frac1927:0,ctrls1927:[]};/*audioKhan1927*/
     dhAudioPlayer1424(state,segs,T);
+    /*audioIos2118: iOS chi cho phat neu mo khoa trong cu cham dau; tao 1 audio dung chung, phat im lang ngay luc bam, doan sau tai xong dung lai phan tu nay (new Audio sau fetch bi Safari chan, thanh chay khong tieng)*/
+    try{var _au=new Audio();_au.playsInline=true;_au.preload="auto";_au.muted=false;_au.volume=1;
+      _au.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+      var _up=_au.play();if(_up&&_up.catch)_up.catch(function(){});
+      state.audioEl2118=_au;}catch(e){state.audioEl2118=null;}
     dhAudioState1406=state;
     btn.setAttribute("data-playing1406","1");btn.textContent=T.pause;
     function progress(i,frac){state.frac1927=frac||0;fill.style.width=Math.round(((i+(frac||0))/segs.length)*100)+"%";dhAudioTick1424(state,i,frac);}
@@ -1202,13 +1207,14 @@
         if(state.paused1406){state.waiting1406=true;state.idx=i;return;}/*ngheLuan1406*/
         if(i+1<segs.length)fetchSeg(i+1,true).catch(function(){});
         var url=URL.createObjectURL(blob);
-        var audio=new Audio(url);state.audio=audio;
+        var audio=state.audioEl2118||new Audio();state.audio=audio;/*audioIos2118 dung lai phan tu da mo khoa*/
+        audio.muted=false;audio.volume=1;audio.playsInline=true;audio.src=url;try{audio.load();}catch(e){}
         audio.onloadedmetadata=function(){if(state.cancelled||gen1927!==state.gen1927||state.audio!==audio)return;if(audio.duration&&isFinite(audio.duration))state.dur1424[i]=audio.duration;
           if(state.seekOff1424){try{audio.currentTime=Math.min(state.seekOff1424,Math.max(0,audio.duration-0.2));}catch(e){}state.seekOff1424=0;}};/*tuViTon1424*/
         audio.ontimeupdate=function(){if(!state.cancelled&&gen1927===state.gen1927&&state.audio===audio&&audio.duration)progress(i,audio.currentTime/audio.duration);};/*audioKhan1932*/
         audio.onended=function(){URL.revokeObjectURL(url);if(!state.cancelled&&gen1927===state.gen1927)playSeg(i+1);};
         audio.onerror=function(){URL.revokeObjectURL(url);if(gen1927===state.gen1927)fail();};/*audioKhan1927*/
-        var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){if(!state.cancelled&&gen1927===state.gen1927&&dhAudioState1406===state)btn.textContent=T.resume;});/*audioKhan1932: play reject cu muon khong doi nhan nut moi*/
+        var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){if(!state.cancelled&&gen1927===state.gen1927&&dhAudioState1406===state){state.paused1406=true;btn.textContent=T.resume;dhAudioTick1424(state,i,0);say(T.resume);}});/*audioIos2118 play bi chan thi dung that, nut thanh nghe tiep*/
         say(T.making+(i+1)+T.of+segs.length);
       }).catch(function(){if(!state.cancelled&&gen1927===state.gen1927)fail();});}
     function fail(){if(dhAudioState1406!==state)return;/*audioKhan1932: loi cu muon khong dung phien moi*/state.cancelled=true;state.gen1927++;state.ctrls1927.forEach(function(c){try{c.abort();}catch(e){}});if(state.player1424&&state.player1424.bar)state.player1424.bar.remove();btn.removeAttribute("data-playing1406");btn.textContent=T.btn;say(T.fail);if(dhAudioState1406===state)dhAudioState1406=null;}/*audioKhan1927: loi thi go thanh, X khong chet*/
