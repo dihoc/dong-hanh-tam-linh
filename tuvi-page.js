@@ -6581,6 +6581,53 @@ function timing1900(ds,fc,scored,ctx){ /* khachThuLuan1900 */
  /*khachThuLuan1838: viec tien cung nam van neo han/ben kia*/ return{cur:cur,txt:txt,nhip:nhip};
 }
 
+
+/*tuViBoTri1857: gom tung cung/van thanh the gap-mo, giu nguyen chu luan*/
+function dhBoTri1857(root){
+ try{
+  var mo=root.querySelector("#lsMoLaSo1902");if(!mo||mo.getAttribute("data-bt1857"))return;mo.setAttribute("data-bt1857","1");
+  var keep={"ls-tong-quan":1,"ls-cach-cuc":1,"ls-sinh-hoat-va-so-thich-cua-be":1,"ls-can-cu":1};
+  var secs=Array.prototype.slice.call(mo.querySelectorAll(":scope > section[id]"));
+  var first=true;
+  secs.forEach(function(sec){
+   if(keep[sec.id])return;
+   var h=sec.querySelector(":scope > h3");if(!h)return;
+   var d=document.createElement("details");d.className="lsCung1857";d.id=sec.id;
+   var sm=document.createElement("summary");
+   var title=h.textContent.replace(/\s+/g," ").trim();
+   var m=title.match(/^(.*?)\s*—\s*(\d+)\/10,?\s*(.*)$/);
+   if(m){sm.appendChild(document.createTextNode(m[1]+" "));var b=document.createElement("span");b.className="lsDiem1857";b.textContent=m[2]+"/10";sm.appendChild(b);if(m[3])sm.appendChild(document.createTextNode(" "+m[3]));}
+   else sm.textContent=title;
+   var body=document.createElement("div");body.className="lsCungBody";
+   Array.prototype.slice.call(sec.childNodes).forEach(function(n){if(n!==h)body.appendChild(n);});
+   var pv=document.createElement("div");pv.className="lsPreview1857";
+   var fp=body.querySelector("p");var ft=fp?fp.textContent.replace(/\s+/g," ").trim():"";
+   pv.textContent=ft.length>150?ft.slice(0,150).replace(/\s+\S*$/,"")+"…":ft;
+   d.appendChild(sm);if(pv.textContent)d.appendChild(pv);d.appendChild(body);
+   if(first){d.open=true;first=false;}
+   sec.parentNode.replaceChild(d,sec);
+  });
+  var lang=(typeof dhLang1200==="function")?dhLang1200():"vi";
+  var L=lang==="en"?["Expand all palaces","Collapse"]:lang==="zh"?["展开全部宫位","收起"]:["Mở tất cả các cung","Thu gọn"];
+  var bar=document.createElement("div");bar.className="lsBoTriBtns";
+  var b1=document.createElement("button");b1.type="button";b1.textContent=L[0];
+  var b2=document.createElement("button");b2.type="button";b2.textContent=L[1];
+  b1.onclick=function(){mo.querySelectorAll("details.lsCung1857").forEach(function(d){d.open=true;});};
+  b2.onclick=function(){mo.querySelectorAll("details.lsCung1857").forEach(function(d){d.open=false;});};
+  var b3=document.createElement("button");b3.type="button";b3.textContent="A+";
+  b3.setAttribute("aria-label",lang==="en"?"Larger text":lang==="zh"?"放大文字":"Chữ lớn hơn");
+  b3.onclick=function(){root.classList.toggle("lsChuLon1857");b3.textContent=root.classList.contains("lsChuLon1857")?"A−":"A+";};
+  bar.appendChild(b1);bar.appendChild(b2);bar.appendChild(b3);
+  var toc=mo.querySelector(".lsToc");
+  if(toc){toc.parentNode.insertBefore(bar,toc.nextSibling);
+   toc.querySelectorAll("a[href^='#ls-']").forEach(function(a){
+    a.addEventListener("click",function(){
+     var t=document.getElementById(a.getAttribute("href").slice(1));
+     if(t&&t.tagName==="DETAILS")t.open=true;
+    });});}
+ }catch(e){}
+}
+
 function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",label:"con"}; var who=whoOf(ctx);
  var fc=ds.fullChart,menhChi=ds.chart.menhChi;
  var scored={};fc.palaces.forEach(function(p){scored[p.name]=score(p,fc,menhChi)});
@@ -6656,6 +6703,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
   +"<details id=\"lsMoLaSo1902\"><summary>Mở lá số 12 cung · Chạm để mở đọc, chạm nữa để thu lại</summary>"+head1902+grid1902+toc1902+(viec1902?tongQuan1902:"")+nen1902+young1902+deep1902+"</details>";
  if(askBtn&&out.contains(askBtn))out.parentNode.insertBefore(askBtn,out.nextSibling); /*tuViThuTu1902: cuu nut hoi truoc khi ghi de ket qua*/
  out.innerHTML=dich1458(html);/*kiemKhach1222-1458*/
+ dhBoTri1857(out);/*tuViBoTri1857*/
  var slot1902=document.getElementById("lsAskSlot1902");if(slot1902&&askBtn)slot1902.appendChild(askBtn); /*tuViThuTu1902*/
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
  /*kiemKhach0434e: phu luc hien san*/
