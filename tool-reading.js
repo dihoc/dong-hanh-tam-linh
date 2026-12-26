@@ -8617,7 +8617,7 @@ function dhTheBaLa95(story,cards){
  var ten=tenM?dhSach95(tenM[1]):"";
  if(/^(Con|Thầy|Đường|Việc)$/.test(ten))ten="";
  var tuoi=(t.match(/(\d{1,2})\s*tuổi/)||["",""])[1];
- var viecM=t.match(/(?:mở|kinh doanh|làm|đầu tư vào|góp vốn vào)\s+([^.,;]{3,50}?)(?:\s+cùng\s|\s+với\s|\s+hứa|,|\.|$)/i);
+ var viecM=t.match(/(?:mở|kinh doanh|làm|đầu tư vào|góp vốn vào|(?:rủ|mời)\s+góp\s+[\d.,]+\s*triệu)\s+([^.,;]{3,50}?)(?:\s+cùng\s|\s+với\s|\s+hứa|,|\.|$)/i);/*khachThuLuan2318tarot viec ru gop*/
  var viec=viecM?dhSach95(viecM[1]).replace(/\s+(?:cùng|với)\s+.*$/,""):"việc con kể";
  if(viec.length>50)viec="việc con kể";
  var giay=dhGiay95(t);
@@ -8780,7 +8780,7 @@ var _pay1558=t.match(/(cô họ|chú họ|bác họ|dì họ|cậu họ|mợ h�
   :"Dấu hiệu luận đúng: "+moc+", con đếm được "+giayTxt+" của "+ben+" đã đủ, phần ghi điều đã hứa đủ ba mục số tiền, thời hạn "+huaNhan+" và đường rút lui, khoản tiền không quá "+fmt(mucAnToan)+" triệu và tiền dự phòng của con vẫn nguyên như đã tính. Dấu hiệu luận sai: "+moc+" mà "+giayTxt+" của "+ben+" còn thiếu ít nhất một món, hoặc phần ghi điều đã hứa thiếu một trong ba mục số tiền, thời hạn "+huaNhan+", đường rút lui, hoặc số tiền bị đòi tăng quá "+fmt(mucAnToan)+" triệu, hoặc hạn bị ép sớm hơn; khi ấy con dừng lại và kể thầy nghe, đừng ký vội.";
  var viecTxt="Việc con làm tiếp: một, ngay hôm nay con nhắn "+ben+" một câu rõ ràng: “Con cần xem "+giayTxt+" trước ngày "+(han||"hạn đã hẹn")+", và phần ghi ba mục "+(chot==="B"&&gop>mucAnToan?"theo số mới thầy vừa tính":baMuc)+" nằm ở đâu thì chỉ rõ giúp con”; hai, "+(ngayNhac?"tới ngày "+ngayNhac+" (một tuần trước hạn) con nhắc lại một lần và đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó":"khi nhận giấy con đối chiếu từng mục với số thầy vừa tính, mục nào thiếu con ghi lại đúng mục đó")+"; ba, đúng hạn ấy con trả lời một đường cho rõ ràng — "
    +(chot==="A"?"đủ điều kiện ở trên thì đi đường A, thiếu một món hay một mục thì giữ tiền đường B":"chưa đủ điều kiện duy nhất ở trên thì giữ đường B và chưa chuyển tiền")+", đừng để qua hạn mới quyết.";
- var opening=(ten?ten+", thầy":"Thầy")+" rút ba lá cho việc "+viec+".";
+ var opening=(ten?ten+", thầy":"Thầy")+" rút ba lá cho "+(viec==="việc con kể"?viec:"việc "+viec)+"."/*khachThuLuan2318tarot opening*/;
  var summary="Thầy chốt đường "+chot+" trước; ba lá soi việc này ở mục dưới đây, phần quyết định nằm ở khoản "+fmt(gop)+" triệu so với khoản dành "+fmt(danh)+" triệu con đã kể."
  var closing="Thầy luận tối đa theo điều con kể, không chắc trọn mười phần, tức không chắc 100%; hai dấu hiệu trên là phần con tự kiểm được bằng giấy thật. Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.";
  var question="Trước "+(han||"hạn con nêu")+", "+ben+" đã đưa đủ "+giayTxt+" chưa, và phần ghi điều đã hứa ghi đường rút lui thế nào?";
@@ -8812,16 +8812,16 @@ var _pay1558=t.match(/(cô họ|chú họ|bác họ|dì họ|cậu họ|mợ h�
   if(_ten1058&&_all1058.indexOf(_ten1058)<0)_echo1058.push("Thầy gọi đúng tên con là "+_ten1058);
   var _ben1058=t.match(/((?:chị họ|anh họ|em họ|chú họ|bác họ|cô họ|dì họ|cậu họ|anh rể|chị dâu|em chồng|bạn học cũ|bạn thân|đối tác)(?:\s+bên\s+(?:nội|ngoại))?)(?:\s+của con)?(?:\s+là)?\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s+(?:rủ|mời)/i);
   if(_ben1058&&_all1058.indexOf(_ben1058[2])<0)_echo1058.push("người rủ góp là "+_ben1058[1].toLowerCase()+" "+_ben1058[2]);
-  var _pay1058=t.match(/((?:chị họ|anh họ|em họ|chú họ|bác họ|cô họ|dì họ|cậu họ|cậu|mợ|dì|chú|bác|cô)(?:\s+bên\s+(?:nội|ngoại))?)(?:\s+của con)?(?:\s+là)?\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s+hứa\s+(bù thêm|phụ thêm|hỗ trợ|phụ|bù)\s+([\d]+(?:[.,][\d]+)?)\s*triệu(?:\s*\/tháng| mỗi tháng)(?:\s+kể từ|\s+từ)?(?:\s+tháng)?\s+(\d{1,2}\/\d{4})/i);
+  var _pay1058=t.match(/((?:chị họ|anh họ|em họ|chú họ|bác họ|cô họ|dì họ|cậu họ|thím họ|mợ họ|dượng họ|cậu|mợ|dì|chú|bác|cô|thím|dượng)(?:\s+bên\s+(?:nội|ngoại))?)(?:\s+của con)?(?:\s+là)?\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s+(hứa\s+(?:bù thêm|phụ thêm|hỗ trợ|phụ|bù)|gửi phụ sinh hoạt|gửi thêm|phụ sinh hoạt|hỗ trợ sinh hoạt|bù đắp thêm|tiếp sức)\s+([\d]+(?:[.,][\d]+)?)\s*triệu(?:\s*\/tháng| mỗi tháng)(?:\s+kể từ|\s+từ)?(?:\s+tháng)?\s+(\d{1,2}\/\d{4})/i);/*khachThuLuan2318tarot payer tinh luoc*/
   var _payAmt1058=_pay1058?parseFloat(String(_pay1058[4]).replace(",",".")):0;
-  if(_pay1058&&_all1058.indexOf(_pay1058[2])<0)_echo1058.push(_pay1058[1].toLowerCase()+" "+_pay1058[2]+" hứa "+_pay1058[3]+" "+_pay1058[4]+" triệu mỗi tháng từ "+_pay1058[5]);
+  if(_pay1058&&_all1058.indexOf(_pay1058[2])<0)_echo1058.push(_pay1058[1].toLowerCase()+" "+_pay1058[2]+" "+_pay1058[3]+" "+_pay1058[4]+" triệu mỗi tháng từ "+_pay1058[5]);
   var _phi1058=t.match(/(?:trả góp|phí)[^.;]*?từ\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
   if(_phi1058&&!/không\s+(?:trả|phí)|chưa\s+(?:trả|phí)/i.test(t.slice(Math.max(0,_phi1058.index-12),_phi1058.index+24))){
    var _phiNums1058=_phi1058[0].match(/\d+(?:[.,]\d+)?(?=\s*(?:cộng|triệu))/g)||[];
    var _phiTong1058=_phiNums1058.reduce(function(a,x){return a+parseFloat(String(x).replace(",","."));},0);
    if(_phiTong1058>0&&luong&&chi&&_all1058.indexOf(_phi1058[1])<0){
     var _duPhi1058=luong-chi-_phiTong1058;
-    _echo1058.push("nếu góp, các khoản cộng thêm là "+fmt(_phiTong1058)+" triệu mỗi tháng từ "+_phi1058[1]+", phần dư còn "+fmt(_duPhi1058)+" triệu mỗi tháng"+(_pay1058?"; từ "+_pay1058[5]+" cộng khoản hứa "+_pay1058[3]+" "+_pay1058[4]+" triệu, phần dư thành "+fmt(_duPhi1058+_payAmt1058)+" triệu mỗi tháng":""));}}
+    _echo1058.push("nếu góp, các khoản cộng thêm là "+fmt(_phiTong1058)+" triệu mỗi tháng từ "+_phi1058[1]+", phần dư còn "+fmt(_duPhi1058)+" triệu mỗi tháng"+(_pay1058?"; từ "+_pay1058[5]+" cộng khoản "+_pay1058[3]+" "+_pay1058[4]+" triệu, phần dư thành "+fmt(_duPhi1058+_payAmt1058)+" triệu mỗi tháng":""));}}
   var _ky1058=t.match(/(?:đường\s*A|A)(?:\s+là)?\s+ký[^.;]*?(\d{1,2}\/\d{1,2}\/\d{4})/i);
   if(_ky1058&&_all1058.indexOf(_ky1058[1])<0)_echo1058.push("đường A ký ngày "+_ky1058[1]);
   var _b1058=t.match(/(?:đường\s*B|B)(?:\s+là)?\s+(giữ|chờ)[^.;]*?(\d{1,2}\/\d{4}|\d{4})/i);
@@ -9125,7 +9125,7 @@ function dhParse95(story){
  var ten=tenM?dhSach95(tenM[1]):"";
  if(/^(Con|Thầy|Đường|Việc)$/.test(ten))ten="";
  var tuoi=(matter.match(/(\d{1,2})\s*tuổi/)||["",""])[1];
- var viecM=matter.match(/(?:mở|kinh doanh|làm|đầu tư vào|góp vốn vào)\s+([^.,;]{3,50}?)(?:\s+cùng\s|\s+với\s|\s+hứa|,|\.|$)/i);
+ var viecM=matter.match(/(?:mở|kinh doanh|làm|đầu tư vào|góp vốn vào|(?:rủ|mời)\s+góp\s+[\d.,]+\s*triệu)\s+([^.,;]{3,50}?)(?:\s+cùng\s|\s+với\s|\s+hứa|,|\.|$)/i);/*khachThuLuan2318tarot viec ru gop*/
  var viec=viecM?dhSach95(viecM[1]).replace(/\s+(?:cùng|với)\s+.*$/,""):"việc con kể";
  if(viec.length>50)viec="việc con kể";
  var giay=dhGiay95(t);
@@ -9306,7 +9306,7 @@ function dhTheChung95(kind,story,model){
   chot==="A"?"Khoản "+fmt(c.gop)+" triệu, con nên chuyển một lần hay chia đợt sau khi đối chiếu đủ điều kiện thầy vừa chốt?"
             :"Khoản "+fmt(c.gop)+" triệu, con trả lời giữ tiền thế nào cho êm với "+ben+" mà vẫn còn đường quay lại khi khoản tiền về mức an toàn?",
   chot==="A"?"Đường rút lui ghi thế nào thì con mới yên tâm đi đường A trong việc "+c.viec+"?"
-            :(c.gop>c.muc?"Đường rút lui ghi thế nào, và khoản tiền giảm tới đâu, thì thầy mới cân lại đường A cho việc "+c.viec+"?":"Đường rút lui ghi thế nào thì thầy mới cân lại đường A cho việc "+c.viec+"?")];
+            :(c.gop>c.muc?"Đường rút lui ghi thế nào, và khoản tiền giảm tới đâu, thì thầy mới cân lại đường A cho "/*khachThuLuan2338giacMo goi y*/+(c.viec==="việc con kể"?c.viec:"việc "+c.viec)+"?":"Đường rút lui ghi thế nào thì thầy mới cân lại đường A cho "/*khachThuLuan2338giacMo goi y*/+(c.viec==="việc con kể"?c.viec:"việc "+c.viec)+"?")];
  if(c.huaMotLanDu)m.para+=" Khoản hứa "+c.huaNhan+" "+fmt(c.hua)+" triệu một lần không phải tiền mỗi tháng; nhận đủ một lần ấy là hoàn đủ vốn góp, không cộng dồn theo tháng."/*hoanVon1442*/;
  var paras=[c.p1,m.para,p2,doi,dau,viecTxt];
  var ctx={kind:kind,story:c.story,chot:chot,ten:c.ten,ben:ben,han:han,giay:c.giay,ngayNhac:c.ngayNhac,
@@ -9329,16 +9329,16 @@ function dhTheChung95(kind,story,model){
   if(_ten1118&&_all1118.indexOf(_ten1118)<0)_echo1118.push("Thầy gọi đúng tên con là "+_ten1118);
   var _ben1118=t.match(/((?:chị họ|anh họ|em họ|chú họ|bác họ|cô họ|dì họ|cậu họ|anh rể|chị dâu|em chồng|bạn học cũ|bạn thân|đối tác)(?:\s+bên\s+(?:nội|ngoại))?)(?:\s+của con)?(?:\s+là)?\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s+(?:rủ|mời)/i);
   if(_ben1118&&_all1118.indexOf(_ben1118[2])<0)_echo1118.push("người rủ góp là "+_ben1118[1].toLowerCase()+" "+_ben1118[2]);
-  var _pay1118=t.match(/((?:chị họ|anh họ|em họ|chú họ|bác họ|cô họ|dì họ|cậu họ|cậu|mợ|dì|chú|bác|cô)(?:\s+bên\s+(?:nội|ngoại))?)(?:\s+của con)?(?:\s+là)?\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s+hứa\s+(bù thêm|phụ thêm|hỗ trợ|phụ|bù)\s+([\d]+(?:[.,][\d]+)?)\s*triệu(?:\s*\/tháng| mỗi tháng)(?:\s+kể từ|\s+từ)?(?:\s+tháng)?\s+(\d{1,2}\/\d{4})/i);
+  var _pay1118=t.match(/((?:chị họ|anh họ|em họ|chú họ|bác họ|cô họ|dì họ|cậu họ|thím họ|mợ họ|dượng họ|cậu|mợ|dì|chú|bác|cô|thím|dượng)(?:\s+bên\s+(?:nội|ngoại))?)(?:\s+của con)?(?:\s+là)?\s+([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+)?)\s+(hứa\s+(?:bù thêm|phụ thêm|hỗ trợ|phụ|bù)|gửi phụ sinh hoạt|gửi thêm|phụ sinh hoạt|hỗ trợ sinh hoạt|bù đắp thêm|tiếp sức)\s+([\d]+(?:[.,][\d]+)?)\s*triệu(?:\s*\/tháng| mỗi tháng)(?:\s+kể từ|\s+từ)?(?:\s+tháng)?\s+(\d{1,2}\/\d{4})/i);/*khachThuLuan2338giacMo payer tinh luoc 1118*/
   var _payAmt1118=_pay1118?parseFloat(String(_pay1118[4]).replace(",",".")):0;
-  if(_pay1118&&_all1118.indexOf(_pay1118[2])<0)_echo1118.push(_pay1118[1].toLowerCase()+" "+_pay1118[2]+" hứa "+_pay1118[3]+" "+_pay1118[4]+" triệu mỗi tháng từ "+_pay1118[5]);
+  if(_pay1118&&_all1118.indexOf(_pay1118[2])<0)_echo1118.push(_pay1118[1].toLowerCase()+" "+_pay1118[2]+" "+_pay1118[3]+" "+_pay1118[4]+" triệu mỗi tháng từ "+_pay1118[5]);
   var _phi1118=t.match(/(?:trả góp|phí)[^.;]*?từ\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
   if(_phi1118&&!/không\s+(?:trả|phí)|chưa\s+(?:trả|phí)/i.test(t.slice(Math.max(0,_phi1118.index-12),_phi1118.index+24))){
    var _phiNums1118=_phi1118[0].match(/\d+(?:[.,]\d+)?(?=\s*(?:cộng|triệu))/g)||[];
    var _phiTong1118=_phiNums1118.reduce(function(a,x){return a+parseFloat(String(x).replace(",","."));},0);
    if(_phiTong1118>0&&luong&&chi&&_all1118.indexOf(_phi1118[1])<0){
     var _duPhi1118=luong-chi-_phiTong1118;
-    _echo1118.push("nếu góp, các khoản cộng thêm là "+fmt(_phiTong1118)+" triệu mỗi tháng từ "+_phi1118[1]+", phần dư còn "+fmt(_duPhi1118)+" triệu mỗi tháng"+(_pay1118?"; từ "+_pay1118[5]+" cộng khoản hứa "+_pay1118[3]+" "+_pay1118[4]+" triệu, phần dư thành "+fmt(_duPhi1118+_payAmt1118)+" triệu mỗi tháng":""));}}
+    _echo1118.push("nếu góp, các khoản cộng thêm là "+fmt(_phiTong1118)+" triệu mỗi tháng từ "+_phi1118[1]+", phần dư còn "+fmt(_duPhi1118)+" triệu mỗi tháng"+(_pay1118?"; từ "+_pay1118[5]+" cộng khoản "+_pay1118[3]+" "+_pay1118[4]+" triệu, phần dư thành "+fmt(_duPhi1118+_payAmt1118)+" triệu mỗi tháng":""));}}
   var _ky1118=t.match(/(?:đường\s*A|A)(?:\s+là)?\s+ký[^.;]*?(\d{1,2}\/\d{1,2}\/\d{4})/i);
   if(_ky1118&&_all1118.indexOf(_ky1118[1])<0)_echo1118.push("đường A ký ngày "+_ky1118[1]);
   var _b1118=t.match(/(?:đường\s*B|B)(?:\s+là)?\s+(giữ|chờ)[^.;]*?(\d{1,2}\/\d{4}|\d{4})/i);
@@ -9477,7 +9477,7 @@ function dhHinhMo95(c){
   body="Thầy đọc đúng cảnh con kể trong mơ: "+d0+". Cảnh ấy soi vào "+c.viec+" cùng "+c.ben+" ở khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu, dự phòng còn lại "+c.fmt(c.conLai)+" triệu; hình trong mơ nhắc con kiểm việc thật "+c.moc+", không quyết thay số tiền con kể.";
  }
  return {para:intro+" "+body,
-  opening:(c.ten?c.ten+", thầy":"Thầy")+" đọc giấc mơ cho việc "+c.viec+".",
+  opening:(c.ten?c.ten+", thầy":"Thầy")+" đọc giấc mơ cho "+(c.viec==="việc con kể"?c.viec:"việc "+c.viec)+"."/*khachThuLuan2338giacMo opening*/,
   summary:"Thầy chốt đường "+c.chot+" trước; hình trong mơ soi việc này ở mục dưới đây, phần quyết định nằm ở khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu con đã kể.",
   extra:{hinh:picked.map(function(h){return h.ten;}),hinhNguoi:nguoi.map(function(h){return h.ten;})}};
 }
@@ -9522,7 +9522,7 @@ function dhConSo95(c){
                 :"chưa đủ sức đổi chốt B, vì khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu đã quyết phần lớn")
   +"; con số nhắc con kiểm khoản tiền và dự phòng ấy, không quyết thay phần ghi điều đã hứa của "+c.ben+".";
  return {para:intro+" "+lpTxt+" "+pyTxt+" "+pmTxt+" "+mach,
-  opening:(c.ten?c.ten+", thầy":"Thầy")+" xem con số cho việc "+c.viec+".",
+  opening:(c.ten?c.ten+", thầy":"Thầy")+" xem con số cho "+(c.viec==="việc con kể"?c.viec:"việc "+c.viec)+"."/*khachThuLuan2358conSo opening*/,
   summary:"Thầy chốt đường "+c.chot+" trước; con số của con soi việc này ở mục dưới đây, phần quyết định nằm ở khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu con đã kể.",
   extra:{lp:lp,py:py,pm:pm,curM:curM,curY:curY}};
 }
