@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--xemBienSoXe1240--><!--bienSo00402-1927--><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html><!--xemBienSoXe1240--><!--bienSo00402-1927--><!--bienSoAudit1931--><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Xem biển số xe — dấu chấm trong biển số Việt Nam — Đồng Hành Tâm Linh</title><meta name="description" content="Nhập biển số xe, thầy tách mã tỉnh, sê-ri, nhóm 3 số trước dấu chấm và 2 số sau dấu chấm rồi luận ngay trên máy của con. Miễn phí, không gửi biển số đi đâu.">
 <link rel="canonical" href="https://lll.vn/xem-bien-so-xe">
 <link rel="alternate" hreflang="vi" href="https://lll.vn/xem-bien-so-xe"><link rel="alternate" hreflang="en" href="https://lll.vn/en/xem-bien-so-xe"><link rel="alternate" hreflang="zh-CN" href="https://lll.vn/cn/xem-bien-so-xe"><link rel="alternate" hreflang="x-default" href="https://lll.vn/xem-bien-so-xe">
@@ -48,8 +48,11 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <footer><p><b>Đồng Hành Tâm Linh</b> · hotro@lll.vn</p><p>Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.</p></footer>
 <script>
 /*plateCore1240*/
-function parsePlate1240(raw){
+function parsePlate1240(raw,choice){
   var s=String(raw==null?"":raw).trim().toUpperCase().replace(/\s+/g,"");
+  var sRaw=String(raw==null?"":raw).trim().toUpperCase().replace(/\s+/g," ");
+  var spacedSeries=/^\d{2}[A-Z]\d \d/.test(sRaw);/*59X1 1234: khoang trang sau seri = xe may, nhu 59-X1 1234*/
+  var noSep=/^\d{2}[A-Z]\d{5,6}$/.test(sRaw);/*khong dau phan cach: mo ho o to/xe may*/
   if(!s)return{ok:false,err:"empty"};
   if(/[^0-9A-Z.\-]/.test(s))return{ok:false,err:"chars"};
   if((s.match(/\./g)||[]).length>1)return{ok:false,err:"dot"};
@@ -59,7 +62,7 @@ function parsePlate1240(raw){
     var pfour=pdig.length===4;
     var pbefore=pfour?pdig:pdig.slice(0,3),pafter=pfour?"":pdig.slice(3);
     var psum=0;for(var pi=0;pi<pdig.length;pi++)psum+=+pdig[pi];
-    var pnut=psum%10;if(pnut===0)pnut=10;
+    var pnut=psum%10;if(pnut===0)pnut=1;/*bienSoAudit1931: nut khong 10, thanh 1*/
     var ppat=[];if(/^(\d)\1+$/.test(pdig))ppat.push("repeat");
     var pasc=true,pdesc=true;
     for(var pj=1;pj<pdig.length;pj++){if(+pdig[pj]!==+pdig[pj-1]+1)pasc=false;if(+pdig[pj]!==+pdig[pj-1]-1)pdesc=false;}
@@ -82,7 +85,7 @@ function parsePlate1240(raw){
     var qshown=qfour?qdig:qbefore+"."+qafter;
     var qdisp=(qprov?qprov+"-":"")+(qseries?qseries+"-":"")+qshown;
     var qsum=0;for(var qi=0;qi<qdig.length;qi++)qsum+=+qdig[qi];
-    var qnut=qsum%10;if(qnut===0)qnut=10;
+    var qnut=qsum%10;if(qnut===0)qnut=1;
     var qpat=[];if(/^(\d)\1+$/.test(qdig))qpat.push("repeat");
     var qasc=true,qdesc=true;
     for(var qj=1;qj<qdig.length;qj++){if(+qdig[qj]!==+qdig[qj-1]+1)qasc=false;if(+qdig[qj]!==+qdig[qj-1]-1)qdesc=false;}
@@ -114,23 +117,28 @@ function parsePlate1240(raw){
       seriesDigit=nm[1];digits=nm[3];
     }else if(nm[2]==="-"){ /* 51A-12345 */
       digits=nm[3];
-    }else{ /* khong gach: 5 so = day so, 6 so = seri+dai 5, 4 so = bien cu */
-      if(tail.length===6){seriesDigit=tail[0];digits=tail.slice(1);}
+    }else{ /* khong gach: khoang trang sau seri hoac chon xe may thi so dau la seri */
+      if((spacedSeries||choice==="moto")&&(tail.length===5||tail.length===6)){seriesDigit=tail[0];digits=tail.slice(1);}
+      else if(tail.length===6){seriesDigit=tail[0];digits=tail.slice(1);}
       else digits=tail;
     }
     if(digits.length!==4&&digits.length!==5)return{ok:false,err:"digits"};
   }
-  var ambiguous1424=!!(!dashProv&&seriesDigit&&rest.indexOf("-")<0);/*tuViTon1424: khong gach seri+so khong ro o to/xe may*/
+  var ambiguous1424=false;/*bienSoAudit1931: mo ho thi hoi o to/xe may, chua chon chua luan*/
+  if(!choice&&!spacedSeries&&!dashProv&&seriesDigit&&rest.indexOf("-")<0)ambiguous1424=true;
+  if(!choice&&noSep&&s.length===8)ambiguous1424=true;/*59X11234: o to 59X-112.34 hay xe may 59-X1 1234*/
   var series=letter+seriesDigit;
   var type=(dashProv||(seriesDigit&&!/-/.test(rest.slice(seriesDigit.length))))?"moto":"car";
   if(!seriesDigit)type="car";
+  if(spacedSeries)type="moto";
+  if(choice==="car"||choice==="moto")type=choice;
   if(dashProv)type="moto";
   var four=digits.length===4;
   var before=four?digits:digits.slice(0,3),after=four?"":digits.slice(3);
   var shown=four?digits:before+"."+after;
   var display=type==="moto"?province+"-"+series+" "+shown:province+series+"-"+shown;
   var sum=0;for(var i=0;i<digits.length;i++)sum+=+digits[i];
-  var nut=sum%10;if(nut===0)nut=10;
+  var nut=sum%10;if(nut===0)nut=1;
   var patterns=[];
   if(/^(\d)\1+$/.test(digits))patterns.push("repeat");
   var asc=true,desc=true;
@@ -171,20 +179,16 @@ var lastMasked="",lastText="";
 function paras(el,arr){el.innerHTML="";arr.forEach(function(t){var p=document.createElement("p");p.textContent=t;el.appendChild(p);});}
 document.getElementById("plateForm").addEventListener("submit",function(e){
  e.preventDefault();
- var r=parsePlate1240(document.getElementById("plateInput").value);
+ var r=parsePlate1240(document.getElementById("plateInput").value,window.__plateType1424||"");window.__plateType1424=null;
  var err=document.getElementById("plateErr"),box=document.getElementById("plateResult");
  if(!r.ok){err.textContent=LBL.err;box.hidden=true;return;}
- if(r.ambiguous&&!window.__plateType1424){/*tuViTon1424: dinh dang khong ro hoi o to/xe may*/
+ if(r.ambiguous){/*bienSoAudit1931: dinh dang mo ho hoi o to/xe may*/
   err.textContent="Dạng này chưa rõ là ô tô hay xe máy. Con chọn giúp thầy nhé:";box.hidden=true;
   ["car","moto"].forEach(function(t){var b=document.createElement("button");
    b.type="button";b.className="btn";b.textContent=t==="car"?LBL.car:LBL.moto;
    b.onclick=function(){window.__plateType1424=t;
     document.getElementById("plateForm").dispatchEvent(new Event("submit",{cancelable:true}));};
    err.appendChild(b);});return;}
- if(window.__plateType1424){r.type=window.__plateType1424;
-  r.display=r.type==="moto"?r.province+"-"+r.series+" "+(r.four?r.digits:r.before+"."+r.after)
-   :r.province+r.series+"-"+(r.four?r.digits:r.before+"."+r.after);
-  window.__plateType1424=null;}
  err.textContent="";box.hidden=false;
  document.getElementById("plateShown").textContent=r.display;
  document.getElementById("plateKind").textContent=(r.partial1424?(!r.province&&!r.series?"Dãy số · Chưa có mã tỉnh và sê-ri, thầy luận riêng dãy số này cho con.":!r.province?"Chưa có mã tỉnh, thầy luận sê-ri và dãy số này cho con.":"Chưa có sê-ri, thầy luận mã tỉnh và dãy số này cho con."):r.type==="moto"?LBL.moto:LBL.car)+(r.four&&!r.partial1424?" · "+LBL.four:"");
