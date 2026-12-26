@@ -992,7 +992,7 @@ function abCore2112(t,thuan){
         var old=document.querySelector('script[data-xam-share2034]');
         if(old&&!force){old.addEventListener("load",function(){if(!fill())fail();});old.addEventListener("error",fail);return;}
         if(old)old.remove();
-        var sc=document.createElement("script");sc.src="share.js?v=20261222chiaSePdfVideo2034";sc.async=true;sc.setAttribute("data-xam-share2034","1");
+        var sc=document.createElement("script");sc.src="share.js?v=20261226bumpQuery2612";sc.async=true;sc.setAttribute("data-xam-share2034","1");
         sc.onload=function(){if(!fill())fail();};
         sc.onerror=function(){tries++;if(tries<2)setTimeout(function(){load(true);},800);else fail();};
         document.body.appendChild(sc);}
