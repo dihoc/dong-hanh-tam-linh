@@ -1066,15 +1066,15 @@
     function _join1939(a,b){if(!a)return b;
       return (/[。！？；：、，…]$/.test(a)||(/[\u3400-\u9fff]$/.test(a)&&/^[\u3400-\u9fff]/.test(b)))?a+b:a+" "+b;}
     blocks.forEach(function(b){
-      var parts=b.length>700?_cut1939(b,false):[b];
+      var parts=b.length>220?_cut1939(b,false):[b];
       var flat=[];parts.forEach(function(p){
-        if(p.length>700)flat=flat.concat(_cut1939(p,true));else flat.push(p);});
+        if(p.length>220)flat=flat.concat(_cut1939(p,true));else flat.push(p);});
       flat.forEach(function(part){
         part=part.trim();if(!part)return;
-        while(part.length>700){var cut=part.lastIndexOf(" ",700);if(cut<200)cut=700;
+        while(part.length>220){var cut=part.lastIndexOf(" ",220);if(cut<80)cut=220;
           if(cur){segs.push(cur);cur="";}
           segs.push(part.slice(0,cut).trim());part=part.slice(cut).trim();}
-        if(_join1939(cur,part).length>700){if(cur)segs.push(cur);cur=part;}
+        if(_join1939(cur,part).length>220){if(cur)segs.push(cur);cur=part;}
         else cur=_join1939(cur,part);});});
     if(cur)segs.push(cur);
     return segs;}
@@ -1185,12 +1185,12 @@
     var state={btn:btn,audio:null,blobs:[],idx:0,cancelled:false,dur1424:segs.map(function(x){return Math.max(2,x.length/14)}),seekOff1424:0,gen1927:0,frac1927:0,ctrls1927:[]};/*audioKhan1927*/
     dhAudioPlayer1424(state,segs,T);
     /*audioIos2118: iOS chi cho phat neu mo khoa trong cu cham dau; tao 1 audio dung chung, phat im lang ngay luc bam, doan sau tai xong dung lai phan tu nay (new Audio sau fetch bi Safari chan, thanh chay khong tieng)*/
-    try{var AC=window.AudioContext||window.webkitAudioContext;state.ctx2222=new AC();/*audioIos2222 mo khoa WebAudio ngay trong cu cham*/
-      var _b=state.ctx2222.createBuffer(1,1,22050),_src=state.ctx2222.createBufferSource();
-      _src.buffer=_b;_src.connect(state.ctx2222.destination);_src.start(0);
-      if(state.ctx2222.state==="suspended")state.ctx2222.resume();
-      var _au=new Audio();_au.playsInline=true;_au.preload="auto";_au.controls=true;_au.style.cssText="flex:1 1 100%;order:6;width:100%;height:48px;display:none";
-      _au.setAttribute("data-dh-native2222","");state.audioEl2118=_au;
+    try{var _au=new Audio();_au.playsInline=true;_au.preload="auto";_au.controls=true;_au.muted=false;_au.volume=1;/*audioIos2226 trinh phat goc, khong WebAudio (nut im lang iPhone tat WebAudio)*/
+      _au.style.cssText="flex:1 1 100%;order:6;width:100%;height:48px;display:none";
+      _au.setAttribute("data-dh-native2222","");
+      _au.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+      var _up=_au.play();if(_up&&_up.catch)_up.catch(function(){});
+      state.audioEl2118=_au;state.ctx2222=null;
       if(state.player1424)state.player1424.bar.appendChild(_au);}catch(e){state.ctx2222=null;state.audioEl2118=null;}
     dhAudioState1406=state;
     btn.setAttribute("data-playing1406","1");btn.textContent=T.pause;
@@ -1200,7 +1200,7 @@
       if(!silent1927)say(T.making+(i+1)+T.of+segs.length);/*audioKhan1927: prefetch im lang*/
       var ctrl=window.AbortController?new AbortController():null;
       if(ctrl)state.ctrls1927.push(ctrl);/*audioKhan1927: huy phien abort fetch*/
-      var timer=setTimeout(function(){if(ctrl)ctrl.abort();},60000);
+      var timer=setTimeout(function(){if(ctrl)ctrl.abort();},180000)/*audioIos2226*/;
       return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl?ctrl.signal:undefined,
         headers:{"Content-Type":"application/json"},body:JSON.stringify({text:segs[i],lang:dhLang(),voice:"thai-son"})})/*audioKhan1927: Nam mien Nam*/
         .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
@@ -1213,35 +1213,16 @@
         if(state.cancelled||gen1927!==state.gen1927)return;
         if(state.paused1406){state.waiting1406=true;state.idx=i;return;}/*ngheLuan1406*/
         if(i+1<segs.length)fetchSeg(i+1,true).catch(function(){});
-        say(T.making+(i+1)+T.of+segs.length);/*audioIos2222 WebAudio phat truc tiep, khong qua phan tu media bi Safari chan*/
-        function nativeFallback(){
-          var url=URL.createObjectURL(blob);var audio=state.audioEl2118||new Audio();state.audio=audio;
-          audio.muted=false;audio.volume=1;audio.playsInline=true;audio.controls=true;audio.style.display="block";audio.src=url;
-          if(state.player1424&&audio.parentNode!==state.player1424.bar)state.player1424.bar.appendChild(audio);
-          audio.onloadedmetadata=function(){if(audio.duration&&isFinite(audio.duration))state.dur1424[i]=audio.duration;};
-          audio.ontimeupdate=function(){if(audio.duration)progress(i,audio.currentTime/audio.duration);};
-          audio.onended=function(){URL.revokeObjectURL(url);if(!state.cancelled&&gen1927===state.gen1927)playSeg(i+1);};
-          state.paused1406=true;btn.textContent=T.resume;say(T.resume);}
-        if(!state.ctx2222){nativeFallback();return;}
-        blob.arrayBuffer().then(function(buf){return state.ctx2222.decodeAudioData(buf);}).then(function(ab){
-          if(state.cancelled||gen1927!==state.gen1927)return;
-          state.dur1424[i]=ab.duration;
-          var off=Math.min(state.seekOff1424||0,Math.max(0,ab.duration-0.2));state.seekOff1424=0;
-          var node=state.ctx2222.createBufferSource();node.buffer=ab;
-          var gain=state.ctx2222.createGain();gain.gain.value=1;
-          node.connect(gain);gain.connect(state.ctx2222.destination);
-          state.src2222=node;state.start2222=state.ctx2222.currentTime;state.off2222=off;
-          node.onended=function(){if(state.src2222===node)state.src2222=null;
-            if(state.timer2222){clearInterval(state.timer2222);state.timer2222=null;}
-            if(!state.cancelled&&gen1927===state.gen1927&&!state.paused1406)playSeg(i+1);};
-          if(state.ctx2222.state==="suspended")state.ctx2222.resume();
-          node.start(0,off);
-          if(state.timer2222)clearInterval(state.timer2222);
-          state.timer2222=setInterval(function(){
-            if(state.cancelled||gen1927!==state.gen1927){clearInterval(state.timer2222);return;}
-            var cur=off+(state.ctx2222.currentTime-state.start2222);
-            progress(i,Math.min(1,cur/ab.duration));},250);
-        }).catch(function(){if(!state.cancelled&&gen1927===state.gen1927)nativeFallback();});
+        say(T.making+(i+1)+T.of+segs.length);/*audioIos2226 phat goc ngay khi doan san sang*/
+        var url=URL.createObjectURL(blob);var audio=state.audioEl2118||new Audio();state.audio=audio;
+        audio.muted=false;audio.volume=1;audio.playsInline=true;audio.controls=true;audio.style.display="block";audio.src=url;
+        if(state.player1424&&audio.parentNode!==state.player1424.bar)state.player1424.bar.appendChild(audio);
+        audio.onloadedmetadata=function(){if(audio.duration&&isFinite(audio.duration))state.dur1424[i]=audio.duration;
+          if(state.seekOff1424){try{audio.currentTime=Math.min(state.seekOff1424,Math.max(0,audio.duration-0.2));}catch(e){}state.seekOff1424=0;}};
+        audio.ontimeupdate=function(){if(audio.duration)progress(i,audio.currentTime/audio.duration);};
+        audio.onended=function(){URL.revokeObjectURL(url);if(!state.cancelled&&gen1927===state.gen1927)playSeg(i+1);};
+        audio.onerror=function(){if(gen1927===state.gen1927)fail();};
+        var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){if(!state.cancelled&&gen1927===state.gen1927){state.paused1406=true;btn.textContent=T.resume;say(T.resume);}});/*audioIos2226 bi chan thi khach bam nut phat goc*/
       }).catch(function(){if(!state.cancelled&&gen1927===state.gen1927)fail();});}
     function fail(){if(dhAudioState1406!==state)return;/*audioKhan1932: loi cu muon khong dung phien moi*/state.cancelled=true;state.gen1927++;state.ctrls1927.forEach(function(c){try{c.abort();}catch(e){}});if(state.player1424&&state.player1424.bar)state.player1424.bar.remove();btn.removeAttribute("data-playing1406");btn.textContent=T.btn;say(T.fail);if(dhAudioState1406===state)dhAudioState1406=null;}/*audioKhan1927: loi thi go thanh, X khong chet*/
     function showDown(){
